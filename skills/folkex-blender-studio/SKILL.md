@@ -1,6 +1,6 @@
 ---
 name: folkex-blender-studio
-description: Study Blender lessons, compressed exercises and scene dependencies. Analyze animal anatomy, fur, quadruped animation, environment design and portrait staging. Use to audit references, diagnose a character or scene, or build original editable Blender studies when requested.
+description: Study Blender lessons, compressed exercises and scene dependencies. Analyze animal anatomy, facial rigs, fur, quadruped animation, physics, procedural environments, shot composition, editing and sound. Use to audit references, diagnose a character or scene, or build original editable Blender studies when requested.
 ---
 
 # Folkex Blender Studio
@@ -20,6 +20,10 @@ Never substitute, approximate, remove or disable a missing dependency without th
 Identify the deliverable, the camera framing and the specific visual question. Choose one route below or combine them when evidence from a tutorial informs a new scene. Work in a new output folder. Keep the source files unchanged.
 
 Commands are relative to this skill folder and were exercised in Blender 5.3. Substitute the full Blender executable path if needed. The two generators have no external asset or Python package requirements.
+
+## Animation, shots and physical effects
+
+For facial controls, IK, inherited transforms, mirrored paws or secondary motion, trace [rigging](references/rigging.md) before interpreting the action. For shot continuity, approach timing, camera travel, transitions, sound or grading, read [shot planning](references/shot-planning.md). For rigid or soft bodies, cloth, fluid, dynamic paint, particles, force fields and missing caches, read [physics](references/physics.md). Distinguish the configuration, the observed result and any untested production proposal.
 
 ## Environment and architecture
 

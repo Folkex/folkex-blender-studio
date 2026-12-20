@@ -23,6 +23,7 @@ Both examples are generated from source with Blender alone. The repository inclu
 
 Copy [the skill folder](skills/folkex-blender-studio) with its scripts, references and agent metadata into the skills directory of a compatible agent. For a local Codex installation, place the directory at `~/.codex/skills/folkex-blender-studio`. Keep the existing folder intact if you have a modified version. Start a new session and try one of these requests.
 
+- “Use $folkex-blender-studio for study only. Compare the eyelid action in the lesson with the supplied rig. Identify any evidence we are missing.”
 - “Use $folkex-blender-studio to build a 9:16 cottage garden and check the view from the entrance to the foreground.”
 - “Use $folkex-blender-studio to test whether a two-color marking survives a change in fur length.”
 - “Use $folkex-blender-studio to compare my local exercise archives with the extracted files and identify which scenes need a closer look.”
@@ -46,6 +47,14 @@ For a reference reproduction, missing assets block the comparison. The scene ins
 
 | Guide | What you can verify |
 | --- | --- |
+| [Anatomy](skills/folkex-blender-studio/references/anatomy.md) | Skull landmarks, eye closure, silhouette and bending regions |
+| [Rigging](skills/folkex-blender-studio/references/rigging.md) | Control mappings, local axes, facial actions and skinning |
+| [Quadruped movement](skills/folkex-blender-studio/references/movement.md) | Support, toe roll, root travel and action timing |
+| [Coat diagnosis](skills/folkex-blender-studio/references/coat-diagnosis.md) | Guide direction, modifier order, attachment and pigmentation |
+| [Surface continuity](skills/folkex-blender-studio/references/surface.md) | UV distortion, material channels and glTF references |
+| [Procedural sets](skills/folkex-blender-studio/references/procedural-sets.md) | Roofs, walls, ground cover and foliage masks |
+| [Physics](skills/folkex-blender-studio/references/physics.md) | Constraints, deforming surfaces, field response and cache evidence |
+| [Shot planning](skills/folkex-blender-studio/references/shot-planning.md) | Attention across cuts, camera movement, compositing and sound |
 | [Portrait environments](skills/folkex-blender-studio/references/environment.md) | Sight lines, clear approaches and readable architectural silhouettes |
 | [Character studies](skills/folkex-blender-studio/references/character.md) | Anatomy checks, expression clearance, root color and groom direction |
 | [Local lesson review](skills/folkex-blender-studio/references/study.md) | Archive matches, timestamped samples and project structure |

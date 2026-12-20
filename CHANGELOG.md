@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added study guides for facial and limb rigs, constraints, physical effects, shot direction, editing and sound. Linked all guides from the overview and made the default prompt a review.
 - Added reference checks for animal proportions, deformation, paint, exported materials, procedural architecture and vegetation.
 - Separated read-only lesson study from production. Added guidance on tracing coat problems, measuring planted contacts and reading quadruped acting.
 - Added a blocking check for missing linked libraries, data blocks and images. Require explicit user approval before substituting any missing resource.

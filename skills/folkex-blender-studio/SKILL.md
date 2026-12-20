@@ -5,6 +5,12 @@ description: Build and review original Blender characters, fur studies, hillside
 
 # Folkex Blender Studio
 
+## Required originals
+
+Before reproducing an existing scene, check its linked libraries, textures, required add-ons, versions and exercise archives. Run the [scene inspection](references/study.md) and read its dependency report. An unresolved dependency blocks the affected render and comparison. Alert the user immediately with the exact file names, asset identifiers and impact. Look for the originals locally and retrieve matching files from authorized sources. Request missing access or a purchase decision if needed.
+
+Never substitute, approximate, remove or disable a missing dependency without the user's explicit prior approval for the specific change. The original examples below are independent exercises. They must never be used as silent replacements. Relink verified originals in a separate copy, reopen it, and run the checks again before rendering.
+
 Identify the deliverable, the camera framing and the specific visual question. Choose one route below or combine them when evidence from a tutorial informs a new scene. Work in a new output folder. Keep the source files unchanged.
 
 Commands are relative to this skill folder and were exercised in Blender 5.3. Substitute the full Blender executable path if needed. The two generators have no external asset or Python package requirements.

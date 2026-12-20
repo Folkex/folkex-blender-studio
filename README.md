@@ -42,6 +42,8 @@ Open `build/garden/Meadow.blend` and `build/coat/Coat-Study.blend` in Blender. E
 
 ## Explore the workflows
 
+For a reference reproduction, missing assets block the comparison. The scene inspector writes the missing items to the local report and exits with an error. Recover the original dependencies before rendering. Obtain explicit approval for any substitution.
+
 | Guide | What you can verify |
 | --- | --- |
 | [Portrait environments](skills/folkex-blender-studio/references/environment.md) | Sight lines, clear approaches and readable architectural silhouettes |
@@ -54,6 +56,7 @@ The optional study tools use Python 3.11+, FFmpeg or imageio-ffmpeg for video, a
 
 ```sh
 python -m unittest discover -s tests -v
+blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python tests/check_dependencies.py
 blender --background --factory-startup --disable-autoexec --offline-mode build/garden/Meadow.blend --python-exit-code 1 --python tests/check_scene.py
 blender --background --factory-startup --disable-autoexec --offline-mode build/coat/Coat-Study.blend --python-exit-code 1 --python tests/check_scene.py
 ```

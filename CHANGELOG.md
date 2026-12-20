@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a blocking check for missing linked libraries, data blocks and images. Require explicit user approval before substituting any missing resource.
+- Documented how to verify painted scatter masks, asset variants and camera settings before comparing planted environments.
 - Established Folkex Blender Studio as a standalone skill with English documentation and a release checklist.
 - Added a procedural hillside cottage with a portrait camera, a planted garden and two staging marks.
 - Added a two-color coat study with a shared short pile and a separate directional layer.

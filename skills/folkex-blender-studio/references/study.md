@@ -26,4 +26,6 @@ The inspector reads matching loose Blender projects, verifies previously matched
 
 ## Transfer a technique
 
+If the request is to reproduce a supplied scene, preserve the original assets. A missing dependency is a blocker for that scene. The inspector records unresolved Blender libraries, missing linked data and file-backed images and returns a failing exit status. Inspect the console as well for incompatible versions, add-ons and caches. Successful inspection alone does not verify provenance or appearance. Compare publisher identifiers and versions, retain the original path structure and reopen a separate resolved copy. Get specific approval before any change in asset identity.
+
 Record the timestamp, direct observation, project evidence, working hypothesis and independent test. Separate guide counts from interpolated strand counts. For sets, check camera placement, material dependencies and silhouette clearance. Rebuild the principle on original geometry. Keep raw transcripts, screenshots, teaching scenes, extracted metadata and file paths out of a public skill.

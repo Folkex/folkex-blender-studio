@@ -66,6 +66,38 @@ def material_info(mat):
                        for l in tree.links])
 
 
+def dependency_audit(data):
+    """Record only local report details. Do not relink, modify or fetch anything."""
+    missing_libraries = []
+    for library in data.libraries:
+        missing_ids = [item.name for item in library.users_id if item.is_missing]
+        if library.is_missing or missing_ids:
+            missing_libraries.append({
+                "file": library.filepath,
+                "missing_library": bool(library.is_missing),
+                "missing_data": sorted(missing_ids),
+            })
+    missing_images = []
+    for image in data.images:
+        if image.source not in {"FILE", "TILED", "MOVIE", "SEQUENCE"} or image.packed_file:
+            continue
+        if not image.users:
+            continue
+        path = bpy.path.abspath(image.filepath, library=image.library)
+        paths = [path]
+        if image.source == "TILED" and "<UDIM>" in path:
+            paths = [path.replace("<UDIM>", str(tile.number)) for tile in image.tiles]
+        for candidate in paths:
+            if not candidate or candidate.startswith(("//", "\\\\")) or not Path(candidate).is_file():
+                missing_images.append({"image": image.name, "file": candidate})
+    return {
+        "blocked": bool(missing_libraries or missing_images),
+        "libraries": missing_libraries,
+        "images": missing_images,
+        "missing_data_count": sum(len(item["missing_data"]) for item in missing_libraries),
+    }
+
+
 def inspect(path):
     status = bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
     if "FINISHED" not in status:
@@ -73,6 +105,7 @@ def inspect(path):
     data = bpy.data
     fields = "name type count hair_length child_type child_percent rendered_child_count hair_step".split()
     return dict(file_version=list(data.version), reader=bpy.app.version_string,
+                dependencies=dependency_audit(data),
                 objects=dict(Counter(o.type for o in data.objects)),
                 modifiers=dict(Counter(m.type for o in data.objects for m in o.modifiers)),
                 actions=len(data.actions), texts=len(data.texts), images=len(data.images),
@@ -123,7 +156,14 @@ def main():
             if name in expected and expected[name] != record["sha256"]:
                 raise ValueError("File changed since the archive audit")
             record.update(inspect(path))
-            print("READ",path.name,record["objects"],flush=True)
+            deps = record["dependencies"]
+            if deps["blocked"]:
+                failed += 1
+                print("BLOCKED", path.name, f"libraries={len(deps['libraries'])}",
+                      f"linked_data={deps['missing_data_count']}", f"images={len(deps['images'])}",
+                      "Restore originals before rendering.", flush=True)
+            else:
+                print("READ",path.name,record["objects"],flush=True)
         except Exception as ex:
             record["error"] = str(ex)
             failed += 1

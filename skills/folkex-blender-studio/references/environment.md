@@ -8,6 +8,13 @@ For a hillside home, block out the façade and the roof volume separately. Check
 
 Vary planting in groups. Use a few large leaf masses in the distance, small contrasts at the edges and quiet grass around the standing area. Repeated elements should have a credible purpose. A chimney, a worn approach and a light near a handle communicate use at small sizes.
 
+## Preserve a planted reference
+
+1. Record the camera, crop, color transform, lighting and scene version. Keep the source framing for the first comparison. A portrait adaptation belongs in a separate file.
+2. Trace each scatter system to its emitter, painted weight group, library path, linked data names and active level of detail. Verify both the asset identifier and the variants. Two libraries can have the same filename and different contents. A working scatter add-on alone does not provide the plants.
+3. For a repair, compare the original and reopened copy. Check vertex order, per-vertex group weights, visibility, scale, density, random seeds and normals on sloping surfaces. Preserve shared masks. Changing one can move multiple plant species at once.
+4. After all dependencies are present, inspect equal-sized crops at the path edge, foreground, roofline and wall. Check blade size, exposed ground, overlapping leaves, shadow contact and the visibility of the route. Keep exposure and camera fixed. Separate differences in the raw render from any grading or retouching on the final reference.
+
 ## Cloverbank controls
 
 The included generator produces a fictional sod-roof cottage with an arched plank door and two round windows. The optional integer seed controls decorative variation. The default is 31. Use a separate output directory for each run. Use `--build-only` to save the scene without rendering.

@@ -25,6 +25,21 @@ For a closed ring of radius r with n equally spaced centers, the arc step is 2π
 
 Record viewport density, render density, representation, source collection and the point at which geometry becomes fixed. Check whether duplicated material or collection references still lead to the intended assets. A grass preset, addon installer and set of original plant meshes are three different dependencies.
 
+## Distinguish growth from surface detail
+
+Trace a modular tree from the smallest repeated twig to the collection used as the distribution surface. A weight on the twig can propagate through several levels of branch instances. Verify that the named group survives to the point where leaf positions are chosen. Read the leaf's surface alignment first and its twist about that direction second. Wrong roll can make a well-distributed canopy appear thin from one view.
+
+A moss system may have two separate point distributions. Read the first as a coverage mask. Follow surface direction, a controllable orientation vector and noise into the selection. A points-to-volume step followed by volume-to-mesh can turn the selected patches into a raised layer. The second distribution places the fine strands on this layer. Inspect the receiving surface of each distribution before changing a density control.
+
+| Observation | Check first | What would distinguish the cause |
+| --- | --- | --- |
+| Bare side faces on every rock | Direction mask and its coordinate space | Compare similarly oriented faces on differently rotated rocks. |
+| Moss bridges an air gap | Point radius, voxel size and extraction threshold | A connection in the base mesh persists even between the strands. |
+| A dense coat floats above the trunk | Distribution surface and any low-detail support copy | A mismatch in support geometry affects roots across the entire patch. |
+| The rock is duplicated under the moss | Group output and the caller's join | A generator may return growth alone while its wrapper already includes the original surface. |
+
+Check whether the support collection excludes expensive subdivision and whether viewport and render paths share the same sampling. Encapsulating growth separately permits one group to support a whole forest collection and a second call on an individual stone. Preserve the distinction between an observed graph structure and a recommendation for a new project.
+
 ## Separate visible depth cues
 
 Compare foreground overlap, middle-ground value contrast, distant haze and the light direction. For visible shafts, identify an illuminating source, a participating medium and whatever interrupts the light. Distinguish a textured light, a visible volume, a composited overlay and shafts painted into a backdrop. Mark any unresolved case until the source supports it.

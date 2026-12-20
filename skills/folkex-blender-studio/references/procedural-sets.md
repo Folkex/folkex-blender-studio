@@ -25,6 +25,14 @@ For a closed ring of radius r with n equally spaced centers, the arc step is 2π
 
 Record viewport density, render density, representation, source collection and the point at which geometry becomes fixed. Check whether duplicated material or collection references still lead to the intended assets. A grass preset, addon installer and set of original plant meshes are three different dependencies.
 
+## Reconcile the recording with the saved scene
+
+Capture the version printed in the panel separately from the Blender version. Record the emitter, system name, surface, weight group, species or asset ID, variation, level of detail and visibility flags. Look for renamed objects and changed assignments between the demonstration and the final file. Prefer an actual saved link for the final assignment. Keep the original recording observation alongside it.
+
+Treat a painted group as a pair of surface identity and group name. Identically named groups on the roof and on the wall hold independent weights. Two species can also intentionally share one group on the same ground. Record both relationships before diagnosing a distribution gap.
+
+When foliage looks too large after copying a generator, check the support transform, instance source scale and exposed scale input. If the sizes agree but coverage differs, follow the mask, density and viewport branch. In some groups the same two input labels occur in multiple interface panels. Identify sockets by their identifier and consuming node. The input name alone is ambiguous.
+
 ## Distinguish growth from surface detail
 
 Trace a modular tree from the smallest repeated twig to the collection used as the distribution surface. A weight on the twig can propagate through several levels of branch instances. Verify that the named group survives to the point where leaf positions are chosen. Read the leaf's surface alignment first and its twist about that direction second. Wrong roll can make a well-distributed canopy appear thin from one view.

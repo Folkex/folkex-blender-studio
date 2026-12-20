@@ -23,6 +23,16 @@ For a later in-place conversion, record the root transform for each contact. If 
 | Tail looks like a rod | Mark the reversal at the root, middle and tip. | The tip may continue in the old direction while the base reverses, briefly forming an S curve. |
 | Expression vanishes during motion | Separate gaze, lids, ear bases, jaw and cheek. | Fur or a turn can conceal the same cue that read in a close-up. |
 
+## Measure a reaction without copying the frame numbers
+
+Record the last neutral sample, first visible change, maximum change, last held sample and return to neutral. If a recording only shows the editor cursor and a graph, use the scene's frame numbers. A minute in the tutorial might cover a few frames of action. Mark an event as a range if a cut hides its exact timing.
+
+For example, a hypothetical blink begins at frame 30, reaches closure at 33, stays closed through 35 and reopens at 40. That gives 3 intervals closing, 2 holding and 5 opening. The elapsed duration is 10 intervals even though there are 11 frame labels. At 25 fps it is 0.4 seconds. The timing fractions are 0.30, 0.20 and 0.50. Keep the hold separate when comparing a tired blink with a quick flinch.
+
+For a moving tail, follow the base and tip through one reversal. Record the first frame each changes direction, their positions relative to the pelvis and the peak angle of each. Divide the delay by the length of one cycle for a phase measurement. Compare angular range independently. A tail can lag by the right amount but still swing too far. For a split tail, examine each tip in the same body space.
+
+If a pasted hold unexpectedly drifts, compare the channels included in the copy with the channels influencing the pose. Hidden curves, unselected controls and a moving parent can all affect the result. A repeated value at two keys does not guarantee constant interpolation between them. Read the handles and any modifiers as well.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

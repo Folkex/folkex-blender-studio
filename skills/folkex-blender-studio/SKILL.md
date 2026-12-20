@@ -1,9 +1,15 @@
 ---
 name: folkex-blender-studio
-description: Build and review original Blender characters, fur studies, hillside cottages, gardens and portrait environments for games. Use to stage a companion on a mobile home screen, generate an editable scene or material test, or learn a technique from local videos, compressed exercise packs and matching .blend projects.
+description: Study Blender lessons, compressed exercises and scene dependencies. Analyze animal anatomy, fur, quadruped animation, environment design and portrait staging. Use to audit references, diagnose a character or scene, or build original editable Blender studies when requested.
 ---
 
 # Folkex Blender Studio
+
+## Choose the scope
+
+For a study-only request, read [Local study workflow](references/study.md) first. Limit the work to observation, read-only inspection, reference checks, requested downloads and documentation. Keep the archive and original files unchanged. Do not run the generators, render, simulate, install add-ons, change a scene or create exercises. Set aside unavailable or paid dependencies and continue the lesson. Report observations, uncertainty and remaining gaps. The creation commands and production checks below apply only to requested practical work.
+
+For a critique, separate what is visible, what the editable file proves and what would need a test. Follow the relevant guides without generating an unsolicited example.
 
 ## Required originals
 
@@ -26,6 +32,8 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 Use a new output path for each variation. Keep the camera fixed while comparing foliage seeds. For delivery use 810 pixels and 30 samples. Inspect the entry, approach lane and readable edges. Use the empty markers to test a subject at two distances. Supply the scene and render together. Distinguish the background study from a deployed game screen.
 
 ## Character and coat
+
+For fur problems, read [Coat diagnosis](references/coat-diagnosis.md). For weight shifts, foot sliding, expression timing, looping or tail motion, read [Quadruped movement](references/movement.md).
 
 Read [Character studies](references/character.md) for form, eyes, masking and groom tests. Start with proportion and expression. Use the original sample to test how fur affects pigment boundaries.
 

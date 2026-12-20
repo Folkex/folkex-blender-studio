@@ -1,0 +1,41 @@
+---
+name: folkex-blender-studio
+description: Build and review original Blender characters, fur studies, hillside cottages, gardens and portrait environments for games. Use to stage a companion on a mobile home screen, generate an editable scene or material test, or learn a technique from local videos, compressed exercise packs and matching .blend projects.
+---
+
+# Folkex Blender Studio
+
+Identify the deliverable, the camera framing and the specific visual question. Choose one route below or combine them when evidence from a tutorial informs a new scene. Work in a new output folder. Keep the source files unchanged.
+
+Commands are relative to this skill folder and were exercised in Blender 5.3. Substitute the full Blender executable path if needed. The two generators have no external asset or Python package requirements.
+
+## Environment and architecture
+
+Read [Portrait environments](references/environment.md) when building a home screen, landscape or cottage. For a first review, generate the editable Cloverbank set and its portrait render.
+
+```sh
+blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python scripts/meadow.py -- "output/garden" --width 405 --samples 8
+```
+
+Use a new output path for each variation. Keep the camera fixed while comparing foliage seeds. For delivery use 810 pixels and 30 samples. Inspect the entry, approach lane and readable edges. Use the empty markers to test a subject at two distances. Supply the scene and render together. Distinguish the background study from a deployed game screen.
+
+## Character and coat
+
+Read [Character studies](references/character.md) for form, eyes, masking and groom tests. Start with proportion and expression. Use the original sample to test how fur affects pigment boundaries.
+
+```sh
+blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python scripts/coat_test.py -- "output/coat"
+```
+
+Review the bare surface, short pile and two-layer groom under the same light. State what survives at the requested display size. Check eyelid closure and movement separately on an authorized rig. Avoid assuming an offline render will survive a game export unchanged.
+
+## Study local lessons
+
+Read [Local study workflow](references/study.md) when videos, archives or exercise scenes are supplied. Reconcile compressed members first. Pair sampled timestamps with observable scene changes. Distinguish indexing, visual sampling, audio sampling, scene inspection and continuous viewing. Keep private footage, recordings, paths and third-party project data local.
+
+## Delivery checks
+
+- Reopen generated files with automatic execution off. Verify the active camera, materials and dependencies. Inspect a rendered frame.
+- Report the visible change, any unresolved limitations and the next useful test. State exactly which outputs were generated or modified.
+- Keep teaching assets, personal paths and credentials out of publishable artifacts. Use newly authored examples and check image metadata before sharing.
+- For a real product, respect the project's locale, asset and versioning conventions. Test performance and controls on the target device before making runtime claims.

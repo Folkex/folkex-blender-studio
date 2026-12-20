@@ -1,0 +1,4 @@
+interface:
+  display_name: "Folkex Blender Studio"
+  short_description: "Study characters and build original Blender scenes"
+  default_prompt: "Use $folkex-blender-studio to build an editable portrait garden around a hillside cottage with room for a character."

@@ -39,7 +39,7 @@ Use a new output path for each variation. Keep the camera fixed while comparing 
 
 ## Character and coat
 
-For proportions, eye closure, muzzle construction and topology, read [Anatomy](references/anatomy.md). For fur problems, read [Coat diagnosis](references/coat-diagnosis.md). For weight shifts, foot sliding, expression timing, looping or tail motion, read [Quadruped movement](references/movement.md).
+For brush selection, masks, sculpt isolation, retopology and fitting a mesh to a reference, read [Sculpting and surface fitting](references/sculpting.md). For proportions, eye closure, muzzle construction and topology, read [Anatomy](references/anatomy.md). For fur problems, read [Coat diagnosis](references/coat-diagnosis.md). For weight shifts, foot sliding, expression timing, looping or tail motion, read [Quadruped movement](references/movement.md).
 
 Read [Character studies](references/character.md) for form, eyes, masking and groom tests. Start with proportion and expression. Use the original sample to test how fur affects pigment boundaries.
 
@@ -51,7 +51,7 @@ Review the bare surface, short pile and two-layer groom under the same light. St
 
 ## Study local lessons
 
-Read [Local study workflow](references/study.md) when videos, archives or exercise scenes are supplied. Reconcile compressed members first. Pair sampled timestamps with observable scene changes. Distinguish indexing, visual sampling, audio sampling, scene inspection and continuous viewing. Keep private footage, recordings, paths and third-party project data local.
+Read [Local study workflow](references/study.md) when videos, archives or exercise scenes are supplied. Reconcile compressed members first. For a second-by-second request, follow the sequential review protocol in that guide. Do not credit sampling, extraction or elapsed time as completed study. For a survey, pair sampled timestamps with observable scene changes. Distinguish indexing, visual sampling, audio sampling, scene inspection and continuous viewing. Keep private footage, recordings, paths and third-party project data local.
 
 ## Delivery checks
 

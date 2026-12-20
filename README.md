@@ -47,6 +47,7 @@ For a reference reproduction, missing assets block the comparison. The scene ins
 
 | Guide | What you can verify |
 | --- | --- |
+| [Sculpting and surface fitting](skills/folkex-blender-studio/references/sculpting.md) | Brush footprints, protected regions, projection and uneven topology |
 | [Anatomy](skills/folkex-blender-studio/references/anatomy.md) | Skull landmarks, eye closure, silhouette and bending regions |
 | [Rigging](skills/folkex-blender-studio/references/rigging.md) | Control mappings, local axes, facial actions and skinning |
 | [Quadruped movement](skills/folkex-blender-studio/references/movement.md) | Support, toe roll, root travel and action timing |

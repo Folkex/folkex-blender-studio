@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Defined how to document sequential audiovisual review and resume at the first unreviewed second. Added a guide to brush profiles, protected regions, retopology projection and relaxation.
 - Added frame-interval measurements for asymmetric reactions, motion lag and hidden channels. Added a way to reconcile recorded emitter names with saved vegetation links and repeated density sockets.
 - Expanded the study checklist for embedded notes, file-specific provenance and long gaps in narration. Documented how to separate the support, raised growth and strands in procedural vegetation.
 - Added study guides for facial and limb rigs, constraints, physical effects, shot direction, editing and sound. Linked all guides from the overview and made the default prompt a review.

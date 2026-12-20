@@ -13,6 +13,17 @@ Use for a creature that looks unbalanced, rigid or disconnected from its intende
 
 Normalize measurements within a single view using a repeatable landmark distance. Record where a lens, head turn or bent leg makes that measure unreliable. Compare differences between references before adopting a ratio. A stylized head may be larger than the observed one while its lids still follow a spherical eye and its jaw still pivots behind the mouth.
 
+### Check the image first
+
+Read the display aspect ratio of each recording. A fixed widescreen sheet can flatten one skull and leave another unchanged. Compare a still with its original before measuring. A clipped label stays uncertain even after enlargement. Note which names come from narration. Keep screen left and the subject's left explicit.
+
+### Reconstruct the head from more than one direction
+
+1. Mark the paired brow turns. Use the near brow to compare the forehead slope, socket and nose bridge in profile. Use the pair in front view to check spacing. The brow marker locates a plane change. It does not give eyeball radius or a control pivot.
+2. Trace the outer orbital rim back toward the cheek arch. Check the widest part of the head in front or top view. A profile marker can suggest where along the skull to look. Only another view can establish transverse width. A broader muzzle and a broader region behind the sockets have different effects on the three-quarter view.
+3. Look between the ear roots for the change of direction from skull to neck. If an ear, ruff or camera angle hides it, mark that interval as uncertain. Extending the skull to the visible tip of a ruff can make a head look detached when it turns.
+4. Track the underside and rear corner of the lower jaw separately from the fleshy cheek. A diagram separating the upper and lower portions vertically is useful for identifying parts. Look for actual rotation, tooth clearance and lip behavior in a different source before interpreting a smile.
+
 ## Separate volumes and surface
 
 Read the rib cage and pelvis as separate masses. Find the shoulder blade under the coat and follow it down to the forepaw. On a digitigrade hind leg, identify the knee and elevated hock separately. Mark the part of the paw that bears weight and the medial digits that do not normally contact the floor.
@@ -20,6 +31,22 @@ Read the rib cage and pelvis as separate masses. Find the shoulder blade under t
 On the face, distinguish the skull, muzzle, lower jaw, cheek pad and coat envelope. Trace how three planes meet at the nose. Use the top view to resolve width and profile to resolve projection. Check nostril rim thickness and the opening behind it. Keep the ear root broad enough to rotate with a visible change in silhouette.
 
 A soft design often depends on a few stable features. Keep the upper lid contour and mouth corner clear, reserve enough space around the pupil for a glance, and protect the opening between the jaw and chest. Decide which proportions should remain recognizable when coat colors and accessory genes change.
+
+### Diagnose a canid outline
+
+Draw two sets of marks mentally when studying a side view. One describes where the silhouette changes direction. The other locates the joints that move it. A single point may be useful for only one of these questions.
+
+| Region | Contour cue | Evidence needed before locating a pivot |
+| --- | --- | --- |
+| Forequarter | Highest visible scapular edge, forward shoulder mass, rear point of the elbow | Follow the blade to the humerus and the humerus to the paired forearm bones. The olecranon projects behind the elbow center. |
+| Back and tail | End of the rib cage, loin, pelvic rise, tail emergence | Locate the sacral region at the pelvis even if a color chart skips it. Compare the curved centerline and endpoint span of the tail separately. |
+| Upper hind limb | Pelvic crest, rear contour of the thigh, two possible changes of direction around a bent stifle | Locate the hip socket and femur independently. Inspect the actual knee between the thigh and shin. A pair of visible turns in the skin does not imply a pair of knee joints. |
+| Lower hind limb | Rear heel projection and descent toward the paw | Separate the raised point of the hock from the tarsal articulation and the digits on the ground. Check the bend from another view. |
+| Paw | Arc across the toe joints, with the middle pair leading in some views | Check the loaded pads and the toe bases during contact. One oblique inset cannot establish relative height, contact or roll timing. |
+
+Use the [University of Minnesota skeleton diagram](https://vanat.ahc.umn.edu/TFFlectPDFs/LectMusculoSkeletal%20Devel.pdf#page=21) and [Cornell's canine outline](https://chautauqua.cce.cornell.edu/resources/2024-2025-dog-show-book#page=15) to cross-check simplified teaching diagrams. For a dog, the final pair of ribs usually floats. A schematic connection from ribs to sternum can hide this exception. See [Thoracic wall and sternum](https://www.ivis.org/library/mechanisms-of-disease-small-animal-surgery-3rd-ed/thoracic-wall-and-sternum). Distinguish a tendon transmitting muscle force to bone from a ligament connecting bones at a joint. See the [MSD Veterinary Manual](https://www.msdvetmanual.com/dog-owners/bone-joint-and-muscle-disorders-of-dogs/components-of-the-musculoskeletal-system-in-dogs).
+
+For a supplied skeleton file, inspect mesh, armature, action and material counts separately. One detailed mesh may be an excellent shape reference. The color divisions of a teaching slide alone cannot establish separate objects, a deforming rig or any animation in the supplied file.
 
 ## Design for deformation
 

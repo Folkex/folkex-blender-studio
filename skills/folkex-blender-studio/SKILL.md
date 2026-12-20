@@ -23,6 +23,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Environment and architecture
 
+Use [Procedural sets](references/procedural-sets.md) for roof and masonry generators, ground cover, ivy, trees and light shafts. For UVs, painted markings, materials, stylized props or differences between a scene and its glTF, read [Surface and asset continuity](references/surface.md).
+
 Read [Portrait environments](references/environment.md) when building a home screen, landscape or cottage. For a first review, generate the editable Cloverbank set and its portrait render.
 
 ```sh
@@ -33,7 +35,7 @@ Use a new output path for each variation. Keep the camera fixed while comparing 
 
 ## Character and coat
 
-For fur problems, read [Coat diagnosis](references/coat-diagnosis.md). For weight shifts, foot sliding, expression timing, looping or tail motion, read [Quadruped movement](references/movement.md).
+For proportions, eye closure, muzzle construction and topology, read [Anatomy](references/anatomy.md). For fur problems, read [Coat diagnosis](references/coat-diagnosis.md). For weight shifts, foot sliding, expression timing, looping or tail motion, read [Quadruped movement](references/movement.md).
 
 Read [Character studies](references/character.md) for form, eyes, masking and groom tests. Start with proportion and expression. Use the original sample to test how fur affects pigment boundaries.
 

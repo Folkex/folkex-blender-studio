@@ -186,6 +186,18 @@ One workflow keeps extra copies for later rounds of fitting. Trace the following
 
 Treat this as one artist's method of updating the base positions. A recorded sequence gives no universal interval for applying modifiers. If only a few cells collapse during relaxation, also check for [holes in the flank](edge-flow.md#when-a-small-part-of-the-flank-caves-in).
 
+### When one point on the thigh resists relaxation
+
+Locate the sharp turn beside the tail, then follow the same two rows through the stroke. A useful comparison is how far the corner moves relative to its immediate neighbors. Keep the rear of the thigh separate from the crease at the front. The same symptom can appear at both sites.
+
+| Proposed cause | What would distinguish it? | Evidence from a recorded repair |
+| --- | --- | --- |
+| An unintended connection | Isolate the mesh and follow the suspect spans to both ends. Check whether each has adjacent faces. | Two long spans disappear after Delete → Edges. On returning to the sculpt, the next stroke still leaves a sharp corner. |
+| An irregular face | Follow its corners through deletion and reconstruction. Check what the artist undoes. | An initial edge deletion is undone. The next menu ends on Faces. Vertex selection and F follow. The next stroke still leaves the problem. |
+| A large displacement between the cage and the projected result | Compare the same turn before Apply, after Apply with the next copy disabled, and after the next copy becomes visible. | The rows redistribute during a stroke while the next wrap is still disabled. More strokes follow with the next wrap enabled. The instructor also reports improvement after a similar sequence at the front. |
+
+Keep the operations in screen order, even if the explanation arrives later. In this example the recorded sequence supports checking projection when local repairs leave the symptom unchanged. The artist changed the mesh, repeated the strokes and refreshed the projection before the final view. The footage does not isolate a single cause or demonstrate the result during a stride.
+
 ### When smoothing exposes a split
 
 For an unobstructed view of the new rows over a solid reference, check the working object's [Viewport Display](https://docs.blender.org/manual/en/3.6/scene_layout/object/properties/display.html). **Display As → Wire** can leave the reference solid. The separate **Wireframe** checkbox overlays edges on the object's solid display. Confirm the active object and mode again when the cursor leaves Properties.

@@ -112,6 +112,12 @@ Before blaming a pole or a brush, look for an unfilled cell beneath the stroke. 
 
 Check each fill separately. Follow the selected boundary, the appearance of a face, the renewed selection and the next stroke across the same landmark. Preserve intentional openings at unfinished limb ends. A better-looking stroke supports a local repair. It leaves the [full boundary check](#interpret-a-non-manifold-selection) and motion test open.
 
+### Does the rim continue around the thigh?
+
+Trace the last complete row from the back of the thigh toward the sloping grid on the inside. A short quad can look detached where the reference surface hides the next edge. After the corner is joined, follow the selection around the opening in three views. Start between the legs, turn to the side and check from behind. Use the same crease to tell the two thighs apart.
+
+Look for a return to the start around **one** limb. A highlight that continues onto the belly or crosses between the legs deserves a closer look at the most recent join. A rim can form a closed loop while the leg below is still open. Check for remaining gaps one row above it separately. Compare the spacing at the hip after each later cut. A transverse row can subdivide a wide span beside the turn, while a longitudinal row changes the spacing across the back.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

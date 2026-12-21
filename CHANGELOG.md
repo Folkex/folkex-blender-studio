@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a comparison of three attempted repairs for a stubborn point on the thigh and a check for a continuous rim around one limb.
 - Added checks for a rerouted abdominal junction, missed faces under a smoothing stroke and the order warning when applying Shrinkwrap below Mirror. Explained how to identify a spare projection becoming active.
 - Added a four-view check of hind leg topology, including mismatched borders, abandoned connections at the groin and extra rows arriving from the abdomen.
 - Added a torso fitting guide for projection folds, Shrinkwrap display settings, mirrored cut counts and a chest seam that opens during relaxation.

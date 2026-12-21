@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a check for deliberately softened eyelid details and a way to distinguish the retained lid margin from temporary brush marks on the cheek.
 - Added a projected mouth corner comparison, checks for temporary cheek marks and a way to verify voxel spacing across successive passes on an isolated head.
 - Added a guide to two-layer eyes, socket spacing, mirror placement and eyelid contact. Documented how to distinguish overlapping ear rims and track a duplicated head through a change in voxel spacing.
 - Added checks for a dewclaw sculpted into the foreleg, opposing front and rear contact errors, and the effect of brush radius on topology masking near a toe bridge.

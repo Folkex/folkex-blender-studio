@@ -44,3 +44,11 @@ Trace a correction through three states. After Grab on the head the opening may 
 For a symmetric pair with centers 36 mm from the facial plane, moving the source 2 mm inward should reduce the full separation from 72 mm to 68 mm. The visible gap between lids can change by a different amount. If the head turned or the view zoomed, compare distances normalized to the same stable landmarks. Avoid using ear tips that moved in the same pass.
 
 Report globe spacing, lid contact and gaze separately. Check blink closure and clearance through eye turns only when motion evidence exists. See [rigging](rigging.md) and [facial landmarks](anatomy.md).
+
+## Decide whether an upper lid crease belongs in the current pass
+
+Follow two arcs independently. The lid margin meets the globe and bounds the visible opening. A second crease lies above the margin, separated by a narrow strip of skin. A dark, angular line made with Draw Sharp can briefly dominate the expression.
+
+Compare the last view before that line, the most pronounced stroke and the first clear view after smoothing. If the crease survives an undo but fades during Shift strokes while the lid margin remains, record a deliberate reduction of detail. A frame captured at maximum contrast would give the opposite impression.
+
+Check the result from farther away. Can the two corners and the upper arc still be located without the extra line? If the lower rim dissolves into the cheek, inspect the plane directly below the opening. Several parallel ridges from Clay Strips can soften into one supporting surface. A fan of lines drawn over a reference can describe changes of direction across that surface. It need not become a row of grooves. Defer crease depth until the opening, brow and cheek read together.

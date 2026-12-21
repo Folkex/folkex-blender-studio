@@ -2,6 +2,11 @@
 
 ## Unreleased · Private preview
 
+- Added a paw workflow for the channel around the main pad, its rear notch, unequal ankle loops and the risk of collapsing faces during Auto Merge.
+- Added checks for toe clearance, web attachment and a root loop that escapes into the sole. Revisited adjacent five-edge junctions at the neck bend before hiding the sculpt.
+- Documented how pivot choice affects pad height, how to correct thick pad walls and how to check a nail recess independently of the sole.
+- Added checks for fitting a copied paw to the wrist, tracing a shading defect to an internal face and choosing the grid for a raised carpal pad.
+
 - Added crown and ear checks for unequal boundaries, a lost root fold and a shallow recess. Explained how to compare Grid Fill orientation and mesh totals before testing ear motion.
 
 - Added a snarl layout review for the cheek and nasal bridge. It checks the guide against real edges and separates lip contact, mouth lining and eyelid motion.

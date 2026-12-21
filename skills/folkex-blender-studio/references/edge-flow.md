@@ -320,6 +320,56 @@ Build one small patch over a toe. Check its tip direction in plan and the drop t
 
 For a later closure check, isolate the new mesh. Follow each web from the dorsal side to the sole, check for coincident loose boundaries and compare pad contact from below. A mirrored preview can show two complete-looking feet while the active mesh still has open tips. Test the front and rear contact poses independently when animation is available.
 
+### Build the sole around the channels
+
+Start with the groove between the large pad and the four smaller ones. Look from below to find its bends, then from the side to judge its depth. Grow a narrow strip along the groove. Line up the cross rows with the divisions on top of the toes. A three-vertex open end makes two quads per extrusion. Four uninterrupted steps add 12 vertices, 20 edges and 8 faces.
+
+Follow the boundary around the main pad. Where the back splits into two lobes, extend a short section into the notch before shrinking the next full ring. A uniform scale alone can bridge the notch. Check for doubled points on both shoulders of the indentation. A selection of 31 vertices and 30 edges is an open run even if its ends seem to touch.
+
+Trace a single closed boundary again after repairs. In one example the corrected rim had 24 vertices and 24 edges. One inward extrusion added 24 vertices, 48 edges and 24 faces. Fit the rim in profile before filling the contact surface. After relaxing the center, inspect the groove and the rear notch again. Leave the small pads for later if the sculpt blends them into the toes.
+
+### Check the leg join and the pad root separately
+
+Compare the two full loops across the ankle gap. Mark a reference pair at the back, both sides and each digit before counting the intervals between them. With 20 below and 24 above, find where four lower intervals are missing. Follow each proposed cut before accepting it. Recount both loops before filling the gap. An F command between two vertices can add just one edge.
+
+Intermediate rings subdivide the new connection along the leg. They serve a different purpose from matching the circumference. For three cuts around 24 quads expect 72 new vertices, 144 edges and 72 additional faces. The two bands between cuts contain 48 faces. Check that the toe rows line up before smoothing the ankle.
+
+If the pad root still shows doubled edges, inspect one pair on a saved copy in Edit Mode. Record counts, enable **Auto Merge**, move a selected point onto its intended stationary partner and confirm the move. Check the threshold against the narrowest gap that must stay open. Enabling the toggle alone can leave old overlaps untouched. If the face count drops, inspect the affected strip from below and in wireframe. Verify that only collapsed faces disappeared and that neighboring toes remain separate. Restore the previous toggle state before editing close parallel surfaces.
+
+### Shape the webs without welding the toes
+
+Where the sculpt blends adjacent digits, keep it available for visual checks. Work directly on a separate cage with snapping and projection off for the affected region. Inspect any remaining live modifiers. Hiding the sculpt alone does not establish that the cage is free to move.
+
+1. Select one open run per gap. Three independent paths of eight edges each give 27 vertices and 24 edges. A simultaneous extrusion without merges adds 27 vertices, 51 edges and 24 quads. Check from below for a strip accidentally spanning two gaps.
+2. Turn off Auto Merge before moving the opposing walls close together. For a simultaneous width change try **Individual Origins** on disconnected selections. Verify that the center of each gap stays put. If all three move as a group, check for a connecting selection and work on one at a time.
+3. Distinguish touching surfaces from a shared vertex in Edit Mode. On separate walls with consistent outward normals and fixed topology, a small inverted **Inflate** stroke can increase clearance. Ordinary Inflate can narrow it. Check from below and stop before the surfaces cross. If the walls share an unintended edge, repair that connection in Edit Mode before sculpting.
+4. Pick the deepest point in each web and its intended partner on the sole. Use **Connected Only** proportional editing with a small radius to approach the join. Watch the nearest toe as the influence grows. For **Merge → At Last**, select the point whose position should survive last. Check the shape and the connectivity after each pair.
+
+**Can the first ring travel around just one digit?** Start a loop selection at the root and follow the highlight all the way underneath. If it runs sideways along the channel to the other toes, a misplaced join has redirected the row. Reopen the smallest affected patch on a copy, preserve the groove and turn the row back around the digit. Repeat the selection from the same edge. A closed path across several digits can have equal vertex and edge counts and still be the wrong path.
+
+### Set the height of the toe pads
+
+Fill the underside of each digit first. Select the filled regions from below, leaving the channels free. Four highlighted regions can contain many faces. In one example they total 36 quads and 98 distinct edges. Counting the sides of the quads gives 144 edge uses. The perimeter is `2 × 98 − 144 = 52` edges when each edge belongs to one or two selected faces.
+
+1. In side orthographic view, compare the bottom of each toe with the intended floor and the main pad. If Z is up, **S Z 0** in Global orientation flattens the selection through its pivot. Individual Origins can leave each disconnected patch at its own height. Use a shared pivot for a shared plane. Check proportional editing before scaling.
+2. From below use **Inset Faces** with **Individual** off. Check for one continuous margin per digit and no crossing at the narrow ends. Return to profile and extrude the inner regions toward the floor. With clean borders, the example gains 52 faces from the inset and another 52 from the extrusion. A different count calls for another look at the selection and inset result.
+3. If reaching the floor produces tall vertical walls, undo just the extrusion. Move the existing pad bases closer to the floor, then extrude a shorter distance. Inspect a low front view before adding a supporting ring around each pad. Slide the rings to round the sides, preserving the groove at each root.
+4. Relax the outline and check the spacing of the four cushions from below. Compare the contact patches in a planted pose when available. A level modeling view cannot prove foot contact during a stride.
+
+Keep the nail bed on the front of the toe distinct from the pad underneath. Check the direction of each toe from above before narrowing the nail region. Inspect a low profile for a rim that reaches the floor or cuts into a pad. An inset with a recessed center establishes a socket. Track any projecting nail as a separate modeling step.
+
+### Fit a copied hind paw to the foreleg
+
+Reuse a paw only if the two sculpts share the digit arrangement and pad layout. In Edit Mode check the selected border from below as well as in profile. Duplicate with **Shift D** and move along the animal's length. The increase in total vertices, edges and faces should match the original selection. Keep the copy detached while fitting the wrist axis in front view, toe height in profile and pad spread from below.
+
+1. Count both open rims and follow each candidate row to its end. A 22-edge wrist and a 26-edge foot differ by four intervals. In one repair, dissolving two long runs on the foot removed 62 vertices and 60 faces. Preview the entire selection, including any rows reaching the torso or toe pads. Choose a route away from those landmarks. Recount the two borders and align the rear and side landmarks before joining.
+2. Check the seam in wireframe, flat shading and smooth shading. If a cluster of faces still shades oddly after **Recalculate Outside**, check face orientation and look inside with **Frame Selected**. On a copy, hide the suspect face and verify that the outer wall remains intact. One internal quad can affect several visible faces. In one repair deleting it removed one face and one edge while preserving every vertex. Inspect for new open edges and edges shared by more than two faces.
+3. Snap only the wrist strip that matches the sculpt. Limit proportional influence and check nearby vertices after moving. Where the sculpt merges the toes, shape their walls by hand. Check the original hind paw again after fitting the front pair.
+
+**Separate the dewclaw from the carpal pad.** Where the anatomy calls for a side claw, taper its own projection above the four nail beds. Add rings only where the taper needs control. Check its clearance from the wrist in profile.
+
+For the raised pad behind the wrist, compare **Grid Fill** layouts before insetting. On an 18-edge rim, Span 5 gives a 5 × 4 grid of 20 faces. Span 6 gives a 6 × 3 grid of 18 faces with the same boundary. Choose the layout that follows the pad, then inset the patch as a region. Disable snapping before scaling the inset so it can leave the sculpt. Recess the base slightly, draw the pad out, shape the end and add support around the transition. Check the silhouette from the side and both soles from below. Verify clearance during wrist flexion when a rig is available.
+
 ## Project a neck across separate sculpts
 
 When a low-resolution cage crosses a head and torso sculpt, identify the object used by the active Shrinkwrap modifier. If a single projection surface is needed, keep the original parts intact and join working duplicates in Object Mode with the intended target active. Keep the editable cage separate. Confirm the target field after the join and check the display state of any earlier Shrinkwrap modifiers.
@@ -331,6 +381,14 @@ Compare the back of the neck, the area below each ear and the throat independent
 ## Match the crown to the neck and map the ear
 
 Mark the midline, both ear roots and the turn into the throat. Count the intervals between landmarks on each side of the gap. A bridge at the midline can leave the sides unmatched. When the forehead has extra rows, try turning one toward the center at a three-edge junction. Recount the incident edges after filling. If the rows crowd the ear base, dissolve only the redundant strips on a copy. Follow the remaining edges across the join and compare the crown silhouette from above and in profile.
+
+### Recheck the crown before hiding the sculpt
+
+Identify the intended neck bend in profile, then inspect it from above. If two five-edge junctions are adjacent at the bend, compare a version that moves one toward the quieter region between the ears. Protect the ear roots and the midline. Dissolve only the short runs that force the two turns together. Mark the unmatched row ends and subdivide the receiving edges to give each end a landing point.
+
+For example, five cuts on three edges insert 15 vertices. Each original edge now spans six intervals. Inspect the faces at both ends of the subdivision. Where necessary, connect the new points across adjacent faces and finish the turn with a three-edge and a five-edge junction. Count valence on the final cage and check for any remaining large faces before relaxing it.
+
+Compare the original and revised layouts under the same head turn and nod when poses exist. Look for a ridge down the center or a dent behind one ear. A static review can establish that the route changed. It leaves the effect on motion open.
 
 ### Preserve the fold at the ear root
 

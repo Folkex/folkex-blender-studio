@@ -50,6 +50,22 @@ Use this check when the upper leg looks glued to the torso in profile or the che
 
 In recorded Blender 3.6 footage, check **Preferences → Navigation → Orbit Method** when a view suddenly starts rolling freely. Compare the selected method and its sensitivity before and after the switch. A pointer resting on Trackball may still leave Turntable selected. A change in the view gizmo alone cannot establish an object rotation. Saving navigation settings is separate from saving the model. Study the recorded state without changing the viewer's preferences.
 
+## Inspect the inside of a foreleg
+
+**When the chest looks cut open**, follow the view from below to the front. Find the lower edge of the torso against the space between the legs. Then trace the arch formed by the two inner folds. Look for a strip of continuous chest surface between the arch and the lower edge. A dark seam higher up can look like the start of the gap. During an orbit, track the far paw or tail through the actual opening. Leave mesh connectivity undecided until you can inspect the geometry.
+
+For a dog, distinguish the descending and transverse parts of the superficial pectoral from the deep pectoral. The [University of Minnesota thorax guide](https://vanat.ahc.umn.edu/carnLabs/Lab01/Lab01.html) gives the names. Its [comparison of cats and dogs](https://vanat.ahc.umn.edu/carnLabs/Lab01/Img1-8.html) places the superficial pectoral farther down the arm in the cat. Use the species and pose to judge where a fold might end. Check the unmarked coat for how much of that turn is actually visible.
+
+**When the forearm looks twisted**, find the elbow, wrist and paw that belong together. In a tight turn a raised paw can cross the supporting leg. Start from the toes in contact with the ground. Trace both sides of that limb up to the elbow before following any internal stripe. A diagonal band on a loaded forearm can suggest where a plane turns inward. Check which end broadens, where the band fades and whether the same turn survives in a standing view. A line drawn over the photo is a hypothesis. Compare it with the unmarked reference after the annotation window closes.
+
+Keep rotation limits open. The [forearm guide](https://vanat.ahc.umn.edu/carnLabs/Lab04/Lab04.html) distinguishes pronators from the supinator. A static photo cannot identify each of these muscles through fur or establish how far a paw turns. For motion, request or locate a sequence showing elbow, wrist and paw together through contact and lift.
+
+**When two grooves appear after one pass**, compare the surface before the stroke, immediately afterward and after smoothing. With a fixed view and lighting, check a short line across both grooves, clear of the cursor. Does the bright strip between two dark bands disappear while the first rim remains? If so, record a temporary second band. This check measures image contrast. A second angle is still needed to assess relief.
+
+**When a close-up reads well but the body looks flat**, pull back until the nose, tail and four feet fit. Compare how the neck meets the shoulder and how far the upper arm stands clear of the chest in profile and from the front. If captions disagree about a muscle, describe the visible surface by its endpoints and leave the name open.
+
+Watch for a broad Grab correction to the outline or a Draw or Clay Strips pass to build volume. Once the planes read, a short Draw Sharp stroke can emphasize a local turn. Check the result after smoothing at the original viewing distance. If the only visible change is a dark line, reassess the larger volumes.
+
 ## Compare two attempts at a whole-body remesh
 
 Follow the working copy in the Outliner. An overlapping duplicate may look identical until its collection is excluded. Identify which object stays active. A single object can contain many islands. Check the neck, tail root, toes and gaps between limbs after each attempt. A shared outline or a single Outliner row cannot establish connectivity.

@@ -49,6 +49,14 @@ On a separate guide, trace how a specific posture and surface would meet. A paw 
 
 Use a distinct guide symbol for repeated contact and occasional transfer. Vary density inside plausible contact areas. Keep unsupported stories tentative. Hide this guide and check that the coat still identifies the individual. A temporary stain belongs to the animal's current state and should be removable without editing its permanent markings.
 
+### Reconcile markings across views
+
+Give each angle its own layer group with the photo, a key, a placement guide and separate color samples. Toggle each group by itself to catch a misplaced paste. Use a contrasting leader to indicate the sampled area when the swatch disappears against the fur. Keep the leader clear of the pixels being sampled.
+
+At an overlap, first identify where each visible limb joins the torso. Follow one marking around a joint from the outside toward the inside. Describe which patch passes in front and where the far one reappears. Check a frontal chest patch against a side view before merging two similar tones. Match anatomical landmarks across poses and leave hidden surfaces open.
+
+Check two directions independently. A pale inner stripe can change value down the leg while the warm outer thigh loses saturation toward its rear edge. Draw the two arrows on their respective patches. Verify the ordering in each view with the guides hidden. Reflected light from snow or a different individual can reverse the ranking. Record any unresolved conflict before carrying a gradient into the design.
+
 ## Make a measurement auditable
 
 1. Verify the display aspect ratio. Use a single undistorted image and label the near and far limbs. Note the image width and height, zoom state, crop and orientation.

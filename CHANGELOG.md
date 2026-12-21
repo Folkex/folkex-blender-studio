@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a multi-view coat check for limb overlaps, hidden joins and independent color changes along and across a leg.
+
 - Added a two-scale coat edge check, guidance for comparing saturation across patches and a separate contact guide for temporary surface marks.
 
 - Added sampling checks for value and saturation changes inside a single coat marking.

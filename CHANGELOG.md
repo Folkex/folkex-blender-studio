@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a UV input test for procedural checkers, preview restoration and checks for flipped or collapsed islands.
+
 - Added ear seam closure and synchronized UV selection checks.
 
 - Added a labeled grid workflow for checking UV coverage, distortion, seam continuity, texel density and overlap before painting.

@@ -29,6 +29,12 @@ Follow the attachment behind the ear. Where a loop stops at a pole, add shorter 
 
 With UV Sync Selection off, select the intended mesh faces to display their UVs. With sync on, a single mesh vertex can select UVs on both sides of a split. If moving an ear pulls on the head island, cancel the move. Check sync, then isolate the intended UV island and inspect both borders before confirming.
 
+### Verify a procedural checker
+
+On a diagnostic copy, follow the wire into **Checker Texture → Vector**. A Node Wrangler setup shortcut can leave **Generated** feeding Mapping. For an unwrap check, connect the intended UV map instead. Use a named UV Map node if several maps exist. Keep Mapping neutral and the checker scale fixed across comparisons. Temporarily move one island by less than a cell and undo. If the pattern stays put, check the active object, material slot, map and coordinate source before changing seams.
+
+If previewing the checker directly through Material Output, restore the original surface link before assessing the coat. A two-tone pattern can hide a mirrored island. Verify left and right markings with readable labels. Scaling by zero on one axis can straighten a selected border but collapses a whole island into a line. Check the selection and the resulting face area before painting.
+
 ## A nose that still reads through the grain
 
 Mark what the camera can actually see through the coat. Include the eyelid margins and lips in expression poses and the pads when a paw lifts. At the nose, compare a low view of both nostrils with a three-quarter view of the wing. Shape the soft rolls with broad Draw strokes, reserve Draw Sharp for the central groove and check the lip thickness separately. Keep a plain version for comparison.

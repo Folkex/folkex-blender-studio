@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added checks for forepaw pad margins, discarded digit positions and ground contact. Distinguished a change in tail taper from a change in bend or projected reach. Documented how to verify rapid brush changes and brief obstructions during navigation.
 - Added a way to distinguish chest folds from a gap, trace an overlapping foreleg back to its supporting paw and compare temporary brush marks. Included species differences and the limits of a static pose.
 - Added checks for foreleg attachment, temporary brush marks and camera roll. Linked canine neck and triceps references to distinguish visible overlaps from hidden anatomy.
 - Added a method for comparing leg contours across partly obscured references and separate checks for toe reach, crown height, claw clearance, visible divisions and ground contact.

@@ -103,6 +103,32 @@ For a clawed design, mark the high point of each toe, the intended claw exit and
 
 For a mitten-like result, first compare the outline at the intended viewing size. If the tips end in one straight edge, address their reach and crown shapes before deepening the cuts. If the outline already works, inspect the valleys at close range. A row of square steps across the sole calls for a check of mesh density and brush footprint. Recheck the broad pad, tip order and the opposite foot after blending. Grooves can describe distinct toes on a connected surface. Independent movement needs its own evidence.
 
+## Diagnose a forepaw before adding detail
+
+**The toes look distinct from above but the sole reads as one block.** Trace a single toe over the front lip and around to its pad. On the underside find the shallow channel that separates the row of toe pads from the larger pad behind them. Follow the junction where a division between neighbors meets that channel. The mark may stop short, cross into the larger pad or leave a pointed sliver at the corner.
+
+Read a recess and its neighboring rise together. Compare the smooth starting surface, the first indentation, the next addition beside it and the result from a grazing angle. A short indentation can establish the margin. Adding volume beside that margin can make the pad legible without cutting a deeper trench. If the corner develops a narrow spike, stop using darkness as a measure of separation. Inspect facets, brush size and connectivity before attributing the spike to a particular mesh fault.
+
+**A fifth lump appears near the wrist.** Identify the side of the limb that faces the other foreleg. Track the lump through a front, inner and rear view. Separate a rear shelf, the side digit and a toe on the opposite paw. If an early digit is smoothed away, leave its placement open unless the instructor explains the correction. Confirm a later replacement independently.
+
+**The feet seem to float.** An orbit under the animal can put a hind foot lower in the picture than either forefoot. Return to a level profile with a visible ground reference. Identify which paws overlap. Pair it with a level end view to distinguish near and far contacts. If a reference hides the toes in snow or vegetation, use it for the leg line above the obstruction. Look for a clearer view for the contact check.
+
+**Decide what can wait.** Review the stance, wrist width, change of direction at the joint, tip order and main pad outline at the current resolution. A crooked wrist still needs a broad correction. A sound outline with steps across a narrow pad margin is a candidate for more resolution. Preserve a view of the same margin for comparison. A plan to subdivide remains pending until the operation and resulting mesh are visible.
+
+## Distinguish tail length, bend and taper
+
+Compare the bare core separately from the coat. Locate the attachment, the last visible solid tip and the end of any fur. A running animal with a curved tail can have a shorter projected span than a standing animal with the same tail length. Use visible landmarks such as the high point of the rump and the hock as a scale check within each image. Do not infer a universal length ratio from one pose.
+
+In a fixed view, follow the tip relative to the root and a second stationary landmark on the thigh. Restart the comparison after a pan, zoom or orbit unless the views can be aligned. At several stations along the tail, read both edges on a line perpendicular to its local direction.
+
+| What moved? | What to check next |
+| --- | --- |
+| The two edges shift together by about the same amount. | The centerline has moved in projection. Look for a change in bend before reporting a thinner tail. |
+| The edges approach each other while the midpoint stays nearly fixed. | Check for local narrowing and a smooth transition to either side. A highlight can narrow while the silhouette stays fixed. |
+| The tip moves toward the root while the thigh stays still. | Compare the curve in a second view. The projected reach shortened. A change of bend can also cause this. |
+
+For a small difference, check several neighboring sections clear of the brush overlay. If only a light band is measurable, repeat at several brightness thresholds and label the result as a screen measurement. A mesh length requires the three-dimensional path.
+
 ## Inspect a joined blockout
 
 - **Before Join**, inventory every required copy in each part's stack. [Join](https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/join.html) retains the active object and does not apply the other objects' modifiers. Preserve an editable source before committing a reflection to the mesh. Check both shoulders from above immediately afterward.

@@ -41,7 +41,7 @@ Use a new output path for each variation. Keep the camera fixed while comparing 
 
 For selecting photos, measuring proportions, reading facial planes or checking the spaces between limbs, read [Reference analysis](references/reference-analysis.md).
 
-For a missing paw, toe separation, hock shape, uneven shoulder, mirrored part or joined blockout, use [Limb blockout and symmetry](references/limb-blockout.md).
+For a missing paw, toe or pad separation, ground contact, hock shape, uneven shoulder, tail taper, mirrored part or joined blockout, use [Limb blockout and symmetry](references/limb-blockout.md).
 
 For head pitch, muzzle proportions, ear spacing, hollow ears or changes after rebuilding their surface, read [Head and ear blockout](references/head-blockout.md).
 

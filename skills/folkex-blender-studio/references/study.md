@@ -35,6 +35,10 @@ Compare three instants around a selection. Read the hovered entry, the last entr
 - For a teaching overlay, record the host version separately from the add-on version. Check the publisher's support table, the downloaded archive's metadata for the intended distribution and any visible version label. An older add-on and a newer extension may declare different minimum host versions even within one archive. If they disagree, preserve both facts and leave exact compatibility unresolved. A keystroke overlay does not establish a dependency of the mesh.
 - For recovery, distinguish the automatic save interval from the number of prior saved versions. A custom temporary folder in a recording identifies a local choice. Check the documented defaults of the relevant host and operating system before treating that path as required.
 
+When a brush menu closes within one frame, compare the toolbar beside the open menu with the toolbar in the first unobstructed frame. The blue row in the popup can still mark the outgoing tool. Clay and Draw Sharp can share the same radius and strength, so those numbers alone cannot name the new brush. Confirm the active tool again at the first stroke. A tool briefly selected in between may never touch the surface.
+
+When a close view goes gray, check whether the interface and reference are still present. Look for the last unobstructed frame, the first visible edge of the returning subject and the first clear frame. A foreground surface passing across the view can hide a paw for less than a second. A navigation event and an intact silhouette afterward support occlusion. Treat missing decoded media separately.
+
 ## Reconcile the library
 
 ```sh

@@ -156,4 +156,4 @@ A spoken instruction to clear geometry is ambiguous. Check the mode, active mesh
 4. **Relaxation.** Identify the working object again before interpreting Sculpt Mode. In the observed sequence Shift with Slide Relax redistributes the patch. The same modifier with a different brush can mean ordinary smoothing. Check which selected vertices are projected back onto the reference after returning to Edit Mode.
 5. **Stop at the evidence.** A fitted flank proves a local relationship. It leaves the seam, eyelid loops, texture distortion, hair attachment and bending unverified. Keep those questions open. For a moving subject, intentional density at a fold may be essential. Avoid applying uniform spacing across a facial boundary by default.
 
-See [anatomy](anatomy.md) for landmark priorities and [surface continuity](surface.md) for texture and export checks.
+See [anatomy](anatomy.md) for landmark priorities, [edge flow](edge-flow.md) for turns, joint spacing and open borders, and [surface continuity](surface.md) for texture and export checks.

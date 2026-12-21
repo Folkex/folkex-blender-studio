@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a guide to facial edge paths, joint spacing and pole counts. Separated lip motion from jaw opening, temporary cuts from retained geometry and open borders from other non-manifold findings.
 - Added checks for ear exposure under fur, overlapping heads at a neck cut and accidental Cavity auto-masking. Documented how to revisit globe height and depth after broad muzzle edits.
 - Added a method for preserving an individual face when references disagree. Included a close check of the upper lid bend and a way to distinguish Trackball rotation, eye translation and changes in lid coverage.
 - Added a way to trace a jaw correction through a temporary mask and identify the lip corner after the mask clears. Added checks for lost eyelid shape after a change in depth, including the direction of a mirrored eye adjustment.

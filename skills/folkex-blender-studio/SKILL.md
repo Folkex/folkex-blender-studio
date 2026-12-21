@@ -47,6 +47,8 @@ For head pitch, muzzle proportions, a second smile below the nose, jaw masking, 
 
 For eyes that look unfocused, protruding, uneven or buried, trace [Eye construction and socket fit](references/eyes.md). It covers the two surfaces of a modeled eye, reflection across the face, refitting the lids after a spacing change and checking an unwanted expression against the opening.
 
+For eyelid or lip loops, pole placement, unexpected open edges or pinching at a joint, follow [Edge flow and deformation](references/edge-flow.md). Separate the path of a row from its spacing and from the influences that move it.
+
 For brush selection, masks, sculpt isolation, retopology and fitting a mesh to a reference, read [Sculpting and surface fitting](references/sculpting.md). For proportions, eye closure, muzzle construction and topology, read [Anatomy](references/anatomy.md). For fur problems, read [Coat diagnosis](references/coat-diagnosis.md). For weight shifts, foot sliding, expression timing, looping or tail motion, read [Quadruped movement](references/movement.md).
 
 Read [Character studies](references/character.md) for form, eyes, masking and groom tests. Start with proportion and expression. Use the original sample to test how fur affects pigment boundaries.

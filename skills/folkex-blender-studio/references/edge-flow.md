@@ -1,0 +1,57 @@
+# Edge flow and deformation
+
+Start with an action the character must perform. Which two surfaces meet? Which part stretches? Which landmark should stay in place? Use the supplied footage and files. Leave motions absent from the material unverified during a study.
+
+## Compare the same feature across meshes
+
+Identify each object by name, selection and a distinctive row of edges. A comparison can swap the common head from right to left while replacing its neighbor. Separate the editable cage from any subdivided display. Inspect the same corner of the mouth in each view.
+
+1. **Density.** Can you follow a single row? A solid-looking orange cheek may be a crowded selection. Zoom in before classifying its faces.
+2. **Spacing.** Follow intervals from the cheek into the mouth corner. A regular grid can have even intervals and still cut across the closing line.
+3. **Direction.** Start at the center of the top lip. Follow a real edge to the corner, around the turn and under the lower lip. Trace the next row outward. Record where the paths separate or terminate. A colored drawing over a wireframe illustrates intent. Confirm each path against the underlying vertices.
+4. **Movement.** Identify which of the meshes actually moves. Transferring a successful expression from a different demonstration to the static candidate would overstate the evidence.
+
+Manual and automatically generated meshes need the same review. An all-quad target can simplify editing in a particular pipeline. Review the position and motion of any exception before predicting failure.
+
+## Follow the contact line
+
+| Question | Follow in the supplied views | Keep open until shown |
+| --- | --- | --- |
+| Can the eyelid close over the globe? | Both lid margins through the corners, then the next ring into the cheek | Contact throughout the blink, clipping near the inner corner and the return to rest |
+| Can the muzzle open without tearing the corner? | Upper lip, corner, lower lip and the turn into the mouth interior | The jaw opening, the two margins parting and the inside remaining covered |
+| Can the corner rise independently? | The path outward from the corner into the cheek and the lower lid | Whether pulling one corner also drags the opposite side, nose or entire jaw |
+| Does a nostril keep its shape? | One row rising beside the aperture and turning over the wing, plus the adjacent row toward the cheek | Whether the aperture collapses when the muzzle moves |
+
+Human diagrams can help separate actions. Orbicularis oris helps close and project the lips. Zygomaticus major lifts the corner and depressor anguli oris lowers it. Orbicularis oculi contributes to lid closure. Opening the jaw involves a separate system including suprahyoid muscles. See the [facial muscle table](https://www.ncbi.nlm.nih.gov/books/NBK603755/table/article-156219.table1/) and [jaw opening study](https://pubmed.ncbi.nlm.nih.gov/32223399/). For an animal, locate the equivalent contact and motion in references for that species. Check [eye fit](eyes.md) and [muzzle shape](head-blockout.md) before attributing a crease to the rig.
+
+## Count edges at a turn
+
+At an **interior vertex** of a quad patch, count every incident edge, including unselected edges. Four is regular. Three and five are often called an N-pole and an E-pole respectively. Three orange branches and two dark branches still give five. Three edges meeting at a point can be surrounded entirely by quads. Count the sides of each individual face separately. A patch with a six-sided outer outline need not contain a six-sided face.
+
+Trace the strip entering the turn, its exit and the next strip on either side. A bend in a row can concentrate extra edges on one side while another row terminates nearby. Record each junction independently. Look for a dent on the smooth surface at the same point and check whether the dent deepens in motion. A pole alone neither proves a defect nor holds an area still.
+
+Distinguish the yellow preview from the confirmed cut count and the final surface. A row may turn twice, gain several cuts to illustrate its route and then lose those cuts through **Dissolve Edges**. Check the last operation, including Dissolve Vertices and Face Split, and count the surviving faces at both turns. Deleting faces can leave an opening. Dissolving interior edges can merge faces and change their side count. See [Blender's deletion and dissolve options](https://docs.blender.org/manual/en/5.4/modeling/meshes/editing/mesh/delete.html).
+
+## Diagnose a pinched bend
+
+In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.
+
+1. Follow the same vertices into the bent pose. The outer intervals should have room to open while the inner ones compress. Inspect the silhouette, overlap inside the fold and any loss of volume. A screen-space angle depends on the view.
+2. Compare the shortest inside intervals with the first long face above and below the fold. A fan of tiny faces between long slabs can make the transition abrupt. Extra cuts confined to the fan can increase that disparity. Look for a gradual change of spacing along the adjoining spans.
+3. Separate the cause from the symptom. Check bone pivot, [binding and weights](rigging.md), modifier order and any corrective shapes. An Armature modifier with Vertex Groups enabled does not reveal individual weights. A static edit after a bend leaves the revised deformation untested.
+
+Report which comparison exists. For example, “The inner three rows compress into a narrow wedge. The outer span is much longer. The later edit redistributes that span. No second bend is visible, so improvement under load remains unverified.”
+
+## Interpret a Non Manifold selection
+
+In vertex or edge selection mode, read **Select → Select All by Trait → Non Manifold**. Record the initial selection, Extend and each enabled filter. Extend can retain unrelated highlighted elements. Several filters can flag the same endpoint. Use the [Blender selection reference](https://docs.blender.org/manual/en/5.2/modeling/meshes/selecting/all_by_trait.html) for the version-specific labels.
+
+| Filter | What could account for the highlight? |
+| --- | --- |
+| Wire | An edge with zero incident faces, such as an unfilled diagonal |
+| Boundaries | A one-face edge along an open rim, a hole or an unfinished patch |
+| Multiple Faces | At least three faces sharing an edge |
+| Non Contiguous | Two faces meeting with inconsistent orientation across their common edge |
+| Vertices | An isolated point, a point on a wire or multiply shared edge, or regions touching only at one vertex |
+
+An unfinished rim and a stray wire can light up together. Identify the intended open border, then inspect the diagonal separately. With only a combined result, report the competing explanations. A clean selection cannot establish good spacing, correct skin weights or successful closure.

@@ -67,6 +67,17 @@ The [3.6 face creation guide](https://docs.blender.org/manual/en/3.6/modeling/me
 3. In the Blender 3.6 [Face Orientation overlay](https://docs.blender.org/manual/en/3.6/editors/3dview/display/overlays.html), blue is front-facing to the viewer and red is back-facing. A red island viewed from outside among blue neighbors warrants investigation. A whole view that turns red as the camera passes inside and returns to blue on exit is consistent with an outward-facing shell.
 4. A check made only after the operation establishes the visible result. It leaves the original cause, coverage of hidden faces, seam welding and elbow deformation open.
 
+## Count a mirrored breast junction
+
+Check the inner foreleg and the center of the chest separately. Each can look like the end of a V in a frontal view.
+
+1. **Inside the foreleg**, look between the legs and count intervals on the two open borders. Three matching vertices per side give two spans per side, enough for two adjacent quads if the ends correspond. If two endpoints still have no matching row, follow the neighboring strip around the fold. A three-edge interior junction can turn that strip down the leg. Trace the three directions again after any undos. A missing edge behind the sculpt can give the same apparent count.
+2. **On the breast**, find the top of the V and identify the actual mirror plane. For a single half mirrored across one plane with a welded seam, count the distinct edges from that point along the plane as *s* and those leaving the plane on the authored half as *b*. Assuming no overlaps or additional cuts, the predicted count at the joined vertex is **s + 2b**. Each branch leaving the plane has a partner. Edges along the seam count once.
+3. **Check the proposed connection.** With two seam edges and one side branch the count is four. A second side branch from the same point raises it to six. This depends on the seam continuing through the point. At a seam end, one seam edge and two side branches would give five.
+4. **Follow the alternative route.** If the goal is a five-edge turn beside the seam, inspect the row parallel to the centerline. A diagonal can start one vertex out, then turn back toward the seam. Look for two transverse edges, one up and two descending at that offset junction. Its reflected partner is a separate vertex. Recount at the center, then check the underside to see which cells actually close.
+
+Label the seam count as a prediction until the joined geometry can be inspected. A mirrored silhouette alone leaves welding and deformation unverified.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

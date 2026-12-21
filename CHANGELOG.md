@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a way to predict the number of edges meeting at a mirrored breast seam and distinguish a turn inside the foreleg from a branch beside the seam.
 - Added checks for a duplicated shoulder junction, boundary fills and the difference between red back faces seen from inside and a reversed patch seen from outside.
 - Added a quadruped layout review that separates surface annotations, wire junctions and filled faces. Clarified the local mirror plane and the separate effects of Merge and Clipping.
 - Added a guide to facial edge paths, joint spacing and pole counts. Separated lip motion from jaw opening, temporary cuts from retained geometry and open borders from other non-manifold findings.

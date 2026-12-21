@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added Krita guidance for sampled color mismatches, variation per dab or stroke, layer fitting and off-canvas data retention.
+
 - Added a Texture Paint workflow for checking UV marks, separating paint slots from stencil inputs, diagnosing tinted and doubled projections, and verifying saved alpha.
 
 - Added checks for uneven sculpt relief, independent brush texture and symmetry settings, mouth isolation and Multires detail during model handoff.

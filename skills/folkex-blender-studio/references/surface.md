@@ -73,6 +73,25 @@ Keep the source photograph in the brush Texture and the receiving image in Textu
 
 Save each modified image explicitly from the Image Editor. For a transparent PNG, select RGBA. Compression and channel selection are independent. Reopen the saved file, inspect the alpha channel, and place the patch over light and dark backgrounds to check edges. A dark viewer background alone cannot establish whether the file contains opaque black pixels.
 
+## Refine a projection in Krita
+
+Preserve the original projection and match the target pixel dimensions, profile and alpha. In the layered working file, keep the UV guide, base color, projected patches and painted corrections separate. Check the selected layer, its visibility, its lock and the active selection before changing brushes. A 4096 × 4096 RGBA image at eight bits per channel contains 64 MiB of raw pixels per full layer. Actual document memory depends on how the image is stored and edited.
+
+### Diagnose a brush that changes a sampled tone
+
+1. In the freehand brush tool, sample one side of a transition with Ctrl and a click. Check the foreground swatch. Compare the modified preset with an unmodified airbrush on the same background at the same opacity. A soft edge mixes with the underlying color, so compare the centers as well.
+2. Open the brush editor and inspect the **checked** sensors under Saturation, Hue and Value. A highlighted sensor can be inactive. To isolate a sensor, check the one to keep before clearing the others. Inspect any shared curve setting before making changes.
+3. Compare a long stroke with several short strokes on the scratchpad. **Fuzzy Dab** can vary the selected property within a stroke. **Fuzzy Stroke** varies it between strokes. On the Saturation curve with the active color at 50%, narrow the output range around that midpoint to retain the base tone. Moving both endpoints lower also biases the color toward gray.
+4. If the tone is correct but the mark repeats, check tip shape, rotation, size, spacing and scatter separately. Changing the tip can leave its rotation and scatter behavior intact. Record the exact preset and resource bundle before editing a copy.
+
+Use a hard brush for a defined patch, a soft brush for a gradual transition and a broken edge for localized wear. Check repeating fills at a distance where the tile becomes visible. The E toggle can erase with the current texture. Hide the background to confirm that an apparent white mark is a transparent opening. Restore paint mode afterward. Check the mirror toggle as well, since hiding the axis can leave paired strokes enabled.
+
+### Fit one patch without shifting the UV layout
+
+Copy and paste a selection onto its own layer. Hide the original briefly to verify the footprint. Clear the selection before moving the whole patch. Use the Move tool for translation and Transform for scale or rotation. Fit major landmarks first. Use Mesh handles for a curved contour and Liquify for small local adjustments. Watch for stretched spots and a change of hair direction at the edge. Compare against the fixed UV guide after each change.
+
+Zoom out and inspect layer bounds before delivery. A layer can extend outside the canvas. Accepting an image crop at the existing canvas size may still discard those pixels. **Image → Trim to Image Size** can affect several layers at once. Preserve off-canvas source material in the master, check the scope on a copy and compare layer bounds afterward. A smaller document estimate does not establish a speed improvement.
+
 ## Identify what is actually reusable
 
 A mesh can reference external images, a generated asset can reference a collection, and a library file may require other library files. A usable catalog entry records the file containing the object, the asset identity, the version, the original scale and orientation, the dependencies, and the rights attached to the source.

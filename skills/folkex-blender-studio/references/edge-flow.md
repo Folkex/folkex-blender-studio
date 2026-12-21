@@ -203,6 +203,37 @@ For **two** open cuts side by side across 21 quads, expect 22 points per row. Bo
 
 Check the last edit before a mode change. In a chest example the point total rose from 2,914 to 2,936 and then 3,004. A short cut under the chest brought it to 3,020. Undo restored 3,004 before the next brush pass. A review based on the brightest selection would preserve a discarded cut. Compare the final front view with the open edge on each foreleg and record only the routes that remain.
 
+## Keep extra rows inside the foreleg
+
+Start with three landmarks in the same view. Find the rim above the paw, the fold where the leg meets the chest and an existing row high on the shoulder that should keep its spacing. Check again from underneath. A line that looks short on the inside of the leg can continue through the chest, across the flank or up the shoulder.
+
+### Does the lower rim still have the original count?
+
+Follow the sloping outer panel into the short inner strip. A four-point extrusion across three edges adds four points, seven edges and three faces. Watch for an undo followed by a change to snapping. A connector across the gap can add one edge before the first face. Check the row of filled cells around the back to confirm continuity.
+
+One foreleg shows three different rim counts before work on the paw. Keep a separate record for the editable leg under Mirror.
+
+| Evidence | Inference to check in the next view |
+| --- | --- |
+| A 15-point selection spans 15 edges. Extrusion adds 15 vertices, 30 edges and 15 faces. | Trace one complete rim. Compare the new width from the front with the slope seen in profile. |
+| A lengthwise cut across 31 faces adds 32 points. The next 14 rings add 224 points. | Each ring now has 16 points. The new lengthwise path accounts for the extra interval. |
+| Five paths from the inner leg toward the chest each add 41 points. Two other paths each add 69. | Only count a path toward the lower rim if it actually reaches it. The subsequent rim selection reads 21 vertices and 21 edges, consistent with five extra intervals. |
+| A 45-point selection spans 44 edges in the same region. | Follow the ends and select the boundary again. This single open path cannot serve as the closed rim. |
+
+Check **when** the count was made. A new lengthwise cut after the last rim check can change the count again. An odd rim can continue down the leg. Revisit [the closure test](#can-the-rim-above-the-paw-close-with-quads) when the design actually needs a cap.
+
+### Redirect the strip before adding density
+
+The diagnostic question is whether the proposed row crosses the high shoulder. Move the preview across neighboring edges near the fold. Compare its route around the leg with the route along it. In the example, a yellow line reaching the thigh gave way to a path turning up the flank. A later preview from inside the foreleg reached into the shoulder. The artist changed the local connections before adding more rows there.
+
+1. **Find the junction.** One dissolved edge between two quads removes one edge and one face while keeping the vertices. A cut from below can then end at that merged face and split a side of its boundary. Verify the result in face mode. A single selected face with seven points and seven edges is a seven-sided face.
+2. **Notice the rejected connections.** Three selected points shared zero selected edges. Connecting them with J added 21 vertices to the mesh. Undo restored the earlier totals. F on the same three points added a triangle and three edges. That too was undone. If a selection that looks local creates unexpected points, trace its full path before accepting it.
+3. **Check what was actually removed.** Hovering over Dissolve Edges a second time left the counts unchanged. Deleting the seven-sided face then removed one face and five display triangles. All seven boundary edges survived in this example. Check that each edge still belongs to its neighbor before relying on it.
+4. **Rebuild the turn.** A connector and one quad reduce a simple seven-edge opening to five when the quad uses three existing sides. A short cut across 14 neighboring quads adds 15 points overall. Its endpoint splits one side of the remaining opening, giving six sides. A second connector can now divide that opening into two quads. Check both fills before following the next preview.
+5. **Verify the exit.** View the new row from below, along the inner leg and across the shoulder. In this case a 62-point path and a later 32-point path followed different routes. The latter turned beneath the chest. Verify each proposed cut independently. The shorter count alone cannot prove that the shoulder was spared.
+
+**Cross-check the reconstruction.** From immediately after deletion to the last local fill, the totals changed by **15 vertices, 31 edges and 17 faces**. The short cut accounts for 15 vertices, 29 edges and 14 faces. The two connectors and three quads account for the rest. This is a reconstruction from the visible boundaries and counts. Even a fully reconciled surface still needs a moving elbow and shoulder check before judging deformation.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

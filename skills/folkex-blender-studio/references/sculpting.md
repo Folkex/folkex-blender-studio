@@ -14,6 +14,12 @@ Start with a specific visible defect. Identify the active object, its mode, the 
 
 For large volumes, read the sequence of operations. Clay Strips builds overlapping slabs. Smoothing can unify their junctions. Grab can then change the outline. Check each silhouette before interpreting fine creases. On a plane, this demonstrates the profile of a stroke. An ear also has a back surface, a thin rim and a root. Record these extra risks as hypotheses unless the recording actually shows them.
 
+### Resolve a disputed shortcut
+
+For Draw Sharp, check the brush name and the highlighted **Direction** before reading the key history. The usual Blender 3.6 [brush controls](https://docs.blender.org/manual/en/3.6/sculpt_paint/brush/introduction.html) invert direction with Ctrl. With Subtract selected, an ordinary stroke cuts into the surface and Ctrl reverses it. Shift temporarily calls [Smooth](https://docs.blender.org/manual/en/3.6/sculpt_paint/sculpting/tools/smooth.html) here. A narrator can describe the desired raised edge correctly while naming the wrong key.
+
+Follow one short edge of a joint. Match the held modifier to the **left** button. Ctrl with the middle button may instead be a zoom. Cross out any stroke immediately undone. Then check for a tool change. If the next brush reads SculptDraw with Add selected, the same Ctrl stroke now cuts in. The radius and strength can stay identical across this switch. A highlighted setting shows the base direction. To credit a surviving ridge, compare its two slopes after the last undo and smoothing pass.
+
 ## Read the first body masses
 
 Keep the unmarked photo beside the annotated version. Use the [reference guide](reference-analysis.md) to identify what each contributes. A shorter coat can expose the narrows behind the chest even when a different photograph sets the intended coat and expression.
@@ -66,14 +72,25 @@ Keep rotation limits open. The [forearm guide](https://vanat.ahc.umn.edu/carnLab
 
 Watch for a broad Grab correction to the outline or a Draw or Clay Strips pass to build volume. Once the planes read, a short Draw Sharp stroke can emphasize a local turn. Check the result after smoothing at the original viewing distance. If the only visible change is a dark line, reassess the larger volumes.
 
+## Follow one toe from the side to the sole
+
+1. Pick a digit at the edge of the row. In profile, locate the crown, the lower front where a claw would emerge and the hollow behind the toe. Keep the bend higher up the leg visible long enough to identify the foot.
+2. Follow that same front edge as the view turns underneath. Look for the smaller pad belonging to the digit, then the larger pad farther back. If two toes cross in projection, step back to the last view that shows both tips. Restart there. The nearest pad on screen can belong to the next toe.
+3. Check the border between the two pads separately from the channel between adjacent digits. A well-defined border can coexist with a pinched strip of connected skin. If the toe gap is deferred to topology, record it as unresolved. Check actual connectivity before suggesting a deeper cut.
+4. Read any painted joint path as a surface guide. A dot that stays on a pad through the turn helps establish correspondence. The drawn segments alone cannot establish bone lengths, joint centers or which pad carries weight.
+
+**Protect existing colors.** A Face Sets menu can open while Paint is active. Check for Paint, the blend mode and color swatches. If a row in Color Attributes disappears at the same time as all the marks, treat that as removal of the whole attribute. A cropped name is insufficient to identify disposable data. For production, isolate guides in a dedicated named layer and keep the original intact. Before any cleanup, verify the name and domain and check material inputs, groom masks and export bindings. Preserve the attribute when ownership is uncertain.
+
 ## Compare two attempts at a whole-body remesh
 
 Follow the working copy in the Outliner. An overlapping duplicate may look identical until its collection is excluded. Identify which object stays active. A single object can contain many islands. Check the neck, tail root, toes and gaps between limbs after each attempt. A shared outline or a single Outliner row cannot establish connectivity.
 
-1. **Separate preview from execution.** The illustrated keymap uses R for a spacing grid. The shoulder can still be a sharp intersecting plate after the grid disappears. Read the value in the Remesh panel just before execution. Record the dimensions and applied scale of the source if available.
+1. **Separate preview from execution.** The illustrated keymap uses R for a spacing grid. The shoulder can still be a sharp intersecting plate after the grid disappears. A slider may pass through a much finer spacing and return. Read the settled value through activation of Remesh. If a speaker mentions subdivision, check which operation actually ran. Record the dimensions and applied scale of the source if available.
 2. **Compare from the same starting surface.** A first result can lose narrow features or bridge a gap. A finer pass over that result may sample the damage more closely. Look for the return of an original sharp junction before the second pass. If undo history is unavailable, mark the starting state as inferred.
 3. **Use the narrowest region as a scale check.** Dividing its width by voxel size estimates the number of intervals across it in the same coordinate space. Halving the spacing roughly doubles that linear count. Compare actual contour steps on a paw and a shoulder against the space between the legs. Choose a coarse enough surface for broad edits while retaining those separations. No fixed spacing fits every animal.
 4. **Read the preserved data separately.** Record Volume, Paint Mask, Face Sets and Color Attributes individually. Preserved region colors can produce a stepped border on a continuous surface. Hide just the Face Sets overlay and keep mask visibility on. Follow the shaded surface through an orbit. If an apparent seam disappears with the color, investigate the label boundary before recommending more smoothing.
+
+**When a toe still looks rough**, compare the same groove immediately before and after the operation, before any zoom. Smaller facets beside a persistent pinch suggest two different problems. Record the gain in sampling and the remaining shape defect separately. A ratio of voxel sizes describes linear spacing. Only a mesh count can establish the actual change in face count.
 
 ## Refine a hindquarter without losing the flank
 

@@ -16,6 +16,15 @@ Give the animal a short identity description. Include the intended age, build, c
 
 For each choice record the subject, view, evidence of a shared identity, pose, useful landmark, obstruction and unanswered question. Treat a claim of common identity as attributed until verified. Keep a reserve view when it answers a specific missing question. Several different poses do not form a calibrated turnaround. A requested library still requires the exact original.
 
+## Map recurring coat markings across animals
+
+Choose a primary side view for identity. Prefer even, diffuse light for judging color. A warmer photograph or one with strong rim light may still show how far a marking reaches down the thigh. Record the individual and season when known. If the clipboard image lacks a profile, record any assumed interpretation such as sRGB. Assigning one cannot establish the original colors.
+
+1. On a separate layer, group similar patches by role. A dark saddle may include brown and gray. Label each guide color with its meaning and keep the key beside the unmarked photo. Use separate symbols for uncertain areas.
+2. Compare the lower edge of the saddle at the hip, middle ribs and shoulder. Record which marks recur, which boundaries vary and which animal supplies each decision. If the design borrows a higher leg marking, recheck the adjoining flank and chest shapes. Keep this choice distinct from a faithful reconstruction.
+3. Follow each band across the body. Verify the inner leg, paw and tail root in a rear or underside view. Where two outlines cross, identify the visible coat, hidden surface and any background. Leave an unresolved join open. A diagram can extend past a foot or into a second animal.
+4. Hide the guides. Check the order of the patches at thumbnail size, then inspect the width of each transition, the shape of its edge and finally individual tufts. A pale stripe that follows only the lit silhouette needs a second lighting angle before it belongs in a pigment mask.
+
 ## Make a measurement auditable
 
 1. Verify the display aspect ratio. Use a single undistorted image and label the near and far limbs. Note the image width and height, zoom state, crop and orientation.

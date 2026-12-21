@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a coat reference workflow for comparing marking boundaries across animals, documenting color assumptions and checking obscured joins before painting.
+
 - Added Krita guidance for sampled color mismatches, variation per dab or stroke, layer fitting and off-canvas data retention.
 
 - Added a Texture Paint workflow for checking UV marks, separating paint slots from stencil inputs, diagnosing tinted and doubled projections, and verifying saved alpha.

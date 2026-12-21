@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a paired-leg unwrap test, paw seam checks around nails and pads, and a local repair for wrist pad distortion.
+
 - Added nostril and mouth pocket distortion checks, a test for proportional editing across islands and recovery of a lost test grid assignment.
 
 - Added checks for lip margin continuity, mouth lining selection and the inverse relationship between UV scale and visible mark size.

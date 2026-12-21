@@ -62,6 +62,18 @@ Compare the bridge, outer wing, underside and inner wall. Inspect each surface n
 
 For a deep mouth pocket that collapses to a point, try a cut running into the compressed area while leaving a strip joined on one side. Check island connectivity, overlap between the opened halves and density along the join. Accept residual distortion only after checking how much of that region appears in the closest open-mouth pose.
 
+### Keep coat markings continuous from the flank to the paw
+
+For a four-legged pet, start with the area the player sees in profile. If a stripe crosses the shoulder or ankle, try an underside opening from the chest along the belly and down the underside of the tail. On a copy, branch from the midline through one armpit, down the inner leg to the sole boundary. Inspect the path around the joint in solid shading.
+
+Unwrap the body and compare that leg with its opposite. Does the first leg spread away from the torso while the other occupies a tiny patch of UV space? If so, repeat the inner route on the remaining legs. Check for gaps where each branch meets the belly and pad. Inspect the tail tip, armpits and hocks with the grid visible. Use UV Sync Selection to locate a compressed bend, then hide viewport overlays to judge a small proportional adjustment. Check the turn, crouch and raised tail before accepting the joins.
+
+### Inspect the underside of a paw
+
+1. Trace the change from coat to bare sole. Pick linked faces with **Seam** as the delimiter and inspect the spaces between toes. If a toe folds over itself in the unwrap, try keeping the nail surround with the upper foot. Check for lost seam segments at either side of the nail, then unwrap the sole again.
+2. Compare the contact surface, narrow gaps and side walls. Large marks on a pad and tiny marks in a gap call for opposite changes. Adjust one region at a time. Connected Only can still affect nearby toes on the same island. Check the outer edge from ground level and the sole with the paw lifted.
+3. If resizing a raised wrist pad distorts an otherwise even leg, mark a loop around its base and unwrap only the pad faces. If the center still pinches, test a short seam from the rim toward the center and unwrap again. Match visible cell size to nearby skin, then reveal all hidden faces and check overlap, padding and any islands left outside the intended tile.
+
 ### Verify a procedural checker
 
 On a diagnostic copy, follow the wire into **Checker Texture → Vector**. A Node Wrangler setup shortcut can leave **Generated** feeding Mapping. For an unwrap check, connect the intended UV map instead. Use a named UV Map node if several maps exist. Keep Mapping neutral and the checker scale fixed across comparisons. Temporarily move one island by less than a cell and undo. If the pattern stays put, check the active object, material slot, map and coordinate source before changing seams.

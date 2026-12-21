@@ -28,6 +28,22 @@ When a whole hindquarter is too large, check which parts moved together. Scaling
 
 Apply Location can align the X plane in a simple, axis-aligned, unparented and unrigged blockout centered on world X = 0 with no separate Mirror Object. It also resets the other location components. For offsets, shared data, parents, constraints, rigs or animation, trace the intended reference frame and dependencies first. Avoid blanket transform changes.
 
+## Recover a body that doubles after scaling
+
+A whole second animal appearing after Symmetrize can be a coordinate problem. First verify the object count. If one mesh contains both silhouettes, inspect where its center plane passes through the original figure. In a recording, find the last good state and the first divergent operation. For authorized edits, recover the original before any further symmetry operation.
+
+1. **Separate contact from centering.** A point on the bottom of one paw can define floor height. Moving the origin to that point and setting its Z location to zero can seat that point in a simple unparented setup. It leaves a lateral offset at the origin. Inspect every intended contact from a low view. Recheck the center plane from above.
+2. **Predict the drift.** In one coordinate frame, a point x scaled by s around p moves to p + s(x − p). If the original center is zero, a paw at 0.40 m and a uniform half-scale move the center to 0.20 m. A new half-width of 0.10 m leaves even the near edge on the positive side. A reflection across world X = 0 would copy the whole body. Calculate this only when the displayed pivot is the actual scaling pivot.
+3. **Read the fields and the silhouette together.** After Apply Location an unparented object's X field can read zero while every vertex remains on one side of world X = 0. A side view along X hides that displacement. In an orthographic top view compare the shoulder pair midpoint, the pelvic midpoint and the intended plane. A translation along Y cannot correct an X error.
+4. **Identify the intended frame.** For a centered, unbound, axis-aligned blockout, the recorded repair finds a reliable midline vertex, uses Cursor to Selected, then Origin to 3D Cursor. Editing Location X to zero translates that landmark onto the plane. Applying Location afterward changes the reference frame. Check the other axes and the paw heights again. Avoid this recipe on a rig or an intentionally offset character. A bent tail, accessory or asymmetric marking can make a bounding box midpoint unreliable.
+5. **Check the repair.** Look for a single torso, a single head and the intended number of appendages in top and end views. A correct lateral center still leaves the direction of Symmetrize, intentional asymmetry and future stroke mirroring as separate decisions.
+
+## Read a neutral stance
+
+Check the leg line in the end view and paw heading from above or below. A slight change in toe direction can coexist with a severe inward bend above the paw. Follow the chain from thigh to stifle to hock to planted foot. If a speaker says knee, verify which junction actually moves. Compare the gap between legs before and after repeating a one-sided correction. Inspect the stance again at the intended viewing size.
+
+For several pieces moving together, read all the auto-masking checks. Topology, Face Sets and Face Sets Boundary can be active simultaneously. Turning off one can leave the others in force. A pie menu just before a click shows the old state. Look for the next opening and check whether the same neighboring landmark stayed put. The colored overlay can survive all of these changes.
+
 ## Inspect a joined blockout
 
 - **Before Join**, inventory every required copy in each part's stack. [Join](https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/join.html) retains the active object and does not apply the other objects' modifiers. Preserve an editable source before committing a reflection to the mesh. Check both shoulders from above immediately afterward.

@@ -26,6 +26,14 @@ For each choice record the subject, view, evidence of a shared identity, pose, u
 
 Measure the coat envelope and the likely skin boundary separately. Hair lying along the spine can add little apparent height while a lifted ruff adds substantial apparent width. Deducting a single strand length everywhere introduces a second error. Keep a range where the skin disappears. For joint interpretation see [Anatomy](anatomy.md).
 
+## Compare rest pose, reach and size
+
+A raised muzzle changes the slope of the throat and the height of the head. Use a level-gaze profile to locate the neck root, back of the skull and nose in the intended rest pose. Keep the raised view for a later expression or action. When only a rotated tracing exists, mark the reconstructed jaw and throat as estimates. Rotating a drawing does not recover hidden tissue.
+
+In a coarse blockout, follow the narrowed neck from the shoulder to the base of the skull, then read the head as a separate tapered mass. Verify thickness from the front and seating from an oblique view. The first sphere near the shoulder can become the neck. A wedge can locate the future muzzle. Neither establishes a facial expression. Trace a provisional tail to its root in wireframe before interpreting its length as a finished silhouette.
+
+Record the measurement definition with every number. A vertical bound may reach the head or ears while shoulder height ends at the withers. A horizontal bound can include a straight tail beyond the rump. If the target is measured between anatomical landmarks, estimate uniform scale as target span divided by that same span on the model. Recheck another independently defined span and [the center plane after scaling](limb-blockout.md#recover-a-body-that-doubles-after-scaling). A near-overhead perspective image can support a narrower waist than chest while leaving exact widths unresolved.
+
 ## Read from broad shape to local turns
 
 - Observe the changes of direction before small details. Follow the outside contour of a limb, then the inside edge and the gap to its partner. Leave buried toes unmeasured. For overlapping ears, follow each root to its own tip.

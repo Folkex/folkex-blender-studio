@@ -22,6 +22,8 @@ Keep an overview and a sequential review separate. An index, an automatic transc
 4. Write original local notes that identify the action, its visible consequence and any remaining uncertainty. Keep a cue that lets another reviewer locate the change. A mentioned use case carries less evidence than a visible demonstration.
 5. Credit only intervals that were actually reviewed at the stated resolution. Count the union of these intervals per recording. Replays contribute no extra time. Alternate picture tracks require separate review even when narration matches. Report reviewed media duration, finished and partial recordings, the next unscreened moment and the remaining queue. Never infer these from wall time.
 
+Check the final decoded picture's timestamp **and duration** against the audio track end. If sound continues alone, listen through its real endpoint and document that interval separately. Do not duplicate the last frame or add an invented timestamp. If a stream ends earlier than declared, investigate before advancing. When a final fade matters, inspect the actual last decoded frame in addition to the timed sequence.
+
 Transfer each useful distinction into the relevant guide without embedding a private transcript or lesson image. For an example of tracing the active object through an ambiguous instruction, see [Sculpting and surface fitting](sculpting.md).
 
 ## Resolve fast interface changes

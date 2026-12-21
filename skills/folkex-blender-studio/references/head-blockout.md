@@ -15,6 +15,21 @@ Identify the near ear, nose center, near eye center and the point where the jaw 
 
 For example, with a 100-pixel eye-to-nose span and two plausible root positions 79 and 91 pixels from the eye, report a projected ratio of 0.79–0.91. A candidate at 0.84 gives little reason to move the ear on this evidence. If the root is hidden, request another view or leave its position open. A photo with bright hairs at the edge helps with the contour but may still obscure the attachment.
 
+## Does the mouth end too soon?
+
+Use the outer eye corner to estimate the mouth corner only when the reference supports that alignment. In one three-quarter pose they may be almost vertically aligned. The same animal seen in profile can have a different horizontal offset. Match the turn, pitch, image roll and jaw opening first.
+
+1. Pick the end of the upper lid on the ear side. Follow the dark lip seam to where it turns into the cheek. Mark an interval if fur or shadow hides the endpoint. Avoid using the lower edge of the chin.
+2. Measure the horizontal offset between these two landmarks. Use the same sign convention in both images. Normalize by a stable projected span such as eye to nose in a matched view. For instance, a 12 px offset over 120 px agrees with an 18 px offset over 180 px. A 36 px offset in the second view deserves investigation.
+3. Observe the same head angle through Grab, Draw Sharp and smoothing. A change in where the dark seam ends can come from extending the groove on a stationary cheek. Look for motion of the corner mass as well. An underside view can reveal a thin bright shelf, a step or a cut that runs too deep.
+4. Recheck the relationship after the next orbit and any undo. Record seam placement, actual mouth opening and the ability to close the lips as separate findings. A sculpted groove cannot establish the last two.
+
+## Distinguish facial planes from tool marks
+
+Trace the forehead from the crown toward the bridge. A shallow central trough can coexist with fuller sides. Compare the last accepted inverted stroke with the surface after smoothing. At the nose, separate the slight arc along the bridge from the steeper turn into the brow and the short return under the tip. A guide drawn on the coat cannot locate the internal boundary between cartilage and bone.
+
+Below the eye, locate the lower lid first. A short diagonal band below it can describe the lower socket. A broader band running toward the jaw can establish a cheek plane. Clay Strips can leave a bright edge and a dark parallel edge on a single stroke. Check which edges fade during smoothing and which changes of slope remain as the light moves across the turned head. Preserving both raw borders can leave an unintended second lid.
+
 ## Diagnose a pinched throat after tilting the head
 
 1. **Find the pivot.** In a side orthographic view inspect the Edit Mode wireframe. A single selected vertex near the back of the skull can place the 3D cursor via Shift+S, Cursor to Selected. Selection to Cursor moves geometry. Check the active pivot in the header after the menu closes. Median Point changes with the selection.
@@ -51,3 +66,5 @@ When a dense sculpt resists broad changes, check whether the artist preserves a 
 In a profile cut, check that the through-selection includes the far side of the neck, excludes the ears and leaves room behind the jaw. Distinguish deleting vertices on a copy from separating the selected part. A turn behind the cut after F can show a cap. Verify any additional openings, interior faces and surface continuity independently. A single view of the cap cannot certify a closed mesh.
 
 Compare voxel spacing before and after the preview. A change from 0.65 mm to 2.60 mm gives four times the linear spacing. A 5.2 mm fold would then span about two intervals instead of eight. Its survival depends on shape and grid alignment. Read polygon counts separately. Check the tip of the ear, the inner eye corner and the lower lid after the remesh. A separate eye may still look smooth while the lid becomes faceted. Use [Eye construction and socket fit](eyes.md) to locate the changed surface. Record reconnection to the neck as pending until shown.
+
+When the panel reopens before refinement, read the initial value before the drag. It can confirm a previous preview. Dropping from 2.60 mm to 1.20 mm gives roughly 2.17 times as many sample intervals along a fixed length. Check the same lid before the operation, immediately after it and again after the first smoothing stroke. A smoother edge can still have the wrong corner placement. Finer spacing cannot reconstruct a fold already lost during the coarse pass.

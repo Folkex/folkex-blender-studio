@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a method for comparing remesh attempts from a common starting surface and checking hindquarter slopes, inner folds and mask visibility across views.
 - Added a diagnostic for a whole-body reflection after scaling around a paw, checks for stance and measurement endpoints, and guidance for an audio-only ending.
 - Added a limb blockout guide covering missing paws, reflection planes, directional symmetry, transform checks and sculpt isolation after joining parts.
 - Added a chest and abdomen analysis with checks for projected ridges, mask direction and remeshing. Documented how to verify transient tool selections and distinguish add-on packaging from recorded version evidence.

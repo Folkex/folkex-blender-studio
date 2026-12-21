@@ -29,6 +29,28 @@ A rough torso study establishes mass relationships in a particular pose. The sam
 
 See [Limb blockout and symmetry](limb-blockout.md) to trace the shoulder and hindquarters, check reflected parts and diagnose missing feet.
 
+## Compare two attempts at a whole-body remesh
+
+Follow the working copy in the Outliner. An overlapping duplicate may look identical until its collection is excluded. Identify which object stays active. A single object can contain many islands. Check the neck, tail root, toes and gaps between limbs after each attempt. A shared outline or a single Outliner row cannot establish connectivity.
+
+1. **Separate preview from execution.** The illustrated keymap uses R for a spacing grid. The shoulder can still be a sharp intersecting plate after the grid disappears. Read the value in the Remesh panel just before execution. Record the dimensions and applied scale of the source if available.
+2. **Compare from the same starting surface.** A first result can lose narrow features or bridge a gap. A finer pass over that result may sample the damage more closely. Look for the return of an original sharp junction before the second pass. If undo history is unavailable, mark the starting state as inferred.
+3. **Use the narrowest region as a scale check.** Dividing its width by voxel size estimates the number of intervals across it in the same coordinate space. Halving the spacing roughly doubles that linear count. Compare actual contour steps on a paw and a shoulder against the space between the legs. Choose a coarse enough surface for broad edits while retaining those separations. No fixed spacing fits every animal.
+4. **Read the preserved data separately.** Record Volume, Paint Mask, Face Sets and Color Attributes individually. Preserved region colors can produce a stepped border on a continuous surface. Hide just the Face Sets overlay and keep mask visibility on. Follow the shaded surface through an orbit. If an apparent seam disappears with the color, investigate the label boundary before recommending more smoothing.
+
+## Refine a hindquarter without losing the flank
+
+Read three views of the same region. In profile, mark the high point over the hip and the lower turn into the tail. Compare the slope against a horizontal through the first point. In a rear three-quarter view, check whether the outer thigh slopes down from the spine. From underneath, check the depth of the recess between leg and belly. A walking reference can explain the direction of a plane while giving a poor estimate of its angle at rest. Compare a second pose before fixing that angle.
+
+| Visible problem | Evidence to seek | Failure to watch for |
+| --- | --- | --- |
+| A box edge at the hip | Check the final selected brush after any undo. Look for short overlapping Clay Strips passes and local smoothing on both the outside and the inner junction. | Filling a hollow from the side can close the space between the thighs. |
+| A missing fold from abdomen to thigh | Track a small painted patch through inversion. The patch should become light against a protected dark trunk. Look for a short Grab pull, mask clearance, a check for stretched facets and any remesh. | A longer pull can make a thin, jagged sheet. Inspect the underside before reading the outline as a convincing fold. |
+| A fold that reads as a solid bridge | Check for an inner recess shaped with Draw Sharp and compare its depth from below and in profile. | An incision on the visible flank can suggest separation while leaving the underside solid. |
+| A rounded cap on the upper thigh | Compare the plain Multi-plane Scrape stroke with a Ctrl stroke after the artist changes direction or undoes an attempt. Follow the angle down from the back. | A deep paired groove may be an exploratory stroke. A flatter highlight after the correction still provides only visual evidence of the plane. |
+
+Return to the full silhouette after local work. Trace the tail insertion, hip, shoulder and neck transitions, then check the forelegs end-on. A plausible profile can conceal very thin frontal limbs.
+
 ## Protect a neighboring surface
 
 When the inside of the thigh sits near the belly, rotate through the gap in the footage. Identify both surfaces before inferring which one moved. Use the same reasoning for the upper and lower lip or the eyelid and eyeball.

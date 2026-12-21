@@ -34,6 +34,21 @@ A mesh named for anatomy can be a sculpting reference. Confirm armature objects,
 
 Check combinations as well as extremes. A blink during an upward glance and a smile during a head turn stress different regions from the isolated controls. Compare left and right lid margins, tongue clearance and the corner of the mouth in the return to neutral. In study mode, mark missing combinations as unobserved.
 
+## Diagnose a mouth that looks right only when closed
+
+On a working copy, use a temporary jaw rotation to expose the lining. Establish a hinge from a matching side reference, then hold the skull still. Check the muzzle from the front, in profile and from below with the armature overlay hidden. A useful test includes neutral, a small opening, the intended extreme and the return.
+
+| Symptom | First check | What to compare |
+| --- | --- | --- |
+| The upper lip descends with the mandible | Inspect both jaw weight groups on the body. Reveal hidden faces and isolate the body with the armature if the inserts block the inner surface. | Track one upper incisor and the lip above it against the stationary nose. Preserve a soft transition near the mouth corner. |
+| A whole arch stays behind | Inspect the Armature modifier on that mesh, its target, deform flags and exact group names. | In the same open pose, compare upper and lower gum regions. Each rigid crown should travel with its own arch. Check every linked island, including the smallest rear teeth. |
+| The lower teeth follow but leave their seats | Compare tooth and gum movement at the same angle before changing their geometry. | If the bind is correct, inspect the two objects together and check any corrective shape on each. Rotating one without its seat can open a gap behind the canine. |
+| The tongue moves but clips the incisors | Inspect the root attachment, then the tip from above and below. | A single lower-jaw group can test initial fit. Independent curling or reaching still needs a separate check of the tongue controls. |
+
+When bone selection is difficult, check viewport visibility first. **In Front** can expose bones behind solid geometry. In a setup that permits mixed modes, keep the armature in Pose Mode and inspect the mesh in Weight Paint. Alternatively, select the named vertex groups directly. Restore any temporary display and mode settings.
+
+Separate placement errors from pose-specific changes. Save the neutral shape before editing. Compare a relative corrective key at zero and one **without moving the jaw**. Then test intermediate angles and close the mouth. Seeing a key at full value establishes one pose only. Verify how its influence is driven and whether the correction survives export before claiming playback.
+
 ## Transfer between families
 
 Describe intent with semantic actions and landmarks. Keep rig bindings, local axes, useful ranges, contact offsets and timing adjustments in a separate mapping for each body plan. An absent ear, extra tail or folded wing changes the available cues. Do not require an animal to have a particular bone for an intent to exist. Carry the shared action revision with the binding. Changes to a shared action require review of all affected bindings, including existing characters.

@@ -156,6 +156,22 @@ For two coincident copies of a closed border with 238 points each, expect 476 se
 
 Fit the solid insert inside a wire view of the head. After broad changes, isolate teeth and gums together to recheck the seats. Restore the head, inspect the roof and floor through the throat and check the closed muzzle from below for protrusions. Repeat with the jaw opening on a rigged model before approving motion.
 
+### Fit the tongue between the arches
+
+Block the tongue separately in the available cavity. In profile mark the rear attachment, the bend as it leaves the floor and the free tip. In plan, confirm that both tooth rows have clearance. For a canine tongue with a central groove, shape two soft shoulders that taper toward the sides. Keep more depth near the root and thin the tip. Inspect end-on so that a shallow groove does not become a split.
+
+Give the underside attachment enough rows to turn into the floor without pulling the tip down. After smoothing, inspect the underside and the silhouette again. Restore the gums, teeth and muzzle. Compare the root against the floor and the free tip against the incisors in both the closed position and a [jaw-opening check](rigging.md#diagnose-a-mouth-that-looks-right-only-when-closed).
+
+### Trace a stepped upper eyelid
+
+Follow the lash margin and the fold above it as separate curves. Inspect the outer corner from the front and along the rim with the globe visible. If the fold cuts diagonally across successive rows, extra subdivisions can make the steps smaller while leaving their direction unchanged. Before topology lock, guide a row around the bend and compare the open and closed lid. On a bound mesh, preserve vertex order and flag a required topology revision for the rig owner. Inspect the upper arc again after transferring sculpt detail.
+
+### Check a planned opening behind the tongue
+
+Identify the boundary in a wire view through the head. Keep a designated throat connection open until the interior design is settled. If a closed lining is required, extend the border behind the visible cavity first. Check clearance behind the tongue at the intended jaw opening. Try Grid Fill on a copy and adjust its span and offset to avoid twisted corners. A rectangular patch of 21 by 15 quads has 72 boundary edges, 315 faces and 352 vertices including the rim. Use the counts to check the selected patch, then inspect the actual depth and winding from inside.
+
+Reveal the entire object and clear the selection before each check. Non-Manifold can identify the open rim when boundary detection is enabled. Loose Geometry checks for disconnected elements according to the selection mode. A clean selection in either test leaves possible collisions, self-intersections and unwanted closed shells to inspect separately.
+
 ### Repair a stretched nostril wing
 
 An inward extrusion around a curled opening can crowd the tip of the wing while stretching the faces below it. In a low oblique view, trace the outer contour around the notch and the inner wall back towards the floor. Check the profile to see whether one row cuts across the recess.

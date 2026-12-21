@@ -109,6 +109,14 @@ For a clawed design, mark the high point of each toe, the intended claw exit and
 
 For a mitten-like result, first compare the outline at the intended viewing size. If the tips end in one straight edge, address their reach and crown shapes before deepening the cuts. If the outline already works, inspect the valleys at close range. A row of square steps across the sole calls for a check of mesh density and brush footprint. Recheck the broad pad, tip order and the opposite foot after blending. Grooves can describe distinct toes on a connected surface. Independent movement needs its own evidence.
 
+## Fit a set of claws to a standing paw
+
+Start with one toe whose pad and direction are clear. Shape a small box into a wedge in profile. Narrow it from the front, then lift a middle cross section to form the arch and the hollow under it together. Bevel the long margins lightly, refine the crest and keep the last section tapered. Check the underside. A rounded spike can have a convincing top outline and still fill the space under the hook.
+
+Use the finished claw as a starting shape for each digit in the design. From the sole, run an imaginary line from the center of each pad through the end of its toe. Rotate each copy around its own root to follow that line. Include a raised inner digit only where the anatomy calls for one. Fit its root and angle separately.
+
+Check width from the front and height in profile. A copied set can look aligned from above while its tips sit too low on a hind paw. Check the intended pad contact plane before moving individual claws. Mirror about the recorded body center and compare both sets in stance. For animation, inspect the root at toe lift and the tip during roll onto the ground.
+
 ## Diagnose a forepaw before adding detail
 
 **The toes look distinct from above but the sole reads as one block.** Trace a single toe over the front lip and around to its pad. On the underside find the shallow channel that separates the row of toe pads from the larger pad behind them. Follow the junction where a division between neighbors meets that channel. The mark may stop short, cross into the larger pad or leave a pointed sliver at the corner.

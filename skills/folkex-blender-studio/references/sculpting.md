@@ -146,6 +146,17 @@ In the demonstrated keymap, Alt+A opens **Auto-Masking** in Sculpt Mode. In Obje
 
 The [Blender 3.6 auto-masking controls](https://docs.blender.org/manual/en/3.6/sculpt_paint/sculpting/controls.html) describe both shared and brush-specific settings. Compare equivalent strokes only when the view, footprint and direction match. A later pull with a larger radius after an orbit can improve the outline without isolating the cause. Preserve deliberate restrictions and record which individual setting changed.
 
+## Transfer a sculpt onto a more detailed cage
+
+When a body sculpt has broad muscles but its paws are solid and its mouth is closed, unrestricted projection can pull new toe channels and the mouth lining onto exterior skin. Save the sculpt and an independent copy of the receiving cage before fitting.
+
+1. On the receiver, select only surfaces with a clear counterpart on the sculpt. Check the selection from underneath and through the mesh. Protect the mouth interior, socket walls, formed lid margins and toe webs wherever the source lacks them. Inspect the transition into each protected area.
+2. Put Shrinkwrap after Multiresolution, point it at the source and assign the inclusion group. Read the wrap method, snap mode, offset and group inversion. With Nearest Surface Point, look for a jump to a nearby wall. Hide the source for the comparison and inspect the junction behind the ears, the inner eye corners and the feet. Fix a wrong target or selection before smoothing.
+3. On the copy, record the cage before applying the wrap. In [Blender 3.6](https://docs.blender.org/manual/en/3.6/modeling/modifiers/generate/multiresolution.html), a deform modifier applied after Multires works on the subdivision levels. Keep Multires available. Compare the cage and each working level separately after applying the wrap.
+4. If a ridge vanishes at a coarse sculpt level, return to the finer level in the same view. Smooth a broad transition at low resolution, then treat any remaining narrow line where it is visible. Preserve the lid edge, nostril rim, ear fold and spaces between the toes. Record Sculpt, Viewport and Render independently, particularly across mode changes.
+
+**When the base mesh is the deliverable.** Multires **Apply Base** moves the unsubdivided vertices toward the sculpted form. The dense view may barely change. Compare the original and revised cages with the modifier hidden in the viewport on both copies, then restore it. Recheck the silhouette, mouth fit, eye contact and ear thickness. A clean dense view alone cannot establish how much detail the base retained. Revalidate any existing deformation before accepting a changed rest shape.
+
 ## Trace the fitted mesh
 
 A spoken instruction to clear geometry is ambiguous. Check the mode, active mesh and surviving reference in the next image. In the observed workflow, the operator empties a separate plane in Edit Mode. The high-resolution animal remains visible. Never interpret this as permission to delete the reference.

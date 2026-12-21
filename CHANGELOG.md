@@ -2,6 +2,9 @@
 
 ## Unreleased · Private preview
 
+- Added a tongue fitting guide and a jaw-opening diagnostic for upper lip drift, detached arches, tooth contact and corrective shapes.
+- Documented individual claw alignment, upper eyelid flow, a throat closure count and selective detail transfer with separate checks for sculpt levels and the base mesh.
+
 - Added gum seat and palate construction checks, a paired weld diagnostic for mirrored arches and a second fit check inside the head.
 
 - Added a reversible wire guide for gums and checks for mirrored arches, copied tooth selections, cusp joins, tooth counts and root gaps after subdivision.

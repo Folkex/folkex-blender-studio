@@ -52,11 +52,23 @@ With the mesh, image and mapping fixed, doubling the UV width of a strip fits tw
 
 Zooming the editor changes only the view. Scaling the actual coordinates beyond the image can give a finer repeating test grid, but changes sampling. Restore the intended density and tile allocation before judging the available detail. Check the exposed nose at that scale. If a nostril consumes only a few pixels, extra edge loops cannot supply the missing image detail.
 
+### When the nostril grid pinches
+
+Compare the bridge, outer wing, underside and inner wall. Inspect each surface nearly straight on. If expanding the tip fixes the center but compresses both sides, compare the local cell shapes before adding more scale changes.
+
+- **Uneven density.** Use a small proportional resize. Scaling a single vertex about itself needs a falloff that reaches its neighbors to redistribute them. For a slight bend, move a short row and watch the adjacent cells.
+- **Persistent pinching.** Try an inset seam around each nostril and unwrap the shell and linings. If the wing still folds tightly, test a short cut extending from the worst bend toward the underside. Unwrap again and compare the rim from below. Check grain and highlights across the new join.
+- **Other pieces move.** In the UV Editor, check the selection and enable **Connected Only** under proportional editing. Preview a move and verify that a landmark on the detached lining stays fixed, then cancel the test. Isolate the shell if the selection still crosses a split.
+
+For a deep mouth pocket that collapses to a point, try a cut running into the compressed area while leaving a strip joined on one side. Check island connectivity, overlap between the opened halves and density along the join. Accept residual distortion only after checking how much of that region appears in the closest open-mouth pose.
+
 ### Verify a procedural checker
 
 On a diagnostic copy, follow the wire into **Checker Texture → Vector**. A Node Wrangler setup shortcut can leave **Generated** feeding Mapping. For an unwrap check, connect the intended UV map instead. Use a named UV Map node if several maps exist. Keep Mapping neutral and the checker scale fixed across comparisons. Temporarily move one island by less than a cell and undo. If the pattern stays put, check the active object, material slot, map and coordinate source before changing seams.
 
 If previewing the checker directly through Material Output, restore the original surface link before assessing the coat. A two-tone pattern can hide a mirrored island. Verify left and right markings with readable labels. Scaling by zero on one axis can straighten a selected border but collapses a whole island into a line. Check the selection and the resulting face area before painting.
+
+If a grid disappears after undo or redo, check viewport shading and the material on the affected faces. The Image Editor can still show a grid while a wired Image Texture node has an empty image slot. Reassign the verified diagnostic image on the test copy if it still exists. If a supplied texture is missing, stop and locate the original before comparing.
 
 ## A nose that still reads through the grain
 

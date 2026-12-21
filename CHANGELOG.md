@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added nostril and mouth pocket distortion checks, a test for proportional editing across islands and recovery of a lost test grid assignment.
+
 - Added checks for lip margin continuity, mouth lining selection and the inverse relationship between UV scale and visible mark size.
 
 - Added a texture budget comparison and a grid-based way to diagnose uneven density at a tapered ear, refine the bowl and recover parked islands.

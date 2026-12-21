@@ -8,6 +8,21 @@
 4. Identify image tiles and their assignment. Allow additional texel resolution where the camera reaches the face. A large island on an unused tile provides no visible detail.
 5. Check the light and view transform. Record the requested transform as well as any automatic fallback applied by the reader. A change in the display transform is a comparison blocker even if all textures exist.
 
+## Diagnose an unwrap before painting
+
+Verify the image in the Image Editor, its path through the shader and the UV map used by the material. Check Mesh Data on the actual object. A colored surface alone cannot identify a missing image or a missing map. Stop for any missing originals in a supplied scene.
+
+For an approved diagnostic on a working copy, use a generated **Color Grid** with readable letters and numbers. Keep the source material intact. In Edit Mode, mark the intended seam edges, select the faces to unwrap and run Unwrap. Marking a seam alone leaves existing coordinates in place. A new UV map can contain a useful layout for just the selected faces.
+
+| Check | What to look for | Next decision |
+| --- | --- | --- |
+| Coverage | Match all four corner labels on a quad to its footprint in the UV Editor. Orbit to the opposite side of the model. | Inspect any solid patch for collapsed coordinates or an unprocessed face. |
+| Stretch | Look nearly straight at the surface. Check for taper, shear or elongated grid cells within a patch. | Try a cut that lets a closed section open. Unwrap again and compare the same faces from the same angle. |
+| Continuity | Follow a row across an edge. A sideways label alone can mean a rotated island. A jump in label order identifies a change in sampling. | Check the actual texture across both sides of a split. A grid discontinuity can be harmless if the painted detail matches. |
+| Density and overlap | Show all intended faces together. Compare cell counts over equal surface distances and inspect repeated image regions. | Reconcile separately unwrapped selections before packing. Record intentional sharing and reserve unique space for asymmetric marks. |
+
+On a pet, consider the inside of the thigh, underside of the jaw and belly as candidates. Check a lifted leg, raised chin and belly-up pose against the actual camera. A short extra seam may protect the shape of a visible eye patch. Keep a record of which pose exposes each join.
+
 ## A nose that still reads through the grain
 
 Mark what the camera can actually see through the coat. Include the eyelid margins and lips in expression poses and the pads when a paw lifts. At the nose, compare a low view of both nostrils with a three-quarter view of the wing. Shape the soft rolls with broad Draw strokes, reserve Draw Sharp for the central groove and check the lip thickness separately. Keep a plain version for comparison.

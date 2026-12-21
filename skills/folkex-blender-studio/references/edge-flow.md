@@ -107,6 +107,31 @@ For a rectangular **Grid Fill** layout with perimeter `P` and Span `s`, the othe
 
 Changing Span revises a single fill. Compare corner placement, stretched quads and depth before accepting it. Use Offset to turn the layout around the rim. Smooth the back gently, then restore the globe to check clearance where applicable. Closing a socket cannot establish a working blink or confirm a seal elsewhere in the mesh.
 
+### Use the mouth lining as a fitting guide
+
+1. Select the inner return in Edit Mode. Temporarily isolate it and check the lip corner from inside and outside. Restore visibility and check that the same faces are selected. In Sculpt Mode use **Face Sets → Face Set from Edit Mode Selection**. Enable the Face Sets overlay and look through the lip slit. If color spills onto the cheek, fix the selection before shaping the roof.
+2. Isolate the set under the pointer in Sculpt Mode. Check along the muzzle and across its width. A profile can hide a pinched passage. Reveal the head again and check the outside. A Face Set still belongs to the original mesh.
+3. To keep the guide visible while editing a different object, assign the lining vertices to a group and choose it in a temporary **Mask** modifier on the body. With the viewport in Solid, set only the body to **Viewport Display → Display As → Wire**. If the insert vanishes in solid view, check which object is opaque. If the whole animal disappears later, inspect the modifier and group before assuming geometry was lost. Restore the original display and modifier state after fitting.
+
+### Plan the gum arches around the bite
+
+Fit a narrow mirrored strip to the roof. Compare the tip in plan, the slope in profile and the width end-on. For a lower starting shape, duplicate the strip in Edit Mode and reflect it vertically (**Shift D**, confirm, then **S Z -1** if Z is vertical). Check face orientation after reflection. Adjust the lower curve independently. If the design calls for a rear connection, join only those ends and check that the opening between the arches survives.
+
+Leave a lateral space beside the incisor shelf for the canine. Place the cheek teeth before committing to individual gum contours. **A correct total can conceal an inverted bite layout.** For a typical adult wolf, each side has three incisors, one canine and four premolars on each arch, plus two molars above and three below. Doubling gives 20 upper and 22 lower. Check the [Canis dental formula](https://www.utep.edu/leb/keys/dentform.htm) against the intended species and age. A fantasy design may have its own approved count.
+
+### Check a copied row before shaping individual teeth
+
+1. **Selection.** Clear the selection and select one linked island with **L** under the pointer. Zoom out far enough to see both jaws. Compare selected and total counts on the editable cage before and after **Shift D**. For example, a tooth with 42 vertices, 80 edges and 40 faces should add exactly those amounts. A gain of 164 vertices, 320 edges and 160 faces suggests another island came along. Undo the duplication and check the opposite arch.
+2. **Transform.** For a group reflection use **Median Point** and the axis perpendicular to the bite plane. Verify the axis in the transform header. With Individual Origins, separate teeth can turn in place and retain an unwanted height pattern. For a single opposing canine, rotating a duplicate may give the desired direction without reflecting it.
+3. **Orientation.** Inspect Face Orientation after a negative scale. For closed tooth islands recalculate outside with **Shift N** and check again. This cannot fix a misplaced row. In profile check how far the lower incisors tuck behind the upper ones. From above, check the outer offset of the upper cheek teeth against available gum width.
+4. **Contact.** Compare the cage and a level-one subdivision preview. Look along the gum from the rear. A gap under a root can be invisible from the side. Adjust the seat or the tooth and check again from inside the mouth. Preserve a separate valley between adjacent crowns. Recount the last small lower molar on each side. A rest pose leaves clearance during jaw motion untested.
+
+### Join cusps without joining neighboring teeth
+
+Shape a compound crown from two or three tapered pieces. Keep the highest point and the low points between cusps adjustable independently. Remove only the facing patches at their bases. Isolate the pieces to see both open rims and pair the corresponding vertices in order. With **M → At Last**, select the point to retain last. Repeat with **Shift R** on the next pair only if that merge is still the last repeatable operation.
+
+For two matching open rims of eight edges each, a direct weld of eight pairs removes eight vertices and eight edges while preserving the face count. Measure from the open-rim state. A falling face count during this weld warrants inspecting the cusp valleys for collapsed faces. Check the underside for internal walls and trace a linked selection from one cusp to the other. It should stop before the next tooth. If reducing a three-cusp form to two, fill the new opening and use **J** to divide a filled face between nonadjacent vertices.
+
 ### Repair a stretched nostril wing
 
 An inward extrusion around a curled opening can crowd the tip of the wing while stretching the faces below it. In a low oblique view, trace the outer contour around the notch and the inner wall back towards the floor. Check the profile to see whether one row cuts across the recess.

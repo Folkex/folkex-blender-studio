@@ -71,6 +71,15 @@ Count the forms separately. A unified paw block hides the toe count. A footprint
 
 For a late addition, establish leg direction first. Compare the attachment height and protrusion in two views while the small piece still has its own outline. In wireframe check whether its base actually enters the leg. Confirm the active object at Join and the first surface change after remeshing. Look for a jagged lower fringe, a blocked gap or a missing tip. If only one side was modeled, compare both inside margins after Symmetrize, with the source direction recorded. Mirrored brush strokes alone do not demonstrate that the other piece was created.
 
+## Trace the hind leg under a coat
+
+Confirm the limb before copying a label. Follow the leg up to the pelvis or the shoulder when the view crops out the trunk. Between the hock and the hind toes lies the metatarsus. The metacarpus lies between the wrist and the front toes. See the [University of Missouri canine side view](https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pro/4h/Docs/Projects/PlantsAnimals/Dogs/skill-a-thon-dog-parts-id.pdf#page=4).
+
+1. **Locate two turns.** In a side or oblique reference, trace the slope from the forward high point of the pelvis toward the rear hollow near the tail attachment. Mark the thigh as masses between and below them. Check the unmarked photo again. Cross contours drawn over fur suggest volume but cannot determine the depth of a groove.
+2. **Follow the light around the leg.** Track a stripe toward the hock through a small orbit. Check for a ridge on one side, a trough on the other and a corresponding turn in silhouette. If only the highlight travels, leave the surface depth open. A pointed turn at the hock and a gradual transition across the upper thigh can coexist.
+3. **Check what survives.** Compare the first sharp stroke with the surface after smoothing. A narrow line crossing a paw block can suggest a toe boundary while all toes still share one mass. Verify separate tips and the underside before counting them.
+4. **Budget detail by evidence.** Retain the bends that affect the outline and the volume beneath the coat. Record small fur-covered channels as uncertain until a matching groom and view exist. When only the bare sculpt is shown, report what to check later, including whether the leg gap closes under fur or the ridge disappears in motion.
+
 ## Inspect a joined blockout
 
 - **Before Join**, inventory every required copy in each part's stack. [Join](https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/join.html) retains the active object and does not apply the other objects' modifiers. Preserve an editable source before committing a reflection to the mesh. Check both shoulders from above immediately afterward.

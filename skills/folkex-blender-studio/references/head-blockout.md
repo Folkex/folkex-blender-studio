@@ -24,6 +24,21 @@ Use the outer eye corner to estimate the mouth corner only when the reference su
 3. Observe the same head angle through Grab, Draw Sharp and smoothing. A change in where the dark seam ends can come from extending the groove on a stationary cheek. Look for motion of the corner mass as well. An underside view can reveal a thin bright shelf, a step or a cut that runs too deep.
 4. Recheck the relationship after the next orbit and any undo. Record seam placement, actual mouth opening and the ability to close the lips as separate findings. A sculpted groove cannot establish the last two.
 
+## Did the jaw correction erase the mouth corner?
+
+A line that reaches the cheek can still lack a clear endpoint. Follow the same corner through the unmasked profile, the protected edit and the first view after the mask clears. If the nose tip, angle of the jaw and ear base change their relative positions during an orbit, find a closer view match before measuring.
+
+| Moment | What to trace | What can go wrong |
+| --- | --- | --- |
+| Before the mask | Trace the edge of the lower lip, the underside of the chin and the sweeping turn toward the throat separately. Check where the lower lip starts relative to the upper tip. | A broad coat or a lifted snout in the photo can make a correct jaw look deep. A panting animal can help with the nose shape but gives poor evidence for closed lip contact. |
+| Lasso Mask from the side | Look for a dark upper muzzle with protection extending just beyond the mouth corner. Check the lower lip remains exposed. Record symmetry and Front Faces Only. | A profile can hide unprotected islands between the upper lip and the chin. Examine the underside, both corners and the far side before interpreting a broad pull. |
+| Grab with the mask active | Track the chin against the nose tip and the corner against the eye. A large circle can overlap both jaws while the protected region holds. | A pale island can follow the lower lip. A lower edge accidentally included in the mask can stay behind and form a spike. |
+| After Alt+M in this keymap | Locate the end of the dark seam again. Check the change of direction of the upper lip and the small supporting rise below it. Compare a low view with the original profile. | The curved end of the painted patch can imitate a finished corner. If the seam simply fades into the cheek after clearing, look for the short return where the margins converge. |
+
+In one closed canine mouth the seam rises gently, turns down a short distance at the corner and blends into the cheek. A local Draw pass can define the turn without lengthening the opening. Compare the face at a distance before accepting the angle. A long upsweep or a deep descending notch may read as a permanent expression. Check the actual reference for the intended resting shape.
+
+**Use the inverted view carefully.** Trace the outline from the tip of the chin to the throat without relying on the familiar appearance of a face. An orbit through the underside can end on the opposite side. Follow the axis widget, nearest ear and visible nostril. A change in apparent curvature between those profiles can reflect asymmetry or a different camera angle. Compare a matched upright view before assigning the change to a stroke.
+
 ## Distinguish facial planes from tool marks
 
 Trace the forehead from the crown toward the bridge. A shallow central trough can coexist with fuller sides. Compare the last accepted inverted stroke with the surface after smoothing. At the nose, separate the slight arc along the bridge from the steeper turn into the brow and the short return under the tip. A guide drawn on the coat cannot locate the internal boundary between cartilage and bone.

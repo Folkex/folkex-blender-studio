@@ -43,7 +43,7 @@ For selecting photos, measuring proportions, reading facial planes or checking t
 
 For a missing paw, toe or pad separation, ground contact, hock shape, uneven shoulder, tail taper, mirrored part or joined blockout, use [Limb blockout and symmetry](references/limb-blockout.md).
 
-For head pitch, muzzle proportions, a second smile below the nose, ear spacing, thin folds or changes after rebuilding the surface, read [Head and ear blockout](references/head-blockout.md).
+For head pitch, muzzle proportions, a second smile below the nose, jaw masking, missing mouth corners, ear spacing, thin folds or changes after rebuilding the surface, read [Head and ear blockout](references/head-blockout.md).
 
 For eyes that look unfocused, protruding, uneven or buried, trace [Eye construction and socket fit](references/eyes.md). It covers the two surfaces of a modeled eye, reflection across the face, refitting the lids after a spacing change and checking an unwanted expression against the opening.
 

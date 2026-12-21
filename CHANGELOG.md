@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a way to trace a jaw correction through a temporary mask and identify the lip corner after the mask clears. Added checks for lost eyelid shape after a change in depth, including the direction of a mirrored eye adjustment.
 - Added checks for a second apparent smile below the nose, eye shape independent of gaze and a thin ear fold. Distinguished visible ear thickness cues from evidence of subsurface scattering. Clarified when head and body can progress separately.
 - Added a check for deliberately softened eyelid details and a way to distinguish the retained lid margin from temporary brush marks on the cheek.
 - Added a projected mouth corner comparison, checks for temporary cheek marks and a way to verify voxel spacing across successive passes on an isolated head.

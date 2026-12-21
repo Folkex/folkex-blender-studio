@@ -45,6 +45,17 @@ For a symmetric pair with centers 36 mm from the facial plane, moving the source
 
 Report globe spacing, lid contact and gaze separately. Check blink closure and clearance through eye turns only when motion evidence exists. See [rigging](rigging.md) and [facial landmarks](anatomy.md).
 
+**Read the sign of a small move.** In one frontal view the red arrow points left on screen. With the center plane between the eyes, a selected source on screen right moves outward under negative global X. Confirm the local mirror plane and object transform before applying that interpretation elsewhere. A Smooth size of 3.5 mm beside a translation of −0.7 mm describes influence and displacement separately. In an aligned symmetric pair, a confirmed 0.7 mm outward move on one side would add 1.4 mm to center separation. Use the settled value if available. A drag can reverse before the header disappears.
+
+## Did fitting the lid change the expression?
+
+1. **Save the frontal comparison in the notes.** Find both corners, the apex of the upper arc and the lowest point of the lower arc in the last accepted view. Record the opening height divided by its width. Choose fixed landmarks on the bridge to recover the view after orbiting.
+2. **Read depth in profile.** Compare the forward reach of each lid where it crosses the globe. In a nearly tangential view from below, look for a long flat shelf, a sudden notch or a bright band interrupted before the corner. Follow the contact through a small turn. Darkness beneath a rim can be a shadow. A visible gap requires independent evidence.
+3. **Return to the same front view.** A deeper recess under the upper rim can coexist with a rounder opening. For example, if a 40 px opening grows from 16 to 21 px high at constant width, its ratio rises from 0.40 to 0.525. Use the prior expression as a comparison, with no universal target ratio. Compare the corner heights as well. A uniform lift of both lids can leave the ratio unchanged.
+4. **Locate the edit before proposing a fix.** Check the active object and whether the globe stayed fixed. If only the head changed, trace the path of the lid margin over the globe. Recheck the frontal arc after the last undo, smoothing pass and local Grab adjustment. Then inspect contact again from below. Report which view recovered and which is still missing.
+
+Spoken location names can be ambiguous. If a narrator describes a hollow “in the middle of the eyes,” check where the brush lands. A stroke descending from the forehead along the bridge between the sockets gives no reason to indent the globe. Likewise, a change to the brow silhouette in profile may alter perceived eye height while the eye object stays in place.
+
 ## Diagnose a stern look before changing gaze
 
 Match the head turn, pitch and roll. Trace the exposed opening on a reference with the intended expression. Start at the corner toward the ear, follow the upper margin to the nose side, then return along the lower margin. Mark only places where the direction changes appreciably. Ignore the edge of dark fur, the pupil and any secondary crease.

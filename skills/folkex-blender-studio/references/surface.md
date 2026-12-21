@@ -23,6 +23,29 @@ For procedural relief, inspect a copy with a nose vertex group and Displace belo
 
 Keep a copy with the texture editable before applying Displace to the sculpt levels. Soften the transition into the surrounding skin locally. Verify that the central groove is still legible at the intended camera distance. Check any exported game asset separately. Dense sculpt detail alone gives no evidence of runtime fidelity.
 
+## Keep openings clear while sculpting skin
+
+After transferring relief into Multires, compare the outer wing, inner nostril and rim in the same low view. For unwanted relief inside the opening, try a small Multires Displacement Eraser stroke on a copy. Check the underlying form immediately. The brush can also erase earlier sculpted folds. Reserve Smooth for blending a transition where averaging neighboring points is acceptable.
+
+Check brush symmetry against the actual texture. The left and right nostrils might share a contour while individual cells fall in different places. If a correction to a valley on one side dents a peak on the other, undo, disable the relevant axis for local repairs and check both sides again. Confirm the toggle in the header before interpreting a mirrored stroke.
+
+Record radius, zoom, sign, strength and the active brush texture at each pass. Compare a broad, light textured stroke against a smaller stroke with the texture cleared. Inspect the slot when changing tools. A lingering texture can turn a deliberate crease into a string of pits.
+
+| Region | First pass | Detail and failure check |
+| --- | --- | --- |
+| Eyelid | Subtle grain on the skin around the socket | Vary the length and spacing of short folds. Check that the lid margin stays continuous over the eye. |
+| Sole | Light raised grain on each contact pad | Make a second count from below and behind, including any higher wrist pad. Reserve narrow cuts for localized wear. |
+| Lip | Follow the thickness around the mouth corner | Run short raised folds across the lip and check the edge from inside. A regular row of deep grooves can break the mouth line at a distance. |
+| Tongue | Establish the thicker middle, thinning sides and tip in profile | Add quiet surface texture before individual accents. Restore the teeth and check both arches before accepting the thickness. |
+
+For access to the mouth, limit a linked selection with a temporary hidden boundary and use **Face Set from Edit Mode Selection**. Orbit to check what the set includes. Hiding the set affects faces on the active mesh. Separate eyes, teeth or tongue can still obscure the work. Use Local View for object isolation, then exit it and reveal hidden regions before checking the assembled mouth.
+
+## Check detail before model delivery
+
+When fine marks disappear on leaving Sculpt Mode, read **Viewport**, **Sculpt** and **Render** on the same Multires modifier. Compare a small region at matching levels within the memory budget, then restore the intended working level. Raising Viewport changes what the artist sees. Check any exported surface independently.
+
+Save an editable master. On a delivery copy, use consistent character and part names, check references before renaming, and apply Mirror only when the receiving workflow requires it. Recheck seams, shape keys, mask groups and rig bindings. Compare the scene inventory with the separate Orphan Data list. Inspect intended reuse, linked data and retained assets before any purge. Reopen the copy and verify the assembled silhouette and one area of fine detail.
+
 ## Read the paint in passes
 
 Begin with major value groups. On fur, locate the dark dorsal region, throat and muzzle in a neutral view. Follow secondary warm or cool changes within each region. Inspect spots, edge breakup, sparse areas and root-to-tip changes last. Distinguish a coat marking from a baked lighting gradient.

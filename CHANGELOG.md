@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for uneven sculpt relief, independent brush texture and symmetry settings, mouth isolation and Multires detail during model handoff.
+
 - Added a diagnostic for exposed skin that separates nose shape, displacement height, pattern spacing, mask coverage and local mesh resolution.
 
 - Added a tongue fitting guide and a jaw-opening diagnostic for upper lip drift, detached arches, tooth contact and corrective shapes.

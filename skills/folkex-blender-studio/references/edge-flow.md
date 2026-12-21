@@ -275,6 +275,24 @@ Look down the tail from behind, then examine the last two rows from the side and
 
 Report the state of the mesh and the shape separately. In the example, the tip patch was considered complete while the rear silhouette was still judged too thin. The same distinction matters at the foot. A sculpt with grooves across a continuous central mass gives no evidence of an open passage between toes. Record interdigital separation as deferred until there is a reference or design decision for its depth.
 
+## Fit repeated toes before closing the paw
+
+Trace the end of the leg grid and the high points of the pads from above, in profile and from underneath. The sculpt can run continuously between toes. In that case keep the webs open in the new mesh while you establish the crest of each digit. An early attempt to trace a deep cleft can project both sides onto the same ridge.
+
+Build one small patch over a toe. Check its tip direction in plan and the drop toward the pad in profile. Duplicate just the usable patch in Edit Mode, rotate and scale the copy to its neighbor, then adjust the rows individually. Preserve the differences in toe length, splay and pad height. Leave the ankle, web and sole connections for a separate pass.
+
+**How much was copied?** An open grid three points across and five points long has 15 vertices, 22 edges and 8 quads. An unmerged duplicate adds those totals. Two copies plus four new connecting faces can produce a net gain of 30 vertices and 20 faces. Dividing that face gain by two would overestimate the patch. Read the counters immediately before and after each duplicate. A face added between strips proves only that the local gap changed.
+
+For a later closure check, isolate the new mesh. Follow each web from the dorsal side to the sole, check for coincident loose boundaries and compare pad contact from below. A mirrored preview can show two complete-looking feet while the active mesh still has open tips. Test the front and rear contact poses independently when animation is available.
+
+## Project a neck across separate sculpts
+
+When a low-resolution cage crosses a head and torso sculpt, identify the object used by the active Shrinkwrap modifier. If a single projection surface is needed, keep the original parts intact and join working duplicates in Object Mode with the intended target active. Keep the editable cage separate. Confirm the target field after the join and check the display state of any earlier Shrinkwrap modifiers.
+
+Watch the names in the Outliner after moving backups into a collection. In one example the selected pair became one object while the vertex total stayed fixed. That establishes an object join. The overlapping shells can still have separate boundaries. If an actual weld matters, inspect the seam in Edit Mode and trace connected geometry across it.
+
+Compare the back of the neck, the area below each ear and the throat independently. Inspect the cage with projection both visible and hidden on a working copy. A smooth profile can hide rows switching to the inner shell near the jaw. When a row doubles back, inspect the projection target and nearby overlap before smoothing. Compare spacing and silhouette after each relaxation pass, then recheck the open border that will meet the face.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

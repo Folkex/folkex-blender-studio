@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for repeated toe patches, open paw boundaries and neck projection across separate sculpts. Explained how to distinguish an object join from a welded seam.
+
 - Adopted Geo-Scatter for detailed botanical environments. Updated the seasonal gallery with nine scatter systems and restored the alpine composition across 454 placements, including 17 pines. Documented the tested setup and manual placement checks.
 
 - Paired the editable stylized island with a render-only seasonal study using licensed botanical models. Documented the shared stage, placement method and asset requirements.

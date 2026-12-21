@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Compared pad and tail extensions with the same point count, added an axial taper check and reconciled selected edges and faces with open strip cuts.
+
 - Traced changing foreleg rim counts, two rejected connections and the repair of a seven-sided face to redirect a row beneath the chest.
 
 - Explained which paw boundaries can close with quads, how to distinguish a lengthwise cut from new rings and how to detect discarded chest edits across a mode change.

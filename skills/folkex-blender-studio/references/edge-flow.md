@@ -234,6 +234,36 @@ The diagnostic question is whether the proposed row crosses the high shoulder. M
 
 **Cross-check the reconstruction.** From immediately after deletion to the last local fill, the totals changed by **15 vertices, 31 edges and 17 faces**. The short cut accounts for 15 vertices, 29 edges and 14 faces. The two connectors and three quads account for the rest. This is a reconstruction from the visible boundaries and counts. Even a fully reconciled surface still needs a moving elbow and shoulder check before judging deformation.
 
+## Distinguish a pad ring from a mirrored tail section
+
+Count the **editable edges** before deciding how to extend a selection. A reflected preview can make two endpoints look connected. After redirecting rows through the foreleg, check the lower rim again. In one example it had grown from 21 to 26 edges. The smaller boundary around the protruding pad on the back of the limb was a different selection altogether.
+
+| One extension without merges | Selected points and edges | Added vertices, edges and faces |
+| --- | --- | --- |
+| Closed rim around the pad | 14 and 14 | 14, 28, 14 |
+| Open border beside the pad | 17 and 16 | 17, 33, 16 |
+| Open half section across the tail | 14 and 13 | 14, 27, 13 |
+
+For a simple extension each original point supplies a connecting edge. Each original edge supplies a new edge and one quad. An extra row around the pad can therefore leave its center open. Check underneath for the small pointed toe and trace the remaining border before inferring that the foot is finished. For the adjacent strip, two intermediate cuts create three bands. Look for three side connections at **each** end. Count the retained edit once. In the example the first extension was undone, snapping was turned off and the same number of points appeared again.
+
+### Check the tail along its axis
+
+1. Compare the upper and lower contours in profile. Then look down the length of the tail. A section that follows the profile can still project far outside both flanks.
+2. Compare the editable cage with the projected result. Check the viewport icon on the specific Shrinkwrap modifier and leave Mirror accounted for. Narrow and reposition the section in the axial view, then inspect the projection again. A disabled Apply command in Edit Mode and a disabled viewport preview are separate observations. Check the stack in Object Mode before claiming the projection was applied.
+3. Place an intermediate section at the change of taper. Compare the lengths and curvature on either side before choosing the spacing. Recheck the profile and width after smoothing. Keep the center seam and distal end visible whenever judging closure.
+
+### Reconcile dense cuts with a smaller selection
+
+For **c** parallel cuts across a simple open strip of **k** quads, each row adds **k + 1** vertices, **2k + 1** edges and **k** faces. Assume distinct vertices and no merges. When only the new vertices are selected, the selected faces span the **c − 1** spaces between new rows. The two outer bands still meet unselected old vertices.
+
+| Open strip | Added vertices, edges, faces | Selected vertices, edges, faces |
+| --- | --- | --- |
+| 16 quads, 2 cuts beside the pad | 34, 66, 32 | 34, 49, 16 |
+| 13 quads, 17 cuts toward the root | 238, 459, 221 | 238, 445, 208 |
+| 13 quads, 24 cuts farther along the tail | 336, 648, 312 | 336, 634, 299 |
+
+The selected edges comprise **ck** along the rows and **(c − 1)(k + 1)** between them. The apparent shortfall of 14 edges in each tail selection comes from comparing a selection with a change in totals. Check the actual spacing on each span before borrowing a cut count. These counts alone establish neither tip closure nor performance in a bend.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

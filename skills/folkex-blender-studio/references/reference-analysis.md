@@ -29,6 +29,26 @@ Choose a primary side view for identity. Prefer even, diffuse light for judging 
 
 Keep the placement diagram hidden while sampling the photo. For each family label a shadow, midtone and light sample by source location and value. Compare saturation separately. A midtone may be brown inside a dark saddle. Look at neighboring hairs within the same patch. If a tiny move changes the color dramatically, check for a crossing strand, an edge between markings or a glint. Keep those exceptions separate from the representative swatches. The resulting range describes this photograph under its lighting. Check another view before assigning base color.
 
+Check the order of the samples in every row. The darkest patch in one family may have the strongest blue cast while a warmer family peaks in saturation at its middle value. Read the selector in the same color model for both rows. A near-black pixel can show a large relative saturation change for a tiny channel shift. Keep the original sample beside any lighter interpretation of backlit fur and record why it changed.
+
+### Follow a boundary along its length and across it
+
+Trace the path at whole-body scale first. At each change of direction, look across the band at hair scale. Record its width, contrast and how far strands from one side enter the other. A crisp edge can follow an uneven curve and spread into a soft blend farther down the same shoulder.
+
+| Observation | What to record for painting | Failure to check |
+| --- | --- | --- |
+| A broad change remains after the individual hairs disappear at a distance | Mark both limits of the fade and its direction. Keep a quiet interior on each side. | A soft brush over the whole marking erases the underlying form. |
+| A narrow break persists at both scales | Trace the few distinctive corners and changes of slope. Check each side for a rim light or shadow. | A line of constant width can create a false dark seam. |
+| The groups separate clearly at a distance but contain each other's colors up close | Mark where each color crosses the join. Record clump direction, length, density and the reach of occasional outliers. | A uniform spray extends far beyond the observed overlap. |
+
+Where these occur together, inspect the broad fade alone, then clusters, then isolated tips. If the marking vanishes with the tiny flecks hidden, review the underlying value separation. If the flecks look like evenly spaced dots, compare the spacing and taper against nearby tufts. Keep any illustration of the brush footprint in the key. A soft annotation or a spoken description of light cannot establish a layer blend mode.
+
+### Distinguish lasting markings from recent contact
+
+On a separate guide, trace how a specific posture and surface would meet. A paw touching wet soil on every step and a thigh brushing grass once suggest different coverage. A seated pose can reveal a contact face hidden in a standing view. Verify the underside before assigning a pad or nail color. At the mouth compare a relaxed corner in another light before interpreting a dark patch as residue.
+
+Use a distinct guide symbol for repeated contact and occasional transfer. Vary density inside plausible contact areas. Keep unsupported stories tentative. Hide this guide and check that the coat still identifies the individual. A temporary stain belongs to the animal's current state and should be removable without editing its permanent markings.
+
 ## Make a measurement auditable
 
 1. Verify the display aspect ratio. Use a single undistorted image and label the near and far limbs. Note the image width and height, zoom state, crop and orientation.

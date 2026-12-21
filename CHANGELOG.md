@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-scale coat edge check, guidance for comparing saturation across patches and a separate contact guide for temporary surface marks.
+
 - Added sampling checks for value and saturation changes inside a single coat marking.
 
 - Added a coat reference workflow for comparing marking boundaries across animals, documenting color assumptions and checking obscured joins before painting.

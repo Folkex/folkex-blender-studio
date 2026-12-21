@@ -23,6 +23,12 @@ For an approved diagnostic on a working copy, use a generated **Color Grid** wit
 
 On a pet, consider the inside of the thigh, underside of the jaw and belly as candidates. Check a lifted leg, raised chin and belly-up pose against the actual camera. A short extra seam may protect the shape of a visible eye patch. Keep a record of which pose exposes each join.
 
+### Check an ear seam and its UV selection
+
+Follow the attachment behind the ear. Where a loop stops at a pole, add shorter segments with Shift+Alt-click or use Ctrl-click from the active edge to a nearby destination. Inspect the path from below before marking it. In face mode, deselect everything and use Select Linked under the pointer with **Seam** as the delimiter. If the selection escapes onto the skull, check for a gap. Clearing a seam changes that boundary. It does not rebuild an existing UV island.
+
+With UV Sync Selection off, select the intended mesh faces to display their UVs. With sync on, a single mesh vertex can select UVs on both sides of a split. If moving an ear pulls on the head island, cancel the move. Check sync, then isolate the intended UV island and inspect both borders before confirming.
+
 ## A nose that still reads through the grain
 
 Mark what the camera can actually see through the coat. Include the eyelid margins and lips in expression poses and the pads when a paw lifts. At the nose, compare a low view of both nostrils with a three-quarter view of the wing. Shape the soft rolls with broad Draw strokes, reserve Draw Sharp for the central groove and check the lip thickness separately. Keep a plain version for comparison.

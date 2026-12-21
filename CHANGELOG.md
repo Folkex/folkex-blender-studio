@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added ear seam closure and synchronized UV selection checks.
+
 - Added a labeled grid workflow for checking UV coverage, distortion, seam continuity, texel density and overlap before painting.
 
 - Added a facial expression check that separates eyelid pose from coat markings, with muzzle coverage, ear comparisons and recovery steps for stray annotation strokes.

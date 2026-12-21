@@ -42,6 +42,31 @@ Distinguish three stages. A **drawing** proposes directions. A **wire junction**
 4. When the drawing layer is hidden, inventory the remaining vertices. Follow one new edge from the shoulder around the breast. A crossing that vanished with the drawing has no demonstrated mesh connection. Use the [surface fitting checks](sculpting.md) for projection and depth.
 5. Read the [Mirror modifier](https://docs.blender.org/manual/en/3.6/modeling/modifiers/generate/mirror.html) on the working mesh. An empty Mirror Object field means its own origin and local axes define the plane. With X selected, check where local X is zero. Merge joins corresponding points within tolerance. Clipping restricts crossing during edits. A point already beyond the plane outside tolerance can remain there. Neither option confines the entire mesh to positive world X.
 
+## Follow the shoulder into the chest
+
+Track the **high shoulder junction**, **fold behind the foreleg** and **inside of the breast** separately. They can overlap in profile. Start on the side, follow the rear edge of the upper limb toward the elbow, then use the view between the forelegs to follow the strip around to the breast. A short V seen head-on may be the end of two paths with no faces between them yet.
+
+### Which points became connected?
+
+If the artist duplicates a five-spoke junction, locate the original after the copy moves. Count the center and each neighbor on the copy. Follow the ends of its branches as the artist reshapes them to fit the crease behind the leg. The center can remain distinct from both the elbow and the top of the shoulder. Two close endpoints can still belong to disconnected chains.
+
+| Visible event | Inspect next |
+| --- | --- |
+| Two separate endpoints selected, then F | Trace the new connecting edge. Rotate through the fold. A segment can disappear behind the sculpt while its endpoints remain visible. |
+| Subdivide on a long connector | Record the new point and the exact portion selected for a second split. Splitting one half again and moving its midpoint can put more support at one end. |
+| M on nearly coincident endpoints | Watch the menu to closure. [At First](https://docs.blender.org/manual/en/3.6/modeling/meshes/editing/mesh/merge.html) retains the first selected position when the selection order is available. At Center can shift both endpoints off a curved reference. Confirm the surviving position and trace the incident edges. |
+| F on four corners, then on a boundary edge | Check both side paths. If each leads to the next corner, a new cross edge can complete a cell. In a successful extension the selection advances to that cross edge. Follow an undo and repeat if present. A large face crossing the crease is a reason to recount the selected corners. |
+| Ctrl+R over the curved strip | Follow the yellow path around the elbow, read the cut count and inspect the retained rows after the overlay clears. An extra G or slide can move points away from their initial positions. A preview of many cuts can leave no extra rows at all. |
+
+The [3.6 face creation guide](https://docs.blender.org/manual/en/3.6/modeling/meshes/editing/vertex/make_face_edge.html) describes context-sensitive fills. The [current manual](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/vertex/make_face_edge.html) describes boundary extension from a single vertex or edge. A recording of F alone cannot identify [the F2 add-on](https://docs.blender.org/manual/en/3.6/addons/mesh/f2.html). Confirm an add-on from the enabled list or an explicit dependency before attributing a result to it.
+
+### Is the dark patch reversed?
+
+1. Locate the patch relative to a stable edge. Check whether the smooth reference and the new cage are visible together. Gray islands at intersections can come from either surface. Keep the affected mesh unidentified if the recording never isolates it.
+2. Follow the actual selection and operation history. An initial Shift+N can be undone. Look for the subsequent **Recalculate Normals** result and compare the same faces with selection tint accounted for. [Recalculation](https://docs.blender.org/manual/en/3.6/modeling/meshes/editing/mesh/normals.html) uses adjoining faces at an angle. A flat isolated grid gives it no meaningful outside.
+3. In the Blender 3.6 [Face Orientation overlay](https://docs.blender.org/manual/en/3.6/editors/3dview/display/overlays.html), blue is front-facing to the viewer and red is back-facing. A red island viewed from outside among blue neighbors warrants investigation. A whole view that turns red as the camera passes inside and returns to blue on exit is consistent with an outward-facing shell.
+4. A check made only after the operation establishes the visible result. It leaves the original cause, coverage of hidden faces, seam welding and elbow deformation open.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added sampling checks for value and saturation changes inside a single coat marking.
+
 - Added a coat reference workflow for comparing marking boundaries across animals, documenting color assumptions and checking obscured joins before painting.
 
 - Added Krita guidance for sampled color mismatches, variation per dab or stroke, layer fitting and off-canvas data retention.

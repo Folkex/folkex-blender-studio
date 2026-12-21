@@ -25,6 +25,10 @@ Choose a primary side view for identity. Prefer even, diffuse light for judging 
 3. Follow each band across the body. Verify the inner leg, paw and tail root in a rear or underside view. Where two outlines cross, identify the visible coat, hidden surface and any background. Leave an unresolved join open. A diagram can extend past a foot or into a second animal.
 4. Hide the guides. Check the order of the patches at thumbnail size, then inspect the width of each transition, the shape of its edge and finally individual tufts. A pale stripe that follows only the lit silhouette needs a second lighting angle before it belongs in a pigment mask.
 
+### Sample within each marking
+
+Keep the placement diagram hidden while sampling the photo. For each family label a shadow, midtone and light sample by source location and value. Compare saturation separately. A midtone may be brown inside a dark saddle. Look at neighboring hairs within the same patch. If a tiny move changes the color dramatically, check for a crossing strand, an edge between markings or a glint. Keep those exceptions separate from the representative swatches. The resulting range describes this photograph under its lighting. Check another view before assigning base color.
+
 ## Make a measurement auditable
 
 1. Verify the display aspect ratio. Use a single undistorted image and label the near and far limbs. Note the image width and height, zoom state, crop and orientation.

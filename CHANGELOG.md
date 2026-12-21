@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Explained which paw boundaries can close with quads, how to distinguish a lengthwise cut from new rings and how to detect discarded chest edits across a mode change.
+
 - Traced two separate projection steps on a calf, reconciled closed ring cuts with the smaller face selection and added a check for the transition over the heel.
 
 - Added worked vertex, edge and face counts for a thigh strip, a missing interval and a long mirrored cut. Separated knee spacing from edits at the tail root.

@@ -175,6 +175,34 @@ For example, a 23-edge rim increased the totals from **1,661 / 3,242 / 1,580** t
 
 At the raised heel, trace the narrow rear patch over the bulge. In profile, mark the openings between that patch and the lower front of the joint. From behind, check whether cross edges actually connect the vertical runs. A planned five-edge junction on each side is a prediction until the surrounding faces close. Recount incident edges at each interior vertex before labeling the poles. Review both sides separately.
 
+## Can the rim above the paw close with quads?
+
+Confirm the shape of the rim before counting. In profile it may follow the slope above the toes while in front view it hangs off one side. Check the outer toes, the narrow back of the foot and the width of the leg above the rim. After a change in snapping, confirm whether the original extrusion survived. If the total rises by 23 points, falls by 23 and rises by 23 again, only one new ring remains.
+
+### Test the proposed patch
+
+Trace a single simple boundary on the surface to be closed. Count each edge once. At a mirror seam first determine whether the editable path is just half the eventual boundary. For a manifold patch of **F** quads with **I** internal edges and **B** boundary edges, counting the four sides of every face gives **4F = 2I + B**. Each internal edge has two incident faces in the patch. Each boundary edge has one.
+
+- An unchanged boundary of 23 edges cannot enclose only quads. Adding vertices strictly inside it cannot fix the parity. A face with an odd number of sides changes the calculation. The restriction concerns an all-quad patch.
+- An even rim passes this test. It can still give a twisted grid, poorly placed corners or a pinched bend. If considering [Grid Fill](https://docs.blender.org/manual/en/3.6/modeling/meshes/editing/face/grid_fill.html), compare Span and Offset against the desired corner positions. Check how rows continue toward the toes. The worked example stops above the foot and provides no evidence that a particular cap deforms well.
+- If the proposed patch has more than one boundary component, **B** counts all boundary edges together. For example, a band of 23 quads between two 23-edge rings has 46 boundary edges. This explains why the extrusion can succeed before the cap question arises.
+
+### Audit the cost of one extra interval
+
+Follow the preview from the rim toward the body. A cut running **along** the limb can add one point to the rim while continuing through 82 faces, adding 83 vertices and 165 edges overall. Look at the other endpoint and inspect spacing the whole way back. A cut running **around** the limb creates an intermediate ring and leaves the original rim count unchanged.
+
+In the observed sequence, eight subsequent rings added 192 points, 384 edges and 192 faces. That gives **24 points per ring**, consistent with the intended correction. During Edge Slide at zero the selection read **192 / 192 / 0**. One frame later, in vertex mode, it read **192 / 360 / 168**. The extra 168 selected edges and 168 selected faces belong to the seven bands between new rings. The mesh totals stayed at **2,272 / 4,463 / 2,190**. Wait until the operation settles before comparing the selection with the formula above.
+
+Projection and brushing can overlap. Here the first pass with Slide Relax occurred with live Shrinkwrap. The artist then applied it below Mirror, enabled the next copy and continued brushing. Identify the active monitor on both sides of the menu action. A smooth silhouette alone cannot establish which step changed the editable surface.
+
+## Recheck the torso after a distant cut
+
+Trace new paths around the tucked belly from below and across the shoulder from the front. A path added near the foot can travel up the leg. A path added beside the shoulder can turn down the ribs. Locate narrow rows along the full route before deciding where a further cut would help.
+
+For **two** open cuts side by side across 21 quads, expect 22 points per row. Both rows together add **44 vertices, 86 edges and 42 faces**. When only those points are selected, the two paths contribute 42 selected edges and the links between them contribute 22 more. Only the 21 faces between the paths are fully selected. A neighboring single cut of the same length selects **22 points, 21 edges and zero faces**, yet adds 21 faces to the mesh.
+
+Check the last edit before a mode change. In a chest example the point total rose from 2,914 to 2,936 and then 3,004. A short cut under the chest brought it to 3,020. Undo restored 3,004 before the next brush pass. A review based on the brightest selection would preserve a discarded cut. Compare the final front view with the open edge on each foreleg and record only the routes that remain.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

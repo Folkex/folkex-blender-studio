@@ -80,6 +80,29 @@ Confirm the limb before copying a label. Follow the leg up to the pelvis or the 
 3. **Check what survives.** Compare the first sharp stroke with the surface after smoothing. A narrow line crossing a paw block can suggest a toe boundary while all toes still share one mass. Verify separate tips and the underside before counting them.
 4. **Budget detail by evidence.** Retain the bends that affect the outline and the volume beneath the coat. Record small fur-covered channels as uncertain until a matching groom and view exist. When only the bare sculpt is shown, report what to check later, including whether the leg gap closes under fur or the ridge disappears in motion.
 
+### Match each photo to a specific question
+
+Use a standing side view to judge the long contour of the shin. A second photo may show the inside of the far leg through the gap, even when grass hides both feet. A backlit foot on bare ground can complete the leading outline. Mark the slope of the ground and the side of the paw visible in each. Keep the loaded stance as the basis for proportions. A lifted foot can clarify a hidden edge while giving a poor estimate of the loaded angle.
+
+Use a clear prominence such as the point of the hock as a local reference. Locate the knee and the paw relative to it, then trace the volumes between those points. At the knee compare where the thigh rounds off with where the shin begins to taper. A small change in plane between the two can explain a bend that looks mechanical when drawn as a sharp corner. Check that the change survives a short turn before emphasizing it. The surface marks alone cannot locate a rig pivot or a muscle attachment.
+
+When the legs overlap during a turn, follow the tail root and the two hocks through the intermediate frames. If a ridge disappears behind a nearer limb and returns, compare the same side before and after the occlusion. A switch of the nearest leg can reverse the apparent direction of a correction.
+
+## Check a four-toed hind paw
+
+Use the [gray wolf example](https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=135027&inline=#page=7) only for a design with the corresponding hind foot. Keep the intended digit count for the character. If the design calls for the middle pair to sit higher and lead the outer pair, make four independent checks.
+
+| Question | Evidence to compare | Common misread |
+| --- | --- | --- |
+| Which tips lead? | In a top or sole view, follow the long axis from the back of the paw toward the center of the toe row. Project each tip along that axis. | A turned paw can put an outside toe farthest right on screen. |
+| Which crowns rise highest? | In an end view, compare each upper arc above the same support plane. Check the rise in profile. | A tall crown can still have a low contact surface. |
+| Where do the forms divide? | From below, follow the boundary between the main pad and the row of smaller forms. Trace each of the three divisions in the row around the front edge to its corresponding valley on top. | A crosswise groove can look like another division. A deep cut in the middle can end before it reaches the tip. |
+| Which areas could touch the ground? | Check the underside against the intended ground in side and end views at the same pose. Look for an isolated low point that would lift the rest of the paw. | A dark underside in a tilted view gives no contact measurement. A static sculpt cannot demonstrate a planted step. |
+
+For a clawed design, mark the high point of each toe, the intended claw exit and the front of the contact pad separately. Follow the arc between them in profile. Check the available space in front of each toe from above. A recess between two toes belongs to the division. Placing the claw there would make it straddle the pair. Record the clearance as provisional until the claw itself is visible.
+
+For a mitten-like result, first compare the outline at the intended viewing size. If the tips end in one straight edge, address their reach and crown shapes before deepening the cuts. If the outline already works, inspect the valleys at close range. A row of square steps across the sole calls for a check of mesh density and brush footprint. Recheck the broad pad, tip order and the opposite foot after blending. Grooves can describe distinct toes on a connected surface. Independent movement needs its own evidence.
+
 ## Inspect a joined blockout
 
 - **Before Join**, inventory every required copy in each part's stack. [Join](https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/join.html) retains the active object and does not apply the other objects' modifiers. Preserve an editable source before committing a reflection to the mesh. Check both shoulders from above immediately afterward.

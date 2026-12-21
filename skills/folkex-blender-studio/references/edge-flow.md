@@ -24,6 +24,41 @@ Manual and automatically generated meshes need the same review. An all-quad targ
 
 Human diagrams can help separate actions. Orbicularis oris helps close and project the lips. Zygomaticus major lifts the corner and depressor anguli oris lowers it. Orbicularis oculi contributes to lid closure. Opening the jaw involves a separate system including suprahyoid muscles. See the [facial muscle table](https://www.ncbi.nlm.nih.gov/books/NBK603755/table/article-156219.table1/) and [jaw opening study](https://pubmed.ncbi.nlm.nih.gov/32223399/). For an animal, locate the equivalent contact and motion in references for that species. Check [eye fit](eyes.md) and [muzzle shape](head-blockout.md) before attributing a crease to the rig.
 
+### Plan a snarl from the cheek to the bridge
+
+1. Compare rest and upper-lip lift in the reference. Mark where the skin bunches beside the nose and which way the crease travels toward the eye. A neat fan radiating from the eye can cross that crease. Sketch an alternative that takes a cheek row up onto the bridge. Check it from above as well as in profile.
+2. In Blender, use **Annotate → Placement → Surface** to place the sketch on the sculpt. Fade the marks while laying out the eye, lip and nose boundaries. Hide them to inspect actual edges. Show them again to compare the fold direction.
+3. Trace the cheek row into the bridge before filling the space above the lip. If the sketch brings six branches to a planned five-edge junction, try ending one row at a neighboring junction while preserving the lid margin. Count again on the filled cage. A drawn intersection is only a proposal.
+4. Review a blink alone, then a lip lift alone and finally both together. Watch for a dragged lid, a pinched bridge and a shifted mouth corner. If the lift alone moves the lid, inspect both the connecting rows and their weights. Keep those tests pending when the only evidence is a static cage.
+
+Track the outer lip contour, lip contact and inner lining separately. When the sculpt ends at the closed lip seam, mark the lining as unfinished. Inspect it from below with the jaw open before approving mouth motion.
+
+### Fit the eyelid before adding cheek density
+
+In Object Mode, isolate the sculpt and the retopology mesh with **Local View** (Numpad /). Exclude the separate eyeball so the socket and lid margin are visible. Make the cage active. Confirm **Edit Mode** in the header before extruding the closed rim inward with **E**, then scaling with **S**. Fit both corners and the lower arc by hand. Look up under the brow and down the bridge before extending the next ring.
+
+For one ordinary extrusion of a closed rim with `n` edges, expect `n` new vertices, `2n` new edges and `n` new quads if nothing merges. For example, 13 selected edges can remain 13 selected edges while totals rise by 13 vertices, 26 edges and 13 faces. If the totals jump twice, check for a duplicate ring before smoothing. Restore the globe to check contact and clearance.
+
+Compare the width of adjacent gaps on the surface. Two evenly spaced cuts across a wide gap make three intervals. One cut across a narrower gap makes two. Those choices match spacing only when the original widths are close to 3:2. Follow the cut to its far end to check the lid and lip margins.
+
+Record the active sculpt brush, any Shift strokes and the projection stack separately. If Blender warns that an applied modifier was below another one, compare the editable cage with the saved pre-apply copy before attributing a change to the brush. See [projection order](sculpting.md#why-keep-several-copies-of-shrinkwrap).
+
+### Reopen the mouth corner review after smoothing
+
+At head scale the lip line can look clean while the last two rows bunch just above the corner. Zoom in until the edges can be followed through the turn. Compare the spacing along each lip, the distance between rows and the shape of the crease from below.
+
+If the corner itself is misplaced, reposition it locally with **Grab**. If its position is sound but the rows bunch up, try **Slide Relax** on the neighboring strip. Limit **Smooth** to unwanted bumps. Compare against the saved lip contour after each change. Stop if the contact line opens, the crease flattens or the lower corner drifts. Recheck at head scale and in an open-jaw pose when available.
+
+### Repair a stretched nostril wing
+
+An inward extrusion around a curled opening can crowd the tip of the wing while stretching the faces below it. In a low oblique view, trace the outer contour around the notch and the inner wall back towards the floor. Check the profile to see whether one row cuts across the recess.
+
+1. Save a copy before reopening the patch. Identify the last usable boundary. Deleting vertices removes adjacent faces too, so inspect the full affected area before confirming. In one repair a selection of 48 faces cost 72 faces when its vertices were removed.
+2. Establish the rim that holds the silhouette. Where the wing hooks inward, try extending a short open chain from the cavity toward the outside. Stop and trace the lower row all the way back to the upper wall. A good outer curve can still hide a dead end inside.
+3. Mark matching endpoints and count the **intervals** along each open side. If the counts differ, redirect the excess rows locally. A three-edge and a five-edge junction can turn a strip. Verify the actual valences and the complete path before accepting the join. Equal counts alone cannot guarantee that a strip is untwisted.
+4. Add support only once the interior path works. Check the cut preview. For a closed 28-edge run, two uninterrupted cuts would add 56 vertices and 56 faces. Compare the editable totals before and after, counting a live mirror only once.
+5. Inspect the opening from below and from the side after smoothing. The wing should retain its curl and the cavity its depth. Compare both sides in a lip lift if available. Record any unseen end of the cavity separately.
+
 ## Count edges at a turn
 
 At an **interior vertex** of a quad patch, count every incident edge, including unselected edges. Four is regular. Three and five are often called an N-pole and an E-pole respectively. Three orange branches and two dark branches still give five. Three edges meeting at a point can be surrounded entirely by quads. Count the sides of each individual face separately. A patch with a six-sided outer outline need not contain a six-sided face.

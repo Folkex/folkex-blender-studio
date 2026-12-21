@@ -2,6 +2,9 @@
 
 ## Unreleased · Private preview
 
+- Added a snarl layout review for the cheek and nasal bridge. It checks the guide against real edges and separates lip contact, mouth lining and eyelid motion.
+- Documented eyelid ring counts, close inspection of lip corners and the second attempt needed when a nostril wing looks right but its internal rows do not meet.
+
 - Added checks for repeated toe patches, open paw boundaries and neck projection across separate sculpts. Explained how to distinguish an object join from a welded seam.
 
 - Adopted Geo-Scatter for detailed botanical environments. Updated the seasonal gallery with nine scatter systems and restored the alpine composition across 454 placements, including 17 pines. Documented the tested setup and manual placement checks.

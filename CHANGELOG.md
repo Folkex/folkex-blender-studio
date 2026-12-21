@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Paired the editable stylized island with a render-only seasonal study using licensed botanical models. Documented the shared stage, placement method and asset requirements.
+
 - Built a six-study gallery with a shared camera, light rig and linen floor. Added editable expression, character, material, diorama and jump studies, a rendered loop, regeneration commands and scene checks.
 
 - Added a chest and abdomen analysis with checks for projected ridges, mask direction and remeshing. Documented how to verify transient tool selections and distinguish add-on packaging from recorded version evidence.

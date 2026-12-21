@@ -16,7 +16,7 @@ Watch how Pip’s ears and paws change the mood before you look at the mouth.</p
 
 ## Studio gallery
 
-One camera, three soft lights and a warm linen floor tie these six studies together. Each comes with a script that builds an editable scene in Blender 5.3. No external assets or paid add-ons are required.
+One camera, three soft lights and a warm linen floor tie the gallery together. Six editable studies run in Blender 5.3 alone. A second [environment example](#seasonal-landscapes) shows what licensed plant models bring to the same stage.
 
 <table>
 <tr>
@@ -31,15 +31,26 @@ One camera, three soft lights and a warm linen floor tie these six studies toget
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="docs/preview/environment.png"><img width="100%" src="docs/preview/environment.png" alt="Three miniature islands show a stone path, layered pines and a cottage with a teal door and a flower border."></a>
-<p><strong>04 &nbsp; Environment</strong><br>Keep the path in view as pines, a cottage and flowers fill the island.</p>
+<a href="docs/preview/material.png"><img width="100%" src="docs/preview/material.png" alt="Speckled clay, glazed teal ceramic and hammered copper on three equal spheres."></a>
+<p><strong>04 &nbsp; Materials</strong><br>Compare reflections on speckled clay, teal glaze and hammered copper.</p>
 </td>
 <td width="50%" valign="top">
-<a href="docs/preview/material.png"><img width="100%" src="docs/preview/material.png" alt="Speckled clay, glazed teal ceramic and hammered copper on three equal spheres."></a>
-<p><strong>05 &nbsp; Materials</strong><br>Compare reflections on speckled clay, teal glaze and hammered copper.</p>
+<a href="docs/preview/environment.png"><img width="100%" src="docs/preview/environment.png" alt="Three miniature islands show a stone path, layered pines and a cottage with a teal door and a flower border."></a>
+<p><strong>05A &nbsp; Stylized environment</strong><br>Build an island from simple shapes. The included script keeps the path visible as the garden fills in.</p>
 </td>
 </tr>
 </table>
+
+### Seasonal landscapes
+
+<a href="docs/preview/seasons.png"><img src="docs/preview/seasons.png" width="100%" alt="Three botanical spheres on linen. Lavender, hydrangeas and poppies grow on the first. Amber leaves cover the second. Snow and conifers crown the third."></a>
+
+<p align="center"><strong>05B &nbsp; Botanical environment</strong> &nbsp; / &nbsp; Meadow, autumn, alpine snow<br>
+Licensed plant models &nbsp; · &nbsp; Render only &nbsp; · &nbsp; <a href="docs/workflows.md#botanical-environment">How it was made</a></p>
+
+The island study uses broad shapes to test composition. The seasonal spheres use detailed models from <strong>Scatter Pro</strong> and <strong>Gardener Pro</strong> to show individual petals, curled leaves and snow-covered branches. The library files and the linked scene stay private.
+
+### Jump timing
 
 <a href="docs/preview/hop.gif"><img src="docs/preview/motion.png" width="100%" alt="Three phases of a hop. Pip compresses, lifts clear of the floor, then lands with ears out to the sides. Open to watch the loop."></a>
 
@@ -82,4 +93,4 @@ Run the [reopening and dependency checks](docs/workflows.md#verification) to ver
 
 **Folkex** &nbsp; · &nbsp; Private preview &nbsp; · &nbsp; [MIT license](LICENSE) &nbsp; · &nbsp; [Roadmap](docs/roadmap.md) &nbsp; · &nbsp; [Contributing](CONTRIBUTING.md) &nbsp; · &nbsp; [Changelog](CHANGELOG.md)
 
-The license covers the original work in this repository. Lesson files, third-party libraries and private reports stay local.
+The MIT license covers the original code and documentation. The botanical preview illustrates a project made with separately licensed assets. Those assets remain subject to their owners’ terms.

@@ -4,7 +4,7 @@
 
 ## Rebuild the gallery
 
-Use an empty working directory for new outputs. The commands below run from the repository root with Blender 5.3. The examples use Cycles and contain their own geometry, lights and materials. No scene download, account or plug-in is required.
+Use an empty working directory for new outputs. The commands below run from the repository root with Blender 5.3. The six exercises use Cycles and contain their own geometry, lights and materials. The additional [botanical environment](#botanical-environment) uses separate libraries and is shown as a finished render.
 
 | Study | Generator argument | Editable file | What to look for |
 | --- | --- | --- | --- |
@@ -35,6 +35,19 @@ Open `build/studio/Motion.blend` and play frames 1–32 at 24 fps. The three per
 ```sh
 blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 build/studio/Motion.blend --python-expr "import bpy; s=bpy.context.scene; s.render.resolution_percentage=55; s.cycles.samples=8" -o //frames/hop-#### -a
 ```
+
+## Botanical environment
+
+The [seasonal preview](preview/seasons.png) uses the same orthographic camera, lighting and floor as the [stylized island](preview/environment.png). The two examples answer different questions.
+
+| Study | What to inspect | What you can run |
+| --- | --- | --- |
+| Stylized island | Can you still follow the path after adding the trees and cottage? | Run the bundled `environment` study in Blender. |
+| Seasonal spheres | Can you distinguish the vegetation at thumbnail size from the flower heads, leaf edges and snowy silhouettes? | View the render. Rebuilding it requires the licensed assets and a separate composition. |
+
+For the seasonal study, we linked meshes from **Scatter Pro** and **Gardener Pro** in Blender. A local placement script oriented 2,783 instances from 36 source models along three spherical surfaces. Lavender and hydrangea form clusters, leaf litter follows the surface, and the pines lean toward vertical. We adjusted grass and leaf colors on local material copies, then reopened the scene and checked its linked resources before rendering in Cycles.
+
+The placement used Blender object instances. We did not run the Geo-Scatter engine or convert a GScatter scene. The repository contains only the botanical PNG from this study. No third-party mesh, texture, preset or plug-in is included.
 
 ## Portrait garden
 

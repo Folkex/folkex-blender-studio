@@ -169,6 +169,23 @@ Follow one transverse row from the belly to the spine. A side view can hide the 
 3. Read each [modifier header](https://docs.blender.org/manual/en/3.6/modeling/modifiers/introduction.html) before and after the click. In Blender 3.6 the square shows the result in Edit Mode. The triangle places the editable cage at modified positions. The operation still changes the underlying data. If the square is already blue when the triangle changes, record a cage change. A visible fit alone cannot establish that the modifier was applied.
 4. Check the monitor for viewport evaluation and the camera for rendering. Collapsing the panel only hides its settings. With the pointer over a modifier, Shift+D can insert a copy immediately below it. Read the order on screen, as repeated copies can put higher suffixes above lower ones. Record which entries actually contribute to each view. A column of dark monitors and blue cameras warrants a render configuration check. It gives no reason to prescribe that many copies.
 
+### Why keep several copies of Shrinkwrap?
+
+A live wrap can show a close fit even as repeated edits move the underlying vertices away from their intended surface. Near a narrow fold, the nearest target may change from the abdomen to the inner thigh. Compare the base cage and the projected result from underneath. Check for an abrupt change of destination along a single row.
+
+One workflow keeps extra copies for later rounds of fitting. Trace the following events individually.
+
+| Event | Evidence to retain |
+| --- | --- |
+| Cage display changes | The triangle turns off while the Edit Mode square and monitor stay lit. Compare the editable points against the displayed result. The stack still contains the modifier. |
+| The current projection is applied | In Object Mode, read the header name, the **Apply** choice and the status line. Check that this header disappears and record which modifiers remain above it. |
+| A fresh projection begins | A previously dark monitor on the next copy lights up. Read the actual name and confirm the target and settings when visible. Other copies can still be enabled for rendering. |
+| A stroke or cut is undone | Check the stack again. A long fan crossing between legs can appear for a fraction of a second and vanish before a much shorter cut follows. Trace the retained path from both sides. |
+
+**Keep the order warning.** The [Blender 3.6 modifier guide](https://docs.blender.org/manual/en/3.6/modeling/modifiers/introduction.html) explains that applying a lower modifier evaluates it as if it were first. With Mirror above Shrinkwrap, the live result can project both halves independently. Applying that wrap to the base leaves Mirror reflecting the edited half. An asymmetric target can therefore change the opposite side. Compare both sides and the seam before the next wrap can conceal any difference. A status warning identifies a risk. It does not establish visible damage.
+
+Treat this as one artist's method of updating the base positions. A recorded sequence gives no universal interval for applying modifiers. If only a few cells collapse during relaxation, also check for [holes in the flank](edge-flow.md#when-a-small-part-of-the-flank-caves-in).
+
 ### When smoothing exposes a split
 
 For an unobstructed view of the new rows over a solid reference, check the working object's [Viewport Display](https://docs.blender.org/manual/en/3.6/scene_layout/object/properties/display.html). **Display As → Wire** can leave the reference solid. The separate **Wireframe** checkbox overlays edges on the object's solid display. Confirm the active object and mode again when the cursor leaves Properties.

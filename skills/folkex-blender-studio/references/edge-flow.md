@@ -97,6 +97,21 @@ Check the destination of a diagonal as carefully as its origin. A fifth edge can
 
 When more longitudinal rows arrive from the abdomen than can continue into the short rear strip, inspect the center from below. Watch for successive angular turns nested around a short central link. Trace one row through each turn and count the remaining side intervals. These turns can account for the extra rows while the outer fold is still being reconsidered. A plausible static route leaves the stride, volume and clearance between the legs untested.
 
+### Did the turn move to another vertex?
+
+Anchor the comparison to the last straight row above the groin and the lowest row inside the fold. Follow the branch that runs between them. Moving a vertex can shift the bend in space while leaving its neighbors unchanged. A different vertex taking over the five-edge turn requires a change in connectivity.
+
+1. **Before separation**, count the edges at the old junction and the intended destination. Mark which branch goes up the flank and which goes under the abdomen. Retain a view from between the thighs if the outer surface hides part of the route.
+2. **During separation**, check for [Rip Vertices](https://docs.blender.org/manual/en/3.6/modeling/meshes/editing/vertex/rip_vertices.html) with V. One endpoint can stay attached to the upper row while the other retains the lower branches. Follow both before recording a new path. A selected face or unsuitable boundary can prevent the rip. After [Merge → At Last](https://docs.blender.org/manual/en/3.6/modeling/meshes/editing/mesh/merge.html), identify the last selected position and the edges now arriving there.
+3. **At the crossing**, distinguish two cases. For points on an existing patch, [Connect Vertex Path](https://docs.blender.org/manual/en/3.6/modeling/meshes/editing/vertex/connect_vertex_path.html) with J can split connected faces along the path. For an empty cell, look for the boundary selection and a fill with F. J can also join isolated points. A connection error establishes only that the attempt failed. Compare the frame just before the error with the result after any hide and undo. A diagonal that was already there can survive a failed attempt to add its neighbor.
+4. **After reconnection**, trace both ends of the retained diagonal. If the former junction now has four edges and a different one has five, identify the transferred branch. If both still have five, record two turns. If a cell remains open, describe the unfinished border and defer classification as an interior pole.
+
+### When a small part of the flank caves in
+
+Before blaming a pole or a brush, look for an unfilled cell beneath the stroke. In [Local View](https://docs.blender.org/manual/en/3.6/editors/3dview/navigate/local_view.html) the artist can isolate the cage from the sculpt with Numpad /. Inspect the selected surface in Edit Mode. An untinted diamond surrounded by tinted faces is a candidate. Follow its four corners through an orbit. In a see-through view the far wall and the mirrored side can each contribute another apparent gap.
+
+Check each fill separately. Follow the selected boundary, the appearance of a face, the renewed selection and the next stroke across the same landmark. Preserve intentional openings at unfinished limb ends. A better-looking stroke supports a local repair. It leaves the [full boundary check](#interpret-a-non-manifold-selection) and motion test open.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

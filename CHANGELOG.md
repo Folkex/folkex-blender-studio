@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a rerouted abdominal junction, missed faces under a smoothing stroke and the order warning when applying Shrinkwrap below Mirror. Explained how to identify a spare projection becoming active.
 - Added a four-view check of hind leg topology, including mismatched borders, abandoned connections at the groin and extra rows arriving from the abdomen.
 - Added a torso fitting guide for projection folds, Shrinkwrap display settings, mirrored cut counts and a chest seam that opens during relaxation.
 - Added a way to predict the number of edges meeting at a mirrored breast seam and distinguish a turn inside the foreleg from a branch beside the seam.

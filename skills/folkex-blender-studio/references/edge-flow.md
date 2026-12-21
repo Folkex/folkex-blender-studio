@@ -118,6 +118,36 @@ Trace the last complete row from the back of the thigh toward the sloping grid o
 
 Look for a return to the start around **one** limb. A highlight that continues onto the belly or crosses between the legs deserves a closer look at the most recent join. A rim can form a closed loop while the leg below is still open. Check for remaining gaps one row above it separately. Compare the spacing at the hip after each later cut. A transverse row can subdivide a wide span beside the turn, while a longitudinal row changes the spacing across the back.
 
+## Check the numbers at an open strip
+
+Use this when the smooth reference hides wires, the view shows both mirrored legs or the instructor says one vertex is missing. In Edit Mode, read **Statistics** under [Viewport Overlays](https://docs.blender.org/manual/en/3.6/editors/3dview/display/overlays.html). Record the object, mode, selection and totals before and after each operation. The first number gives the selection, the second the total. Compare like with like. A mode switch or a change of objects can invalidate a subtraction.
+
+### Match the inside of the thigh to the outside
+
+1. Follow the **outer** border in profile. After an extrusion, its rear end can sit lower than its front. From underneath, locate the **inner** border independently. Mark the front and rear ends of each run before pairing the points. Equal counts can still give a twisted strip if the endpoints are reversed.
+2. Check each selection in isolation. A single open chain of eight vertices spans seven edges. Seven vertices span six. The shorter side needs one more interval for a direct one-to-one strip. A closed ring of eight vertices already has eight intervals. Branches, stray selected points and overlapping endpoints need separate inspection.
+3. Follow the yellow [Loop Cut and Slide](https://docs.blender.org/manual/en/3.6/modeling/meshes/editing/edge/loopcut_slide.html) preview to its far end. One extra point on the short border can require a row crossing several neighboring faces. Check the final count on the border separately from the number of selected points along the new cut.
+4. Watch the first cell form, then trace the advancing edge to the last pair. Compare the new totals before the next fill. If the artist continues around the corner, a separate face can appear without another edge.
+
+### Predict the change in totals
+
+For a single ordinary cut across an open strip of **k** distinct quads, the path splits **k + 1** different edges and connects the new points with **k** segments. Each split adds one edge to the total. This predicts **k + 1 vertices, 2k + 1 edges and k faces added**. A cut returning to its starting point has no extra endpoint. Check the assumptions before applying the count to a pole, another cut, a weld or an undo.
+
+| Operation | Added vertices | Added edges | Added faces | What to verify |
+| --- | ---: | ---: | ---: | --- |
+| One open cut across ten quads | 11 | 21 | 10 | Only one of the eleven new points needs to land on the short border. |
+| Join two separate eight-point chains with no cross edges yet | 0 | 8 | 7 | The first quad needs two cross edges. Each subsequent quad shares one and adds one. Subtract any existing cross edges from the expected increase. |
+| Fill a remaining cell whose edges already exist | 0 | 0 | 1 | Identify the cell in the next view. A face count alone cannot identify its shape. |
+| One open cut across 62 quads near a mirror plane | 63 | 125 | 62 | One yellow path can become two orange lines beside the seam. Check the editable totals before doubling the count. |
+
+An extra edge with no extra face can be a connector across an opening. Look for the faces that later use it. If the counts disagree, return to the first changed total and check the selection and intervening commands. Matching the arithmetic leaves the position, spacing and deformation of the strip to be judged separately.
+
+### Separate the knee from the tail root
+
+Look at a long outside strip from the side and through the space between the legs. Trace a new transverse row into the bend. If it ends in a tight fan, compare the intervals on either side after the brush pass. A radial pattern at the knee and a stretched patch near the tail can occur on the same leg.
+
+At the tail, follow the narrow ends of the fan through deletion and manual redistribution. Check whether the vertex count drops, or only an edge and its face disappear. Track where the artist actually inserts the next cut. A request for more horizontal rows can precede a vertical cut elsewhere on the leg. A cut introduced in the narrow groove between the legs can continue far along the abdomen. Include the full length in the spacing review.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

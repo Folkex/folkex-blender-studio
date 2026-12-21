@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic for exposed skin that separates nose shape, displacement height, pattern spacing, mask coverage and local mesh resolution.
+
 - Added a tongue fitting guide and a jaw-opening diagnostic for upper lip drift, detached arches, tooth contact and corrective shapes.
 - Documented individual claw alignment, upper eyelid flow, a throat closure count and selective detail transfer with separate checks for sculpt levels and the base mesh.
 

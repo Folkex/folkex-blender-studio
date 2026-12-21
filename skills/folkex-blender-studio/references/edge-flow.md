@@ -32,6 +32,16 @@ Trace the strip entering the turn, its exit and the next strip on either side. A
 
 Distinguish the yellow preview from the confirmed cut count and the final surface. A row may turn twice, gain several cuts to illustrate its route and then lose those cuts through **Dissolve Edges**. Check the last operation, including Dissolve Vertices and Face Split, and count the surviving faces at both turns. Deleting faces can leave an opening. Dissolving interior edges can merge faces and change their side count. See [Blender's deletion and dissolve options](https://docs.blender.org/manual/en/5.4/modeling/meshes/editing/mesh/delete.html).
 
+## Read a quadruped layout before the faces exist
+
+Distinguish three stages. A **drawing** proposes directions. A **wire junction** establishes actual edges meeting at a vertex. A **filled patch** reveals face shapes, spacing and continuity. A five-spoke star can exist before any surrounding faces. Wait for all the spokes before classifying it, especially if the spoken label changes.
+
+1. Identify the high shoulder and hip junctions in profile and from above. Locate a lower junction on the flank near the abdominal tuck. Describe its visible position relative to the thigh and ribs. These three are planning landmarks for one body type. Allow additional turns to emerge where the rows meet.
+2. Follow a diagonal from the neck across the shoulder to the elbow. Look for a change to longitudinal paths down the forearm. Across the barrel, track the rows running back from the shoulder and the lowest one following the belly. At the hip distinguish the arc toward the tail root from the downward paths over the thigh and the diagonal toward the hock.
+3. Check the drawing layer and placement separately. In Blender 3.6 a layer called Note can be visible while Placement still reads 3D Cursor. With Surface selected, inspect the oblique view anyway. A stroke near the outline of one thigh can appear on the farther leg. Follow both ends through an orbit before treating it as a continuous route.
+4. When the drawing layer is hidden, inventory the remaining vertices. Follow one new edge from the shoulder around the breast. A crossing that vanished with the drawing has no demonstrated mesh connection. Use the [surface fitting checks](sculpting.md) for projection and depth.
+5. Read the [Mirror modifier](https://docs.blender.org/manual/en/3.6/modeling/modifiers/generate/mirror.html) on the working mesh. An empty Mirror Object field means its own origin and local axes define the plane. With X selected, check where local X is zero. Merge joins corresponding points within tolerance. Clipping restricts crossing during edits. A point already beyond the plane outside tolerance can remain there. Neither option confines the entire mesh to positive world X.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

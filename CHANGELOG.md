@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a quadruped layout review that separates surface annotations, wire junctions and filled faces. Clarified the local mirror plane and the separate effects of Merge and Clipping.
+
 - Added a guide to facial edge paths, joint spacing and pole counts. Separated lip motion from jaw opening, temporary cuts from retained geometry and open borders from other non-manifold findings.
 - Added checks for ear exposure under fur, overlapping heads at a neck cut and accidental Cavity auto-masking. Documented how to revisit globe height and depth after broad muzzle edits.
 - Added a method for preserving an individual face when references disagree. Included a close check of the upper lid bend and a way to distinguish Trackball rotation, eye translation and changes in lid coverage.

@@ -264,6 +264,17 @@ For **c** parallel cuts across a simple open strip of **k** quads, each row adds
 
 The selected edges comprise **ck** along the rows and **(c − 1)(k + 1)** between them. The apparent shortfall of 14 edges in each tail selection comes from comparing a selection with a change in totals. Check the actual spacing on each span before borrowing a cut count. These counts alone establish neither tip closure nor performance in a bend.
 
+### Recover a pinched mirror seam near a narrow tip
+
+Look down the tail from behind, then examine the last two rows from the side and below. Trace the intended seam and the nearest row that should stay separate. A thin tip can put that second row close enough to the mirror plane to merge unintentionally. A smooth reference surface visible through an opening can hide the problem.
+
+1. **Account for the removal.** In one repair, 16 selected points spanned 22 edges and seven faces. The Delete menu moved from Faces to Edges. The mesh lost seven points, 22 edges and 15 faces. Deleting shared edges also affected neighboring faces outside the selected band. A second deletion removed one point and one edge with no further loss of faces. Recount the surviving border before planning a replacement.
+2. **Follow the rebuild.** For each F command check whether the face total rises. Two selected endpoints can gain just a connecting edge. Look for the next fill from underneath. A change in brush smoothness can disguise an unfilled interval.
+3. **Read the final Merge field.** Here the X Mirror started at 0.001 m. The drag passed through 0.008 m and zero before direct entry settled at **0.0001 m**. Clipping and Merge remained checked. The dimmed 0.001 m underneath belonged to Bisect Distance. Confirm the value after navigating away and back to the tip.
+4. **Choose tolerance from the local spacing.** A tenfold reduction was specific to this mesh. Check that intended pairs join and nearby off-axis points stay separate. Inspect the rest of the same mirrored mesh for new gaps. The repair combined manual edits, a tolerance change and smoothing, so the result cannot isolate the effect of that setting.
+
+Report the state of the mesh and the shape separately. In the example, the tip patch was considered complete while the rear silhouette was still judged too thin. The same distinction matters at the foot. A sculpt with grooves across a continuous central mass gives no evidence of an open passage between toes. Record interdigital separation as deferred until there is a reference or design decision for its depth.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

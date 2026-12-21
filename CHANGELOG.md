@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented a narrow tail seam repair, the final Mirror merge distance after numeric entry and the difference between a finished patch and an approved silhouette.
+
 - Compared pad and tail extensions with the same point count, added an axial taper check and reconciled selected edges and faces with open strip cuts.
 
 - Traced changing foreleg rim counts, two rejected connections and the repair of a seven-sided face to redirect a row beneath the chest.

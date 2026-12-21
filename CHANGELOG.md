@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a stance check that separates translation from paw narrowing, a way to trace shoulder artifacts through mask and surface smoothing, and anatomical references for the raised front digit and wrist.
 - Added head and ear diagnostics for ambiguous measurements, pivot choice, proportional influence, rim thickness and changes elsewhere after remeshing.
 - Added checks for mirrored and unintended strokes on thin limbs, changes in viewport framing, and the surfaces that define a shoulder silhouette.
 - Added a method for comparing remesh attempts from a common starting surface and checking hindquarter slopes, inner folds and mask visibility across views.

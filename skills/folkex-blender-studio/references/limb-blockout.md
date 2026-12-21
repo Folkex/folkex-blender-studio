@@ -44,6 +44,33 @@ Check the leg line in the end view and paw heading from above or below. A slight
 
 For several pieces moving together, read all the auto-masking checks. Topology, Face Sets and Face Sets Boundary can be active simultaneously. Turning off one can leave the others in force. A pie menu just before a click shows the old state. Look for the next opening and check whether the same neighboring landmark stayed put. The colored overlay can survive all of these changes.
 
+## Check a narrower stance
+
+In a frontal view, compare three widths separately. Mark the gap between the feet, the gap between the upper forelegs and the outside of the shoulders. A forward-facing head can sit on a turned torso. Check the chest axis, overlap of the hind feet and relative size of the forepaws before treating a photograph as frontal. A patch of snow can obscure the actual support plane.
+
+For a fixed view, measure both paw silhouettes at the same height on the toe blocks. Record the left edge, right edge and midpoint for each. If the visible gap drops from 50 to 30 pixels while both paw widths stay constant and their common midpoint stays still, each paw has moved about 10 pixels inward in projection. Check the next few rows too. A highlight, a rotating paw or a change of camera can shift an edge. If only the bright region is measurable, label it as such.
+
+### Trace a step below the shoulder
+
+In a recording of a masked adjustment, keep the following states separate. The shortcuts here refer to the observed Blender 3.6 keymap.
+
+1. **Scope of the mask.** A toolbar group labeled Box Mask can open to Lasso Mask. Inspect the selected tool after the menu closes. The apparent straight edge from the pointer to the start can move until the lasso closes. Check the whole toe, opposite leg and belly after release. Read Front Faces Only, then look from the front to see which surfaces were reached.
+2. **Direction of the mask.** The dark region is protected. After Ctrl+I, both target legs should be exposed and the trunk protected for this correction. Inspect the rear legs through the gap.
+3. **Mask filter.** Smooth Mask spreads the transition in protection. Check the selected filter before interpreting Shift+R as a repeat. The repeat count describes the input history. Compare the shaded band against the intended width of the bend. A soft band can still produce a step after a large displacement.
+4. **Movement.** For [Move in All Vertices mode](https://docs.blender.org/manual/en/3.6/sculpt_paint/sculpting/tools/transforms.html), follow the exposed geometry, symmetry plane and axis handle. A gizmo near the face can move both feet while the dark head stays still. Compare the settled frame to the initial frame. If undo precedes another attempt, record the new displacement separately.
+5. **Surface correction.** After clearing the mask with Alt+M, inspect under the chest and then behind each upper leg. Verify the active sculpt brush and Shift strokes before crediting a change to smoothing. A bright spike can disappear underneath while a ridge is still visible in three-quarter view. Recheck shoulder width, the narrowest gap and toe direction afterward.
+
+A persistent line calls for an inspection of the surface. Check whether the line moves with the lighting, breaks the silhouette or follows the edge of the former mask. To establish a hole, look for an open boundary in the editable mesh. Keep the cause unresolved if the only evidence is shaded footage. If a second attempt changes both filter strength and travel distance, neither can be credited alone.
+
+## Distinguish the raised digit from the wrist
+
+Count the forms separately. A unified paw block hides the toe count. A footprint shows the contacts that registered. A raised digit can be absent from the print even when it is part of the foot.
+
+- **Inner digit.** The gray wolf has five front digits including a reduced first digit. Compare the [California wildlife account](https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=135027&inline=#page=7) with [Washington's four-toed track description](https://wdfw.wa.gov/species-habitats/at-risk/species-recovery/gray-wolf/identification). A front dewclaw also occurs normally in domestic dogs across sizes. It cannot identify a wolf on its own. See the [University of Minnesota veterinary anatomy note](https://vanat.ahc.umn.edu/vetAnomal/sysMS/MS18.html) and [Working Dog Structure](https://pmc.ncbi.nlm.nih.gov/articles/PMC7606876/).
+- **Rear of the foreleg.** Check the carpal region in profile. The carpal pad lies above the main paw pad. A small ledge here may describe the wrist contour. A featureless mesh alone cannot distinguish a soft pad from the underlying bony landmark. Compare the forelimb and hind limb in [Washington State University's diagram](https://askdruniverse.wsu.edu/2025/09/04/dogs-pads-feet/).
+
+For a late addition, establish leg direction first. Compare the attachment height and protrusion in two views while the small piece still has its own outline. In wireframe check whether its base actually enters the leg. Confirm the active object at Join and the first surface change after remeshing. Look for a jagged lower fringe, a blocked gap or a missing tip. If only one side was modeled, compare both inside margins after Symmetrize, with the source direction recorded. Mirrored brush strokes alone do not demonstrate that the other piece was created.
+
 ## Inspect a joined blockout
 
 - **Before Join**, inventory every required copy in each part's stack. [Join](https://docs.blender.org/manual/en/5.2/scene_layout/object/editing/join.html) retains the active object and does not apply the other objects' modifiers. Preserve an editable source before committing a reflection to the mesh. Check both shoulders from above immediately afterward.

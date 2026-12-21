@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a guide to selecting creature references, measuring projected ratios with uncertainty and checking facial planes and limb contours against the gaps around them.
 - Added a canid landmark guide for reading the head, stifle, elbow, hock and paws. Documented how to check diagram simplifications and aspect ratios before measuring.
 - Defined how to document sequential audiovisual review and resume at the first unreviewed second. Added a guide to brush profiles, protected regions, retopology projection and relaxation.
 - Added frame-interval measurements for asymmetric reactions, motion lag and hidden channels. Added a way to reconcile recorded emitter names with saved vegetation links and repeated density sockets.

@@ -2,6 +2,8 @@
 
 Use for a creature that looks unbalanced, rigid or disconnected from its intended expression. Compare references of the same species, age and coat state. Keep artistic proportions and anatomical landmarks in separate columns.
 
+Start with [Reference analysis](reference-analysis.md) when the views differ in pose, subject or coat thickness.
+
 ## Read before sculpting
 
 | View | Landmarks worth recording | Common misreading |

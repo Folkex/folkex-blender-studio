@@ -1,0 +1,49 @@
+# Choosing and checking creature references
+
+Use this guide when references disagree, a character looks stiff or the silhouette changes unexpectedly after grooming. In study mode, work from existing evidence and describe any future test in words. Preserve the source images and exercise files.
+
+## Decide what each view can answer
+
+Give the animal a short identity description. Include the intended age, build, coat state, eye opening, ear carriage and resting mouth. For an invented species, keep the approved design traits explicit. Name the feature that each comparison can resolve.
+
+| Purpose | Strong evidence | Limitation to record |
+| --- | --- | --- |
+| Resting identity | Front and oblique portraits of the same individual with relaxed lids and mouth | A profile of another animal can clarify projection while leaving the exact muzzle length unresolved. |
+| Overall design | Complete figure with clear feet and a readable coat | Raised head, wind, uneven ground and backlight can change the outline. |
+| Structure | Shorter coat showing the shoulder, flank and thigh, plus a visible joint in motion | Different animal, age and posture. Use as a secondary check on the location of a turn. |
+| Action | A sequence of a blink, pant, lip lift or head tilt | Keep the affected features out of the neutral proportions. |
+| Hidden forms | High view for muzzle taper, low view for the jaw underside, rear view for leg spacing | Label the actual angle on screen. A side profile cannot resolve the back of the skull. |
+
+For each choice record the subject, view, evidence of a shared identity, pose, useful landmark, obstruction and unanswered question. Treat a claim of common identity as attributed until verified. Keep a reserve view when it answers a specific missing question. Several different poses do not form a calibrated turnaround. A requested library still requires the exact original.
+
+## Make a measurement auditable
+
+1. Verify the display aspect ratio. Use a single undistorted image and label the near and far limbs. Note the image width and height, zoom state, crop and orientation.
+2. Define a unit with two visible endpoints. A line from a toe base to a visible wrist mark is reproducible even when the spoken label is ambiguous. Indicate whether the points lie on a drawn guide, an observed outline or an inferred joint.
+3. Divide the straight-line distance of each span by the distance of the unit in that same image. Use both axes for a tilted muzzle. Use the vertical distance to the ground for shoulder height. Bent segments have length along several directions.
+4. Keep the spoken estimate and the measured ratio separately. Identify any missing decimal in the caption. If the two disagree, check the frame, endpoints, zoom level, occlusion and foreshortening before changing the character brief.
+5. Allow for the width of the marks. A point picked anywhere within two pixels of each endpoint can change the measured length by up to four pixels. With a 60-pixel unit and a 150-pixel span, the nominal ratio is 2.5. Independent endpoint uncertainty alone permits a conservative interval from 146/64 to 154/56, roughly 2.28 to 2.75. Lens effects and hidden anatomy remain unresolved.
+
+Measure the coat envelope and the likely skin boundary separately. Hair lying along the spine can add little apparent height while a lifted ruff adds substantial apparent width. Deducting a single strand length everywhere introduces a second error. Keep a range where the skin disappears. For joint interpretation see [Anatomy](anatomy.md).
+
+## Read from broad shape to local turns
+
+- Observe the changes of direction before small details. Follow the outside contour of a limb, then the inside edge and the gap to its partner. Leave buried toes unmeasured. For overlapping ears, follow each root to its own tip.
+- Check which bends disappear under a long straight segment. Add detail mentally where the brow turns into the bridge, the ear tip changes direction or the jaw returns toward the throat. Compare the last corrected outline with the earlier attempt. Short revisions often happen in silence.
+- Trace both brows into the bridge in the frontal view. Use the oblique view to check the near socket, side of the nose, cheek and mouth corner. Follow the lip to the small chin plane below it and along the lower jaw to the cheek. Repeat the check from the front. Mark any far edge hidden by light or overlap as uncertain.
+- Check a dark boundary against a second view. Pigment, a cast shadow and a surface turn can look alike. A painted plane diagram supports a hypothesis about form. Confirm mesh edges, actual eye geometry and controls separately in the supplied scene.
+
+## Test the shape of the gap
+
+Pick a gap bounded by the animal and two clearly defined anchors. For example, follow the opening beside a hind paw up to the bend in the leg. Identify which limb owns each edge. Note the change in angle, where the gap is narrowest and the relative lengths of its sides.
+
+When comparing an existing overlay, read it once opaque to see the outline and once translucent to compare it with the image. Verify that the selection itself follows the intended edge. A straight closing line can cut a corner. Keep that artificial edge out of the comparison. Confirm the same camera, pose and anchor positions before interpreting a difference.
+
+| Symptom | First check | Remaining uncertainty |
+| --- | --- | --- |
+| Gap has the right width but the bend is too high | Compare the bend with the paw contact and with a second landmark on the same leg. | A change in camera elevation can shift both. |
+| Width changes sharply next to a foot | Check whether the tracing switches from the near limb to the far one. | Grass, snow or shadow may hide the contact. |
+| Muzzle looks pasted onto the cheek | Follow the underside from chin to jaw in the oblique view. Compare the visible strip below the lip in front. | A long coat may hide the transition. |
+| Large eyes read well from the front but appear detached when turned | Compare brow, globe coverage and the far lid against a second angle. | A still alone cannot prove that a blink will close. |
+
+Finish with a concise evidence record. State the feature, the strongest view, the actual finding, any competing explanation and the one additional view or scene property that would settle it. Reserve claims about deformation for a verified rig or observed action.

@@ -39,6 +39,8 @@ Use a new output path for each variation. Keep the camera fixed while comparing 
 
 ## Character and coat
 
+For selecting photos, measuring proportions, reading facial planes or checking the spaces between limbs, read [Reference analysis](references/reference-analysis.md).
+
 For brush selection, masks, sculpt isolation, retopology and fitting a mesh to a reference, read [Sculpting and surface fitting](references/sculpting.md). For proportions, eye closure, muzzle construction and topology, read [Anatomy](references/anatomy.md). For fur problems, read [Coat diagnosis](references/coat-diagnosis.md). For weight shifts, foot sliding, expression timing, looping or tail motion, read [Quadruped movement](references/movement.md).
 
 Read [Character studies](references/character.md) for form, eyes, masking and groom tests. Start with proportion and expression. Use the original sample to test how fur affects pigment boundaries.

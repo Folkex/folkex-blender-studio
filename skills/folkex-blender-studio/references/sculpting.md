@@ -132,6 +132,20 @@ When the inside of the thigh sits near the belly, rotate through the gap in the 
 
 A strong comparison keeps the view and brush footprint similar and follows the neighboring ridge before and after a stroke. If the colors are unchanged but the ridge moves, the colors alone never established protection. Preserve intentional lid thickness and a clean contact line. Confirm closure separately in [the rig](rigging.md) when an appropriate recording or file exists.
 
+## Why does Grab leave part of the muzzle behind?
+
+Follow a nostril rim, the recess beside it and the outer cheek through one stroke. First identify the active mesh. The head, the original body and a separate globe can all lie under a large brush. Check the visible mask, hidden regions, strength and radius. A clean gray surface can still have automatic restrictions.
+
+In the demonstrated keymap, Alt+A opens **Auto-Masking** in Sculpt Mode. In Object Mode the same shortcut can deselect objects. Read the mode first. Inspect the checkboxes on opening and again after the change. A light background under the pointer can indicate hover alone. A checked Cavity box on the first opening and an empty one on the second establish a state change.
+
+| What stays put? | Candidate to check | What else matters? |
+| --- | --- | --- |
+| A raised rim while the groove changes | Cavity protects curvature peaks. | Factor, Blur and the custom curve can change the transition. |
+| A groove while the rim changes | Cavity (Inverted) protects valleys. | The two cavity choices are mutually exclusive. Other filters can still combine with either one. |
+| An entire adjacent region | Topology, Face Sets or a separate object | Locate the stroke origin, the connection within the radius and the active object. |
+
+The [Blender 3.6 auto-masking controls](https://docs.blender.org/manual/en/3.6/sculpt_paint/sculpting/controls.html) describe both shared and brush-specific settings. Compare equivalent strokes only when the view, footprint and direction match. A later pull with a larger radius after an orbit can improve the outline without isolating the cause. Preserve deliberate restrictions and record which individual setting changed.
+
 ## Trace the fitted mesh
 
 A spoken instruction to clear geometry is ambiguous. Check the mode, active mesh and surviving reference in the next image. In the observed workflow, the operator empties a separate plane in Edit Mode. The high-resolution animal remains visible. Never interpret this as permission to delete the reference.

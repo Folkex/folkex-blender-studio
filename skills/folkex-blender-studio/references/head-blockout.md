@@ -111,6 +111,12 @@ Finish with the whole animal at intended display size. Compare ear direction, ja
 
 The linked brush and material references describe mechanisms. Check the demonstrated version for control placement and defaults.
 
+## Are the ears oversized or simply more exposed?
+
+Compare the exposed ear above the crown with the span between the eyes in a matched front view. Then mark the highest plausible hidden root and the lowest one. A thick coat can raise the apparent crown and hide the lower bowl. A wider ruff can also make the same ears look smaller relative to the face.
+
+For example, with 100 px between eye centers, a bare tip 60 px above the crown and a photographed tip 47 px above the coat differ by 13 px. If a second view supports 10–16 px of coat above the crown, the projected heights are compatible. Without that evidence keep the difference open. Check the tip relative to the eyes independently of the fur line, then check ear pitch in profile. A small rim change during this comparison need not imply a decision to shorten the whole ear.
+
 ## Follow a detached head through a density change
 
 When a dense sculpt resists broad changes, check whether the artist preserves a full animal and works on an overlapping duplicate. Follow the object created by Shift+D through the Outliner, including any renaming and visibility changes. A numeric suffix used earlier by an eye shell can be assigned again after the shell has been joined to another mesh. Verify the silhouette, mode and modifier icon at the edit. A hidden original can still exist in the file.
@@ -120,6 +126,16 @@ In a profile cut, check that the through-selection includes the far side of the 
 Compare voxel spacing before and after the preview. A change from 0.65 mm to 2.60 mm gives four times the linear spacing. A 5.2 mm fold would then span about two intervals instead of eight. Its survival depends on shape and grid alignment. Read polygon counts separately. Check the tip of the ear, the inner eye corner and the lower lid after the remesh. A separate eye may still look smooth while the lid becomes faceted. Use [Eye construction and socket fit](eyes.md) to locate the changed surface. Record reconnection to the neck as pending until shown.
 
 When the panel reopens before refinement, read the initial value before the drag. It can confirm a previous preview. Dropping from 2.60 mm to 1.20 mm gives roughly 2.17 times as many sample intervals along a fixed length. Check the same lid before the operation, immediately after it and again after the first smoothing stroke. A smoother edge can still have the wrong corner placement. Finer spacing cannot reconstruct a fold already lost during the coarse pass.
+
+## The body returns with two heads
+
+Overlapping heads can look like one in profile. Before interpreting a cut, identify the full body with its original head, the refined copy with a short length of neck and the eye object. A visibility change can bring back the old muzzle under the new one.
+
+1. In the side view, identify which object entered Edit Mode. A box behind the ear can select the **old head on the body**. Inspect the selection depth, the far ear and the cut at the throat. The same rectangle on the refined object could select the work intended to survive.
+2. Check the deletion choice and the next selection. If selecting everything on the active mesh colors the body up to the cut while the visible head remains unselected, check its separate Outliner entry. A surviving nose alone gives no evidence that deletion failed.
+3. Record a subsequent F input separately from its result. An overlapping head can obscure an open boundary or an internal cap. Look for an isolated view of each cut end. Check for a ridge around the neck in the combined view. An apparently continuous silhouette does not establish welded geometry, a clean interior or deformation across the seam.
+
+Reassess proportions with the body visible. A mouth that reads well in a close portrait can look small beside the neck and shoulders. Compare nose projection, lower jaw depth and cheek width before interpreting a comment about scale. A local pull near the muzzle warrants another [check of the eye sockets](eyes.md#recheck-the-eye-after-a-muzzle-change).
 
 ## Decide which pass needs attention
 

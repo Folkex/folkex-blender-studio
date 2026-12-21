@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added checks for ear exposure under fur, overlapping heads at a neck cut and accidental Cavity auto-masking. Documented how to revisit globe height and depth after broad muzzle edits.
 - Added a method for preserving an individual face when references disagree. Included a close check of the upper lid bend and a way to distinguish Trackball rotation, eye translation and changes in lid coverage.
 - Added a way to trace a jaw correction through a temporary mask and identify the lip corner after the mask clears. Added checks for lost eyelid shape after a change in depth, including the direction of a mirrored eye adjustment.
 - Added checks for a second apparent smile below the nose, eye shape independent of gaze and a thin ear fold. Distinguished visible ear thickness cues from evidence of subsurface scattering. Clarified when head and body can progress separately.

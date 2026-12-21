@@ -76,6 +76,15 @@ Read the viewport in order. The same shot can contain three different correction
 
 If the globe is partly hidden and the wireframe never reveals its center, report the change in visible rings and leave the exact pivot and displacement unresolved. A smooth gray pair at a distance can support a judgment about expression while leaving convergence uncertain.
 
+## Recheck the eye after a muzzle change
+
+A broad Grab stroke can move the bridge and eyelids along with the muzzle. The separate eye can stay where it was. In the last matched view before the stroke and the first one after it, compare the visible lower edge of the globe, the inner corner and the clearance under the upper lid. A mismatched corner calls for inspection of the head before moving the eye.
+
+- For a **height** correction, check that the selected eye follows the vertical axis and inspect both eyes again from the front. With an aligned X mirror, a translation parallel to the mirror plane lifts both centers together. Their vertical displacement is the same as the source displacement. Their lateral separation stays fixed.
+- For a **depth** correction, look along the side of the muzzle. Locate the forward direction using the nose and the axis widget. Follow the globe beneath the upper rim. An oblique inspection can reveal excessive exposure and lead to a smaller reverse movement. Check the lower lid again after the reversal.
+
+Keep separate records for the two drags. If a confirmed move of +3.4 mm along global Y is followed by −1.4 mm along the same axis on the same selection, the net change is +2.0 mm. An orbit between those moves changes the screen direction. Verify the axis, selection and confirmation after each move. If only live preview values are available, leave the final displacement unconfirmed. A move of the whole globe also leaves the aim of its pole to be checked separately.
+
 ## Decide whether an upper lid crease belongs in the current pass
 
 Follow two arcs independently. The lid margin meets the globe and bounds the visible opening. A second crease lies above the margin, separated by a narrow strip of skin. A dark, angular line made with Draw Sharp can briefly dominate the expression.

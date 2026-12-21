@@ -24,6 +24,15 @@ Keep an overview and a sequential review separate. An index, an automatic transc
 
 Transfer each useful distinction into the relevant guide without embedding a private transcript or lesson image. For an example of tracing the active object through an ambiguous instruction, see [Sculpting and surface fitting](sculpting.md).
 
+## Resolve fast interface changes
+
+Compare three instants around a selection. Read the hovered entry, the last entry before the menu closes and the resulting state. If they disagree, inspect intermediate frames until the sequence is clear. Distinguish an undo followed by a second attempt from two accumulated changes. Presentation overlays retain old events, so a shortcut still visible on screen may refer to an earlier action.
+
+- For a primitive, compare the menu with the object name, surface pattern and object count after creation. An initial highlight on Cube can precede a UV Sphere selection.
+- For a sculpt tool, compare the header, brush settings and the actual surface change. A hovered favorite may differ from the current brush. Confirm Spacebar Action and mouse selection in the recorded keymap before reporting shortcuts. For a tablet preference, distinguish an instructor's report of less jitter from a controlled comparison of strokes.
+- For a teaching overlay, record the host version separately from the add-on version. Check the publisher's support table, the downloaded archive's metadata for the intended distribution and any visible version label. An older add-on and a newer extension may declare different minimum host versions even within one archive. If they disagree, preserve both facts and leave exact compatibility unresolved. A keystroke overlay does not establish a dependency of the mesh.
+- For recovery, distinguish the automatic save interval from the number of prior saved versions. A custom temporary folder in a recording identifies a local choice. Check the documented defaults of the relevant host and operating system before treating that path as required.
+
 ## Reconcile the library
 
 ```sh

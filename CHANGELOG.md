@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a chest and abdomen analysis with checks for projected ridges, mask direction and remeshing. Documented how to verify transient tool selections and distinguish add-on packaging from recorded version evidence.
 - Added a guide to selecting creature references, measuring projected ratios with uncertainty and checking facial planes and limb contours against the gaps around them.
 - Added a canid landmark guide for reading the head, stifle, elbow, hock and paws. Documented how to check diagram simplifications and aspect ratios before measuring.
 - Defined how to document sequential audiovisual review and resume at the first unreviewed second. Added a guide to brush profiles, protected regions, retopology projection and relaxation.

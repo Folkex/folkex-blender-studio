@@ -14,6 +14,19 @@ Start with a specific visible defect. Identify the active object, its mode, the 
 
 For large volumes, read the sequence of operations. Clay Strips builds overlapping slabs. Smoothing can unify their junctions. Grab can then change the outline. Check each silhouette before interpreting fine creases. On a plane, this demonstrates the profile of a stroke. An ear also has a back surface, a thin rim and a root. Record these extra risks as hypotheses unless the recording actually shows them.
 
+## Read the first body masses
+
+Keep the unmarked photo beside the annotated version. Use the [reference guide](reference-analysis.md) to identify what each contributes. A shorter coat can expose the narrows behind the chest even when a different photograph sets the intended coat and expression.
+
+1. **Orient the body.** Locate the animal's front, back, vertical direction and left-right plane. Identify the enabled symmetry axis. In the recorded setup a level Turntable view helps compare proportions. Trackball reveals a surface from other angles. Check the orientation widget and object transforms independently when the horizon tilts.
+2. **Read the chest as a volume.** Compare its length, the lowest point underneath, the rise toward the upper front and the taper toward the waist. Locate each in the chosen animal. Record whether the shape is plausible in profile and whether an end view supports the same reading. An oval silhouette can hide an implausibly flat end.
+3. **Check the projection.** In [Line Project](https://docs.blender.org/manual/en/3.6/sculpt_paint/sculpting/tools/line_project.html), the view and the drawn line establish a plane. Identify the shaded side and check Limit to Segment. A short stroke may affect a larger region when that limit is off. The operation flattens a region. A flat end alone gives no evidence of a hole or removed faces.
+4. **Look for a ridge.** If a profile seems clean, inspect the end from an oblique angle. Follow any bright crease through the turn to distinguish a persistent ridge from a moving highlight. Look again after smoothing. Check whether softening the ridge also removes the low point of the chest or changes its width.
+5. **Track the smaller extension.** A small abdominal mass can start as a patch on the rear end of the chest. The first painted patch is dark. After mask inversion the patch is exposed and the chest is dark. Inspect a side view for the amount of pull and an end view for centering. A displaced chest suggests a mask or falloff problem. An off-center extension suggests checking symmetry, camera alignment and the location of the original patch.
+6. **Check where the surface stretched.** A large pull concentrates long facets around the extension. Compare their spacing before and after [voxel remeshing](https://docs.blender.org/manual/en/3.6/sculpt_paint/sculpting/tool_settings/remesh.html). Record voxel size in relation to the narrowest feature. A projected paint mask can remain visible on rebuilt geometry. Its persistence says nothing about preservation of vertex indices. Inspect the chest silhouette, attachment width and underside after the mask clears.
+
+A rough torso study establishes mass relationships in a particular pose. The same evidence leaves deformation topology, joint clearance, skin weighting and export behavior open.
+
 ## Protect a neighboring surface
 
 When the inside of the thigh sits near the belly, rotate through the gap in the footage. Identify both surfaces before inferring which one moved. Use the same reasoning for the upper and lower lip or the eyelid and eyeball.

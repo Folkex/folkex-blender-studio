@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added crown and ear checks for unequal boundaries, a lost root fold and a shallow recess. Explained how to compare Grid Fill orientation and mesh totals before testing ear motion.
+
 - Added a snarl layout review for the cheek and nasal bridge. It checks the guide against real edges and separates lip contact, mouth lining and eyelid motion.
 - Documented eyelid ring counts, close inspection of lip corners and the second attempt needed when a nostril wing looks right but its internal rows do not meet.
 

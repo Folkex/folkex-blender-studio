@@ -328,6 +328,27 @@ Watch the names in the Outliner after moving backups into a collection. In one e
 
 Compare the back of the neck, the area below each ear and the throat independently. Inspect the cage with projection both visible and hidden on a working copy. A smooth profile can hide rows switching to the inner shell near the jaw. When a row doubles back, inspect the projection target and nearby overlap before smoothing. Compare spacing and silhouette after each relaxation pass, then recheck the open border that will meet the face.
 
+## Match the crown to the neck and map the ear
+
+Mark the midline, both ear roots and the turn into the throat. Count the intervals between landmarks on each side of the gap. A bridge at the midline can leave the sides unmatched. When the forehead has extra rows, try turning one toward the center at a three-edge junction. Recount the incident edges after filling. If the rows crowd the ear base, dissolve only the redundant strips on a copy. Follow the remaining edges across the join and compare the crown silhouette from above and in profile.
+
+### Preserve the fold at the ear root
+
+1. Start with an open chain around the outer silhouette, from one side of the root over the tip. Map the small return fold at the base separately when present. Check it from the back and from inside the bowl.
+2. If continuing straight into the forehead cuts across the fold, reopen the neighboring patch. Turn the row along the rim and into the bowl. Inspect each face at the turn. A five-sided face and a vertex with five incident edges require different repairs.
+3. Mark the two endpoints and the direction on each side of the intended join. Count again after changing the selection. An open run of 13 vertices has 12 intervals. A nearby run of 12 vertices has 11. Check which endpoints correspond before deciding where to insert cuts.
+4. Compare the confirmed cut count with the change in mesh totals. For example, 12 cuts across an open strip of 12 quads add 156 vertices and 144 faces. The 11 bands between new rows contain 132 faces. Selecting just those bands leaves both outside bands out of the selection.
+
+### Give the recess a floor
+
+Leave a boundary open while more rows need to pass through it, as can happen around the eyes and nose. Once the ear routes are settled, extrude the inner contour inward. Check the depth in profile. Select the single closed boundary at the bottom of the recess and use **Face → Grid Fill** (Ctrl F in the default keymap). Filling the outer rim instead would cover the opening.
+
+An even perimeter is necessary for an all-quad disk. Check the proposed corners and spacing as well. **Span** sets the grid width. **Offset** shifts the starting corner around the rim. With Span fixed, compare nearby offsets from the front and at a glancing angle. Favor rows that continue the sides of the fold without bunching or flattening the recess.
+
+For a 26-edge boundary, a 6 × 7 grid has 42 faces. It adds 30 interior vertices and 71 edges. Including the original boundary yields 56 vertices and 97 edges in the whole patch. Changing Offset can redirect all those rows while preserving every count.
+
+Check connectivity in the cage, spacing on the smooth surface and motion in a rig separately. When a rig is available, turn one ear forward and back. Watch the rim thickness, the lower fold and any unintended pull on the cheek or lid. Check the return to rest. Keep motion unverified until the pose test is available.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

@@ -2,6 +2,9 @@
 
 ## Unreleased · Private preview
 
+- Built a six-study gallery with a shared camera, light rig and linen floor. Added editable expression, character, material, diorama and jump studies, a rendered loop, regeneration commands and scene checks.
+- Integrated the gallery with the local character studies and preserved the additional guide links.
+
 - Documented a narrow tail seam repair, the final Mirror merge distance after numeric entry and the difference between a finished patch and an approved silhouette.
 
 - Compared pad and tail extensions with the same point count, added an axial taper check and reconciled selected edges and faces with open strip cuts.

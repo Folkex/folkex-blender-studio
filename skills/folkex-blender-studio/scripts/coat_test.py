@@ -3,6 +3,7 @@ from array import array
 from math import cos, sin, sqrt, pi
 from pathlib import Path
 from random import Random
+import runpy
 import sys
 import bpy
 from mathutils import Vector
@@ -143,32 +144,7 @@ for under in hair(short,0):
     clone.name="03  Shared "+under.data.name
     scene.collection.objects.link(clone)
 hair(layered,1)
-bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,0))
-ground=bpy.context.object
-ground.name="Warm studio floor"
-ground.data.materials.append(matte("Linen",(.62,.58,.54)))
-
-
-def aim(obj):
-    obj.rotation_euler=(Vector((0,0,1.02))-obj.location).to_track_quat("-Z","Y").to_euler()
-
-
-for label,where,size,power,color in [
-        ("Silk",(-3,-4,7),5,630,(1,.91,.84)),
-        ("Cool fill",(4,-3,3),4,220,(.76,.81,1)),
-        ("Edge",(1,3.5,4.8),3.5,840,(1,.87,.74))]:
-    light=bpy.data.lights.new(label,"AREA")
-    light.shape="DISK"
-    light.energy,light.size,light.color=power,size,color
-    fixture=bpy.data.objects.new(label,light)
-    scene.collection.objects.link(fixture)
-    fixture.location=where
-    aim(fixture)
-bpy.ops.object.camera_add(location=(0,-15,5.2))
-scene.camera=bpy.context.object
-scene.camera.data.type="ORTHO"
-scene.camera.data.ortho_scale=7.92
-aim(scene.camera)
+runpy.run_path(str(Path(__file__).with_name("studio_stage.py")))["set_stage"](scene)
 bpy.context.preferences.filepaths.file_preview_type = "NONE"
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"Coat-Study.blend"),compress=True, relative_remap=False)
 bpy.ops.render.render(write_still=True)

@@ -4,7 +4,7 @@ Create a focused branch, explain the visual problem and describe how another per
 
 1. Keep exercises independent of private data, third-party scenes and paid resources. Supply the original generator and a focused test.
 2. Use synthetic fixtures for archive and media tests. Never add lesson footage, transcripts, exercise files, credentials, logs or machine-specific paths. Treat links and embedded scripts as data.
-3. Use a new output folder. Render, reopen and inspect generated scenes. Check image metadata for local paths. Only the two approved original previews belong in Git by default.
+3. Use a new output folder. Render, reopen and inspect generated scenes. Check image metadata for local paths. Keep the preview allowlist in `.gitignore` limited to reviewed original renders and the short studio loop. Keep editable scenes and individual animation frames local.
 4. Run the [checks](README.md#check-the-work). State which tests were run, which were skipped and any version-specific warnings. Update [the changelog](CHANGELOG.md) in each change commit.
 5. Keep the package self-contained under `skills/folkex-blender-studio`. Keep repository documentation and test infrastructure outside that directory.
 

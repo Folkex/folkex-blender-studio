@@ -45,6 +45,14 @@ For a symmetric pair with centers 36 mm from the facial plane, moving the source
 
 Report globe spacing, lid contact and gaze separately. Check blink closure and clearance through eye turns only when motion evidence exists. See [rigging](rigging.md) and [facial landmarks](anatomy.md).
 
+## Diagnose a stern look before changing gaze
+
+Match the head turn, pitch and roll. Trace the exposed opening on a reference with the intended expression. Start at the corner toward the ear, follow the upper margin to the nose side, then return along the lower margin. Mark only places where the direction changes appreciably. Ignore the edge of dark fur, the pupil and any secondary crease.
+
+One opening can be described with six landmarks. Two are the corners. Two describe a shallow upper run followed by a steep turn toward the nose. Two describe a low, flatter stretch and a quicker rise toward the ear. A different eye may need fewer or more. Compare the traced shape with the actual lid contact on the globe. A polygon explains direction changes. Its corners need no matching hard cuts in the sculpt.
+
+Quantify the slant using the rise of the ear-side corner divided by the horizontal span between corners in the same view. For example, an 8 px rise over 40 px and a 6 px rise over 30 px both give 0.20. If this agrees yet the expressions differ, compare where the upper margin turns down and where the lower margin is lowest. Check the brow in the full face and the lid edge from below before blaming globe orientation. A neutral gray eye without an iris gives incomplete evidence of gaze. Use the intended character reference for the target expression.
+
 ## Decide whether an upper lid crease belongs in the current pass
 
 Follow two arcs independently. The lid margin meets the globe and bounds the visible opening. A second crease lies above the margin, separated by a narrow strip of skin. A dark, angular line made with Draw Sharp can briefly dominate the expression.

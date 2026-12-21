@@ -30,6 +30,22 @@ Trace the forehead from the crown toward the bridge. A shallow central trough ca
 
 Below the eye, locate the lower lid first. A short diagonal band below it can describe the lower socket. A broader band running toward the jaw can establish a cheek plane. Clay Strips can leave a bright edge and a dark parallel edge on a single stroke. Check which edges fade during smoothing and which changes of slope remain as the light moves across the turned head. Preserving both raw borders can leave an unintended second lid.
 
+If the forehead looks square, locate the center, the slope above each eye and the transition toward the ear root. Inspect the intervals between those landmarks in three-quarter view. A ridge across the entire brow can turn two soft changes of slope into a shelf. Behind and below the eye, look for the broader cheek turning down toward the jaw. The [University of Minnesota canine section](https://vanat.ahc.umn.edu/carnLabs/Lab23/Img23-10.html) identifies the masseter (4) between the mandible (5) and zygomatic arch (6). A full cheek in a surface view cannot establish bite force.
+
+## Why does the muzzle appear to have two smiles?
+
+Compare a frontal view, an almost level profile and a view looking up under the nose. Track the nose tip, the outer turn of one nostril and the mouth corner. Trace each dark mark until it ends.
+
+| Track | Expected in this type of canine reference | Diagnostic question |
+| --- | --- | --- |
+| Lower nose edge | A shallow transverse return runs around the sides of the nose. | Does it soften into the side plane, or continue across the muzzle like a second lip seam? |
+| Central groove | A short line descends from between the nostrils toward the middle of the upper lip. | Does the groove meet the middle of the mouth cleanly or divide the chin too? |
+| Lip contact | The lower line extends back toward the cheek. A low view can reveal a small change of slope near the middle. | Is the corner still identifiable from both profiles? Is a bright ledge underneath making one seam look like two? |
+
+If a nostril looks like a punched circle, follow the turn where the roof, front and side meet. In profile the lateral notch can extend back while the nose tip stays put. Compare the projected distance from the tip to the end of the notch against overall muzzle length. If both spans change together, check for zoom or a change of angle. From below, check that the central divider and the outer return still read independently. A stepped inner surface leaves the depth unresolved.
+
+Record a visible lip boundary separately from the interior. If the workflow postpones the oral cavity to retopology, list the inner lip return, separation at the corner and closure in motion as pending. A deeper cut in the sculpt alone cannot answer these questions.
+
 ## Diagnose a pinched throat after tilting the head
 
 1. **Find the pivot.** In a side orthographic view inspect the Edit Mode wireframe. A single selected vertex near the back of the skull can place the 3D cursor via Shift+S, Cursor to Selected. Selection to Cursor moves geometry. Check the active pivot in the header after the menu closes. Median Point changes with the selection.
@@ -59,6 +75,15 @@ In a suitable canine reference, a small fold low on the outer margin can corresp
 
 Finish with the whole animal at intended display size. Compare ear direction, jaw clearance, shoulder silhouette and the front and rear leg gaps. Look for any changed distant landmarks before attributing improved expression to a new fold. Record unresolved eye placement, wall thickness and deformation separately.
 
+## Separate ear length, rim volume and lighting
+
+1. **Short ear.** Compare tip height above the crown against the span between stable roots. Track both tips through the same frontal view before a pull, after it and after any undo. A second pull can be undone while the first lift survives. A changed tilt can also raise a tip. Check the side view before reporting a longer ear.
+2. **Thin lower fold.** Locate the opening between the small outer fold and the bowl. Watch for a narrow Inflate pass confined to the fold, followed by a return to Draw on the bowl. [Inflate](https://docs.blender.org/manual/en/5.0/sculpt_paint/sculpting/brushes/inflate.html) moves vertices along their individual normals. On a curved rim the stroke can round several faces at once. Check that the gap remains open and the rear surface has no new bump. Compare radius to fold width at the current zoom.
+3. **Featureless bowl.** Trace one shallow rise and the hollow beside it from the base toward the tip. Fur can conceal small variations. A series of equally deep grooves across the bowl can distract from the larger turn, even when the outline is correct.
+4. **Bright edge.** A gray viewport can reveal a ridge catching the light. It cannot establish subsurface scattering. If a shaded comparison exists, check lighting, object scale, scattering radius, wall thickness and fur coverage separately. The [Blender scattering reference](https://docs.blender.org/manual/en/5.0/render/shader_nodes/shader/sss.html) also describes why openings and overlapping faces can affect Random Walk. A profile silhouette gives projected width. A section or measurement is needed for a thickness claim.
+
+The linked brush and material references describe mechanisms. Check the demonstrated version for control placement and defaults.
+
 ## Follow a detached head through a density change
 
 When a dense sculpt resists broad changes, check whether the artist preserves a full animal and works on an overlapping duplicate. Follow the object created by Shift+D through the Outliner, including any renaming and visibility changes. A numeric suffix used earlier by an eye shell can be assigned again after the shell has been joined to another mesh. Verify the silhouette, mode and modifier icon at the edit. A hidden original can still exist in the file.
@@ -68,3 +93,7 @@ In a profile cut, check that the through-selection includes the far side of the 
 Compare voxel spacing before and after the preview. A change from 0.65 mm to 2.60 mm gives four times the linear spacing. A 5.2 mm fold would then span about two intervals instead of eight. Its survival depends on shape and grid alignment. Read polygon counts separately. Check the tip of the ear, the inner eye corner and the lower lid after the remesh. A separate eye may still look smooth while the lid becomes faceted. Use [Eye construction and socket fit](eyes.md) to locate the changed surface. Record reconnection to the neck as pending until shown.
 
 When the panel reopens before refinement, read the initial value before the drag. It can confirm a previous preview. Dropping from 2.60 mm to 1.20 mm gives roughly 2.17 times as many sample intervals along a fixed length. Check the same lid before the operation, immediately after it and again after the first smoothing stroke. A smoother edge can still have the wrong corner placement. Finer spacing cannot reconstruct a fold already lost during the coarse pass.
+
+## Decide which pass needs attention
+
+Judge the parts being developed together. Within the head, compare the large envelope first, locate the supporting forms next, resolve individual junctions and reserve fine surface detail for last. If the whole face reads incorrectly after a lid adjustment, return to the brow, cheek and globe relationship before judging a wrinkle. A planned separate head pass can leave the body farther along. Record the shared checks that still apply across both pieces, including relative scale, head pitch, throat clearance and continuity behind the jaw. Keep the join open as a review item until a combined view confirms it.

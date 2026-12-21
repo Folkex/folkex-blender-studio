@@ -27,6 +27,8 @@ Keep the unmarked photo beside the annotated version. Use the [reference guide](
 
 A rough torso study establishes mass relationships in a particular pose. The same evidence leaves deformation topology, joint clearance, skin weighting and export behavior open.
 
+See [Limb blockout and symmetry](limb-blockout.md) to trace the shoulder and hindquarters, check reflected parts and diagnose missing feet.
+
 ## Protect a neighboring surface
 
 When the inside of the thigh sits near the belly, rotate through the gap in the footage. Identify both surfaces before inferring which one moved. Use the same reasoning for the upper and lower lip or the eyelid and eyeball.

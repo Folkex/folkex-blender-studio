@@ -45,9 +45,17 @@ The [seasonal preview](preview/seasons.png) uses the same orthographic camera, l
 | Stylized island | Can you still follow the path after adding the trees and cottage? | Run the bundled `environment` study in Blender. |
 | Seasonal spheres | Can you distinguish the vegetation at thumbnail size from the flower heads, leaf edges and snowy silhouettes? | View the render. Rebuilding it requires the licensed assets and a separate composition. |
 
-For the seasonal study, we linked meshes from **Scatter Pro** and **Gardener Pro** in Blender. A local placement script oriented 2,783 instances from 36 source models along three spherical surfaces. Lavender and hydrangea form clusters, leaf litter follows the surface, and the pines lean toward vertical. We adjusted grass and leaf colors on local material copies, then reopened the scene and checked its linked resources before rendering in Cycles.
+We used **Geo-Scatter 5.6.4** in **Blender 5.2.6 LTS** to distribute 36 source models from **Scatter Pro** and **Gardener Pro**. Each sphere has three independent systems. This lets us move the tree line without moving the snow underneath it.
 
-The placement used Blender object instances. We did not run the Geo-Scatter engine or convert a GScatter scene. The repository contains only the botanical PNG from this study. No third-party mesh, texture, preset or plug-in is included.
+| Season | Layers | Viewport instances | Placement |
+| --- | --- | ---: | --- |
+| Meadow | Grass, flowers, tall clusters | 1,716 | Weight the species mix and vary scale to keep the center open. |
+| Autumn | Leaf litter, understory, canopy | 657 | Align leaves to the surface and limit the height range of the shrubs. |
+| Alpine snow | Snow and rocks, frozen ground cover, pines | 454 | Preserve the original positions, scales and model choices with Manual Mode and Manual Indexing. |
+
+The first winter pass left a clearing at the top. Increasing the count from 13 to 21 pines crowded the ridge. Restoring the original 17 placements kept the tallest tree just left of center. We also transferred 273 patches of frozen vegetation and 164 snow and rock placements into their own systems. The [placement guide](../skills/folkex-blender-studio/references/environment.md#botanical-environments-with-geo-scatter) explains how to preserve a composition this way.
+
+After reopening the scene with automatic script execution disabled, we checked both linked libraries, 40 packed textures and 2,827 viewport instances, including the backs of the spheres. We rendered the 1800 × 700 image in Cycles with 48 samples and AgX. Only the finished PNG is included from this scene. The bundled `environment` command builds the stylized island.
 
 ## Portrait garden
 

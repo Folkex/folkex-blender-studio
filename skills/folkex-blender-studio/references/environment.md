@@ -15,6 +15,16 @@ Vary planting in groups. Use a few large leaf masses in the distance, small cont
 3. For a repair, compare the original and reopened copy. Check vertex order, per-vertex group weights, visibility, scale, density, random seeds and normals on sloping surfaces. Preserve shared masks. Changing one can move multiple plant species at once.
 4. After all dependencies are present, inspect equal-sized crops at the path edge, foreground, roofline and wall. Check blade size, exposed ground, overlapping leaves, shadow contact and the visibility of the route. Keep exposure and camera fixed. Separate differences in the raw render from any grading or retouching on the final reference.
 
+## Botanical environments with Geo-Scatter
+
+Use Geo-Scatter for new detailed planting. Record the Blender version, add-on version, source libraries, model identifiers and texture paths separately. The seasonal study used Geo-Scatter 5.6.4 in Blender 5.2.6 LTS with Scatter Pro and Gardener Pro. Check the actual project requirements before loading a reference. Preserve its engine and assets. Report any missing dependency and pause the affected render until the original is available or the owner approves a specific change.
+
+1. Keep the original scene intact. Work on a copy and lock the camera, lights, ground and color transform. Separate surface cover, mid-height plants and silhouette trees into independent systems.
+2. For loose planting, use weighted model choices and scale variation. Follow surface normals for ground cover. Limit the elevation of taller plants and check their angle against the skyline. Save the seed and inspect the shot at thumbnail size.
+3. For a fixed composition, start with an empty system in **Manual Mode**. Use **Import from .Csv** in the Distribution menu. Match each `instance_name` to its exact model in the palette and choose **Instances → Assign → Manual Indexing**. Check one of each variant before importing the full set into an empty layer.
+4. For the seasonal setup, we used world positions, Euler angles in radians and scale relative to the prepared models. Check the emitter’s coordinate space and account for transforms already applied to the meshes. Check for extra offsets, rotation or scale variation that would move imported points a second time.
+5. Save a new file, reopen it with automatic script execution disabled and check links, packed images and evaluated instances per system. Compare each fixed point against its intended model, position and scale. Inspect the skyline, edge gaps and contact shadows at the same crop. Keep paid libraries, private scenes and placement files outside the shared gallery.
+
 ## Cloverbank controls
 
 The included generator produces a fictional sod-roof cottage with an arched plank door and two round windows. The optional integer seed controls decorative variation. The default is 31. Use a separate output directory for each run. Use `--build-only` to save the scene without rendering.

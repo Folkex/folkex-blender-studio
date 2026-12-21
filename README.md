@@ -16,7 +16,7 @@ Watch how Pip’s ears and paws change the mood before you look at the mouth.</p
 
 ## Studio gallery
 
-One camera, three soft lights and a warm linen floor tie the gallery together. Six editable studies run in Blender 5.3 alone. A second [environment example](#seasonal-landscapes) shows what licensed plant models bring to the same stage.
+One camera, three soft lights and a warm linen floor tie the gallery together. Six editable studies run in Blender 5.3 alone. The [seasonal landscapes](#seasonal-landscapes) bring Geo-Scatter and two licensed plant libraries to the same stage.
 
 <table>
 <tr>
@@ -43,12 +43,14 @@ One camera, three soft lights and a warm linen floor tie the gallery together. S
 
 ### Seasonal landscapes
 
-<a href="docs/preview/seasons.png"><img src="docs/preview/seasons.png" width="100%" alt="Three botanical spheres on linen. Lavender, hydrangeas and poppies grow on the first. Amber leaves cover the second. Snow and conifers crown the third."></a>
+<a href="docs/preview/seasons.png"><img src="docs/preview/seasons.png" width="100%" alt="Three spheres on linen. Lavender, hydrangeas and poppies rise above a green meadow. Rust and amber leaves blanket the second sphere. Pines step down a snowy slope on the third."></a>
 
-<p align="center"><strong>05B &nbsp; Botanical environment</strong> &nbsp; / &nbsp; Meadow, autumn, alpine snow<br>
-Licensed plant models &nbsp; · &nbsp; Render only &nbsp; · &nbsp; <a href="docs/workflows.md#botanical-environment">How it was made</a></p>
+<p align="center"><strong>05B &nbsp; Geo-Scatter</strong> &nbsp; / &nbsp; Meadow, autumn, snow<br>
+36 models &nbsp; · &nbsp; 9 systems &nbsp; · &nbsp; <a href="docs/workflows.md#botanical-environment">How it was made</a></p>
 
-The island study uses broad shapes to test composition. The seasonal spheres use detailed models from <strong>Scatter Pro</strong> and <strong>Gardener Pro</strong> to show individual petals, curled leaves and snow-covered branches. The library files and the linked scene stay private.
+The meadow leaves room between flower clusters. Autumn closes those gaps with overlapping leaves. In winter, one tall pine anchors the ridge and smaller trees lead the eye down the slope. We used Geo-Scatter’s manual placement tools to preserve that silhouette across all 17 pines.
+
+This study is available as a render only. The linked scene and the licensed <strong>Scatter Pro</strong> and <strong>Gardener Pro</strong> libraries stay private.
 
 ### Jump timing
 

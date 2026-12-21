@@ -39,7 +39,9 @@ For facial controls, IK, inherited transforms, mirrored paws or secondary motion
 
 Use [Procedural sets](references/procedural-sets.md) for roof and masonry generators, ground cover, ivy, trees and light shafts. For UVs, painted markings, materials, stylized props or differences between a scene and its glTF, read [Surface and asset continuity](references/surface.md).
 
-Read [Portrait environments](references/environment.md) when building a home screen, landscape or cottage. For a first review, generate the editable Cloverbank set and its portrait render.
+Read [Portrait environments](references/environment.md) when building a home screen, landscape or cottage. Use [Geo-Scatter](references/environment.md#botanical-environments-with-geo-scatter) for new detailed botanical scenes with licensed assets. Verify the add-on and plant libraries first. Preserve the original engine for reference work, including GScatter, unless the owner approves a specific change.
+
+For a standalone procedural garden study, generate the editable Cloverbank set and its portrait render.
 
 ```sh
 blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python scripts/meadow.py -- "output/garden" --width 405 --samples 8

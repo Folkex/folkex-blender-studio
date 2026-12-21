@@ -51,6 +51,22 @@ Read three views of the same region. In profile, mark the high point over the hi
 
 Return to the full silhouette after local work. Trace the tail insertion, hip, shoulder and neck transitions, then check the forelegs end-on. A plausible profile can conceal very thin frontal limbs.
 
+## Check thickness on a thin limb
+
+When a stroke produces a pair of bumps around a hock, compare the frames just before the stroke, at maximum displacement and after undo. Keep the view fixed for this comparison. Then follow the region through a turn. Three effects can coexist.
+
+| Observation | Check | What remains open |
+| --- | --- | --- |
+| A matching bump appears on the other leg | Read Mirror X, the symmetry plane and the location of each brush circle. | A mirrored stroke can explain the pair. The hidden side of each leg still needs inspection. |
+| The back contour of the same leg moves | Compare its profile and a rear oblique view. Check the brush radius against local thickness and examine front-face filtering. | A brush reaching the far surface by accident and a deliberate change of thickness can look similar from behind. |
+| The gap between leg and belly closes | Follow both boundaries through an underside view. Check the [protected region](#protect-a-neighboring-surface) and whether the surfaces already touched. | A narrowing gap alone cannot tell which surface moved. |
+
+If the limb needs more thickness, look for an Inflate pass and check the inner clearance again. If the width is already convincing and the bend is misplaced, follow the outline during Grab. Neither brush guarantees isolation. A large cursor can also round away a useful turn above the paw.
+
+Read the Smooth brush settings directly when possible. Record its strength, radius units, pressure controls and number of passes. A strength displayed for the previous shaping brush cannot explain how aggressively Shift smoothed the bend. A radius in view pixels covers a different part of the leg after a zoom. Check whether smoothing removed just the facets or also moved the tip of the hock.
+
+At low density compare the whole toe mass from the end, side and underside. A rounded front can hide a flat rectangular sole. Postpone claims about individual toes, pads, weight bearing and ground contact until the relevant geometry and pose are visible.
+
 ## Protect a neighboring surface
 
 When the inside of the thigh sits near the belly, rotate through the gap in the footage. Identify both surfaces before inferring which one moved. Use the same reasoning for the upper and lower lip or the eyelid and eyeball.

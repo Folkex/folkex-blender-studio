@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added checks for mirrored and unintended strokes on thin limbs, changes in viewport framing, and the surfaces that define a shoulder silhouette.
 - Added a method for comparing remesh attempts from a common starting surface and checking hindquarter slopes, inner folds and mask visibility across views.
 - Added a diagnostic for a whole-body reflection after scaling around a paw, checks for stance and measurement endpoints, and guidance for an audio-only ending.
 - Added a limb blockout guide covering missing paws, reflection planes, directional symmetry, transform checks and sculpt isolation after joining parts.

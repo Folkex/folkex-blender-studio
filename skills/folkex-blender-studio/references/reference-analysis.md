@@ -41,6 +41,17 @@ Record the measurement definition with every number. A vertical bound may reach 
 - Trace both brows into the bridge in the frontal view. Use the oblique view to check the near socket, side of the nose, cheek and mouth corner. Follow the lip to the small chin plane below it and along the lower jaw to the cheek. Repeat the check from the front. Mark any far edge hidden by light or overlap as uncertain.
 - Check a dark boundary against a second view. Pigment, a cast shadow and a surface turn can look alike. A painted plane diagram supports a hypothesis about form. Confirm mesh edges, actual eye geometry and controls separately in the supplied scene.
 
+## Identify which surface forms an outline
+
+An overhead outline gives the outermost visible points at several heights. It can pass from the shoulder to the ribs and then to the thigh. Treating it as a horizontal slice through the animal can make the whole trunk too broad.
+
+1. Pick the widest point near the chest and the narrowest one behind it. Follow each through a high oblique view into profile. Record where an overhanging leg takes over the outline. Leave the height unresolved if no intermediate view exists.
+2. Locate the upper shoulder landmark and the forward turn of the upper arm independently. Check their separation against the gap between the front legs in a lower view. An outline drawn over a coat is a hypothesis about the shoulder blade. It does not locate a rig pivot.
+3. Use a hairless relative to check the direction of the slope into the throat and the hollow behind the shoulder. Compare head carriage first. A raised chin stretches the throat, and skin still covers the bones. Keep the intended animal as the reference for length, build and coat.
+4. When a shoulder looks weak, ask whether the outer contour is too narrow or the neighboring hollow is too full. Compare the contour and the interior band of shade separately before and after a change. Recessing the plane behind the shoulder can reveal its prominence while preserving chest width. A new dark groove without a convincing turn in an oblique view is a warning sign.
+
+Check framing before interpreting a sudden change in proportion. A longer focal length in the View tab of a perspective viewport narrows the field of view. At a fixed position it enlarges the subject. Moving farther away to recover the previous framing reduces the relative enlargement of nearer parts. Compare the near and far shoulders at equal framing and elevation. Record viewport, scene camera and source photograph settings independently. A reframed perspective view still has perspective.
+
 ## Test the shape of the gap
 
 Pick a gap bounded by the animal and two clearly defined anchors. For example, follow the opening beside a hind paw up to the bend in the leg. Identify which limb owns each edge. Note the change in angle, where the gap is narrowest and the relative lengths of its sides.

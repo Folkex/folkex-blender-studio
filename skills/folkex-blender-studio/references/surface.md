@@ -52,6 +52,27 @@ Begin with major value groups. On fur, locate the dark dorsal region, throat and
 
 A procedural gradient can explain a material transition without a new mesh. Trace its coordinate space and orientation before tuning the ramp. Distinguish variation repeated on every instance from variation that should be coherent across several pieces. A repeated prop may share a material while keeping its own UV placement.
 
+## Trace a painted mark from mesh to file
+
+If Texture Paint opens on a magenta model, read the active material, paint slot, image and UV map. On a supplied asset, stop for any missing original. For a new mesh with an empty list, create a named Base Color image. Choose resolution for the area and camera. Use the dominant color as a fill for a base coat and a separate transparent target for a patch that will be composited later.
+
+1. **Locate the pixels.** Display the same target in the Image Editor. Follow one mark across the model and its UV islands. Toggle the UV overlay to distinguish wire lines from painted seams. A change on an unintended island warrants checking UV overlap and paint symmetry separately.
+2. **Repeat a tone.** In the Blender 3.6 Texture Paint keymap shown here, F changes radius and Shift F changes strength. Compare a single stroke with successive low-strength Mix strokes. Use S to sample, check the foreground and add it to the Color Palette. Ctrl during a stroke temporarily uses the secondary color. X swaps swatches. The X-axis button in the header mirrors new strokes.
+3. **Prepare a patch.** Enable the alpha channel and set the initial fill alpha to zero. Check the empty area for transparency. RGB values may still exist under zero alpha. If the model disappears in the paint view, switch briefly to the base slot to confirm the object remains, return to the patch and adjust wireframe overlay opacity until the eye loops are legible.
+
+### Correct a photographic stencil
+
+Keep the source photograph in the brush Texture and the receiving image in Texture Slots. Select Stencil mapping, then **Image Aspect**. Match the view angle, align both eye centers and check the nose as a third landmark. In the same keymap, right drag moves the stencil, Shift with right drag scales it and Ctrl with right drag rotates it. If the eyes align but the nose misses, inspect perspective and muzzle proportions before forcing the fit.
+
+| Symptom | Diagnostic |
+| --- | --- |
+| Color cast under a neutral part of the photograph | Move the pointer outside the viewport to inspect the actual stroke. Undo the test on the working copy and compare with a white foreground in Mix. |
+| Duplicate nostrils or a split highlight | Disable paint symmetry for a photograph that already spans both sides. Use it for a single ear only if the opposite ear should carry the reflected pattern. Inspect both ears from the side. |
+| Front looks complete but a temple is empty | Orbit away from the projection view. Inspect the patch against the UV outline and plan a separate view for uncovered areas. |
+| Dark edges appear only while inspecting the model | Compare Flat and Studio lighting at the same angle. Flat removes viewport lighting effects. Shadows photographed into the source remain in its pixels. |
+
+Save each modified image explicitly from the Image Editor. For a transparent PNG, select RGBA. Compression and channel selection are independent. Reopen the saved file, inspect the alpha channel, and place the patch over light and dark backgrounds to check edges. A dark viewer background alone cannot establish whether the file contains opaque black pixels.
+
 ## Identify what is actually reusable
 
 A mesh can reference external images, a generated asset can reference a collection, and a library file may require other library files. A usable catalog entry records the file containing the object, the asset identity, the version, the original scale and orientation, the dependencies, and the rights attached to the source.

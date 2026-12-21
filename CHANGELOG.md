@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Texture Paint workflow for checking UV marks, separating paint slots from stencil inputs, diagnosing tinted and doubled projections, and verifying saved alpha.
+
 - Added checks for uneven sculpt relief, independent brush texture and symmetry settings, mouth isolation and Multires detail during model handoff.
 
 - Added a diagnostic for exposed skin that separates nose shape, displacement height, pattern spacing, mask coverage and local mesh resolution.

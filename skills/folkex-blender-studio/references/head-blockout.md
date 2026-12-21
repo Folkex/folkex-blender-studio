@@ -15,6 +15,18 @@ Identify the near ear, nose center, near eye center and the point where the jaw 
 
 For example, with a 100-pixel eye-to-nose span and two plausible root positions 79 and 91 pixels from the eye, report a projected ratio of 0.79–0.91. A candidate at 0.84 gives little reason to move the ear on this evidence. If the root is hidden, request another view or leave its position open. A photo with bright hairs at the edge helps with the contour but may still obscure the attachment.
 
+## Keep one face across conflicting references
+
+Choose a front, three-quarter and side view that define the intended individual. Record the features that must survive a revision, such as a narrow muzzle and a low brow. Give every additional photo a specific question. Match muzzle pitch, the amount of far eye visible and which ear root overlaps the crown. If those cues disagree, a difference in cheek height may come from the camera.
+
+| Additional view | Useful comparison | Leave open |
+| --- | --- | --- |
+| Head lifted, mouth open | Trace the roof of the nose, the divider and the two sloping returns under the nostrils. | Closed lip contact and chin position at rest |
+| Head lowered toward a paw | Follow the taper from cheek to bridge and the outside of the muzzle. | Resting lip line where a tongue changes the contour |
+| Another animal at a similar turn | Ask whether the globe looks unusually exposed or whether the cheek crowds the eye. | Exact eye depth, cheek height and individual proportions |
+
+For example, if the eye looks prominent only beside a second animal, locate the forward edge of the globe in the chosen profile and the lid overlap in the chosen oblique view. A full cheek on the second animal may explain the difference. Retain the current face if the intended views agree. If they confirm a problem, state which contour needs to change and which two landmarks should stay fixed. Return to the same three views after the last correction. This gives the comparison a stopping point.
+
 ## Does the mouth end too soon?
 
 Use the outer eye corner to estimate the mouth corner only when the reference supports that alignment. In one three-quarter pose they may be almost vertically aligned. The same animal seen in profile can have a different horizontal offset. Match the turn, pitch, image roll and jaw opening first.

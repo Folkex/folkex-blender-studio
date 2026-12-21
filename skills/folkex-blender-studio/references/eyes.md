@@ -64,6 +64,18 @@ One opening can be described with six landmarks. Two are the corners. Two descri
 
 Quantify the slant using the rise of the ear-side corner divided by the horizontal span between corners in the same view. For example, an 8 px rise over 40 px and a 6 px rise over 30 px both give 0.20. If this agrees yet the expressions differ, compare where the upper margin turns down and where the lower margin is lowest. Check the brow in the full face and the lid edge from below before blaming globe orientation. A neutral gray eye without an iris gives incomplete evidence of gaze. Use the intended character reference for the target expression.
 
+**When the slant and height agree, compare the bend nearest the nose.** Follow the upper run from its high point to the place where it turns down, then follow the short descent to the inner corner. In a matched view, lowering just the bend steepens the upper run and shortens the remaining drop. Moving the corner with it can preserve the drop but change the overall slant. Check the short return on the lower lid as well. A large Grab footprint can reach both margins. Compare the full face before judging an isolated jagged corner. A high polygon count across the head gives no measure of how many edges cross that corner.
+
+## Did the eye turn, slide or change shape?
+
+Read the viewport in order. The same shot can contain three different corrections.
+
+1. **Rotation.** Trace the center of the concentric rings against the center of the globe. Inspect the selected mesh, both layers if present, the pivot and the mirror plane. In Blender 3.6, pressing R twice enters [Trackball rotation](https://docs.blender.org/manual/en/3.6/scene_layout/object/editing/transform/rotate.html#trackball-rotation). Look for the header to change from one rotation value to a pair of Trackball values. Global may already be the transform orientation. Trackball has [no axis lock](https://docs.blender.org/manual/en/3.6/scene_layout/object/editing/transform/control/axis_locking.html). A turn about an offset pivot can also displace the globe.
+2. **Translation.** Find the first frame after the rotation closes. Use it as the starting point for the next drag. A red guide with a distance readout can appear while the eye is still orange. Check the center against the bridge and the ring pattern against the globe. A changed center with the same ring direction suggests translation. Do not treat the distance as a third angle.
+3. **Lid work.** When the active object returns to the head in Sculpt Mode, track the two lid corners against the globe. The amount of visible eye can change without a new eye rotation. Compare the lower rim after smoothing. Check aim only if the pole or iris is visible again.
+
+If the globe is partly hidden and the wireframe never reveals its center, report the change in visible rings and leave the exact pivot and displacement unresolved. A smooth gray pair at a distance can support a judgment about expression while leaving convergence uncertain.
+
 ## Decide whether an upper lid crease belongs in the current pass
 
 Follow two arcs independently. The lid margin meets the globe and bounds the visible opening. A second crease lies above the margin, separated by a narrow strip of skin. A dark, angular line made with Draw Sharp can briefly dominate the expression.

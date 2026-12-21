@@ -2,6 +2,10 @@
 
 ## Unreleased · Private preview
 
+- Documented how to turn a mirrored lip margin inward, match the roof and floor independently and distinguish a planned throat opening from surplus rows.
+- Added checks for unintended smoothing across a thin jaw, a masked ridge and coupled lip movement. Added a method for shaping the lower lip roll and tapering the inner shelf.
+- Added a manual fallback for uneven lip spacing and a way to check the far end of a cut when correcting an odd socket rim. Compared four Grid Fill layouts by face and vertex counts.
+
 - Added a paw workflow for the channel around the main pad, its rear notch, unequal ankle loops and the risk of collapsing faces during Auto Merge.
 - Added checks for toe clearance, web attachment and a root loop that escapes into the sole. Revisited adjacent five-edge junctions at the neck bend before hiding the sculpt.
 - Documented how pivot choice affects pad height, how to correct thick pad walls and how to check a nail recess independently of the sole.

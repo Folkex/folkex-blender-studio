@@ -49,6 +49,64 @@ At head scale the lip line can look clean while the last two rows bunch just abo
 
 If the corner itself is misplaced, reposition it locally with **Grab**. If its position is sound but the rows bunch up, try **Slide Relax** on the neighboring strip. Limit **Smooth** to unwanted bumps. Compare against the saved lip contour after each change. Stop if the contact line opens, the crease flattens or the lower corner drifts. Recheck at head scale and in an open-jaw pose when available.
 
+### Turn the lip margin into the mouth
+
+When the sculpt stops at the seam, save its silhouette in front, side and underside views. Grow the lip lining from the muzzle border so that the skin turns continuously into the mouth. Plan space for the gums, teeth and tongue as separate meshes. Keep the jaw centerline, the two corners and the future throat opening visible as landmarks.
+
+1. In Edit Mode trace the margin from one center endpoint around the corner to the other. A mirrored opening can look closed while its editable half is an open path. For example, extruding 57 points along 56 edges adds 57 vertices, 113 edges and 56 quads. Compare the totals before and after the move and inspect the two endpoints at the mirror plane.
+2. Move the first row just inside the rim. Check the turn in wireframe from below and in solid view from inside. Split the next step into a side run and a front arc. Draw the side run toward the center, leaving the front free to follow the curve of the muzzle. Check the upper and lower rows for crossings.
+3. Fit the roof and floor separately. Mark which endpoints already have partners. Eight selected points on an arc span seven edges. If each point needs a new partner across the gap, eight cuts on the opposing strip create nine intervals there. Trace through the corner before cutting. Across 41 quads those cuts add 328 faces, of which only 287 lie between the new rows.
+4. Isolate the lower lining with **Shift H** and count again. The upper cuts may have continued into the floor. Use **Alt H** to locate the rear wall before changing it. On a working copy, remove only the faces needed for the future passage. Isolate the floor again and **Dissolve Edges** on redundant runs to preserve the surface. Confirm the result in the last-operation panel and inspect the outline for holes.
+
+Connect corresponding vertices and inspect both front patches from inside. Keep the intended rear opening separate in the boundary check. A filled front and a clean lip profile still leave the depth and flexibility of the mouth untested.
+
+### Make room behind the lips
+
+Lift an inner roof region and lower a floor region in profile. Leave the visible lip seam in place. Inspect from behind and remove any temporary caps across the planned passage on the working copy. Isolate the lining before adding rows to round the walls. Reveal the head often and look for the roof breaking through the bridge or the floor bulging through the chin.
+
+Extend the rear border toward the throat in side wireframe. For an open path of 35 vertices, one extension adds 34 faces. Six intermediate cuts across that strip add 210 vertices and 204 faces. Check along the passage for a pinched centerline and compare the result with the jaw profile before deciding where more rows are useful.
+
+For access to one lip, hide a continuous dividing row in vertex mode with **H**, hover over the intended side and use **Select Linked**. Inspect the highlight before **Shift H**. The lower lip can remain connected to the neck and most of the body. Hiding a row creates a temporary selection boundary. It leaves the underlying mesh connected.
+
+### Diagnose a brush stroke on a thin jaw
+
+| Symptom | Check on a saved working copy |
+| --- | --- |
+| A ridge on the floor resists Smooth | Check normals, visibility and masks. If recalculating changes little, inspect **Cavity** in Sculpt Mode auto-masking. Record the original state and change one setting at a time. Try a weak stroke after disabling an unwanted mask. An earlier high strength can suddenly erase the fold. |
+| The chin changes when smoothing the floor | Compare the underside before and after a short stroke. Enable **Front Faces Only** in the active brush settings and repeat from the same view. Two nearby walls may both face the brush. Isolate or mask the exterior if it still moves. Recheck the setting when changing brushes. |
+| Moving one lip drags the other | Compare a small **Grab** pull with **Topology** auto-masking off and on, undoing between trials. Test near the middle and again near the connected corner. If the opposite side moves, narrow the radius or protect that side explicitly. A checked box alone cannot establish independent lip motion. |
+
+### Shape the lower lip in two passes
+
+Read the thickness at the tip and the outward roll at the side separately from the color boundary. Add volume sparingly at the front with **Inflate**. For the side, lift a narrow band and use **Trackball** rotation with a small connected proportional radius to turn the inside outward. Compare the roll from above and nearly parallel to the jaw.
+
+If the inner ridge still lacks volume, select a narrow patch inside the rim. In a continuous patch of 60 quads with 139 distinct edges, the perimeter has 38 edges. Extruding the region once should add 38 wall faces. Check that the outer margin still lies outside this shelf. Redirect the end rows so the ridge tapers into the lining without a square step. Restore the upper lip and recheck the contact line before refining the corner.
+
+### Check the rolled edge after fitting both lips
+
+Compare the spacing across the outside, crest and inside of the roll. When the inner rows crowd against a wide outer band, try **Slide Relax** on a short section. If the spacing barely improves or the tip loses its turn, undo the stroke. Move short runs in Edit Mode with a small proportional radius, checking from beneath the chin and from inside. Preserve the two margins and the channel between them.
+
+Check the upper lip separately. Preview the support row, then read the confirmed count. One cut along 42 quads adds 43 vertices and 42 faces if the run is open. Reveal both lips and look lengthwise into the corner. A shelf that disappears in profile can still make a sharp step inside. Adjust individual points before adding density. A single cut intended for a corner can travel along both lips.
+
+Use an open-mouth reference for the exposed inner roll and a matching resting pose for lip contact. Check the groove below the nose independently. Follow the proposed row around the nostril wing before cutting, then look from below for a flattened curl or a dragged lip. Save the jaw-opening and expression checks for a moving model.
+
+### Fill a recessed opening without covering its visible rim
+
+Identify the **back** of the recess in section or from inside. Keep the visible nostril curl or eyelid margin clear. Count one simple closed boundary. For a patch made entirely of quads, four times the face count equals twice the interior edge count plus the boundary edge count. This requires an even boundary.
+
+If an inner socket has 49 edges, trace a candidate cut from that boundary to its other end. A cut that hits the same boundary twice leaves the count odd. One cut across 23 quads can add 24 vertices to the cage but just one at the socket, bringing its rim to 50. Check the far end at the bridge and the lid spacing, then reselect and recount the rim.
+
+For a rectangular **Grid Fill** layout with perimeter `P` and Span `s`, the other dimension is `P / 2 − s`. Compare alternatives on the same boundary.
+
+| Boundary | Span | Grid | Faces | Selected vertices including the rim |
+| --- | --- | --- | --- | --- |
+| 28 | 11 | 11 × 3 | 33 | 48 |
+| 50 | 7 | 7 × 18 | 126 | 152 |
+| 50 | 8 | 8 × 17 | 136 | 162 |
+| 50 | 9 | 9 × 16 | 144 | 170 |
+
+Changing Span revises a single fill. Compare corner placement, stretched quads and depth before accepting it. Use Offset to turn the layout around the rim. Smooth the back gently, then restore the globe to check clearance where applicable. Closing a socket cannot establish a working blink or confirm a seal elsewhere in the mesh.
+
 ### Repair a stretched nostril wing
 
 An inward extrusion around a curled opening can crowd the tip of the wing while stretching the faces below it. In a low oblique view, trace the outer contour around the notch and the inner wall back towards the floor. Check the profile to see whether one row cuts across the recess.

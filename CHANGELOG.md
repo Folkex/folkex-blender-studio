@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Traced two separate projection steps on a calf, reconciled closed ring cuts with the smaller face selection and added a check for the transition over the heel.
+
 - Added worked vertex, edge and face counts for a thigh strip, a missing interval and a long mirrored cut. Separated knee spacing from edits at the tail root.
 - Added a comparison of three attempted repairs for a stubborn point on the thigh and a check for a continuous rim around one limb.
 - Added checks for a rerouted abdominal junction, missed faces under a smoothing stroke and the order warning when applying Shrinkwrap below Mirror. Explained how to identify a spare projection becoming active.

@@ -148,6 +148,33 @@ Look at a long outside strip from the side and through the space between the leg
 
 At the tail, follow the narrow ends of the fan through deletion and manual redistribution. Check whether the vertex count drops, or only an edge and its face disappear. Track where the artist actually inserts the next cut. A request for more horizontal rows can precede a vertical cut elsewhere on the leg. A cut introduced in the narrow groove between the legs can continue far along the abdomen. Include the full length in the spacing review.
 
+## Check a closed strip from calf to hock
+
+Start at the last continuous ring above the joint. Confirm it wraps around **one** leg. An equal number of selected points and edges is consistent with a loop, but two disjoint loops can pass the same test. Trace the inside as well as the outside. A wire disappearing under the reference surface can reappear from a different angle.
+
+### Separate the fitting steps
+
+1. Record the snapping magnet, proportional editing control and viewport monitor on the active Shrinkwrap separately. A blue proportional editing icon can remain visible while snapping and live projection are both off. The camera icon describes render visibility.
+2. Follow one long extrusion in profile. Compare the new ring with the raised heel at the back and the lower edge of the joint at the front. Check again from behind. The profile can look convincing while the whole ring sits to one side. Look for translation, rotation and scaling before the extra rows appear.
+3. Identify the modifier that fits the **end ring**. In one sequence the artist enabled and applied a projection, inserted ten cuts with Smooth at zero, then enabled and applied a second projection to fit the **intermediate rows**. Track the suffix and monitor of the next modifier after each application. See [the projection stack](sculpting.md#why-keep-several-copies-of-shrinkwrap) for the order check when Mirror is above it.
+4. Compare the rows on both sides before and after the subsequent brush strokes. Record which rows moved during projection and which changed spacing under the brush. This order describes the observed edit. It does not require applying two modifiers on every limb.
+
+### Explain why ten new rings can show only nine selected bands
+
+Consider a simple rim of **n** edges extruded once to a second rim. Insert **c** complete cuts around the resulting band, with no merges, branches or other edits. Each cut splits **n** lengthwise edges, adds **n** edges around the leg and divides **n** quads. Count the editable side once when Mirror shows a second leg.
+
+| Measurement | Vertices | Edges | Faces |
+| --- | ---: | ---: | ---: |
+| Added by one extrusion | n | 2n | n |
+| Added by c cuts | nc | 2nc | nc |
+| Selected when only the new rings are selected in vertex mode, c ≥ 1 | nc | n(2c − 1) | n(c − 1) |
+
+For example, a 23-edge rim increased the totals from **1,661 / 3,242 / 1,580** to **1,684 / 3,288 / 1,603** on extrusion. Ten cuts raised them to **1,914 / 3,748 / 1,833**. The selection read **230 / 437 / 207**. There are 230 edges around the new rings and 207 joining adjacent new rings. The two original rims remain unselected. Each touches a band of 23 faces, so the finished strip contains **207 + 46 = 253 faces**. The selection is consistent with all ten cuts. Choose the density for the actual shape and bend.
+
+### Find where the tube stops
+
+At the raised heel, trace the narrow rear patch over the bulge. In profile, mark the openings between that patch and the lower front of the joint. From behind, check whether cross edges actually connect the vertical runs. A planned five-edge junction on each side is a prediction until the surrounding faces close. Recount incident edges at each interior vertex before labeling the poles. Review both sides separately.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

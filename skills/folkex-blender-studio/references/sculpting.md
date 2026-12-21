@@ -29,6 +29,27 @@ A rough torso study establishes mass relationships in a particular pose. The sam
 
 See [Limb blockout and symmetry](limb-blockout.md) to trace the shoulder and hindquarters, check reflected parts and diagnose missing feet.
 
+## Read the chest through a turn
+
+Use this check when the upper leg looks glued to the torso in profile or the chest looks striped. Start with the pose, the supporting limb and the direction the animal faces. A useful walking photo can show the flow of a shoulder while the standing model needs a different slope. Cover any drawn guides and check which changes of plane you can still see through the coat.
+
+1. **Locate the turns.** Find the high part of the shoulder blade, the forward turn into the upper arm and the elbow. Connect them mentally before interpreting a dark patch as a muscle boundary. Follow the rear edge of the shoulder down toward the hollow behind the foreleg. Check the other side of the same limb from below.
+2. **Compare the surfaces across the chest.** For a softly covered chest, look for a broad transition behind the upper arm, a more definite turn at the rear of the rib cage and a softer rise toward the waist. Check where the reference actually supports visible ribs. Repeating a sharp band all the way forward can flatten the sense of a shoulder overlapping the chest. Check the low point and the width of the chest before adding more lines.
+3. **Inspect the attachment.** Roll the view until both inner forelegs and the underside of the chest are visible. Track one attachment through a low three-quarter view back to profile. A short fold can face the viewer only briefly. If a trench runs far up the flank or two hard rims meet under the chest, compare the neighboring volumes first. Leave the join provisional while either mass is still changing. Check the space between the legs after every broad adjustment.
+4. **Verify what remains.** An oblique Clay Strips pass can leave two fine edges on either side of one stroke. Compare the image before it, after any undo and after the last smoothing pass from the same angle. If the pair disappears while a broad plane remains, keep the plane as the useful cue. A single still of the fresh marks can suggest extra anatomy. Write down what remains uncertain under fur and which pose would expose the fold in motion.
+
+### When the neck or shoulder looks carved
+
+**Check the ends of a neck line.** A human muscle name can suggest a direction. For a dog, follow the slope from below the ear toward the front of the breastbone. A line that continues to the elbow needs a separate explanation. Compare the [University of Minnesota ventral neck view](https://vanat.ahc.umn.edu/carnLabs/Lab02/Img2-1.html) with the [lateral neck view](https://vanat.ahc.umn.edu/carnLabs/Lab02/Img2-4.html). The sternocephalicus runs between the manubrium and the skull. Its two parts can be hard to distinguish in the neck. The nearby cleidomastoid belongs to the brachiocephalicus. Keep the transition broad where the coat hides the separation. Verify the species before transferring these landmarks.
+
+**Give each reference a question.** Use a frontal stance to check width between the forelegs, a lifted limb to locate the turn at the elbow and a standing profile to estimate how much of the upper arm overlaps the chest. Look from the shoulder toward the elbow, then follow the forearm toward the wrist. A taper seen in the first segment may suggest a trapezoid. Check that outline from a low oblique view before adjusting either side. A projected width ratio changes with the pose and camera.
+
+**Test an interior edge.** Along the back of the upper arm, the long and lateral heads of the triceps can guide a simplified side view. Compare the [exposed lateral surface](https://vanat.ahc.umn.edu/carnLabs/Lab03/Img3-3.html) with the [deeper view after lifting the lateral head](https://vanat.ahc.umn.edu/carnLabs/Lab03/Img3-8.html). The dog also has medial and accessory heads. A surface study can leave the hidden portions implicit. Follow each visible ridge until another mass overlaps it. If a groove continues at constant depth around that overlap, check the height and direction of the neighboring planes before deepening the groove. Pull back until the whole paw and ear fit in view. The elbow should still read when the fine marks disappear.
+
+### Verify camera movement
+
+In recorded Blender 3.6 footage, check **Preferences → Navigation → Orbit Method** when a view suddenly starts rolling freely. Compare the selected method and its sensitivity before and after the switch. A pointer resting on Trackball may still leave Turntable selected. A change in the view gizmo alone cannot establish an object rotation. Saving navigation settings is separate from saving the model. Study the recorded state without changing the viewer's preferences.
+
 ## Compare two attempts at a whole-body remesh
 
 Follow the working copy in the Outliner. An overlapping duplicate may look identical until its collection is excluded. Identify which object stays active. A single object can contain many islands. Check the neck, tail root, toes and gaps between limbs after each attempt. A shared outline or a single Outliner row cannot establish connectivity.

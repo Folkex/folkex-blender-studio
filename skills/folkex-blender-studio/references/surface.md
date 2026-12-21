@@ -38,6 +38,20 @@ With UV Sync Selection off, select the intended mesh faces to display their UVs.
 3. For a remaining enlarged label in the bowl, isolate the ear and expand just the compressed UV patch with Smooth proportional editing. Watch the neighboring labels in 3D. Narrow or move the influence if the rim starts to pinch. Protect other islands inside the radius and turn off proportional editing afterward.
 4. Repeat the inspection on the other ear. Reveal hidden faces and check for overlaps, including islands parked outside the image. A repeating preview can disguise temporary placement. Recheck the actual painted marks and groom masks before accepting residual distortion.
 
+### Separate a mouth lining without losing the lip
+
+Keep a strip of the visible lip on the face. Place the proposed boundary where the lip rolls inward. For access in Edit Mode, select a loop around an obstructing region, use **Select → Select Loops → Select Loop Inner-Region**, check which side lights up and hide that region with H. Reveal it with Alt+H and inspect the new selection before using Shift+H to isolate the opposite side. Track separately any objects hidden in the Outliner.
+
+Trace the upper and lower inset paths through both corners. With the adjacent mesh visible, use a seam-delimited linked face pick inside the mouth. If it spills onto the cheek, inspect the corner for an open path. If it captures only part of the intended lining, inspect redundant cuts and hidden faces. Check the selection from both sides before clearing any seam through wireframe.
+
+Hide the verified lining temporarily and look back through the neck. Does the underside cut reach the mouth boundary across the remaining chin strip? If a separately unwrapped nose leaves a strained bridge above the lip, test a short connecting seam on a copy. Unwrap the affected exterior again, then revisit both mouth corners. Repeat the check with the jaw open and the lips curled before accepting the join.
+
+### Check which way a UV scale change works
+
+With the mesh, image and mapping fixed, doubling the UV width of a strip fits twice as many grid cells across it. The printed marks look half as wide. If marks are too small, try reducing the local footprint. If they are too large, try increasing it. A uniform resize cannot fix a skewed cell. Check the surrounding rows for distortion after each change.
+
+Zooming the editor changes only the view. Scaling the actual coordinates beyond the image can give a finer repeating test grid, but changes sampling. Restore the intended density and tile allocation before judging the available detail. Check the exposed nose at that scale. If a nostril consumes only a few pixels, extra edge loops cannot supply the missing image detail.
+
 ### Verify a procedural checker
 
 On a diagnostic copy, follow the wire into **Checker Texture → Vector**. A Node Wrangler setup shortcut can leave **Generated** feeding Mapping. For an unwrap check, connect the intended UV map instead. Use a named UV Map node if several maps exist. Keep Mapping neutral and the checker scale fixed across comparisons. Temporarily move one island by less than a cell and undo. If the pattern stays put, check the active object, material slot, map and coordinate source before changing seams.

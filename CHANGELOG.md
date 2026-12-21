@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for lip margin continuity, mouth lining selection and the inverse relationship between UV scale and visible mark size.
+
 - Added a texture budget comparison and a grid-based way to diagnose uneven density at a tapered ear, refine the bowl and recover parked islands.
 
 - Added a UV input test for procedural checkers, preview restoration and checks for flipped or collapsed islands.

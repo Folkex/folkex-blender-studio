@@ -78,6 +78,25 @@ Check the inner foreleg and the center of the chest separately. Each can look li
 
 Label the seam count as a prediction until the joined geometry can be inspected. A mirrored silhouette alone leaves welding and deformation unverified.
 
+## Trace the hind leg into the abdomen
+
+Distinguish **the crest beside the tail**, **the outside of the thigh**, **the inside of the thigh** and **the fold toward the abdomen**. A useful way to review this junction is to follow it in the order it becomes constrained.
+
+| View | Follow one path | Check before accepting the route |
+| --- | --- | --- |
+| Side | From the high five-edge junction, follow the band across the hip and a branch down the front of the thigh toward the stifle. | The change from transverse to descending rows is a layout choice for this shape. A strip ending high on the thigh leaves the lower limb unresolved. |
+| Rear | Find the shallow V below the tail. Trace its outer end around the thigh. Where the top, back and side meet, look for a three-edge turn. | Shift to a three-quarter view to separate the two legs. One row can be hidden by the nearer thigh. A visible corner with three lines still needs a check for faces on every side. |
+| Above | Match the back of the trunk to the upper hip. Follow the first long connector, then the neighboring cells toward the side. | The strip can be closed over the back while a wide opening remains underneath. Check where the last complete transverse row ends. |
+| Below | Find the chain following the shadow of the groin fold. Locate the belly boundary separately. | Follow both arms of a new branch. One can continue down the thigh while the other runs along the abdomen. Count the edges at both ends of the proposed connection. |
+
+### When two borders almost match
+
+Start from a shared landmark and count the intervals on each side. If the next cross edge would skip a point, identify the first mismatch. Look for an intermediate cut across the shorter sequence before concluding the missing connection is a simple fill. Track which operation survives. An artist may remove an edge, insert a row, try J, undo it and then use F. Only the retained crossing belongs in the route description.
+
+Check the destination of a diagonal as carefully as its origin. A fifth edge can turn the flow toward the belly and also force another five-edge junction at the far end. If the artist removes the bridge, record the open region and follow the next independent boundary. Do not promote a discarded layout to a general rule against nearby poles.
+
+When more longitudinal rows arrive from the abdomen than can continue into the short rear strip, inspect the center from below. Watch for successive angular turns nested around a short central link. Trace one row through each turn and count the remaining side intervals. These turns can account for the extra rows while the outer fold is still being reconsidered. A plausible static route leaves the stride, volume and clearance between the legs untested.
+
 ## Diagnose a pinched bend
 
 In the straight view locate the pivot and three cross sections, one near the pivot and one on each side. Treat these as landmarks for comparison. The necessary count depends on the bend, surface and binding.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added gum seat and palate construction checks, a paired weld diagnostic for mirrored arches and a second fit check inside the head.
+
 - Added a reversible wire guide for gums and checks for mirrored arches, copied tooth selections, cusp joins, tooth counts and root gaps after subdivision.
 - Documented how to turn a mirrored lip margin inward, match the roof and floor independently and distinguish a planned throat opening from surplus rows.
 - Added checks for unintended smoothing across a thin jaw, a masked ridge and coupled lip movement. Added a method for shaping the lower lip roll and tapering the inner shelf.

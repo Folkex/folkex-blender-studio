@@ -132,6 +132,30 @@ Shape a compound crown from two or three tapered pieces. Keep the highest point 
 
 For two matching open rims of eight edges each, a direct weld of eight pairs removes eight vertices and eight edges while preserving the face count. Measure from the open-rim state. A falling face count during this weld warrants inspecting the cusp valleys for collapsed faces. Check the underside for internal walls and trace a linked selection from one cusp to the other. It should stop before the next tooth. If reducing a three-cusp form to two, fill the new opening and use **J** to divide a filled face between nonadjacent vertices.
 
+### Fit the gum to the root
+
+Keep the tooth silhouettes visible. Hide the opposing gum temporarily if it blocks the inside view. On the editable gum, bracket each base with a row on either side along the arch. Give a compound crown one seat if its cusps share a base.
+
+1. Select a connected patch under the base. Try **Inset Faces** with Individual off and Depth zero to create a border. Set the width by the available gap to the neighboring seat. For an interior patch without merges, a 2 × 2 block of quads has eight perimeter edges and gains eight faces. A 2 × 3 block gains ten. Check from the side before adding height.
+2. Shape a slight rise over the root and a dip between neighboring teeth. Look along the row from inside for a floating base or a buried crown. If the spacing changes abruptly, follow the new cut around the arch. Use the relax action of **Slide Relax** on both sides, then check the rim in profile.
+3. If the central incisors appear to share a seat, compare the editable half with the mirrored result. The same base face count can yield two different contours. Check the active object first. Inspect Mirror **Merge** for a weld across a narrow clearance and **Clipping** for points constrained at the plane. Test one change at a time on a copy and record the original settings. If only a sculpt stroke stalls, check **Mesh Boundary** auto-masking. Adjust the actual border in Edit Mode if needed.
+
+### Shape transverse ridges on a visible palate
+
+Where supported by the design, choose short transverse runs across the roof. Vary length with arch width and fade the height toward the back. Bevel the edges with two segments to leave a center row in each strip. Inspect both ends for tiny triangles and five-sided faces. Merge only the redundant points at a termination and dissolve a leftover divider if that restores a clean patch. Keep any five-edge pole away from the moving mouth corner.
+
+Move the intermediate rows toward the cavity and inspect the result at a low angle. Keep the longitudinal center adjustable separately. A proportional radius that fits the back can move the entire narrow front. Check the incisor shelf before accepting a change to the center.
+
+### Verify a mirrored center join
+
+Preserve an editable copy with live symmetry. Confirm the mirror plane from the object or its Mirror Object. For a global X mirror through the world origin, place the 3D cursor at that origin, choose it as pivot and disable proportional editing. Select only the intended center chains of both arches in Edit Mode. **S X 0** aligns them. For a rotated or offset plane, align the pivot and transform orientation to that plane first. Restore the previous controls afterward.
+
+Inspect the evaluated join with smooth shading and one level of subdivision. If the workflow requires applying Mirror, use the copy and verify the selection on both sides before welding. Start with a tolerance that includes the measured pair gaps and excludes the nearest unrelated points. If there is no such tolerance, isolate smaller groups. Disable temporary Auto Merge after the operation.
+
+For two coincident copies of a closed border with 238 points each, expect 476 selected vertices to become 238, with 238 fewer edges and the same face count. Losing 15 faces means adjacent geometry collapsed. Undo and reduce the tolerance. Unchanged counts can mean the borders are still separate. Confirm one connected row with two faces per interior edge before smoothing any residual shading line.
+
+Fit the solid insert inside a wire view of the head. After broad changes, isolate teeth and gums together to recheck the seats. Restore the head, inspect the roof and floor through the throat and check the closed muzzle from below for protrusions. Repeat with the jaw opening on a rigged model before approving motion.
+
 ### Repair a stretched nostril wing
 
 An inward extrusion around a curled opening can crowd the tip of the wing while stretching the faces below it. In a low oblique view, trace the outer contour around the notch and the inner wall back towards the floor. Check the profile to see whether one row cuts across the recess.

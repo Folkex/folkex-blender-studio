@@ -57,6 +57,22 @@ At an overlap, first identify where each visible limb joins the torso. Follow on
 
 Check two directions independently. A pale inner stripe can change value down the leg while the warm outer thigh loses saturation toward its rear edge. Draw the two arrows on their respective patches. Verify the ordering in each view with the guides hidden. Reflected light from snow or a different individual can reverse the ranking. Record any unresolved conflict before carrying a gradient into the design.
 
+## Check how permanent facial markings affect expression
+
+Name the intended first impression in a resting pose. Compare faces at the same eye spacing on screen. Record head turn, ear pose and gaze. An impression of sleepiness in one photo does not establish age or temperament.
+
+1. **Opening.** Trace both lid margins, the two corners and the part of the iris they cover. Note how far the upper lid drops over the pupil. Keep the dark rim separate from the opening.
+2. **Surround.** Trace the wedge above each eye and the lighter patch beneath it on a second guide. A light wedge that narrows toward the nose can suggest a furrowed brow. A rounded surround can emphasize a wide opening. Compare the direction of each marking with the slope of the eyelids.
+3. **Expression range.** At the intended display size, compare available neutral and expressive views. If a friendly face always looks stern, check whether the inner edge of the brow marking dominates even when the eyelids relax. In a later approved test, hold the pose fixed and vary only the marking, then hold the marking fixed and vary the lids. Keep permanent identity and animated expression independently adjustable.
+
+Check the dark cap at two scales. Its lower outline can be crisp while the hair mix inside changes gradually. Follow a path from the temple across the forehead and a second path down between the eyes. Mark where light tips grow more frequent and where they recede. Even a bright band may retain gaps showing the darker coat. Check the softer areas around individual cheek flecks separately.
+
+At the muzzle, compare the apparent gray beside the lip or nose with the density of visible roots. Thinning hair can expose darker skin. Check for this before darkening the hair itself. For an ear, distinguish the root, tip, rim, pale inner tufts, shadowed cavity and rear surface. The rim can carry warmth from the back. Verify it from a second view and record which small patches vary between individuals.
+
+### Check the annotation layers
+
+Lock each clean source. After pasting or moving a key in Krita, select a paint layer above the image and keep the key's backing on a separate layer. Hide all annotations including the backing. If an empty key border or colored strokes remain, inspect the visible layers one at a time. Preserve the marked copy. Recover the clean view from the same source, align it using several landmarks, and verify the registration before reusing any overlay. A brightened guide drawn for legibility is unsuitable for sampling.
+
 ## Make a measurement auditable
 
 1. Verify the display aspect ratio. Use a single undistorted image and label the near and far limbs. Note the image width and height, zoom state, crop and orientation.

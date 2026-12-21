@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a dewclaw sculpted into the foreleg, opposing front and rear contact errors, and the effect of brush radius on topology masking near a toe bridge.
 - Added a way to trace one toe to its pad and protect painted guide data. Clarified how to read a settled remesh value and verify Draw Sharp direction against modifiers, undo and brush changes.
 - Added checks for forepaw pad margins, discarded digit positions and ground contact. Distinguished a change in tail taper from a change in bend or projected reach. Documented how to verify rapid brush changes and brief obstructions during navigation.
 - Added a way to distinguish chest folds from a gap, trace an overlapping foreleg back to its supporting paw and compare temporary brush marks. Included species differences and the limits of a static pose.

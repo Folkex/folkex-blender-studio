@@ -71,6 +71,12 @@ Count the forms separately. A unified paw block hides the toe count. A footprint
 
 For a late addition, establish leg direction first. Compare the attachment height and protrusion in two views while the small piece still has its own outline. In wireframe check whether its base actually enters the leg. Confirm the active object at Join and the first surface change after remeshing. Look for a jagged lower fringe, a blocked gap or a missing tip. If only one side was modeled, compare both inside margins after Symmetrize, with the source direction recorded. Mirrored brush strokes alone do not demonstrate that the other piece was created.
 
+### Check a digit sculpted directly on the foreleg
+
+Follow the same leg from behind to the inner side. Keep the earlier rounded wrist projection in frame while looking for a second feature farther down the shaft. In a close side view a triangle may appear to float. Step back through the turn until its base and the leg it belongs to are both visible. Check the other leg independently. A matching pair should face into the space between the legs.
+
+Read the new digit in three parts. A long, low ridge blends into the shaft. A rounded end gives the digit volume. A much shorter taper can suggest the claw. Trace each through the turn. Compare the top of the ridge before and after blending Clay Strips, and the width of the tip before and after Grab. A narrow dark hook with fine lines radiating from its base deserves a close view of the mesh. The shaded point alone cannot establish a separate claw, an open gap or a movable joint.
+
 ## Trace the hind leg under a coat
 
 Confirm the limb before copying a label. Follow the leg up to the pelvis or the shoulder when the view crops out the trunk. Between the hock and the hind toes lies the metatarsus. The metacarpus lies between the wrist and the front toes. See the [University of Missouri canine side view](https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pro/4h/Docs/Projects/PlantsAnimals/Dogs/skill-a-thon-dog-parts-id.pdf#page=4).
@@ -114,6 +120,19 @@ Read a recess and its neighboring rise together. Compare the smooth starting sur
 **The feet seem to float.** An orbit under the animal can put a hind foot lower in the picture than either forefoot. Return to a level profile with a visible ground reference. Identify which paws overlap. Pair it with a level end view to distinguish near and far contacts. If a reference hides the toes in snow or vegetation, use it for the leg line above the obstruction. Look for a clearer view for the contact check.
 
 **Decide what can wait.** Review the stance, wrist width, change of direction at the joint, tip order and main pad outline at the current resolution. A crooked wrist still needs a broad correction. A sound outline with steps across a narrow pad margin is a candidate for more resolution. Preserve a view of the same margin for comparison. A plan to subdivide remains pending until the operation and resulting mesh are visible.
+
+### When the front and back feet miss the floor in opposite directions
+
+Start in a level orthographic profile. Establish the intended support plane and confirm which grid line represents it. For each paw, record the main pad and the tips meant to bear weight separately. Mark each as above, touching, below or hidden. Use a second level view to resolve left and right. Recheck the raised digit for clearance.
+
+| Observed relationship | What to inspect next |
+| --- | --- |
+| Both forepaws sink while both hind paws float | A single vertical translation moves both errors together. Check trunk pitch, relative leg reach and stance before changing the toes. |
+| One pad crosses the line but the toe ends stay high | Inspect paw angle and the relative heights of the pad and tips. A broad pull can flatten the arch or shift the wrist. |
+| A distant view looks level | Return to the same close scale. Compare the lowest visible edge with the line in that image. A pan changes both screen positions and a zoom changes the size of the discrepancy. |
+| A neighboring toe moves with Grab | Check the stroke origin, radius, symmetry and [Topology auto-masking](https://docs.blender.org/manual/en/3.6/sculpt_paint/sculpting/controls.html). In Blender 3.6 Grab can exclude a neighboring surface whose connection lies outside the brush radius. Enlarging the brush may include the bridge. A checked pie item before release tells you the starting state. Verify the state again afterward. |
+
+Review the underside after adjusting the stance. A sharper channel on top can still end in a thin bridge along the front lip. [Pinch](https://docs.blender.org/manual/en/3.6/sculpt_paint/sculpting/tools/pinch.html) draws existing geometry inward. Keep actual toe separation pending until the fitted mesh shows the intended boundary or webbing. Record a static contact check separately from a test of the planted foot during motion.
 
 ## Distinguish tail length, bend and taper
 

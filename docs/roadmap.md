@@ -4,6 +4,7 @@
 
 - [x] Generate an editable cottage garden with two subject positions and an adjustable seed.
 - [x] Compare a shared short coat with an additional directional layer.
+- [x] Present six studies on a common stage and verify an editable, staggered hop loop.
 - [x] Match archive members to loose files, review local media samples and inspect Blender projects offline.
 - [x] Test synthetic fixtures and reopen the generated scenes.
 

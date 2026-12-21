@@ -37,7 +37,14 @@
 *.jpg
 *.jpeg
 *.webp
+*.gif
 *.png
 *.json
 !/docs/preview/meadow.png
 !/docs/preview/coat.png
+!/docs/preview/expression.png
+!/docs/preview/form.png
+!/docs/preview/environment.png
+!/docs/preview/material.png
+!/docs/preview/motion.png
+!/docs/preview/hop.gif

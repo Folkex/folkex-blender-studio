@@ -19,7 +19,17 @@ Never substitute, approximate, remove or disable a missing dependency without th
 
 Identify the deliverable, the camera framing and the specific visual question. Choose one route below or combine them when evidence from a tutorial informs a new scene. Work in a new output folder. Keep the source files unchanged.
 
-Commands are relative to this skill folder and were exercised in Blender 5.3. Substitute the full Blender executable path if needed. The two generators have no external asset or Python package requirements.
+Commands are relative to this skill folder and were exercised in Blender 5.3. Substitute the full Blender executable path if needed. The original studies use Blender alone.
+
+## Matching studio examples
+
+When asked for the studio gallery or a focused three-part example, use [the studio generator](scripts/studio.py). Choose `form` for the character build, `expression` for three static poses, `motion` for the animated hop, `environment` for miniature landscapes or `material` for shader swatches. The dedicated fur study below shares [the same camera, lights and floor](scripts/studio_stage.py).
+
+```sh
+blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python scripts/studio.py -- expression output/expressions
+```
+
+Reopen the resulting Blender file and inspect the matching PNG. For motion, play frames 1 through 32 at 24 fps. Frame 33 duplicates the first pose for editing. Check the delayed ears, landing and loop seam. Each performer keeps one expression. Use the separate rigging workflow when a deforming character or facial animation is requested.
 
 ## Animation, shots and physical effects
 

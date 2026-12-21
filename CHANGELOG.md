@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a texture budget comparison and a grid-based way to diagnose uneven density at a tapered ear, refine the bowl and recover parked islands.
+
 - Added a UV input test for procedural checkers, preview restoration and checks for flipped or collapsed islands.
 
 - Added ear seam closure and synchronized UV selection checks.

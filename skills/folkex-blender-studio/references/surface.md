@@ -23,11 +23,20 @@ For an approved diagnostic on a working copy, use a generated **Color Grid** wit
 
 On a pet, consider the inside of the thigh, underside of the jaw and belly as candidates. Check a lifted leg, raised chin and belly-up pose against the actual camera. A short extra seam may protect the shape of a visible eye patch. Keep a record of which pose exposes each join.
 
+Budget texture space by the closest shot. Two 4096² maps contain half as many pixels in total as one 8192² map. The face can gain detail if its share of usable pixels increases. Compare the area occupied by the same facial feature and account for padding, empty space, extra channels and the delivery format. A neck seam alone assigns neither a second image nor a tile.
+
 ### Check an ear seam and its UV selection
 
 Follow the attachment behind the ear. Where a loop stops at a pole, add shorter segments with Shift+Alt-click or use Ctrl-click from the active edge to a nearby destination. Inspect the path from below before marking it. In face mode, deselect everything and use Select Linked under the pointer with **Seam** as the delimiter. If the selection escapes onto the skull, check for a gap. Clearing a seam changes that boundary. It does not rebuild an existing UV island.
 
 With UV Sync Selection off, select the intended mesh faces to display their UVs. With sync on, a single mesh vertex can select UVs on both sides of a split. If moving an ear pulls on the head island, cancel the move. Check sync, then isolate the intended UV island and inspect both borders before confirming.
+
+### A large grid label at the ear tip
+
+1. Compare the tip, rim and bowl from several angles. If a single label covers the tip while many small ones crowd the root, select the tip with sync on and locate its UV footprint. Scaling the whole island preserves that imbalance.
+2. On a working copy, try opening one inconspicuous side from the root seam to the tip. Leave the opposite edge joined. Unwrap the ear again and compare the same regions with the same grid. Check the join when the ear turns toward the camera.
+3. For a remaining enlarged label in the bowl, isolate the ear and expand just the compressed UV patch with Smooth proportional editing. Watch the neighboring labels in 3D. Narrow or move the influence if the rim starts to pinch. Protect other islands inside the radius and turn off proportional editing afterward.
+4. Repeat the inspection on the other ear. Reveal hidden faces and check for overlaps, including islands parked outside the image. A repeating preview can disguise temporary placement. Recheck the actual painted marks and groom masks before accepting residual distortion.
 
 ### Verify a procedural checker
 

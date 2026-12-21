@@ -1,0 +1,46 @@
+# Eye construction and socket fit
+
+Use this guide to read a recorded sculpt or inspect a supplied file. In study mode follow the existing views. Flag missing views or motion for later review. A gray eye can reveal contour, contact and symmetry. An assessment of gaze needs a visible iris or an independently verified direction.
+
+## Locate the cause before adjusting the expression
+
+| Symptom | First comparison | What would change the diagnosis? |
+| --- | --- | --- |
+| Eyes seem far apart | Compare inner corners, exposed centers and ear attachments in a matched front view. | A wide bridge can hide the inner parts of both spheres. Check the full circles in wireframe. |
+| One eye looks smaller | Compare both globe diameters in an aligned view, then the exposed lid openings. | A difference confined to the far eye in a turned view can come from the bridge hiding it. |
+| Eye looks pasted on | Follow the upper lid across the side of the globe and compare the depth in a top view. | A shallow socket and a forward globe can produce the same front outline. |
+| Iris appears flat or missing | Identify both surfaces in wireframe and check the shading mode. | A solid outer shell can hide a detailed inner mesh. Color, transparency and reflections require separate evidence. |
+| A second eye appears in the wrong place | Check the origin, local axes and Mirror Object field before judging spacing. | A reflection through the source eye can overlap it. A tilted plane can shift the copy in height or depth. |
+
+## Read the globe from the pole outward
+
+1. **Find the socket.** Track the brow, cheek and jaw turn under the coat. A shallow depression locates the opening. A [surface-projected 3D Cursor](https://docs.blender.org/manual/en/3.6/editors/3dview/3d_cursor.html) lands on the visible surface, so treat it as a starting point. Compare the proposed center from a perpendicular view. The [Snap menu](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/snap.html) moves the selected sphere with Selection to Cursor. Cursor to Selected moves the marker.
+2. **Read the input mapping.** In the [right-select keymap](https://docs.blender.org/manual/en/4.4/editors/preferences/keymap.html) left click can place the cursor even with Select Box visible. Check the status bar for Set 3D Cursor and Select. The usual left-select shortcut is Shift+RMB. A pointer over a socket establishes neither which object is active nor the center depth.
+3. **Find the poles.** Look for the fan of triangles on a UV sphere. A quarter turn in a side view can bring a pole around to face the muzzle direction. Verify the concentric loops in an oblique view. A round silhouette alone gives no evidence of the rotation. Record the later aim of the globe separately.
+4. **Trace two surfaces.** Identify the duplicated sphere and the one hidden while the other is edited. Use neutral labels such as inner surface and outer shell. A teaching term for a layer describes its role in this model and may be anatomically imprecise.
+
+| Inner surface | Outer shell |
+| --- | --- |
+| The front cap retreats along the selected region's normal. Look for a shallow dish in profile. | The whole copy grows slightly. Its front cap then advances. Look for a rounded projection in profile. |
+| A loop cut and slide set a circular boundary. An edge bevel on the outer iris ring adds a narrow transition. | An extra loop between existing rings controls the curve. Inspect the transition into the globe and a second bevel near the pole. |
+| Check the selected ring against the pole. A bevel on the wrong ring changes the apparent iris diameter. | Follow the gap around the circumference. A small uniform enlargement alone cannot establish clearance after local edits. |
+
+Normal orientation controls the direction of the gizmo. Median Point places its center at the selection. Smooth proportional editing controls how neighboring vertices follow. Check all three. An overly broad falloff can carry the surrounding globe along with the cap. Verify the profile after the operation ends. Keep temporary distances, bevel widths and scale previews out of reusable presets.
+
+## Trace the joined object, mirrored eye and sculpted head
+
+- **Geometry.** [Join](https://docs.blender.org/manual/en/3.6/scene_layout/object/editing/join.html) in Object Mode keeps the active mesh object. Two entries becoming one establishes an object count. It gives no proof of welded vertices. Check that the two nested surfaces still move together during a placement edit. Do not assume the other object's modifiers were transferred.
+- **Eye pair.** Trace the source globe in top wireframe. Translation changes its depth and lateral position. Rotation changes which way its pole faces. Check the result in solid view. With an empty Mirror Object field the [Mirror modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/mirror.html) uses the object's origin and local axes. An X reflection matches the intended pair only when its plane agrees with the facial midline.
+- **Head.** Sculpt X symmetry on the head affects the socket strokes. It can leave both separate globes stationary. Verify the active object and mode after each change of selection.
+
+In a centered, unparented example, [Apply Location](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/apply.html) moves the object's origin to the world origin while preserving the placed base geometry. Clearing location would move the object. Check rotation, scale and the evaluated mirror result separately. A parent, rig or off-center face needs its own assessment. A mirror origin between the eyes also makes a poor pivot for rotating one eye in place.
+
+## Check a spacing correction
+
+Observe the inner and outer corners first. In profile compare how far the upper and lower margins project along the muzzle. An upper rim that leads the lower rim in one reference is a pose-specific observation. Keep the groove along the bridge separate from the small inner corner. Inspect the lower rim from a grazing angle for a bright ridge or abrupt gap.
+
+Trace a correction through three states. After Grab on the head the opening may have shifted over a stationary eye. After an Edit Mode move on the eye the exposed area may change again. Check whether the orientation switched from Normal to Global and whether the red axis runs across the face. Finally, compare both corners and the underside of the socket after the artist returns to the head.
+
+For a symmetric pair with centers 36 mm from the facial plane, moving the source 2 mm inward should reduce the full separation from 72 mm to 68 mm. The visible gap between lids can change by a different amount. If the head turned or the view zoomed, compare distances normalized to the same stable landmarks. Avoid using ear tips that moved in the same pass.
+
+Report globe spacing, lid contact and gaze separately. Check blink closure and clearance through eye turns only when motion evidence exists. See [rigging](rigging.md) and [facial landmarks](anatomy.md).

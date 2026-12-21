@@ -45,6 +45,8 @@ For a missing paw, toe or pad separation, ground contact, hock shape, uneven sho
 
 For head pitch, muzzle proportions, ear spacing, hollow ears or changes after rebuilding their surface, read [Head and ear blockout](references/head-blockout.md).
 
+For eyes that look unfocused, protruding, uneven or buried, trace [Eye construction and socket fit](references/eyes.md). It covers the two surfaces of a modeled eye, reflection across the face and refitting the lids after a spacing change.
+
 For brush selection, masks, sculpt isolation, retopology and fitting a mesh to a reference, read [Sculpting and surface fitting](references/sculpting.md). For proportions, eye closure, muzzle construction and topology, read [Anatomy](references/anatomy.md). For fur problems, read [Coat diagnosis](references/coat-diagnosis.md). For weight shifts, foot sliding, expression timing, looping or tail motion, read [Quadruped movement](references/movement.md).
 
 Read [Character studies](references/character.md) for form, eyes, masking and groom tests. Start with proportion and expression. Use the original sample to test how fur affects pigment boundaries.

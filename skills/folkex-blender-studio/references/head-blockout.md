@@ -38,6 +38,16 @@ Compare the ear in a fixed view across undo and redo. Check a distant thin featu
 | Floating attachment | Trace Clay Strips across the base and the subsequent smoothing. | Look for continuity into the skull from behind. Check that the opening survived. |
 | Carved line around the entire ear | Identify where a small Draw Sharp stroke starts and ends. | A short fold needs an adjacent lip and a return to the main surface. A uniform trench can obscure the attachment. |
 
+**If the tip suddenly looks sharp**, track both rims through the turn. Two rounded rims can coincide for a few frames in profile. Look for a second contour emerging on the other side of the turn. A genuinely pinched tip remains pinched when viewed alone. For the lower fold, follow the short rise and the hollow just above it, then inspect the back. A rounded back can taper into a thin edge without a deep crease crossing the whole ear.
+
 In a suitable canine reference, a small fold low on the outer margin can correspond to the cutaneous marginal pouch, also called Henry's pocket. Check the [anatomical illustration, figure 1.2](https://catalogimages.wiley.com/images/db/pdf/9781405193269.excerpt.pdf#page=2) and [terminology note](https://blog.vetland.com.au/blog/whats-that-thing-called-henrys-pocket). Treat the depth as an interpretation when fur hides the fold. Verify the feature for the subject before using it.
 
 Finish with the whole animal at intended display size. Compare ear direction, jaw clearance, shoulder silhouette and the front and rear leg gaps. Look for any changed distant landmarks before attributing improved expression to a new fold. Record unresolved eye placement, wall thickness and deformation separately.
+
+## Follow a detached head through a density change
+
+When a dense sculpt resists broad changes, check whether the artist preserves a full animal and works on an overlapping duplicate. Follow the object created by Shift+D through the Outliner, including any renaming and visibility changes. A numeric suffix used earlier by an eye shell can be assigned again after the shell has been joined to another mesh. Verify the silhouette, mode and modifier icon at the edit. A hidden original can still exist in the file.
+
+In a profile cut, check that the through-selection includes the far side of the neck, excludes the ears and leaves room behind the jaw. Distinguish deleting vertices on a copy from separating the selected part. A turn behind the cut after F can show a cap. Verify any additional openings, interior faces and surface continuity independently. A single view of the cap cannot certify a closed mesh.
+
+Compare voxel spacing before and after the preview. A change from 0.65 mm to 2.60 mm gives four times the linear spacing. A 5.2 mm fold would then span about two intervals instead of eight. Its survival depends on shape and grid alignment. Read polygon counts separately. Check the tip of the ear, the inner eye corner and the lower lid after the remesh. A separate eye may still look smooth while the lid becomes faceted. Use [Eye construction and socket fit](eyes.md) to locate the changed surface. Record reconnection to the neck as pending until shown.

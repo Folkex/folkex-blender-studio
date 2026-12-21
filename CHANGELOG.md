@@ -2,6 +2,7 @@
 
 ## Unreleased · Private preview
 
+- Added a torso fitting guide for projection folds, Shrinkwrap display settings, mirrored cut counts and a chest seam that opens during relaxation.
 - Added a way to predict the number of edges meeting at a mirrored breast seam and distinguish a turn inside the foreleg from a branch beside the seam.
 - Added checks for a duplicated shoulder junction, boundary fills and the difference between red back faces seen from inside and a reversed patch seen from outside.
 - Added a quadruped layout review that separates surface annotations, wire junctions and filled faces. Clarified the local mirror plane and the separate effects of Merge and Clipping.

@@ -157,3 +157,22 @@ A spoken instruction to clear geometry is ambiguous. Check the mode, active mesh
 5. **Stop at the evidence.** A fitted flank proves a local relationship. It leaves the seam, eyelid loops, texture distortion, hair attachment and bending unverified. Keep those questions open. For a moving subject, intentional density at a fold may be essential. Avoid applying uniform spacing across a facial boundary by default.
 
 See [anatomy](anatomy.md) for landmark priorities, [edge flow](edge-flow.md) for turns, joint spacing and open borders, and [surface continuity](surface.md) for texture and export checks.
+
+## When a torso row folds over the back
+
+Follow one transverse row from the belly to the spine. A side view can hide the uppermost vertices while the middle appears well fitted. Look for a long wedge crossing the back after a move with face projection enabled. Compare the same points from above, including the result after any undo. The wedge is evidence of distortion. A tear requires evidence of separated boundaries.
+
+### What is holding the row against the body?
+
+1. Check when the fit changes. With projection during a move, record the viewing direction and selected elements. With a modifier, follow the target and inspect the result when the artist inserts a new row without dragging it.
+2. Read the stack from top to bottom. In a **Mirror → Shrinkwrap** stack the reflected side also enters the wrap. With [Nearest Surface Point](https://docs.blender.org/manual/en/3.6/modeling/modifiers/deform/shrinkwrap.html), **On Surface**, zero offset and no group restriction, each vertex seeks the closest point on the target surface. This can be the wrong anatomical region. At the armpit, follow a row along the chest and check whether it suddenly climbs onto the inner leg. Inspect the spans between the vertices as well. A straight edge between two fitted endpoints can still pass inside a curved chest.
+3. Read each [modifier header](https://docs.blender.org/manual/en/3.6/modeling/modifiers/introduction.html) before and after the click. In Blender 3.6 the square shows the result in Edit Mode. The triangle places the editable cage at modified positions. The operation still changes the underlying data. If the square is already blue when the triangle changes, record a cage change. A visible fit alone cannot establish that the modifier was applied.
+4. Check the monitor for viewport evaluation and the camera for rendering. Collapsing the panel only hides its settings. With the pointer over a modifier, Shift+D can insert a copy immediately below it. Read the order on screen, as repeated copies can put higher suffixes above lower ones. Record which entries actually contribute to each view. A column of dark monitors and blue cameras warrants a render configuration check. It gives no reason to prescribe that many copies.
+
+### When smoothing exposes a split
+
+For an unobstructed view of the new rows over a solid reference, check the working object's [Viewport Display](https://docs.blender.org/manual/en/3.6/scene_layout/object/properties/display.html). **Display As → Wire** can leave the reference solid. The separate **Wireframe** checkbox overlays edges on the object's solid display. Confirm the active object and mode again when the cursor leaves Properties.
+
+With [Slide Relax](https://docs.blender.org/manual/en/3.6/sculpt_paint/sculpting/tools/slide_relax.html) active, Shift during the stroke redistributes existing geometry. Identify both ends of a wide interval before comparing the result. If it still spans an entire fold, look for new rows in Edit Mode. One operation can add two transverse cuts. A single longitudinal cut beside the mirror plane can also display two paths. Check the direction, the preview count on the authored half and the rows that remain after confirmation.
+
+If the breast appears to split, locate the top of the arch between the legs. Follow the same points through the stroke, any undo and the return to Edit Mode. Two short borders that diverge above the arch call for a [mirror seam check](edge-flow.md#count-a-mirrored-breast-junction). A fill followed by undo leaves no lasting connection. A later move can make both borders appear as one line. Check the plane, merge tolerance, base positions and joined result before calling it welded. Report whether a comparable second stroke survives the undo history.

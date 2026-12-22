@@ -15,6 +15,29 @@ Record the rest surface, its UV map, region masks, guide count, point count, mod
 | Why is a patch bald after combing? | Inspect roots from the side, back and above. Compare brush radius to guide spacing. | Redirected guides can expose the surface even when root density is unchanged. Check both sides of the part before increasing count. |
 | Why does hair slide during an expression? | Verify attachment and rest position. Compare surface deformation to edits of the source mesh. | Editing the rest shape changes the binding problem. A comb that is correct at rest may still fail on a closing lid. |
 
+## Diagnose legacy particle hair in Blender 3.6
+
+Work on a versioned copy. Record the emitter scale, active particle system, material slot, settings datablock and user count. Two systems can share curl parameters while retaining different combed paths. Check both silhouettes before changing shared settings. Preserve the edited system and its original file. Never clear the edit to unlock emission controls during diagnosis.
+
+### Establish coverage before combing
+
+1. Compare the spacing of visible tufts with parent spacing at the ear edge, cheek and ruff. Under **Emission**, choose enough parents to turn each distinct group independently. Set length against the region at model scale. Two guide segments give three keys, enough for a simple bend. More complex turns can require additional keys. Dense keys everywhere slow manual adjustment.
+2. Under **Source**, inspect face emission with the wire overlay. Compare roots over equal surface areas with different polygon sizes. Record **Even Distribution** for area weighting, **Random Order** for ordering, and the jitter settings separately. Verify actual coverage against **Number** and any density weights before assuming **Particles/Face** guarantees a root on each polygon.
+3. **Simple** children cluster around guides within a radius. Inspect any gap between parent groups. **Interpolated** children can cover areas between guides while averaging opposing directions. For a blurred cheek part, check parent directions first, then test **Parting**. Inspect the contour from both sides. A filled surface can still have a missing tuft. Children can be previewed during Particle Edit while direction edits belong to the parents.
+
+### Match the control to the failure
+
+| Observation | Isolate | Check |
+| --- | --- | --- |
+| A curl has corners | Compare the same bend in two render slots with different **Render → Path → Steps**. **Viewport Display → Strand Steps** controls preview sampling. | Increase sampling only until the tightest turn reads smoothly. Straight guides hide this difference. Check both settings after increasing curl frequency. |
+| Shortening a curl changed its shape | Compare **Timing → End** with **Children → Length** on one lock. | Count remaining turns and compare their spacing. Shortening children can remove turns while reducing End can compress the pitch. Child **Threshold** preserves a share at full length. |
+| Bundles merge or expose skin | Separate **Clump** from **Shape**. Positive clumping draws tips together. Negative clumping can gather roots and expose the emitter. | Inspect the root, middle and tip. For a custom clump curve read root at left and tip at right. Check sampling before redrawing a complex profile. Try **Clump Noise** for smaller divisions within repetitive bundles. |
+| All the fur looks tangled | Isolate **Roughness → Uniform** for broad shared waves, **Random** for strand variation and **Endpoint** for tip spread. | A smaller Size gives finer variation. Raise Endpoint Shape to confine spread toward tips. The Random threshold exempts a share from random variation. The roughness curve controls the uniform contribution. |
+| Curls hide a marking | Under **Kink → Curl**, separate amplitude, turn frequency, flatness and placement. Positive Shape shifts curl toward tips, negative toward roots. | Inspect the Kink Clump control together with the main clump profile. Check the marking before and after the curl under the same light. |
+| A thick brush of hair suddenly disappears | Check **Hair Shape** root and tip diameters, Diameter Scale and Close Tip. A zero scale can hide healthy guides. | For a thicker root than tip, negative Strand Shape holds width longer and positive values taper sooner. Compare visible strips and the render. |
+
+Use **Curves → Viewport Display → Strip** to inspect width. World cavity can reveal the direction of neighboring groups. Record its Valley and Distance and switch it off to judge the lit result. For close edits reduce displayed children, then restore the recorded display count and viewport percentage. Verify the final contour at the intended render count, including the area around the closing eyelids.
+
 ## Check painted color under a groom
 
 ### Restore the pattern before judging the palette

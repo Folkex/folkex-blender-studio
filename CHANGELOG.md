@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate cheek reach, crown height and inner ear density checks. Add a grazing view test for crossed cheek paths.
+
 - Added a root selection check for thinning, a test for roughness breaks at the knee and a way to separate tail reach from crowded locks.
 
 - Added a fold check that separates lost tip fall after lifting from uneven flow across the belly and excessive child clumping.

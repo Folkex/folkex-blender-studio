@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a fold check that separates lost tip fall after lifting from uneven flow across the belly and excessive child clumping.
+
 - Distinguish elbow coverage from tip reach and test rib-cage lift separately from side-view direction.
 
 - Add a cheek transfer check for three neighboring masks, inherited texture slots, new modifier placement and the shape of lit partings.

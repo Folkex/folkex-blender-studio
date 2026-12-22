@@ -417,6 +417,12 @@ When a hollow above the foreleg looks bare from the front, compare the torso's l
 - **The shoulder looks heavy.** Compare guide reach and curvature around the joint before changing child amounts. After any count change check apparent length again. If clumps still look too strong, verify the influence and polarity of the local clump map before editing a copy.
 - **The flank behind the shoulder looks flat despite long strands.** Trace the body mask where it turns above the belly. Protect the other side in top view. Check the near row across the rib cage from the front. Test a little lift before shortening the ends. Return to the side view with children on. A fuller contour can still look bristly if most tips point straight at the camera. Record that direction problem separately from height.
 
+### Recover the fall of a lifted coat at a fold
+
+1. Compare the same patch in profile and along the skin. A stiff brush of ends can appear after the middle keys regain height. Keep that bend. Steer just the tips back into the observed fall and check the cross section again. Preserve the broader lock and a smaller break beside it if the reference shows both.
+2. Follow a sweep across the torso and belly systems with both visible. If it stalls ahead of the thigh, isolate the rising belly edge before touching the neighboring whorl. Rotate under the fold. Trim isolated spikes and lift flat middle keys by hand where the surface turns sharply. A broad Puff stroke can separate paths that should meet across the crease.
+3. With children on, check whether most tips lean to one side. Redirect a few from the original reference angle. If the direction now reads well but the render still shows tight ropes, test the local clump map on a copy. Verify the influence and polarity, save the image and compare at fixed framing. Reject a fix that erases the hollow or opens a gap when both layers return. A still view cannot establish clearance through a stride.
+
 ### Find a ridge or gap at a shared boundary
 
 For a belly initially included in the torso, check the new belly system alone. Follow its narrow ends between both pairs of legs. Mark the accepted edge on the skin. Switch back to the **regional torso group**, keeping the angle fixed. Withdraw the transferred area there while preserving the master density group. Check the jaw against the ruff and the ruff against the shoulder the same way.

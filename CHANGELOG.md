@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Blender texture seam procedure covering paint masks, clone sources, one-sided repairs, hidden mouth surfaces and tile verification.
+
 - Added a face texture review that separates projection spill, strand coverage and color corrections across map boundaries.
 
 - Added a reversible UV test for apparent iris size, with checks for pupil drift, shared sampling and expressive eye whites.

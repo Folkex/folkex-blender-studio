@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a method for resolving occluded coat contours, ruff relief, lighting and fine facial hair without mixing incompatible reference poses or counting duplicate crops as new evidence.
+
 - Mapped legacy hair masks from painted groups and image coordinates to particle density, length, roughness and curl, with checks for reversed masks and misplaced patches.
 
 - Added a Blender 3.6 Particle Edit guide for inspecting hidden roots, choosing a brush, checking curve resampling and preserving intentional asymmetry when mirroring.

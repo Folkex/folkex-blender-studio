@@ -16,6 +16,21 @@ Give the animal a short identity description. Include the intended age, build, c
 
 For each choice record the subject, view, evidence of a shared identity, pose, useful landmark, obstruction and unanswered question. Treat a claim of common identity as attributed until verified. Keep a reserve view when it answers a specific missing question. Several different poses do not form a calibrated turnaround. A requested library still requires the exact original.
 
+## Choose a lead view for each grooming decision
+
+Start with one full side or three-quarter figure for the body, seasonal coat volume, major markings and overall character. Confirm that the model, paint and groom all aim at the same outline. If they disagree over a defining feature, settle that question before refining individual fibers. For an invented creature, the approved design remains the authority on identity.
+
+Zoom in and list what the primary view cannot settle. Place each supporting crop beside its question. Record the original source, subject within a group, view, pose, crop or rotation, useful evidence and what must be excluded. Two crops of one photograph count as one source when testing whether a marking recurs.
+
+| Unresolved question | Useful supporting view | What to keep out of the decision |
+| --- | --- | --- |
+| The thigh hides the tail | A separated side silhouette for taper, plus a rear oblique for overlap | A winter tail can clarify direction while overstating the volume of a lighter coat. |
+| The ruff reads as a smooth collar | A chest facing the camera for the split above the forelegs, plus an active pose showing recesses between tufts | A lifted chin alters throat length and bunches hair behind the ear. Check a level head before setting rest proportions. |
+| A tuft could be a cast shadow | A side light that resolves fibers across the flank, plus a softer view of the same boundary | Deep shadow hides direction. Strong warm light can shift the apparent pigment. |
+| The head reference is sharp in only one region | Separate crown and muzzle crops. Compare the upper lid fringe, brow flow, ear rim and whisker roots to the chosen expression portrait. | Long whiskers cross short muzzle hair. A dark eyelid rim can survive at a size where individual lashes disappear. |
+
+Hide the supporting pictures and check the intended expression and outline at delivery size. If borrowing a local detail changes either, narrow its role or revisit the choice. Keep missing evidence explicit. A low-resolution overhead view may resolve the broad dorsal sweep while leaving finer changes of direction unknown. Rotating the photograph makes it easier to read but preserves the original perspective.
+
 ## Map recurring coat markings across animals
 
 Choose a primary side view for identity. Prefer even, diffuse light for judging color. A warmer photograph or one with strong rim light may still show how far a marking reaches down the thigh. Record the individual and season when known. If the clipboard image lacks a profile, record any assumed interpretation such as sRGB. Assigning one cannot establish the original colors.

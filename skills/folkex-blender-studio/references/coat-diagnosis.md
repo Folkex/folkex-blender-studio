@@ -124,6 +124,18 @@ Work on a copy of the approved direction pass in legacy Particle Edit. Look clos
 3. Inspect the inner eye at an angle and head-on. Where the flow divides, give each bank enough guides to hold its turn. Grow short paths at the corner only if spacing already works. Bend the lower row around the lid and down over the cheekbone. Where the reference shows convergence behind the outer corner, bring the brow and cheek sweeps together there. Keep the eyelid margin clear.
 4. Compare both eyes in front view. Check where the longer brow transitions to shorter bridge hair. Verify which way the length actually changed by comparing the same tips before and after a stroke. Check the part again in profile and through a blink.
 
+### Preserve small changes in facial relief
+
+- **Forehead and bridge.** Track the direction from the nose toward the skull. In a canine reference the short front hairs can lie back, open to either side farther up and turn again at the brows. If a shallow hollow disappears between the brows, inspect its surface with hair hidden. When long tips span the hollow, shorten that strip in small passes before adding any guides. Keep both banks and check from above for an artificial trench.
+- **Brow and temple.** One patch of pale hair can contain two directions. Trace the inner sweep toward the center and the outer sweep toward the temple. Separate cheek length from crown lift. If raising the crown gives a tall tuft with too little reach toward the ear, lengthen the short guides and lay them back. Compare the frontal height and the side slope again.
+- **Muzzle and chin.** On a reference with two lateral parts, follow one from just beneath the nostrils and the other from the center of the chin. Keep the lip line between them clear. Bend the short paths around the surface in profile. Behind the mouth corner the very ends can hook upward even as the main cheek sweeps down. Limit that stroke to tips and recheck the mouth from the front.
+
+### Check the ear fold before changing guide density
+
+Frame a tight turn in front of the ear. Check the parent paths in Particle Edit and the same view in Object Mode. If a curved path looks angular only in the preview, keep camera, width, visible percentage and child counts fixed. Raise **Particle Properties → Viewport Display → Strand Steps** one increment at a time. Stop when the arc stabilizes. This checks viewport sampling only. A smooth preview gives no assurance about render sampling.
+
+If a gap persists, compare parent roots with children hidden and orbit around the fold. A short projected line may point toward the camera. Where roots really are sparse, fill only the missing turn and shorten new guides progressively toward the shorter ear hair. Inspect the generated transition close up, then back out until both ear bases and the central crest are visible. Preserve the recess separating ear and skull.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

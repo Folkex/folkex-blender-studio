@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added reversible throat isolation, separate ear rim and tuft checks, and a way to distinguish crowded neck clumps from sparse support around a turn.
+
 - Added checks for the forehead hollow, split brow, independent muzzle and chin parts, and preview sampling at the ear fold.
 
 - Added a facial guide workflow for matching new and subdivided paths, tracing lip crossings to their roots and distinguishing short eye guides from missing ones.

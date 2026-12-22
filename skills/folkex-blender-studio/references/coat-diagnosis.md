@@ -136,6 +136,27 @@ Frame a tight turn in front of the ear. Check the parent paths in Particle Edit 
 
 If a gap persists, compare parent roots with children hidden and orbit around the fold. A short projected line may point toward the camera. Where roots really are sparse, fill only the missing turn and shorten new guides progressively toward the shorter ear hair. Inspect the generated transition close up, then back out until both ear bases and the central crest are visible. Preserve the recess separating ear and skull.
 
+### Isolate the throat and recover the cheek profile
+
+1. On a working copy, record the production **Density** group, inversion, visible percentage and child counts. Hide the coat. Paint a separate temporary group under the jaw and over the throat. Orbit to check for spill behind the neck and missing weight under the chin. Assign the temporary group to **Density**. Reduce **Children → Display Amount** independently of the render count.
+2. Inspect the generated patch in Object Mode. Particle Edit can still show parents outside it. Select the intended roots in profile and hide the rest. If proximity cleanup has broken a required symmetry, check surviving roots on both sides and at the center. Only rebuild a side if its counterpart is valid. On the copy, disable mirrored edits, remove the confirmed bad side of the isolated region, mirror the retained guides once and inspect for doubles at the seam. Verify the actual side in object space before making a unilateral edit.
+3. Distinguish a split immediately below the jaw from a continuous hollow running down the throat. Look up from beneath. If the hollow is unintended, bend the inner rows toward each other in **Point** mode, then steer their ends in **Tip** mode. Let the long outer banks drop. Compare small gaps in the generated front view with the reference before closing them.
+4. Extend the temporary mask to the cheek if it hides the widest point. Match the pose and compare the height of that point and its offset from the outer ear edge. Correct the bend first. If the cheek corner has fallen, move the high point up before extending it sideways. Restore the body group, mirror and display settings. Reveal all and check the full animal.
+
+### Separate the ear rim, bowl and tuft
+
+- Orbit from inside the bowl to the back, grazing the tip and base. Check for short paths on both faces and around the tight turn. Inspect the lip and recess separately if the animal has a small outer ear pocket. A line ending at the ridge may simply point away from the camera. If a newly added path actually goes through the wall, isolate that particle, replace it from the correct face and inspect from behind.
+- Establish the short covering first. Follow any inner part in two directions. Where the reference has a short tip, fill sparse rim sections locally. Growing the whole edge can obscure the point while leaving the original gap at the roots.
+- Select a narrow inner bank by its roots. Comb before growing. If the reference shows a long lower tuft, grade the longest paths toward the attachment. Inspect the bow in profile and the remaining opening from the front. For straight spikes, bend the middle controls and recheck the generated ear. Comb the back separately and compare both ears with the full coat visible.
+
+### Distinguish crowded clumps from a poorly supported turn
+
+Keep child count, clumping and view fixed. Compare a crowded front edge of the ruff to the next change of direction. Where parents drive the visible clumps, tightly spaced roots can produce too many narrow locks even if the nearby bend needs **more** support.
+
+1. Save a copy. Isolate only the affected patch. Use **Select Roots** in point selection and inspect the spacing in wireframe with a clipping region (Alt+B in the default keymap). A clipped view alone does not isolate the editable set.
+2. Deselect a few redundant roots. Expand the retained selection to entire strands with **Select Linked** (Ctrl+L). Invert once (Ctrl+I). Clear clipping and verify the highlighted strands all the way to their tips from two views. If other regions, partial paths or mirrored partners would be affected unintentionally, stop and rebuild the selection. Remove only the verified surplus particles.
+3. Recomb and compare the generated patch to the saved version. If a nearby turn collapses, restore support at that turn. If the clump count barely changes, inspect the actual grouping controls before thinning further. From below, check for a dip in the outline caused by short paths. Correct their reach locally and compare the crest and throat again with the full mask restored.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

@@ -638,6 +638,29 @@ Keep pigment, light and view fixed. For Principled Hair BSDF in Direct Coloring,
 
 For a dark clump, inspect Mix Shader at factors zero and one. With Diffuse first, Transparent second and Light Path → Is Shadow Ray as the factor, shadow rays take the transparent branch. This switches the shader by ray type. It does not change the size of the light. If overlapping transparent layers darken first, compare the same dense crop and sparse edge while varying only the Cycles **Transparent** bounce limit. Record Total and Transmission separately. Stop once the crop stabilizes and check the cost and intended shadow before adopting a change.
 
+### Check a material transfer before editing the groom
+
+Preserve the emitter, its mesh data, the donor and the original shaders. Work in a versioned copy. Photographing the same region at three scales helps separate the broad value pattern, the locks within it and the individual fibers. Compare a dark interior, a backlit edge and a short-haired leg at fixed exposure.
+
+1. **The coat has a pale strip.** Trace the strip to the exact particle system and its material slot. Other systems may use another slot with a default shader. Compare the node trees and their active outputs. Copying nodes once leaves separate trees that can drift. Check data users before editing a shared material.
+2. **An iris appears to point sideways.** Inspect both eye shells in isolation. Verify which connected faces use the outer shader and which carry the pupil. If both slots are correct, check the UVs against the donor before altering gaze. For matching face-corner order in Blender 3.6, select the recipient first and the donor last, verify the active layers on both, then test **Ctrl L → Copy UV Maps** on the copy. Validate the same facial landmark on both sides. Equal layer names alone transfer no coordinates. Stop if topology or correspondence is uncertain.
+3. **The locks changed shape after adding the pigment UVs.** In Solid, compare a known clump with the original UV row selected and then the tiled row. Record the render marker separately. A legacy clump texture with an empty **Mapping → Map** can follow the active selection while the shader reads a named tiled map. Check the texture's influence, coordinate source and actual saved Map field. If appropriate, specify its original layer explicitly and leave the pigment vector on its own named layer. Reopen, repeat the selection test and check other systems sharing the texture before touching guides.
+
+### Look through the gaps
+
+If a pale abdomen still has dark grooves, hold the groom, shadow routing, view and lighting fixed. On a temporary **body** shader, compare the original skin pigment with the verified coat pigment under the same diffuse response. If the grooves track the exposed substrate, test a regional surface blend. A global change can erase the fine detail on the nose and lips.
+
+Preview a grayscale mesh attribute alone. In a body Mix Shader with coat-toned Diffuse first and the intact skin shader second, white restores skin. Preserve a fully weighted core over bare areas. Feather the edge under sparse growth and inspect the lip corners, eye margins, inner ear rim and underside of the feet from both directions. Blur the boundary locally if the material forms a cuff. Restore all recorded modifier visibility and compare the bare surface, primary coat and complete coat. Keep the shading mask separate from growth density.
+
+### Give each mask one observable job
+
+- **Shadow strength.** With the visible shader first and Transparent second, multiply **Is Shadow Ray** by a weight from zero to one. This preserves zero on non-shadow rays. Adding a constant instead changes the camera branch too. Check for a stale viewport by reopening Rendered if the two endpoints look identical.
+- **Light flecks.** Compare original paint with a brighter RGB Curves version. A rising ramp on one channel of UV-mapped Noise Color selects the brighter B input. Move both stops right together to reduce coverage. Change the curve to change brightness. Inspect the lifted branch alone for clipped paint.
+- **Root depth.** Preview an increasing Intercept ramp and temporarily mark A with a conspicuous color. It should be visible under the tips. Restore a darkened version of the paint at A and the varied result at B. Verify the dark curve has an image input. Check for leftover test colors after duplicating any Mix.
+- **Chroma.** A second channel of the same noise can drive a separate ramp selecting a modest saturation change. Preview the two masks separately and together. They can overlap. Large saturation changes used to extract the masks belong upstream of channel separation and can ruin the coat when applied to pigment.
+
+Check every branch through the complete material output. Use two Render Result slots with identical framing, lighting and sampling to compare each isolated change. Recheck at the intended screen size. Follow a painted landmark through a turn and a deformation before accepting fine noise. Named UVs help anchor the effect but cannot rule out aliasing, seams or changing strand assignments.
+
 ## Separate the jobs of the layers
 
 For a felt-like treatment, use the base layer to describe the soft mass and the longer layer to draw direction. The base may support short curls and a relatively even silhouette. The outer layer needs readable root-to-tip arcs. A second copy with uniform length and direction adds bulk without character.

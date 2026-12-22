@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add tests for shifted eye textures and clump masks after UV transfer. Distinguish exposed skin from hair shadows and verify root depth, fleck coverage and saturation separately.
+
 - Trace pigment and masks from the emitter to individual fibers. Add checks for preview wiring, highlight controls and dark overlaps in legacy hair materials.
 
 - Check the throat fringe from three angles. Document selection inversion, recovery after excessive cheek thinning and separate key counts for new and existing guides.

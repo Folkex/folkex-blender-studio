@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a lip reflection diagnostic for double-filtered roughness repairs, paint landing on hidden surfaces and locally weighted bump over a tangent normal.
+
 - Added claw material checks for shared tiles, tangent UV names, selective dust masks and final relief wiring.
 
 - Added a surface check for reversed roughness detail, color leakage from wavelet layers and cumulative normal strength.

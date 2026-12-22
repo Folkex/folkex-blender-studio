@@ -264,6 +264,14 @@ For a material with an authored Facing response, preview the angular signal, the
 
 A line that persists in the roughness preview deserves a separate test. Sample corresponding points on the actual head and nose islands. Use the adjacent head value in a fill on the nose tile and mask it to the outer margin. Preserve the center, holes and detached interior islands when growing the selection. Check the profile under a moving light after reload. If the line remains, isolate normals and padding before widening the paint transition.
 
+### Keep a wet lip readable without roughening the muzzle
+
+1. Compare the breadth of the reflection on the roll with the small breaks along it. A reference may show more breakup near the front than at the corner. Check a second angle before interpreting every highlight as relief.
+2. Inspect the roughness sheet without the wire guide. Trace any hairline that follows an island outline back to its detail band. When masking that band over a flat fill, sample **before** the common Levels adjustment and put the fill under the same filter as the band. Restore Levels. A test reveal on a quiet patch should leave the value unchanged. A bright disc can mean that a sampled output has passed through the correction twice.
+3. Keep the real folds. If a groove catches a sharp line where the reference is soft, inspect its roughness relative to the roll. Test reversing only the local detail on a masked copy. Tune average roughness independently of this contrast.
+4. If a vertex paint stroke disappears on the exposed lower lip, reveal the upper muzzle and inspect the active attribute. A Mask modifier can change visibility while the stroke lands on the bridge. Undo the stray mark. In Edit Mode hide the obstructing faces, select the narrow lip strip and use face selection masking in Vertex Paint. Preview the painted values alone. Check the lining, opposite side and nose after restoring visibility.
+5. Feed the decoded tangent normal into **Bump → Normal**, fine noise into **Height** and a remapped grayscale color attribute into **Strength**. Black should leave the incoming normal intact. Change the painted extent for coverage, the ramp's light endpoint for intensity and noise scale for spacing. Inspect the fitted face at rest and with the lip raised when those views are available. An isolated jaw cannot establish full expression quality.
+
 ### Map a facial marking without locking in an expression
 
 1. Match a front and a profile view. Turn on a faint wire overlay if the muzzle opening is hard to locate. Mark the highest point of the pale cheek in profile. Outline it toward the muzzle, fill inward and orbit under the jaw. Check the corners of the mouth and the underside of each nostril before calling a tan sliver a paint gap.

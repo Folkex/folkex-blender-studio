@@ -286,6 +286,15 @@ Use a saved copy of the legacy groom. Match a front view of the entire ear and a
 
 Restore all hidden guides and inspect both ears with the head coat. Stop when the turn reads continuously from both views and the opening remains legible. A still preview cannot verify clearance through an ear flick.
 
+### Separate ear density, taper and lock size
+
+- For an overfilled opening, identify the density group and turn off the child preview on a copy. In Weight Paint, **Weight** sets the target and **Strength** controls how strongly the brush approaches it. Reduce the deep bowl only to the part, soften the boundary and inspect the reverse side. Restore the children. Preserve the short cover at the rim and grade reach toward the longer inner fan. Look for a local reversal at the bottom before sweeping the entire fan one way.
+- Compare frontal and side illumination at fixed framing. If side light reveals the missing layers, test the production light before adding detail. If individual strands still look thick, compare **Strand Shape** at fixed diameters, then **Diameter Root** at fixed shape and scale. If the outer fringe still reads thin, check the reach of the existing guides in profile before adding roots.
+- For a noisy crest, compare the long tuft, the rim and the back. If only the shorter fields need less variation, check the particle roughness image and its influence. Test gray where some variation should survive and a darker patch around both faces of the tip if necessary. If the bends are still too frequent everywhere, vary the **Size** directly under **Random** while holding its amount and roughness **Threshold** fixed. Confirm the image again before returning to the clump map.
+- For an even blur of tiny tufts, inspect one wider group formed by combing several neighboring parents toward a common sweep. Vary group widths and check the whole ear. If increasing clump influence only makes more small spikes legible, inspect crowded roots in wireframe. On a recovery copy, select only verified surplus paths directly and check the far side. An inverted selection can include unrelated guides outside the patch. Stop if the part opens or the outline loses coverage.
+
+Check the final contour with the full head visible. Flag floating roots separately even if the rendered coat looks full.
+
 ### Distinguish crowded clumps from a poorly supported turn
 
 Keep child count, clumping and view fixed. Compare a crowded front edge of the ruff to the next change of direction. Where parents drive the visible clumps, tightly spaced roots can produce too many narrow locks even if the nearby bend needs **more** support.

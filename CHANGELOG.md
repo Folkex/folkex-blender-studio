@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate ear weight targets from brush strength and add checks for lighting, shaft taper, local roughness and oversized or indistinct tufts.
+
 - Add a two-view ear check for shared head masks, subdivision clearance, system-wide root reattachment and a part that softens toward the tip.
 
 - Add separate checks for paw and leg density, inherited clump noise, sparse hind toe walls and roughness spill at the toe rim.

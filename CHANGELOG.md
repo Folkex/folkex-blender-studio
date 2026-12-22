@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Diagnose dark belly fur by testing regional root pigment and shadow response independently of growth weights.
+
 - Add tests for shifted eye textures and clump masks after UV transfer. Distinguish exposed skin from hair shadows and verify root depth, fleck coverage and saturation separately.
 
 - Trace pigment and masks from the emitter to individual fibers. Add checks for preview wiring, highlight controls and dark overlaps in legacy hair materials.

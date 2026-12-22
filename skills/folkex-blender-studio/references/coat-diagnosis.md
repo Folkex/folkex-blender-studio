@@ -661,6 +661,14 @@ Preview a grayscale mesh attribute alone. In a body Mix Shader with coat-toned D
 
 Check every branch through the complete material output. Use two Render Result slots with identical framing, lighting and sampling to compare each isolated change. Recheck at the intended screen size. Follow a painted landmark through a turn and a deformation before accepting fine noise. Named UVs help anchor the effect but cannot rule out aliasing, seams or changing strand assignments.
 
+### Reduce a dark root effect only on the belly
+
+Locate the abdominal system in isolation and inspect its actual Density group in Weight Paint. Trace the root boundary as a visual guide. Long tips may overhang that boundary. Preserve the growth weights and use a separate shading attribute. On a black Face Corner and Byte Color layer in the legacy setup, preview the painted red channel as grayscale. Orbit beneath the chest to catch missed patches. White paint sets all RGB channels high. Verify the other channels after painting or blurring a packed mask.
+
+1. With dark roots in A and normal pigment in B, use the regional mask to mix the rising Intercept ramp toward constant white. Feed this result into the pigment mix **Factor**. Full white selects the normal pigment along the entire hair. Check the mask boundary in the color preview. Soften only its edge if a band appears.
+2. Restore the complete shader. If the belly still reads as a dark hollow, test shadow response separately. Mix two weights using the same regional mask and multiply the result by **Is Shadow Ray**. This is equivalent to mixing the two weighted shadow signals. Keep the rest of the body fixed. Back off if the belly becomes a flat bright patch.
+3. Compare the untreated flank and the corrected underside at the same exposure. If the same channel drives both controls, repainting it changes both. Use distinct masks when a second region needs only one correction.
+
 ## Separate the jobs of the layers
 
 For a felt-like treatment, use the base layer to describe the soft mass and the longer layer to draw direction. The base may support short curls and a relatively even silhouette. The outer layer needs readable root-to-tip arcs. A second copy with uniform length and direction adds bulk without character.

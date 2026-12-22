@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added regional guide isolation, facial flow landmarks and a reversible contrast test for legacy particle children.
+
 - Separated initial guide mirroring from mirrored edits and added first-pass checks for facial length, lift and coverage.
 
 - Added legacy particle checks for mirror failures, subdivision order, guide recovery after scaling and regional parent density around exposed skin.

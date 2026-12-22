@@ -53,6 +53,26 @@ Use existing closed boundaries for linked face selection and verify the delimite
 - Sweep **Length** across a transition. Keep the muzzle short and leave more reach toward the cheek. Check the far side after through strokes. Orbit before filling a gap with **Add** and **Interpolate**. A guide viewed end-on can look like a point. Verify new paths around opposing flows.
 - For a straight direction study, two keys give one segment. **Rekey** can erase existing bends. Preserve the detailed copy. Judge the sweep relative to the lip and the lift above the skin independently. Recheck the lid and crown after turning the guides. Refine curvature only when the overall flow and silhouette hold in profile and oblique views.
 
+### Protect direction changes where two regions overlap
+
+Mark where paths **meet**, where they **part**, and where they merely cross in the current view. For example, hair at the back of a foreleg can rise against a belly coat that hangs down. Select the leg by its roots, orbit between the legs and inspect the active set. **Hide Selected** and **Hide Unselected** require opposite selections. Confirm what remains before the first stroke. Reveal everything afterward and inspect from below for a projecting belly tuft. Repeat at the junction of a hanging chest and a swept-back ruff. Check reach again after changing direction.
+
+For a pointed-ear canine, test these landmarks against the individual reference. Other animals can reverse these flows.
+
+| Landmark | Read the direction | Check for a failure |
+| --- | --- | --- |
+| Whisker pad and mouth corner | Find where the pad gathers. Locate the bridge turn independently. At the lip, a forward stroke from the corner may meet the rearward sweep from the front. | If tips jump the crease, inspect from a grazing angle. Shorten only the overreaching paths, comb again and verify that the mouth still reads. |
+| Inside corner of the eye | Follow the hollow to divide the hair along its two banks. Check the separate convergence between the eyes from the front. | A long guide can bridge the hollow. Inspect the lid margin from an oblique angle and recheck it with the eye closed before approving the groom. |
+| Cheek and jaw | Compare the upper cheek lift from the front with the lower cheek drape in profile. Look straight up under the jaw for a split toward both sides. | A uniform rearward sweep can look plausible from the side while erasing the split. Protect the longer rearward group behind the cheek. |
+| Ear and crown | Inspect the inner and outer rim separately from the backward sweep between the ears. Blend length at the base and shorten the tip locally. | If the patch just ahead of the ear lies flat despite adequate length, test a small **Puff** stroke and check the outline from behind. |
+
+### Inspect the generated coat without mistaking display contrast for density
+
+1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.
+2. Compare the same view with guides alone and **Interpolated** children. For a deliberately strong grouping test, try **Parting** and **Clump** at 1 with **Virtual Parents** at zero. Compare at fixed viewport count. Toggle **Cavity** to read the ridges. Turn it off to inspect a dark ear bowl before deciding that roots are absent.
+3. At a suspicious gap, compare roots with the supported **Density** region. Distinguish a clump exposing skin, missing parents inside the mask and stray roots outside it. Repair genuine holes individually. For an overfilled patch bracket the cleanup distance on the same original selection, between visibly crowded spacing and loss of a useful turn. Check the adjacent patch for unintended thinning.
+4. Restore the material, shading and original child settings. Compare both profiles and the underside again. An exaggerated viewport can expose a directional mistake. Final coverage and expression clearance still need a normal preview and a deformation check.
+
 ### Read an edited guide without losing its context
 
 Select the emitter and confirm the intended system in **Particle Edit**. Check the header icons against the active keymap. Use **Path** to read the direction of dense guides without key dots, **Point** to locate the bend along a guide and **Tip** to isolate endpoints. If the path bends despite both preservation options being checked, inspect the root position and total strand length separately. A fixed root and a fixed length still allow an arc to change. Check the **Children** preview switch before interpreting sparse guides as a loss of coverage.

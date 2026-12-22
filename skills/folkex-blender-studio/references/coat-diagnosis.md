@@ -104,6 +104,17 @@ Before editing, compare the front of the foreleg, its rear fringe and the narrow
 3. **Keep the two masks independent.** If a leg needs distinct locks with a quiet outline, check the active paint image and the actual influence for each slot. For a map where white increases the effect, darken the roughness map on the smooth front, inner surface and paw. Restore a little at a time behind the pastern. Check from between the legs for spill onto the opposite side. A strong clump signal here need not require equal roughness.
 4. **Read through the bend.** Compare the same section with children, guides and selected roots. Orbit until the short arcs at the joint are seen in profile. If gray gaps remain between confirmed sparse roots, add locally and inspect the generated hair again. Protect the fork where the rows feed separate toes. If the roots are evenly spaced, revisit the bundle profile before adding more. A standing preview leaves flexion and contact untested.
 
+### Decide whether a pale strip needs new roots
+
+On a copy of a legacy particle groom, match the light, angle and child counts for every comparison. Start with the leg close up, then check the animal at its intended screen size.
+
+1. **Skin cuts through the strands.** Where the bare mesh looks faceted, compare the same patch with and without one level of **Subdivision Surface** after the particle systems. Keep the upstream emitter unchanged. Match viewport and render levels for this test and compare the roots at a grazing angle. If coverage returns, inspect for floating roots on the smoothed surface before accepting the change. If you disable its viewport display to work faster, a rendered viewport can still show the coarse surface. Restore the modifier for inspection and verify a final render separately.
+2. **Two fans leave a trench.** Compare with the part in the reference. Test a lower **Children → Parting** value alone and inspect adjacent regions on the same system. Then hide the children. Where roots exist, follow the shortest paths and test a little more reach. Where a strip really lacks roots, add and comb one edge into its own fan before starting the other. Stop when the skin break narrows and the change of direction remains visible. If the restored area looks smooth but flat, check the clump mask separately.
+3. **The joint disappears in profile.** Inspect the hollow from below the paw. Flatten only the guides bridging it and compare the lift on either side. To break a straight fringe, vary the tip direction of a few locks first. Grow only some guides within a short lock. If the profile drops in a step below a dewclaw, extend the row below it and comb down. Stop before hiding the claw or broadening the whole shaft.
+4. **The toes merge from the front.** Compare guides alone with the generated fringe. Comb stray paths down the sides of each furrow and check the pads from below. If only the generated hairs cross, test less roughness on the toes and leave the shaft unchanged. Verify the paint target and polarity before saving. Recheck the far side after a wireframe stroke.
+
+A standing pose only tests the visible surface. Recheck the fold and pads in flexion before signing off on a moving groom.
+
 ### Check a hind leg from the whorl to the paw
 
 - Compare the width of the spiral with the thigh at the same height. If the center is in place but the swirl dominates the leg, limit how far the turning rows spread. Compare the lower return to the falling hair behind it. Preserve the separate direction of the outer fringe.

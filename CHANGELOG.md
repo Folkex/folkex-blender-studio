@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented separate skin bakes, checks for fixed lighting and closed-mouth shadows, and how to diagnose excessive red scattering and cross-tile stipple changes.
+
 - Added model checks that distinguish excess grain, missing paint and photo spill, with a face selection test for persistent toe seams.
 
 - Added Krita diagnostics for masked cloning, independent filter and coverage masks, projected whiskers, dark fur and displaced markings.

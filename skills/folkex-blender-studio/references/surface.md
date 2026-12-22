@@ -233,6 +233,27 @@ For an expressive character, compare the painted and plain versions at the same 
 - When pale strands reveal reddish skin, keep hair color and the underlying skin on separate inputs. Check the skin alone, then enable the approved groom and compare sparse and dense areas. A warm patch that persists across dense pale strands may be painted into both inputs. Without the groom, record this as a color plan pending verification.
 - Place paired tip landmarks with symmetry if appropriate. Turn symmetry off before changing the length of one patch or scattering smaller flecks down one edge. Check both ears together at portrait scale and individually from behind. Keep inherited markings identifiable.
 
+### Build a skin map beneath the groom
+
+Keep separate names for coat and skin images with corresponding UDIM numbers. A sparse coat can expose skin in the ear bowl, at the lip and between toes. A bare-skin reference can help locate warm and dark regions. Return to the intended coated subject to judge their extent. Inspect the scattered marks and the broad color separately at portrait size.
+
+**Trace three different sources of shading.** On a working copy, record the original material and render visibility. For a skin-only bake, exclude the groom from render evaluation on the copy and restore it afterward. Verify the active bake UV layer, the selected destination Image Texture node in each participating material and the tiles that exist in the target. A UV Map connection on the image node alone does not establish the bake layout.
+
+| Desired signal | Inspect before baking | Check the saved result |
+| --- | --- | --- |
+| Ambient occlusion | Preview the AO output through emission and use Emit to capture that signal. | Compare the armpit and toe gaps to a broad open flank. Inspect stray hair shadows. |
+| Surface variation from Dirty Vertex Colors | On a separate white color attribute try Face Corner and Byte Color. Apply the operation in Vertex Paint. Read that exact attribute through emission. | Compare the new Emit image against the attribute preview. Starting at black can hide darkening. Verify that the earlier AO file was preserved. |
+| Shaded appearance of thin skin | Inspect the material under controlled light, isolating specular highlights for diagnosis. Use Combined for a lit reference. | Label the lighting and enabled contributions. A baked highlight or shadow stays fixed during a turn. Keep this image separate from unlit pigment and live scattering. |
+
+Start each pass with a fresh image. If preserving a prepared transparent background with Clear Image off, check for stale pixels on every tile. Save and reopen each set independently. For an illustrative composite in Krita, white is neutral on Multiply. Lower each grayscale contribution independently when both darken the same fold. Avoid counting that shadow again under runtime lighting.
+
+**Read the failure on the character.**
+
+- If the ear tip glows solid red, hold exposure, model scale and thickness fixed. Compare tip and cheek with scattering off and on. In older Principled materials check both color inputs and the relative RGB travel distances in Subsurface Radius. Try reducing just the red distance. Check the actual node version before transferring settings.
+- If the bowl goes flat after painting, mask the pink locally across the recessed folds. Keep some warm broken marks between the center and the darker rim. Compare both ears against the primary subject.
+- If a black line persists when the lips part, inspect the isolated AO from the closed pose. Ease the offending band on its own mask and recheck the mouth closed and open. Preserve genuine lip pigment.
+- If the muzzle changes abruptly where tiles meet, compare the grain color, coverage and scale on both sides. Register a mirrored patch at reduced opacity against the nostril. Reload all changed tiles. Track any residual seam separately until it passes close inspection and a turn.
+
 ### Test a muzzle correction before changing geometry
 
 1. Compare the nose outline in wireframe with the extent of the dark paint from the front and side. If the form fits but the dark area extends too far onto the coat, trim the paint with the neighboring fur color. Recheck both angles.

@@ -194,6 +194,23 @@ Keep child count, clumping and view fixed. Compare a crowded front edge of the r
 
 Select the emitter and confirm the intended system in **Particle Edit**. Check the header icons against the active keymap. Use **Path** to read the direction of dense guides without key dots, **Point** to locate the bend along a guide and **Tip** to isolate endpoints. If the path bends despite both preservation options being checked, inspect the root position and total strand length separately. A fixed root and a fixed length still allow an arc to change. Check the **Children** preview switch before interpreting sparse guides as a loss of coverage.
 
+### Split a finished direction pass into independent regions
+
+Use this on an editable copy of a legacy particle groom. Keep the full groom and its density group as a baseline. Split where styling must change independently. A foreleg break can follow a joint, a thigh break can follow a change in hair length and a belly break can follow a turn in direction. A texture boundary alone is weak evidence for a new system.
+
+1. **Locate the roots.** Compare the outline in two references, then inspect the parents alone. Temporarily exaggerate diameter if necessary. Trace the change in flow back to the skin and mark it with a surface annotation. In Weight Paint check **Show Overlays**, the active group and the visibility of the annotation layer in **View → Annotations** before repainting. The Spacebar brush popup in this setup comes from **Interface → Dynamic Brush Menus** and depends on the active keymap.
+2. **Copy the whole density group.** Preserve the nose, eyelid and other exclusions. Name the copy for its region and subtract everything outside it. Inspect at grazing angles and from below. A thin remnant in profile can cover most of the abdomen. If subtraction removes the inside rim of a thigh, restore only that rim with **Add**. For the tail, sight down the shaft and compare the complete socket against the torso group.
+3. **Separate the settings as well.** Duplicate the particle system. Immediately check **Adjust Last Operation** (F9 in the default keymap) → **Duplicate Settings**. Match the system name to the new group and assign it in **Vertex Groups → Density**. Verify the settings data-block, group and system individually, even after sorting by name. As a reversible test change one viewport child count and inspect the source value. If both changed, restore the value and resolve the shared settings before styling. Independent settings can still point to the same painted group.
+4. **Check one region at a time.** Compare the mask with generated hair. If thick locks obscure the transition, record the settings, reduce grouping and inspect fewer children at the same zoom. Check **Tip** when only the ends look blunt and **Diameter Scale** when whole shafts look heavy. Restore diagnostic changes, including any changes to render amounts, before comparing regions.
+
+### Find a ridge or gap at a shared boundary
+
+For a belly initially included in the torso, check the new belly system alone. Follow its narrow ends between both pairs of legs. Mark the accepted edge on the skin. Switch back to the **regional torso group**, keeping the angle fixed. Withdraw the transferred area there while preserving the master density group. Check the jaw against the ruff and the ruff against the shoulder the same way.
+
+- **Raised seam.** Toggle each neighbor on its own. Check whether both regions place roots in the same strip or whether long tips merely reach across it. Correct unintended double coverage only where roots overlap. Preserve any intentional undercoat.
+- **Bald stripe.** Check for a weak band on both sides of the line. Restore the missing edge in the intended group. If both masks already support roots, inspect guide spacing and the direction of the overhang before painting.
+- **Clean viewport, heavy render.** Reassemble the regional layers one by one, then check the original system's monitor and camera flags separately. A hidden viewport baseline can still contribute to the render. Confirm the intended render set before signing off. A clean profile does not establish coverage under the legs or during deformation.
+
 ### Trace regional masks on the particle emitter
 
 For a bare cheek or an unexpected curl, trace the binding before repainting. Record the system, property, unmasked value, group name and inversion, plus each texture slot and its enabled influences. On a copy, compare one change at a time across a familiar boundary such as the ear rim. Keep the underlying mesh and camera fixed.

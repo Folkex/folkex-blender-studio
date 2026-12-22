@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented independent particle systems and density groups, shared boundary checks and the risk of a full groom remaining visible to the render camera.
+
 - Added checks for tail key counts during thinning and refilling, and for distinct elbow and chest turns under a complete throat mask.
 
 - Added grazing checks for flank lift, separate corrections for the rib and belly curves, and a hind-leg inspection from the thigh whorl to the paw.

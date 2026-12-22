@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add orbit, lens distance, lighting, particle visibility and pose checks for multi-angle coat inspection. Separate jaw outline, cheek direction and throat coverage in profile comparisons.
+
 - Separate ear weight targets from brush strength and add checks for lighting, shaft taper, local roughness and oversized or indistinct tufts.
 
 - Add a two-view ear check for shared head masks, subdivision clearance, system-wide root reattachment and a part that softens toward the tip.

@@ -452,6 +452,22 @@ Use **Curves → Viewport Display → Strip** to inspect width. World cavity can
 3. Compare the bare mesh, hair roots and tips. A misplaced patch on both mesh and roots suggests a shared mapping problem. If only the tips cross the edge, inspect length and direction. Record one change per comparison.
 4. Hold the view transform, exposure and lights constant. Feeding a color map into emission while it still drives the lit base adds brightness. For a diagnostic copy, compare the lit result with an isolated color pass. Any emission strength used to lift shadows belongs to that lighting setup. Restore the intended shader before approving the coat.
 
+### Calibrate the camera before comparing a silhouette
+
+- On a separate inspection camera, center the orbit on the subject. Use the world origin only for an animal centered there. Set the transform pivot to the 3D Cursor at the intended center and orbit about the up axis for level views. Restore the previous cursor and pivot afterward. Check the nose against the sternum in a symmetrical front pose.
+- With a perspective camera, a longer lens from the same location crops the image. Move the camera back to recover the previous framing and compare near and far legs. For an overhead view, align the long axis of the animal with the long edge of the frame. Check the generated tail plume and ear tips before saving the transform. Revisit the original key after duplicating a view.
+- Keep a fixed light for before and after checks. If an angle hides a layer, make a second inspection with the environment rotated and record both the camera and World mapping rotation. A highlight that follows the light can look like a new part. Check the original light and the parent paths before editing.
+- On legacy particle grooms, compare the camera and monitor switches for each guide and finish layer. A newly added system can land below an existing smoothing modifier. Compare the order with the approved emitter and check root contact before changing the stack. Verify a still before rendering the full set.
+- In PureRef, crop empty margins on a review copy and align the feet and shoulder at the same scale. Mark broad contour and density differences first, then inspect from head to tail. A lifted muzzle compresses the nape and stretches the throat. Flag that pose difference before shortening the ruff.
+
+### Separate a heavy jaw from a thin throat
+
+Save the whole profile with the reference. On a second copy, enlarge the cheek and throat. Use a line for outline, an arrow for hair direction and a labeled circle for suspected coverage loss. Mark corresponding locations on both images.
+
+1. Trace the underside of the muzzle to the point where it turns up toward the ear. Mark the upper neck slope separately. Check whether the head still reads as a distinct shape at thumbnail size.
+2. Compare the turn of the cheek tips against the jaw. In a canine profile a downward sweep can fill the space beneath the chin even when the reference tips turn up. Inspect a few parent paths from a second angle before reducing length.
+3. Check the edge beneath the throat and near the foreleg separately. A full chin can coexist with a sparse chest. Inspect the roots and gaps between locks under fixed light. Compare the same edge on a contrasting ground before increasing density locally.
+
 ### Make five views repeatable
 
 On a separate review scene, hold the character, groom and lights still. Frame the entire silhouette. Key the camera's location and rotation at five consecutive frames. Use **Camera to View** while framing and switch it off afterwards. Revisit each key and check that muzzle, feet and tail remain in bounds. For adjacent camera jumps, disable motion blur in the review copy and verify that advancing the frame does not change animated hair or pose. If it does, use five cameras at the same scene time.

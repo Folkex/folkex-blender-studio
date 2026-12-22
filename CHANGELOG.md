@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a side-view coat painting workflow with color checks, landmark placement, directional gaps and corrections around the throat, feet and tail.
+
 - Added UDIM file checks, a landmark test for mirrored paint and a cross-object packing review for shared images.
 
 - Added UV checks for separate eye layers, claws, teeth, gums and a curled tongue, with a fix for unwanted drift during local scaling.

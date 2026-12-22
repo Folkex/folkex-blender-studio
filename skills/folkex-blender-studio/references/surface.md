@@ -155,6 +155,17 @@ Begin with major value groups. On fur, locate the dark dorsal region, throat and
 
 A procedural gradient can explain a material transition without a new mesh. Trace its coordinate space and orientation before tuning the ramp. Distinguish variation repeated on every instance from variation that should be coherent across several pieces. A repeated prop may share a material while keeping its own UV placement.
 
+### Block a coat from a side reference
+
+Keep the clean image beside the annotated one. A label such as “gold” can describe a muted tan in context. Sample a representative midtone away from rim light, retain its color value and add the chip to the brush palette. In a new tiled painting, start each occupied tile with that same image value and verify it in the Image Editor. A shaded leg makes a poor source for matching fills. In the viewport, compare MatCap with **Flat** and check **Shadow** separately if the belly still looks dark.
+
+1. **Place the turns.** Identify a high point, a low point and the sharpest change of direction along each contour. Locate them against the shoulder, rib cage, hip and tail root. Connect them lightly and compare the negative spaces at thumbnail size. Preserve a pointed notch if it distinguishes this pet.
+2. **Build the mass.** Follow the local growth direction. With a pressure-sensitive pen, check strength response on the first stroke. Deepen selected areas with additional strokes and preserve intentional channels of the base. Inspect the actual pixels where an unpainted line follows a seam.
+3. **Recover a lost edge.** If a light band consumes the neighboring dark patch, paint back into it from the dark side. Use the original base chip only where the base was uniform. Otherwise recover the local variation from an earlier layer or saved version. Recheck the angles before introducing softer transitions.
+4. **Turn the model.** Trace a neck band below the jaw and identify the same shape in front view. Check the inner toes from the front and behind. Specify both distance from the tail root and the surface facing the belly. Rotate under the tail to make sure a dark dorsal streak stops where intended. Record which views still lack coverage.
+
+If a brush lags, compare a short stroke with and without X symmetry on a working copy. Undo the test and restore the intended state. If only one side received paint, explicitly inspect its partner before continuing. Save the image files and check the pattern at the closest intended pose before judging how it will read through hair.
+
 ## Trace a painted mark from mesh to file
 
 If Texture Paint opens on a magenta model, read the active material, paint slot, image and UV map. On a supplied asset, stop for any missing original. For a new mesh with an empty list, create a named Base Color image. Choose resolution for the area and camera. Use the dominant color as a fill for a base coat and a separate transparent target for a patch that will be composited later.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Clarified how Particle Edit selection modes and preservation options affect the inspection of a dense groom.
+
 - Added Blender 3.6 particle hair checks for shared settings, coverage, child direction, curl sampling, clumping, roughness and taper.
 
 - Added a staged groom review that traces missing landmarks through guide flow, clumping, hair shading and whisker placement.

@@ -25,6 +25,10 @@ Work on a versioned copy. Record the emitter scale, active particle system, mate
 2. Under **Source**, inspect face emission with the wire overlay. Compare roots over equal surface areas with different polygon sizes. Record **Even Distribution** for area weighting, **Random Order** for ordering, and the jitter settings separately. Verify actual coverage against **Number** and any density weights before assuming **Particles/Face** guarantees a root on each polygon.
 3. **Simple** children cluster around guides within a radius. Inspect any gap between parent groups. **Interpolated** children can cover areas between guides while averaging opposing directions. For a blurred cheek part, check parent directions first, then test **Parting**. Inspect the contour from both sides. A filled surface can still have a missing tuft. Children can be previewed during Particle Edit while direction edits belong to the parents.
 
+### Read an edited guide without losing its context
+
+Select the emitter and confirm the intended system in **Particle Edit**. Check the header icons against the active keymap. Use **Path** to read the direction of dense guides without key dots, **Point** to locate the bend along a guide and **Tip** to isolate endpoints. If the path bends despite both preservation options being checked, inspect the root position and total strand length separately. A fixed root and a fixed length still allow an arc to change. Check the **Children** preview switch before interpreting sparse guides as a loss of coverage.
+
 ### Match the control to the failure
 
 | Observation | Isolate | Check |

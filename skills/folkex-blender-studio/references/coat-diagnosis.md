@@ -66,6 +66,15 @@ For a pointed-ear canine, test these landmarks against the individual reference.
 | Cheek and jaw | Compare the upper cheek lift from the front with the lower cheek drape in profile. Look straight up under the jaw for a split toward both sides. | A uniform rearward sweep can look plausible from the side while erasing the split. Protect the longer rearward group behind the cheek. |
 | Ear and crown | Inspect the inner and outer rim separately from the backward sweep between the ears. Blend length at the base and shorten the tip locally. | If the patch just ahead of the ear lies flat despite adequate length, test a small **Puff** stroke and check the outline from behind. |
 
+### Trace the ruff into the shoulder
+
+For a standing canine, match the head angle to the reference first. Mark the **outer edge** of the ruff where it overlaps the torso and the **internal part** where the two banks change direction. A strong edge can coexist with an indistinct part.
+
+- In profile, trace the part from behind the ear. If the reference shows a raised crest above it and a fall below, comb the banks separately. Recheck the split after filling sparse roots. Interpolated additions can soften it.
+- From underneath, check how far the sides stand off the neck. In front, look for a shallow recess between raised areas. If the roots already cover the recess, shorten a few tips in small increments and blend the border. Inspect the chest from the side after each change. Stop if the narrowing becomes a hole or flattens the entire chest.
+- Locate the lower shoulder's most prominent surface from an oblique view. Where the reference shows a gathering, bring the front and rear groups toward that feature while leaving the upper fan open. Check the generated locks. A gathering that disappears may need a clearer turn or extra support at a genuine gap.
+- Behind the foreleg, an upper forward sweep can overlap a lower backward sweep. Protect the first group while editing the second, then reveal both. If the belly forms a tangled ridge, spread the crossing tips and reassess before removing roots. Confirm that the chest still projects and the foreleg outline reads at full-body scale.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

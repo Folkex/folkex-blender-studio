@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a multi-view check for ruff shape, lower shoulder convergence and crossing flank guides.
+
 - Added regional guide isolation, facial flow landmarks and a reversible contrast test for legacy particle children.
 
 - Separated initial guide mirroring from mirrored edits and added first-pass checks for facial length, lift and coverage.

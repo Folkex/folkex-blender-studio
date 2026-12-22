@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a staged groom review that traces missing landmarks through guide flow, clumping, hair shading and whisker placement.
+
 - Added coat revisions that preserve repaired seams, checks for long fur and eyelid highlights, and recovery checks for a failed layered paint save.
 
 - Added a Blender texture seam procedure covering paint masks, clone sources, one-sided repairs, hidden mouth surfaces and tile verification.

@@ -60,6 +60,15 @@ For a felt-like treatment, use the base layer to describe the soft mass and the 
 
 For natural fur, draw a flow map on the animal's anatomy. Record transitions where forehead flow meets the muzzle, where cheek strands turn toward the ear, where the throat meets the chest and where the leg turns inward. Guard hairs may cross a pigment boundary while the roots remain in the correct color zone. Look for hard bands where a length map changes abruptly. Keep short transitions around lids, lips, nostrils and paw pads.
 
+### Find the first pass that loses a landmark
+
+Choose a parting or whorl, a toe gap and a whisker root. Use matching views of the same coat length and pose. Mark where the flow converges, splits or turns. On an authorized review copy, compare these stages in order.
+
+1. **Guides.** Follow a few paths on either side of the turn. Check the whorl center and the angle at which the outer paths leave it. In profile, check lift at the root and bend toward the tip. A correct direction drawn flat can still give the wrong volume.
+2. **Generated fibers.** Inspect the toe gap with the base coat alone and then with clumps. If it closes at the second stage, check which guides feed each side and where the clump mask fades. Inspect clump spacing, attraction strength and strand roughness separately. Add the stray layer last and verify that the toe boundaries survive.
+3. **Shading.** Preview the strand's **Intercept** along its length, then **Random** across strands, holding geometry fixed. Keep the root pigment visible as a separate comparison. A noisy color change can hide a coherent part or make short muzzle hair obscure a small root spot.
+4. **Detail.** Check each whisker emerging from its marked root in side view and the spread of both fans from the front. Repeat with the full coat, mouth open and eyes closing. Record which stage first obscures the landmark and return there for the correction.
+
 ## Read the face at the target size
 
 - Identify which edge carries the expression. Check the upper eyelid, visible sclera or iris, mouth corner and ear base separately.

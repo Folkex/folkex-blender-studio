@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a gum shading check that separates socket pigment, cell distortion, fine grain and angle-dependent highlights.
+
 - Added a lip reflection diagnostic for double-filtered roughness repairs, paint landing on hidden surfaces and locally weighted bump over a tangent normal.
 
 - Added claw material checks for shared tiles, tangent UV names, selective dust masks and final relief wiring.

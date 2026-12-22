@@ -266,6 +266,18 @@ Inspect the underside on a copy, preserving the recorded object transform. Inclu
 4. **Expose the interior.** Check the underside of the tongue, inner gums and both sides of the teeth. In mesh Edit Mode, reveal hidden elements with Alt+H. Confirm the required row is selected before using Shift+H to hide the rest. Take small pink samples across an abrupt gum edge and retain the dark recess. Inspect each tooth's edge with a donor on that tooth. Reveal the hidden elements again and check the open and closed jaw.
 5. **Verify the saved revision.** Record each tile and the faces using it. A tongue can occupy 1001 while gums and teeth occupy 1002 in the same image set. Confirm by selecting faces and reading their UV locations. Save each edited image, pair the result with its original in the matching paint group and reload from disk. Check borders from below, at delivery size and through the groom.
 
+### Revise a coat after seam repair
+
+- **Wider socks.** Keep the corrected image above the editable paint. Show the UV edges and mask the top image away inside the ankle only. Keep the repaired margins and their padding opaque on both sides of the join. Paint the larger pale area underneath. Toggle the composite while varying the edge with a scattered tip. If a tawny leg needs grain within the same color family, vary the brush value and keep hue steady. Inspect both feet in profile and from the front.
+- **Broken neck marking.** Trace the intended edge on the groomed silhouette in front and side views. Long tips can extend past the bare throat. Follow those clumps back to their roots before moving the color boundary. Make a small change there, restore the groom and compare the same views. Check whether a gap between temple and collar belongs to the design before joining them.
+- **Dull eyes.** Inspect lash roots with lashes visible. A short painted accent broken by warm flecks can help the upper line read. Test the blink separately. If the lower rim stays dry, inspect the roughness tile with the actual eye and light in place. A registered mask from another channel can supply the footprint. Tune the values independently. Reveal some of the original pale roughness through a transparency mask if the new highlight spreads too far. Mirror only for verified symmetric UVs. Check that the highlight moves with the light.
+
+### Confirm a layered paint handoff
+
+Save the edited Blender images and label each revision by channel and tile. Group prior paint separately in Krita. Check apparent stray pixels against the UVs, padding and hair root assignments. Expand a selected group to check its children before locking. A toggle can invert mixed lock states. Verify the icons and isolate the intended output with guides hidden.
+
+If the status bar reports an autosave failure, keep the document open. Check available space and destination access, save a new layered version to a writable location and wait for completion. Reopen that copy separately. Confirm a distinctive recent edit, nested masks, lock states and visibility before closing the original. Verify the exported tile in Blender as a separate check.
+
 ### Review the full animal before widening a surface edit
 
 Compare the same pose, framing and lighting with the groom hidden and restored. Mark one suspect highlight on the flank, one on a wet margin and one on the inner foreleg. Distinguish a bright dewclaw in the color image from glare that moves with the light. Trace the tiny patch through the UV guide before darkening pigment.

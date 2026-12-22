@@ -204,6 +204,17 @@ Register the ear base, cheek and shoulder in the same profile. Mark where the up
 - **Editable roots.** A neck density mask may display a short collar while the copied paths extend over the head and body. Inspect the editable extent from above and the side. Verify the actual selection behind the cheek before touching the central band. Protect the existing ear fan and shoulder turn.
 - **Lit profile.** Recheck **Display Amount** and **Render Amount** after a density adjustment. If both changed, restore the intended render count and compare at the previous display count before crediting a change to the guides. If the silhouette and number of groups match but the diagonal still disappears, inspect which way the two sets of shafts meet. Changing the randomness of the ends alone cannot establish that sweep.
 
+### Give the middle ruff weight and a curved edge
+
+Compare a front section through the cheek with the same side profile after each pass. Mark the lowest ends at the cheek, middle and shoulder. The **drop** in profile depends on both guide length and tilt.
+
+- **The long row projects sideways.** Isolate the bank (Shift+H) and clip a front section. In point selection comb the full arcs downward. Check backward sweep in profile. Only then use tip selection and **Length** to recover missing reach. If the row below sweeps too far back, view it from above and bring it forward. Check that the layers still overlap.
+- **The row hangs like a curtain.** Gather the free ends of each narrow strip toward its own centre. Look for gaps that open toward the tips while the roots stay covered. Vary the widths of the locks and keep support even through the bend. Check in section for crossings. With child count and Clump fixed, test Parting on interpolated children to see whether interpolation is filling those openings.
+- **The edge follows a ruler.** Check root support in wireframe first. Shorten the lower bank slightly. Within the isolated upper bank retain longer ends near the cheek and shoulder. Lift a few central arcs from the front and recheck their projected drop from the side. If the centre still hangs low, shorten it locally. A hole at the roots or a sideways bump signals too much correction.
+- **The throat loses its softer outline.** With the pointer over a guide, use Select Linked (L in the demonstrated keymap). Lift small neighboring rows from the front. Hide finished paths with H. If distinct shoulder locks spread too far into the throat, turn the lower guides forward before reducing clumping across the collar.
+
+Clear the clipping region and reveal all guides (Alt+H). Check the generated children in profile, from below and in front. Confirm that the recess survives at the intended viewing size without exposing skin. A static profile cannot establish clearance when the head turns.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

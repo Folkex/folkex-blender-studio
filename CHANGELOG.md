@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-view check for ruff length and tilt, tapered lock separation, curved overlap and the softer throat transition.
+
 - Added a ruff comparison that checks the editable extent of a masked coat and both child counts before diagnosing a missing diagonal behind the cheek.
 
 - Added a ground bounce comparison for underside fur and separate checks for local lift, child display, clump masks and roughness scale.

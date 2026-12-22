@@ -266,6 +266,13 @@ If the whole flank looks polished, try a masked increase on the body roughness l
 
 Judge coat color again with strands present. If pale flecks dominate a dark saddle, sample a warmer local tone from the flank when the reference supports it. Try a few soft marks in wider gaps on a separate layer, limiting scatter and varying value within the sampled hue. Check how the strands distribute those marks at face and full-body distances before repeating them.
 
+### Check coat markings in profile and head-on
+
+- **Bright discs on the back.** Cut small, uneven openings into the warm layer’s transparency mask to reveal existing grain. Reduce layer opacity separately. If only intersections with pale strokes flare, toggle the overlying pattern and mask it locally. For a dark neck panel that needs a broad lift, sample a lighter neighbor and try a soft Screen layer. Keep a reference patch of untouched dark fur.
+- **An abrupt saddle or a false collar.** Scatter a narrow fringe from the saddle onto the flank. Thin the outer edge and check the width in profile. Switch to the front. If two shoulder patches join under the chin, taper their inner ends with surrounding fur color and check again with the groom enabled. Preserve intentional bands in the character design.
+- **Marks that stop at a seam.** Trace each cut from the detached sole to the leg. Carry a few dirt clusters across matching toe edges and check all four paws in a raised pose. If the mark only breaks in the distance, inspect padding and texture filtering before adding more pigment.
+- **Floating whisker dots.** Block in soft, staggered dots on their own layer above the lip. Compare with the actual strand exits from both sides and on an open muzzle. Reposition or remove stray dots before reducing opacity. A mirrored map can put matching spots under asymmetric whiskers.
+
 ### Confine a reflection correction to the right skin
 
 For a material with an authored Facing response, preview the angular signal, the painted weight and their product separately. White in the weight preserves the signal, gray attenuates it and black suppresses this branch. Confirm that the eyelid ring follows the skin through an orbit while the view response changes. Inspect inner ears, toe gaps and the nose as controls. Check each tile before enabling the combined result. Modern shader controls may differ from legacy Specular.

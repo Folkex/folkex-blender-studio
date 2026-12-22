@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added coat checks for overlapping patterns, chest bands, paw seams and the alignment of painted whisker roots.
+
 - Added a whole-animal review of skin sheen, lip transitions, inner claws and warm coat accents.
 
 - Added an iris scaling check that preserves pupil size and tests painted lid contact during gaze changes.

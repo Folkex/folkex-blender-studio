@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a facial marking workflow with expression checks, directional brush diagnostics and repairs for abrupt changes in muzzle grain.
+
 - Added paw contact and wear checks, including a wash test for pets with changing coat conditions.
 
 - Added a transparent scatter brush workflow, checks for independent stroke rotation and symmetry, and corrections for overbright or repetitive coat markings.

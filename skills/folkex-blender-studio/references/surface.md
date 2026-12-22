@@ -206,6 +206,27 @@ For dirt, map the likely contact first. Compare toe tips, skin beside the claws,
 
 Orbit below the paw, then bring both feet into view. Check the partner even when the first paw looks finished. A separate claw mesh can stay untouched through the entire body paint pass. For a pet that can be washed, keep wear in a separate editable mask. Compare the clean and dirty versions in the same pose. If disabling dirt also erases the animal’s markings, separate the two before delivery. Verify that the target application can switch the layer or material. A painted base map alone cannot demonstrate that behavior.
 
+### Map a facial marking without locking in an expression
+
+1. Match a front and a profile view. Turn on a faint wire overlay if the muzzle opening is hard to locate. Mark the highest point of the pale cheek in profile. Outline it toward the muzzle, fill inward and orbit under the jaw. Check the corners of the mouth and the underside of each nostril before calling a tan sliver a paint gap.
+2. Measure the width of a central forehead stripe as a fraction of the visible gap between the eyes. Mark its narrowest pair of points, then the width and height of its lower turn. Join them with arcs. Check from above that the stripe flows into the crown. Remove the temporary dots.
+3. Inspect the dark rim, warm surround and pale brow separately. Widen an outer corner along its existing slope first. Raising the tip or drawing a dark crease right against the lid can shift a resting expression. Trim back with the surrounding tone. A warm shadow can reach toward the bridge while the crisp rim stays close to the opening.
+4. Turn off paint X symmetry for distinct cheek spots or centerline grain. Check for shared UVs if both sides still change. Broad mirrored transitions can save time if they leave the individual clusters intact. Review both sides before switching tasks.
+
+For an expressive character, compare the painted and plain versions at the same neutral pose, then inspect a blink and a brow lift at gameplay size. A fixed crease that still reads as a frown when the brow lifts needs a lighter touch or a pose-dependent treatment. A static base coat with blank eyes cannot validate the gaze, wrinkles, groom or nose material.
+
+### Control short marks on a crown and muzzle
+
+**Choose the tip.** For short angular marks on an original coat, prepare a separate transparent stamp as above. Krita’s **v) Texture Impressionism** can produce broken white dashes. Shorten a few long marks with individual vertical transforms. Remove crowded or clipped ones. Check the gaps on a contrast layer and hide that layer for export.
+
+**Check direction.** In Blender 3.6 Texture Paint with View Plane mapping, use Random for scattered accents. For a directed pass, turn Random off and Rake on. A stored Random Angle of 360° can remain visible with Random off. Compare a straight stroke with a turning one on a working copy. If the long axes stay scattered, inspect the switches and the individual angles already baked into the stamp. If they turn together but run across the intended flow, adjust the base angle. Recheck after orbiting the view.
+
+| Symptom | What to change | What to preserve |
+| --- | --- | --- |
+| Bright marks form a solid band over both brows | Reopen dark gaps with the ground color. Brighten a few surviving strokes individually with a plain brush. | The difference between the density of the marks and their brightness. |
+| A stripe of black ticks divides a pale bridge from a warmer nose | Sample the nearby midtone, break up the strongest ticks, then add a few warm, dark and pale strokes along the growth direction. | The underlying saturation gradient. A dark patch near the nose can still have fewer ticks than a pale patch near the eyes. |
+| A scattered pattern repeats in pairs down the center | Check the X toggle, UV overlap and brush orientation separately. Inspect both cheeks after the correction. | The main proportions of the mask and existing asymmetric spots. |
+
 ## Trace a painted mark from mesh to file
 
 If Texture Paint opens on a magenta model, read the active material, paint slot, image and UV map. On a supplied asset, stop for any missing original. For a new mesh with an empty list, create a named Base Color image. Choose resolution for the area and camera. Use the dominant color as a fill for a base coat and a separate transparent target for a patch that will be composited later.

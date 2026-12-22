@@ -182,6 +182,22 @@ Read three short paths across a shoulder marking in the reference. Compare the u
 
 Use light Mix strokes sampled from both sides along the broad transition. Keep a few unmixed samples available. At a narrow high-contrast meeting, reinforce the light rim with a smaller brush and break up only selected parts of the dark contour. Let the tip fade separately. Zoom out after each change. If a pale ribbon disappears or the dark tip turns into a round smudge, recover the core shape before any further blending.
 
+### Break up a coat edge without losing the pattern
+
+Judge the gradient at body scale before adding grain. A dark saddle can fade gradually into the flank and end abruptly at a pale collar. Follow the direction of growth with small groups of curved marks. Vary their reach and let some converge over a hip. If one line looks heavy, cut into its sides with the neighboring color, then deepen only its center. Place a few warm and pale dashes in the wider gaps.
+
+**Build a brush tip for an original design.** In Krita, start with a small square RGBA image. A 512 px square is a starting point for a stamp. On a transparent paint layer use a scatter preset such as **y) Texture Splat** to make an irregular group of large and small white dots. Inspect over a separate black layer. Remove clipped marks, shrink the group slightly with Ctrl+T and check all four margins. Hide the contrast layer, export PNG with alpha and check that the area between dots is clear. Keep the editable original. For a reference match, locate the supplied brush and verify it separately.
+
+**Check the contact with the coat.** In Blender 3.6 Texture Paint, leave the coat selected in Texture Slots. Load the PNG under the brush **Texture**, choose **View Plane** and try **Random** with a full turn of angular variation. On a working copy compare two separate dabs at the same zoom. A repeated orientation warrants checking mapping and angle. A solid square warrants checking the exported alpha and active texture. Undo the test and confirm both sides. Random rotation and X symmetry are separate controls.
+
+| Observation | Local correction | Check |
+| --- | --- | --- |
+| A speckled patch has uniform density | Establish its footprint with a wide brush, then concentrate finer dabs in the core. Weave the local ground into the fringe. | At viewing distance the original silhouette of the marking should survive. |
+| White marks look pasted on | Break a few rims with dark speckles. Unlink the brush texture and reinforce only selected pale centers. | The texture slot can show **New** while old mapping values remain visible. Confirm a plain stroke. |
+| Grain overwhelms a pale leg | Glaze over selected dots with the nearby warm tone and use lower contrast for the next cluster. | Orbit until the limbs separate. A contour that leaves the leg when the view turns may belong to the other limb. |
+
+Check the back from above before approving individual spots. Verify the mirror toggle on the actual stroke. Save the editable scene and the paint images separately, then check the tiled paths and reopen every expected tile. A successful scene save alone gives no evidence that external paint changed on disk.
+
 ## Trace a painted mark from mesh to file
 
 If Texture Paint opens on a magenta model, read the active material, paint slot, image and UV map. On a supplied asset, stop for any missing original. For a new mesh with an empty list, create a named Base Color image. Choose resolution for the area and camera. Use the dominant color as a fill for a base coat and a separate transparent target for a patch that will be composited later.

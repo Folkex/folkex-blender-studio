@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a transparent scatter brush workflow, checks for independent stroke rotation and symmetry, and corrections for overbright or repetitive coat markings.
+
 - Added a three-point check for varying transition widths while preserving the shape of a coat marking.
 
 - Added a coat inspection guide for clipped limbs, joint shading, centerline corrections and the reach of pale fur beyond its roots.

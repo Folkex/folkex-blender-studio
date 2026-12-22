@@ -314,6 +314,14 @@ Restore all hidden guides and inspect both ears with the head coat. Stop when th
 
 Check the final contour with the full head visible. Flag floating roots separately even if the rendered coat looks full.
 
+### Add finer locks without doubling the whole coat
+
+Compare the flank and the belly edge separately at the reference scale. A continuous mass of equally wide locks suggests a missing scale of grouping. A few individual hairs breaking the outline call for a different pass. Check the finer groups first with the original silhouette as a control.
+
+1. On a working copy, duplicate the body particle system with **Duplicate Settings**. Verify independent settings. Copy the mesh density group separately and subtract regions outside the intended upper flank. Assign that copy in **Vertex Groups → Density** on the new system. Matching names do not establish a binding. Toggle each layer alone. If the new layer still reaches the shoulder or the original loses coverage, check the assignment before editing guides.
+2. Reduce the extra layer's viewport and render child counts together. Quiet random roughness temporarily to inspect the locks. Check inherited clump texture influence on the copy before increasing clump strength. Preserve shared images and source settings.
+3. If the groups become narrower but just as numerous, inspect parent spacing from the side and above. Distinguish paths hidden for selection from roots actually removed. Recheck the combined coat before adding strays. A sparse isolation view is insufficient to judge the finished outline.
+
 ### Distinguish crowded clumps from a poorly supported turn
 
 Keep child count, clumping and view fixed. Compare a crowded front edge of the ruff to the next change of direction. Where parents drive the visible clumps, tightly spaced roots can produce too many narrow locks even if the nearby bend needs **more** support.

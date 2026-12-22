@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish fine flank locks from stray hairs and verify a copied density group independently of child count.
+
 - Separate cheek reach, crown height and inner ear density checks. Add a grazing view test for crossed cheek paths.
 
 - Added a root selection check for thinning, a test for roughness breaks at the knee and a way to separate tail reach from crowded locks.

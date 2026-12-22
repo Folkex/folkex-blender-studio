@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a tail tip diagnostic for hooked guides, tightly grouped ends and recovery from an excessive density reduction.
+
 - Add tail grooming checks for selective thinning, grouped parent arcs, stray fibers and a visible side part.
 
 - Add leg coat checks for downstream smoothing, two-sided part repair, joint contours and toe separation.

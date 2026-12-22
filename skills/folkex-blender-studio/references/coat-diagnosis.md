@@ -158,6 +158,16 @@ Compare the attachment, middle, last stretch of shaft and end fan separately. Us
 - **Stray fibers erase the locks.** Hold the roughness amplitude and size fixed. Raise the threshold directly under **Roughness → Random** to leave some fibers undisturbed. Check the silhouette and the dark gaps between locks. Test **Render → Timing → Random** separately for length variation. If the upper edge needs softer grouping, verify the clump image, its users and polarity. Weaken it gradually along the top. Restore some strength if the rendered crown becomes a smooth strip.
 - **A seam divides top and bottom.** Check from the end and at a grazing angle. Where roots are present, lift a few paths that drop too early or lower selected upper paths that stand too high. Change one side at a time and restore children. Keep the rise at the attachment and the long lower sweep. Verify the junction again with the neighboring body coat visible. An isolated tail preview cannot establish that blend.
 
+### Finish a tapered tail without losing the end fan
+
+Keep the last section of shaft and the unsupported ends visible together. Save a profile at the intended viewing distance and an end view before editing. A thin, pointed silhouette may still consist of several long overlapping locks.
+
+1. **The point looks hooked.** Check a few entire paths in **Point** selection. Ease the sharp bend while retaining the drop. Orbit along the shaft and lift only the flattened sector. In **Tip** selection, trim isolated long ends or grow a few short ones. Confirm the highlighted keys before brushing. A keymap label alone cannot tell you whether the stroke will affect the interior.
+2. **The fan splits into spikes.** With child counts fixed, check the clump influence around the cap. If the locks gather too tightly, weaken it locally. If a broad soft patch has swallowed the remaining divisions after thinning, test the opposite change. Restore the generated coat after each small edit. Recheck both the cap and the crown after any later change to child counts.
+3. **The entire end still looks heavy.** Verify the tail's **Density** group. Preserve its weights on a copy. Test a short reduction at the cap and use **Blur** around the transition. Orbit to find unpainted strips. If the rendered ends break into a few isolated threads, bring the higher weight back along part of the shaft and soften the new boundary. Keep the extreme end lighter. Record the **Draw** target and inspect the resulting weight gradient separately after smoothing.
+
+Accept the taper only when the profile reads as one point and the end view still has coverage around the shaft. Check the full adjoining coat in the intended poses separately.
+
 ### Separate the elbow gathering from the chest hollow
 
 - Check the inside of the thigh and front of the lower leg for separate parts. If the inner thigh parts into front and rear banks, comb each away from its dividing line. Check for lift from a grazing angle before changing length. For flat inner rows, scope a light **Puff** stroke to one limb and recheck clearance to the opposite leg.

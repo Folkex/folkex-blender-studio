@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added grazing checks for flank lift, separate corrections for the rib and belly curves, and a hind-leg inspection from the thigh whorl to the paw.
+
 - Added reversible throat isolation, separate ear rim and tuft checks, and a way to distinguish crowded neck clumps from sparse support around a turn.
 
 - Added checks for the forehead hollow, split brow, independent muzzle and chin parts, and preview sampling at the ear fold.

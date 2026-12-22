@@ -75,6 +75,19 @@ For a standing canine, match the head angle to the reference first. Mark the **o
 - Locate the lower shoulder's most prominent surface from an oblique view. Where the reference shows a gathering, bring the front and rear groups toward that feature while leaving the upper fan open. Check the generated locks. A gathering that disappears may need a clearer turn or extra support at a genuine gap.
 - Behind the foreleg, an upper forward sweep can overlap a lower backward sweep. Protect the first group while editing the second, then reveal both. If the belly forms a tangled ridge, spread the crossing tips and reassess before removing roots. Confirm that the chest still projects and the foreleg outline reads at full-body scale.
 
+### Check flank lift separately from the direction map
+
+1. When isolating the torso, inspect temporary density weights from underneath. An uninterrupted red side can hide a hole between the legs. Recheck the generated patch after fixing the mask. Protect the existing shoulder convergence while bending the middle keys, then steer the tips separately.
+2. Check direction in profile and stand-off along the ribs from below. A broadside Comb stroke can leave convincing arrows on the surface while flattening the layer. If the paths hug the skin, test a light **Puff → Add** pass on a small section. Comb obliquely and recheck the distance from the skin. Stop if the layer stands upright or loses its sweep. Only add roots where a gap persists.
+3. If the spine parts in the reference, fan left and right from above. Blend the surrounding rows in profile. Check the generated coat diagonally along the spine for a trench or raised shelf. Confirm the reach just behind the shoulder independently of the height of the whole ridge.
+4. At the rib to belly transition, compare the bend in the upper row and the lowest meeting point separately. A hook may need less bend and a little more reach. A long central point below it may need shortening. Isolate the affected bank, roll the view under the belly and check from both sides before trimming. Reject any correction that turns the lower edge into a notch.
+
+### Check a hind leg from the whorl to the paw
+
+- Compare the width of the spiral with the thigh at the same height. If the center is in place but the swirl dominates the leg, limit how far the turning rows spread. Compare the lower return to the falling hair behind it. Preserve the separate direction of the outer fringe.
+- Check the temporary weights on the inside of the leg. Inspect selected roots from behind and between the feet to exclude the tail and far leg. For a fringe with a low belly to each lock and a lifted end, draw the intermediate keys down in **Point** mode. Check the tips against the outline. A short leading edge and long upper rear fringe call for separate length passes.
+- Follow the front of the lower leg straight down to the paw. If the guides part, bend the two banks separately and check the inside from between the legs. Review the generated coat after local additions. An apparent gap at the center may be the intended part. Stop if it disappears or if the leg loses its taper.
+
 ### Follow a part around a limb
 
 Use the standing pose and reference side to label the direction changes. Confirm each one on the actual animal. A visible part inside a limb and a corner on its outline are independent landmarks.

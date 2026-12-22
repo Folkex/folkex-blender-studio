@@ -109,6 +109,21 @@ Orbit around the shaft to check for bare strips before adding guides. Even the s
 2. Comb forward over the toe tops and downward on the sides where supported by the reference. If a short path refuses to lie down, record **Deflect Emitter → Distance** and test a small reduction at the model's scale. Inspect from the side for penetration. A single straight segment cannot hug a convex toe. Keep a little lift until the path can bend, then restore the previous brush setting.
 3. Orbit to expose the inner faces between digits and the heel. Distribute additions evenly before thinning. If a cleanup removes a needed turn, restore the original selection and try a smaller distance. Use Count 1 for isolated gaps. Check each claw and pad from below. Distinguish an overhanging tip from an unwanted sole root before removing any particle. Clear clipping, reveal the hidden guides and check all four feet on the full animal.
 
+### Bend a facial guide without losing the part
+
+Work on a copy of the approved direction pass in legacy Particle Edit. Look closely at a single path. If it has only a root and tip, **Subdivide** once in Point selection to give it two segments and a middle control. Check the selected region before applying this to a whole coat. Skip paths that already have the controls they need.
+
+- **The tips need to turn.** Use **Tip** (3 in the demonstrated keymap) for a small backward sweep along the muzzle or a downward hook above the lip. Inspect the root direction and length after combing. If the entire bridge presses flat, test a small increase in **Deflect Emitter → Distance** at the model's scale and check the profile for excess lift.
+- **The middle cuts across a corner.** Use **Point** (2) with root positions preserved. Select just the guides rounding the mouth corner and bow their middle points around the fold. Inspect both sides of the crease before extending the stroke.
+- **New paths look straight beside curved ones.** Subdividing existing guides can leave **Add → Keys** unchanged. With interpolation enabled, try **Count 1** and **Keys 3** alongside three-key neighbors. Inspect a single addition. Count controls how many guides appear, Keys controls how many points each has. Interpolation still needs well-directed neighbors on the same side of the part.
+
+### Keep the lip line clear and the eye readable
+
+1. Look up at the mouth with children visible. Trace a crossing back to its origin. For a tip hanging over from the muzzle, correct its arc or reach. For growth on the lip itself, verify which group drives **Density**. Preserve the group, hide hair temporarily and use **Subtract** in Weight Paint over the offending vertex rows. Follow the mesh in wireframe around the entire bend. Check both lips for steps or spill onto the opposite side.
+2. Show guides against the weights with **Children → None** temporarily. Check for misplaced existing roots separately. Add only on the fur side where a row is missing. Restore interpolation and the previous child counts, then check the opening from below and in profile. Keep strand diameter fixed while testing the boundary.
+3. Inspect the inner eye at an angle and head-on. Where the flow divides, give each bank enough guides to hold its turn. Grow short paths at the corner only if spacing already works. Bend the lower row around the lid and down over the cheekbone. Where the reference shows convergence behind the outer corner, bring the brow and cheek sweeps together there. Keep the eyelid margin clear.
+4. Compare both eyes in front view. Check where the longer brow transitions to shorter bridge hair. Verify which way the length actually changed by comparing the same tips before and after a stroke. Check the part again in profile and through a blink.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

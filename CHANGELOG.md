@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a facial guide workflow for matching new and subdivided paths, tracing lip crossings to their roots and distinguishing short eye guides from missing ones.
+
 - Added multi-view tail and facial silhouette checks, separate frontal and lateral limb landmarks, and a paw workflow for checking toe clearance and sole roots.
 
 - Added checks for belly reach, surface annotations on leg turns, guide placement across a part and independent control of a thigh whorl and its silhouette.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added multi-view tail and facial silhouette checks, separate frontal and lateral limb landmarks, and a paw workflow for checking toe clearance and sole roots.
+
 - Added checks for belly reach, surface annotations on leg turns, guide placement across a part and independent control of a thigh whorl and its silhouette.
 
 - Added a multi-view check for ruff shape, lower shoulder convergence and crossing flank guides.

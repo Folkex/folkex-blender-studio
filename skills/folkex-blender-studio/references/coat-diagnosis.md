@@ -90,6 +90,25 @@ Use the standing pose and reference side to label the direction changes. Confirm
 3. In the tight turn, use **Add** at **Count 1** for a missing root and comb it before adding another. Larger batches can scramble opposing directions. Reserve them for broad areas with consistent flow, reduce Count if strokes lag, and scope **Remove Doubles** to the intended patch. Recheck the center with children visible.
 4. Isolate the rear fringe from the tail and the shorter front of the thigh. Grow in small increments from the marked projection. If the corner becomes a balloon, trim below the peak and compare at the original scale. Stop if the peak drifts or the whorl stops reading. Compare the lower leg separately before deciding whether exposed skin needs longer tips or more roots.
 
+### Check the tail in three projections
+
+Isolate tail roots away from the rump. In profile compare the lay of the top with the drop below the shaft. From above check lateral spread. Sight along the tail to find a flattened side. If the profile works but the tail reads thin from above, turn the side guides outward before growing any. Mark where width peaks. In a full canine brush this can be near midlength, with a narrower attachment and tip. A narrow tip can still have long hairs extending beyond the mesh.
+
+Orbit around the shaft to check for bare strips before adding guides. Even the spacing around the circumference and inspect the attachment from below. Use **Tip** selection to read the lower envelope. Blend abrupt jumps between neighboring ends while preserving the terminal point. Check with children from behind and in profile.
+
+### Read the head and chest from the front
+
+- **Cheeks.** Compare the height of the widest point in two similar views using the eyes and nose as landmarks. Adjust width and lift separately. If the face grows too wide, trim both sides without moving the corner up or down. Look from below for a step behind the cheek. If the cheek matches, grow only the short neighboring bank to bridge the step.
+- **Crown.** Protect the ear guides by their roots. Check the front tuft, the strip between the ears and the longer hair behind it separately. A high dome may need a backward sweep before shortening. Check for crossings under the ear and for a tuft covering the opening when the ears are visible again.
+- **Throat and chest.** Compare the width under the chin with the lower fan. A clear part can still be too narrow at the bottom. Mark any low gathering separately from the two outward sweeps. Check the join in profile for crossings. To inspect a dark recess, temporarily use **Solid → Flat** with **Single** neutral gray. Check the skin from below and restore normal shading before judging the depth.
+- **Forelegs.** Distinguish the raised front ridge from the side hollow. Use stabilized surface marks and orbit to verify each. If the split fades toward the paw, taper the divergence down the leg and check that the other turn survived. Protect the hind legs by selecting in profile.
+
+### Preserve clearance over each toe
+
+1. Set the length over the toes and under the paw separately in side wireframe. Isolate the guides with **Hide Unselected**. Use **Clip Region** (Alt B in the demonstrated keymap) to see the toes from above. Clipping controls visibility. Check the actual selection before editing.
+2. Comb forward over the toe tops and downward on the sides where supported by the reference. If a short path refuses to lie down, record **Deflect Emitter → Distance** and test a small reduction at the model's scale. Inspect from the side for penetration. A single straight segment cannot hug a convex toe. Keep a little lift until the path can bend, then restore the previous brush setting.
+3. Orbit to expose the inner faces between digits and the heel. Distribute additions evenly before thinning. If a cleanup removes a needed turn, restore the original selection and try a smaller distance. Use Count 1 for isolated gaps. Check each claw and pad from below. Distinguish an overhanging tip from an unwanted sole root before removing any particle. Clear clipping, reveal the hidden guides and check all four feet on the full animal.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

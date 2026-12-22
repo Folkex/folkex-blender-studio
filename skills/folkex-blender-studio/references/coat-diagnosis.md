@@ -75,6 +75,13 @@ For a standing canine, match the head angle to the reference first. Mark the **o
 - Locate the lower shoulder's most prominent surface from an oblique view. Where the reference shows a gathering, bring the front and rear groups toward that feature while leaving the upper fan open. Check the generated locks. A gathering that disappears may need a clearer turn or extra support at a genuine gap.
 - Behind the foreleg, an upper forward sweep can overlap a lower backward sweep. Protect the first group while editing the second, then reveal both. If the belly forms a tangled ridge, spread the crossing tips and reassess before removing roots. Confirm that the chest still projects and the foreleg outline reads at full-body scale.
 
+### Separate the shoulder gathering from the direction of individual locks
+
+1. Trace where the two banks meet in the reference. A nearly straight meeting line can be fed by curved paths. If the whole gathering bows toward the foreleg, redirect short sections on either side toward that line. Preserve the fan above it and check where the ends overlap the elbow.
+2. If the paths behind the shoulder look like parallel grooves, vary the bend of one narrow group at a time. Keep enough reach for an arc. Adjust intermediate keys first and tips separately. Check the generated locks at body scale. If they collect into one heavy rope, spread the converging tips before thinning roots.
+3. Check the front edge, top and trailing band independently. A front edge falling vertically may need a forward sweep while the patch just behind it needs more downward fall. Verify lift from a grazing angle. A broad correction across both regions can erase the turn or project a hook beyond the leg.
+4. Compare the direction map with the unmarked photo. A pale marking can be a useful landmark for a change in flow. Its brightness alone cannot tell you how many roots are present.
+
 ### Check flank lift separately from the direction map
 
 1. When isolating the torso, inspect temporary density weights from underneath. An uninterrupted red side can hide a hole between the legs. Recheck the generated patch after fixing the mask. Protect the existing shoulder convergence while bending the middle keys, then steer the tips separately.
@@ -195,6 +202,13 @@ Keep child count, clumping and view fixed. Compare a crowded front edge of the r
 2. Compare the same view with guides alone and **Interpolated** children. For a deliberately strong grouping test, try **Parting** and **Clump** at 1 with **Virtual Parents** at zero. Compare at fixed viewport count. Toggle **Cavity** to read the ridges. Turn it off to inspect a dark ear bowl before deciding that roots are absent.
 3. At a suspicious gap, compare roots with the supported **Density** region. Distinguish a clump exposing skin, missing parents inside the mask and stray roots outside it. Repair genuine holes individually. For an overfilled patch bracket the cleanup distance on the same original selection, between visibly crowded spacing and loss of a useful turn. Check the adjacent patch for unintended thinning.
 4. Restore the material, shading and original child settings. Compare both profiles and the underside again. An exaggerated viewport can expose a directional mistake. Final coverage and expression clearance still need a normal preview and a deformation check.
+
+### Separate lighting, taper and regional coverage
+
+- **Lighting.** If Rendered view turns black, check the scene lighting and active World before touching the groom. In a matched study, verify the original environment and color management. In a separate diagnostic copy, compare pale fibers over the existing surface and a darker backing. Verify the selected material belongs to the skin. A contrast change can expose a gap that was already present.
+- **Relief.** For a mapped World, trace **Texture Coordinate → Mapping → Environment Texture → Background → World Output**. Hold the camera and exposure fixed. Turn Mapping Z and let the rendered viewport settle at each angle. A bright source that enters the background changes edge contrast too. Choose a view that shows the shadows between locks, then freeze the lighting for guide comparisons. The angle is specific to that map and scene.
+- **Taper.** With children and root width fixed, compare the existing **Hair Shape → Tip** with a zero tip diameter. Record **Close Tip** separately. If the fringe gets finer but a hollow remains, examine root spacing and the reach of neighboring guides at that hollow. Do not infer the number of guides from the apparent width of the ends.
+- **Coverage.** Trace the active mesh group to the system's **Vertex Groups → Density**. In a working copy, record the child mode and counts. Show the parent paths over Weight Paint with **Children → None**. Draw a small patch at a lower target weight, feather its boundary with Blur and inspect the underside. Restore the original child mode and amounts before evaluating the patch. Undo if an unwanted stripe or exposed seam appears. Check the clumping image separately if coverage is right but the locks still lack definition.
 
 ### Read an edited guide without losing its context
 

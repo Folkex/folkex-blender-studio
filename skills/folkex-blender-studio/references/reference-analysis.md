@@ -50,6 +50,18 @@ Use short, staggered arrows from apparent root toward tip. Leave enough photogra
 - On a busy throat, mark the broad fan first. Compare both sides of the chest for different turns near the forelegs. In an overhead view, follow the spread behind the ears as it weakens along the curved back. Match local irregularity to the lead coat at full figure size.
 - In profile, separate the brow sweep, the downward turn near the inner eye, the arc under the outer lid and the lower cheek. Follow the short coat between whiskers from nose to bridge. Where two directions meet, look for a gradual turn before drawing a hard division.
 
+## Check the junctions around an expressive face
+
+A fan around each eye can still produce a gathering between the eyes. To diagnose a painted-on brow, inspect three small regions with the overlay hidden, then compare the marked routes.
+
+| Region | What to trace | Likely misreading |
+| --- | --- | --- |
+| Inner eye to crown | Compare both inner corners at eye height. Step up the central forehead and look for a change from gathering to nearly upright hair and a gentle split. | Drawing one continuous part from nose to crown can erase the change just above the bridge. |
+| Outer corner | Trace the upper and lower arcs separately to where they meet beyond the lid. Look for a small fan above the inner corner with a steeper angle than the upper arc. | A pale brow patch can have its own direction. Its pigment alone cannot locate a ridge or a rig control. |
+| Nose to chin | Compare the axial direction near the nose and between the eyes in profile. Check lateral spread halfway up the bridge in front. Follow the short hairs below the lip around the mouth corner. | A lateral split and a fore-to-aft reversal can overlap. Confirm any proposed meeting under the chin from below. |
+
+Label noseward and earward on each crop. Screen right can mean opposite anatomical directions in two portraits. On the neck, compare the rearward sweep at the crest, the downward drape on the side and any forward turn below the jaw. Reconcile those with the throat fan in front and the spread behind the ears from above. Mark the point where a neighboring animal interrupts the evidence.
+
 ## Map recurring coat markings across animals
 
 Choose a primary side view for identity. Prefer even, diffuse light for judging color. A warmer photograph or one with strong rim light may still show how far a marking reaches down the thigh. Record the individual and season when known. If the clipboard image lacks a profile, record any assumed interpretation such as sRGB. Assigning one cannot establish the original colors.

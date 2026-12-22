@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a cross-view check for flow around the lids, brow, nasal bridge and neck, including how adjacent fans can gather at the midline.
+
 - Added checks for coat flow at parts, gatherings and whorls, asymmetric chest tufts, limb turns and short facial hair beneath whiskers.
 
 - Added separate checks for cheek width, throat and chest relief, and the direction of relative length changes across a coat.

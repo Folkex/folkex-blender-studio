@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a coat correction workflow for paint targets, visible backing, temporary particle settings, local mark size and tile revision checks.
+
 - Added checks for separate groom and paint UVs, tiled sources, lighting bias and a repeatable five-view coat review with Krita annotations.
 
 - Added a two-angle check for accidental neck bands and a way to isolate stale paint references from coat shading errors.

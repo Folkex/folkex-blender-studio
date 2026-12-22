@@ -40,6 +40,20 @@ For a transparent Cycles check, inspect the shadow catcher and alpha over light 
 
 In Krita, import the stills as separate layers at their output resolution. Isolate one view at a time, place a comparable reference underneath and mark problems on a new layer. Record rotations and flips. Use paired endpoints for extent, a line for contour and a separate mark for value. Save each marked comparison before clearing it. Recheck the same angle and a second revealing angle after each correction. An annotation identifies a question and cannot establish that the map has changed.
 
+### Correct the backing before adding density
+
+1. Check **Texture Slots** and the active image after each change of material or editor. A clumping mask and the color image may share perfectly valid UVs. Confirm a known colored landmark and protect the control maps before the first stroke.
+2. Look between correctly colored strands at the roots. If bright gaps repeat the uniform color of the bare emitter, test the backing in a copy with lighting and hair count unchanged. Where fur and surface should carry the same pigment on a legacy emitter, copy the named **UV Map** and tiled **Image Texture** together into the surface material. Keep their Vector connection and link Color to the surface **Base Color**. Keep the strand shader separate. Preserve intentional skin, pads and lip materials. If the silhouette still has holes, inspect guide coverage independently.
+3. For a slow legacy particle preview, record the monitor switches, **Display Amount** and **Render Amount** for each system. Isolate the relevant region with monitor switches or reduce displayed children temporarily. Restore the recorded values and neighboring systems, then check the join at render density. A low preview count can expose extra backing.
+
+### Give each correction a stopping point
+
+- Recheck related annotations before adding more paint. Widening a stripe in profile may already resolve the rear view. Extending the dark upper tail along its length should leave the lower fringe visible from below.
+- When a light patch has the right outline and the adjacent brown is too dark, lift that brown locally at low strength. Check again under hair before moving the boundary.
+- To split a broad pale mark, cut through selected parts with a fine stroke sampled from the ground. To enlarge a small group, add smaller marks around its edge. Leave space between them. For a darker tail, scatter dark accents through the existing variation.
+- Use symmetry for paired landmarks when required. Recheck the switch after breaking up the midline by hand. Judge the bridge width head-on and the temple edge at an angle. Keep visible lip gaps on the geometry checklist until an underside inspection explains them.
+- Before external detail work, verify a distinct revision path and each saved tile on disk. **Save As Image** with the original tile pattern can still target the existing set. Check which path the active image now reads.
+
 ## Separate the jobs of the layers
 
 For a felt-like treatment, use the base layer to describe the soft mass and the longer layer to draw direction. The base may support short curls and a relatively even silhouette. The outer layer needs readable root-to-tip arcs. A second copy with uniform length and direction adds bulk without character.

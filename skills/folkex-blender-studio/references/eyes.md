@@ -85,6 +85,12 @@ Compare the exposed inner eye, the fitted pair without the cover and the complet
 3. Separate the dark center, the main iris and the dark outer rim. For a warm eye, concentrate saturated flecks close to the center and leave a quieter, lighter band farther out. Vary a few edge peaks with random tip rotation per dab. Trim detached dark loops. Reveal a Soft Light texture through a black mask only where it reinforces the color. Leave the moving catchlight to the cover. Inspect the pale return around the iris in an extreme sideways glance.
 4. Preview channels of the paint individually when deriving relief. Choose the one that resolves useful marks. Remap it on a separate branch into Bump Height, lifting the dark end if the pupil boundary looks carved. Compare the matte inner eye with and without relief before adjusting the cover.
 
+### Enlarge a painted iris while preserving the pupil
+
+1. Recheck with brows, lids and fur visible. Match head scale and angle before comparing the width of the amber ring to the lid opening. Record the pupil diameter and center separately. If the disc only looks flat, try a restrained Soft Light pass over existing darker sectors before changing scale. Toggle it at viewing distance.
+2. Keep an untouched source. Hide an original-size upper copy and scale a lower copy proportionally around the pupil center in the paint file. Restore the upper copy with a transparency mask. Keep its original pupil and enough of the inner iris to cover the enlarged pupil underneath. Fade the mask into the larger ring. Inspect for a second dark rim, a halo and center drift.
+3. Reload with the same camera and compare both eyes at face size. If a lid edge is harsh, test the contact independently of the iris scale. A dark band painted on a turning globe travels with the gaze. Check an upturn, sideways glance and blink. If the band floats away from the lid, move the correction to the lid or a contact effect that follows it.
+
 ### When the covered iris looks muddy
 
 - **Soft everywhere.** Confirm the cover is back in view and assigned correctly. In a transmissive Principled setup restore full alpha before evaluating transmission. Check surface roughness with the cover bump muted in a diagnostic copy. High roughness can blur the view even at full transmission.

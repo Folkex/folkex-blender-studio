@@ -2,6 +2,10 @@
 
 ## Unreleased · Private preview
 
+- Added a whole-animal review of skin sheen, lip transitions, inner claws and warm coat accents.
+
+- Added an iris scaling check that preserves pupil size and tests painted lid contact during gaze changes.
+
 - Added a tongue projection repair workflow covering baked glare, local color and value, composite cloning and UDIM verification.
 
 - Added checks for exposed tooth color, hidden rows, stray gum paint and enamel that inherits gum relief.

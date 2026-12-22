@@ -258,6 +258,14 @@ Inspect the underside on a copy, preserving the recorded object transform. Inclu
 4. For a height study, duplicate the deposit over a uniform dark field and apply Height to Normal Map to the group. Preserve the editable group if caching a merged copy. A blue-channel adjustment for an Overlay composite leaves directional color in the other channels. Inspect the combined result and verify the normal convention before export.
 5. Separate a fixed bright fleck from a moving highlight. Compare the shader with relief disconnected. Inspect roughness and the view-dependent specular ramp separately. For procedural grain, preview the pattern on the actual UV islands. Correct spacing with scale before reducing bump strength. Trace the final Bump Normal input. An empty socket means the earlier tangent map does not enter through that node. Check the fitted paw in motion for repeated marks and sparkling tips when footage is available.
 
+### Review the full animal before widening a surface edit
+
+Compare the same pose, framing and lighting with the groom hidden and restored. Mark one suspect highlight on the flank, one on a wet margin and one on the inner foreleg. Distinguish a bright dewclaw in the color image from glare that moves with the light. Trace the tiny patch through the UV guide before darkening pigment.
+
+If the whole flank looks polished, try a masked increase on the body roughness layer. Exclude separate paw islands and check the attached ends of the legs. Inspect the lip after all filters are enabled. If a hard boundary appears, feather the new fill's mask around the wet strip and preserve its dark core. Reload and compare the original three locations.
+
+Judge coat color again with strands present. If pale flecks dominate a dark saddle, sample a warmer local tone from the flank when the reference supports it. Try a few soft marks in wider gaps on a separate layer, limiting scatter and varying value within the sampled hue. Check how the strands distribute those marks at face and full-body distances before repeating them.
+
 ### Confine a reflection correction to the right skin
 
 For a material with an authored Facing response, preview the angular signal, the painted weight and their product separately. White in the weight preserves the signal, gray attenuates it and black suppresses this branch. Confirm that the eyelid ring follows the skin through an orbit while the view response changes. Inspect inner ears, toe gaps and the nose as controls. Check each tile before enabling the combined result. Modern shader controls may differ from legacy Specular.

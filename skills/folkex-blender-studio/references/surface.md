@@ -166,6 +166,16 @@ Keep the clean image beside the annotated one. A label such as “gold” can de
 
 If a brush lags, compare a short stroke with and without X symmetry on a working copy. Undo the test and restore the intended state. If only one side received paint, explicitly inspect its partner before continuing. Save the image files and check the pattern at the closest intended pose before judging how it will read through hair.
 
+### Inspect a coat from the inside of a limb
+
+Keep front and side swatches in named palettes on the same paint target. Compare a shared patch under consistent lighting before transferring a chip between views. A flipped photograph reverses the screen position of the paw. Track the anatomical side separately.
+
+- **The far leg blocks the wrist.** In the default Blender 3.6 viewport, draw an Alt+B clipping region around one leg and orbit inside it. Treat clipping as a viewing aid. After a short stroke, clear the region with Alt+B. Check the opposite wrist, toe tops and rear edges even if X symmetry was active. Compare actual pixels for missed and stray marks. Log unequal coverage for repair before accepting the pair.
+- **The hock is hard to locate.** Flat lighting can still show viewport shadows. If raising Shadow obscures the leg, briefly use World Cavity and vary Ridge and Valley to locate the depression. Restore the prior shading to judge pigment. View the pale band face-on and in profile before changing its width.
+- **The center reads as a ruled line.** Check UV edges, padding and the image first. Close an unintended gap using adjacent tones. For a continuous but mechanically repeated marking, disable stroke symmetry and interleave sparse dark and warm accents. Use Smear for short directional pulls and Soften for local blur. Return to Draw and inspect at body scale.
+
+For a pale collar, trace a few tufts from their visible tips back toward their roots. If hair extends over the dark shoulder, a white root patch the full width of the photographed band can look too large. Check the actual groom from the side and above before approving the boundary. A bare mesh only supports a provisional decision.
+
 ## Trace a painted mark from mesh to file
 
 If Texture Paint opens on a magenta model, read the active material, paint slot, image and UV map. On a supplied asset, stop for any missing original. For a new mesh with an empty list, create a named Base Color image. Choose resolution for the area and camera. Use the dominant color as a fill for a base coat and a separate transparent target for a patch that will be composited later.

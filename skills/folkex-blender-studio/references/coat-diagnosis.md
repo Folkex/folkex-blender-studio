@@ -109,6 +109,19 @@ Isolate tail roots away from the rump. In profile compare the lay of the top wit
 
 Orbit around the shaft to check for bare strips before adding guides. Even the spacing around the circumference and inspect the attachment from below. Use **Tip** selection to read the lower envelope. Blend abrupt jumps between neighboring ends while preserving the terminal point. Check with children from behind and in profile.
 
+### Give long tail guides a second bend
+
+1. On a copy, select the tail by roots and inspect the rump from behind. Compare one underside guide in **Point** mode with the desired arc. A guide with two segments has only one interior control. For an S curve, try **Particle Context Menu → Rekey** on the isolated tail and request four keys. Count the resulting keys on a single path. Four keys give three segments and two interior controls. **Path Steps** changes display sampling and cannot add editable controls.
+2. For a brush with a stronger wave at the end, bend the two middle controls in opposing directions below the shaft. Ease the wave toward the attachment. Check reach only after the bends hold in profile and from above.
+3. If the generated brush has too many narrow locks at fixed child settings, inspect root spacing. When **Remove Doubles** has no visible effect and no adjustment panel, check the selection and the distance between roots. A threshold smaller than the nearest pair can leave the set unchanged. On a disposable copy, test a close pair in the patch to distinguish a distance issue from a selection issue. Discard that copy. Compare thresholds on the same starting selection. Reject one that strips the shaft or loses the terminal fan.
+4. After thinning, orbit around the very end and inspect from below. **Add → Keys** applies to new paths. It can still be set to three after rekeying the tail to four. Match it to the neighbors and verify one new path before filling the remaining gaps. Restore the production mask and inspect the tail against both hind legs.
+
+### Separate the elbow gathering from the chest hollow
+
+- Check the inside of the thigh and front of the lower leg for separate parts. If the inner thigh parts into front and rear banks, comb each away from its dividing line. Check for lift from a grazing angle before changing length. For flat inner rows, scope a light **Puff** stroke to one limb and recheck clearance to the opposite leg.
+- Isolate one foreleg by its roots, excluding the neighboring chest fringe. In a profile with a pointed elbow gathering, draw upper guides down and lower ones up. Set the sag in the longer rear hair with intermediate controls. Check that the front still parts and that the inner coat falls without filling the gap between legs.
+- If the chest shows a broad central hollow, inspect the mask under the jaw. A preview of the forelegs can cut off the upper fan. Include the throat and chest together, then compare the outward throat sweep with the converging inner chest rows. Bring the inner rows toward each other in small passes and let the outer banks fall. Stop when the hollow matches the reference and the elbow turns still read.
+
 ### Read the head and chest from the front
 
 - **Cheeks.** Compare the height of the widest point in two similar views using the eyes and nose as landmarks. Adjust width and lift separately. If the face grows too wide, trim both sides without moving the corner up or down. Look from below for a step behind the cheek. If the cheek matches, grow only the short neighboring bank to bridge the step.

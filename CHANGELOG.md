@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for tail key counts during thinning and refilling, and for distinct elbow and chest turns under a complete throat mask.
+
 - Added grazing checks for flank lift, separate corrections for the rib and belly curves, and a hind-leg inspection from the thigh whorl to the paw.
 
 - Added reversible throat isolation, separate ear rim and tuft checks, and a way to distinguish crowded neck clumps from sparse support around a turn.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for shared coat images across duplicated particle systems and for belly fringe direction, grouping and reach at the inner leg.
+
 - Add a controlled World lighting check and separate tip taper, density weights and clumping in a rendered coat diagnosis.
 
 - Distinguish the shoulder gathering from the curved locks feeding it and check projection at the foreleg.

@@ -223,6 +223,20 @@ Use this on an editable copy of a legacy particle groom. Keep the full groom and
 3. **Separate the settings as well.** Duplicate the particle system. Immediately check **Adjust Last Operation** (F9 in the default keymap) → **Duplicate Settings**. Match the system name to the new group and assign it in **Vertex Groups → Density**. Verify the settings data-block, group and system individually, even after sorting by name. As a reversible test change one viewport child count and inspect the source value. If both changed, restore the value and resolve the shared settings before styling. Independent settings can still point to the same painted group.
 4. **Check one region at a time.** Compare the mask with generated hair. If thick locks obscure the transition, record the settings, reduce grouping and inspect fewer children at the same zoom. Check **Tip** when only the ends look blunt and **Diameter Scale** when whole shafts look heavy. Restore diagnostic changes, including any changes to render amounts, before comparing regions.
 
+### Check what a copied coat still shares
+
+A revised torso system can carry a better starting bend for a new belly pass. Keep the previous belly intact on a saved copy. After duplicating the revised system with independent settings, reassign the existing belly **Density** group. Inspect the inherited guides in the new region before editing them.
+
+- Trace each system from its **Clump** and roughness slots to the texture, image, UV map and actual painted pixels. Two independent settings blocks can still read the same image. Even disjoint masks on the skin may use overlapping UVs.
+- On a disposable copy, try a small reversible dab away from the transition and inspect both layers separately. If the torso changes too, check for shared pixels, mirrored UVs and unexpected influence flags. Undo the dab. Share the image only where both systems should read the same values or the painted areas stay separate. For independent edits, copy the verified texture and image to unique destinations and retarget the paint canvas. Check the torso again after saving and reopening.
+
+### Separate a hanging fringe from the inner leg
+
+1. **Read three directions.** Look up between the legs. Trace each inner border and the central strip separately. Where the reference shows a split, turn the side guides inward while continuing the middle strip back along the belly. Check the generated split from below. If distinct guides blend into one sweep, compare **Parting** on interpolated children with counts fixed.
+2. **Test the arc.** In profile, isolate a narrow fringe and check the selection from underneath. For a downward shaft and a forward hook, move just the ends. If the whole path swings with them, inspect the keys supporting the bend. After correcting the arc, use **Length** on short sections that still fall inside the intended outline.
+3. **Check the width of a lock.** Where the number of locks looks right but each bundle spreads too widely near the skin, compare **Use Clump Curve** with the previous profile at fixed strand diameter. Watch the generated coat from roots to tips. If roughness hides the change, record **Random**, briefly reduce it to zero and restore it before judging the adjustment.
+4. **Break up a repeated edge.** Stagger a few tip heights. If equally wide scallops still repeat, comb neighboring ends into groups of different widths, leaving some open intervals. Compare at body scale with both legs visible. Reject any change that erases the main arc or exposes a continuous seam. The viewport establishes the direction and outline. Check the production render and a bent leg separately.
+
 ### Find a ridge or gap at a shared boundary
 
 For a belly initially included in the torso, check the new belly system alone. Follow its narrow ends between both pairs of legs. Mark the accepted edge on the skin. Switch back to the **regional torso group**, keeping the angle fixed. Withdraw the transferred area there while preserving the master density group. Check the jaw against the ruff and the ruff against the shoulder the same way.

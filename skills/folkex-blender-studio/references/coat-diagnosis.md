@@ -124,6 +124,25 @@ Use a side view of the complete leg and a second view grazing its surface. At th
 3. **Check lift and bend separately.** On a low, overlong patch, trim reach first. Inspect **Puff** from the grazing view, then restore the sweep below the whorl by bending interior keys. Inspect tips for crossings. When adding one guide across a gap, verify **Keys** in the Add brush. A three-key path has one interior point even if the brush shows a larger **Steps** value.
 4. **Read the result with children.** If the divide vanishes during interpolation, compare **Parting** at fixed guide positions before combing again. If the divide is clear but locks pinch too tightly, ease the local clump influence. If small groups disappear in a fuzzy patch, check roughness there first. Verify the bend of the longer rear tips against the photo after varying their reach. An irregular edge can still curl the wrong way.
 
+### Thin a crowded patch while protecting the turn
+
+1. On a copy, isolate the working side and the target strip. In a whorl, shorten central paths until they can turn tightly, then ease the change in length into the next row. Keep the outer fringe separate. A part that vanishes below the turn can have a few crossing guides at its end. Redirect those first.
+2. With only the intended patch visible, **Select Roots**. Deselect individual crowded roots. **Select Linked** now marks the full paths to keep. Invert once. Check in solid view and through depth that only the surplus paths are selected end to end. If unrelated rows light up, cancel and isolate again. Use **Delete → Particle** only after this check.
+3. Restore children. Spread a close pair toward an overlarge opening before adding roots. For a true gap, inspect a neighboring path and match **Add → Keys** to its bend when using **Interpolate**. Check a new addition from the side. The Add setting can still be configured for a long wavy fringe when the next patch has short, simple curves.
+4. Check the elbow and underarm separately after restoring the leg. Stronger grouping can reveal a hook on the torso while the adjacent leg paths remain straight. Ease the first bend and introduce a little curve in the second. Reject a change that flattens the fold.
+
+### Test the two sides of a joint with children on
+
+- Trace the falloff in Weight Paint with **Annotate**. The mark helps locate the transition in Texture Paint. It does not confine the brush. Check the image slot and the effect of an actual test stroke, including any modifier key that switches paint colors.
+- Inspect the knee alone, then with the thigh visible. If locks cross the line but the surface suddenly turns smooth, hold the clump map fixed. Restore a little variation along the quiet edge of the roughness map. Save the image and compare both layers again. Keep any stronger grouping near the hock local if the reference also shows a smoother paw.
+- If pale flecks persist and the variation map is already weak, inspect the evaluated skin, modifier order and guide clearance at the bend. Compare viewport and render subdivision settings. A smoother still with subdivision enabled does not prove that hair clears the moving joint.
+
+### Test a crowded tail with a hollow outline
+
+Record the child settings first. Temporarily zero **Roughness → Random** to see whether the straight ends persist. Other influences can still be active. Restore the recorded value. If the guide outline dips, grow the recessed ends while retaining their fall. If the outline now holds but small locks still crowd the tip, thin the affected row and recheck the fan end-on.
+
+Compare **Viewport Display → Strand Steps** with **Render → Path → Steps** before judging fine variation. A change to **Roughness → Random → Threshold** can alter how widely the disturbance appears. Keep the separate **Children → Threshold** fixed for that test. Inspect the tip and the inner shaft separately at camera distance. The tip can need stronger grouping while the inner shaft needs less. Recheck the attachment with the rump visible.
+
 ### Check a hind leg from the whorl to the paw
 
 - Compare the width of the spiral with the thigh at the same height. If the center is in place but the swirl dominates the leg, limit how far the turning rows spread. Compare the lower return to the falling hair behind it. Preserve the separate direction of the outer fringe.

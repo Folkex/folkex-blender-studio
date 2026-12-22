@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a root selection check for thinning, a test for roughness breaks at the knee and a way to separate tail reach from crowded locks.
+
 - Added a fold check that separates lost tip fall after lifting from uneven flow across the belly and excessive child clumping.
 
 - Distinguish elbow coverage from tip reach and test rib-cage lift separately from side-view direction.

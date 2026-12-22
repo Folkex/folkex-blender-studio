@@ -132,6 +132,27 @@ Match the nostril width and viewing angle to the reference. Preview Voronoi **Di
 
 If rings replace the cells, trace Vector upstream. Connecting Noise **Fac** directly replaces the coordinates with a scalar repeated across the axes. Increasing noise frequency can tighten those contours while leaving the original problem intact. Reconnect the verified UV source for comparison. When testing a small coordinate offset, require zero influence to reproduce the original cell field before evaluating irregularity.
 
+### Tell a wet nose from a spotted nose
+
+Recheck the Mix sockets after rewiring. With UVs in A, Factor zero restores the unmodified pattern. Swapping A and B reverses that test. Freeze the cell count while adjusting how frequently the edges wander (noise scale), then how far they wander (mix amount). A blend towards scalar noise also contracts the UV contribution. Recount the cells before accepting it.
+
+| Symptom | Isolate one control | Check |
+| --- | --- | --- |
+| Every cell looks pointed | Inspect the ramp feeding Bump Height. Move the white stop inward to widen the plateaus, then tune Strength separately. | Narrow gradients can remain sharp. Bump responds to height changes. A constant gray field of any value adds no grain. |
+| The cheeks shine like the nose | Temporarily display the Layer Weight Facing branch and orbit. Check the same tip and cheek at two angles. | A patch that moves with the view needs an independent anatomical mask to confine it. Keep the angular response live. A single image captures only one view. |
+| Flecks fill the grooves | Multiply a fine spot mask by a broader patch mask. Screen the sparse flecks onto the pigment, then Multiply the intended crease tint over the result. | Compare one fleck crossing a groove with both operation orders. White leaves pigment unchanged under Multiply. Screen applied last can lift even a black groove. |
+| The glint disappears at high roughness | Compare a separate roughness ramp at fixed lighting, exposure and normal strength. Read both the stop position and its output gray. | A wider, dimmer reflection can still be present. Noise Roughness changes the noise pattern and has a different role from shader Roughness. |
+
+### Replace the trial grain with sculpt detail
+
+1. Verify matching base topology and corner order before copying UVs. On copies, select the recipient first and make the unwrapped source active last. Isolate the recipient after Copy UV Maps. Check the tile numbers, bridge, both rims and detached nostril interiors. A plausible outline alone cannot confirm correspondence.
+2. Save separate named targets for the multires normal, displacement and unlit color passes. Confirm the selected image node, tiles, margins and clear behavior before each bake. Trace the color branch upstream of temporary crease darkening and any view effects. Route that pigment through emission for an Emit bake. Restore the material and disable the prototype bump when testing the sculpt normal alone.
+3. In Krita, keep the original data intact. On a displacement copy, use Levels to leave the broad surface white and only selected furrows dark. Strengthen weak lines on a local Soft Light layer. Multiply the grouped result into pigment under a mask that excludes the bridge. Check the detached islands against their matching rims.
+4. For an optional accent, inspect wavelet bands on a duplicate normal image at actual size. Hide the residual and other bands while choosing one. A bright outline following the UV cut is a warning. Mask the band away from the boundary while preserving the underlying color and padding. Check for colored fringes or a fixed light direction. A detail band is an artistic cue and cannot measure physical roughness.
+5. Read numeric maps as data. Verify both the UV feeding the tiled image and the UV named by the tangent Normal Map node against the bake. Compare image and procedural roughness on the same pose, light and exposure, switching only that input. Sample across a groove to check polarity and range after import. Repeat under a second light and at delivery size. A matching gray swatch in two displays cannot prove that the shader received the same value.
+
+When borrowing coat color to darken a lid, keep the borrowed base on a separate layer. Hide it after painting the broken rim. Check the mask for a pale halo, then inspect the lid through a blink before accepting the transition.
+
 ## Keep openings clear while sculpting skin
 
 After transferring relief into Multires, compare the outer wing, inner nostril and rim in the same low view. For unwanted relief inside the opening, try a small Multires Displacement Eraser stroke on a copy. Check the underlying form immediately. The brush can also erase earlier sculpted folds. Reserve Smooth for blending a transition where averaging neighboring points is acceptable.

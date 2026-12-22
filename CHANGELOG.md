@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a wet-nose diagnostic and a sculpt-to-texture checklist covering view dependence, pigment order, UV correspondence, tangent normals and detail bands at seams.
+
 - Added a nose material check for contour bands when scalar noise replaces the UV coordinates of a Voronoi texture.
 
 - Documented separate skin bakes, checks for fixed lighting and closed-mouth shadows, and how to diagnose excessive red scattering and cross-tile stipple changes.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add tail grooming checks for selective thinning, grouped parent arcs, stray fibers and a visible side part.
+
 - Add leg coat checks for downstream smoothing, two-sided part repair, joint contours and toe separation.
 
 - Add cross-limb checks for shared strand width and child counts, separate taper from endpoint spread, and verify hind pastern masks against the guides at the bend.

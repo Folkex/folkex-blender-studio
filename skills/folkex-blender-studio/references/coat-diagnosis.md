@@ -275,6 +275,17 @@ If a gap persists, compare parent roots with children hidden and orbit around th
 - Establish the short covering first. Follow any inner part in two directions. Where the reference has a short tip, fill sparse rim sections locally. Growing the whole edge can obscure the point while leaving the original gap at the roots.
 - Select a narrow inner bank by its roots. Comb before growing. If the reference shows a long lower tuft, grade the longest paths toward the attachment. Inspect the bow in profile and the remaining opening from the front. For straight spikes, bend the middle controls and recheck the generated ear. Comb the back separately and compare both ears with the full coat visible.
 
+### Diagnose a broken stripe along an ear part
+
+Use a saved copy of the legacy groom. Match a front view of the entire ear and a grazing view along the rim. Keep the opening, apex and base in frame for the first comparison.
+
+1. **Check both systems.** If the ear was split from a head system on the same mesh, inspect the two density groups alone and together on both ears. Follow the attachment around the back. Two active rows can form a ridge and two weak rows can expose a stripe. Check the settings user count before tuning one region independently.
+2. **Locate the first crossing.** In wireframe trace a single guide from its root. Return to solid and look across the fold. Compare the cage and the evaluated surface at the same angle, then restore the original stack. A gap seen only after subdivision calls for a clearance check. For a buried midsection, lift that path with Comb. For a short path that cannot follow the fold, test a smaller Deflect Emitter distance and check for penetration. If the root itself appears displaced, treat **Disconnect Hair → Connect Hair** as a system-wide experiment on the copy. Compare both faces and discard the trial if any roots change sides.
+3. **Read the split by roots.** Mark its angle and the point where it softens in the reference. Isolate the region, use **Select Roots** and refine one side before expanding to linked guides. Inspect the reverse wall before combing. Invert only within the isolated set to sweep the other side. If an interpolated addition leans across the split, undo and place one parent closer to its intended neighbors. Refresh the root selection to include new paths.
+4. **Check the generated banks.** A flat crest can appear thin from the front even when roots are tightly spaced. Check height in profile and lift a small area before adding more. Once raised, a previously buried row can make the ear too full. Compare child display and render amounts before thinning. Evaluate lock spacing separately from grouping strength. Verify the active image and its influence before painting. Preserve a softer rim where the reference shows loose fibers beside tightly grouped inner tufts.
+
+Restore all hidden guides and inspect both ears with the head coat. Stop when the turn reads continuously from both views and the opening remains legible. A still preview cannot verify clearance through an ear flick.
+
 ### Distinguish crowded clumps from a poorly supported turn
 
 Keep child count, clumping and view fixed. Compare a crowded front edge of the ruff to the next change of direction. Where parents drive the visible clumps, tightly spaced roots can produce too many narrow locks even if the nearby bend needs **more** support.

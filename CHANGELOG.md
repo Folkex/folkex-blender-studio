@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a cheek transfer check for three neighboring masks, inherited texture slots, new modifier placement and the shape of lit partings.
+
 - Document opposite root selections at the ear, exact width restoration and local tests for narrow or wide partings at the shoulder.
 
 - Add a multi-view decision table for chest part offsets, ear flow, thigh whorls and tail spacing, including cases where the groom should stay unchanged.

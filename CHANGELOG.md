@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add cross-limb checks for shared strand width and child counts, separate taper from endpoint spread, and verify hind pastern masks against the guides at the bend.
+
 - Add a foreleg coat diagnostic for dewclaw masking, guide spacing in toe clefts, local clump strength and root coverage after adding clump noise.
 
 - Added checks for the cheek crest, a fading eye hollow and selective whisker-pad grouping after regional paint changes.

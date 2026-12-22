@@ -233,6 +233,21 @@ For dirt, map the likely contact first. Compare toe tips, skin beside the claws,
 
 Orbit below the paw, then bring both feet into view. Check the partner even when the first paw looks finished. A separate claw mesh can stay untouched through the entire body paint pass. For a pet that can be washed, keep wear in a separate editable mask. Compare the clean and dirty versions in the same pose. If disabling dirt also erases the animal’s markings, separate the two before delivery. Verify that the target application can switch the layer or material. A painted base map alone cannot demonstrate that behavior.
 
+### When the sole looks as wet as the nose
+
+Inspect the underside on a copy, preserving the recorded object transform. Include a central pad, one small toe, the web between them and a second foot. Reused pigment can work well on both nose and sole. Calibrate the pad response independently.
+
+1. **Locate the contact skin.** Select the intended faces from below. Linked selection with a seam delimiter only works where the seam actually encloses the intended region. Check raised pads and the tops of toes separately. In Vertex Paint use a dedicated black Face Corner color attribute, enable face selection masking and fill the selected faces white. Disable the selection overlay to inspect the stored values. A white patch climbing a leg warrants a selection check.
+2. **Trace the mask.** Read the named attribute through emission into a separate tiled image. Check the receiving tile at full size. Trace isolated white pixels back to faces before removing them. In Krita convert a copy to a transparency mask under the pigment. Soften the edge locally. Use independent copies for detail bands and wear so their coverage can differ. Inspect the opposite side of the cut for a duplicate ridge.
+3. **Test three roughness inputs.** Hold the light, view and normal still. Compare a constant selected against the reference, the raw data texture, and that texture through the existing ramp. If the first two look dry and the third looks glassy, trace whether a nose correction reaches every tile. Confine the adjustment to the nose and recheck both regions. If glints broaden but grains still look oversized, isolate the normal path next.
+4. **Check relief separately.** Test lower normal strength on just the pads. If editing a copy of a tangent map, a flat normal points along positive Z, usually encoded as (0.5, 0.5, 1) in data space. Verify the convention, decode and normalize before judging any blend. A purple swatch picked by eye or an RGB Overlay operation can change direction. A tile-wide edit can also flatten the flank. Recheck it under raking light before accepting the change.
+
+### Confine a reflection correction to the right skin
+
+For a material with an authored Facing response, preview the angular signal, the painted weight and their product separately. White in the weight preserves the signal, gray attenuates it and black suppresses this branch. Confirm that the eyelid ring follows the skin through an orbit while the view response changes. Inspect inner ears, toe gaps and the nose as controls. Check each tile before enabling the combined result. Modern shader controls may differ from legacy Specular.
+
+A line that persists in the roughness preview deserves a separate test. Sample corresponding points on the actual head and nose islands. Use the adjacent head value in a fill on the nose tile and mask it to the outer margin. Preserve the center, holes and detached interior islands when growing the selection. Check the profile under a moving light after reload. If the line remains, isolate normals and padding before widening the paint transition.
+
 ### Map a facial marking without locking in an expression
 
 1. Match a front and a profile view. Turn on a faint wire overlay if the muzzle opening is hard to locate. Mark the highest point of the pale cheek in profile. Outline it toward the muzzle, fill inward and orbit under the jaw. Check the corners of the mouth and the underside of each nostril before calling a tan sliver a paint gap.

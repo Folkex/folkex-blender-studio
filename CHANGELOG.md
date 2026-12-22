@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added paw contact mask checks, a three-input roughness comparison, regional normal controls and a procedure for tracing eyelid glints and muzzle seams.
+
 - Added a wet-nose diagnostic and a sculpt-to-texture checklist covering view dependence, pigment order, UV correspondence, tangent normals and detail bands at seams.
 
 - Added a nose material check for contour bands when scalar noise replaces the UV coordinates of a Voronoi texture.

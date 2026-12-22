@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a method for locating independent groom controls and separating strand color, patch mixtures and the effects of lighting.
+
 - Added a cross-view check for flow around the lids, brow, nasal bridge and neck, including how adjacent fans can gather at the midline.
 
 - Added checks for coat flow at parts, gatherings and whorls, asymmetric chest tufts, limb turns and short facial hair beneath whiskers.

@@ -62,6 +62,24 @@ A fan around each eye can still produce a gathering between the eyes. To diagnos
 
 Label noseward and earward on each crop. Screen right can mean opposite anatomical directions in two portraits. On the neck, compare the rearward sweep at the crest, the downward drape on the side and any forward turn below the jaw. Reconcile those with the throat fan in front and the spread behind the ears from above. Mark the point where a neighboring animal interrupts the evidence.
 
+## Decide where a groom needs independent control
+
+Inspect a few tufts at the same scale. Compare the width each occupies near its base with how far its tips close together. A wide lock can end in an open brush or a sharp point. For hairs that break away, record how often they occur and how far they deviate. Zoom out to see if they change the outline or only the texture within it.
+
+1. Group areas by the adjustment they need. Two short lower legs might share a styling treatment while following different local paths. A smooth head and a smooth flank may need independent coverage. Check the paws and the ear margins separately before extending a region over them.
+2. For each property mark three stations along the body and three across it. Label both ends of each comparison and mark any interior peak. A thigh can have its strongest irregularity halfway down. Use separate overlays for strand direction, length, clump width, gathering and disorder.
+3. Inspect the main locks and the hairs between them. Along one tract the locks may loosen as disorder increases. Down the front of a ruff the most gathered locks can also have the most prominent stray hairs. Check each population before inverting one mask to obtain another.
+
+## Diagnose a change of coat color at three scales
+
+| Question | Evidence to record |
+| --- | --- |
+| Where does it occur on the body? | Outline its extent and one nearby place where it stops. Dark accents might cover the middle and rear of the ruff while leaving a warm area behind the ear. |
+| Which colors coexist within a patch? | Draw adjacent strokes in order of apparent abundance. Label the dominant tone and the sparse accents. Equal stroke widths carry no percentage information. |
+| Does one fiber change along its length? | Follow an isolated strand. On a separate key, label root and tip on a single stroke and show the transition. A dark tail end could also result from a patch of entirely dark hairs. Leave the strand profile unresolved if the roots are hidden. |
+
+Compare the brightness and sharpness of a reflection independently. Use a backlit edge to assess how far the glow reaches into the coat. A few bright exposed tips can frame an otherwise opaque mass. Cross-check another light angle and record the source, exposure uncertainty and confidence for each ranking. Keep fiber disorder and the apparent roughness of a highlight in separately named fields. These are visual estimates under a particular light.
+
 ## Map recurring coat markings across animals
 
 Choose a primary side view for identity. Prefer even, diffuse light for judging color. A warmer photograph or one with strong rim light may still show how far a marking reaches down the thigh. Record the individual and season when known. If the clipboard image lacks a profile, record any assumed interpretation such as sRGB. Assigning one cannot establish the original colors.

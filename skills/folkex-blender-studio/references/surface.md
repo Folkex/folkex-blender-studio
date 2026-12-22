@@ -285,6 +285,10 @@ Copy and paste a selection onto its own layer. Hide the original briefly to veri
 
 Zoom out and inspect layer bounds before delivery. A layer can extend outside the canvas. Accepting an image crop at the existing canvas size may still discard those pixels. **Image → Trim to Image Size** can affect several layers at once. Preserve off-canvas source material in the master, check the scope on a copy and compare layer bounds afterward. A smaller document estimate does not establish a speed improvement.
 
+### Fit a side photograph when the poses differ
+
+Check the transparent target against the actual UDIM list. Three occupied tiles including the first need three matching images in total. Inspect the stencil over the wire. Align shoulder blade and elbow for the front torso, then refit the hip separately. A raised muzzle can foreshorten the neck. Match its central band first, then refit the upper and lower patches independently. Register the paw, thigh and lower leg separately when the joints diverge. Rotate the stencil for the tail. Between passes hide the overlay and inspect the overlap from a second angle.
+
 ### Register tiled artwork and its wire guides
 
 - For equal-size tiles with matching profiles, open the first in Krita and use **Insert Many Layers** for the others. Save a layered master. Name one group per tile with its number and anatomical region. Keep the guide above a protected base and named corrections. Isolate each group and check orientation against at least two landmarks.

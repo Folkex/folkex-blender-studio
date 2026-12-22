@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added anatomical alignment checks for projecting a side photograph across different poses.
+
 - Added Krita checks for tiled guide alignment, mouth coverage, mirrored patch and mask repair, speckle distribution and directional grain.
 
 - Added a coat correction workflow for paint targets, visible backing, temporary particle settings, local mark size and tile revision checks.

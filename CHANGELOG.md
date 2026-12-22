@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for exposed tooth color, hidden rows, stray gum paint and enamel that inherits gum relief.
+
 - Added a gum shading check that separates socket pigment, cell distortion, fine grain and angle-dependent highlights.
 
 - Added a lip reflection diagnostic for double-filtered roughness repairs, paint landing on hidden surfaces and locally weighted bump over a tangent normal.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish gray reflections from pale pigment on dark fur. Add checks for shared selectors, regional noise attenuation and independent neck value changes.
+
 - Diagnose dark belly fur by testing regional root pigment and shadow response independently of growth weights.
 
 - Add tests for shifted eye textures and clump masks after UV transfer. Distinguish exposed skin from hair shadows and verify root depth, fleck coverage and saturation separately.

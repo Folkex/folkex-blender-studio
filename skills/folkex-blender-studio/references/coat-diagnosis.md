@@ -669,6 +669,24 @@ Locate the abdominal system in isolation and inspect its actual Density group in
 2. Restore the complete shader. If the belly still reads as a dark hollow, test shadow response separately. Mix two weights using the same regional mask and multiply the result by **Is Shadow Ray**. This is equivalent to mixing the two weighted shadow signals. Keep the rest of the body fixed. Back off if the belly becomes a flat bright patch.
 3. Compare the untreated flank and the corrected underside at the same exposure. If the same channel drives both controls, repainting it changes both. Use distinct masks when a second region needs only one correction.
 
+### Keep dark markings legible under a sheen
+
+Check a broad dark back and a narrow dark stripe at the same exposure. Compare the source pigment, the processed color and the full material. A dark texture can look gray under a strong reflection. Deepening the paint again can leave the stripe featureless when the light moves.
+
+1. **Find the affected fibers.** Preview a rising Color Ramp on the original paint. Isolate the low values while retaining the lighter strands that interrupt the marking. Temporarily give the low side of a color Mix a conspicuous color. Look for other dark areas it catches, including the collar. If a thigh root override from the previous check crosses into the back, trim it against the visible marking and check under the tail.
+2. **Check pigment first.** For an overly pale color preview, try a darker version in A and the prior result in B. On a straight RGB curve, keeping black fixed and lowering the white endpoint scales the range. A bend in the middle changes relative contrast. Compare the affected streaks and a light control patch. Restore the complete material before judging the curve.
+3. **Test reflection separately.** For a legacy shader mixing Diffuse first and Principled Hair second, temporarily test factors zero and one. Drive a second ramp from the selector and feed its output into Mix Shader. Change the stop **colors** to keep a little sheen at the dark end and limit it at the light end. Moving stop **positions** changes which values reach those limits. The shader weights do not predict pixel brightness.
+4. **Protect the stripe.** If only the narrow stripe loses detail, use its own anatomical mask to blend the selector toward an intermediate value there. Trace both outgoing paths. An edit before a fork can change pigment and sheen together. For a sheen-only test, place the override on the branch feeding the shader weight. Compare the unmodified back, the stripe and their boundary under a second light direction.
+
+### Quiet the flecks without flattening the paint
+
+When isolated hairs read like speckles on the muzzle, paws or chest, preview the first variation ramp. Check that its bright marks line up with the problem hairs. If the marks stay visible with that layer bypassed, follow the next variation layer or inspect pigment on the emitter.
+
+- Give variation its own color attribute. Inspect each channel on the strands. Include the lower jaw from below, both sides of the paws, the front of the chest and the long fringe behind the thigh. A traced outline on the skin is only a guide. The tips can extend well past it.
+- Feed the variation signal into **A** of a color Mix set to **Multiply**, a neutral gray gain into **B** and the region into **Factor**. Send the result to the original pigment choice. At full coverage, black suppresses the signal, white preserves it and gray scales the existing pattern. A plain Mix with a constant replaces the pattern inside the mask. Multiplying the finished coat would darken the paint itself.
+- Where regions need the same gain, add their channels and clamp the factor. Check soft overlaps where two partial weights can reach full strength. Where gains differ, keep the controls separate. Bypass the last addition and verify which wire passes through before trusting the comparison.
+- If the speckles are controlled but a pale neck patch is still too bright, mix the same processed pigment with a lower-Value copy using a dedicated mask. Verify the tips against a temporary test color. Restore the real inputs, all hair systems and the active output. Compare a fresh render with the saved baseline at the same scale. A previous Render Result cannot show an edit made afterward.
+
 ## Separate the jobs of the layers
 
 For a felt-like treatment, use the base layer to describe the soft mass and the longer layer to draw direction. The base may support short curls and a relatively even silhouette. The outer layer needs readable root-to-tip arcs. A second copy with uniform length and direction adds bulk without character.

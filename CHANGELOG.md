@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for separate groom and paint UVs, tiled sources, lighting bias and a repeatable five-view coat review with Krita annotations.
+
 - Added a two-angle check for accidental neck bands and a way to isolate stale paint references from coat shading errors.
 
 - Added guidance for separating ear fur from exposed skin, balancing paired tip markings and investigating persistent muzzle artifacts.

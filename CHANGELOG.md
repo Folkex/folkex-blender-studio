@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated initial guide mirroring from mirrored edits and added first-pass checks for facial length, lift and coverage.
+
 - Added legacy particle checks for mirror failures, subdivision order, guide recovery after scaling and regional parent density around exposed skin.
 
 - Added a method for locating independent groom controls and separating strand color, patch mixtures and the effects of lighting.

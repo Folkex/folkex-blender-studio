@@ -310,6 +310,18 @@ Confirm that corresponding UV islands have mirrored positions and orientation. C
 
 If color exists on both sides but only one side shows detail, inspect the **transparency mask** alone. On a backed-up copy, reflect a duplicate of the one-sided mask across the tile. Convert both to grayscale paint layers and use **Addition** on the upper copy. Check for overbright overlap where both halves contain gray. Merge only these copies, convert the result back to a transparency mask and attach it to the speckle paint. Confirm the parent and layer icons, then break repeated pairs at the center with mirroring off.
 
+### Trace a painted seam back to the selected faces
+
+Orbit the assembled pet under steady light before editing the tile. Match the camera again after reloading each affected image.
+
+| Symptom | Test | Repair on a copy |
+| --- | --- | --- |
+| A sharp edge behind the ears separates two similar colors | Toggle the fine flecks on the head and body independently. Check both flanks. | Fade the denser pattern locally. Lower its overall opacity only if the rest of the markings also disappear under it. |
+| A pale shelf appears under the nose from below | Reveal a little of the masked projection. Check whether the restored hairs stretch sideways. | Restore coverage first, then clone short nearby grain across the stretched part. Turn mirroring off if the two UV outlines differ. |
+| A white crescent sits on a paw pad | Isolate the torso photo over transparency and look for spill onto the detached pad. | Exclude the spill on the photo mask. Inspect the exposed pad again in the skin pass, including a lifted paw. |
+
+If a mirrored paw misses the toe outlines, pin the transform pivot near the aligned ankle. Adjust the copy in angle and scale against the wire. Check individual toes with symmetry off. If a notch survives a pad repair, select the offending face strip in Edit Mode and find it in the UV Editor on the material's actual map. The strip can occupy a tiny spur of the leg island. Extend the appropriate pigment through that boundary, hide the guide, export and inspect all four feet at ground level.
+
 ### Keep pigment, coverage and fiber direction independent
 
 | Symptom | Adjustment | Check |

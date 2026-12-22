@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for the cheek crest, a fading eye hollow and selective whisker-pad grouping after regional paint changes.
+
 - Separated guide spacing, regional clumping, crown texture and short-hair roughness, with lighting and taper checks before increasing child counts.
 
 - Added checks for short muzzle coverage, the two Random controls, lip relief and cheek density across a change in hair length.

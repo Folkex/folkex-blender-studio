@@ -381,6 +381,24 @@ A revised torso system can carry a better starting bend for a new belly pass. Ke
 3. **Check the width of a lock.** Where the number of locks looks right but each bundle spreads too widely near the skin, compare **Use Clump Curve** with the previous profile at fixed strand diameter. Watch the generated coat from roots to tips. If roughness hides the change, record **Random**, briefly reduce it to zero and restore it before judging the adjustment.
 4. **Break up a repeated edge.** Stagger a few tip heights. If equally wide scallops still repeat, comb neighboring ends into groups of different widths, leaving some open intervals. Compare at body scale with both legs visible. Reject any change that erases the main arc or exposes a continuous seam. The viewport establishes the direction and outline. Check the production render and a bent leg separately.
 
+### Separate an ear fold from a heavy ridge behind it
+
+On a working copy, trace the density edge in Weight Paint with **Annotate → Placement → Surface**. Include the notch behind the ear. Orbit to make sure the mark follows the correct side of the skin. Keep it visible when switching layers. Three checks answer different questions.
+
+1. **Which roots belong here?** A head layer with a dedicated ear cutout should keep the roots outside that cutout. On its copied ear layer, keep the roots inside the footprint. Reveal hidden paths and start a fresh selection for each layer. Use **Select Roots**, mark the keepers, extend to linked paths, then invert. Inspect both ears from inside, behind and above before removing anything. A tip crossing the mark can belong to a protected root. Use **Delete → Particle** only for verified surplus paths. **Key** acts on points along a path.
+2. **Which way do the layers meet?** Temporarily hide the head children and widen those parent shafts for contrast against the fine ear guides. Record the precise **Hair Shape → Diameter Scale** first. A field showing 0.01 can hold 0.008 when focused. Restore the exact value, child type and both counts before judging fill. If pruning exposed a hole, inspect parent spacing along the fold before changing the child amounts.
+3. **Where does the extra volume start?** Check head, ear and neck separately, then add the neighbors one at a time. If filling the head edge creates a ridge only when the neck returns, compare both root masks with the surface mark. Withdraw duplicated neck coverage where the head should carry that strip. With normal widths restored, recheck whether the two fans meet at different angles. Correct a remaining kink on the affected row.
+
+### Decide whether to open or close a part in a ruff
+
+Check the same lock in profile and looking along the surface. Protect the far side and isolate the row that controls the visible edge. **Rekey** redistributes control points along the selected hair. Use enough points for the intended bend and check the existing arc afterward. Vary the bend between rows to preserve some straighter fibers.
+
+- **A wide dark channel persists over evenly spaced roots.** Divide a neighboring broad tip group and steer just one side toward the opening. Recheck the generated coat. Add an interpolated parent only for a real gap between compatible neighboring guides.
+- **The fall looks like a continuous sheet.** After checking reach, direct a narrow group slightly forward to make a short part. Vary the next division in length and position. Check that both sides of the fold still cover the skin.
+- **A raised shelf remains over the shoulder.** Use the marked weight edge to isolate the neck paths. In a grazing view, lower their departure angle first. Recheck reach and extend only the tips that now fall short. Trim isolated peaks separately.
+
+Restore adjacent systems and compare matching views at face and body scale. An earlier full render can locate a problem, but a new isolated viewport cannot establish the final combined result.
+
 ### Find a ridge or gap at a shared boundary
 
 For a belly initially included in the torso, check the new belly system alone. Follow its narrow ends between both pairs of legs. Mark the accepted edge on the skin. Switch back to the **regional torso group**, keeping the angle fixed. Withdraw the transferred area there while preserving the master density group. Check the jaw against the ruff and the ruff against the shoulder the same way.

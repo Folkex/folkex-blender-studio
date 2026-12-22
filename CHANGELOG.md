@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document opposite root selections at the ear, exact width restoration and local tests for narrow or wide partings at the shoulder.
+
 - Add a multi-view decision table for chest part offsets, ear flow, thigh whorls and tail spacing, including cases where the groom should stay unchanged.
 
 - Add orbit, lens distance, lighting, particle visibility and pose checks for multi-angle coat inspection. Separate jaw outline, cheek direction and throat coverage in profile comparisons.

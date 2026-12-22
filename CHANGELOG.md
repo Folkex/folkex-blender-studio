@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a nose material check for contour bands when scalar noise replaces the UV coordinates of a Voronoi texture.
+
 - Documented separate skin bakes, checks for fixed lighting and closed-mouth shadows, and how to diagnose excessive red scattering and cross-tile stipple changes.
 
 - Added model checks that distinguish excess grain, missing paint and photo spill, with a face selection test for persistent toe seams.

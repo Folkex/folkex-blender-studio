@@ -126,6 +126,12 @@ For procedural relief, inspect a copy with a nose vertex group and Displace belo
 
 Keep a copy with the texture editable before applying Displace to the sculpt levels. Soften the transition into the surrounding skin locally. Verify that the central groove is still legible at the intended camera distance. Check any exported game asset separately. Dense sculpt detail alone gives no evidence of runtime fidelity.
 
+### When nose cells turn into contour lines
+
+Match the nostril width and viewing angle to the reference. Preview Voronoi **Distance to Edge** with the intended UV Map feeding Vector. Increase Scale until the cell count across a nostril is plausible. Larger cells on the cheek can reflect a different allocation of UV space. This grayscale preview establishes spacing only. Check the final relief and moving glints under a changing light.
+
+If rings replace the cells, trace Vector upstream. Connecting Noise **Fac** directly replaces the coordinates with a scalar repeated across the axes. Increasing noise frequency can tighten those contours while leaving the original problem intact. Reconnect the verified UV source for comparison. When testing a small coordinate offset, require zero influence to reproduce the original cell field before evaluating irregularity.
+
 ## Keep openings clear while sculpting skin
 
 After transferring relief into Multires, compare the outer wing, inner nostril and rim in the same low view. For unwanted relief inside the opening, try a small Multires Displacement Eraser stroke on a copy. Check the underlying form immediately. The brush can also erase earlier sculpted folds. Reserve Smooth for blending a transition where averaging neighboring points is acceptable.

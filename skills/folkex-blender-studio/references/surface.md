@@ -176,6 +176,12 @@ Keep front and side swatches in named palettes on the same paint target. Compare
 
 For a pale collar, trace a few tufts from their visible tips back toward their roots. If hair extends over the dark shoulder, a white root patch the full width of the photographed band can look too large. Check the actual groom from the side and above before approving the boundary. A bare mesh only supports a provisional decision.
 
+### Give one marking several edge widths
+
+Read three short paths across a shoulder marking in the reference. Compare the upper edge, the side next to a contrasting patch and the taper into the chest. At each crossing, estimate how much of the width is mixed color and how much stays close to the original tone.
+
+Use light Mix strokes sampled from both sides along the broad transition. Keep a few unmixed samples available. At a narrow high-contrast meeting, reinforce the light rim with a smaller brush and break up only selected parts of the dark contour. Let the tip fade separately. Zoom out after each change. If a pale ribbon disappears or the dark tip turns into a round smudge, recover the core shape before any further blending.
+
 ## Trace a painted mark from mesh to file
 
 If Texture Paint opens on a magenta model, read the active material, paint slot, image and UV map. On a supplied asset, stop for any missing original. For a new mesh with an empty list, create a named Base Color image. Choose resolution for the area and camera. Use the dominant color as a fill for a base coat and a separate transparent target for a patch that will be composited later.

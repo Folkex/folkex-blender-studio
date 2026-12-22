@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a three-point check for varying transition widths while preserving the shape of a coat marking.
+
 - Added a coat inspection guide for clipped limbs, joint shading, centerline corrections and the reach of pale fur beyond its roots.
 
 - Added a side-view coat painting workflow with color checks, landmark placement, directional gaps and corrections around the throat, feet and tail.

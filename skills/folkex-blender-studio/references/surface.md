@@ -321,6 +321,24 @@ If color exists on both sides but only one side shows detail, inspect the **tran
 
 Pattern grain changes the surface appearance. Confirm strand flow and silhouette separately with the groom visible.
 
+### Diagnose a fur composite in Krita
+
+Compare the painted base, the isolated photograph and the composite at the same zoom. Use **Isolate Active Layer** in the Layers docker. Inspect the eye rims, pale cheek, darkest back stripe and a detached paw. Check them again at the intended display size.
+
+| Observation | Test on an editable copy |
+| --- | --- |
+| A clone stroke vanishes just past the brow | Inspect the child transparency mask. Keep the original masked layer. On a duplicate, use **Flatten Layer** to apply its mask if the old hidden pixels can be discarded. Verify the alpha outline. Ctrl-click a nearby donor with similar direction and no distinctive spot. Resample as the grain changes. |
+| Light strands read under the eye but bury the forehead marking | Try **Lighten** on the frontal patch. In Levels, raise input black until the broad pale haze recedes and the hair tips remain. Choose **Create Filter Mask**, fill the mask black and paint white over the forehead. A black filter mask leaves the unadjusted patch visible. A black transparency mask hides the patch. |
+| A warm cast obscures pale whisker pads | Clone from clean neighboring fur on the photo copy. Use a separate white **Soft Light (SVG)** pass for smaller value differences. To shorten conspicuous baked whiskers, sample local fur on a Normal layer and interrupt the long lines, keeping a few short roots. Attach one transparency mask to the group so the photo and corrections end together. |
+| Lighten washes out a backlit flank | Test **Soft Light (SVG)** with an HSV/HSL filter mask that desaturates just the photograph. Tune Levels separately. Check that the base markings still read. Grayscale input can still change their values. Ease off the Levels mask over limbs where the contrast becomes harsh. |
+| Extra pattern disappears inside a dark stripe | Hide the pattern. If the projected shadow already obscures grain on the dark base, reduce its coverage locally or lift it through a separate masked lightness adjustment. Reveal the pattern gradually from a black mask. Check for repeated highlights where both sources contribute. |
+
+### Move a projected marking without leaving a second edge
+
+1. Keep the base and UV guide fixed. Duplicate the projection, select a generous region around the displaced marking and create a transparency mask from the selection. Inspect the thumbnail for white inside and black outside. Check whether an inherited mask also clips the copy.
+2. On the duplicate, preview in Normal with its filters temporarily hidden. Lower layer opacity until both edges show. Move the image and its local mask together. In the demonstrated keymap, T selects Move and Shift constrains the drag to an axis. Check both ends and the center before using Liquify for small residual differences.
+3. Restore the filters, blend mode and intended opacity. Feather away the rectangular perimeter. On the lower projection, mask out the former marking. Toggle the copy to check for a ghost stripe, a missing patch or a jump in grain direction. Keep neighboring pigment intact.
+
 ## Identify what is actually reusable
 
 A mesh can reference external images, a generated asset can reference a collection, and a library file may require other library files. A usable catalog entry records the file containing the object, the asset identity, the version, the original scale and orientation, the dependencies, and the rights attached to the source.

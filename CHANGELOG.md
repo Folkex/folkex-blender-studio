@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added Krita diagnostics for masked cloning, independent filter and coverage masks, projected whiskers, dark fur and displaced markings.
+
 - Added a cross-view inspection for jaw and face projections, independent tile exports and stencil resets.
 
 - Added anatomical alignment checks for projecting a side photograph across different poses.

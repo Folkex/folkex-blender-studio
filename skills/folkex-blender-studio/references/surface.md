@@ -227,6 +227,18 @@ For an expressive character, compare the painted and plain versions at the same 
 | A stripe of black ticks divides a pale bridge from a warmer nose | Sample the nearby midtone, break up the strongest ticks, then add a few warm, dark and pale strokes along the growth direction. | The underlying saturation gradient. A dark patch near the nose can still have fewer ticks than a pale patch near the eyes. |
 | A scattered pattern repeats in pairs down the center | Check the X toggle, UV overlap and brush orientation separately. Inspect both cheeks after the correction. | The main proportions of the mask and existing asymmetric spots. |
 
+### Separate ear pigment from exposed skin
+
+- Compare the front, thin edge and back of each ear. Locate the most saturated band independently of the darkest patch. A warm rim can cross the edge into a dark tip, then fall off to a quieter root where it meets the nape.
+- When pale strands reveal reddish skin, keep hair color and the underlying skin on separate inputs. Check the skin alone, then enable the approved groom and compare sparse and dense areas. A warm patch that persists across dense pale strands may be painted into both inputs. Without the groom, record this as a color plan pending verification.
+- Place paired tip landmarks with symmetry if appropriate. Turn symmetry off before changing the length of one patch or scattering smaller flecks down one edge. Check both ears together at portrait scale and individually from behind. Keep inherited markings identifiable.
+
+### Test a muzzle correction before changing geometry
+
+1. Compare the nose outline in wireframe with the extent of the dark paint from the front and side. If the form fits but the dark area extends too far onto the coat, trim the paint with the neighboring fur color. Recheck both angles.
+2. Keep a narrow lip opening legible inside a wider, softer tint at the corner. Soften the outer color transition selectively. Inspect from below for pale slivers.
+3. If a bright point resists painting, stop and isolate the visible surface. Check the active paint target, UV coverage, material assignment and adjacent mouth meshes from the same angle. Record any suspected intersection as unresolved until inspection confirms it. Verify the corrected area with the jaw both closed and open.
+
 ## Trace a painted mark from mesh to file
 
 If Texture Paint opens on a magenta model, read the active material, paint slot, image and UV map. On a supplied asset, stop for any missing original. For a new mesh with an empty list, create a named Base Color image. Choose resolution for the area and camera. Use the dominant color as a fill for a base coat and a separate transparent target for a patch that will be composited later.

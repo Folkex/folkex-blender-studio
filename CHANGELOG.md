@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added guidance for separating ear fur from exposed skin, balancing paired tip markings and investigating persistent muzzle artifacts.
+
 - Added a facial marking workflow with expression checks, directional brush diagnostics and repairs for abrupt changes in muzzle grain.
 
 - Added paw contact and wear checks, including a wash test for pets with changing coat conditions.

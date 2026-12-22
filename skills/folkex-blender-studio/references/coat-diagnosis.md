@@ -75,6 +75,21 @@ For a standing canine, match the head angle to the reference first. Mark the **o
 - Locate the lower shoulder's most prominent surface from an oblique view. Where the reference shows a gathering, bring the front and rear groups toward that feature while leaving the upper fan open. Check the generated locks. A gathering that disappears may need a clearer turn or extra support at a genuine gap.
 - Behind the foreleg, an upper forward sweep can overlap a lower backward sweep. Protect the first group while editing the second, then reveal both. If the belly forms a tangled ridge, spread the crossing tips and reassess before removing roots. Confirm that the chest still projects and the foreleg outline reads at full-body scale.
 
+### Follow a part around a limb
+
+Use the standing pose and reference side to label the direction changes. Confirm each one on the actual animal. A visible part inside a limb and a corner on its outline are independent landmarks.
+
+- **Chest to belly.** Sight along the underside from the paws. If lifting a chest tuft leaves a ledge, lay its ends closer to the adjacent sweep. Grow a short forward belly locally. Exclude the established lower edge and the tuck ahead of the hind leg before turning the posterior belly downward and the upper flank back.
+- **Foreleg.** Hide the hair display temporarily and rotate the Solid studio light to locate the hollow. Where available, use **Annotate → Placement → Surface** to trace it. Orbit to confirm the stroke stays on the intended skin. Restore the coat and trace each side separately. In a profile with downward flow ahead of the hollow and an upsweep behind it, check where that upsweep levels out and turns down again near the foot. Protect any extra length near the elbow.
+- **Hock.** Compare the side, rear and inside. A rearward sweep in profile may turn down along a hollow and inward in the back view. Check the inner skin above the paw for missed roots. With **Add → Interpolate**, a stroke confined to one side can repeat only that direction. Check support at the actual division and comb each new path into its own bank. If filling the split erases it, undo that patch and work one guide at a time.
+
+### Separate a thigh whorl from the outer contour
+
+1. At full-leg scale, mark the center and sense of rotation in the chosen view. Separately mark the highest projection of the rear fringe and the change of slope beneath it. In one canine profile the projection sat below the whorl. Recheck both landmarks on a different pose or side.
+2. Shorten any paths bridging the center. Fan the short guides radially, then sweep them around the center in the observed direction. Blend the outside of the turn into the adjoining coat. Check from a grazing angle for a hollow or a raised knot.
+3. In the tight turn, use **Add** at **Count 1** for a missing root and comb it before adding another. Larger batches can scramble opposing directions. Reserve them for broad areas with consistent flow, reduce Count if strokes lag, and scope **Remove Doubles** to the intended patch. Recheck the center with children visible.
+4. Isolate the rear fringe from the tail and the shorter front of the thigh. Grow in small increments from the marked projection. If the corner becomes a balloon, trim below the peak and compare at the original scale. Stop if the peak drifts or the whorl stops reading. Compare the lower leg separately before deciding whether exposed skin needs longer tips or more roots.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

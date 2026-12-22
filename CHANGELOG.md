@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for belly reach, surface annotations on leg turns, guide placement across a part and independent control of a thigh whorl and its silhouette.
+
 - Added a multi-view check for ruff shape, lower shoulder convergence and crossing flank guides.
 
 - Added regional guide isolation, facial flow landmarks and a reversible contrast test for legacy particle children.

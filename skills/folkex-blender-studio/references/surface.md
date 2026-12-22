@@ -87,6 +87,22 @@ For separate teeth within one mesh, select an edge on each intended tooth. In th
 
 If a short row slides sideways during scaling, cancel and check the **UV Editor** pivot. A distant 2D Cursor makes the selection travel as it scales. Use **Bounding Box Center** to keep the center of the selected UV bounds fixed. Exclude stray selections and check the proportional radius. Confirm that the neighboring tooth socket stays put. Restore the intended pivot before the next placement.
 
+### Check tile addresses before painting
+
+List each material, UV map, image family, tile number and visible region. In the standard UDIM layout, column `i` (0 through 9) and row `j` (starting at 0) give `1001 + i + 10*j`. A step up from 1002 leads to 1012. The tile highlighted in the sidebar can differ from the one under the selected faces.
+
+1. In Blender 3.6, **Texture Slots → Single Image** selects a painting target. Check its source separately under **Image → Source → UDIM Tiles**. Follow the shader to its own image and UV input. A repeating single image can disguise an island outside the first square.
+2. In an approved working copy, add and fill the intended tiles. Test a distinct removable mark on each. If only the ears turn magenta, trace their coordinates to a populated tile and verify its file, image and material before changing the unwrap. Preserve missing-source alerts for supplied scenes.
+3. Save the image family using a token such as `coat_base.<UDIM>.png`. Compare the expected numbers against the individual files. Reopen from disk and verify each mark in the shader. Check the actual delivery renderer separately before committing to tiled textures on a device.
+
+### Decide whether paired features should share pixels
+
+For unique markings, use a temporary horizontal reflection of one whole island to compare scale and angle with its partner. Check the pivot, proportional editing and selection. Match several landmarks such as ear root, tip and bowl. Reverse the reflection and slide along X to keep the height. A joint X value of 1.5 centers a selection on tile 1002 but does not establish symmetry. For a vertical paint axis at U = 1.5, corresponding U values should sum to 3 and corresponding V values should agree. Verify the axis on the actual painting canvas.
+
+For identical eye fronts, a deliberate stack can preserve detail. Match the center, a rim point and an off-axis feature. Check the backs as a separate pair. Reserve unique space if iris colors, wear or baked lighting must differ. Document intended overlaps by image and channel.
+
+Pack the prominent areas first. Trial-fit small groups before splitting them across gaps. Reveal hidden faces and inspect **all objects using the same image** together. A nail column that fits beside the tail may clip the tile border or conflict with a hidden pad. Check padding in pixels at delivery resolution and inspect the filtered result. Reconcile every island parked outside the layout before authoring masks.
+
 ### Verify a procedural checker
 
 On a diagnostic copy, follow the wire into **Checker Texture → Vector**. A Node Wrangler setup shortcut can leave **Generated** feeding Mapping. For an unwrap check, connect the intended UV map instead. Use a named UV Map node if several maps exist. Keep Mapping neutral and the checker scale fixed across comparisons. Temporarily move one island by less than a cell and undo. If the pattern stays put, check the active object, material slot, map and coordinate source before changing seams.

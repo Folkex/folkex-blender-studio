@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added UDIM file checks, a landmark test for mirrored paint and a cross-object packing review for shared images.
+
 - Added UV checks for separate eye layers, claws, teeth, gums and a curled tongue, with a fix for unwanted drift during local scaling.
 
 - Added a paired-leg unwrap test, paw seam checks around nails and pads, and a local repair for wrist pad distortion.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Mapped legacy hair masks from painted groups and image coordinates to particle density, length, roughness and curl, with checks for reversed masks and misplaced patches.
+
 - Added a Blender 3.6 Particle Edit guide for inspecting hidden roots, choosing a brush, checking curve resampling and preserving intentional asymmetry when mirroring.
 
 - Clarified how Particle Edit selection modes and preservation options affect the inspection of a dense groom.

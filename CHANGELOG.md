@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish elbow coverage from tip reach and test rib-cage lift separately from side-view direction.
+
 - Add a cheek transfer check for three neighboring masks, inherited texture slots, new modifier placement and the shape of lit partings.
 
 - Document opposite root selections at the ear, exact width restoration and local tests for narrow or wide partings at the shoulder.

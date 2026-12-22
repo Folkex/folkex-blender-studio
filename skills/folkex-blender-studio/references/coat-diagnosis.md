@@ -409,6 +409,14 @@ Check the same lock in profile and looking along the surface. Protect the far si
 
 Restore adjacent systems and compare matching views at face and body scale. An earlier full render can locate a problem, but a new isolated viewport cannot establish the final combined result.
 
+### Check the elbow from inside the fold
+
+When a hollow above the foreleg looks bare from the front, compare the torso's lower weight edge with the leg's upper edge. Check one generated layer at a time. Strengthen a verified weak margin on the working copy, preserving the crease and the gap between the two legs. Restore both layers. If the front now reads as covered, stop painting and inspect the outline in profile.
+
+- **A dent or hook remains.** Inspect tips against the background from inside the fold and from the outside. Identify which system contributes the short row and which contributes the spike. Grow only the recessed ends and trim isolated protrusions. Check the chest with the neck visible before carrying that correction up the shoulder.
+- **The shoulder looks heavy.** Compare guide reach and curvature around the joint before changing child amounts. After any count change check apparent length again. If clumps still look too strong, verify the influence and polarity of the local clump map before editing a copy.
+- **The flank behind the shoulder looks flat despite long strands.** Trace the body mask where it turns above the belly. Protect the other side in top view. Check the near row across the rib cage from the front. Test a little lift before shortening the ends. Return to the side view with children on. A fuller contour can still look bristly if most tips point straight at the camera. Record that direction problem separately from height.
+
 ### Find a ridge or gap at a shared boundary
 
 For a belly initially included in the torso, check the new belly system alone. Follow its narrow ends between both pairs of legs. Mark the accepted edge on the skin. Switch back to the **regional torso group**, keeping the angle fixed. Withdraw the transferred area there while preserving the master density group. Check the jaw against the ruff and the ruff against the shoulder the same way.

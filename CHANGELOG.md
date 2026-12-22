@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a recovery test for shared whorl masks and separate stray reach, taper and bending controls.
+
 - Distinguish fine flank locks from stray hairs and verify a copied density group independently of child count.
 
 - Separate cheek reach, crown height and inner ear density checks. Add a grazing view test for crossed cheek paths.

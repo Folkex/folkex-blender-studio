@@ -322,6 +322,13 @@ Compare the flank and the belly edge separately at the reference scale. A contin
 2. Reduce the extra layer's viewport and render child counts together. Quiet random roughness temporarily to inspect the locks. Check inherited clump texture influence on the copy before increasing clump strength. Preserve shared images and source settings.
 3. If the groups become narrower but just as numerous, inspect parent spacing from the side and above. Distinguish paths hidden for selection from roots actually removed. Recheck the combined coat before adding strays. A sparse isolation view is insufficient to judge the finished outline.
 
+### Diagnose a missing whorl or a fringe that disappears
+
+- **A cutout in the fine layer exposes skin.** Show the base alone from the same angle. Its whorl should still fill the cutout. If both layers lost the turn, restore the original weights before making another cut. Check whether the two systems share a mesh group. Copy the restored group, bind the copy to the fine layer's **Density** field and repeat a small test cut. Verify the base alone again. Sparse strays may need the full original footprint.
+- **The locks stay evenly spaced despite varied roughness.** Test a local density change in the fine layer. Look behind the shoulder for a new gap. To confine disorder to the belly center, inspect the underside. One soft central stripe can drive **Roughness 2** and **Roughness End** when both effects belong in the same places. Check both bindings with the overlay off and the base visible.
+- **Long strays vanish into the coat.** Compare the isolated edge and the combined coat. At fixed **End**, reduce **Render → Path → Timing → Random** if too few tips clear the neighboring locks. For a fringe that reaches far enough but tapers away, check **Strand Shape** while keeping the tip diameter at zero. Check the front and back of the leg separately. Keep a clean shin if only the rear outline breaks in the reference.
+- **A bend still looks rigid.** Inspect the editable keys on a small rear row. Test **Rekey** only where extra controls are warranted, then comb the bend. Increasing **Path Steps** refines the rendered curve but cannot supply an extra editable point. Check the projection at the hock before extending adjacent paths.
+
 ### Distinguish crowded clumps from a poorly supported turn
 
 Keep child count, clumping and view fixed. Compare a crowded front edge of the ruff to the next change of direction. Where parents drive the visible clumps, tightly spaced roots can produce too many narrow locks even if the nearby bend needs **more** support.

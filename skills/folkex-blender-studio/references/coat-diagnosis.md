@@ -19,6 +19,28 @@ Record the rest surface, its UV map, region masks, guide count, point count, mod
 
 Work on a versioned copy. Record the emitter scale, active particle system, material slot, settings datablock and user count. Two systems can share curl parameters while retaining different combed paths. Check both silhouettes before changing shared settings. Preserve the edited system and its original file. Never clear the edit to unlock emission controls during diagnosis.
 
+### Check the emitter before mirroring guides
+
+Start with the approved rest shape. Record active shape keys, values, drivers and the neutral expression. A mesh captured from a mix can be useful for diagnosis in a disposable file. Flattening the playable character would discard expression controls.
+
+1. In face selection on the mesh, select the visible growth regions. Check hidden geometry. Run **Select Mirror** and read the matched and failed counts in the Info log. Inspect the unmatched patches against the intended growth mask. An unmatched pad outside the coat can be harmless. A small mismatch under the brow can break a mirrored part.
+2. If the model should be symmetric, verify the local mirror plane, the source side and the intended asymmetries. On a test copy only, consider **Mesh → Snap to Symmetry** for near matches. Repeat the face check with the same selection. Compare mirrored particle guides on both sides and along the centerline. A clean face count alone cannot establish that the roots landed correctly.
+3. Record whether subdivision comes before the particle system. With subdivision upstream, compare root positions at the intended viewport and render levels. With it downstream, check the gap between the base roots and the smoothed surface. A thin ear rim makes a useful test. Keep the stack stable once the groom is attached.
+
+### Separate guide length from apparent thickness after a scale change
+
+Record scene units, object dimensions, axis scales and the parent transform. A unit scale can accompany the wrong physical size. For an unrigged emitter, resolve the intended size before editing hair. For an existing rig, preserve its rest transforms and check the full hierarchy before proposing a change.
+
+- In the 3.6 viewport, use **Curves → Viewport Display → Strip** in Render Properties to judge width. Record the render shape separately. Compare an individual guide in profile with the same guide in the thin display. A nearly invisible strip may still have the right path.
+- For an edited legacy system that needs a uniform scale correction, save a separate recovery copy. Record every system affected by the emitter transform. Test **Disconnect Hair** for the edited systems before applying scale on the copy, then **Connect Hair** and verify roots, arcs and tips against the original. Check both sides of thin surfaces and the neutral and deformed face. Revert the trial if the attachments migrate.
+- Compare **Hair Shape → Diameter Scale** for width and **Children → Roughness → Random** for deviations. Keep root and tip proportions, counts and dimensionless settings fixed while isolating the cause. A single factor applied to every field can change the style. Nonuniform scale needs separate checks along each axis.
+
+### Allocate parents across a head and body
+
+For the first pass, choose a representative length such as the trunk between a long ruff and short shins. With a fixed parent count and seed, compare how many distinct locks fit across equal spans of cheek and trunk. Extra face loops around the eyelids need not yield extra parents with area weighting.
+
+Use existing closed boundaries for linked face selection and verify the delimiter. Inspect the lips, nostrils, lids and soles from both sides. Preserve existing UV seams. Assign the eligible vertices to a dedicated group and bind it to **Density**. If the face needs closer spacing, try a lower weight on the body while keeping the head at full weight. A weight of one half does not guarantee half the visible fibers. Soften the neck join, recheck zero-weight areas for spill and compare root spacing again before adding children.
+
 ### Establish coverage before combing
 
 1. Compare the spacing of visible tufts with parent spacing at the ear edge, cheek and ruff. Under **Emission**, choose enough parents to turn each distinct group independently. Set length against the region at model scale. Two guide segments give three keys, enough for a simple bend. More complex turns can require additional keys. Dense keys everywhere slow manual adjustment.

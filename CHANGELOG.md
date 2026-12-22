@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added legacy particle checks for mirror failures, subdivision order, guide recovery after scaling and regional parent density around exposed skin.
+
 - Added a method for locating independent groom controls and separating strand color, patch mixtures and the effects of lighting.
 
 - Added a cross-view check for flow around the lids, brow, nasal bridge and neck, including how adjacent fans can gather at the midline.

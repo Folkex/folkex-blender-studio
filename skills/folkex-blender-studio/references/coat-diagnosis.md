@@ -156,6 +156,14 @@ Work on a copy of the approved direction pass in legacy Particle Edit. Look clos
 - **The middle cuts across a corner.** Use **Point** (2) with root positions preserved. Select just the guides rounding the mouth corner and bow their middle points around the fold. Inspect both sides of the crease before extending the stroke.
 - **New paths look straight beside curved ones.** Subdividing existing guides can leave **Add → Keys** unchanged. With interpolation enabled, try **Count 1** and **Keys 3** alongside three-key neighbors. Inspect a single addition. Count controls how many guides appear, Keys controls how many points each has. Interpolation still needs well-directed neighbors on the same side of the part.
 
+### Balance a short muzzle against long cheeks
+
+After copying a legacy neck system to the face, verify independent settings and the actual **Density** binding. Renaming the copy leaves the former group in place. Save the original before editing.
+
+1. Compare the same bridge and brow with **Children → Roughness → Random** temporarily at zero. This exposes grouping. Independently test a lower **Render → Path → Timing → Random** for more consistent reach on the short coat. Restore each control separately. Count groups where the reference shows distinct locks. On a quiet bridge check coverage and crossings at the mirror line instead.
+2. If paths hug the lip, inspect attachment from below. Reconnecting hair on a copy can move attachments and may leave the same flat silhouette. With sound roots, try a light Puff stroke and check that the sweep survives. Protect the mouth opening and keep strong support immediately outside it. Weight at one with Subtract active still removes influence.
+3. Mark the change of length from the mouth corner toward the ear with hair visible. Hide it and grade density down through the overlapping cheek and farther down at the longest edge. Blur the internal boundary. If more children improve muzzle coverage, compare the cheek again at that count. Check the underside for crossed guides where the two jaw banks diverge. Verify lip clearance during expression changes.
+
 ### Keep the lip line clear and the eye readable
 
 1. Look up at the mouth with children visible. Trace a crossing back to its origin. For a tip hanging over from the muzzle, correct its arc or reach. For growth on the lip itself, verify which group drives **Density**. Preserve the group, hide hair temporarily and use **Subtract** in Weight Paint over the offending vertex rows. Follow the mesh in wireframe around the entire bend. Check both lips for steps or spill onto the opposite side.

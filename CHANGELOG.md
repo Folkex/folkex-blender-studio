@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for short muzzle coverage, the two Random controls, lip relief and cheek density across a change in hair length.
+
 - Added a diagnostic sequence for crest direction, density weight falloff, local clump influence and residual gaps under the muzzle.
 
 - Added a two-view check for ruff length and tilt, tapered lock separation, curved overlap and the softer throat transition.

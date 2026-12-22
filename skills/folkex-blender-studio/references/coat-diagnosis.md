@@ -616,6 +616,28 @@ A visible split counts as one gap in that view. It cannot establish how many par
 - Use symmetry for paired landmarks when required. Recheck the switch after breaking up the midline by hand. Judge the bridge width head-on and the temple edge at an angle. Keep visible lip gaps on the geometry checklist until an underside inspection explains them.
 - Before external detail work, verify a distinct revision path and each saved tile on disk. **Save As Image** with the original tile pattern can still target the existing set. Check which path the active image now reads.
 
+## Diagnose a legacy particle coat in the Shader Editor
+
+On a copy, trace the particle system's material slot through to the active Material Output. Record the Surface connection before using a viewer. In a Blender 3.6 setup with Node Wrangler, repeated Ctrl Shift left clicks can cycle outputs and change the live connection. Read the socket at each end of the wire. An all-white **Is Strand** or colorful **Tangent Normal** preview can be one click away from the intended **Intercept**. Restore Surface after the check. Use labeled frames to keep controls visible and preserve disconnected trials before any unused-node cleanup.
+
+### Identify what should stay together
+
+| Expected pattern | Isolation test | Failure to check |
+| --- | --- | --- |
+| A marking fixed to the skin | Follow a recognizable boundary across the bare surface and the roots. For tiled paint, verify the named UV map, image tile numbers and the Vector link. | A loaded image can still land on the wrong region. Check encoding against the channel's role before adjusting contrast. Stop a reference comparison if the original map or tiles are missing. |
+| Two independently painted masks | Trace the Geometry Attribute name and Color output. In Separate Color set to RGB, preview each channel on the emitter and then the hair. | If only red and green were painted on black, the blue preview should be black. A working Face Corner and Byte Color pair is one legacy case. Vary domain and storage separately before diagnosing compatibility. |
+| Lighter tips within each fiber | Drive a black-to-white ramp with Curves Info → Intercept. Move both stops toward one. | The bright interval should shrink toward the ends. Check input and ramp direction if entire strands switch together. |
+| A subset of whole fibers | Feed Random into the same ramp and keep the groom fixed. | Moving the threshold changes the fraction selected. Use a regional mask when specific hairs must stay in a marking. |
+| Flecks shared across neighboring hairs | Feed Noise Fac through a ramp. Hold coordinates and ramp stops fixed and lower Scale. | Larger patches point to spatial variation. An upstream coordinate change can also shift the patches. |
+
+Preview the mask alone, then use it as the **Factor** of a color Mix with two easily distinguished inputs. Connecting the same ramp to **B** puts its values into the paint. Compare Linear and B-Spline with identical stop positions. Changing the stop spacing in the same test makes the cause of a softer boundary ambiguous.
+
+### Separate glints from dark overlap
+
+Keep pigment, light and view fixed. For Principled Hair BSDF in Direct Coloring, compare a side glint and a backlit edge while varying Roughness, Radial Roughness, Coat and Offset individually. Keep Random Roughness fixed until the basic highlight reads correctly. A useful pairing of two settings under one light does not imply an automatic link.
+
+For a dark clump, inspect Mix Shader at factors zero and one. With Diffuse first, Transparent second and Light Path → Is Shadow Ray as the factor, shadow rays take the transparent branch. This switches the shader by ray type. It does not change the size of the light. If overlapping transparent layers darken first, compare the same dense crop and sparse edge while varying only the Cycles **Transparent** bounce limit. Record Total and Transmission separately. Stop once the crop stabilizes and check the cost and intended shadow before adopting a change.
+
 ## Separate the jobs of the layers
 
 For a felt-like treatment, use the base layer to describe the soft mass and the longer layer to draw direction. The base may support short curls and a relatively even silhouette. The outer layer needs readable root-to-tip arcs. A second copy with uniform length and direction adds bulk without character.

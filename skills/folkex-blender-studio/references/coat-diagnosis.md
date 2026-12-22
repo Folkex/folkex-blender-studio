@@ -142,6 +142,15 @@ Orbit around the shaft to check for bare strips before adding guides. Even the s
 - **Throat and chest.** Compare the width under the chin with the lower fan. A clear part can still be too narrow at the bottom. Mark any low gathering separately from the two outward sweeps. Check the join in profile for crossings. To inspect a dark recess, temporarily use **Solid → Flat** with **Single** neutral gray. Check the skin from below and restore normal shading before judging the depth.
 - **Forelegs.** Distinguish the raised front ridge from the side hollow. Use stabilized surface marks and orbit to verify each. If the split fades toward the paw, taper the divergence down the leg and check that the other turn survived. Protect the hind legs by selecting in profile.
 
+### Separate claw exposure from gaps in a foreleg coat
+
+On a saved copy of a legacy particle groom, compare the same front, side and underside views with guides alone and with children. Keep the child count, lighting and strand diameter fixed.
+
+1. **Hair on the claw.** Locate the roots before moving any guides. If the bare tip of a dewclaw emits hair, verify the leg system's **Density** group. Hide the coat display, select just the claw faces in Edit Mode and inspect both limbs from below. In Weight Paint, use face masking and subtract only from the intended area. Check the shared boundary vertices for loss of coverage. Restore the display. If roots are already outside the claw, follow the overhanging shafts instead.
+2. **Few locks around the ankle.** Check the gaps between parents in an oblique view. Verify **Add → Interpolate** where surrounding guides already follow the desired flow. Compare a small batch on broad, sparse skin with **Count 1** beside a claw or in a toe cleft. Inspect the other side after a mirrored stroke. If a new guide doubles an existing one, verify the selection and remove only that surplus **Particle**. Deleting a **Key** changes the path.
+3. **Even grouping across the shin.** Mark the hollow on the reference. If it separates a smoother front from a tufted rear, check the active clump image and its polarity on a small area first. Weaken the front while keeping a few bundles along the hollow where the reference shows them. Review at paw scale before changing guide spacing again.
+4. **Fine locks expose skin.** At fixed guide spacing, toggle **Children → Clumping → Clump Noise**. Count smaller divisions across one span and inspect the skin between them. Reduce the noise if it disrupts the sweep. If the divisions read well but the bases are too narrow, try raising the early interior point of a descending **Clump Curve** with the tip end fixed. Reject the edit if it merges the tips or hides the part. Confirm the result with the full coat and the paw flexed before production use.
+
 ### Preserve clearance over each toe
 
 1. Set the length over the toes and under the paw separately in side wireframe. Isolate the guides with **Hide Unselected**. Use **Clip Region** (Alt B in the demonstrated keymap) to see the toes from above. Clipping controls visibility. Check the actual selection before editing.

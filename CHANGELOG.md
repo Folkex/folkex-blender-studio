@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a foreleg coat diagnostic for dewclaw masking, guide spacing in toe clefts, local clump strength and root coverage after adding clump noise.
+
 - Added checks for the cheek crest, a fading eye hollow and selective whisker-pad grouping after regional paint changes.
 
 - Separated guide spacing, regional clumping, crown texture and short-hair roughness, with lighting and taper checks before increasing child counts.

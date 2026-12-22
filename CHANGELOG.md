@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated clump count from attraction strength, strand disturbance and random reach. Added diagnostics for a smooth noise dab and a shared particle image.
+
 - Documented independent particle systems and density groups, shared boundary checks and the risk of a full groom remaining visible to the render camera.
 
 - Added checks for tail key counts during thinning and refilling, and for distinct elbow and chest turns under a complete throat mask.

@@ -115,6 +115,15 @@ On a copy of a legacy particle groom, match the light, angle and child counts fo
 
 A standing pose only tests the visible surface. Recheck the fold and pads in flexion before signing off on a moving groom.
 
+### Diagnose a crowded thigh that still looks thin
+
+Use a side view of the complete leg and a second view grazing its surface. At the height where the whorl opens, compare the widths of the front and rear fields with the reference. If the rear is squeezed, move the divide forward and turn the adjoining guides with it. A second short fork lower down can disappear under the longer fringe. Trace it back to the roots before opening it.
+
+1. **Test what the leg shares.** In a legacy particle groom, save the original density group before separating body and thigh. Inspect each new mask alone and both together, including the strip between the legs. Look for residual body weight on the inner thighs, a bare seam or an overlap that doubles the ridge. When copying a system for separate child settings, confirm **Duplicate Settings**, the resulting settings block and the new **Density** assignment. Check the image behind each clump and roughness slot independently. A separate settings block can still paint into the same image.
+2. **Distinguish coverage from group size.** If skin shows between many narrow locks, first verify the local weight with the paths visible. Restore coverage where the mask falls short. Check with children before thinning any guides. If the skin is covered but the ends still resemble a comb, inspect the spacing of parents. Remove only confirmed surplus paths on a copy and gather a few neighbors with **Comb**. Keep the small openings near the ends. Reject a change that opens them all the way to the skin.
+3. **Check lift and bend separately.** On a low, overlong patch, trim reach first. Inspect **Puff** from the grazing view, then restore the sweep below the whorl by bending interior keys. Inspect tips for crossings. When adding one guide across a gap, verify **Keys** in the Add brush. A three-key path has one interior point even if the brush shows a larger **Steps** value.
+4. **Read the result with children.** If the divide vanishes during interpolation, compare **Parting** at fixed guide positions before combing again. If the divide is clear but locks pinch too tightly, ease the local clump influence. If small groups disappear in a fuzzy patch, check roughness there first. Verify the bend of the longer rear tips against the photo after varying their reach. An irregular edge can still curl the wrong way.
+
 ### Check a hind leg from the whorl to the paw
 
 - Compare the width of the spiral with the thigh at the same height. If the center is in place but the swirl dominates the leg, limit how far the turning rows spread. Compare the lower return to the falling hair behind it. Preserve the separate direction of the outer fringe.

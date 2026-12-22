@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a hindquarter check for shared control images, thin coverage under crowded locks, guide lift and the direction of the rear fringe.
+
 - Add a tail tip diagnostic for hooked guides, tightly grouped ends and recovery from an excessive density reduction.
 
 - Add tail grooming checks for selective thinning, grouped parent arcs, stray fibers and a visible side part.

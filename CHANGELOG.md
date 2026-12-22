@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a foreleg fringe check for lift, reach and sweep, with a way to form deliberate breaks between locks while keeping the skin covered.
+
 - Separated clump count from attraction strength, strand disturbance and random reach. Added diagnostics for a smooth noise dab and a shared particle image.
 
 - Documented independent particle systems and density groups, shared boundary checks and the risk of a full groom remaining visible to the render camera.

@@ -82,6 +82,12 @@ For a standing canine, match the head angle to the reference first. Mark the **o
 3. If the spine parts in the reference, fan left and right from above. Blend the surrounding rows in profile. Check the generated coat diagonally along the spine for a trench or raised shelf. Confirm the reach just behind the shoulder independently of the height of the whole ridge.
 4. At the rib to belly transition, compare the bend in the upper row and the lowest meeting point separately. A hook may need less bend and a little more reach. A long central point below it may need shortening. Isolate the affected bank, roll the view under the belly and check from both sides before trimming. Reject any correction that turns the lower edge into a notch.
 
+### Shape breaks between locks behind a foreleg
+
+- Check three things separately. Sight along the skin for lift, compare how far the fringe reaches down in profile, then follow the sweep of its tips. A long lock swept too far back can expose the fold. Comb it forward and reassess. If only the fold balloons, select that strip and comb inward from a grazing view.
+- If the reference shows small separations along the fringe, temporarily hide the coat in the viewport and mark their positions on the visible body with **Annotate**. Restore the display. In Particle Edit, select the surrounding patch, isolate it with **Shift+H**, then select only one side of a mark. Comb those paths away from their neighbors. Keep the roots covered.
+- If one side is too sparse to carry the turn, add guides on that side and comb them into its flow. Reveal the hidden guides and inspect the generated coat in Object Mode. Aim for distinct tips with no bare channel running up the flank. Once the breaks read at body scale, extend any short group with **Length → Grow** and check that its tips still separate.
+
 ### Check a hind leg from the whorl to the paw
 
 - Compare the width of the spiral with the thigh at the same height. If the center is in place but the swirl dominates the leg, limit how far the turning rows spread. Compare the lower return to the falling hair behind it. Preserve the separate direction of the outer fringe.

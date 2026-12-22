@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Blender 3.6 Particle Edit guide for inspecting hidden roots, choosing a brush, checking curve resampling and preserving intentional asymmetry when mirroring.
+
 - Clarified how Particle Edit selection modes and preservation options affect the inspection of a dense groom.
 
 - Added Blender 3.6 particle hair checks for shared settings, coverage, child direction, curl sampling, clumping, roughness and taper.

@@ -29,6 +29,23 @@ Work on a versioned copy. Record the emitter scale, active particle system, mate
 
 Select the emitter and confirm the intended system in **Particle Edit**. Check the header icons against the active keymap. Use **Path** to read the direction of dense guides without key dots, **Point** to locate the bend along a guide and **Tip** to isolate endpoints. If the path bends despite both preservation options being checked, inspect the root position and total strand length separately. A fixed root and a fixed length still allow an arc to change. Check the **Children** preview switch before interpreting sparse guides as a loss of coverage.
 
+### Diagnose a brush stroke in Particle Edit
+
+On a working copy, find the smallest selection that includes the defect. In **Point** mode, start from a few ends and use **Select Linked** for entire guides or **Select More/Less** to change the span along them. For controlled variation, record the initial selection, the **Select Random** action, ratio, seed and type. Hair selects whole paths. Points can interrupt a path at several places. Inspect the selection before combing.
+
+| Symptom | What to inspect first | Local correction and acceptance check |
+| --- | --- | --- |
+| Skin shows through long fur | Use **Select Roots** in wireframe. Look for a gap under the crossing lengths from two angles. | If roots exist, inspect direction. For a genuine hole, use **Add** with a count of one for precision. Check **Interpolate** against nearby flow on both sides of a part. **Keys** affects new paths. Compare their bend density with older ones. |
+| A short cheek coat floats or a ruff hugs the neck | Check **Comb → Deflect Emitter** distance at model scale. Verify **Preserve Root Positions** and **Preserve Strand Lengths** independently. | Use a smaller clearance for a close sweep and a larger one for a raised ruff. For local lift, compare **Puff → Add/Sub** in profile. Inspect the roots again for unintended drift. |
+| The tip curls too far around an ear | Locate where the excess begins. Use **Smooth** on selected ends for a noisy outline. | **Length** grows or shrinks the path. **Cut** can discard the distal curl. Inspect the surviving bend. The delete menu distinguishes **Particle** (whole guide) from **Key** (selected points). Only use **Unify Length** inside a deliberately even patch. |
+| A bend looks angular while editing | Check **Path Steps** in the edit display, then inspect the actual key dots. Compare guides alone with the Children preview to isolate generated kinks. | If editable control is missing, **Subdivide** the selected intervals or **Rekey** the chosen guides, counting both endpoints. Compare the tightest bend before and after. Preview smoothness alone cannot establish that the shape survived. |
+
+### Check symmetry before filling the opposite side
+
+The **X Mirror** editing option needs corresponding guides. Inspect the emitter's local X plane and test a small paired stroke on a copy. Where a symmetric base is intended and the receiving region is empty, use the context **Mirror** operation on the approved source guides. Protect unique markings, intentional whorls and existing opposite-side work. Inspect the centerline and the back for a second fan of stationary guides.
+
+For confirmed near-duplicates, restrict **Remove Doubles** to the affected selection. Start with a small merge distance and inspect root spacing, the part and the silhouette with children. A higher threshold can thin legitimate guides. If too many disappear, revise the active operation or restore the copy. Running a second merge at a smaller distance cannot recover lost paths.
+
 ### Match the control to the failure
 
 | Observation | Isolate | Check |

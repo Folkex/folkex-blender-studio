@@ -31,6 +31,16 @@ Zoom in and list what the primary view cannot settle. Place each supporting crop
 
 Hide the supporting pictures and check the intended expression and outline at delivery size. If borrowing a local detail changes either, narrow its role or revisit the choice. Keep missing evidence explicit. A low-resolution overhead view may resolve the broad dorsal sweep while leaving finer changes of direction unknown. Rotating the photograph makes it easier to read but preserves the original perspective.
 
+## Read contour and relief in separate passes
+
+Write down the two or three qualities that should survive at thumbnail size. A soft impression and a full neck might matter more than visible guard hairs. Give each question its own named overlay. Keep flow, local styling and material response for later passes.
+
+1. **Outline.** Use a few straight segments to capture the taper of the trunk from the side. If a rear corner appears to belong to the thigh, look for a view with the tail clear of it. In front, leave the ears out of the face outline. Compare the span above the eyes with the span between the widest cheek turns. Mark where each turn actually falls. A broad cheek can be lost by rounding that corner even when the chin is in the right place. Trace the chin and the ruff behind it separately.
+2. **Relief.** Match each landmark across views with one color or label. Give a raised edge and a recess different symbols. Check the hollow behind the eye separately from the lower cheek break. Compare sections at successive heights. On a thick winter coat, the throat center can project while a lower section above the forelegs dips between two masses. Verify both in a comparable pose before joining them. A step under a long ruff may be an overlap of tips. A turn over a short-haired hock may follow the limb. Keep both explanations provisional until checked.
+3. **Length.** Label arrows from shorter to longer hair. Read them back as pairs of locations. For example, back to belly and rear belly to front belly describe two gradients that can meet in the same patch. In a front view, a chain from paw to leg to chest to ruff can point up even where strands lie down. Keep a separate layer for root-to-tip flow. Arrow size gives no physical length.
+
+Hide the marks and name the exact landmark that justifies each comparison. If an arrow could equally describe a shadow, a tuft crossing a boundary or a pose change, flag the uncertainty and specify the view needed to resolve it.
+
 ## Map recurring coat markings across animals
 
 Choose a primary side view for identity. Prefer even, diffuse light for judging color. A warmer photograph or one with strong rim light may still show how far a marking reaches down the thigh. Record the individual and season when known. If the clipboard image lacks a profile, record any assumed interpretation such as sRGB. Assigning one cannot establish the original colors.

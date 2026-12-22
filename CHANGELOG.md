@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a ground bounce comparison for underside fur and separate checks for local lift, child display, clump masks and roughness scale.
+
 - Added checks for shared coat images across duplicated particle systems and for belly fringe direction, grouping and reach at the inner leg.
 
 - Add a controlled World lighting check and separate tip taper, density weights and clumping in a rendered coat diagnosis.

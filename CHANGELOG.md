@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic sequence for crest direction, density weight falloff, local clump influence and residual gaps under the muzzle.
+
 - Added a two-view check for ruff length and tilt, tapered lock separation, curved overlap and the softer throat transition.
 
 - Added a ruff comparison that checks the editable extent of a masked coat and both child counts before diagnosing a missing diagonal behind the cheek.

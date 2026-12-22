@@ -215,6 +215,16 @@ Compare a front section through the cheek with the same side profile after each 
 
 Clear the clipping region and reveal all guides (Alt+H). Check the generated children in profile, from below and in front. Confirm that the recess survives at the intended viewing size without exposing skin. A static profile cannot establish clearance when the head turns.
 
+### Keep the crest layered and the throat soft
+
+A full throat can have faint clumps and still need extra guides on its centre line. Diagnose three different failures from the same front, side and overhead views. Preserve a copy of the original settings and image files.
+
+1. **The ridge behind the ear points up.** Trace the direction from ear base to shoulder in profile. Check the fall in a second reference. Take one row of roots at a time, gather its ends and hide it before working on the next. Reveal the set. Trim genuine outliers and comb the arcs of the upper rows to follow the slope. Inspect the layer breaks from above. A stronger clump setting cannot turn a rising crest down.
+2. **The top looks packed while the underside looks thin.** Inspect the neck system's **Density** vertex group. Reduce **Display Amount** until paths and weights can both be read. Hide the system temporarily if painting lags. On the copy, test a lower weight across the crowded middle and crest while preserving coverage under the jaw. Blur the internal transition and check the outer mask for spill onto the shoulder. Restore the system, child type, counts and any changed **Diameter Scale**. Compare again at the intended thickness.
+3. **The throat is full but the locks stand out too much.** Keep the density group fixed. Verify the neck system's clump texture, UVs and paint image even if the slot is named after the body. With children off, use the parents to locate the patch. Test a small darker mark and restore interpolated children. If it weakens grouping, extend the mark along the base. Recover the neighboring locks with lighter strokes where needed. Save the intended image separately and verify it after reopening.
+
+Finally look straight under the muzzle. If a vertical split remains, inspect the roots along the centre. Add support only in unexpectedly wide intervals and follow the flow on each side. If the field is continuous, check whether the two banks are combed away from each other. Review in front and profile with the other systems visible.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

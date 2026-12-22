@@ -74,6 +74,19 @@ Unwrap the body and compare that leg with its opposite. Does the first leg sprea
 2. Compare the contact surface, narrow gaps and side walls. Large marks on a pad and tiny marks in a gap call for opposite changes. Adjust one region at a time. Connected Only can still affect nearby toes on the same island. Check the outer edge from ground level and the sole with the paw lifted.
 3. If resizing a raised wrist pad distorts an otherwise even leg, mark a loop around its base and unwrap only the pad faces. If the center still pinches, test a short seam from the rim toward the center and unwrap again. Match visible cell size to nearby skin, then reveal all hidden faces and check overlap, padding and any islands left outside the intended tile.
 
+### Check small parts in their most exposed pose
+
+| Part | Candidate seam | How to verify it |
+| --- | --- | --- |
+| Curved claw or canine | Open the underside or inner curve and turn toward the buried root. Leave the exposed arc continuous. | Inspect the profile, then look back along the tip. A lifted paw or a yawn can expose the cut. Check highlights and normal detail even on plain enamel. |
+| Painted eye | Follow a loop between the front and rear caps of the [inner globe](eyes.md). | Select the front faces in 3D to identify the correct disc. Check the widest gaze before reducing the rear cap. Inspect the outer shell separately. Transparency alone cannot tell you whether roughness, masks or normals read UVs. |
+| Connected gums | Split upper from lower at the rear joins. Follow the inside of the tooth row, keeping the exposed rim with the outside and the palate ridges together. | Test a seam-delimited pick of each half. Inspect the canine sockets with teeth hidden, then with teeth restored and the lip raised. |
+| Tongue | Try a center cut underneath. If the corners pinch, extend a short branch toward each side under the tip. | Check that both branches meet the center line. Inspect the upper surface, curled tip and underside for streaks and mismatched paint. |
+
+For separate teeth within one mesh, select an edge on each intended tooth. In the 3D Viewport use **Ctrl+L** and inspect the delimiters and highlighted geometry. A stray edge behind a tooth can bring in a different component. Check from the other side or in X-ray. If Blender cannot solve any islands, confirm the cuts are marked and select complete faces before running Unwrap again. A red edge alone confirms only a seam flag.
+
+If a short row slides sideways during scaling, cancel and check the **UV Editor** pivot. A distant 2D Cursor makes the selection travel as it scales. Use **Bounding Box Center** to keep the center of the selected UV bounds fixed. Exclude stray selections and check the proportional radius. Confirm that the neighboring tooth socket stays put. Restore the intended pivot before the next placement.
+
 ### Verify a procedural checker
 
 On a diagnostic copy, follow the wire into **Checker Texture → Vector**. A Node Wrangler setup shortcut can leave **Generated** feeding Mapping. For an unwrap check, connect the intended UV map instead. Use a named UV Map node if several maps exist. Keep Mapping neutral and the checker scale fixed across comparisons. Temporarily move one island by less than a cell and undo. If the pattern stays put, check the active object, material slot, map and coordinate source before changing seams.

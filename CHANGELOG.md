@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added UV checks for separate eye layers, claws, teeth, gums and a curled tongue, with a fix for unwanted drift during local scaling.
+
 - Added a paired-leg unwrap test, paw seam checks around nails and pads, and a local repair for wrist pad distortion.
 
 - Added nostril and mouth pocket distortion checks, a test for proportional editing across islands and recovery of a lost test grid assignment.

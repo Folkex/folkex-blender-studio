@@ -198,6 +198,14 @@ Judge the gradient at body scale before adding grain. A dark saddle can fade gra
 
 Check the back from above before approving individual spots. Verify the mirror toggle on the actual stroke. Save the editable scene and the paint images separately, then check the tiled paths and reopen every expected tile. A successful scene save alone gives no evidence that external paint changed on disk.
 
+### Distinguish a coat marking from wear on the paws
+
+Inspect the last few pixels of a shoulder stripe before adding fine detail. A round dot at the end of a thin line often reads as a new spot. Cut it back with a plain brush sampled from the adjacent coat. For a leg with pale and warm patches, carry a few warm flecks into the pale side and a few pale flecks back. Check that the large arcs and points still read from across the room.
+
+For dirt, map the likely contact first. Compare toe tips, skin beside the claws, the heel and a joint farther from the ground. On a broad dirty heel, lay in an uneven smudge and stipple over it. For scattered deposits between toes, start with flecks and join only a few into larger shapes. Bring the local coat color back through the top edge and in small islands inside the darkest area. A uniform band across the toes can look like a permanent sock marking.
+
+Orbit below the paw, then bring both feet into view. Check the partner even when the first paw looks finished. A separate claw mesh can stay untouched through the entire body paint pass. For a pet that can be washed, keep wear in a separate editable mask. Compare the clean and dirty versions in the same pose. If disabling dirt also erases the animal’s markings, separate the two before delivery. Verify that the target application can switch the layer or material. A painted base map alone cannot demonstrate that behavior.
+
 ## Trace a painted mark from mesh to file
 
 If Texture Paint opens on a magenta model, read the active material, paint slot, image and UV map. On a supplied asset, stop for any missing original. For a new mesh with an empty list, create a named Base Color image. Choose resolution for the area and camera. Use the dominant color as a fill for a base coat and a separate transparent target for a patch that will be composited later.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added paw contact and wear checks, including a wash test for pets with changing coat conditions.
+
 - Added a transparent scatter brush workflow, checks for independent stroke rotation and symmetry, and corrections for overbright or repetitive coat markings.
 
 - Added a three-point check for varying transition widths while preserving the shape of a coat marking.

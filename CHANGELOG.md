@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a tongue projection repair workflow covering baked glare, local color and value, composite cloning and UDIM verification.
+
 - Added checks for exposed tooth color, hidden rows, stray gum paint and enamel that inherits gum relief.
 
 - Added a gum shading check that separates socket pigment, cell distortion, fine grain and angle-dependent highlights.

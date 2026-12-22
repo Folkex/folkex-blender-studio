@@ -484,6 +484,19 @@ For a transparent Cycles check, inspect the shadow catcher and alpha over light 
 
 In Krita, import the stills as separate layers at their output resolution. Isolate one view at a time, place a comparable reference underneath and mark problems on a new layer. Record rotations and flips. Use paired endpoints for extent, a line for contour and a separate mark for value. Save each marked comparison before clearing it. Recheck the same angle and a second revealing angle after each correction. An annotation identifies a question and cannot establish that the map has changed.
 
+### Decide which differences need a groom edit
+
+Group the marked pairs by view, then order the regions from head to tail. Keep a clean copy. Match the scale of the anatomical landmarks in each pair before measuring. Equal image widths can hide differences in crop. Give each proposed correction a second view that could rule it out.
+
+| Observation | Check before editing | When to leave it alone |
+| --- | --- | --- |
+| The chest part sits nearer one leg in the render. | Locate the sternum and inside edges of the forelegs. Trace the split around the chest in an oblique view. Check the smaller turns inside each half of the fan. | A small offset can follow the volume correctly. The case for moving it is stronger if the split cuts across a fold or continues onto the wrong limb. |
+| The hair behind the ear points up in a single band. | Starting at the ear base, mark the spread of the tips at the top, side and bottom. Inspect the upper neck separately from the cheek. Compare the visible ear opening after any adjustment. | Keep a local upward cheek turn when the missing spread is confined to the nape. |
+| The rear thigh looks too busy. | Compare whorl diameter to visible thigh width. Below it, compare lock width and how sharply the locks separate. Check the lower leg at the same magnification. | Small, sharply split bundles below the whorl can coexist with an oversized whorl. Leave the smooth hock out of both edits. |
+| The lower tail looks like a comb. | Compare matching stretches along the shaft, counting visible gaps above and below it. On each side, trace how far a lock runs toward the tip as it drops away from the shaft. | A lifted plume and a hanging tail have different screen angles. Keep local sweep if the apparent discrepancy disappears after accounting for the pose. |
+
+A visible split counts as one gap in that view. It cannot establish how many parent hairs were used. Recheck the original profile and the second view after one local change. Record which landmark moved and which neighboring feature stayed intact.
+
 ### Correct the backing before adding density
 
 1. Check **Texture Slots** and the active image after each change of material or editor. A clumping mask and the color image may share perfectly valid UVs. Confirm a known colored landmark and protect the control maps before the first stroke.

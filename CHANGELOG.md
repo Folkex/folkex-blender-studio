@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for coat flow at parts, gatherings and whorls, asymmetric chest tufts, limb turns and short facial hair beneath whiskers.
+
 - Added separate checks for cheek width, throat and chest relief, and the direction of relative length changes across a coat.
 
 - Added a method for resolving occluded coat contours, ruff relief, lighting and fine facial hair without mixing incompatible reference poses or counting duplicate crops as new evidence.

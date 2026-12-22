@@ -41,6 +41,15 @@ Write down the two or three qualities that should survive at thumbnail size. A s
 
 Hide the marks and name the exact landmark that justifies each comparison. If an arrow could equally describe a shadow, a tuft crossing a boundary or a pose change, flag the uncertainty and specify the view needed to resolve it.
 
+## Trace changes in the direction of the coat
+
+Use short, staggered arrows from apparent root toward tip. Leave enough photograph visible to check the marks. Restore the board orientation and read each arrow against the local body axis. Spacing records how often you sampled the view. Infer density and hidden roots separately.
+
+- At a suspected part, check whether the tips diverge on either side. At a gathering they approach each other. At a possible whorl, follow several arcs around the same center and check how they open into the thigh. Confirm a shoulder ridge or a shallow leg hollow independently before assigning a structural cause.
+- Compare front, side and rear edge of one foreleg at equal height. Hair can descend in front, wrap back on the side and turn up behind. Trace the pattern toward the paw to find where it ends. Separate persistent features from possible compression after ground contact.
+- On a busy throat, mark the broad fan first. Compare both sides of the chest for different turns near the forelegs. In an overhead view, follow the spread behind the ears as it weakens along the curved back. Match local irregularity to the lead coat at full figure size.
+- In profile, separate the brow sweep, the downward turn near the inner eye, the arc under the outer lid and the lower cheek. Follow the short coat between whiskers from nose to bridge. Where two directions meet, look for a gradual turn before drawing a hard division.
+
 ## Map recurring coat markings across animals
 
 Choose a primary side view for identity. Prefer even, diffuse light for judging color. A warmer photograph or one with strong rim light may still show how far a marking reaches down the thigh. Record the individual and season when known. If the clipboard image lacks a profile, record any assumed interpretation such as sRGB. Assigning one cannot establish the original colors.

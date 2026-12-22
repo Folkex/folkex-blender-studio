@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-angle check for accidental neck bands and a way to isolate stale paint references from coat shading errors.
+
 - Added guidance for separating ear fur from exposed skin, balancing paired tip markings and investigating persistent muzzle artifacts.
 
 - Added a facial marking workflow with expression checks, directional brush diagnostics and repairs for abrupt changes in muzzle grain.

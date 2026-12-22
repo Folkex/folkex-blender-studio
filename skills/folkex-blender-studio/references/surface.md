@@ -239,6 +239,12 @@ For an expressive character, compare the painted and plain versions at the same 
 2. Keep a narrow lip opening legible inside a wider, softer tint at the corner. Soften the outer color transition selectively. Inspect from below for pale slivers.
 3. If a bright point resists painting, stop and isolate the visible surface. Check the active paint target, UV coverage, material assignment and adjacent mouth meshes from the same angle. Record any suspected intersection as unresolved until inspection confirms it. Verify the corrected area with the jaw both closed and open.
 
+### Check the neck from two directions
+
+If the head looks pasted on, follow one dark shape over the nape from behind and one pale shape toward the cheek in profile. Check the reference for a real collar marking before changing either. For an accidental ring, extend each shape a different distance across the join. Sample the adjacent pigment and keep a small area of the warmer ground visible between them. Check that the head still reads as part of the body at a distance.
+
+After painting, save the tiled image and the scene separately. Verify the image path in the reopened scene. A saved scene can still reference an older paint family, especially after **Save a Copy**. Check the junction on the bare mesh first, then with the approved coat under identical lighting. If the join appears only under fur, trace the hair color input and root coordinates before repainting.
+
 ## Trace a painted mark from mesh to file
 
 If Texture Paint opens on a magenta model, read the active material, paint slot, image and UV map. On a supplied asset, stop for any missing original. For a new mesh with an empty list, create a named Base Color image. Choose resolution for the area and camera. Use the dominant color as a fill for a base coat and a separate transparent target for a patch that will be composited later.

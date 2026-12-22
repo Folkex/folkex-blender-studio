@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added claw material checks for shared tiles, tangent UV names, selective dust masks and final relief wiring.
+
 - Added a surface check for reversed roughness detail, color leakage from wavelet layers and cumulative normal strength.
 
 - Added an eye paint and cover diagnostic for apparent gaze, relief, glint breakup and shadow ray tests.

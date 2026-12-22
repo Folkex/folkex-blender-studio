@@ -289,6 +289,14 @@ Zoom out and inspect layer bounds before delivery. A layer can extend outside th
 
 Check the transparent target against the actual UDIM list. Three occupied tiles including the first need three matching images in total. Inspect the stencil over the wire. Align shoulder blade and elbow for the front torso, then refit the hip separately. A raised muzzle can foreshorten the neck. Match its central band first, then refit the upper and lower patches independently. Register the paw, thigh and lower leg separately when the joints diverge. Rotate the stencil for the tail. Between passes hide the overlay and inspect the overlap from a second angle.
 
+### Check the boundaries of a face projection
+
+Give body, full face and jaw profile their own transparent image families on the same tile grid. When changing photographs, use **Reset Transform**, then **Image Aspect** before fitting the new view. Check the active receiving image separately. A fresh stencil can still paint into the previous pass.
+
+Use the eye, nose tip and lip corner to register a profile. If those fit but the ear misses, leave the ear to its own pass. Hide the stencil and inspect the profile paint from the front for paired streaks on the bridge. Inspect the front paint from the side for isolated color on the shoulder. Toggle each patch over the base and mask spill on the offending layer. Fill gaps from the view that sees the surface most directly.
+
+Check the exported RGBA tiles over the base, including the least populated tile. PNG compression changes storage and encoding time. Lowering it cannot recover lost detail or a missing alpha channel.
+
 ### Register tiled artwork and its wire guides
 
 - For equal-size tiles with matching profiles, open the first in Krita and use **Insert Many Layers** for the others. Save a layered master. Name one group per tile with its number and anatomical region. Keep the guide above a protected base and named corrections. Isolate each group and check orientation against at least two landmarks.

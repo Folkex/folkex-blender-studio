@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a cross-view inspection for jaw and face projections, independent tile exports and stencil resets.
+
 - Added anatomical alignment checks for projecting a side photograph across different poses.
 
 - Added Krita checks for tiled guide alignment, mouth coverage, mirrored patch and mask repair, speckle distribution and directional grain.

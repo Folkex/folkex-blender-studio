@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a ruff comparison that checks the editable extent of a masked coat and both child counts before diagnosing a missing diagonal behind the cheek.
+
 - Added a ground bounce comparison for underside fur and separate checks for local lift, child display, clump masks and roughness scale.
 
 - Added checks for shared coat images across duplicated particle systems and for belly fringe direction, grouping and reach at the inner leg.

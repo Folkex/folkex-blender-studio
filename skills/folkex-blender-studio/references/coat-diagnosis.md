@@ -196,6 +196,14 @@ Keep child count, clumping and view fixed. Compare a crowded front edge of the r
 2. Deselect a few redundant roots. Expand the retained selection to entire strands with **Select Linked** (Ctrl+L). Invert once (Ctrl+I). Clear clipping and verify the highlighted strands all the way to their tips from two views. If other regions, partial paths or mirrored partners would be affected unintentionally, stop and rebuild the selection. Remove only the verified surplus particles.
 3. Recomb and compare the generated patch to the saved version. If a nearby turn collapses, restore support at that turn. If the clump count barely changes, inspect the actual grouping controls before thinning further. From below, check for a dip in the outline caused by short paths. Correct their reach locally and compare the crest and throat again with the full mask restored.
 
+### Check a missing diagonal in a neck ruff
+
+Register the ear base, cheek and shoulder in the same profile. Mark where the upper locks sweep back and the throat locks fall. If the reference shows a diagonal meeting between them, compare that line in three views.
+
+- **Generated profile.** Record both child amounts. Temporarily reduce **Roughness → Random** to zero to count distinct groups. Check the crest and throat independently. Crowding under the jaw can coexist with a thin crest. Restore roughness before the lit comparison.
+- **Editable roots.** A neck density mask may display a short collar while the copied paths extend over the head and body. Inspect the editable extent from above and the side. Verify the actual selection behind the cheek before touching the central band. Protect the existing ear fan and shoulder turn.
+- **Lit profile.** Recheck **Display Amount** and **Render Amount** after a density adjustment. If both changed, restore the intended render count and compare at the previous display count before crediting a change to the guides. If the silhouette and number of groups match but the diagonal still disappears, inspect which way the two sets of shafts meet. Changing the randomness of the ends alone cannot establish that sweep.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

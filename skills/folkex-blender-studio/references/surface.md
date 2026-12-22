@@ -273,6 +273,13 @@ Judge coat color again with strands present. If pale flecks dominate a dark sadd
 - **Marks that stop at a seam.** Trace each cut from the detached sole to the leg. Carry a few dirt clusters across matching toe edges and check all four paws in a raised pose. If the mark only breaks in the distance, inspect padding and texture filtering before adding more pigment.
 - **Floating whisker dots.** Block in soft, staggered dots on their own layer above the lip. Compare with the actual strand exits from both sides and on an open muzzle. Reposition or remove stray dots before reducing opacity. A mirrored map can put matching spots under asymmetric whiskers.
 
+### Find the source of a dull or doubled marking on the face
+
+1. Isolate the fur color map. If a projected photograph left a second eyelid on the coat, toggle the projection to locate the imprint. Keep the real lid material intact. Mask the spill near the brow and sample several nearby fur colors to interrupt the printed ring. Check that blinking leaves no stationary eye outline.
+2. If the groom looks pale, compare the base, projected strand detail and finished groom under the same light. Hide the white speckles briefly. If warmth returns, reduce their coverage locally. Test a masked saturation increase only where the base still needs it. A brighter render by itself cannot identify translucency as the cause.
+3. Where the bridge crosses separate head and nose images, copy the filter settings, clear the copied mask to black and reveal the correction on the corresponding bridge in each layout. Feather the strand detail on both sides. Revisit saturation after reducing that coverage. If a warm bar appears, reduce the filter locally before darkening the nose.
+4. On a current groom, compare one large marking and a group of small ones. Trim the edges of an oversized mark. If the dark ground disappears, remove a few complete clusters. Strengthen individual pale strokes that vanish among overlapping strands, then inspect the face and profile at delivery size. Label older comparison renders with their map revision.
+
 ### Confine a reflection correction to the right skin
 
 For a material with an authored Facing response, preview the angular signal, the painted weight and their product separately. White in the weight preserves the signal, gray attenuates it and black suppresses this branch. Confirm that the eyelid ring follows the skin through an orbit while the view response changes. Inspect inner ears, toe gaps and the nose as controls. Check each tile before enabling the combined result. Modern shader controls may differ from legacy Specular.

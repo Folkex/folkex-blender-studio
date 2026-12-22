@@ -91,6 +91,14 @@ Compare the exposed inner eye, the fitted pair without the cover and the complet
 2. Keep an untouched source. Hide an original-size upper copy and scale a lower copy proportionally around the pupil center in the paint file. Restore the upper copy with a transparency mask. Keep its original pupil and enough of the inner iris to cover the enlarged pupil underneath. Fade the mask into the larger ring. Inspect for a second dark rim, a halo and center drift.
 3. Reload with the same camera and compare both eyes at face size. If a lid edge is harsh, test the contact independently of the iris scale. A dark band painted on a turning globe travels with the gaze. Check an upturn, sideways glance and blink. If the band floats away from the lid, move the correction to the lid or a contact effect that follows it.
 
+### Adjust the apparent iris size in the UV editor
+
+If a painted ring looks small under the lids, confirm which UV island drives the visible iris. Save the current UVs and a straight-ahead view. Keep other regions out of the selection, including any second eye that needs a different adjustment. Check whether the eyes share image space.
+
+1. On a radial layout, select the central UV vertices and grow the selection by rings. Set the pivot at the pupil center. Reduce the selected UV radius slightly with Smooth proportional editing. Keep the influence inside the intended island. The surface now samples a smaller part of the image, so a painted feature can appear larger.
+2. Recheck the pupil, limbal ring and outer UV spacing. The pupil may enlarge too. If the design fixes its diameter, restore the UVs and use the separate painted pupil method. Avoid squeezed rings or a visible kink where the falloff stops.
+3. Inspect both eye corners in the intended gaze before darkening exposed white. Check the lid opening, eye aim and reference first. An eye design that shows white for expression needs that contrast. Review a sideways glance and a full blink before accepting any darkening on the rotating surface.
+
 ### When the covered iris looks muddy
 
 - **Soft everywhere.** Confirm the cover is back in view and assigned correctly. In a transmissive Principled setup restore full alpha before evaluating transmission. Check surface roughness with the cover bump muted in a diagnostic copy. High roughness can blur the view even at full transmission.

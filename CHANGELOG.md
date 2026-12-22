@@ -2,6 +2,10 @@
 
 ## Unreleased · Private preview
 
+- Added a face texture review that separates projection spill, strand coverage and color corrections across map boundaries.
+
+- Added a reversible UV test for apparent iris size, with checks for pupil drift, shared sampling and expressive eye whites.
+
 - Added coat checks for overlapping patterns, chest bands, paw seams and the alignment of painted whisker roots.
 
 - Added a whole-animal review of skin sheen, lip transitions, inner claws and warm coat accents.

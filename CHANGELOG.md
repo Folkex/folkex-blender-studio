@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check distant mask leaks before lengthening a ruff and trim uniform overshoot without recombing.
+
 - Add a recovery test for shared whorl masks and separate stray reach, taper and bending controls.
 
 - Distinguish fine flank locks from stray hairs and verify a copied density group independently of child count.

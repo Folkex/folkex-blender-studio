@@ -322,6 +322,12 @@ Compare the flank and the belly edge separately at the reference scale. A contin
 2. Reduce the extra layer's viewport and render child counts together. Quiet random roughness temporarily to inspect the locks. Check inherited clump texture influence on the copy before increasing clump strength. Preserve shared images and source settings.
 3. If the groups become narrower but just as numerous, inspect parent spacing from the side and above. Distinguish paths hidden for selection from roots actually removed. Recheck the combined coat before adding strays. A sparse isolation view is insufficient to judge the finished outline.
 
+### Check a copied ruff at two scales before brushing
+
+1. **Frame the entire animal with the copy isolated.** A tuft that seems to float in front of the chest can start at a toe. Orbit to trace it back toward the emitter. Compare editable roots with the evaluated children, then inspect the actual **Density** group in Weight Paint on all four paws and around the mouth. If the copy shares weights with the base, give it a separate group before removing unintended weights. Verify the isolated result and the base again before using a broad **Length** brush.
+2. **Return to the neck at the intended viewing distance.** If the detail needs a narrower bundle, test the tip end of **Use Clump Curve** before the root end. Keep strand diameter fixed. Check whether inherited textures control the response. Preserve the shared sources and isolate any changes on the copy. Restore the base before deciding how many groups to keep.
+3. **Compare the isolated and mixed silhouettes in neutral shading.** If the entire layer falls short, check the available path length and **Timing → End** before growing guides. If the shape is good but the tips now overshoot uniformly, try reducing **End** at fixed **Random** on the copy. This keeps the longer guides editable. Recheck the crest and the underside. An overshoot confined to one edge needs a local correction.
+
 ### Diagnose a missing whorl or a fringe that disappears
 
 - **A cutout in the fine layer exposes skin.** Show the base alone from the same angle. Its whorl should still fill the cutout. If both layers lost the turn, restore the original weights before making another cut. Check whether the two systems share a mesh group. Copy the restored group, bind the copy to the fine layer's **Density** field and repeat a small test cut. Verify the base alone again. Sparse strays may need the full original footprint.

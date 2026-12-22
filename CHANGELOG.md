@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added Krita checks for tiled guide alignment, mouth coverage, mirrored patch and mask repair, speckle distribution and directional grain.
+
 - Added a coat correction workflow for paint targets, visible backing, temporary particle settings, local mark size and tile revision checks.
 
 - Added checks for separate groom and paint UVs, tiled sources, lighting bias and a repeatable five-view coat review with Krita annotations.

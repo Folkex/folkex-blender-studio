@@ -285,6 +285,30 @@ Copy and paste a selection onto its own layer. Hide the original briefly to veri
 
 Zoom out and inspect layer bounds before delivery. A layer can extend outside the canvas. Accepting an image crop at the existing canvas size may still discard those pixels. **Image → Trim to Image Size** can affect several layers at once. Preserve off-canvas source material in the master, check the scope on a copy and compare layer bounds afterward. A smaller document estimate does not establish a speed improvement.
 
+### Register tiled artwork and its wire guides
+
+- For equal-size tiles with matching profiles, open the first in Krita and use **Insert Many Layers** for the others. Save a layered master. Name one group per tile with its number and anatomical region. Keep the guide above a protected base and named corrections. Isolate each group and check orientation against at least two landmarks.
+- In Blender, export the intended UV selection as PNG at the matching tile resolution with **Fill Opacity** zero for an outline guide. Check face selection when **All UVs** is off. Use distinct output names. If a workflow moves UVs into the first square, work on a disposable copy. Record the actual offsets and undo the **sum**. Two moves of −1 in U require +2 to return. Check the numeric transform, the original island positions and the painted landmarks before continuing.
+- Dim the wire to check inner lips and folds. If visible paint ends at the rim while loops continue, fill the missed faces on a separate layer. Extend the color into the available gutter and soften the join using the lighter local lip tone. Check underneath in 3D.
+- For an exterior cover, isolate the guide and select the connected transparent exterior. Inspect for leaks through broken lines and for enclosed holes near the pads. Keep the cover above the corrections and hide the guide on export. A neat cutout can destroy needed padding. Preserve edge color beyond the island and test seams at reduced size before delivery.
+
+### Repair one side without losing individual markings
+
+Confirm that corresponding UV islands have mirrored positions and orientation. Copy the complete regions from the base onto repair layers. Inspect the transform center. The bounds of the pasted paint may end short of a canvas edge. To swap sides across a centered 4096 px tile, select the whole canvas and check a horizontal pivot of 2048 px. Compare the reflected toe tips and joints with the guide. Mask the copy away from the spine to retain the original off-center marks.
+
+If color exists on both sides but only one side shows detail, inspect the **transparency mask** alone. On a backed-up copy, reflect a duplicate of the one-sided mask across the tile. Convert both to grayscale paint layers and use **Addition** on the upper copy. Check for overbright overlap where both halves contain gray. Merge only these copies, convert the result back to a transparency mask and attach it to the speckle paint. Confirm the parent and layer icons, then break repeated pairs at the center with mirroring off.
+
+### Keep pigment, coverage and fiber direction independent
+
+| Symptom | Adjustment | Check |
+| --- | --- | --- |
+| Local color turns orange or gray | On a copy of **v) Texture Impressionism**, disable Hue variation and tune the **Saturation** and **Value** ranges independently with **Fuzzy Dab**. A predefined **sparkle** tip can scatter small flecks while preserving the preset settings. | Resample each color region. A range that suits the forehead may overwhelm the flank. Preserve the difference between ear tip and base in the pigment itself. |
+| Marks spread outside a narrow band | Inspect the sensor curve under **Scatter** as well as its strength. Reduce the pressure response if the footprint spreads too far. | Compare two strokes at equal size and pressure. A narrower spread can look denser even with the same number of dabs. |
+| Speckle obscures an eye or stripe | Fill the effect's transparency mask with black and reveal the interior of each marking with a soft white brush. Use a broken reveal for isolated clusters. | Keep fewer marks at the border unless a specific contour needs breaking up. White restores existing paint. Change pigment on the parent layer. |
+| Dots add detail but give no direction | Check the actual pattern resource, such as `11_drawed_furry.png` (512 × 512). Fill a separate layer, inspect direction in Normal and compare **Soft Light (SVG)** against the base. | To reverse the slant in place on the left half of a 4096 px canvas, flip just that selection about its own center at x = 1024 px. Follow local anatomy on rotated islands. Check tiling and tone down facial grain with its own mask. |
+
+Pattern grain changes the surface appearance. Confirm strand flow and silhouette separately with the groom visible.
+
 ## Identify what is actually reusable
 
 A mesh can reference external images, a generated asset can reference a collection, and a library file may require other library files. A usable catalog entry records the file containing the object, the asset identity, the version, the original scale and orientation, the dependencies, and the rights attached to the source.

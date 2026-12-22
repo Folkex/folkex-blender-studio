@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check the throat fringe from three angles. Document selection inversion, recovery after excessive cheek thinning and separate key counts for new and existing guides.
+
 - Check distant mask leaks before lengthening a ruff and trim uniform overshoot without recombing.
 
 - Add a recovery test for shared whorl masks and separate stray reach, taper and bending controls.

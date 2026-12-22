@@ -262,6 +262,15 @@ After copying a legacy neck system to the face, verify independent settings and 
 - **Lock count changes after painting.** Try returning some light values to an overly dark clump map. If quieting random roughness then reveals too many separate groups, inspect the distribution of roots on that patch. Recheck the lower jaw and the turn under the ear independently. A broad change to child count can alter both.
 - **A small patch needs stronger grouping.** With children temporarily hidden, mark an oval on the whisker pad above the lip. Raise clump weights only inside the mark and blur the perimeter into the quiet bridge. Break up the effect locally on the clump image. Verify the active image after switching from roughness, save it and restore interpolation and both counts. If grouping reads well but skin still shows between well-spaced roots, try slightly longer guides before changing density. Recheck lip clearance.
 
+### Thin the cheek without losing its turn
+
+A heavy cheek can contain many nearly invisible locks. Check the cheek density mask and a single root diameter separately. If painting a brighter clump map makes the area look *more* crowded, compare the original and revised map with interpolation and both child counts restored. Count the distinct groups between the mouth corner and the ear. The brush may simply have revealed groups that were already there.
+
+1. On a working copy, isolate one cheek by its roots. Protect the opposite side and the short face. Check from above before clipping the view. Identify the few paths supporting the turn behind the mouth.
+2. If selecting the paths to keep, leave their roots selected. Expand to whole paths with **Select Linked**, then **Invert** within the isolated editable set. If selecting the excess paths directly, skip the inversion. In either case, check that the supporting paths are outside the selection before removing any **Particle**. Orbit to check the far edge.
+3. Inspect the children with clipping cleared. Wide repeated gaps call for undoing the pass. On a large region try a different **Select Random** seed at the same ratio before changing the target count. On a small cheek, pick the roots to keep by hand. Repair single gaps with one interpolated guide at a time.
+4. Check **Add → Keys** for new guides and **Rekey → Number of Keys** for selected existing ones separately. The latter can recall an earlier value. Three keys give two spans. Keep a more complex bend if reducing its controls would flatten it. Compare the cheek with the ear fringe restored.
+
 ### Keep the lip line clear and the eye readable
 
 1. Look up at the mouth with children visible. Trace a crossing back to its origin. For a tip hanging over from the muzzle, correct its arc or reach. For growth on the lip itself, verify which group drives **Density**. Preserve the group, hide hair temporarily and use **Subtract** in Weight Paint over the offending vertex rows. Follow the mesh in wireframe around the entire bend. Check both lips for steps or spill onto the opposite side.
@@ -321,6 +330,12 @@ Compare the flank and the belly edge separately at the reference scale. A contin
 1. On a working copy, duplicate the body particle system with **Duplicate Settings**. Verify independent settings. Copy the mesh density group separately and subtract regions outside the intended upper flank. Assign that copy in **Vertex Groups → Density** on the new system. Matching names do not establish a binding. Toggle each layer alone. If the new layer still reaches the shoulder or the original loses coverage, check the assignment before editing guides.
 2. Reduce the extra layer's viewport and render child counts together. Quiet random roughness temporarily to inspect the locks. Check inherited clump texture influence on the copy before increasing clump strength. Preserve shared images and source settings.
 3. If the groups become narrower but just as numerous, inspect parent spacing from the side and above. Distinguish paths hidden for selection from roots actually removed. Recheck the combined coat before adding strays. A sparse isolation view is insufficient to judge the finished outline.
+
+### Give a long throat fringe depth
+
+In profile, compare the tips at the center of the throat with those near the jaw and chest. Lengthen only the middle if the reference calls for a fuller arc. In front view, comb the interior keys into shallow neighboring curves. Inspect the underside for crossings and check that the center has not opened into a straight slot. Bring back the cheek fringe and correct the few throat tips that jut through it before copying the system for narrower locks.
+
+If the new layer looks wiry, hold its reach fixed. In **Children → Roughness**, compare **Random** for the amount of disturbance, the adjacent **Size** for how frequently paths bend, and **Threshold** for how many show it. Try raising the threshold when the bent locks look right individually but too many of them compete with the base. Check the mixed coat at normal size before changing length.
 
 ### Check a copied ruff at two scales before brushing
 

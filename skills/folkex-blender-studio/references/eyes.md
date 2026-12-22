@@ -76,6 +76,22 @@ Read the viewport in order. The same shot can contain three different correction
 
 If the globe is partly hidden and the wireframe never reveals its center, report the change in visible rings and leave the exact pivot and displacement unresolved. A smooth gray pair at a distance can support a judgment about expression while leaving convergence uncertain.
 
+## Does the gaze survive the paint and the cover?
+
+Compare the exposed inner eye, the fitted pair without the cover and the complete face with reflections. Match the view, light and lid opening across checks. Record which stage first changes the apparent aim.
+
+1. Identify the faces in each material slot on **both** eyes. For a temporary vertex group mask check the polarity by looking for the recessed iris. If only the smooth cap remains, inspect the selection and inversion. Restore the cover after the paint check.
+2. Use the pole and radial loops to place the pupil. Hide wire lines to identify real painted spokes. After rotating the painting canvas, reset it and inspect the pupil at reduced size. Check its width against the opening between the lids on the head. An isolated disc can hide a pupil that reads as a pinprick once installed.
+3. Separate the dark center, the main iris and the dark outer rim. For a warm eye, concentrate saturated flecks close to the center and leave a quieter, lighter band farther out. Vary a few edge peaks with random tip rotation per dab. Trim detached dark loops. Reveal a Soft Light texture through a black mask only where it reinforces the color. Leave the moving catchlight to the cover. Inspect the pale return around the iris in an extreme sideways glance.
+4. Preview channels of the paint individually when deriving relief. Choose the one that resolves useful marks. Remap it on a separate branch into Bump Height, lifting the dark end if the pupil boundary looks carved. Compare the matte inner eye with and without relief before adjusting the cover.
+
+### When the covered iris looks muddy
+
+- **Soft everywhere.** Confirm the cover is back in view and assigned correctly. In a transmissive Principled setup restore full alpha before evaluating transmission. Check surface roughness with the cover bump muted in a diagnostic copy. High roughness can blur the view even at full transmission.
+- **Broken glint.** Inspect the cover's own UVs if they drive Noise Texture. Check for a stretched grid or a discontinuity at a seam. Noise Roughness changes the texture structure. Shader Roughness changes the reflection. Reduce cover bump until the highlight reads as one shape at display size.
+- **Dark only inside the socket.** Let the preview settle. In a Cycles comparison, route Light Path → Is Shadow Ray to a Mix Shader factor on the cover. Put the existing cover first and a white Transparent BSDF second. This selects a shader by ray type. A clearer iris with lost depth exposes a tradeoff in the shadow treatment. Keep the original for comparison and inspect the lid shadow before accepting the change.
+- **Aim shifts with view.** Compare the covered and uncovered pair from the front and three quarters under a second environment. Check refraction, tint and apparent pupil size individually before moving the eye. Repeat in the target renderer if its transmission or shadow handling differs.
+
 ## Recheck the eye after a muzzle change
 
 A broad Grab stroke can move the bridge and eyelids along with the muzzle. The separate eye can stay where it was. In the last matched view before the stroke and the first one after it, compare the visible lower edge of the globe, the inner corner and the clearance under the upper lid. A mismatched corner calls for inspection of the head before moving the eye.

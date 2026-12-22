@@ -153,6 +153,14 @@ Recheck the Mix sockets after rewiring. With UVs in A, Factor zero restores the 
 
 When borrowing coat color to darken a lid, keep the borrowed base on a separate layer. Hide it after painting the broken rim. Check the mask for a pale halo, then inspect the lid through a blink before accepting the transition.
 
+### When creases glitter or paw recesses turn green
+
+Inspect the settled highlight, the roughness image and the color texture separately. Keep a reference crop at the same size and exposure.
+
+- If a colored fringe disappears with a wavelet detail layer hidden, desaturate that band with a filter mask. Check the other contributing bands individually. Preserve the painted skin color and the original tangent normal channels.
+- If the target has softer reflections in the grooves but they are dark in the roughness map, try a descending curve on just the detail band. Match the broad value against the original crop before judging the local reversal. Check raised cells, grooves and UV borders under a moving light.
+- For fragmented highlights that survive the roughness check, compare a neutral tangent normal with the detailed version. Record both the image blend over flat tangent blue and the Normal Map strength. Change one at a time and inspect neighboring skin that shares the node. Reload the exported tile before evaluating the result.
+
 ## Keep openings clear while sculpting skin
 
 After transferring relief into Multires, compare the outer wing, inner nostril and rim in the same low view. For unwanted relief inside the opening, try a small Multires Displacement Eraser stroke on a copy. Check the underlying form immediately. The brush can also erase earlier sculpted folds. Reserve Smooth for blending a transition where averaging neighboring points is acceptable.

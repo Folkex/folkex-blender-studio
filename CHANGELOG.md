@@ -2,6 +2,10 @@
 
 ## Unreleased · Private preview
 
+- Added a surface check for reversed roughness detail, color leakage from wavelet layers and cumulative normal strength.
+
+- Added an eye paint and cover diagnostic for apparent gaze, relief, glint breakup and shadow ray tests.
+
 - Added paw contact mask checks, a three-input roughness comparison, regional normal controls and a procedure for tracing eyelid glints and muzzle seams.
 
 - Added a wet-nose diagnostic and a sculpt-to-texture checklist covering view dependence, pigment order, UV correspondence, tangent normals and detail bands at seams.

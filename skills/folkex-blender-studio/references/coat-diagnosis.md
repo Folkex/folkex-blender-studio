@@ -199,6 +199,14 @@ On a saved copy of a legacy particle groom, compare the same front, side and und
 3. **Even grouping across the shin.** Mark the hollow on the reference. If it separates a smoother front from a tufted rear, check the active clump image and its polarity on a small area first. Weaken the front while keeping a few bundles along the hollow where the reference shows them. Review at paw scale before changing guide spacing again.
 4. **Fine locks expose skin.** At fixed guide spacing, toggle **Children → Clumping → Clump Noise**. Count smaller divisions across one span and inspect the skin between them. Reduce the noise if it disrupts the sweep. If the divisions read well but the bases are too narrow, try raising the early interior point of a descending **Clump Curve** with the tip end fixed. Reject the edit if it merges the tips or hides the part. Confirm the result with the full coat and the paw flexed before production use.
 
+### Split the paw from a shared leg groom
+
+Mark the intended transition around each foot before editing weights. If the fur around a raised dewclaw belongs with the paw, follow that rise in both masks. A level cut can leave an isolated patch of leg hair. Check the copied paw group for stray positive weights higher up the inner leg. Inspect leg alone, paw alone and both together at the same scale.
+
+- **A noisy toe silhouette after duplication.** Verify the paw has independent settings. Compare **Clump Noise** on and off there with the clump curve unchanged. If the toe groups become clear but remain chunky, compare their profile along the curve. Check child counts in the viewport and render separately.
+- **Clean front toes and widely spaced rear locks.** Keep the settings that worked on the front. Inspect the hind sole obliquely. Look for sparse guide rows on the facing walls of the digits and around the central pad. Correct the emission boundary first. Add support in the remaining strip, preserving the uncovered pad and the cleft. Check that both feet still read as separate toes with children visible.
+- **Variation is absent, then overwhelms the edge.** A near-black roughness image can suppress variation even with Random Threshold at zero. Verify the active influence and image. If white increases it, open up the toe crowns a little and revisit the front and bottom margins. Ease the signal at those edges if they fray. Save the image and check both pairs with the legs visible.
+
 ### Preserve clearance over each toe
 
 1. Set the length over the toes and under the paw separately in side wireframe. Isolate the guides with **Hide Unselected**. Use **Clip Region** (Alt B in the demonstrated keymap) to see the toes from above. Clipping controls visibility. Check the actual selection before editing.

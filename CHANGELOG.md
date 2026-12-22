@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add separate checks for paw and leg density, inherited clump noise, sparse hind toe walls and roughness spill at the toe rim.
+
 - Add a hindquarter check for shared control images, thin coverage under crowded locks, guide lift and the direction of the rear fringe.
 
 - Add a tail tip diagnostic for hooked guides, tightly grouped ends and recovery from an excessive density reduction.

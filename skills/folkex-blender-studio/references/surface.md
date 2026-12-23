@@ -197,6 +197,17 @@ Record radius, zoom, sign, strength and the active brush texture at each pass. C
 
 For access to the mouth, limit a linked selection with a temporary hidden boundary and use **Face Set from Edit Mode Selection**. Orbit to check what the set includes. Hiding the set affects faces on the active mesh. Separate eyes, teeth or tongue can still obscure the work. Use Local View for object isolation, then exit it and reveal hidden regions before checking the assembled mouth.
 
+## Check a palette change across materials
+
+Keep a neutral portrait and a working copy. Lock the camera and exposure. Inspect the same ear edge, muzzle and both pupils at portrait size. Make one conspicuous hue change on the copy to reveal which parts actually follow the edit.
+
+1. **Skin and fibers.** Trace the final pigment signal into Base Color. Insert Hue/Saturation/Value after the color mixes, leaving normal and roughness data alone. Start with Hue 0.5, Saturation 1, Value 1 and Fac 1. A hue sweep leaves neutral markings nearly unchanged. Value can shift the pale muzzle too. If a colored fringe stays behind, check the hair material, source image and root coordinates. Match the transform at the equivalent point on the strand path. Check whether multiple coat lengths already use that same material before adding a second correction. Pasted nodes remain independent on later edits.
+2. **Iris.** Confirm which slot owns the colored part. Inspect the existing path for a correction before stacking another. Compare both eyes with the sclera, pupil and outer highlight held constant.
+3. **Clothing.** Count material users and identify the pieces that should change together. For a two-piece accessory sharing cloth with a jacket, click the material user count on one accessory piece to make a single-user copy. Name that copy and assign it to the other piece. Check the original jacket panels again. A material copy can still reference shared images and node groups.
+4. **Grazing edges.** A band of the old color along a fold can come from Principled Sheen Tint. Temporarily try an unmistakable tint and watch the receding ridge and the face of the weave separately. If the ridge follows the test, restore a tint suited to the new cloth and check it under the original lighting. If it stays put, inspect the texture, seams and reflected light.
+
+Compare the new palette under the original lights first. Then hold the materials still for a lighting comparison. When a colored side light hides the far pupil, try moving it toward the camera side before raising power. Check both eyes again before adding a background light for silhouette separation. Save the combined treatment separately from the two comparisons.
+
 ## Check detail before model delivery
 
 When fine marks disappear on leaving Sculpt Mode, read **Viewport**, **Sculpt** and **Render** on the same Multires modifier. Compare a small region at matching levels within the memory budget, then restore the intended working level. Raising Viewport changes what the artist sees. Check any exported surface independently.

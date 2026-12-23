@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added palette checks for shared fur, separate iris slots and split cloth users, including a grazing-angle sheen test and a fixed-light portrait comparison.
+
 - Added three crop comparisons to separate glare, radial dispersion and painterly filtering from loss of detail in the underlying groom.
 
 - Added a split between preview and delivery paths when comparing compositing effects on one render.

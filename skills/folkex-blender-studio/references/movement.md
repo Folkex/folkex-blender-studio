@@ -248,6 +248,23 @@ For a moving tail, follow the base and tip through one reversal. Record the firs
 
 If a pasted hold unexpectedly drifts, compare the channels included in the copy with the channels influencing the pose. Hidden curves, unselected controls and a moving parent can all affect the result. A repeated value at two keys does not guarantee constant interpolation between them. Read the handles and any modifiers as well.
 
+## Separate lip lift from compression during a head turn
+
+Compare a relaxed face, the first visible change and the strongest pose at similar head angles. Describe the visible action before inferring the character's intent. A pale strip of teeth can mean several things.
+
+- **Jaw opening** changes the distance between the upper and lower tooth rows. Track the chin in profile.
+- **Lip lift** exposes a longer section of the upper canine even when the jaw gap barely changes. Follow the lip edge from center to corner, then check the other side from below for a tooth piercing the rim.
+- **Corner retraction** pulls into the cheek. Check the cheek volume from three quarters. If the mouth reads as a smile, compare backward travel with upward travel and inspect the upper muzzle and eyes together.
+- **Compression** gathers the muzzle behind the nose. Check fold onset against the lip movement. If the bridge creases before the lip rises, inspect the wrinkle control and any corrective driven by the same pose. Changing the last key alone can leave the first crease too early.
+
+Block the strongest pose on the intended turn, then bracket it with the actual resting face from this shot. Preserve existing gaze and blink keys. Use pose mirroring only for verified pairs. For a biased muzzle, check head perspective first, then adjust tip angle and individual nostrils with mirroring off. Restore the previous mirror setting. Inspect the bridge from above and the rim in profile at the intended subdivision level.
+
+### Find a pause inside the lift
+
+Compare lip displacement over adjacent intervals of equal length. If the first shows little change and the next shows a clear lift, insert a key for the partial pose. Sample a slightly more advanced pose and move that key later to let a little movement continue through the quiet interval. Bring a near-peak sample earlier to shorten the accent. Inspect the handles for a dip or an unintended second peak.
+
+Keep a fixed head view for diagnosis. If the turn masks the timing, record the current mute states and temporarily mute only the relevant head movement on a working copy. Restore those states and replay the approach, turn, blink and release at shot size. Check when the last tooth disappears and whether the folds soften with it. Keep verification pending if the combined view is missing.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

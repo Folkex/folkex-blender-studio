@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate excess density at the philtrum from an oversized patch under the nose before laying out whiskers.
+
 - Add a root selection procedure for overlapping toe guides and separate dark tail coverage from changes in clumping and taper.
 
 - Add a test for dark tips obscuring a pale ear marking and distinguish crown coverage from local density. Recheck the outer ruff and small locks after a neck trim.

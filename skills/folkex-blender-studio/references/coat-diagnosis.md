@@ -278,6 +278,12 @@ Check the bare material in profile, the bare mesh from the front and the coat fr
 2. **Growth.** Trace the short face layer to its density group. Follow the nostril loops from the side and check the concavity below the nose from the front. The sides can need more growth while the center needs less. Check the mouth line and the top of the bridge. Mark the adjusted growth boundary separately.
 3. **Reach.** Inspect roots against the second mark. Within an approved working copy, repair sparse support inside the boundary and identify roots spilling outside it. Taper the last row toward bare skin. If a bald ring appears with children on, try restoring a little length before expanding the footprint again.
 
+### Open the groove below the nose
+
+Check the front portrait with each muzzle layer alone and then together. If the central groove disappears only in the combined view, ease the extra layer's **Density** along the groove on a copy. Blur its two inner margins and check the overlap again. If the hair is now sparse but still starts too close to the nose, inspect the base layer separately. Open a small notch immediately below the nose and preserve the strip above the lip. Check the profile and both mouth corners. A continuous gap down to the lip means the base cut went too far.
+
+Before placing whiskers, preview the approved body texture on the bare muzzle and locate the spot rows. Give whiskers a separate named system. In a legacy hair setup, thin and shorten the initial paths so they do not obscure the surface. Two segments can show an initial bend. Check the intended curve before deciding on the final resolution.
+
 ### Recover whisker spots hidden by the short coat
 
 Inspect a few dark centers and the pale intervals between them. Compare the source image, the bare shaded muzzle and the generated coat at matching scale. If the dots are distinct in the image, mark them on the surface before restoring the complete shader. These are marks in the coat. Long whisker placement needs a separate check.

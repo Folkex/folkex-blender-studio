@@ -95,6 +95,19 @@ Older rigs may show layer buttons for visibility and Bone Groups for selection a
 - Read the heel, ball and toe pivots as a sequence. Identify when load leaves the pad. If a toe rises correctly and the pad stretches, inspect the bridge from the stretch helper to the pad deform group.
 - For a tail, distinguish a broad curve shared along the chain from a local correction at the tip. Check whether the base already inherits pelvic rotation. Two tails can use one action with separate rest directions and clearance checks.
 
+### Select a control by what needs to stay fixed
+
+| Shot requirement | First control to inspect | How to judge it |
+| --- | --- | --- |
+| Lower the chest with a planted paw | IK goal and pole | Track a pad against a floor mark while the shoulder descends. Check the elbow plane and the load on the toes. |
+| Swing a paw freely or paddle | FK from the shoulder through the wrist | Trace the paw arc and the timing of each joint. The same limb can need a fixed goal again at landing. |
+| Turn the muzzle toward a sound | Head goal with neck support | Compare the direction from above and the silhouette in profile. For a passive head bob, inspect how motion travels from the chest through the neck in FK. |
+| Lift the chest while keeping the pelvis low | Separate front, middle and rear spine controls | Watch rib cage spacing and the belly contour. For a long twisting arc compare rotations along the spine. |
+
+**If a leg jumps during a switch**, find the bone receiving both chains. Follow its output through any stretch helper to the weighted bone. On an ordinary stack with full IK Copy Transforms above a driven FK Replace, a lower influence of zero leaves IK in control. At one the later FK result wins. One driver can perform this handoff. Verify the actual target names, spaces, input property and driver expression.
+
+Before switching, match the incoming controls to the outgoing evaluated pose. For IK check the paw transform and bend plane. For FK compare rotations down the parent chain. Step across the change and compare the elbow or hock, pad and toe in world space. A matched ankle can hide a paw twist. A colored influence field alone cannot show whether a matching operation exists.
+
 ### When the toes spin during a foot roll
 
 Identify the weighted chain and the control chain. In a reverse foot their directions can oppose each other while the bones overlap. Mark one pad and the outer toe. Rotate the toe control and the upper control separately. Check both landmarks from the side and along the foot. A fixed tip can hide rotation around its own shaft.

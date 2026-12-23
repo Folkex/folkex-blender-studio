@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Choose IK or FK by contact and motion intent. Trace a driven limb switch from its constraint order to the paw.
+
 - Add pre-bind checks for reflected transforms, reversed faces, seam separation and misleading automatic weight tests.
 
 - Trace toe roll, IK reach and stretch endpoints. Add a measurable check for competing location constraints.

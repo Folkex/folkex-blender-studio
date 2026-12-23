@@ -249,6 +249,24 @@ Mark the intended transition around each foot before editing weights. If the fur
 2. Comb forward over the toe tops and downward on the sides where supported by the reference. If a short path refuses to lie down, record **Deflect Emitter → Distance** and test a small reduction at the model's scale. Inspect from the side for penetration. A single straight segment cannot hug a convex toe. Keep a little lift until the path can bend, then restore the previous brush setting.
 3. Orbit to expose the inner faces between digits and the heel. Distribute additions evenly before thinning. If a cleanup removes a needed turn, restore the original selection and try a smaller distance. Use Count 1 for isolated gaps. Check each claw and pad from below. Distinguish an overhanging tip from an unwanted sole root before removing any particle. Clear clipping, reveal the hidden guides and check all four feet on the full animal.
 
+### Find the last row of hair around a nose pad
+
+Check the bare material in profile, the bare mesh from the front and the coat from both directions. Keep three outlines distinct.
+
+1. **Material blend.** A hard line still visible on bare skin belongs upstream of the groom. If a color attribute mixes two textures, preview that attribute and verify which side each value selects. Move the boundary a little and soften its edge. If the nose texture climbs too far up the bridge, pull it back before touching the hair. Mark the resulting pad outline on the shaded surface.
+2. **Growth.** Trace the short face layer to its density group. Follow the nostril loops from the side and check the concavity below the nose from the front. The sides can need more growth while the center needs less. Check the mouth line and the top of the bridge. Mark the adjusted growth boundary separately.
+3. **Reach.** Inspect roots against the second mark. Within an approved working copy, repair sparse support inside the boundary and identify roots spilling outside it. Taper the last row toward bare skin. If a bald ring appears with children on, try restoring a little length before expanding the footprint again.
+
+### Recover whisker spots hidden by the short coat
+
+Inspect a few dark centers and the pale intervals between them. Compare the source image, the bare shaded muzzle and the generated coat at matching scale. If the dots are distinct in the image, mark them on the surface before restoring the complete shader. These are marks in the coat. Long whisker placement needs a separate check.
+
+- Look along the muzzle from above and below. Excess lift can coexist with sparse coverage. Compare the reach of the leading and trailing rows before adding parents. Check the lip corner after each change.
+- If a separate pad layer is justified, preserve the original groom. On a copy, restrict a duplicate density group to the patch, checking under the jaw for stray islands. Verify independent settings and inspect the full extent of copied parents. A density group can hide unrelated guides in the preview. Check each layer alone and together for doubled coverage and a visible seam.
+- Test two small spots on a separate image. With a direct density influence, a white field carries the coat and dark centers reduce coverage. Check that the active UV map places each spot under its mark. Confirm **Influence → Density** and **Hair Length** separately, including any inherited influences. A dark center seen through fewer fibers cannot prove that individual paths got shorter.
+- If a dab looks broken, inspect the brush texture and its mask before increasing image size. Compare a plain stamp on the same canvas first. If the mark still spans too few texels, check UV allocation and resolution. Keep deliberate noise on the surrounding clump image separate from the spot mask.
+- Read **Display Amount** and **Render Amount** on each system after the final assignments. They may differ during setup. Check the shaded result at its intended distance. Stop if the spots merge, the lip disappears or a pale border reveals the pad.
+
 ### Bend a facial guide without losing the part
 
 Work on a copy of the approved direction pass in legacy Particle Edit. Look closely at a single path. If it has only a root and tip, **Subdivide** once in Point selection to give it two segments and a middle control. Check the selected region before applying this to a whole coat. Skip paths that already have the controls they need.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate nose pigment, hair growth and guide reach. Trace faint whisker spots through the painted image, particle influences, copied guides and viewport versus render amounts.
+
 - Add checks for a foreleg with repeated arcs, a chest hollow, a crest obscured by two overlays and a cheek sharing clump weights with the body.
 
 - Add a shoulder diagnosis for base fill, smaller locks and stray hairs. Check split thigh coverage and isolate the clump and roughness images at a whorl.

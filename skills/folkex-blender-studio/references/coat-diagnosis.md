@@ -404,6 +404,28 @@ A full throat can have faint clumps and still need extra guides on its centre li
 
 Finally look straight under the muzzle. If a vertical split remains, inspect the roots along the centre. Add support only in unexpectedly wide intervals and follow the flow on each side. If the field is continuous, check whether the two banks are combed away from each other. Review in front and profile with the other systems visible.
 
+### Separate curvature from grouping on the legs and chest
+
+- **The front leg looks ribbed.** Check the elbow, middle and wrist separately. If the elbow is straight but rows below it form deep repeating bows, bend the elbow guides and relax the intermediate points lower down. Switch to tip selection to vary the final turns in small groups. Restore children and compare the inner and outer views before painting clump strength. A smooth side view can hide rows of identical arcs on the front.
+- **The rear fringe looks cut straight.** Inspect the roots from behind before thinning. In profile, check whether a short, flat bottom edge and a projecting middle have joined into a single line. Try lifting and extending the lower fringe while shortening the middle slightly. Stop if the change hides the paw or moves the bend of the hock.
+- **The chest is busy in profile and hollow in front.** Trace the narrow band of parallel guides above the spreading fan. Exclude the fan and the upper transition from thinning. Check the remaining roots for pairs and holes individually. Once the side rounds out, look straight into the depression between the forelegs. Lengthen only the short guides inside it. Preserve the central break and compare both shoulder joins.
+
+### Find the layer that straightens a broken crest
+
+Register two landmarks in a side view, a dip along the crest and a gap between locks below it. Compare the base alone, base with strays, base with dark guards and all three together on a working copy.
+
+- If the **interior gap** closes under the strays, trace their **Density** group. Try a small reduction over the roots feeding the gap and soften the boundary. Check **Parting** separately. Back it off if the stray coat starts making conspicuous divisions of its own.
+- If the **dip** disappears, look for long paths bridging it. Save the base settings, temporarily show its parents with an exaggerated width and follow their fall when combing each overlay. Leave some independent tips. If dark ends still look blunt, check their taper separately. Restore the base width, shape, path randomization, children and any viewport aids before evaluating the combined edge.
+- If the crest works but the throat has a single long point, show the cheek and underside together. Check for short ends at both joins before trimming the middle. Extend the deficient side of each join and check front width as well as profile.
+
+### Give the cheek a local clump control
+
+For many small, sharply gathered locks, first comb a few neighboring banks toward common ends. Keep smaller groups between them. Use the front view to check spacing and the side to check the sweep.
+
+1. Trace **Vertex Groups → Clump** on the cheek and adjacent systems. If others need the existing group, leave it intact. A duplicate of the cheek's **Density** group can supply a local footprint. Rename the copy and assign it only to the cheek's **Clump** slot. Verify that growth still reads the original.
+2. The copied gradient would weaken grouping wherever growth is sparse. Establish the intended baseline across the active roots, including the underside. For a direct, non-inverted influence, test full weight there, then reduce it locally and feather into the rear locks. Compare a neighboring system before and after.
+3. Restore children. If the cheek now looks thin and diffuse, check child amounts at fixed clump weight first. If coverage returns but the locks remain weak, recover part of the local weight. Recheck the join with the short face hair visible. A clean isolated cheek cannot establish that the transition works.
+
 ### Inspect the generated coat without mistaking display contrast for density
 
 1. On a disposable copy, record child settings, the particle render material and viewport shading. In **Solid** with **Color → Material**, give the hair a contrasting material slot via **Particle Properties → Render** and its material's **Viewport Display** color. Changing this assignment can affect renders. Keep production materials intact.

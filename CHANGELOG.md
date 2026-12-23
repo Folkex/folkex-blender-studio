@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for a foreleg with repeated arcs, a chest hollow, a crest obscured by two overlays and a cheek sharing clump weights with the body.
+
 - Add a shoulder diagnosis for base fill, smaller locks and stray hairs. Check split thigh coverage and isolate the clump and roughness images at a whorl.
 
 - Add a reversible base-guide comparison for dark guard hairs. Separate root placement, lock count, reach, tip scatter and the pigmented length of each strand. Verify material isolation and the final camera view.

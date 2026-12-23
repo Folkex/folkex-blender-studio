@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Map facial movement across contrasting poses and separate a mouth opening from a muzzle lift and a blink.
+
 - Add three-view limb fitting, a roll-order check and a paw duplication audit before skinning.
 
 - Choose IK or FK by contact and motion intent. Trace a driven limb switch from its constraint order to the paw.

@@ -40,6 +40,18 @@ Inspect the copied bones alone before binding. Count the digit segments, tips an
 
 On a bound copy, move the hind paw alone. If the original bones follow, trace the links. If only the front surface moves, inspect the weights and group names. A clean list of names cannot prove either result. For a belly helper, check the centerline from the front and watch for movement in the spine and planted paws during an isolated breath.
 
+## Find the part of an expression that is missing
+
+Compare a relaxed face, an open jaw and a raised lip from similar angles. Stabilize the head against skull landmarks. Mark the corners, changes in the lip tangent, whisker roots, nose tip, cheek hollow, lower lid and brow. Track the gaps between them. A different subject or head angle can suggest a bend but cannot establish travel, timing or a fixed bone count.
+
+| Symptom | Isolated check | Combined check |
+| --- | --- | --- |
+| Every open mouth looks angry | Open the jaw with the upper lip at rest. Follow the corner into the cheek hollow and check clearance around the lower teeth. | Hold the jaw angle and add a lip curl. Look for a local change above the canine and compare the nose-to-lip gap. |
+| A lip lifts like a loose flap | Inspect the pad carrying the whisker roots above the lip. Trace a second path from the corner along the outer jaw. | Check the turn of the nose bridge and the compression above the pad. Watch the whisker roots from the front for sliding or a double transform. |
+| A cheek rise closes the eye | Freeze the gaze. Test brow tilt, soft tissue under the eye and lid closure separately. | Blink halfway through the cheek rise and inspect both lid margins against the globe. Reopen to the narrowed expression, then release the face to neutral. |
+
+Place candidate joints where neighboring regions change direction or move independently. A drawn path establishes landmarks only. Decide hierarchy and weighting from the isolated and combined poses, including an asymmetric version with the opposite corner at rest.
+
 ## Before an automatic bind
 
 Check the mesh before diagnosing the rig. Keep an untouched source and record the rest pose, object transforms, modifiers and any existing weights. On a rigged asset, changing the rest basis or welding vertices can invalidate animation, shape keys or bindings.

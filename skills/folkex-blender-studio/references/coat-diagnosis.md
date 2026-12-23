@@ -314,6 +314,25 @@ Confirm that the pale marks begin on the skin. Inspect the head coat alone and w
 2. Replace the test color with the local skin sample. Use a second Mix to build the factor for this skin-to-coat blend. Set its A to white, B to the rising ramp and Factor to the isolated socket channel.
 3. Check three points. Outside the socket the factor should be one. Inside the mask it should be low at a root and high near its tip. A uniformly dark brow suggests an overextended mask or ramp. Restore full shading before judging contrast.
 
+### Let a few long hairs break a close muzzle
+
+If the profile reads as a single smooth shell, isolate a sparse fringe above the short hairs. On a verified working copy, give it independent particle settings and a copy of the density group. Preserve the exclusions for the nose pad and lips. Fade the rear boundary before the cheek, trim surplus parents and inspect the lower jaw with the base coat and whiskers visible. A continuous second outline means the fringe is too crowded or too long.
+
+If Random barely responds, trace both the particle texture influence and the Roughness 2 vertex group. A layer can inherit both while Clump has its own separate inputs. Record the actual fields before testing each influence independently on the copy. An old Random value can become excessive as soon as a restricting mask is lifted. Start low again, then judge Size and Threshold separately. Keep the original maps intact.
+
+### Check the crown of a tail before changing the whole curl
+
+Inspect the shaded back from above, then isolate the base, broad locks and dark accents in turn. If the same paired roots recur, turn X Mirror off before editing. Replace only conspicuous pairs with staggered guides. Match the existing key count in the Add brush. Its Keys field and the path preview steps control different things. Follow the base direction with each secondary layer while varying the bend.
+
+If short strands still cross on top but the long side locks need their curl, copy the tail weights into a separate group. Paint a soft strip over the short paths and inspect it from underneath. Assign the strip to Kink with its influence inverted, keeping Density unchanged. Check that the crown settles and the sides retain their curl. If a few tips still break the contour, look down the axis to find the long guides before changing any group.
+
+### Reduce simulated guides without losing the belly outline
+
+1. Keep an unmodified groom and capture the same side view of the complete coat and each long region proposed for dynamics. Mark the low point of the belly, the rise toward the thigh and the transition behind the front leg. Check that X Mirror is off.
+2. On an independent copy, compare the active density weights with the generated patch. In Particle Edit with children visible, select the roots to keep in wire view. Check both sides and underneath for legs selected through the belly. Protect the transition band and hide the keep selection. If child display stalls, use the marked weight boundary to identify candidates instead.
+3. Inspect the visible remainder before removing confirmed surplus parents from this system alone. Reveal the protected paths. If the outline holds but the patch looks transparent, increase interpolated child amounts gradually and check both display and render. If a turn disappears, recover its supporting guides first.
+4. Compare the same camera in a second render slot with all intended layers restored. Judge coverage, lock direction and landmarks even if individual hairs shift. A static match establishes appearance only. Compare motion and simulation time separately before claiming a speed improvement.
+
 ### Recover whisker spots hidden by the short coat
 
 Inspect a few dark centers and the pale intervals between them. Compare the source image, the bare shaded muzzle and the generated coat at matching scale. If the dots are distinct in the image, mark them on the surface before restoring the complete shader. These are marks in the coat. Long whisker placement needs a separate check.

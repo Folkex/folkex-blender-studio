@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Trace roughness on a sparse muzzle fringe, separate tail curl from mirrored locks and compare coat coverage after reducing guides for dynamics.
+
 - Separate lash angle from placement, localize dark roots around the eye and check a crowded join before thinning it.
 
 - Distinguish mirrored throat roots from repeated locks, align neighboring grooms and preserve depth across a light chest patch.

@@ -26,6 +26,15 @@ Use two freely translating pose bones pointing in different directions. Compare 
 
 For a rotation error, track which points stay fixed. On two separate, fully selected edit bones, Individual Origins keeps each head in place. Bounding Box Center turns the pair around their shared bounds. A 3D Cursor pivot gives both the same external center. Check that point against the intended hinge and restore the previous cursor, pivot and orientation after testing.
 
+## Before an automatic bind
+
+Check the mesh before diagnosing the rig. Keep an untouched source and record the rest pose, object transforms, modifiers and any existing weights. On a rigged asset, changing the rest basis or welding vertices can invalidate animation, shape keys or bindings.
+
+1. **Read scale first.** Inspect object and parent transforms. One reflected axis can make a blue exterior misleading. On an unbound diagnostic copy, compare the same view before and after applying just the intended scale. Confirm the dimensions and inspect face direction again. Applying every transform also changes other reference data.
+2. **Check the intended outside.** With Face Orientation enabled, orbit under the jaw, between the legs and around the ears. For a closed shell with reversed faces, compare Recalculate Outside on the selected component and inspect again without the selection tint. Inside deliberately reverses the chosen side. Inspect open rims, internal faces and separate linings before using it.
+3. **Distinguish a split seam from poor influence.** Inspect matching vertices on each side of a suspected crack. On a disposable copy use Merge by Distance only for the intended weld, recording the selection, threshold and removal count. Zero removals covers just that test. Preserve independent lids, lips, teeth and overlapping attachments.
+4. **Compare the same motion.** Hold the armature, bind settings and view fixed. Move one paw by a known amount, inspect its neighbor and return to rest. If the other limb follows, compare group weights at both landmarks. An orientation overlay cannot certify a bind, and changing normals alone does not recompute weights already stored.
+
 ## From the control to a vertex
 
 | Stage | Evidence to record | A failure this can expose |

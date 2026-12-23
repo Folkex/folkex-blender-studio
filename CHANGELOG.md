@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add pre-bind checks for reflected transforms, reversed faces, seam separation and misleading automatic weight tests.
+
 - Trace toe roll, IK reach and stretch endpoints. Add a measurable check for competing location constraints.
 
 - Distinguish the point an eye aims at from the local axis used to aim it.

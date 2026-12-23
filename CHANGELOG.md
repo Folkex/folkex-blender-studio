@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Pose Breakdowner workflow for controlling the release of a sustained gesture and checking which poses supply the blend.
+
 - Added a timing check for spreading a late head turn across a lift without displacing the contact keys.
 
 - Added a neck silhouette check for lost control offsets and a way to compare neck and muzzle lift rates.

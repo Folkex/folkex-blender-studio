@@ -403,6 +403,16 @@ When the final pose reads well but the nose darts sideways at the top, check the
 - **Extend the transition.** In the Graph Editor, isolate the relevant curve and note the frame numbers. Place the 2D Cursor at the intended start time and starting value. On a working copy, try tilting just the intervening keys about that pivot toward the protected arrival. A graph rotation changes time as well as value. If frame positions must stay fixed, edit values vertically at the marked times.
 - **Check the result.** Compare key times with the markers, especially around closely spaced contacts. Correct any time drift. Try Auto Clamped handles at an unwanted overshoot, then inspect both sides of each join and the return from the pose. Check all quaternion components together and replay the evaluated head path. Restore each editor's pivot separately.
 
+### Let a held gesture release at different speeds
+
+In profile, mark the end of the call, the fastest part of the drop and the first settled look. Compare the angle of the upper muzzle and the height of the eye relative to the chest at equal time intervals. If the animal drops too early, hold more of the raised pose at the first intermediate frame. If it seems to pause twice, check for an unintended flat tangent during the drop.
+
+1. At the chosen frame, select just the controls that participate in the gesture. In Pose Mode with the pointer over the 3D Viewport, use Pose Breakdowner (Shift E in the demonstrated keymap). The same shortcut over the Graph Editor can open extrapolation options.
+2. Preview the two ends of the blend. Zero percent favors the preceding key and one hundred percent the following key. These percentages describe pose influence. They say little about elapsed time or the distance the nose will travel. Different controls can have different neighboring keys. If an endpoint surprises you, check each selected track.
+3. Confirm and verify the new keys. Set a pose near the lower angle at the exit of the fast section. Go back to its entrance and keep more lift there. Recheck which endpoints the tool uses after each insertion. Watch the evaluated arc through both joins, including the turn that follows the drop.
+
+For a head that stops rising too soon, preserve the intended high angle and try reducing the preceding lift across the neck and head. This leaves room for the last small change while the feet stay planted. Check the silhouette from the front as well. A copied lateral pose can create an abrupt reversal even when the pitch reads well.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

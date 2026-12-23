@@ -169,6 +169,19 @@ Check the group pair, mirror plane and real vertex correspondence on the rest me
 
 In some Weight Paint setups, X symmetry with mirrored vertex groups and Topology Mirror can propagate existing values during a **zero-strength Blur** stroke. On a copy, stroke over the clean source and reselect the opposite group. Compare all four numeric samples before and after. The source and outside controls should stay unchanged and the stray value should clear. Moving wire alone cannot confirm success. If pairing fails or values stay unchanged, undo and diagnose correspondence before trying a wider transfer. Preserve intentional asymmetry and restore strength before ordinary smoothing.
 
+## Check a weight correction against a second movement
+
+Retain the pose that revealed the flaw and one other action using the same vertices. Record the two silhouettes before changing any field. If Blur repeatedly rounds a boundary while the wrong surface still travels, inspect support on both sides of the boundary. Restore missing support with a localized Draw pass. Check the same samples after smoothing and replay both actions.
+
+| Region | First check | Second check and correction |
+| --- | --- | --- |
+| Throat | Pitch the closed muzzle down. Look just behind the jaw for a notch. A narrow increase in head support there may steady the outline. | Level the head and open the jaw wide. If the throat now stays pinned, reduce head influence only along the underside and extend the appropriate chin field into the gap. Soften both edges. Inspect solid profile without overlays, then open with the head lowered. |
+| Ear socket | Fold the base back. If the crown travels, trim the base group's reach onto the skull and check the ring of head support around the socket. | Raise the ear. If it hinges above a stationary root, restore a small amount of base follow along the lower rim. Test the second and tip controls separately. Clear the base rotation for access to the back, then reproduce the fold. |
+| Tongue | Hold the jaw open. Curl a middle segment, then lift from the first FK. An apparently good tip can hide stretch at the floor. | Hold the tongue controls neutral and move the jaw. The attached underside should travel with its mouth support. On the tongue mesh inspect that support and every central and lateral group reaching the attachment. Keep the upper blade mobile. Recheck under lift with the body and lining visible. |
+| Paw | Press one digit and compare the pad center, front and rear rim against the floor. Check the larger central pad independently. | Release the press and curl the toe. If the rim sinks on press, inspect excess toe influence on the contact patch. If the pad collapses as a unit after removal, restore some toe support at the sides. Check between digits and repeat from below on each foot. |
+
+When moving from a body to an insert, recheck the active mesh, group pair and mirror axis. Group mirroring can be checked while the X axis is off. Verify a fresh stroke on the opposite group. For precise zeroing with Mix, inspect strength, pen modulation and a flat falloff within a restricted selection. Confirm the value numerically before softening adjacent rows. A contact hidden by another surface warrants a close perspective view and a check from the opposite side.
+
 ## From the control to a vertex
 
 | Stage | Evidence to record | A failure this can expose |

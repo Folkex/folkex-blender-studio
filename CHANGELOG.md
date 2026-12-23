@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added paired pose checks for throat, ear, tongue and paw weights, including how to distinguish weak support from excess reach.
+
 - Added a posed foreleg weight check, a controlled brush comparison and a local symmetry test for stray islands.
 
 - Added tests for residual ear rotation, asymmetric jaw travel, lip follow through helpers and local B-Bone corrections.

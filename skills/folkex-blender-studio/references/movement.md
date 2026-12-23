@@ -149,6 +149,26 @@ Keep one phase marker visible across the reference, viewport and curve editor. U
 3. **Check the other axes.** Use a rear view to compare the tail with both hocks through the weight shift. From the front, inspect head drift and toe spacing. A front close-up cannot establish forward slip. Return to the side view for that question.
 4. **Replay the whole stride.** Compare the same plant and the cycle boundary at normal speed after each local adjustment. If a toe change improves the close-up and introduces a hitch in the body, revisit the support timing before adding another detail pass.
 
+## Shape a tail that follows the stride
+
+Mark the hind reaches, pelvic rises and tail reversals on the same time base. From behind, follow the tip relative to the pelvis as weight changes sides. In profile, track the height of the attachment, middle and end. A slow clip can clarify which part turns first. Use footage with known speed to estimate the delay.
+
+### Choose how to control the bend
+
+- **Offset the links** for a quick comparison on a copy. Shift the complete repeating keys progressively later toward the tip. Keep the length of each period and inspect the first and last visible intervals. Adding another link with the same delay increases the total lag. Measure the end response again when the number of links changes.
+- **Keep shared pose times** when the animator needs to revise an entire silhouette together. Block the two broad opposing arcs. During each change of direction, let the base turn first while the free end retains some of its earlier bend. Scrub on both sides of the intermediate S. If the tip already turns into the next swing while the base still heads out, the free end is leading. Revise the bend or its timing and check the reverse pass too.
+
+A tip that holds its local angle for most of a swing and then snaps across may need a little more continued rotation in the old direction as the base reverses. Look for a long shallow stretch followed by a short steep change. Inspect the actual joint motion, since a single quaternion component does not measure angular velocity.
+
+### Separate the movement passes
+
+1. In back view, set the lateral extremes against the hind reaches observed in the reference. Keep the attachment quiet if the pelvis already provides much of the sweep. Check the middle before enlarging the end response.
+2. In profile, compare the vertical rhythm with the pelvis. A walk with two pelvic rises per stride can have two height responses during one lateral cycle. As the attachment rises, a slight downward bend relative to the parent can let the tip rise later in world space. Verify both steps before repeating that bend.
+3. For excessive travel, reduce the range about a verified baseline. For a tail that rides too high throughout, adjust its resting angle separately. If a kink persists at every phase, check the underlying shape controls before adding more timed keys.
+4. Check twist around the local length axis with a visible orientation marker. A change in the silhouette of a tapered tip is weak evidence for roll. Record graph locks and visibility before isolating tracks, restore them afterward and inspect the complete orientation again.
+
+With travel restored, follow the gap to each hock in two views. Check each branch of a divided tail against its neighbor. For a plain repeat, compare the poses one period apart, including the portion before the first visible key. If simplifying keys leaves a repeating ramp with a sudden reset, check for a missing matching endpoint before changing the handles.
+
 ## Diagnose what feels wrong
 
 | Symptom | First evidence | Separate cause |

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a tail follow-through workflow with separate checks for bend order, carry, stride rhythm, twist and clearance.
+
 - Added a three-stride travel check that distinguishes a drifting mirror from a preview restart.
 
 - Added an elbow and wrist check for forepaw touchdown, including the first loaded pose and the recovery from a tilted swing.

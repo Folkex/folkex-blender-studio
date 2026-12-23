@@ -72,6 +72,12 @@ Add the eye shaft at the verified cursor in armature Edit Mode. With the whole s
 
 Inspect lengthwise and end-on. A central run with shorter links toward the tip can follow the lengthwise bend. Lateral branches support a raised edge or shallow trough. Fit them to the narrowing tip and retain only the side spans needed at the base. Check the first surviving parent on each branch. Test a tip lift with level edges, then an edge lift with the center held steady. Restore the teeth, palate and jaw for a clearance check through closure. The rest silhouette alone cannot establish contact or the quality of the weights.
 
+## Separate a moving back from a bending back
+
+In a fixed side view track the withers, mid-back and rump at two foot contacts and between them. Draw a line between the end landmarks on each frame. Compare the signed distance of the middle landmark from that line. Equal vertical travel of all three points can leave the bend unchanged. A turning animal, a moving coat or a changing camera angle makes this a qualitative check.
+
+On a diagnostic rig translate the rear control while keeping its orientation fixed, then rotate it in place. Compare midpoint travel, curvature and segment lengths. Repeat from the front. Trace position following through Copy Location, rotation-driven translation through Transformation, and length changes through Stretch To if present. Inspect inherited controller motion for a second contribution. Confirm each mapping in the actual stack before tuning a gain. A walking reference alone cannot specify one.
+
 ## Before an automatic bind
 
 Check the mesh before diagnosing the rig. Keep an untouched source and record the rest pose, object transforms, modifiers and any existing weights. On a rigged asset, changing the rest basis or welding vertices can invalidate animation, shape keys or bindings.

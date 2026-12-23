@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a side-view test separating torso travel from spine flexion during a stride.
+
 - Diagnose bone heat warnings, accidental weights and inherited motion separately. Include eye, tongue, tooth and paw checks after restoring the intended deform set.
 
 - Distinguish facial projection, matched endpoints and midline edits. Add a globe pivot diagnostic and separate checks for bending and cupping the tongue.

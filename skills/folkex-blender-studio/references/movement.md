@@ -66,6 +66,14 @@ Separate three decisions. Identify the paired controls, choose which keys to tra
 
 For an in-place Repeat Motion loop, compare values and incoming and outgoing slopes across the seam. A matching height can still hide a sudden acceleration into the first pose. Check the intended displacement separately on traveling roots. Compare the evaluated curve with and without any Noise modifier on a working copy. Scale affects the spacing of the variation and Strength affects its size. Inspect repeated periods, including foot plants, after all modifiers. A repeatable base curve alone cannot establish that the added variation loops.
 
+### When a mirrored paw changes behavior at contact
+
+Read the keying set in the insertion report. **Location & Rotation** can populate every intended transform curve while leaving an animated IK switch, space selector or toe spread property outside the selection. A large count of inserted keys cannot tell you which properties were covered.
+
+On a copy, compare the source and destination by control, property path and component. For each switch that actually changes during the source stride, inspect the value just before and just after the transition at the matching phase on the receiving side. Check whether the property belongs to the limb, a shared controller or a driver. Preserve shared inputs and verify the mapping before transferring any side-specific values.
+
+If the foot target follows the expected arc but the mesh snaps away at load, check the evaluated constraint influence and parent space at that instant. If those agree too, inspect the pole and the leg's reach before adding more foot keys.
+
 ## When the mirrored foot moves but the hip freezes
 
 Consider a hypothetical 40-interval stride keyed from 0 to 40. A flipped paste that aligns the first key with frame 20 places the opposite side at 20 through 60. The first 20 frames of the shot now depend on evaluation before the new keys. With plain repetition, frame 6 on that side should agree with 46. A flat hip at 6 while the foot swings is a reason to inspect the hip's extrapolation before changing its poses.

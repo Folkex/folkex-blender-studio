@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a facial control panel workflow with checks for mirrored lettering, duplicate frames, filled surfaces and persistent transform options.
+
 - Added joint readability checks for facial widgets and a recovery procedure for hidden stretch bones during symmetry.
 
 - Added tongue curl and bend diagnostics, checks for mirrored parents and empty tip weights, and a way to separate inherited lip motion from local follow.

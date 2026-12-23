@@ -371,6 +371,17 @@ For a face built from short deform chains, audit one mouth corner from three ang
 
 Hold the lead still and inspect the surface. A raised lip can leave a compressed strip just above the rim. Inspect that strip's own control and follow its nearest moving landmark. A cheek dragged too far behind the corner needs less follow, while a gap beside a closing lid can need more. Retest in both directions and on release. Check anatomical side by bone name. Unexpected movement across the midline needs its own diagnosis. Manual lid contact establishes only that pose, leaving automated blink timing and clearance during gaze changes unverified.
 
+## Draw an animator's facial panel
+
+Use the animal's face as a map. Place paired brow tracks above the lids and place the mouth below the nose. Check the character's right and left against the rig identifiers in front view. A narrow slot can suggest one axis and a square can suggest two. A drawing alone establishes neither the limits nor the response.
+
+- **Labels.** Keep editable text and a separate working copy for conversion. Center each label horizontally. For matched positions across a centered panel, use equal and opposite horizontal offsets and edit the side suffix. Mirror the tracks separately so the letters remain readable. Check the assigned font and compare a curved letter and a small dot at the intended zoom.
+- **Spacing.** For a centered pair, use a shared bounding box pivot and Affect Only Locations to vary the distance between labels without stretching the glyphs. Confirm both anchors moved equally. Restore the previous transform options and pivot afterwards. If a single selected object refuses to resize, check Locations first.
+- **Wire display.** Compare unfilled text with a reduced preview resolution. Preserve legibility before converting the working labels to meshes. After applying a mirror on a copy, inspect any complete frame crossing the center. Select one connected island and temporarily hide it. A second identical outline underneath indicates duplicate geometry. Confirm both before removing the extra.
+- **Final drawing.** Join compatible meshes with the intended frame active. Check the origin before centering geometry around it. Inspect in solid view as well as wire view. On a dedicated outline mesh, removing only faces can preserve the border and labels while clearing opaque planes. Compare the result against the editable source.
+
+Assign the drawing to a dedicated display bone. Check its deform flag, length scaling and custom shape scale. Size it beside the head and inspect at the closest ear pose. Keep the actual slider controls independently selectable. Verify neutral, each endpoint, the named facial response and the return before declaring a slot operational.
+
 ## Make small facial controls readable together
 
 Draw the whole working set at the intended framing. A curl ring can appear too large on an isolated tongue and disappear among its point controls. Check one tip, one inner row and the base. Restore the outer face to see which outlines compete with the jaw and gaze controls.

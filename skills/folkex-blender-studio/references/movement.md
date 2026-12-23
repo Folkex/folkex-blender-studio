@@ -199,6 +199,14 @@ In front view, mark both shoulder contours, two stable points on the rib cage an
 
 In profile, compare the back at maximum reach and again as the forepaw and hind paw pass. With the middle correction temporarily muted on a working copy, measure the remaining bend relative to the withers and rump. A similar error in both poses calls for a baseline adjustment. Errors of opposite sign suggest an amplitude or phase problem. Check the reversal times before scaling. Retain the existing motion when both poses already match within the uncertainty of the reference.
 
+### Measure the bend in the middle of the back
+
+In a stable side view, mark a point on the withers, one on the rump and one on the back between them. Use the same anatomical points on every pose. Draw a straight line between the two outside marks. At the middle mark's horizontal position, measure its height above that line, using a negative value below it. Divide by projected trunk length when comparing shots at different scales. The middle mark need not be halfway along the trunk.
+
+Compare an extended stride with the pose where the near forepaw and hind paw approach each other. If the whole back rises but the gap stays steady, the end controls may already provide the lift. If the gap changes most during the passing pose, check when the middle control reaches its high relative to the feet and the turn of the pelvis. Compare both steps before repeating one correction.
+
+On a working copy, reduce only the local middle correction and measure again. If the profile now agrees through both poses, the original correction was doubling motion supplied elsewhere. Check the loaded paws after restoring travel. A turn, an obscured landmark or fur sliding over the shoulder can change the apparent gap. Use another view before drawing a conclusion in those cases.
+
 ## Check the wrist through forepaw release
 
 A trailing foreleg that looks too long can be a timing problem. Restore root travel and locate the last loaded pad, the last toe pivot and the first unobstructed gap under the paw. Compare the slope of the entire leg at each event. An extra interval of support can pull the shoulder far past a fixed toe. Verify the release timing before changing reach or stretch.

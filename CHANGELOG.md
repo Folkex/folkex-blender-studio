@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a profile measurement for separating middle back flexion from lift and pitch inherited from the ends of the trunk.
+
 - Added a check for missing rig properties when a mirrored limb has all its transform keys but changes behavior at contact.
 
 - Added a phase check for the hind paw passing its partner in a moving shot and a way to isolate the short load response after impact.

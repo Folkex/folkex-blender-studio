@@ -29,6 +29,14 @@ Read the motion at the far turn, first eye contact, last braking step and neares
 
 A small recognition cue can precede the turn. A change in weight should precede the forward push. The eyes can hold their target while the body settles. Express the reason for that behavior separately from the shot. Care or absence may explain a response, while the performance controls its timing. Treat these as staging hypotheses until the actual action has been reviewed.
 
+## Compare finishing effects on a single render
+
+Trace the image wire back from **Composite** and **Viewer**. A shared reroute changes both destinations. On a working copy, branch to Viewer alone for a temporary comparison and preserve the approved Composite feed. Record the original connections first.
+
+Compare Render Layers **Image** with the first processed stage at the same magnification and view transform. The direct feed bypasses compositor effects but still carries the rendered lighting and the display transform in the image editor. If a positive Exposure step brightens the whole cheek, check that contribution before crediting a later glow for the brighter portrait. Compare a highlight, a midtone and a fine edge separately.
+
+A node can receive an image without contributing anything to the output. Follow its outgoing wire to confirm which version you are judging. After the test, confirm that the intended final stage reaches Composite, then check the saved result against that stage.
+
 ## Diagnose competing explanations
 
 - **The face feels distant.** Locate the nearest sharp edge, contrast at the eyes and the first frame with a readable gaze. A face can fill the screen and still be out of focus.

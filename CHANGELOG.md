@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-part placement check and a way to carry a revised forepaw plant through several blocking poses.
+
 - Added a pose selection and travel check for a single irregular action with overlapping contacts.
 
 - Added tests for a shortened final stride, the change from following to leading and separate effort and release cues.

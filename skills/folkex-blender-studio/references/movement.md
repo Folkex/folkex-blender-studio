@@ -335,6 +335,14 @@ Mark the shot boundaries, contacts and releases, extremes of individual parts an
 
 Timeline markers are timing notes. At each one, pose the largest controlling mass first, then the load-bearing targets and the limbs in flight. Verify the keyed channels for the intended controls. If a later adjustment reaches back through a support interval, look for a missing boundary key on that control. Keep the root strategy consistent until any required export conversion can be checked against world contacts.
 
+### When the trailing leg is too upright
+
+Check the gap between the two pads in profile, then the slope from each pad towards its shoulder or hip. If the feet are too close, revisit where the incoming foot lands. If the gap looks right but both limbs lean the wrong way, look at the mass between them. When only one limb disagrees, also check shoulder or hip orientation. Compare at a similar camera angle before inferring a distance.
+
+A bad trailing angle just before lift can expose an error several poses earlier. Find the first pose that shares that plant. Mark the last flat support and the first roll. Correct the landing and carry only the unchanged target channels through the flat interval. In the Graph Editor, isolate that foot and inspect the selected curves before copying. Preserve the later roll, toe bend and release.
+
+Equal values only hold the paw still if its control space stays fixed and the curves stay flat between keys. Step through the interval against a floor mark, including the frame before departure. During a roll, check the last supporting toe while the wrist advances. If the paw slides, inspect the handles and parent motion before adding more keys.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

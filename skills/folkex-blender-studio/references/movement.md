@@ -299,6 +299,14 @@ Follow one point on the upper lip and its two neighbors. Watch for a single poin
 
 Time the first softening and the final return to rest independently. When moving several Graph Editor keys in time, constrain the move to X. A small vertical shift across channels with different units can produce a large deformation. If the muzzle suddenly stretches, cancel the move and compare the values with the saved pose. Restore the original head, neck and spine channel states and check the release at playback speed. If the expression disappears on the walk, check how long the turn presents it to the viewer before increasing the deformation.
 
+### Plan one stop and one call
+
+Choose a continuous wide shot for the order of steps. Mark the last moving paw, its first contact, the end of its slide if any, the end of forward travel and the onset of the head lift. The animal may already be lifting its muzzle while a paw is still in flight. A cut from a walk to a standing pose leaves that order unresolved.
+
+Use another view to answer a specific question such as how far the jaw opens, which ear turns or how the chest changes. Record what each view hides. If the close view comes from another performance, use it for shape and relative sequence. Keep the timing of the approach tied to the continuous view. A shared frame number in an edited comparison does not establish synchronization.
+
+Review the final step as a single transition. A repeated walk curve can launch another step after the intended stop. Inspect the paw paths across the last contact and into the raised pose. Check the torso over those supports before refining the face. After each separate pass, replay from before the last step through the beginning of the call to catch a changed plant or a premature lift.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

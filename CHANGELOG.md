@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to plan a single stop and call from references with different views and timing.
+
 - Added a combined playback check for a short gait, a longer gesture and continuous root travel.
 
 - Added checks for belly deformation during a stride and for timing facial reactions after a change to the head turn.

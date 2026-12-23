@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a digit-by-digit check for shared toe lift, crossed tracking targets and independent FK offsets.
+
 - Add foreleg checks for midpoint roll, solver reach, pastern rotation and unwanted width under extension.
 
 - Add a neck diagnostic for connected endpoints, curved followers and independent head and neck rotation drivers.

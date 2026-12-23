@@ -213,6 +213,17 @@ Older rigs may show layer buttons for visibility and Bone Groups for selection a
 
 Before switching, match the incoming controls to the outgoing evaluated pose. For IK check the paw transform and bend plane. For FK compare rotations down the parent chain. Step across the change and compare the elbow or hock, pad and toe in world space. A matched ankle can hide a paw twist. A colored influence field alone cannot show whether a matching operation exists.
 
+### When several toes turn toward the same claw
+
+Inspect a single paw from above and in profile. Mark the shared lift pivot and each digit's own hinges. A central reverse chain can move several toes together while separate FK controls allow individual bends. Check one digit with a different offset from its neighbors. Equal poses can conceal a duplicated target.
+
+1. Select the deform and verify which FK segment supplies its final transform. Rotate that FK alone, reset it, then reveal the forward and reversed helpers for that same digit.
+2. Where a reversed root carries the corresponding forward root, inspect the next two joints. Reparenting every forward segment to its reversed mate breaks the forward hierarchy used for local rotations. One option is to preserve the forward chain and aim its downstream segments at their individual reversed counterparts. Check which endpoint is now the head after reversing direction.
+3. Copying a Track To row can send every selected segment toward one original tip. Keep the verified axis settings where the rest frames match. Check the target object, side, digit, segment and endpoint on **each** owner. Recheck in top view for diagonals crossing into another digit.
+4. Turn the shared lift, then the tip pivot, then one manual FK control. If only the center moves, inspect the offset parents of the individual reversed roots and tips. If the shared motion erases a manual curl, inspect the FK rotation mix and spaces. An additive local rotation is one option for matching forward and FK frames.
+
+Judge final pad contact on the posed surface. Correctly paired shafts alone cannot show whether the paw slips or individual pads penetrate the floor.
+
 ### When the toes spin during a foot roll
 
 Identify the weighted chain and the control chain. In a reverse foot their directions can oppose each other while the bones overlap. Mark one pad and the outer toe. Rotate the toe control and the upper control separately. Check both landmarks from the side and along the foot. A fixed tip can hide rotation around its own shaft.

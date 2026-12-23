@@ -307,6 +307,12 @@ Use another view to answer a specific question such as how far the jaw opens, wh
 
 Review the final step as a single transition. A repeated walk curve can launch another step after the intended stop. Inspect the paw paths across the last contact and into the raised pose. Check the torso over those supports before refining the face. After each separate pass, replay from before the last step through the beginning of the call to catch a changed plant or a premature lift.
 
+### Stagger the change of reference
+
+Write down when the incoming head pose becomes useful and when the incoming body becomes useful. These can be different moments. Look for a shared muzzle direction and an upward trend in both clips. Compare the angle to the upper chest just before and after the proposed join. If the nose jumps, first check whether one clip has been flipped, enlarged or cropped. Keep the approach in charge of the trunk until its forward spacing dwindles and the supports settle. A close shot can then guide breathing without moving those supports.
+
+Judge the held call in three ways. In profile, measure the jaw gap relative to the upper muzzle so that pitching the whole skull cannot imitate a change of gape. From above, check the route of the nose relative to the base of the neck. In the final view, check whether the tail draws attention away from the face. If the footage hides the tail or the muzzle barely moves, label a proposed sweep, head turn or small jaw accent as a design choice. Compare each addition separately with the quiet hold. Reduce it if a single call turns into repeated bites or the animal seems to change intent.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

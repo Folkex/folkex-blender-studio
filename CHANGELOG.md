@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added tongue curl and bend diagnostics, checks for mirrored parents and empty tip weights, and a way to separate inherited lip motion from local follow.
+
 - Add checks for a shared lip target, rotation-driven nose bridge travel, local eyelid follow and restoration of interior deformation after a body bind.
 
 - Document cross-face stretch diagnosis, bilateral jaw tests, regional lip follow and overlapping muzzle pivots.

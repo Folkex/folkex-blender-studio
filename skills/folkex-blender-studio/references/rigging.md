@@ -411,6 +411,26 @@ Inspect the tongue from below. Move its root and watch both edges. A floating ed
 
 Record Deform flags by role before a body-only automatic weight pass. The flag belongs to the bone and can affect other meshes sharing that skeleton. Restore required interior deforms for the lining and tongue, keep control-only bones out of the bind and check which groups actually received weights. Repeat the opening with overlay hidden, from below and in profile. One clear open pose leaves the path through closure unverified.
 
+## Diagnose a tongue that folds or pulls sideways
+
+Trace three paths separately. The forward kinematic chain carries the length, paired links across the width lift each edge, and short secondary controls place individual landmarks. Map each deform to its own start control and the next point in its row. Give each terminal stretch a distinct target at its own tail. A shared target can pinch the tip as the edges rise.
+
+| Test on a working copy | What to inspect |
+| --- | --- |
+| Lift one edge while the center is still | If the other side travels, inspect its actual parent. Mirrored parenting while only one set of crossbars exists can attach both sides to the same branch. Switching off mirroring leaves the earlier assignments in place. |
+| Raise the inner link of one crossbar | Check the roll against the tongue slope in profile. Place the intermediate point under the inner link and the edge under the outer link. If both ride the outer turn, the middle can dip. |
+| Inspect a rigid edge from below | With matching local axes, try an additive local Copy Rotation on the outer link targeting its inner parent. The inherited turn already contributes once. Tune the extra turn while watching the edge for overcurl and testing independent trim. |
+| Move a single point and a known neighbor | If the deform moves under stationary skin, verify its deform flag and named group on both surfaces. A black overlay alone is inconclusive. Check actual vertex membership. Retest the original curl after any repair. |
+| Hold a sharp lengthwise fold | Compare the same silhouette before and after increasing Bendy Bones segments on the intended deforms. A rear sheet of stretched skin warrants a separate check for side groups extending beyond their last joint. |
+
+## Keep a lip follower from repeating jaw travel
+
+Hold a head turn with the mouth open. Record the follower's parent, Copy Location target, spaces and offset. On a copy, mute one row at a time and restore it before the next test. If muting the target's Armature blend rescues the follower but breaks the lip, both controls need different parts of the motion.
+
+One option is to preserve the blend and required upstream offsets on a non-deforming helper at the lip pivot. Parent the original lip control under it with Keep Offset. Remove only the transferred rows from the child. Keep the follower aimed at the original child in local space. Compare jaw opening, muzzle lift and direct lip adjustment separately. Only the intended local adjustment should propagate through that copy. Test the combined pose and return to neutral.
+
+Apply the same distinction around an eye. A direct head parent can make a static point travel again while bypassing the lid or brow control. Check both the head turn and the independent expression. Where a linkage is required, trace head to linkage to secondary before inspecting the skin.
+
 ## Read facial actions as coordinated parts
 
 | Action | First anatomical check | Linked effect to trace | Failure at viewing distance |

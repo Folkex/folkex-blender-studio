@@ -259,6 +259,16 @@ A mirrored control can close the toes as its partner opens them, even when both 
 
 Check the first and last loaded poses and one frame of release. Stop if the outer toes cross, curl under or slide along the ground.
 
+### Diagnose a delayed pad response
+
+Step through the last visible gap, first touch, first visible compression and full support. Log the first frame of each. Keep the foot target fixed while testing the sole control. A long horizontal handle can leave the pad apparently rigid for several frames even when the start key sits on contact.
+
+- If both the onset and full depth arrive late, test moving the two keys that bound the compression ramp earlier by the same amount. Preserve the time of the next release.
+- If full depth already lands on time, keep the key centers and shorten the departure handle or adjust an intermediate value. Recheck the neighboring hold.
+- Compare the last airborne pad thickness to the relaxed shape in a matched view. A shifted ramp can compress the foot in the air. Undo the shift if the pad visibly flattens before touch. Verify the second landing separately when the animal is braking.
+
+Replay close and at delivery size. If the sole responds on time but the limb still looks stiff, check the wrist and pastern settling before increasing pad depth.
+
 ## Check why a walk feels sluggish
 
 Play the whole animal small enough to see the legs, spine and head at once. Ask a fresh viewer when the movement changes character. Keep the cadence fixed for the first comparison.

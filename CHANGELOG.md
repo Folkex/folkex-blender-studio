@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a comparison between shifting a pad response in time and changing its initial slope, with explicit checks for compression in flight.
+
 - Added a lift-off diagnosis for elbow stutter, including control isolation, channel locks and a check for an error moving between joints.
 
 - Added a forepaw landing check that separates the rate of yielding from the deepest bend and tests a shorter stopping step against the intended footprint.

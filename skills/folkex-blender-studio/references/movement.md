@@ -129,6 +129,14 @@ A trailing foreleg that looks too long can be a timing problem. Restore root tra
 3. **Measure two angles in profile.** Draw the forearm and pastern through the wrist. Compare their included angle and then the inclination of the pastern to the ground. A pastern can hang vertically well after the tightest fold. If the first angle matches and the second misses, check the direction of the whole limb before curling the toes further.
 4. **Check the front view.** Mark the wrist and paw relative to the animal's midline. If the wrist arcs outward as the paw turns inward, shifting the entire leg sideways loses this change of direction. Separate lateral travel from rotation and verify toe clearance on the return. A different animal or camera angle can suggest a motion to investigate. Use the original stride for timing.
 
+### Align a separate frontal recording
+
+Keep the main clip's contact times. In the Image Editor select the second movie and enable Auto Refresh. Pick a visible event such as the last supporting toe leaving the ground. Record the anatomical side, scene frame and displayed movie frame. Adjust the movie's Start until the same event appears at the chosen scene frame. Record Offset as well. Scrub away and back to check that the image updates.
+
+Check the same paw at its next contact. If release matches but landing drifts, a constant start shift cannot align both. Check frame rates and stride duration. Compare poses at equivalent parts of the swing and retain separate timings for the clips. Confirm limb identity against a second landmark such as the other paw in support. Opposite forelegs can overlap in a frontal view.
+
+Use the frontal movie to trace the forearm and the shorter line from wrist toward paw. Resolve forefoot tilt and lateral clearance there, then return to profile to verify lift height and the last gap before landing. Treat apparent angles from separate performances as evidence of direction. A precise 3D reconstruction would require synchronized, calibrated views.
+
 ## Diagnose an elbow pop at touchdown
 
 A convincing wrist response can expose a sudden change of bend farther up the same leg. Step from the last airborne pose through first contact and the next two loaded poses. Include the end of the previous cycle if contact falls on the loop seam.

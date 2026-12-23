@@ -112,6 +112,20 @@ Define follow as a float from zero to one on the animator's pose bone. If full c
 2. Leave neck follow at one, pitch the neck and set head follow to zero. Check the muzzle stays aligned to the reference. Raise head follow to one and check it turns with the neck.
 3. Inspect each midpoint separately. Two identical midpoint values can hide a duplicated binding. Intermediate influence blends rotations at the current time. It does not add a delayed reaction or guarantee half the final muzzle angle through two joints.
 
+## Shape a tail with local offsets and grouped curls
+
+Start with three tests. Lift the base while holding the tip's local pose, curl only the last section, then move a single point sideways. Each test isolates a different path.
+
+1. **Local offset.** For a chain of N spans, put an independent short control at each head and one more at the last tail. Each deform first copies its matching control in World Space with Replace, then stretches to the next control's head. Verify each original length in neutral. Parent each offset under its own FK handle. Keep the extra tip under the final FK with its offset intact. A missing last target leaves the tip behaving differently from every other span.
+2. **Direct FK.** On a clean duplicate, clear any inherited constraints that read the offsets before parenting the offsets to it. Confirm a middle FK rotation carries all downstream points. Check the last endpoint through a large arc.
+3. **Grouped rotation.** Insert a separate curl control between successive FK handles. The upstream FK parents the next curl control, which parents the FK at its own pivot. For a group of three, let the second curl control copy the first and the third copy the second. Use Copy Rotation with both spaces Local and mix Add on aligned axes. Start the next group without a copy from the previous group. It inherits the upstream pose through parenting but should acquire no extra local curl at the boundary. Test a small lead turn, a follower correction and a bend across two groups. Check for excessive accumulated twist.
+
+**A smooth control arc still shows corners.** Hold the tightest useful curl and compare the mesh loops against the deform segments in wireframe. Changing the armature display to B-Bone exposes the divisions. Change Segments on one deform and compare the silhouette at the identical pose. If it helps, box-select comparable deforms while keeping the tested one active, then copy only Segments. Recheck taper and inside compression. Check the actual exported motion separately before relying on this deformation in a game.
+
+**A spine correction drags the entire tail.** Trace the base to the main rear torso control. Let a coincident secondary move just its local attachment. For adjustable body follow, place an orientation helper between the last hip parent and first curl control. Check its up axis and neutral orientation against the root. With a world-space root Copy Rotation in Replace and influence `1 - follow`, zero follow takes the root orientation and one follows the hip. Turn hip and root independently and check halfway. Move the attachment as well. This control changes the orientation reference and introduces no time delay.
+
+Use offset octagons for curl followers, shallow boxes for group leads and circles for direct FK. Keep separate source meshes when changing outlines. Inspect all layers together at the intended viewing distance and try picking adjacent controls in a bent pose.
+
 ## Before an automatic bind
 
 Check the mesh before diagnosing the rig. Keep an untouched source and record the rest pose, object transforms, modifiers and any existing weights. On a rigged asset, changing the rest basis or welding vertices can invalidate animation, shape keys or bindings.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document grouped tail curls, independent tip and body motion, and a fixed-pose check for sharp bends.
+
 - Add hind-limb diagnostics for retargeted reach, hidden toe axes, pad drift and mirrored-looking controls.
 
 - Add a hind limb transfer checklist for selecting the copied mechanism, registering joints and checking local axes.

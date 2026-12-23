@@ -214,6 +214,16 @@ Filter by property and control. A search for an axis can show location and rotat
 
 Watch through the wrap and another full stride with root travel restored. A correct shape on the wrong beat points to timing. A slider moving sideways while the fan stays narrow points to channel mapping. If the whole paw travels over the ground during support, check the leg target and root before refining the digits.
 
+### Recheck the paw after moving a landing
+
+A marker can still point to the old contact. Find the last visible gap and the first stable contact in the evaluated pose. If both poses need to land one frame later, move the pair together or move the later keys first to free their old time. Check the foot and toe controls for an accidental collision of keys. Follow the approach into the flat part of the travel curve for a hitch introduced by the new spacing.
+
+- In front view, compare the distance between the outer claws at touch and during full support. If the toes spring apart, let the opening continue farther into support. Inspect closing on release as a separate movement.
+- In profile, follow the pad thickness and the floor contact. If the pad collapses too deeply, reduce compression at the loaded poses and check the keys that follow. A retained neutral key can briefly release the pad while the body still bears weight.
+- Verify the sole control's stored channel on this rig. A vertical move constrained to global Z in the viewport can change a local Y location curve. On a working copy, compare the evaluated channels before and after a small move, undo the probe and select the property that drove the pad. Confirm that the leg target stayed planted.
+
+Replay once close and once at the intended viewing size. The toes can continue spreading after the pads have begun to compress. Use the load and release to time each response.
+
 ## Check why a walk feels sluggish
 
 Play the whole animal small enough to see the legs, spine and head at once. Ask a fresh viewer when the movement changes character. Keep the cadence fixed for the first comparison.

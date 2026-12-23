@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented how to retime a landing and check sole compression separately from toe spread.
+
 - Added a hind leg check for an early toe release and a load response that finishes too soon.
 
 - Added checks for a pause between tail lift and sweep, including how to recheck the turn sequence after a hip adjustment.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for unchanged channels written by Auto Keying and a way to find a missed plant in an existing preview.
+
 - Added a boundary test for diminishing rebounds that restart inside otherwise regular walks.
 
 - Added palette checks for shared fur, separate iris slots and split cloth users, including a grazing-angle sheen test and a fixed-light portrait comparison.

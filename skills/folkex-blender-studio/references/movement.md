@@ -24,6 +24,16 @@ Compare the scene frame rate with the actual playback rate shown by the viewport
 
 For an authorized viewport preview, record the output settings and use a separate destination. Verify the intended view, frame range, rate and overlays. **View → Viewport Render Animation** can output a PNG sequence or an FFmpeg movie with the selected container. Check the first and last frames, play at the intended rate and restore the original settings. This preview checks motion and framing. Final fur and lighting need their own evaluation.
 
+### When a scale key appears after moving a control
+
+In the Blender 3.6 setup shown, **Add & Replace** and **Only Active Keying Set** answer different questions. The former allows a new key at the current frame. The latter restricts which properties the active set requests. A Location & Rotation set still includes rotation during a vertical move. With an active set, the viewport insertion shortcut may immediately apply it without presenting the property list.
+
+Compare the actual scale curves before and after the move on a copy. A key at the old scale value can still interrupt interpolation between two deliberate stretch poses. If the new key causes a pause, undo the test, narrow the scope and repeat. Keep any existing authored scale keys. Jump to the next keyed time and verify the specific channel in the Graph Editor.
+
+### Find a missed plant in a saved preview
+
+If the live viewport skips the instant a toe touches down, open the matching preview with **Render → View Animation**. In the demonstrated built-in viewer, left-drag to scrub and read the frame indicator. Check the output path, first frame and range before using that number in the scene. Confirm the pose on both sides of contact in the source. A stale movie, a trimmed file or a player counting from zero can send you to the wrong frame. If the crop hides the foot, leave the contact uncertain.
+
 ## Check curve edits against motion paths
 
 Isolate the intended channel in the Graph Editor. Hiding a curve changes the editor display. Muting it changes the evaluated motion. Record both states. Graph X measures time and graph Y measures the selected property, even when that property moves a limb horizontally.

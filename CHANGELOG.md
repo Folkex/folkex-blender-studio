@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for Curves guides left outside an edited surface, empty interpolation and a width control that appears to do nothing.
+
 - Added a profile check for a brief ridge over the shoulder and a reversible strip timing test that distinguishes editing a strip from changing a shared action.
 
 - Added a three-pose comparison for judging how fast the chest and rump take weight during a walk.

@@ -15,6 +15,15 @@ Record the rest surface, its UV map, region masks, guide count, point count, mod
 | Why is a patch bald after combing? | Inspect roots from the side, back and above. Compare brush radius to guide spacing. | Redirected guides can expose the surface even when root density is unchanged. Check both sides of the part before increasing count. |
 | Why does hair slide during an expression? | Verify attachment and rest position. Compare surface deformation to edits of the source mesh. | Editing the rest shape changes the binding problem. A comb that is correct at rest may still fail on a closing lid. |
 
+## Check a Curves groom after resizing the mesh
+
+Keep a copy of the old surface and guides. Distinguish a change to mesh vertices in Edit Mode from moving a parent object. In the Blender 3.5 **Add → Curve → Fur** setup, the generated coat can follow the new footprint while the original curves still occupy the old one.
+
+1. **Compare the footprints.** In Curves Sculpt Mode inspect the editable guides from above and in profile. If the mesh shrank to half its width and half its height, an unchanged density per unit area can yield roughly a quarter as many generated strands. That alone does not explain white guides outside the new boundary.
+2. **Check the stored root coordinates.** Verify the Curves surface and its UV map. For a rest mesh edit that preserves a unique UV location for each root, test **Curves → Snap to Deformed Surface** on a copy. Check a few roots near a seam, an ear edge and a closed lid. A nearest point can land on the opposite side of a fold. Stop if the UV layout changed or the root locations are ambiguous.
+3. **Check interpolation separately.** If the guides look correct and the evaluated coat is empty, inspect **Surface** and **Surface UV Map** on **Interpolate Hair Curves**. A UV name can remain visible with an empty surface field. Compare the density mask and viewport amount only after verifying the surface.
+4. **Check the display before thickening.** If the coat is visible but changing radius has no effect, test **Render Properties → Curves → Shape → Strip** in the 3.5 setup. On a few isolated fibers check root, midpoint and tip. In **Set Hair Curve Profile**, with radius replacement and factors zero to one, Shape 0.5 gives a linear taper. A higher value thins the strand sooner. Check smoothing separately and restore all diagnostic settings before judging the finished silhouette.
+
 ## Diagnose legacy particle hair in Blender 3.6
 
 Work on a versioned copy. Record the emitter scale, active particle system, material slot, settings datablock and user count. Two systems can share curl parameters while retaining different combed paths. Check both silhouettes before changing shared settings. Preserve the edited system and its original file. Never clear the edit to unlock emission controls during diagnosis.

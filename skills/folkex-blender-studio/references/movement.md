@@ -202,6 +202,12 @@ Start with footage where the camera holds still. In the Movie Clip Editor choose
 - Set the neck base rhythm first. Fit the middle and head resting angles separately before tuning their excursions. Write down each peak relative to the base. Two successive small delays add up. Recheck the evaluated eye path against paw contact after changing the chest, neck or head. If the nose dives while the eye timing is good, reduce the distal pitch before shifting the whole rhythm.
 - Inspect the muzzle direction and ear line from the front. A turn and a following tilt may read at different times. Confirm anatomical left in profile, check the local axes and inspect the actual pose after a mirrored paste. A locked channel can leave a partial pose.
 
+### When the walk flows into a deliberate look
+
+Preserve the last walking low and the first intended look pose before delaying any keys. On a duplicate action, test the walking rhythm on the middle neck and skull separately. Confirm that their local axes and rotation modes agree with the source. Set each resting angle and excursion independently. A matching quaternion component alone cannot transfer the full orientation.
+
+After each delay, count the intervals from the last low to the first look pose. Moving a low two frames later while keeping a six-frame rise's destination fixed leaves four intervals. The same angular change now requires fifty percent more average speed. If the muzzle jumps, start the deliberate turn earlier or reduce the last dip where the reference supports it. Check the chest, neck base and head in sequence. Preserve any independent gaze change, check the throat outline and replay through the join with the feet visible.
+
 ## Let one look last across several strides
 
 Keep a reusable walk and a separate editable copy or masked attention layer. For a phase-shifted action, record evaluated poses around both ends before trimming. Capture boundary values, wrap overflow by a whole period and compare samples on either side of the join. Check location and all rotation channels. A quaternion scalar near one can be outside the graph view when the other components are near zero. Check sign continuity and compare normalized orientations and angular speed. Repeating curves can change period when the outermost keys move.

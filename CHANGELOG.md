@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a timing check for a delayed walking nod that collides with the first deliberate head lift.
+
 - Added a shoulder check for a supported leg that straightens during a chest lift and a way to test crowded corrections.
 
 - Added a controller identification check for overlapping spine controls and a test for duplicated hip motion.

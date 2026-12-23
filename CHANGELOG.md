@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a panel travel check and a way to diagnose sliding lids, crossed blink targets and excessive cheek follow.
+
 - Added checks for facial slider placement, inherited panel geometry and distinct blink and lid handles.
 
 - Added a facial control panel workflow with checks for mirrored lettering, duplicate frames, filled surfaces and persistent transform options.

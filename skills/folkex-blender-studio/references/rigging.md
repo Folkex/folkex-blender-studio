@@ -390,6 +390,22 @@ For a rectangular slot, select its four corners or just the connected outline. B
 
 Give each eye separate positions for upper lid, lower lid and blink. Try two horizontal ovals and a round blink handle. Copy the complete custom shape scale vector to the four lid handles only. Check that both blink handles remain round. Drag each handle past the drawn border to test its actual limits. The outline alone cannot constrain motion.
 
+### Calibrate each slider in its own axes
+
+Show bone axes in Pose Mode. Record the local channels that move the handle along its track. Group handles by permitted channels. A vertical track may need only local Y and a square may need X and Y. Lock unused location, rotation and scale channels. Where quaternion components have individual locks, inspect W on a recipient after copying XYZ. Copy its separate lock if it remains open.
+
+1. With a neutral face, drag the actual handle to each edge and read its signed local offset. Allow for the handle radius. For a one-way pull, enable the stop at zero as well as the measured far stop. The opposite direction of travel may belong to another control.
+2. Use Limit Location in Local Space and check Affect Transform for interactive travel. Drag beyond both ends, then back to neutral. On a square try all four corners. A handle escaping sideways with populated bounds can have Z enabled in place of X. Check both enable boxes. Gray numbers can remain after an axis is disabled.
+3. Check facial movement separately. With matching local axes, a Copy Location on the facial control can take the panel handle as its target with Offset and both spaces set to Local. If the mesh shoots toward the panel, reset the test and inspect the two spaces and offset before touching weights.
+
+### Make the lids meet under a shared blink
+
+Trace the intended contact line with one eye at a time. A panel handle that moves vertically may need to drive a sloping path on the face. Inspect the upper and lower local axes against the direction of closure. On an unanimated working rig, a mirrored rest edit with Individual Origins can reorient paired controls around their own bases. Check for hidden helpers and any existing constraints or animation that depend on the old axes before a rest edit.
+
+Keep separate upper and lower adjustments. Calibrate their stops by watching the seam. Add the blink contribution separately and test its full travel with both adjustments neutral. If both lids descend, check the sign of the lower response. Invert only the affected axis on that blink constraint. Reduce upper influence until its edge reaches the intended seam. Bring the lower edge up to meet it. Check for gaps, overlap and sliding at partial closure and with manual adjustments already engaged.
+
+For subtler surrounding movement, let the brow follow the upper lid and the cheek follow the lower at reduced influences. Compare each with and without that extra motion. When copying across the face, retarget each blink contribution, keep the direct adjustments intact and verify the opposite panel handle has its own travel limits. Close each eye alone, then both together. Watch for an opposite brow twitch and make sure the face returns to neutral.
+
 ## Make small facial controls readable together
 
 Draw the whole working set at the intended framing. A curl ring can appear too large on an isolated tongue and disappear among its point controls. Check one tip, one inner row and the base. Restore the outer face to see which outlines compete with the jaw and gaze controls.

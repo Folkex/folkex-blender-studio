@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a facial control audit for missing and overlapping handles, terminal stretch targets and the combined influence of nearby lip, lid and cheek controls.
+
 - Document grouped tail curls, independent tip and body motion, and a fixed-pose check for sharp bends.
 
 - Add hind-limb diagnostics for retargeted reach, hidden toe axes, pad drift and mirrored-looking controls.

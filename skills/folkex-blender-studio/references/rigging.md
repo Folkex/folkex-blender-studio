@@ -359,6 +359,18 @@ Read Damped Track on the owner. Head/Tail chooses a point on the target bone. Tr
 
 If the control aims correctly, check the iris separately. Positive Y follows the shaft, but the visible forward direction depends on the eye binding. Check a second view and compare both eyes at rest and off center. A pair of bare bones cannot establish eyelid clearance or a convincing gaze.
 
+## Trace one facial landmark from control to skin
+
+For a face built from short deform chains, audit one mouth corner from three angles before copying a setup across the face.
+
+1. **Map the joints.** Keep the slant of each deform on a shorter mechanism copy at its head. Use one consistently oriented secondary control for each point meant to move as a unit. Parent its associated helpers with Keep Offset. Extruding from every tail can create several controls at a junction and none at the beginning of a chain. Orbit through the chin, muzzle and brow. A duplication suffix filter can miss a uniquely numbered bone. Check the local axes directly, especially when the roll reference runs parallel to the shaft.
+2. **Trace both ends.** In a world-space Copy Transforms setup, verify Replace from the matching helper first. Check Stretch To separately against the next helper head. A free end may need the terminal control itself as the target. Two heads coincident at rest can separate in a pose. Move the intended target and confirm the correct endpoint follows. Constraint color alone cannot confirm a second row or its target.
+3. **Separate local and shared motion.** A larger lead at the same pivot can parent the original secondary. For nearby independent secondaries with aligned axes, inspect Copy Location with Offset and both spaces set to Local. A sudden spike as the constraint is added warrants checking the two spaces before changing skin weights. Preserve the ability to adjust each secondary independently.
+
+**Measure the paths before adding another link.** In an aligned, translation-only test with unit scale, a corner moving 4 mm drives a middle lead at half influence by 2 mm. A neighbor taking half of that moves 1 mm. A second additive half-strength offset directly from the corner can add 2 mm, bringing the total to 3 mm. Compare measured travel with each contribution isolated. Parent motion, mismatched axes, constraint order and non-additive mixing can change that result.
+
+Hold the lead still and inspect the surface. A raised lip can leave a compressed strip just above the rim. Inspect that strip's own control and follow its nearest moving landmark. A cheek dragged too far behind the corner needs less follow, while a gap beside a closing lid can need more. Retest in both directions and on release. Check anatomical side by bone name. Unexpected movement across the midline needs its own diagnosis. Manual lid contact establishes only that pose, leaving automated blink timing and clearance during gaze changes unverified.
+
 ## Read facial actions as coordinated parts
 
 | Action | First anatomical check | Linked effect to trace | Failure at viewing distance |

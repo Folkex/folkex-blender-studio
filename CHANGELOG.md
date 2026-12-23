@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for facial slider placement, inherited panel geometry and distinct blink and lid handles.
+
 - Added a facial control panel workflow with checks for mirrored lettering, duplicate frames, filled surfaces and persistent transform options.
 
 - Added joint readability checks for facial widgets and a recovery procedure for hidden stretch bones during symmetry.

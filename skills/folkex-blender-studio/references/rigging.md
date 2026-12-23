@@ -382,6 +382,14 @@ Use the animal's face as a map. Place paired brow tracks above the lids and plac
 
 Assign the drawing to a dedicated display bone. Check its deform flag, length scaling and custom shape scale. Size it beside the head and inspect at the closest ear pose. Keep the actual slider controls independently selectable. Verify neutral, each endpoint, the named facial response and the return before declaring a slot operational.
 
+### Place controls when the panel disappears in Edit Mode
+
+A custom panel can appear in Pose Mode while Edit Mode shows only its carrier bone. On a working copy, make the source outline visible as a temporary guide. Snap the cursor to the carrier and move the guide's origin into alignment by moving the whole object. Match orientation and size in Object Mode to preserve shared vertices. Check opposite corners and a side view for depth errors. Use the Outliner to select the guide if the carrier intercepts clicks.
+
+For a rectangular slot, select its four corners or just the connected outline. Box selection can pick up lettering and shift the center. Snap the cursor to the selection, then place the control base there in armature Edit Mode. If a duplicate displays a miniature panel, check the Custom Object it inherited. Clear that assignment on the duplicate, check that deformation is off for a control and assign the handle shape.
+
+Give each eye separate positions for upper lid, lower lid and blink. Try two horizontal ovals and a round blink handle. Copy the complete custom shape scale vector to the four lid handles only. Check that both blink handles remain round. Drag each handle past the drawn border to test its actual limits. The outline alone cannot constrain motion.
+
 ## Make small facial controls readable together
 
 Draw the whole working set at the intended framing. A curl ring can appear too large on an isolated tongue and disappear among its point controls. Check one tip, one inner row and the base. Restore the outer face to see which outlines compete with the jaw and gaze controls.

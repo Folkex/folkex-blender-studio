@@ -8,6 +8,16 @@
 4. Identify image tiles and their assignment. Allow additional texel resolution where the camera reaches the face. A large island on an unused tile provides no visible detail.
 5. Check the light and view transform. Record the requested transform as well as any automatic fallback applied by the reader. A change in the display transform is a comparison blocker even if all textures exist.
 
+## Transfer a look to an animated mesh
+
+On a working copy, distinguish the donor from the rigged recipient and record their transforms. Align facing at the shared parent and inspect the armature in Rest Position. Keep the action intact. An assigned material can give the body a plausible base color even when the painted pattern is missing.
+
+1. Check topology and face corner correspondence before using **Copy UV Maps**. Match layer names and activate the intended layer on each mesh. Select the recipient first and the donor last. Use Ctrl+L and copy the UV map. Check each layer separately, including the default layout. A matching name alone proves nothing about the coordinates.
+2. If the markings return but a patch still differs, compare mesh color attributes. For an approved bake on a separate donor copy, send the named attribute color to the surface as emission. Select an independent Image Texture node holding a new target. Keep that node disconnected during the Cycles Emit bake. Check its image before clearing anything.
+3. A head-only mask in a single image can indicate a tiled layout. For a single-image deliverable verify that the chosen UV packs all required surfaces in one tile. Keep the original tiled layout. Compare the attribute and saved image on distant landmarks such as the muzzle and paws. Supply the same named UV explicitly to the image reader and select it for painting.
+4. Return to Pose Position with automatic keying off. Open the jaw temporarily and preview the mask behind the teeth. Trace which Mix input receives the lining. Confirm that the selected UV faces cover the cavity without spilling up the muzzle. Use face masking on the image copy. Check flat shading and cavity display before interpreting gray as mask data. Save the image, verify the actual shader and restore the pose.
+5. Inspect separate claws, teeth and eyes. Inventory the hair material slots in order and distinguish groom groups from bone weights. Save before transferring groups and recheck the rest state before transferring guides.
+
 ## Diagnose an unwrap before painting
 
 Verify the image in the Image Editor, its path through the shader and the UV map used by the material. Check Mesh Data on the actual object. A colored surface alone cannot identify a missing image or a missing map. Stop for any missing originals in a supplied scene.

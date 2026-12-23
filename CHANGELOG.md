@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check UV transfer to a rig, detect a partial attribute bake and verify the saved mouth mask before moving hair.
+
 - Trace roughness on a sparse muzzle fringe, separate tail curl from mirrored locks and compare coat coverage after reducing guides for dynamics.
 
 - Separate lash angle from placement, localize dark roots around the eye and check a crowded join before thinning it.

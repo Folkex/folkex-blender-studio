@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Diagnose transferred particle hair by the first failing step, including reversed donors, misplaced group references and masks on the wrong UV layer.
+
 - Check UV transfer to a rig, detect a partial attribute bake and verify the saved mouth mask before moving hair.
 
 - Trace roughness on a sparse muzzle fringe, separate tail curl from mirrored locks and compare coat coverage after reducing guides for dynamics.

@@ -19,6 +19,22 @@ Record the rest surface, its UV map, region masks, guide count, point count, mod
 
 Work on a versioned copy. Record the emitter scale, active particle system, material slot, settings datablock and user count. Two systems can share curl parameters while retaining different combed paths. Check both silhouettes before changing shared settings. Preserve the edited system and its original file. Never clear the edit to unlock emission controls during diagnosis.
 
+### Find the first failure when copying a groom onto a rig
+
+First verify the [body materials and UVs](surface.md#transfer-a-look-to-an-animated-mesh). Check matching topology and rest surfaces on versioned copies. Keep the recipient's deformation weights and action safe. Record the donor's material slots, particle names, modifier positions and vertex group fields, including blank entries and inversion switches. The legacy **Copy Attributes Menu** adds **Copy Vertex Weights** to Ctrl+C. Verify the actual add-on and host before relying on this shortcut. Select the recipient first and the donor last. Compare sample weights on both meshes and check that a joint still bends correctly.
+
+Use **Simplify → Viewport → Child Particles** for interactive inspection. Leave render density intact. Restore full display for the final comparison. Compare the following states before brushing a single strand.
+
+| First failure | Diagnostic on a separate working copy |
+| --- | --- |
+| Paths stretch across the animal immediately after copying | Undo the failed copy. Record the attachment state and test copying the disconnected donor guides. Use **Copy All to Selected Objects** only for systems with compatible stack requirements. |
+| A coherent coat points the wrong way | Check the profile and the donor's parent axes. On an isolated, unrigged donor copy, test **Clear and Keep Transformation**, apply rotation and repeat the transfer. Preserve the animated recipient's hierarchy. |
+| A distant limb attracts a lock after reconnecting | Compare the exact system and its Density, Clump, Kink and roughness assignments. A valid toe weight can occupy a neck density field. Restore the intended references and inversion per field. A copied group list cannot confirm the bindings. |
+| Only a patch below Subdivision fails | Compare the evaluated surfaces at disconnect and reconnect. With the original stack recorded, test the affected system alone using **Copy Active to Selected Objects**. One recovery path is to suspend subdivision on the donor copy before disconnecting, match that state on the recipient copy for transfer, then restore the intended subdivision before reconnecting. Recheck every field on the fresh copy. |
+| The shape matches but the pigment shifts | Inspect each hair material independently. Follow the baked image into the same channel separator and mix input as the former attribute. A single-tile mask and tiled color may need different explicit UV inputs. Check hidden patches and soft edges under the same light. |
+
+Verify the complete coat in rest and posed views. A clean torso in one stride cannot establish that the tail, eyelids and muzzle stay attached during playback. If overlapping transparent strands turn dark, isolate **Light Paths → Max Bounces → Transparent** in a controlled comparison. Record the cost and the smallest effective change.
+
 ### Check the emitter before mirroring guides
 
 Start with the approved rest shape. Record active shape keys, values, drivers and the neutral expression. A mesh captured from a mix can be useful for diagnosis in a disposable file. Flattening the playable character would discard expression controls.

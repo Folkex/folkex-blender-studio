@@ -159,6 +159,16 @@ Choose a reason to turn and a target. Anchor the moving walk at departure and at
 - A frozen muzzle between two matching turns can survive perfectly smooth handles. Follow the target through the hold while retaining the inherited nod.
 - A twitch on return can come from restoring a neutral pose at the wrong gait phase. Compare with the unmodified walk at that instant, including the next sample. Play several strides with the gesture enabled and disabled. The paws should keep their contacts and the look should occur only when motivated.
 
+## Distinguish ear carriage, flexion and listening
+
+For mobile ears, check three things on the same stride. Compare the opening and rim relative to the skull at rest, the tip response after weight transfer and the change of aim toward a stimulus. A swept ear in one clip may supply good timing for a dip while expressing a different attitude. Record which observation informed each choice.
+
+1. Check the resting angle in profile and the opening from the front. Copy a timing pattern to a second joint only after accounting for inherited rotation. If the rim folds or the opening pinches in a three-quarter view, inspect the child's resting twist before reducing the swing.
+2. On a working copy, compare a normal step with the child held at its reference pose. Check the base separately. Record and restore any temporary mute states. Hiding a curve changes visibility. Muting it changes evaluation, and isolating one quaternion component can change the effective pose. Verify the complete rotation with all intended channels restored.
+3. If the ears bounce too far, narrow the passive beats about each side's own resting level. Exclude the intentional turn and its entry and exit keys. If the excursion reads well but the entire silhouette leans forward, correct carriage separately. Recheck the joins in profile.
+4. For a listening reaction, let the nearer ear orient before the head completes its look. Check when the movement actually starts. Allow a small continuation into the hold and time the return independently. If the ear snaps back, inspect the first surviving stride key after the hold. Widen the interval before changing the handle type. A clamped curve alone cannot add time.
+5. Mirror shared mechanics before adding asymmetric gestures. A second full mirrored paste can erase the other ear's response. Check both ears at the intended viewing distance with the head moving and verify that attention reads without overwhelming the walk.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

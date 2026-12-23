@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added ear carriage, passive flexion and independent listening checks during a walk.
+
 - Added contact-relative head tracking, cumulative neck delay, quaternion wrap checks and independent attention during a walk.
 
 - Added a tail follow-through workflow with separate checks for bend order, carry, stride rhythm, twist and clearance.

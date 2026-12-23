@@ -110,6 +110,14 @@ Mark each hind contact and the first clearly loaded pose that follows it. Compar
 3. **Time the transfer independently.** Track how long the pelvis stays over the departing side and where the fastest sideways travel occurs relative to touchdown. A brisk transfer may follow a quiet approach. Check both directions before changing the range. A sideways jump exactly at the loop boundary warrants a seam check first.
 4. **Recheck the support width.** If the stance is wide throughout, compare the lateral paths of both paw targets at matched phases. In aligned, stable control spaces, translating a complete track in graph Y shifts its baseline while retaining its rate of change. Inspect the knee line, passing clearance and loaded toes after moving either foot. A narrower stance can make the original sway look excessive. Reassess its amplitude with the new base and replay with root travel restored.
 
+### Split the drop from the turn of the pelvis
+
+Choose two landmarks that move with the same part of the pelvis in a stable side view. Compare their midpoint height above the support surface and the angle between them at equal time intervals. Use the same ground reference throughout. If the line turns while its midpoint barely rises, inspect pitch before adding lift. A moving tail base or sliding fur can spoil this test. Confirm with the evaluated rig.
+
+- **Height.** If both highs and lows miss by a similar amount in the same direction, offset the height curve first. Check the transition to standing. If the excursions are too small, scale values around the intended center of the walk and check that it stayed in place.
+- **Rhythm.** For a delayed drop, identify the last slow interval and the first rapid one. Hold the measured height near their boundary and shape the descent toward the established low. Check the spacing of evaluated positions. Lowering an intermediate key speeds the approach to it but can slow the remainder or create a new dip.
+- **Recovery.** Compare the last stride with the first sustained stance. Keep a smaller return when the animal absorbs the stop. Check the hind feet for drift and the knees for a sudden lock before approving the change.
+
 ## Separate shoulder movement from chest roll
 
 In front view, mark both shoulder contours, two stable points on the rib cage and a point low on the sternum. Log the last pose before the incoming paw touches, the first sustained contact and the last pose before the outgoing paw lifts. Use anatomical left and right throughout.

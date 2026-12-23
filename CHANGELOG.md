@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a profile test for separating rear spine height, pitch and the speed of a weight shift.
+
 - Added a frontal wrist check for the first loaded frames of a short final step.
 
 - Added a stance drift diagnostic that checks a later offset, the next footprint and controller space before adjusting an entire block of lateral keys.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a profile check for a brief ridge over the shoulder and a reversible strip timing test that distinguishes editing a strip from changing a shared action.
+
 - Added a three-pose comparison for judging how fast the chest and rump take weight during a walk.
 
 - Added a way to distinguish a catch in the first tail sweep from normal follow-through as a walking animal stops.

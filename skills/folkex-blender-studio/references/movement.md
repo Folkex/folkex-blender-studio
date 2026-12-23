@@ -351,6 +351,20 @@ Mark the toe against the floor. On a working copy, preserve contact and keep the
 
 Trace a point near the paw and one at the hock over the same frames. Fix the roll and lift at the paw, then check the joint above again. Adjusting a reverse toe pivot can alter both arcs. Watch the toe against its mark through the loaded frames and replay the entire body at the original speed.
 
+## Isolate a bump above a loaded shoulder
+
+With the camera fixed in profile, follow three nearby points along the surface above the shoulder blade. At contact, maximum load and recovery, draw a line through the outer two and compare the middle point's distance above it. A smooth distance through a large rise suggests the whole area is moving together. A sudden change on only one side calls for a closer look at the local deformation. Check from above for a turn that could change which vertices form the outline.
+
+On a duplicate, test the smallest correction available at the blade and compare the wire spacing on either side. Keep the existing paw plant. Recheck the elbow angle and wrist roll after each chest adjustment, then replay with the coat visible. A change that fixes one outline by straightening the loaded leg needs another pass.
+
+## Test shot timing without moving every key
+
+1. Record the action name, frame range and two visible events, such as the last paw plant and the start of a call. Check the evaluated pose at each end. In a working copy, push the action down to an NLA strip. Replay at its original scale to catch unexpected contributions from other tracks.
+2. To change just the call, split at its boundaries. Scale that strip in time about its start. A 24-frame interval stretched to 30 frames takes 1.25 times as long and plays at 80% speed. Move the following material six frames later if the preceding timing must stay fixed. Check any separately timed face, root, audio and event tracks.
+3. Step across each join. A held pose can conceal a gap between strips. Check displacement on both sides of the cut, then watch the whole shot for a speed jump or a sliding paw. Compare the same two events with the original and clear the trial scale or restore the working copy if the test fails.
+
+Select the strip to adjust its timing. Enter **Tweak Mode** to change keys in its action. Check the action name and users first. Two strips with different names can still share the same action. Make a separate action copy before a pose edit intended for only one use. Exit Tweak Mode and verify the evaluated shot again.
+
 ## Check the chest and belly through a stride
 
 Use a wire overlay in profile to follow a row of edges from behind the foreleg to the belly. Compare each maximum reach with the passing poses. Check the underside for lateral drift. A chest pulled tight only at extension and an abdomen that stays rigid relative to the ribs can share a cause. Rule out excessive limb reach first.

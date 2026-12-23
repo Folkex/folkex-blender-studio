@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added timing checks that distinguish an alternating pelvis curve with unequal transfer times from a broken loop or a displaced neutral.
+
 - Added a mid-plant drift check for split stance curves, including the outgoing interpolation at the wrapped contact.
 
 - Added a test for fractional leg settings and a way to isolate neck and head follow without mistaking inherited motion for local keys.

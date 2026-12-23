@@ -142,6 +142,14 @@ Mark each hind contact and the first clearly loaded pose that follows it. Compar
 3. **Time the transfer independently.** Track how long the pelvis stays over the departing side and where the fastest sideways travel occurs relative to touchdown. A brisk transfer may follow a quiet approach. Check both directions before changing the range. A sideways jump exactly at the loop boundary warrants a seam check first.
 4. **Recheck the support width.** If the stance is wide throughout, compare the lateral paths of both paw targets at matched phases. In aligned, stable control spaces, translating a complete track in graph Y shifts its baseline while retaining its rate of change. Inspect the knee line, passing clearance and loaded toes after moving either foot. A narrower stance can make the original sway look excessive. Reassess its amplitude with the new base and replay with root travel restored.
 
+### The walk closes cleanly but one hip moves faster
+
+Inspect the time of each extremum on a signed lateral track. In a hypothetical 40-frame stride, left at 3, right at 22 and left at 43 close perfectly. The two transfers take 19 and 21 intervals. For the same displacement the shorter transfer has about 11 percent higher average speed. A value reflection cannot fix that timing difference.
+
+Mark touchdown and the first loaded pose on both sides. For each side record the delay to the fastest lateral change and the delay to the extreme. Measure the first from differences of consecutive evaluated positions at a fixed frame rate. Use the same rear view and a stable frame of reference. A broad top may make the apparent peak ambiguous. Compare the times when the midpoint between the hips crosses the body centerline as a second check.
+
+If matched supports and equal transfer times are intended, test the middle extreme at 23 and compare the spacing through both transfers. Recheck the planted pads and the hip line after restoring root travel. If the reference shows unequal support times, preserve that timing. Verify roll in the rear view and yaw from above separately. A clean loop and equal peak heights alone cannot establish symmetry.
+
 ### Split the drop from the turn of the pelvis
 
 Choose two landmarks that move with the same part of the pelvis in a stable side view. Compare their midpoint height above the support surface and the angle between them at equal time intervals. Use the same ground reference throughout. If the line turns while its midpoint barely rises, inspect pitch before adding lift. A moving tail base or sliding fur can spoil this test. Confirm with the evaluated rig.

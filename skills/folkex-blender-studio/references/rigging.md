@@ -186,6 +186,18 @@ Pick a hinge, one nearby vertex and one vertex that should stay still. Compare t
 3. **Measure the boundary.** With the relevant group active, inspect Weight Paint overlays. In the standard color ramp, Zero Weights set to Active separates black zero regions from a blue fringe of small positive weights. Check a suspect vertex numerically and inspect adjacent groups at that same vertex. Black for this group says nothing about its influence from other bones. Orbit to see the inside and back of the fold.
 4. **Isolate curvature.** If both ends follow but the middle looks angular, compare a single B-Bone segment with a segmented span on a diagnostic copy. Hold the pose, weights and topology fixed. Inspect the outer contour and the compression inside the bend with overlays hidden. B-Bone display width changes the drawing. Segments can change actual deformation. Check mesh density and playback in the target runtime independently.
 
+### Transfer a foreleg mechanism to a hind limb
+
+Start with an anatomical map. Identify the pelvic attachment, knee, hock, toe base and pad contacts on the existing rear deform chain. Keep these references intact. Similar segment counts can conceal different bend directions and a missing auxiliary stretch link.
+
+1. Isolate one side's controls and helpers. Hide the deform set temporarily, turn off widget display and inspect in Stick mode from two angles. Exclude the global root, spine and opposite limb. Preview and cancel a small grab to reveal anything left behind. Duplicate the working set only after verifying selection.
+2. Register the hip, knee, hock and toe base in order. A translated paw can fit while every upper joint is misplaced. For coincident heads, snap to a single known cursor position. For repeated joint edits, hide competing surfaces and use Vertex snapping. Check the snap base. If a short helper pulls the snap off target, cancel, align the main joint and position the helper's free end separately.
+3. Reveal connected parents before diagnosing an immovable endpoint. Compare both ends of each pastern link. Check the sole in bottom view and pad height in profile. If a control was shortened for display, establish the original length and pivot before recovering it. Two successive halvings leave a quarter length. Do not apply the same correction across different sets.
+4. Locate the pole on the intended side of the knee bend. Check the guide end against the pole head and the handle spacing against the foreleg pole. In a Y-aligned limb, matching X and Z can preserve the guide line while spacing the handles along Y. Derive the plane again for angled limbs.
+5. Check roll after fitting endpoints. For parallel overlapping links, select the copied helper first and the matching hind deform last in Edit Mode. Verify the active name, then use Recalculate Roll with Active Bone. Confirm the local axes and bend direction. Matching roll cannot repair a wrong parent, inverted link or stale driver target.
+
+Before accepting the transfer, inspect every copied constraint target, settings path, chain length and stretch endpoint. Move one goal at a time. Watch for an unrelated foreleg response, a knee flip, or a pad that slides while the claws hold still.
+
 ### Audit a limb switch with two different poses
 
 Place the FK paw visibly away from the IK goal for diagnosis. Keep the settings handle accessible. Record the evaluated pose and display at both ends and halfway. In the following layout the property `s` runs from zero for IK to one for FK. Check the actual polarity before copying a driver.

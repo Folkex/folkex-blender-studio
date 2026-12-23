@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a hind limb transfer checklist for selecting the copied mechanism, registering joints and checking local axes.
+
 - Add a foreleg switch diagnostic covering toe rotation, stretch limits, pole guides and widget display axes.
 
 - Add checks for doubled group curl, competing edge pivots, pad compression order and toe spread without sideways foot drift.

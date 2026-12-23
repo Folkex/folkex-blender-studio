@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish the point an eye aims at from the local axis used to aim it.
+
 - Add pose constraint diagnostics for connected joints, space conversion, slider limits, mapping and copying between bones.
 
 - Trace skinning failures through the modifier, zero-weight overlay and deform flags. Separate B-Bone curvature from shared control drawings.

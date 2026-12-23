@@ -86,6 +86,12 @@ Older rigs may show layer buttons for visibility and Bone Groups for selection a
 - Read the heel, ball and toe pivots as a sequence. Identify when load leaves the pad. If a toe rises correctly and the pad stretches, inspect the bridge from the stretch helper to the pad deform group.
 - For a tail, distinguish a broad curve shared along the chain from a local correction at the tip. Check whether the base already inherits pelvic rotation. Two tails can use one action with separate rest directions and clearance checks.
 
+### When the eye points above a gaze target
+
+Read Damped Track on the owner. Head/Tail chooses a point on the target bone. Track Axis chooses the signed local axis on the owner. With a free owner at full influence and no competing constraints, move the target to one side and compare the direction from the eye pivot to the target head at zero and its tip at one. The shaft can point along that line while its tip remains short of the target.
+
+If the control aims correctly, check the iris separately. Positive Y follows the shaft, but the visible forward direction depends on the eye binding. Check a second view and compare both eyes at rest and off center. A pair of bare bones cannot establish eyelid clearance or a convincing gaze.
+
 ## Read facial actions as coordinated parts
 
 | Action | First anatomical check | Linked effect to trace | Failure at viewing distance |

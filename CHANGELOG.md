@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a forepaw release check using wrist motion, changing support, pastern angles and a second view.
+
 - Added checks for shoulder blade travel, chest tilt, lateral transfer after stance changes and residual back bend.
 
 - Documented how a shifted opposite limb can freeze outside its pasted range and how to check old keys and per-channel repetition.

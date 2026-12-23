@@ -112,6 +112,15 @@ In front view, mark both shoulder contours, two stable points on the rib cage an
 
 In profile, compare the back at maximum reach and again as the forepaw and hind paw pass. With the middle correction temporarily muted on a working copy, measure the remaining bend relative to the withers and rump. A similar error in both poses calls for a baseline adjustment. Errors of opposite sign suggest an amplitude or phase problem. Check the reversal times before scaling. Retain the existing motion when both poses already match within the uncertainty of the reference.
 
+## Check the wrist through forepaw release
+
+A trailing foreleg that looks too long can be a timing problem. Restore root travel and locate the last loaded pad, the last toe pivot and the first unobstructed gap under the paw. Compare the slope of the entire leg at each event. An extra interval of support can pull the shoulder far past a fixed toe. Verify the release timing before changing reach or stretch.
+
+1. **Track two points.** Follow the tip against a ground mark. Separately calculate a motion path for a bone endpoint that follows the wrist. Confirm that the tracked endpoint coincides with the joint through flexion. A toe that stays put can coexist with an advancing wrist. A kink in the wrist path warrants a check of the load and toe controls together. Refresh the path after edits.
+2. **Separate support from curl.** Check whether the paw starts rolling while the reference still shows a broad contact patch. Where the rig separates a ground pivot from free toe articulation, inspect both controls on each side of release. Preserve the loaded shape until the pivot takes over. Remove residual pivot influence in flight when appropriate for the rig, then check the claw arc again. A neutral local rotation can still inherit rotation from a parent.
+3. **Measure two angles in profile.** Draw the forearm and pastern through the wrist. Compare their included angle and then the inclination of the pastern to the ground. A pastern can hang vertically well after the tightest fold. If the first angle matches and the second misses, check the direction of the whole limb before curling the toes further.
+4. **Check the front view.** Mark the wrist and paw relative to the animal's midline. If the wrist arcs outward as the paw turns inward, shifting the entire leg sideways loses this change of direction. Separate lateral travel from rotation and verify toe clearance on the return. A different animal or camera angle can suggest a motion to investigate. Use the original stride for timing.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

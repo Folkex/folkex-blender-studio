@@ -145,6 +145,15 @@ When the final footprint sits closer to the body than in the footage, keep a gro
 2. Measure the pastern's inclination to the floor at touch and at each of the next few frames. Compare the change over each interval with the total bend. For example, successive inclinations of 50, 42, 40 and 39 degrees show the quickest yield in the first interval and the deepest bend in the last pose. Read the evaluated limb in a stable profile. A minimum on one quaternion curve cannot establish either event on its own.
 3. If the foot looks rigid, inspect how much it yields immediately after touch. If it appears to collapse, check the total bend and sole depth separately. Play through the supported hold and verify the footprint again after refining the chest and shoulder.
 
+### Trace a hitch at lift-off through the foreleg
+
+Mark the last broad contact, toe pivot and first free pose. Plot the elbow and wrist over the same range in profile. A stair step in the elbow path can persist after the blade moves smoothly.
+
+1. Compare the shoulder blade against the ribs. If it pauses then rushes backward over a few frames while the torso continues forward, check the intermediate rotation keys. Spread the retreat over the intended interval. Preserve the turn into the next reach and confirm the result after the chest pass.
+2. Check shoulder height, fore-and-aft travel and rotation independently. Identify the local channels from the evaluated motion. Graph Editor locks protect curves during editing. They do not remove their animation. Leave unrelated channels intact, especially quaternion components and lateral adjustments used to clear the rib cage.
+3. If the blade tracks smoothly, keep its curves fixed on a working copy. Reduce the change of pastern angle over the suspect interval, recheck the toe pivot, then adjust the airborne IK target only as needed. Compare the last supporting claw against its floor mark each time. A motion path can locate a jump, but several controls can produce it.
+4. Refresh both paths after each test. If correcting the wrist recreates the elbow hitch, return to the last good pose and divide the change across adjacent poses. Keep the distinct rise at takeoff. Check for a claw entering the floor or an early sideways slip when viewed from the front.
+
 ## Diagnose an elbow pop at touchdown
 
 A convincing wrist response can expose a sudden change of bend farther up the same leg. Step from the last airborne pose through first contact and the next two loaded poses. Include the end of the previous cycle if contact falls on the loop seam.

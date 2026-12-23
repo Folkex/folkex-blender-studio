@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a lift-off diagnosis for elbow stutter, including control isolation, channel locks and a check for an error moving between joints.
+
 - Added a forepaw landing check that separates the rate of yielding from the deepest bend and tests a shorter stopping step against the intended footprint.
 
 - Added a phase alignment check for separate front and profile movies, including a test for timing drift and mistaken limb identity.

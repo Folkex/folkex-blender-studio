@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to check the chest through a head lift and the last forepaw correction.
+
 - Added a comparison of hip roll, lateral drift and reach as an approach ends.
 
 - Added a mid-stride entry check and a neutral reference for lateral spine motion.

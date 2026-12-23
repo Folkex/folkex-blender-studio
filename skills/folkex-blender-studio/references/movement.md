@@ -379,6 +379,14 @@ For a straight section with comparable loads, check the spread of the roll and i
 
 At the last hind step, compare the shortened reach with the preceding full stride. Look for a smaller turn and a final descent into support. The chest may have another step to finish. If the rear bobs again while both hind paws are planted, check whether the earlier walking pattern continued into the hold. Keep deliberate breathing or acting motion separate.
 
+### Follow the withers while the muzzle rises
+
+A forepaw can still be finding its place while the animal looks up. Scrub the last two contacts from the side. Compare the height of the withers above the floor with the slope of the upper back and the direction of the muzzle. A sustained change in chest pitch can coexist with a short drop in height. If the head nods at each impact, check for the same bounce keyed in both pitch and vertical travel. Preserve a nod that is visible in the reference.
+
+At each landing, mark the desired frame of deepest compression. With a key at contact and another on recovery, the low can lie between them. Set the outgoing slope at contact and the incoming slope on recovery, then sample the evaluated height just before, at and after the target. The handle tip only sets the tangent. If the low moves off target or the previous rise develops a kink, check both neighboring spans. Add a breakdown when the timing needs independent control.
+
+Look for a small final adjustment from the far forepaw in an oblique view. If it bears weight, follow the remaining rise and fall into the stance. Check the next long hold at normal speed. A handle that works at contact can produce a slow drift well after the feet settle.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

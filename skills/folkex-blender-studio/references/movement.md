@@ -387,6 +387,14 @@ At each landing, mark the desired frame of deepest compression. With a key at co
 
 Look for a small final adjustment from the far forepaw in an oblique view. If it bears weight, follow the remaining rise and fall into the stance. Check the next long hold at normal speed. A handle that works at contact can produce a slow drift well after the feet settle.
 
+### Diagnose a notch that appears as the head lifts
+
+Step through the raised pose and its neighbors with the coat out of the way on a review copy. Inspect the outline where the back runs into the neck. If a hollow appears for a few frames, compare the location channels of the neck base with its pitch and the moving chest underneath. Look for a small offset that abruptly returns to the rest value and then reappears. A flat section in local space can coincide with a sharp change in the outline.
+
+On a rig that allows translation here, test carrying the preceding offset through the suspect span. Keep the rest of the chain unchanged for this test. Check the throat volume, muzzle trajectory and shoulder clearance through both joins. If the same crease persists at other heights, investigate the weights, constraints and corrective shapes before adding more offsets.
+
+To check the timing, draw one line from the neck base to the skull and another along the upper muzzle. Compare the changes in each over equal intervals from a consistent side view. The neck can already be climbing while the muzzle is almost level. Fit the faster rise and the slower approach to the hold at the base and middle, then correct the remaining skull angle. Recheck the combined motion in the full shot. A camera turn can shorten either projected line.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

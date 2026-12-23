@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a neck silhouette check for lost control offsets and a way to compare neck and muzzle lift rates.
+
 - Added a way to check the chest through a head lift and the last forepaw correction.
 
 - Added a comparison of hip roll, lateral drift and reach as an approach ends.

@@ -353,6 +353,18 @@ When a reach now looks strained, identify which support actually needs moving. T
 
 Revisit the chest pitch across the earlier steps when the head starts its independent rise. Inspect the neck base and the angle of the forelegs after changing the chest. With the body in balance, check the upper muzzle against the reference before refining the jaw opening.
 
+### Check a plant through the end of the action
+
+A paw can jump during a head turn long after the last step. Frame the entire action in the Graph Editor. Start at touchdown and follow each planted location channel through the hold, the turn and the last pose before release. Later full poses may have captured an old value outside the range of an earlier edit. Look for a step back towards the old placement. Confirm the foot is still meant to bear weight there. Correct only the affected channels in the appropriate space and inspect the world contact again.
+
+On a duplicate action, compare the same interval three ways. Use Constant on the relevant transform keys to check silhouettes and unintended changes during holds. Use Linear to expose unequal travel per frame. Include the interacting limbs when testing the body. In the intended interpolation, check for drift between matching endpoints and abrupt bends in the swing. Keep switches and deliberate holds intact. A clean stepped pass can still produce an awkward walk after smoothing.
+
+### Separate first touch, loading and turning
+
+Use the animal's own left and right. Record the supporting forepaw, supporting hind paw, chest offset and pelvic offset separately. A new paw may have reached the floor while weight remains on the other side. The chest and pelvis can favor opposite sides. Check both from an end view. If widening a landing, inspect the last airborne pose for a sideways snap and verify that the following hold keeps its width.
+
+For a turn out of a raised pose, compare the projected gap between the ear bases for a clue to yaw and the eye to nose slope for pitch. Use comparable views and check the nose path from above. Ear motion, muzzle proportions and camera elevation limit both estimates. Check the chin separately. A small sideways shift of the chest can oppose the head turn while the back rotates. Watch for a paw drifting when the spine responds.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

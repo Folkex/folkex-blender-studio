@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for planted feet across a long hold, separate chest and pelvis transfers, and a returning head turn.
+
 - Added a way to distinguish a missed swing from a stall in body travel and verify direction when correcting a paw curve.
 
 - Added a two-part placement check and a way to carry a revised forepaw plant through several blocking poses.

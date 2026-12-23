@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a mid-stride entry check and a neutral reference for lateral spine motion.
+
 - Added checks for planted feet across a long hold, separate chest and pelvis transfers, and a returning head turn.
 
 - Added a way to distinguish a missed swing from a stall in body travel and verify direction when correcting a paw curve.

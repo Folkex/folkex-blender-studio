@@ -365,6 +365,12 @@ Use the animal's own left and right. Record the supporting forepaw, supporting h
 
 For a turn out of a raised pose, compare the projected gap between the ear bases for a clue to yaw and the eye to nose slope for pitch. Use comparable views and check the nose path from above. Ear motion, muzzle proportions and camera elevation limit both estimates. Check the chin separately. A small sideways shift of the chest can oppose the head turn while the back rotates. Watch for a paw drifting when the spine responds.
 
+### When a walk starts in the middle of a step
+
+Compare the first outgoing travel tangent with the next few frames of travel. A horizontal tangent at the cut can make an animal with a paw already in flight appear to start from rest. On a working copy, adjust the outgoing handle to continue the incoming pace, using earlier footage if available. Keep the existing pose times while checking the adjacent tangents. Replay from the cut through the first support change. Compare displacement per frame in world space and preserve the later braking. A deliberate launch from rest has a different starting slope.
+
+For lateral balance, isolate the location channel that moves the hips across the path. In an unnormalized graph set the 2D cursor's vertical value to the verified neutral value of that channel. This gives a horizontal guide even when the displayed channel is X. Compare the excursions on either side during straight travel and inspect from behind. A turn, a displaced parent or a change of support can justify asymmetry. Keep the landing and weight transfer times independent of this visual guide.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

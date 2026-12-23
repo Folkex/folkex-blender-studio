@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a keying scope check and a playback diagnostic for distinguishing a slow viewport from a mistimed stride.
+
 - Added a walk review by camera angle with a separate check for the controller path and the actual load-bearing point.
 
 - Added a Blender 3.6 to 4.1 rig migration check for nested bone collections, pose color overrides and accidental strokes during weight inspection.

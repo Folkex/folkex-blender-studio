@@ -12,6 +12,18 @@ Read a reference in two coordinate systems. World space reveals slipping and sup
 
 For a later in-place conversion, record the root transform for each contact. If the body travels forward at constant speed v for a contact time t, the support point moves about −v × t along the travel axis in root space. This estimate assumes a straight path, a stable ground point and no change in scale. For turns, transform the observed world-space plant point by the inverse root transform at each frame.
 
+## Verify keying scope and playback speed
+
+Before timing a walk, check the active object or pose control, rotation mode, keying set and Auto Keying options. In a disposable copy, test a vertical move on one control and inspect the resulting curves. The transform operation alone does not determine which channels receive keys.
+
+- To store only height, use **Insert Single Keyframe** on the intended location component when the control's axes permit it. Inserting keys for the entire property can also record the other components.
+- For a pose pass that needs translation and rotation together, select **Location & Rotation** and check **Only Active Keying Set** in the demonstrated Blender 3.6 Auto Keying options. Confirm the new keys exclude scale. Plan a separate pass for deliberate stretch or custom properties excluded from that set.
+- Scrub away and back. In the standard theme shown, yellow marks a current key and green indicates animation without a key here. Orange after a move can indicate a pending change that disappears on evaluation. Confirm the channel and frame in the editor before adding more poses. Restore the original keying options after the check.
+
+Compare the scene frame rate with the actual playback rate shown by the viewport's Text Info overlay. If a 30 fps scene plays at 15 fps with **Play Every Frame**, one second of motion can take two seconds to watch. Retiming the animation to compensate will change its delivered speed. Use **Frame Dropping** for a first impression of tempo and step through consecutive frames around each plant, toe release and loop boundary. A short fault can fall entirely between displayed frames.
+
+For an authorized viewport preview, record the output settings and use a separate destination. Verify the intended view, frame range, rate and overlays. **View → Viewport Render Animation** can output a PNG sequence or an FFmpeg movie with the selected container. Check the first and last frames, play at the intended rate and restore the original settings. This preview checks motion and framing. Final fur and lighting need their own evaluation.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for shoulder blade travel, chest tilt, lateral transfer after stance changes and residual back bend.
+
 - Documented how a shifted opposite limb can freeze outside its pasted range and how to check old keys and per-channel repetition.
 
 - Added a hind leg release check for toe slip, claw clearance, hock stutter and abrupt rotation after the foot unloads.

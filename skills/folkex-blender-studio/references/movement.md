@@ -102,6 +102,16 @@ Mark each hind contact and the first clearly loaded pose that follows it. Compar
 3. **Time the transfer independently.** Track how long the pelvis stays over the departing side and where the fastest sideways travel occurs relative to touchdown. A brisk transfer may follow a quiet approach. Check both directions before changing the range. A sideways jump exactly at the loop boundary warrants a seam check first.
 4. **Recheck the support width.** If the stance is wide throughout, compare the lateral paths of both paw targets at matched phases. In aligned, stable control spaces, translating a complete track in graph Y shifts its baseline while retaining its rate of change. Inspect the knee line, passing clearance and loaded toes after moving either foot. A narrower stance can make the original sway look excessive. Reassess its amplitude with the new base and replay with root travel restored.
 
+## Separate shoulder movement from chest roll
+
+In front view, mark both shoulder contours, two stable points on the rib cage and a point low on the sternum. Log the last pose before the incoming paw touches, the first sustained contact and the last pose before the outgoing paw lifts. Use anatomical left and right throughout.
+
+- If one shoulder rises while the line across the ribs stays level, inspect the shoulder blade and upper leg first. Increasing chest roll here can make the opposite leg buckle. When fur hides the ribs, leave the amount of roll uncertain and check a second view.
+- Follow the sternum across the space between the planted paws. It can still be nearer the outgoing side at touchdown. Compare its lateral excursion with the distance between the two paw tracks. Narrower tracks can turn a previously restrained shift into a lurch. Check each paw for drift and replay the passing pose for collisions before changing the sway. Avoid this ratio when tracks overlap in projection.
+- Record the first visible response and the eventual peak separately. Scrub again after editing handles. A key just after contact can start a tilt that peaks considerably later. Read the evaluated rib line, especially with quaternion interpolation.
+
+In profile, compare the back at maximum reach and again as the forepaw and hind paw pass. With the middle correction temporarily muted on a working copy, measure the remaining bend relative to the withers and rump. A similar error in both poses calls for a baseline adjustment. Errors of opposite sign suggest an amplitude or phase problem. Check the reversal times before scaling. Retain the existing motion when both poses already match within the uncertainty of the reference.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

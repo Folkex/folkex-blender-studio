@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add foreleg checks for midpoint roll, solver reach, pastern rotation and unwanted width under extension.
+
 - Add a neck diagnostic for connected endpoints, curved followers and independent head and neck rotation drivers.
 
 - Add a five-anchor spine diagnostic for missing translation paths, reversed bends and twist leaking into pitch.

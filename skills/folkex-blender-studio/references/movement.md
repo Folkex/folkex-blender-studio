@@ -12,6 +12,15 @@ Read a reference in two coordinate systems. World space reveals slipping and sup
 
 For a later in-place conversion, record the root transform for each contact. If the body travels forward at constant speed v for a contact time t, the support point moves about −v × t along the travel axis in root space. This estimate assumes a straight path, a stable ground point and no change in scale. For turns, transform the observed world-space plant point by the inverse root transform at each frame.
 
+## Choose the view for each walk pass
+
+Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.
+
+1. **Read the silhouette at full size.** Watch the rib cage and pelvis over the stance legs from the side. Trace a stable landmark on each mass. A moving coat outline can exaggerate a shallow back bend.
+2. **Inspect a single plant.** In side view, plot the ankle control path and track a point on the supporting pad or toe against a ground line for the same frames. During roll the control can follow a smooth arc while the toe holds. If the toe slides, inspect the foot pivot and parent motion before smoothing the control path. Recalculate paths after changing keys.
+3. **Check the other axes.** Use a rear view to compare the tail with both hocks through the weight shift. From the front, inspect head drift and toe spacing. A front close-up cannot establish forward slip. Return to the side view for that question.
+4. **Replay the whole stride.** Compare the same plant and the cycle boundary at normal speed after each local adjustment. If a toe change improves the close-up and introduces a hitch in the body, revisit the support timing before adding another detail pass.
+
 ## Diagnose what feels wrong
 
 | Symptom | First evidence | Separate cause |

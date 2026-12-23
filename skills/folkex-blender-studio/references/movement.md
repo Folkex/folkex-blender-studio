@@ -185,6 +185,14 @@ A convincing wrist response can expose a sudden change of bend farther up the sa
 
 A straight line in one camera view gives no reliable joint limit. Compare the projected bend from a second view before changing a rig constraint.
 
+### Check for overreach after changing the chest
+
+A shoulder that rises with the chest can pull a planted foreleg straight several frames after a good landing. In profile mark first contact, the peak of chest lift and the moment the other paw clears the ground. Track the blade relative to the ribs, then the elbow relative to a fixed pad. Check the bend from an oblique view as well.
+
+1. Keep the intended chest gesture and support point. On a copy, lower the local blade slightly at the first pose that loses bend. Check the neighboring poses. Preserve the earlier blade rise that accompanies loading if it still reads well. Inspect the withers for a new dent.
+2. If the elbow hesitates during the next reach, plot a verified elbow endpoint. Compare the blade's backward turn during stance with its forward return. A flat local curve at the tracked joint can coexist with a kink inherited from the shoulder.
+3. When several small corrections compete, preserve the two sound poses bracketing the hitch. Test removing only the intermediate corrections on a duplicate action. Check affected channels, neighboring handles and the complete rotation. Restore an intermediate pose only when a specific contact, silhouette or change of direction is lost. Refresh the path and compare at speed from both sides.
+
 ## Check head height against support
 
 Start with footage where the camera holds still. In the Movie Clip Editor choose a contrasting skull feature that stays visible, such as the fur just outside the eye. Display both tracking boxes. Fit the pattern tightly to a distinctive patch and give the search region room for the largest displacement between adjacent images. Step through the worst turn, a blink and both height extremes. Split the track where it slips. A smooth line on a moving eyelid is poor evidence of skull height.

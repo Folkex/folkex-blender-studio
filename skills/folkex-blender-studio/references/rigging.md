@@ -52,6 +52,26 @@ Compare a relaxed face, an open jaw and a raised lip from similar angles. Stabil
 
 Place candidate joints where neighboring regions change direction or move independently. A drawn path establishes landmarks only. Decide hierarchy and weighting from the isolated and combined poses, including an asymmetric version with the opposite corner at rest.
 
+## Place facial joints without losing depth
+
+Use a solid view with a wire overlay to follow the skin loops. Temporarily hide the armature's In Front overlay and orbit to see what the surface conceals. Full wireframe helps distinguish the mouth interior from the outer shell. Restore display and snap settings afterward.
+
+| Intended result | Placement | Verification |
+| --- | --- | --- |
+| A point on a visible lip | Use Face Project during the move where available. | Check the corner from below. A ray can land on the other lip or teeth. Projection does not bind a point to the skin. |
+| Two paths meeting at a landmark | Snap the cursor to one endpoint and snap only the other endpoint to the cursor. | Compare all three coordinates. Check parenting and Connected separately. Never close a circular path by creating an evaluation cycle. |
+| A centered chin or lower lip | Disable projection and set only the relevant head or tail X to zero on a centered, X-symmetric armature. | Confirm the local plane first. Preserve height and depth so the lip keeps its own profile. |
+
+### An eye travels when it should turn in place
+
+On one globe, isolate a complete, uniformly sampled equatorial edge loop and use Cursor to Selected. Check the proposed center in two orthogonal views. An iris ring sits forward of the center. Uneven sampling can bias the result. Use the intended anatomical pivot for a stylized or asymmetric globe.
+
+Add the eye shaft at the verified cursor in armature Edit Mode. With the whole shaft selected, Individual Origins can keep its head fixed while shortening and aiming it through the pupil. Confirm the head still matches the original point. Inspect roll separately. In a diagnostic pose, check left, right and up with the lids fixed. Track a center marker against the skull. If the head stays put but the globe drifts, check inherited transforms, weighting and constraints. Test blinking separately from the surrounding brow and cheek paths.
+
+### The tongue bends but cannot cup
+
+Inspect lengthwise and end-on. A central run with shorter links toward the tip can follow the lengthwise bend. Lateral branches support a raised edge or shallow trough. Fit them to the narrowing tip and retain only the side spans needed at the base. Check the first surviving parent on each branch. Test a tip lift with level edges, then an edge lift with the center held steady. Restore the teeth, palate and jaw for a clearance check through closure. The rest silhouette alone cannot establish contact or the quality of the weights.
+
 ## Before an automatic bind
 
 Check the mesh before diagnosing the rig. Keep an untouched source and record the rest pose, object transforms, modifiers and any existing weights. On a rigged asset, changing the rest basis or welding vertices can invalidate animation, shape keys or bindings.

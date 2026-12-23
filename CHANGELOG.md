@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish facial projection, matched endpoints and midline edits. Add a globe pivot diagnostic and separate checks for bending and cupping the tongue.
+
 - Map facial movement across contrasting poses and separate a mouth opening from a muzzle lift and a blink.
 
 - Add three-view limb fitting, a roll-order check and a paw duplication audit before skinning.

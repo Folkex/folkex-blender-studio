@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a short wool troubleshooting sequence for oversized curls, empty density attributes and independent length preservation in Frizz and Noise.
+
 - Added a recovery checklist for texture packs split across archives, including image identity checks after reopening.
 
 - Added a two-distance test for needle-felted faces using a painted boundary, an ear rim and an expression check.

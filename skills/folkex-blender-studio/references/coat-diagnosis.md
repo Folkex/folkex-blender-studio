@@ -928,6 +928,19 @@ Choose a parting or whorl, a toe gap and a whisker root. Use matching views of t
 3. **Shading.** Preview the strand's **Intercept** along its length, then **Random** across strands, holding geometry fixed. Keep the root pigment visible as a separate comparison. A noisy color change can hide a coherent part or make short muzzle hair obscure a small root spot.
 4. **Detail.** Check each whisker emerging from its marked root in side view and the spread of both fans from the front. Repeat with the full coat, mouth open and eyes closing. Record which stage first obscures the landmark and return there for the correction.
 
+## Diagnose short wool that covers the face
+
+In Blender 4.5, adding **Curve > Fur** to the selected head can create a parented Curves object with guides and modifiers already present. Record its Quick Fur options before adding anything. Select the child for groom settings and the surface for painted weights. Collapsing a row in the Outliner only folds the list. Check object parenting and root attachment during deformation separately.
+
+For a close wool layer, one useful order is **Set Hair Curve Profile → Trim Hair Curves → Interpolate Hair Curves → Curl Hair Curves → Frizz Hair Curves → Hair Curves Noise → Surface Deform**. Check the input and output at the first stage that changes the silhouette.
+
+- **Sudden straight spikes.** Check Replace Length immediately after adding Trim. Compare the value in scene units with the incoming guides. Set the intended length before judging curl. Profile radius controls fiber width. A thinner, equally long fiber can still cross an eye.
+- **Loose bundles with bare gaps.** Reduce curl influence before adding roots. Check curl radius and frequency separately. Inspect where the bend begins on one guide. Read the blend tooltip for the installed node asset before assigning a direction to Curl Start.
+- **A large halo after frizz.** Hold distance, shape, seed and density fixed. Compare Preserve Length off and on in a working copy. Compare the strand path length entering that modifier, the path length leaving it and the straight distance from root to tip. A bent strand can keep its length and still project a shorter distance. Test Noise separately. Its own Preserve Length and Cumulative Offset choices can differ from Frizz.
+- **Everything vanishes on mask selection.** Check for an empty named attribute field before changing density. Verify the exact surface group, then inspect roots in a zero-weight area, a transition and a full-weight area. A group named for removal can still store positive growth weights. A neighboring tip crossing the boundary is different from a misplaced root.
+
+Reduce the viewport fraction before increasing density. A five percent preview suggests a nominal twenty-to-one display ratio. Measure the density change from the two actual input values and check evaluated spline counts separately. Even a rendered viewport can display a fraction of the coat. With unshaded white fibers, use the full coat to judge edge coverage and eye clearance. Defer pigment decisions until the strand material is connected.
+
 ## Read needle-felted wool at two distances
 
 Treat the compact volume of the head as part of the wool effect. Compare the same lighting and pose at the intended viewing size and in a crop. Select a light-to-dark marking on a cheek and a backlit ear as separate checks.

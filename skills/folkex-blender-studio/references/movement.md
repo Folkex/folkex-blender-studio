@@ -544,6 +544,19 @@ A tail can rise smoothly, seem to wait for a cue and then start wagging. In prof
 - If the rump looks rigid, test a small pelvic turn during the sweep. Compare the tip relative to the hips and against the background. On a rig that inherits the turn, unchanged tail keys can now send the tip too far. Recheck the planted paws and the space between the tail and each hock before keeping the change.
 - When the reference shows a hanging tail, record a raised sweep as an acting choice. Compare the quiet and active versions at the intended screen size to see which keeps attention on the face.
 
+### When a small jaw movement still looks wrong
+
+Compare two walking poses in profile. Measure the gap at the same pair of teeth relative to muzzle length. Check the narrowest and widest openings before the deliberate call begins.
+
+- If the jaw appears to chew, reduce the spread between those openings. In the Graph Editor isolate the walking jaw keys and scale their values around the intended resting opening. Confirm the gap on the mesh because a rotation value may have a nonlinear effect.
+- If both openings are too wide, move the walking values toward closure. Check both extremes again for teeth passing through the lips. Preserve the separate opening into the call and inspect the tangent that joins them.
+
+### When a turn snaps as the call ends
+
+Mark the start of the drop, the frame where the upper muzzle approaches level and the resting pose. Compare pitch over each interval in profile. Check ear base separation against the eye and nose before interpreting a moving ear tip as a skull turn. From the front, distinguish the head shifting across the chest from a change in its tilt.
+
+If the lowering speed now matches but the head still snaps, step through the last few frames from above. Check how far the nose travels between successive frames. For a soft arrival, try completing more of the turn before the last interval and leave a small diminishing motion into rest. Verify that the neck contributes to the descent and the head has no unwanted second glance at the end.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

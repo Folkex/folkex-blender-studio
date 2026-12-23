@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated walking jaw range from resting gape and added a check for a head turn that snaps at the end of a call.
+
 - Added a frontal test for a neck turn that arrives before support and a check for an unwanted reversal during the lift.
 
 - Added a timing check for a delayed walking nod that collides with the first deliberate head lift.

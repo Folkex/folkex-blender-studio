@@ -383,6 +383,14 @@ Mark the hind reaches, pelvic rises and tail reversals on the same time base. Fr
 
 A tip that holds its local angle for most of a swing and then snaps across may need a little more continued rotation in the old direction as the base reverses. Look for a long shallow stretch followed by a short steep change. Inspect the actual joint motion, since a single quaternion component does not measure angular velocity.
 
+### When the tip still swings too far
+
+Pause at the widest swing in rear view. Mark the tip relative to the hocks and note which way the middle bends. A small change higher in the chain can move the tip farther than a large local change at the end.
+
+1. On a disposable action copy with Auto Keying off, test one link at a time at that same frame. Compare its animated rotation with the rig's neutral rotation and restore it immediately before testing the next link. Use Clear Rotation only if identity is an appropriate test pose for that control. Confirm the original pose returns. A large displacement identifies leverage. Check the direction against the reference before choosing what to edit.
+2. If the middle contributes too much travel while the end bends correctly, narrow the lateral excursion there first. Constrain graph scaling to values around the intended center. Verify that the times of both reversals stay fixed. A graph axis label alone cannot tell you which way a bone moves.
+3. Replay from behind and check the side at the hock crossing. If the centerline looks right but the surface twists or pinches, inspect roll through adjacent links with the complete rotation evaluated. Check the shape on either side of the reversal before changing the tip delay.
+
 ### Separate the movement passes
 
 1. In back view, set the lateral extremes against the hind reaches observed in the reference. Keep the attachment quiet if the pelvis already provides much of the sweep. Check the middle before enlarging the end response.

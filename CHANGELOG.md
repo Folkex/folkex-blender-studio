@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a reversible way to locate excessive tail swing in the middle of the chain and check for twist.
+
 - Separated jaw travel, corner motion and lower lip coverage when a call reads poorly.
 
 - Added a check for ear drift when a held pose was copied with part of the chain hidden.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-distance test for needle-felted faces using a painted boundary, an ear rim and an expression check.
+
 - Added a full-density patch check for flyaways, including boundary effects and temporary emitter mask recovery.
 
 - Added a per-curve field check for restrained flyaways, graded frizz and curls that tighten toward the tip.

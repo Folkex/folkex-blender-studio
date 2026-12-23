@@ -928,6 +928,16 @@ Choose a parting or whorl, a toe gap and a whisker root. Use matching views of t
 3. **Shading.** Preview the strand's **Intercept** along its length, then **Random** across strands, holding geometry fixed. Keep the root pigment visible as a separate comparison. A noisy color change can hide a coherent part or make short muzzle hair obscure a small root spot.
 4. **Detail.** Check each whisker emerging from its marked root in side view and the spread of both fans from the front. Repeat with the full coat, mouth open and eyes closing. Record which stage first obscures the landmark and return there for the correction.
 
+## Read needle-felted wool at two distances
+
+Treat the compact volume of the head as part of the wool effect. Compare the same lighting and pose at the intended viewing size and in a crop. Select a light-to-dark marking on a cheek and a backlit ear as separate checks.
+
+- In the cheek crop, look for individual irregular bends that cross the color boundary over a finer surface. Trace a few fibers back to their roots. A misplaced block of pigment calls for a UV and material check. A few tips extending the neighboring color can be consistent with wool.
+- At the ear, check whether the grazing light reveals short hairs while the inner fold still reads as a depression. Compare a less exposed edge before increasing curl or length. A bright band can hide the very fibers being judged.
+- Return to the full face. If the eyebrow angle or the smile disappears, compare the groom with the base shape under the same lighting. Recover the local direction and clearance first. Keep a separate target for woven accessories, whose repeated loops have a different scale.
+
+A still close-up can establish the intended texture. It cannot prove stable detail at a smaller display size or during facial motion.
+
 ## Read the face at the target size
 
 - Identify which edge carries the expression. Check the upper eyelid, visible sclera or iris, mouth corner and ear base separately.

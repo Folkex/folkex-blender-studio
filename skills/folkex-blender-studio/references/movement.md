@@ -265,6 +265,14 @@ Compare lip displacement over adjacent intervals of equal length. If the first s
 
 Keep a fixed head view for diagnosis. If the turn masks the timing, record the current mute states and temporarily mute only the relevant head movement on a working copy. Restore those states and replay the approach, turn, blink and release at shot size. Check when the last tooth disappears and whether the folds soften with it. Keep verification pending if the combined view is missing.
 
+### Keep tension through a moving hold
+
+Track the gap between the tooth rows, exposed canine length and fold depth on the bridge separately. If the reference has a small tremor, mark the low points as well as the peaks. Check how much tension remains at the lowest point. A complete reset on each pulse can read as chewing. Vary the spacing and height of the jaw accents only as far as the reference supports.
+
+Follow one point on the upper lip and its two neighbors. Watch for a single point that dips as the surrounding rim rises. Inspect its local channels and handles at that instant and check the opposite side separately. Mirrored control axes can have different signs. Match the visible direction of travel while retaining any intended difference between the nostrils. Let a bridge fold relax partway if the lip remains raised between accents.
+
+Time the first softening and the final return to rest independently. When moving several Graph Editor keys in time, constrain the move to X. A small vertical shift across channels with different units can produce a large deformation. If the muzzle suddenly stretches, cancel the move and compare the values with the saved pose. Restore the original head, neck and spine channel states and check the release at playback speed. If the expression disappears on the walk, check how long the turn presents it to the viewer before increasing the deformation.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

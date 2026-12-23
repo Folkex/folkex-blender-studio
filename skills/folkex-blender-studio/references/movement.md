@@ -74,6 +74,14 @@ On a copy, compare the source and destination by control, property path and comp
 
 If the foot target follows the expected arc but the mesh snaps away at load, check the evaluated constraint influence and parent space at that instant. If those agree too, inspect the pole and the leg's reach before adding more foot keys.
 
+### The loop repeats on time but every mirrored contact is early
+
+Check the first **copied** key across the selection, the source contact and the destination contact. With a paste that aligns the earliest copied key to the playhead, the playhead sets the start of the copied selection. The contact keeps its offset from that start.
+
+For example, a 40-interval cycle can have contact at 6 and a desired opposite contact at 26. If the selection starts at 0, paste at 20. If a filter leaves the first copied key at 3 and contact still occurs at 6, pasting at 20 places contact at 23. The period can still be correct. Inspect the source filter and missing boundary keys before shifting the receiving leg. An unintended lead-in key causes the opposite error.
+
+On a copy, reveal the intended limb curves, select a complete closed interval and confirm the paste offset mode. Check the mapped times of two distinct events such as contact and first free curl. Equal errors suggest a common time offset. A mismatch confined to the curl calls for a check of toe channels, pivots and interpolation. Use the reference to establish the intended phase for an asymmetric gait.
+
 ## When the mirrored foot moves but the hip freezes
 
 Consider a hypothetical 40-interval stride keyed from 0 to 40. A flipped paste that aligns the first key with frame 20 places the opposite side at 20 through 60. The first 20 frames of the shot now depend on evaluation before the new keys. With plain repetition, frame 6 on that side should agree with 46. A flat hip at 6 while the foot swings is a reason to inspect the hip's extrapolation before changing its poses.

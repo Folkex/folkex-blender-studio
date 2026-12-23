@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a timing check for a flipped sequence that loops correctly but reaches every contact early.
+
 - Added a moving-root check for a paw that rushes into its footprint on the last frame of swing.
 
 - Added a profile measurement for separating middle back flexion from lift and pitch inherited from the ends of the trunk.

@@ -486,6 +486,14 @@ Mark the hind reaches, pelvic rises and tail reversals on the same time base. Fr
 
 A tip that holds its local angle for most of a swing and then snaps across may need a little more continued rotation in the old direction as the base reverses. Look for a long shallow stretch followed by a short steep change. Inspect the actual joint motion, since a single quaternion component does not measure angular velocity.
 
+### Transfer a tail sweep to a longer chain
+
+Measure the delay from the first control's local turn to the last control's local turn as a fraction of the repeating motion. With four evenly spaced controls in a 48-interval loop, offsets of 0, 2, 4 and 6 put the last turn an eighth of a cycle behind the first. Seven controls with the same two-interval increment would double that delay. To keep the original fraction in the same loop, try offsets of 0 through 6 in steps of one. For uneven spacing, distribute the total by distance from the attachment along the resting chain.
+
+Keep a separate measurement for the visible tip. Each control inherits motion, so a six-interval shift of the last control does not guarantee that the tip reverses six intervals after the base. Mark both reversals relative to the pelvis and replay through the seam. Test each branch of a divided tail from its own junction. Include the lag already present on the common stem when comparing the full path from pelvis to tip.
+
+For a chain keyed at shared times, keep the two broad swings fixed. Examine the bend just after the base turns and again as the middle crosses the centerline. Soften the gesture by letting the end continue a little farther in the departing direction and retaining some of that bend at the crossing. To stiffen it, reduce both bends. Check the return sweep as well. If the tip hangs still and then flicks across, compare the spacing of the final approach before increasing the bend again.
+
 ### When the tip still swings too far
 
 Pause at the widest swing in rear view. Mark the tip relative to the hocks and note which way the middle bends. A small change higher in the chain can move the tip farther than a large local change at the end.

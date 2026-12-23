@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to transfer tail follow-through between rigs with different numbers of controls and to check lag independently of pose timing.
+
 - Added a timing check for a flipped sequence that loops correctly but reaches every contact early.
 
 - Added a moving-root check for a paw that rushes into its footprint on the last frame of swing.

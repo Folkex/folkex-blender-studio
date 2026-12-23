@@ -269,6 +269,16 @@ Step through the last visible gap, first touch, first visible compression and fu
 
 Replay close and at delivery size. If the sole responds on time but the limb still looks stiff, check the wrist and pastern settling before increasing pad depth.
 
+### Check the key after a sideways slide
+
+A paw can start drifting midway through support even if the key at first touch is correct. Follow the pad center and a second point on the paw against a fixed floor mark. If the toes alone move, inspect the fan or pivot. If both landmarks slide together, check the lateral position of the foot target through the first key after the drift.
+
+- On a copy, identify the local channel that drives travel across the body. Look for two level holds joined by an unintended ramp while the pad stays loaded. Verify the parent space is stable and the surface is stationary.
+- Decide where the next footprint belongs. If all later poses share the same wrong offset, select the later group on that one channel. Shift its values together until the two loaded holds agree. Inspect the join magnified and make sure the next swing retained its relative travel.
+- If the next footprint was already correct, limit the correction to stance and restore the original target during flight. Check the curve on both sides of the corrected keys for overshoot. For a turning foot or moving platform, follow the contact patch relative to its support.
+
+Replay past the next landing from the front and above. Check the lateral gap to the other leg, the elbow bend and the new footprint. A flat local curve alone cannot prove ground contact.
+
 ## Check why a walk feels sluggish
 
 Play the whole animal small enough to see the legs, spine and head at once. Ask a fresh viewer when the movement changes character. Keep the cadence fixed for the first comparison.

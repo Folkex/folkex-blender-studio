@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a stance drift diagnostic that checks a later offset, the next footprint and controller space before adjusting an entire block of lateral keys.
+
 - Added a comparison between shifting a pad response in time and changing its initial slope, with explicit checks for compression in flight.
 
 - Added a lift-off diagnosis for elbow stutter, including control isolation, channel locks and a check for an error moving between joints.

@@ -42,6 +42,15 @@ Separate three decisions. Identify the paired controls, choose which keys to tra
 
 For an in-place Repeat Motion loop, compare values and incoming and outgoing slopes across the seam. A matching height can still hide a sudden acceleration into the first pose. Check the intended displacement separately on traveling roots. Compare the evaluated curve with and without any Noise modifier on a working copy. Scale affects the spacing of the variation and Strength affects its size. Inspect repeated periods, including foot plants, after all modifiers. A repeatable base curve alone cannot establish that the added variation loops.
 
+## Read weight transfer from a walk reference
+
+Choose a steady shot with visible feet on terrain comparable to the intended walk. In the Movie Clip Editor, give the contact, back and neck drawings their own annotation layers on the clip. Check the current drawing frame against the playhead. A stroke from an earlier frame can remain visible over a later pose. Toggle the layer off to confirm the landmark. Keep a separate time base for each clip.
+
+1. **Separate touchdown from compression.** Log first touch, first sustained support and the subsequent low point of the adjacent body mass. Score the diagonally opposite paw's departure independently. When a step looks weightless, compare the next few poses above the stationary toes. The lower limb can yield while the chest or pelvis continues to descend. Retain the measured delay as a fraction of the stride. Soft ground and hidden toes widen the uncertainty.
+2. **Distinguish tilt from rise.** In a steady rear view, mark the two hips at the same instant. Compare their mean height with the difference between them. A rising loaded side and a falling centre can coexist. If a roll edit lifts both sides equally, check the control space and the parent translation. Check yaw from above when possible. A turn seen only from behind leaves the yaw estimate uncertain.
+3. **Check local bending.** In profile, join the withers and rump again on each pose. Measure the signed distance from a consistent middle landmark to that line and divide by the visible trunk span. If the line tilts while this ratio barely changes, start with pitch. If the middle changes sides, inspect the existing deformation from both end controls before adding a bend. Reject measurements across a camera turn or a changing coat silhouette.
+4. **Find both neck reversals.** Mark the chest crest and trough, then step through each until the neck angle reverses. In a quiet walk the neck may still be rising at the crest and stay level at the trough before dipping. Compare the two delays independently. Check the muzzle and eye line at playback speed. An active glance can override this passive response.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

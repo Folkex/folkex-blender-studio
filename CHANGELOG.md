@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added walk reference checks for held annotations, load timing, pelvic roll, back curvature and delayed neck motion.
+
 - Added checks for mirrored key ranges, timing offsets and cycle seams after procedural variation.
 
 - Added checks for stale motion paths, timing pivots and extra reversals in small rebounds.

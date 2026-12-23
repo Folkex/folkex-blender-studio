@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving-root check for a paw that rushes into its footprint on the last frame of swing.
+
 - Added a profile measurement for separating middle back flexion from lift and pitch inherited from the ends of the trunk.
 
 - Added a check for missing rig properties when a mirrored limb has all its transform keys but changes behavior at contact.

@@ -207,6 +207,14 @@ Compare an extended stride with the pose where the near forepaw and hind paw app
 
 On a working copy, reduce only the local middle correction and measure again. If the profile now agrees through both poses, the original correction was doubling motion supplied elsewhere. Check the loaded paws after restoring travel. A turn, an obscured landmark or fur sliding over the shoulder can change the apparent gap. Use another view before drawing a conclusion in those cases.
 
+## The paw snaps forward just before landing
+
+Restore forward travel. Mark the intended contact point at first touch and step back through the last three airborne poses. Measure the remaining horizontal distance from the same point on the paw to the mark in each pose. Compare these gaps with the footage. Check height separately. A paw can be nearly over its footprint while still descending.
+
+For a fixed orientation and scale, measure both displacements along one forward axis. World advance equals root advance plus the change of the paw's position relative to that root. If the root advances 2 cm per frame and the paw should advance only 0.5 cm over the last interval, the paw must already move back 1.5 cm relative to the root. A stationary plant then needs 2 cm of relative retreat per interval. The furthest forward reach relative to the body can occur **before** contact, as the paw slows below the speed of the body.
+
+If the last gap is too large, inspect the timing and tangent of the reach extremum before adding another landing key. Preserve the footprint and verify the first loaded intervals. When the paw rolls, a parent turns or a constraint changes space, sample the evaluated contact point in world space. A boot control's local curve alone cannot predict the path of the claw.
+
 ## Check the wrist through forepaw release
 
 A trailing foreleg that looks too long can be a timing problem. Restore root travel and locate the last loaded pad, the last toe pivot and the first unobstructed gap under the paw. Compare the slope of the entire leg at each event. An extra interval of support can pull the shoulder far past a fixed toe. Verify the release timing before changing reach or stretch.

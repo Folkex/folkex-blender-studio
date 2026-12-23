@@ -400,6 +400,16 @@ Pause at the widest swing in rear view. Mark the tip relative to the hocks and n
 
 With travel restored, follow the gap to each hock in two views. Check each branch of a divided tail against its neighbor. For a plain repeat, compare the poses one period apart, including the portion before the first visible key. If simplifying keys leaves a repeating ramp with a sudden reset, check for a missing matching endpoint before changing the handles.
 
+### When the tail catches on the first sweep after a walk
+
+A sharp turn in a world-space path can come from the animal slowing down. Before changing the tail, mark the last step, the first change of direction at the base and the first reversal of the visible tip. Calculate a motion path through that interval. Check how far the tracked point sits from the end of the mesh.
+
+1. From above, follow the numbered dots into the first sweep. Check the same frames from behind against the hips. If the tip travels smoothly relative to the rump while the world path turns, inspect the stop first. Use profile to tell whether a shorter projected tail is lifting.
+2. If the end hangs behind and then rushes to catch up, trace the local rotations from the base outward. Look for an extra dip just before the first large swing. A short reversal on one link can extend the delay already produced by the other links.
+3. On an action copy, isolate the suspect rotation curve and try removing just the redundant intermediate key. Keep the surrounding extremes and compare the complete evaluated pose with the original. Refresh the path. Keep the edit if the end still trails the base, crosses once without a hitch and clears the legs. If the chain now swings as one piece, restore the key and reduce the bend instead.
+
+Check the vertical curl separately in profile. When using proportional editing in the Graph Editor, constrain the move to values and limit the falloff to the intended interval. Recheck the nearest untouched poses and replay without overlays.
+
 ## Diagnose what feels wrong
 
 | Symptom | First evidence | Separate cause |

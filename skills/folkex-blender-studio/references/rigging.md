@@ -406,6 +406,27 @@ Keep separate upper and lower adjustments. Calibrate their stops by watching the
 
 For subtler surrounding movement, let the brow follow the upper lid and the cheek follow the lower at reduced influences. Compare each with and without that extra motion. When copying across the face, retarget each blink contribution, keep the direct adjustments intact and verify the opposite panel handle has its own travel limits. Close each eye alone, then both together. Watch for an opposite brow twitch and make sure the face returns to neutral.
 
+### Calibrate two axes and preserve the center
+
+Write the mapping as input, output and two signed pairs. In a Transformation constraint, the Source Axis selector belongs to the **output** row. To convert horizontal travel into depth, pick the handle's horizontal axis on the depth output. Start with small finite distances at both ends. A temporary unit output paired with a much shorter input span can push the muzzle through the head. Zero the unused output ranges and confirm both spaces before enabling the constraint.
+
+- **Ear.** Try a horizontal sweep for swivel and vertical travel for pitch. Check the ear cup, rim and tip from the front, side and above. If the ear stays twisted after clearing the handle location, inspect the unused rotation row. Changing its source to a stationary axis can leave an endpoint rotation applied. Zero both unused output angles and repeat the center test.
+- **Nose.** Hold the handle against one edge and adjust the output corresponding to that input endpoint. Editing the opposite number may have no visible effect at the held edge. Check the bridge and underside independently for lift and lateral swing. Reduce the swing if a diagonal pull folds the lip.
+- **Jaw.** Test pitch from vertical input and a smaller yaw from horizontal input. A jaw moving only from a manually posed bone may have a World Space target or the wrong source axis. Check both spaces and clear the manual test pose.
+
+For a mouth that needs much more room to open than to close, place the neutral handle higher in the slot. Measure the new stops independently. Check the gap at zero. If a linear mapping has input endpoints `a, b` and output endpoints `c, d`, its output at zero inside that range is `c - a * (d - c) / (b - a)`. Asymmetric stops paired with equal opposite angles can introduce a jaw offset at rest.
+
+One option is to keep the centered calibration, keep the actual handle limits and enable Extrapolate on the mapping. This continues the slope outside calibration. Predict the full excursion before enabling it. Inspect teeth, lip intersections and corner travel at each stop. A second corner mapping can plateau earlier than the jaw if it still clamps. Extend that response only when the larger movement is safe.
+
+### Repair a corner that loses follow
+
+Test direct corner movement, panel movement and jaw opening separately. If the point above the corner follows only the direct move, check whether the panel drives the parent while the follower reads the child's local location. Compare the child's local values through both actions.
+
+1. On a copy, keep the shared jaw and muzzle blend on the helper. Transfer only the inputs the follower should see to the child it reads. Record the stack order and disable the old contributions on the helper during comparison. Verify the movement happens once and the broader blend remains intact.
+2. For a rigid open mouth, try a small inward pull on the secondary corner point. A broader linkage may drive the lower lip through the teeth. Compare both sides at half and full opening. Reverse one output pair only if the other corner moves outward. A separate forward and back control should still work.
+3. For a rigid patch below the corner, trace the deform and its helper. If an additional control is necessary, check its parent path for cycles before placing the helper under it with Keep Offset. Use a weak local copy from the corner. Compare roll with neighboring controls if the patch moves backwards. Recalculating against a global axis is appropriate only if it matches the verified local orientation.
+4. If the controls move correctly but the lip arcs kink, compare B-Bone segment counts one deform at a time in the same pose. Keep the original count where the curve worsens. Inspect the next row above the lip, a wide yawning pose from below and the returned seam without overlays. Record any remaining weight issue separately.
+
 ## Make small facial controls readable together
 
 Draw the whole working set at the intended framing. A curl ring can appear too large on an isolated tongue and disappear among its point controls. Check one tip, one inner row and the base. Restore the outer face to see which outlines compete with the jaw and gaze controls.

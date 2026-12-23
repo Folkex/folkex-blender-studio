@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added tests for residual ear rotation, asymmetric jaw travel, lip follow through helpers and local B-Bone corrections.
+
 - Added a panel travel check and a way to diagnose sliding lids, crossed blink targets and excessive cheek follow.
 
 - Added checks for facial slider placement, inherited panel geometry and distinct blink and lid handles.

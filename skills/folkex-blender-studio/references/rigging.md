@@ -371,6 +371,24 @@ For a face built from short deform chains, audit one mouth corner from three ang
 
 Hold the lead still and inspect the surface. A raised lip can leave a compressed strip just above the rim. Inspect that strip's own control and follow its nearest moving landmark. A cheek dragged too far behind the corner needs less follow, while a gap beside a closing lid can need more. Retest in both directions and on release. Check anatomical side by bone name. Unexpected movement across the midline needs its own diagnosis. Manual lid contact establishes only that pose, leaving automated blink timing and clearance during gaze changes unverified.
 
+## Diagnose a mirrored face before tuning the mouth
+
+A neutral eye can collapse after Symmetrize even if the corresponding left and right skin bones both exist. In front view, look for a line crossing the bridge toward the opposite eye. Switch from Wire to Octahedral to identify its head and tail. If the head stays on the intended side, inspect the Stretch To target first. On a disposable copy, compare with that row muted briefly and restore it before accepting any result.
+
+Trace each incoming stretch at the wrong landmark through the target helper and its control. Inspect side names on all three levels. A corrected deform name can leave an unsided helper behind. If an attempted rename gains a numeric suffix, locate the existing owner of the proposed name and identify both by position and role. Preserve intentional asymmetry and center bones. Verify actual target names after mirroring, then test neutral, each side alone and a bilateral opening. A clean neutral pose can still hide an incorrect link.
+
+## Tune jaw follow with the mouth held open
+
+| Observation | Check on a working copy |
+| --- | --- |
+| Chin drops under a closed seam | Follow the hinge through the chin group, then inspect the lower lip leads separately. A working parent only affects skin reached by the rest of that chain. |
+| One half stays closed | Compare the two deform constraint stacks before adding the same parent again. Inspect from below for an uneven rim. |
+| The entire lip swings rigidly | Give separate helpers a common jaw pivot. Vary their Copy Transforms influence from the jaw. Let each region inherit from its own helper. Compare lower lip, corner and upper margin in that order, with progressively less jaw travel. |
+| Corner sinks or the next lower point sits high | In profile, use a point between the open margins as an initial corner landmark. Ease its follow if it drops with the chin. Increase follow on the high lower point if it forms a step. Revisit the corner after changing either neighbor. |
+| A strip above the corner stays still | Check its secondary under the weakest moving helper. Compare with and without the bone overlay. Record any remaining surface crease separately until weights have been inspected. |
+
+For a nose curl, mark the pivot at the nose base and inspect how the bridge and underside join the muzzle through rotation. A broader upper muzzle lift can pivot farther back above the mouth corner. Track any shared point under jaw opening alone and muzzle lift alone. Record its current parent before changing it. Recheck both actions together, then release each in turn. Reparenting a shared point can silently remove its first motion.
+
 ## Read facial actions as coordinated parts
 
 | Action | First anatomical check | Linked effect to trace | Failure at viewing distance |

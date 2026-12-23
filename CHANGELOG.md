@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a three-view whisker check, a test for excessive tip variation and a way to separate lash width, spacing and root contact.
+
 - Separate excess density at the philtrum from an oversized patch under the nose before laying out whiskers.
 
 - Add a root selection procedure for overlapping toe guides and separate dark tail coverage from changes in clumping and taper.

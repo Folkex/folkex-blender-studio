@@ -284,6 +284,22 @@ Check the front portrait with each muzzle layer alone and then together. If the 
 
 Before placing whiskers, preview the approved body texture on the bare muzzle and locate the spot rows. Give whiskers a separate named system. In a legacy hair setup, thin and shorten the initial paths so they do not obscure the surface. Two segments can show an initial bend. Check the intended curve before deciding on the final resolution.
 
+### Shape individual whiskers around their painted origins
+
+On a copy, expose the approved base color on the bare muzzle. Place one parent at each intended follicle mark and rotate to check the actual origin on the curved pad. For a fan that sweeps back, set its envelope from above. Shorten the foremost guides, let the rear ones reach farther and check the shorter lower row against the lip in profile. From the front, break up parallel pairs without losing the overall sweep.
+
+- If the arc looks polygonal, raise Viewport Display → Strand Steps to test display resolution before adding editable segments. Check the rendered curve separately. A negative Strand Shape with a closed zero tip is a taper trial. Read root diameter together with Diameter Scale.
+- For a single varied strand per parent in legacy particles, test Simple children at zero radius with both counts set to one. Compare Render → Timing → Random for length against Roughness → Endpoint for displaced tips. After hand combing, compare with Endpoint back at zero. Keep it there if the manual arcs already separate the tips.
+- If black paths turn white or glossy when the full surface returns, inspect the particle material slot and its actual shader. Viewport Display color only helps identify the paths. Compare a black Diffuse BSDF with a near-black Direct Coloring Principled Hair BSDF under the same light. A Blender 3.6 trial put diffuse first and hair second in a Mix Shader at 0.2 with high radial roughness. Swapping the inputs reverses the weighting. Judge the highlight at portrait size before thickening a strand.
+
+### Separate a wide lash band from gaps along the lid
+
+Trace the bare socket first. With the head coat visible, trim spill at the lower edge and inner corner separately from any thin patch above the outer corner. Give the upper lid a narrow density group following its edge loops. If copying a head particle system, duplicate its settings, assign the new density group and inspect inherited clump bindings. Isolate the copied head paths before planting the lash arc. Remove only those old paths on the copy.
+
+Check the generated strip edge-on. If interpolation fills a broad band, test Simple children at a small radius with random roughness off. Radius controls spread across the lid. Fill gaps along the arc with individual parents, then remove crowded inner starts and shorten the inner ends progressively. Trim an overhanging outer corner locally.
+
+For roots sitting too high, save a copy and temporarily release Preserve Root Positions only for the affected move. Check for starts floating above or buried in the lid. If necessary, disconnect and reconnect the active hair system on the copy and verify attachment in profile. Restore root protection. Show the eyeball, compare both eyes with shading restored and check a blink separately before accepting motion clearance.
+
 ### Recover whisker spots hidden by the short coat
 
 Inspect a few dark centers and the pale intervals between them. Compare the source image, the bare shaded muzzle and the generated coat at matching scale. If the dots are distinct in the image, mark them on the surface before restoring the complete shader. These are marks in the coat. Long whisker placement needs a separate check.

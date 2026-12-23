@@ -476,6 +476,15 @@ Read the direction of the whisker pad, the line of the upper lip and the visible
 
 ## Check a rig from the animator's side
 
+### Prepare a walk without losing the detail pass
+
+Record a neutral pose, a loaded paw and a raised paw in the same view. Keep the original rig intact. Use a working copy for any authorized evaluation changes.
+
+- **Slow playback.** Expand the armature hierarchy in the Outliner. Check the body, eyes, claws, teeth, tongue and mouth interior separately. Record the viewport monitor and render camera state for each surface modifier. If permitted, compare playback with only the expensive viewport subdivision or multiresolution preview reduced. Keep deformation active and recheck the same poses at restored detail. A coarse preview can conceal a lifted pad or lip penetration. If the speed barely changes, restore the settings before investigating other costs.
+- **Crowded controls.** Start with root, torso, limbs, poles and paw goals. Record the active layer or collection set separately from the highlighted color group. Hiding a drawing does not remove its animated contribution. If a toe or lip still moves with its individual handles hidden, inspect the existing curves and linked controls before keying a correction.
+- **An unexpected wrist angle.** Read each limb's settings holder even if its transforms are locked. Keep the paw target, pole and shoulder fixed. Compare the available chain settings first on a folded foreleg, then near extension. Track the angle from wrist to paw, the pad height and the first segment that moves. Test stretch separately at one unreachable target. A changed wrist angle alone cannot identify the underlying constraint. The hind leg may expose fewer settings.
+- **A late change to body pitch.** Record the child attachment point and its direction independently. Even with rotational follow at zero, a moving base can shift the muzzle or tail tip. Recheck gaze and ground clearance after the change. Save the settings used for the walk with the pose notes.
+
 ### Separate drawing, selection and movement
 
 In the legacy Bone Groups panel, read custom swatches in the order unselected, selected and active. Start with a distinct base hue for each side, a lighter selection shade and a clearly distinguishable active state. Check a single active bone among several selected bones, then deselect. Confirm sides by bone names in front view. Reserve a separate hue for overlapping FK controls only where it improves the read. Compare all layers together, including secondary points and the face panel. A bright board can compete with its own sliders. Removing the frame from its group leaves the colored handles intact. Check label contrast on the actual viewport background.

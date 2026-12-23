@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a preflight for animated mesh stacks, walk controls and the effect of limb settings on the wrist and footprint.
+
 - Added walk reference checks for held annotations, load timing, pelvic roll, back curvature and delayed neck motion.
 
 - Added checks for mirrored key ranges, timing offsets and cycle seams after procedural variation.

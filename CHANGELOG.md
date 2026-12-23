@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a mid-plant drift check for split stance curves, including the outgoing interpolation at the wrapped contact.
+
 - Added a test for fractional leg settings and a way to isolate neck and head follow without mistaking inherited motion for local keys.
 
 - Added a way to distinguish paw reach from ground travel, with a separate check for spine pitch and height.

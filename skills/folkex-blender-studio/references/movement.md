@@ -103,6 +103,14 @@ Choose a steady shot with visible feet on terrain comparable to the intended wal
 
 **Separate reach from speed.** In a fixed view compare the limb angles at touchdown and departure. A correct range displaced forward calls for translating the whole longitudinal curve in value. Scaling the range changes the stance speed and requires another travel check. When adjusting chest rise, isolate the height channel, scale its values around Bounding Box Center and shift the baseline separately. Check the silhouette, joint limits, clearance between passing paws and the world position of each support point on consecutive frames over two strides.
 
+### The paw moves in the middle of a plant but returns to its mark
+
+Check the interior of both halves of a plant that crosses the loop boundary. For example, a 40-frame stride may have the same contact keyed at -6 and 34 while blocking. A copy of the right pose at 34 can still have a different outgoing interpolation from the key at -6. In Blender, inspect the interpolation on the key that starts each segment. Changing the last key alone will not straighten the approach to it.
+
+Before removing the temporary range, record the longitudinal target values from -6 through 0. Compare them with 34 through 40 after wrapping. For a steady, straight root and a fixed aligned IK space, a change of -0.12 m in six intervals should give -0.02 m each time. A midpoint check alone can miss symmetric easing. Check at least the first and penultimate intervals as well. If the ramp should be straight, set Linear on the outgoing contact segment and check the continuation from 0. Leave the airborne return free to curve.
+
+Verify the loaded pad against a fixed world marker after the edit. If the local samples already match and the pad still wanders, inspect the pivot, parent motion and constraints before changing interpolation. A rolling paw or turning body can require a curved target path.
+
 ## Fix a hitch as the hind paw leaves the ground
 
 Start with three consecutive poses around the last loaded toe. Include the first airborne pose and the approach to the next plant. In a steady side view track the contact patch, the hock and the line from the pad to the claw. Compare the same landmarks on each side at matching phases. Slow footage helps establish the order. Use an aligned shot at the intended gait speed for timing. Slowing playback alone cannot change an angle in a given frame.

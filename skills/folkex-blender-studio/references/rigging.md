@@ -81,6 +81,25 @@ Check the mesh before diagnosing the rig. Keep an untouched source and record th
 3. **Distinguish a split seam from poor influence.** Inspect matching vertices on each side of a suspected crack. On a disposable copy use Merge by Distance only for the intended weld, recording the selection, threshold and removal count. Zero removals covers just that test. Preserve independent lids, lips, teeth and overlapping attachments.
 4. **Compare the same motion.** Hold the armature, bind settings and view fixed. Move one paw by a known amount, inspect its neighbor and return to rest. If the other limb follows, compare group weights at both landmarks. An orientation overlay cannot certify a bind, and changing normals alone does not recompute weights already stored.
 
+## A component follows the wrong bone after binding
+
+Use a disposable copy and list the intended direct influences for each mesh. Preserve original groups, including masks and hand-painted work. Record the Deform flag per bone, the modifier stack, the object parent and the rest transforms. The flag belongs to the bone and affects every mesh using it. Hiding a bone or moving it to another collection does not isolate its influence.
+
+| Evidence | Next check |
+| --- | --- |
+| Bone Heat Weighting reports a failed solution | Read the full report in Info. A parent, modifier and named groups can exist after a failed solve. Check actual membership and values in each suspect group. Inspect scale and mesh integrity before retrying. |
+| A globe shaft tugs the socket | Inspect its group on the body as well as on the eye mesh. With Zero Weights set to Active, look for a low positive fringe against black. Confirm a vertex value and repeat the same pose after correction. |
+| The shaft moves but a rigid tooth stays behind | Check the exact group, the modifier target and the shaft's Deform flag. For separate rigid arches, assign each complete connected island at weight one to its intended arch and zero to competing deformers. Invert a selection only if all geometry is visible and exactly two sets exhaust the mesh. |
+| A shoulder carries a rear paw pad | Watch the pad bone itself. Trace pad to digit, digit to limb and limb to torso. Check copied parents and constraint targets on both sides. If the bone follows correctly but the surface lags, inspect the groups instead. |
+
+For a fresh bind, restricting the enabled deformers per mesh can prevent stray assignments. Preserve intentional overlap such as a tongue root following the mouth floor. Restore the intended flag set before testing every component together. Keep controls and helpers that should never deform disabled. A motion test with a suspect bone switched off cannot prove that its unwanted weights are gone.
+
+### If a heat solve only succeeds at a larger scale
+
+Treat a uniform temporary scale change as a controlled comparison on an isolated copy. Record the original world transforms and parent inverses. Verify the mesh follows the rig to the same effective scale and stays aligned. Reparenting can change that relationship. A modifier target and object parenting are independent links. Compare their states, world dimensions and rest landmarks after restoring the original scale. Reject a displaced result even if the warning disappears. There is no universal multiplier.
+
+Finally move the head with gaze fixed relative to it, open each arch alone, curl the tongue, then flex each limb and one digit at a time. Verify both a moving landmark and a stationary neighbor in every test. An eye should travel with the head while turning about its own center. A digital pad should travel with its own toe while the opposite limb stays still.
+
 ## From the control to a vertex
 
 | Stage | Evidence to record | A failure this can expose |

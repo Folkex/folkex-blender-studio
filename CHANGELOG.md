@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Diagnose bone heat warnings, accidental weights and inherited motion separately. Include eye, tongue, tooth and paw checks after restoring the intended deform set.
+
 - Distinguish facial projection, matched endpoints and midline edits. Add a globe pivot diagnostic and separate checks for bending and cupping the tongue.
 
 - Map facial movement across contrasting poses and separate a mouth opening from a muzzle lift and a blink.

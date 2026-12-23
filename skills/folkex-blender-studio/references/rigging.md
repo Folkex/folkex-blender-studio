@@ -2,6 +2,30 @@
 
 When a control appears to work but the surface does something else, trace a single landmark from input to deformation. Document the chain in evaluation order. Start with one side of the animal and one pose. Recheck mirrored limbs independently.
 
+## Explain a joint that turns the wrong way
+
+Identify what is being edited. Object Mode moves the armature object. Edit Mode changes its rest skeleton. Pose Mode shows the evaluated pose. A custom widget disappearing on entry to Edit Mode can simply mean that the underlying rest bones are now visible. On a bound rig, preserve a copy before changing rest data. In a recording, document the visible evidence and mark unshown tests as pending.
+
+| Observation | Discriminating check | What to inspect next |
+| --- | --- | --- |
+| A new ear bone appears to be missing | Check the cursor, bone count and which endpoint is selected. Two newly added bones can occupy the same line. | An added bone uses the cursor. Extending a tail creates a child. A duplicate can retain a parent even when placed far away. Read the Parent field. |
+| The shaft points the wrong way | Identify the head and tail. Positive local Y runs from head to tail. | Switching direction exchanges the ends. Align Bones uses a reference direction. Recheck connected neighbors and hinge location after either edit. |
+| A correctly placed leg twists sideways | Display bone axes and compare X and Z on either side of the joint. Roll can change with both endpoints fixed. | For comparable shafts, select a verified reference last and inspect Recalculate Roll with Active Bone. Zero roll is a different target. Alt+R clears roll in Edit Mode and pose rotation in Pose Mode. |
+| A paw or tail appears detached | In Pose Mode follow a small parent rotation and inspect the child's head against the parent's tail. | Keep Offset preserves a gap and Connected shares the joint. Disconnect Bone releases the joint while keeping the parent. Clear Parent removes that link. If the child still follows, trace constraints. |
+| A shortened chain loses a bend | Record the junctions before and after the edit. Subdivision with two cuts creates three spans on one shaft. | Dissolving an interior shaft on a connected run can remove both adjacent bends. Inspect side branches, targets and weighted names before accepting the change. |
+
+### When the second side lands in the wrong place
+
+Compare the armature origin with a fixed world landmark. Auto-Name Left/Right and Symmetrize use the armature's local X plane. For an off-center head with its tail on the plane, positive X gives `.L` and negative X gives `.R`. An unsuffixed bone centered at both ends can stay unsuffixed. Check bones crossing the plane individually. Verify the source side, destination names and any existing asymmetric parts before reflecting. Check X Mirror in the current mode before a one-sided edit. Even a deletion can propagate.
+
+In a simple unparented setup, zeroing object location moves the skeleton. Applying location can leave the joints in world space and change where the origin falls relative to them. Compare both the location fields and a joint against the grid. Avoid applying transforms as a general fix on an animated, parented or constrained rig.
+
+### When a group of controls fans out or orbits
+
+Use two freely translating pose bones pointing in different directions. Compare the guides for the same Y movement. Local can spread the heads along their individual axes. Normal can carry the group together along a shared direction. Global follows the scene axes. A single bone can hide this distinction. In Edit Mode, Normal on one whole shaft follows its axes.
+
+For a rotation error, track which points stay fixed. On two separate, fully selected edit bones, Individual Origins keeps each head in place. Bounding Box Center turns the pair around their shared bounds. A 3D Cursor pivot gives both the same external center. Check that point against the intended hinge and restore the previous cursor, pivot and orientation after testing.
+
 ## From the control to a vertex
 
 | Stage | Evidence to record | A failure this can expose |

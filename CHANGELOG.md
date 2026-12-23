@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a timing check for a drifting hind swing with a smooth path and premature departure.
+
 - Documented how to retime a landing and check sole compression separately from toe spread.
 
 - Added a hind leg check for an early toe release and a load response that finishes too soon.

@@ -232,6 +232,14 @@ Play the whole animal small enough to see the legs, spine and head at once. Ask 
 - **The paws skim the surface.** Compare the lowest toe at the last two airborne poses and at first touch. A high swing peak can still end in a long low glide. If the reference carries the paw higher into the approach, lift only the airborne segment, keeping contact time and position. Inspect the pasted curve at both joins and check each paw against its own ground plane. Stop if a new vertical snap appears.
 - **Both forelegs stretch at reach.** Compare equivalent points half a stride apart in a symmetric walk. If both legs run out of bend and both paws land correctly, test a small downward offset of the chest height curve on a copy. Keep its timing and range. Recheck shoulder shape, elbow bend under load, the lowest chest position and world contact. If the problem occurs on one side only, inspect that limb and its target first.
 
+### When a smooth swing still feels slow
+
+Compare the last loaded toe, the passing pose and the next contact in a fixed view at matched speed. If the foot leaves earlier than the reference but lands on time, it may be spending too long in the air. Pushing it farther forward halfway through the swing can make the approach look better while the early departure remains.
+
+Mark the toe against the floor. On a working copy, preserve contact and keep the first free poses a little farther back. Let the distance between successive positions grow into the reach, then decrease into the plant. If the claw rises vertically and seems stuck, allow a small forward component immediately after release. Check for an isolated jump between two path dots before accepting the faster middle.
+
+Trace a point near the paw and one at the hock over the same frames. Fix the roll and lift at the paw, then check the joint above again. Adjusting a reverse toe pivot can alter both arcs. Watch the toe against its mark through the loaded frames and replay the entire body at the original speed.
+
 ## Check the chest and belly through a stride
 
 Use a wire overlay in profile to follow a row of edges from behind the foreleg to the belly. Compare each maximum reach with the passing poses. Check the underside for lateral drift. A chest pulled tight only at extension and an abdomen that stays rigid relative to the ribs can share a cause. Rule out excessive limb reach first.

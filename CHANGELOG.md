@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a controller handoff checklist with palette states, selection filters, head panel orientation, root and abdomen tests, lip targeting and independent switch, stretch and tracking checks.
+
 - Added a snarl diagnostic covering muzzle compression, ridge spacing, profile checks and an isolated bridge control sweep.
 
 - Added a diagnostic for weak driven expressions that separates sculpt amplitude, measured local travel and shape key output.

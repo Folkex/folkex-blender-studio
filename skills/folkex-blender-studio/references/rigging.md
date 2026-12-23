@@ -474,6 +474,31 @@ Read the direction of the whisker pad, the line of the upper lip and the visible
 3. At the intended viewing size, hide the cage and compare the mouth and eyes with the reference. Move only the wrinkle control through low, middle, high and back. The bridge should relax while the tooth exposure stays consistent. If the jaw moves too, inspect the channel targets and parent chain before changing the key.
 4. Under full compression, inspect the narrowest trough for folded faces. Leave room for the coat and repeat the sweep with the intended groom visible from the front and side. Opposing tufts can meet even when the skin stays separate. A bare surface check cannot establish a safe gap for the groom.
 
+## Check a rig from the animator's side
+
+### Separate drawing, selection and movement
+
+In the legacy Bone Groups panel, read custom swatches in the order unselected, selected and active. Start with a distinct base hue for each side, a lighter selection shade and a clearly distinguishable active state. Check a single active bone among several selected bones, then deselect. Confirm sides by bone names in front view. Reserve a separate hue for overlapping FK controls only where it improves the read. Compare all layers together, including secondary points and the face panel. A bright board can compete with its own sliders. Removing the frame from its group leaves the colored handles intact. Check label contrast on the actual viewport background.
+
+- For a line between leg and pole, identify the guide and the pole by their names and targets. Use Show Active over the Outliner and restrict selection on the guide alone. Search by name for maintenance. Check that the pole can still be picked. If clicks hit the skin, use the pointer beside Mesh in the viewport type filter. Leave the eye on so deformation stays visible. Restore picking when mesh editing resumes.
+- For a panel that should travel with the head, check for cycles and parent the movable controls to the frame using Keep Offset. Parent the frame to the intended head member. Lock only the frame's unused transforms. If the panel tilts when the muzzle rises, compare Inherit Rotation on and off on the frame. Check translation, scale, orientation and one working slider after each change. This does not establish a camera-facing panel.
+- If the root is absent, check the visible layers or collections as well as individual hiding. Then translate and rotate it. Track the body center, all foot targets and the actual pole controls. A pole left in place can change the bend even when the feet travel. Test the body center separately with planted feet. Check shoulder and pelvis response to front and rear spine motion.
+- Raise a middle spine control and inspect the underside. If the back arches above a stationary belly, trace the ventral deform. Where an independent correction is needed, a nondeforming control under the middle spine can drive that deform through Copy Transforms. Check duplicate parents, inherited Deform flags, existing weights and constraint order. A borrowed custom drawing only identifies the handle. Retest the same lift, the independent correction and the reset.
+
+### Diagnose opposite sides with different inputs
+
+Hold the left switch at zero and the right at one, then exchange them. Identical values can conceal a link to the other side. Record the actual property path, raw input, evaluated output, visible shape and resulting pose for each limb. When Shapes hides a zero-scale handle, expose the underlying bone before deciding it is missing.
+
+| Symptom | Check on the affected side | Expected response when 0 selects IK and 1 selects FK |
+| --- | --- | --- |
+| Switch changes but drawings stay put | Look for absent drivers, wrong side or limb in a copied variable, and the axes used by the drawing | IK scale follows `1 - var`, FK scale follows `var`. A flat foot and a pole line may use different axes. Preserve deliberate negative scales. |
+| Drawing swaps but the ankle does not | Inspect the ordered Copy Transforms rows and their targets | With IK applied first at full weight and FK replacing it second, the second influence follows `var`. |
+| Toes keep following the IK ankle in FK | Read the toe helper's Copy Rotation target and influence | When that target is the IK ankle, test `1 - var` at zero, half and one. A missing minus sign makes the raw result rise above one. |
+| Stretch ignores the switch | Identify the distinct stretch property and the local limit it drives | When one permits stretch, the limit influence falls to zero. Retest the same unreachable target. |
+| Chain response seems fixed | Check the driven destination before inferring a change in bone count | A custom range of two to three can drive Track To influence via `var - 2`. A reading of 2.25 should give 0.25 in that setup. |
+
+For a silent lower lip, compare a direct move with panel input on each side. Check the last Copy Location separately from the existing stack. If copying a missing contribution, retarget the bone as well as the owner and verify local spaces, Offset and influence. For a moving corner that travels backwards, inspect the source axis and reverse only the affected output limits. Verify both signs and neutral. Record any untested controls explicitly, even if the visible pose looks complete.
+
 ## Make small facial controls readable together
 
 Draw the whole working set at the intended framing. A curl ring can appear too large on an isolated tongue and disappear among its point controls. Check one tip, one inner row and the base. Restore the outer face to see which outlines compete with the jaw and gaze controls.

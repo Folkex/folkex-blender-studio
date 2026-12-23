@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a stalled pelvis crest, unintended subframe keys and pitch timing against hind support.
+
 - Added a two-contact timing check, wrapped support repair and a way to diagnose slipping after root travel.
 
 - Added a preflight for animated mesh stacks, walk controls and the effect of limb settings on the wrist and footprint.

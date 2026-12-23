@@ -63,6 +63,14 @@ Choose a steady shot with visible feet on terrain comparable to the intended wal
 
 **Separate reach from speed.** In a fixed view compare the limb angles at touchdown and departure. A correct range displaced forward calls for translating the whole longitudinal curve in value. Scaling the range changes the stance speed and requires another travel check. When adjusting chest rise, isolate the height channel, scale its values around Bounding Box Center and shift the baseline separately. Check the silhouette, joint limits, clearance between passing paws and the world position of each support point on consecutive frames over two strides.
 
+## Diagnose a pause at the top of a stride
+
+In a working copy record the root travel channel's evaluation state. Mute just that channel for a stationary profile check, then restore it for the final plant check. A collapsed group may also contain lateral or vertical motion. Isolate the pelvic height curve and compare a visible landmark in the reference and the posed body at equal time intervals.
+
+- **Check speed between the extremes.** Divide the height change by the number of frame intervals. Look for a short, faster drop around loading, a slowdown into the trough and a separately timed recovery. The reference determines where the steepest part belongs. A uniform increase in amplitude cannot move it later in the step.
+- **Count frames near the crest.** A horizontal tangent at the turn is normal. Several nearly identical heights can look like an accidental hold. Check the neighboring values, adjust a crest or shorten its approach, and watch the profile at delivery speed. When moving a repeated crest include its matching boundary copy. Check the Active Keyframe time for fractional offsets introduced by clicking near an integer frame. Keep deliberate subframe timing.
+- **Review pitch separately.** Mark the inclination of the rump at hind contact and release. Compare its reversal with the lowest height. Offset the pitch only if those events differ in the reference. A quaternion component has no direct degree scale. Check the evaluated rotation across the whole curve and inspect the other components. Restore travel and verify that the foot and knee still behave through the load.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

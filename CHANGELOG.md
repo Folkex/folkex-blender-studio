@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a five-anchor spine diagnostic for missing translation paths, reversed bends and twist leaking into pitch.
+
 - Add a side-view test separating torso travel from spine flexion during a stride.
 
 - Diagnose bone heat warnings, accidental weights and inherited motion separately. Include eye, tongue, tooth and paw checks after restoring the intended deform set.

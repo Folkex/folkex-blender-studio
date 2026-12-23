@@ -78,6 +78,19 @@ In a fixed side view track the withers, mid-back and rump at two foot contacts a
 
 On a diagnostic rig translate the rear control while keeping its orientation fixed, then rotate it in place. Compare midpoint travel, curvature and segment lengths. Repeat from the front. Trace position following through Copy Location, rotation-driven translation through Transformation, and length changes through Stretch To if present. Inspect inherited controller motion for a second contribution. Confirm each mapping in the actual stack before tuning a gain. A walking reference alone cannot specify one.
 
+### A kink appears next to a moving end
+
+Identify the controls by name and relation. Five anchors can have three primary handles with shorter controls at the same positions and two more between them. For each span verify that Copy Transforms starts it at the matching anchor and Stretch To aims at the next one. Check the terminal attachment separately. It may have no following anchor.
+
+Move only one end by a small distance. Measure changes from rest along the same axis, starting at the moving end. With equal spacing, aligned axes and straight interpolation, a 4 cm input gives an illustrative sequence of 4, 3, 2, 1 and 0 cm. If the nearer intermediate point moves just 1 cm, look for a half copy of the midpoint's 2 cm. A separate additive half copy of the moving end supplies the missing 2 cm. Check for inherited motion first. For uneven spacing use the fraction of distance along each span. Move both ends equally as a second test. A pure translation should preserve the rest curve if that is the intended behavior.
+
+### The bend is right but the twist jumps
+
+- Pitch one end, then turn it sideways. Inspect the source selector on each destination row of Transformation. For example, local X rotation can drive Z lift while Z rotation drives X travel. Choose an excursion by inspecting the skin at a trial pose. Verify zero input, both signs and the bounds. Reverse only the incorrect output interval. Opposite ends can require opposite slopes. A single output row cannot read two source axes at once.
+- If the center moves correctly but a span folds, check the adjacent anchor. It may already receive part of the mapped displacement through the center. Preview the missing correction there and check both profile and top view before adding any more response.
+- Roll one end and sight along the chain. Compare the change in each transverse axis from rest. For a smooth falloff, a helper beside the input should usually turn more than the center. Check every Copy Rotation feeding it, including direct and indirect paths. When local Y alone should pass, test X and Z separately. The intended bend can move the control without copying the driving bone's pitch or yaw.
+- Check the common body parent and the FK branch after restoring neutral. A duplicated helper may retain constraints, a parent or Deform. Trace the center through its existing handle before reparenting anything. Moving the body should carry the controls once. Confirm that the middle still accepts a local adjustment.
+
 ## Before an automatic bind
 
 Check the mesh before diagnosing the rig. Keep an untouched source and record the rest pose, object transforms, modifiers and any existing weights. On a rigged asset, changing the rest basis or welding vertices can invalidate animation, shape keys or bindings.

@@ -395,6 +395,14 @@ On a rig that allows translation here, test carrying the preceding offset throug
 
 To check the timing, draw one line from the neck base to the skull and another along the upper muzzle. Compare the changes in each over equal intervals from a consistent side view. The neck can already be climbing while the muzzle is almost level. Fit the faster rise and the slower approach to the hold at the base and middle, then correct the remaining skull angle. Recheck the combined motion in the full shot. A camera turn can shorten either projected line.
 
+### Spread a late head turn across the lift
+
+When the final pose reads well but the nose darts sideways at the top, check the last key that still holds the earlier direction. Mark the intended onset of the turn and its arrival. Compare those times with the lift. A side view may show a convincing lift while concealing the entire lateral snap. Use a front view with the chest centerline visible.
+
+- **Pose the arrival.** On a compatible rig, distribute the turn between neck base and skull. Verify the local axes in the viewport and inspect the ear line and nose from front and above. With Individual Origins, selected controls rotate about their own pivots. A child can still inherit a parent's rotation. Compare the final orientation after constraints.
+- **Extend the transition.** In the Graph Editor, isolate the relevant curve and note the frame numbers. Place the 2D Cursor at the intended start time and starting value. On a working copy, try tilting just the intervening keys about that pivot toward the protected arrival. A graph rotation changes time as well as value. If frame positions must stay fixed, edit values vertically at the marked times.
+- **Check the result.** Compare key times with the markers, especially around closely spaced contacts. Correct any time drift. Try Auto Clamped handles at an unwanted overshoot, then inspect both sides of each join and the return from the pose. Check all quaternion components together and replay the evaluated head path. Restore each editor's pivot separately.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a timing check for spreading a late head turn across a lift without displacing the contact keys.
+
 - Added a neck silhouette check for lost control offsets and a way to compare neck and muzzle lift rates.
 
 - Added a way to check the chest through a head lift and the last forepaw correction.

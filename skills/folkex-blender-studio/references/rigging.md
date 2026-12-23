@@ -455,6 +455,16 @@ Test direct corner movement, panel movement and jaw opening separately. If the p
 3. For a rigid patch below the corner, trace the deform and its helper. If an additional control is necessary, check its parent path for cycles before placing the helper under it with Keep Offset. Use a weak local copy from the corner. Compare roll with neighboring controls if the patch moves backwards. Recalculating against a global axis is appropriate only if it matches the verified local orientation.
 4. If the controls move correctly but the lip arcs kink, compare B-Bone segment counts one deform at a time in the same pose. Keep the original count where the curve worsens. Inspect the next row above the lip, a wide yawning pose from below and the returned seam without overlays. Record any remaining weight issue separately.
 
+## When a facial crease barely appears at full travel
+
+Use the bones to establish the gesture first. For a local wrinkle that requires a surface adjustment, separate three checks on a working copy.
+
+1. **Shape.** Preserve Basis. Select a named relative key and preview its Value at one. Keep vertex order and topology unchanged while adjusting the bridge. Inspect the loops with wire visible and sweep the key by hand in solid view before adding a driver. At zero the extra ridges should disappear. If they remain, check the active key, reference shape, pinning and other contributors.
+2. **Handle.** Inspect a duplicated control for inherited drawings, constraints, parents and Deform. Give it a unique name. Choose one local translation channel, lock unused transforms and verify both limits with the parent moving. Measure the final neutral and full positions. An initial travel estimate can differ from the accepted limit.
+3. **Mapping.** Drive the relative key's Value with a Transform Channel variable targeting the armature object, named pose bone, measured axis and Local Space. Compare the input variable, driver output and actual key. For neutral zero and full travel 0.04 in driver units, an identity expression supplies just 0.04 at the stop. With `var / 0.04`, the expected outputs at 0, 0.02 and 0.04 are 0, 0.5 and 1.
+
+For a different range, subtract the neutral reading and divide by the signed difference between full and neutral. Resolve a zero span before connecting the driver. Remove unintended constant offsets. Check return to rest and overtravel, then recheck after assigning the custom drawing. If the variable rises but the output stays weak, check the divisor before deepening the sculpt. A working wrinkle in isolation still needs a combined brow, lip and jaw pass.
+
 ## Make small facial controls readable together
 
 Draw the whole working set at the intended framing. A curl ring can appear too large on an isolated tongue and disappear among its point controls. Check one tip, one inner row and the base. Restore the outer face to see which outlines compete with the jaw and gaze controls.

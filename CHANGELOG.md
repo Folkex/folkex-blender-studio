@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic for weak driven expressions that separates sculpt amplitude, measured local travel and shape key output.
+
 - Added paired pose checks for throat, ear, tongue and paw weights, including how to distinguish weak support from excess reach.
 
 - Added a posed foreleg weight check, a controlled brush comparison and a local symmetry test for stray islands.

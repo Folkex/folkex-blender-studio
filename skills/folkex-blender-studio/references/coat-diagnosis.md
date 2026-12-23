@@ -409,6 +409,15 @@ Compare the flank and the belly edge separately at the reference scale. A contin
 2. Reduce the extra layer's viewport and render child counts together. Quiet random roughness temporarily to inspect the locks. Check inherited clump texture influence on the copy before increasing clump strength. Preserve shared images and source settings.
 3. If the groups become narrower but just as numerous, inspect parent spacing from the side and above. Distinguish paths hidden for selection from roots actually removed. Recheck the combined coat before adding strays. A sparse isolation view is insufficient to judge the finished outline.
 
+### Distinguish a center seam from matching locks
+
+Start with the front silhouette. A continuous split, a pair of identical locks and a change in direction at the jaw can survive independently.
+
+1. Inspect the parents on a copy with X Mirror off. Fill only unsupported spans at the midline. Stagger the starts and turns of unmistakable mirror pairs, then recheck for holes with children on. Stop adding parents once the continuous split disappears. Below the nose, preserve the deliberate groove when filling incidental gaps.
+2. If paired shapes remain, select the underside from the side, hide unrelated guides and clip a working view with Alt+B. Define the large turns at the edges, vary a few arcs inside each and stagger the lower ends. Clear the clip and inspect from below. If prepared groups still look dispersed, briefly zero Children → Roughness → Random and restore it after inspection. Confirm the clumping image and polarity. In a direct strength map, lighten a weak lower group or darken over-grouped brows locally. Save the edited image. A white roughness mask alone says nothing about the underlying amount.
+3. Trace the upper limit of the main throat weights. Temporarily show the main parents thick with children off and Render → Timing → Random at zero. Record the original values first. Against these paths, isolate the neighboring cheek and fine locks in turn. Correct curves that cut across the underlying sweep. If an existing guide lacks control for a bend, try Rekey on just that selection. Four keys were sufficient in one legacy setup. Add brush Keys affects new guides.
+4. Restore the original widths, variation and children. If the fine layer still vanishes despite following the right direction, compare the fraction in Render → Timing → End before growing guides. One trial went from 0.85 to full reach and settled at 0.93 with Random fixed. Compare the front and profile in separate render slots. Protect the finished throat when selecting chest guides from underneath.
+
 ### Give a long throat fringe depth
 
 In profile, compare the tips at the center of the throat with those near the jaw and chest. Lengthen only the middle if the reference calls for a fuller arc. In front view, comb the interior keys into shallow neighboring curves. Inspect the underside for crossings and check that the center has not opened into a straight slot. Bring back the cheek fringe and correct the few throat tips that jut through it before copying the system for narrower locks.
@@ -760,6 +769,14 @@ Preview a grayscale mesh attribute alone. In a body Mix Shader with coat-toned D
 - **Chroma.** A second channel of the same noise can drive a separate ramp selecting a modest saturation change. Preview the two masks separately and together. They can overlap. Large saturation changes used to extract the masks belong upstream of channel separation and can ruin the coat when applied to pigment.
 
 Check every branch through the complete material output. Use two Render Result slots with identical framing, lighting and sampling to compare each isolated change. Recheck at the intended screen size. Follow a painted landmark through a turn and a deformation before accepting fine noise. Named UVs help anchor the effect but cannot rule out aliasing, seams or changing strand assignments.
+
+### Keep a white chest dimensional at the shoulder
+
+Compare the body image, the color before and after the Intercept treatment and the complete hair shader in the same view. If the light chest turns muddy at the root treatment, test a local bypass. Trace the pale marking on the textured emitter from the front, side and underside. On a copy, verify a free attribute channel and protect the others during paint and blur.
+
+Preview the chosen channel alone with Separate Color. Feed it to the color Mix factor with the treated color in A and a conspicuous temporary color in B. Check which hairs actually change. Replace the test color with the source image. If the patch becomes uniformly pale, compare an upstream branch that retains bright individual fibers in B. Restore the full material.
+
+Check the shoulder in profile even if the front looks clean. If the join looks flat, inspect the softened mask against the traced boundary. Pull the solid region inward and soften again so the falloff fits inside the marking. Compare the same views with the neighboring fur back on. Keep this shading check separate from any later change in length.
 
 ### Reduce a dark root effect only on the belly
 

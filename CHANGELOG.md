@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish mirrored throat roots from repeated locks, align neighboring grooms and preserve depth across a light chest patch.
+
 - Add a three-view whisker check, a test for excessive tip variation and a way to separate lash width, spacing and root contact.
 
 - Separate excess density at the philtrum from an oversized patch under the nose before laying out whiskers.

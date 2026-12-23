@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a wool material check that separates misplaced pigment from excessive shadows cast by fine fibers.
+
 - Added a short wool troubleshooting sequence for oversized curls, empty density attributes and independent length preservation in Frizz and Noise.
 
 - Added a recovery checklist for texture packs split across archives, including image identity checks after reopening.

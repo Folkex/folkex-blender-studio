@@ -941,6 +941,16 @@ For a close wool layer, one useful order is **Set Hair Curve Profile → Trim Ha
 
 Reduce the viewport fraction before increasing density. A five percent preview suggests a nominal twenty-to-one display ratio. Measure the density change from the two actual input values and check evaluated spline counts separately. Even a rendered viewport can display a fraction of the coat. With unshaded white fibers, use the full coat to judge edge coverage and eye clearance. Defer pigment decisions until the strand material is connected.
 
+## Separate a color mismatch from dense fur shadows
+
+When fibers look dirty around a painted marking, find a light patch next to a dark one and a second boundary elsewhere on the face. Inspect individual roots on both sides. An orange forehead can look convincing even when every fiber samples the same orange texel. Orange roots well inside a white cheek expose the fault. Judge roots first because a long tip can legitimately cross a marking.
+
+1. On a separate material for the short coat, retain the receiving Principled BSDF and Material Output. Copy the upstream color nodes from the felt surface. Trace each vector connection after removing any shared reroute. Leave the mesh normal branch on the mesh.
+2. For a surface-attached Curves groom with the root attribute present, take **Attribute** in Geometry mode, enter `surface_uv_coordinate` exactly and feed **Vector** into the paint Mapping input. Keep the small fabric pattern on its own mapping so adjusting the weave leaves facial markings in place. Check the combined color at Base Color against both boundaries.
+3. If the boundaries now agree but the eye folds still read as heavy, compare full-density Cycles results in separate slots. Keep pose, crop, lights, exposure and material fixed. For the second slot change only the short coat object's **Visibility > Ray Visibility > Shadow** setting. Record its original value and restore it after the test.
+
+Disabling this option removes the coat from shadow rays. It can brighten the muzzle while also losing the contact shadow that seats an eyelid. Check the eye fold and a backlit ear together before approving a stylized variant. This test leaves camera visibility, surface roughness and the ability of other objects to cast shadows onto the coat intact. Evaluate dielectric reflection with IOR and transmitted light with Transmission Weight separately from Alpha. Verify the lighting again in the delivery engine.
+
 ## Read needle-felted wool at two distances
 
 Treat the compact volume of the head as part of the wool effect. Compare the same lighting and pose at the intended viewing size and in a crop. Select a light-to-dark marking on a cheek and a backlit ear as separate checks.

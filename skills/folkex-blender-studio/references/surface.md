@@ -8,6 +8,15 @@
 4. Identify image tiles and their assignment. Allow additional texel resolution where the camera reaches the face. A large island on an unused tile provides no visible detail.
 5. Check the light and view transform. Record the requested transform as well as any automatic fallback applied by the reader. A change in the display transform is a comparison blocker even if all textures exist.
 
+## Recover a split texture delivery
+
+A scene can look complete on its author's machine while a second machine shows missing maps. The recorded preview establishes a visual target. It cannot verify the contents or links in a delivered archive.
+
+1. Compare the image paths in each scene with the actual archive members. Check parent directories as well as leaf names. A package may place loose painted maps and nested fabric maps beside the scene even though all paths expect an extra texture directory. Record unresolved IDs and affected channels.
+2. Verify original members by path and digest. Preserve the archives and original scenes. For an authorized repair, reproduce the expected hierarchy on a separate copy. Keep repeated filenames in distinct material folders. If identity is ambiguous, stop and resolve the original before proceeding.
+3. In Blender 4.5, **File > External Data > Report Missing Files** gives a baseline. Use **Find Missing Files** only inside a verified search root without conflicting names. Confirm the resolved file for each image datablock. A numeric suffix on a datablock can differ from the filename on disk.
+4. Save the working copy, reopen with scripts disabled and repeat the dependency check for both the starter and finished versions. Compare actual map bindings and color interpretation. A colored muzzle can coexist with a missing normal map or an unrelated roughness map. Defer any visual comparison until all required dependencies resolve.
+
 ## Transfer a look to an animated mesh
 
 On a working copy, distinguish the donor from the rigged recipient and record their transforms. Align facing at the shared parent and inspect the armature in Rest Position. Keep the action intact. An assigned material can give the body a plausible base color even when the painted pattern is missing.

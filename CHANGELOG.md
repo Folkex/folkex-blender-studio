@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a recovery checklist for texture packs split across archives, including image identity checks after reopening.
+
 - Added a two-distance test for needle-felted faces using a painted boundary, an ear rim and an expression check.
 
 - Added a full-density patch check for flyaways, including boundary effects and temporary emitter mask recovery.

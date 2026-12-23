@@ -125,6 +125,15 @@ Start with three consecutive poses around the last loaded toe. Include the first
 
 **Check the landing as a chain.** Mark contact, deepest yield and recovery separately. Compare the angle of the segment below the hock to the local ground. The hock can settle while the hip on that side rises relative to the pelvis. Examine the motion already provided by the spine before adding a local hip adjustment. If support crosses the loop boundary, carry the loaded pose through the seam and release it at the measured event. Review again with travel, in profile and from behind, watching both pairs of paws.
 
+### Compare the passing feet when the camera moves
+
+Mark release and the next plant of the same hind foot in each side view. Compare matching fractions of swing. Measure the horizontal distance from the supporting toe to the swinging toe, positive along travel. Divide by the length of a flat paw in that shot. Keep this scale fixed during the roll. A camera pan moves both toes together, so the signed gap can reveal an early crossing even when the framing changes.
+
+- If the contacts agree and the gap changes sign too soon, test a slower first part of the swing. Check the last few intervals for a sudden catch-up.
+- If the gap is already wrong at release, inspect support drift, stride length and the identity of the planted toe before retiming. A rolling support paw, a turn or changing zoom can invalidate the comparison.
+
+Check first contact and peak compression separately. Mark the paw, then follow the hock relative to that mark until it starts to recover. A stable pad with a brief decrease in hock height gives a timing target for the weight control. If the whole foot sinks, inspect the foot target and floor first. Use the observed delay at the working frame rate. A low hock in a single frame cannot establish the timing.
+
 ## Diagnose a pause at the top of a stride
 
 In a working copy record the root travel channel's evaluation state. Mute just that channel for a stationary profile check, then restore it for the final plant check. A collapsed group may also contain lateral or vertical motion. Isolate the pelvic height curve and compare a visible landmark in the reference and the posed body at equal time intervals.

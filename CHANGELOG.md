@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a phase check for the hind paw passing its partner in a moving shot and a way to isolate the short load response after impact.
+
 - Added timing checks that distinguish an alternating pelvis curve with unequal transfer times from a broken loop or a displaced neutral.
 
 - Added a mid-plant drift check for split stance curves, including the outgoing interpolation at the wrapped contact.

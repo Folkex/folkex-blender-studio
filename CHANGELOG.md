@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a shoulder diagnosis for base fill, smaller locks and stray hairs. Check split thigh coverage and isolate the clump and roughness images at a whorl.
+
 - Add a reversible base-guide comparison for dark guard hairs. Separate root placement, lock count, reach, tip scatter and the pigmented length of each strand. Verify material isolation and the final camera view.
 
 - Distinguish gray reflections from pale pigment on dark fur. Add checks for shared selectors, regional noise attenuation and independent neck value changes.

@@ -75,6 +75,15 @@ For a standing canine, match the head angle to the reference first. Mark the **o
 - Locate the lower shoulder's most prominent surface from an oblique view. Where the reference shows a gathering, bring the front and rear groups toward that feature while leaving the upper fan open. Check the generated locks. A gathering that disappears may need a clearer turn or extra support at a genuine gap.
 - Behind the foreleg, an upper forward sweep can overlap a lower backward sweep. Protect the first group while editing the second, then reveal both. If the belly forms a tangled ridge, spread the crossing tips and reassess before removing roots. Confirm that the chest still projects and the foreleg outline reads at full-body scale.
 
+### Diagnose flat fur behind a shoulder
+
+Mark the patch on a saved profile and keep the same framing through these checks. A correction that fills a gap can still leave too many small locks or a distracting fringe.
+
+1. **Compare height.** Isolate a small patch of base guides and inspect a random selection. Try a different seed if the selection bunches on one side. At a grazing angle lay that subset closer to the skin, then invert within the patch and lift the other subset slightly. Check the broad sweep from above. Preserve occasional straight intervals among the bends.
+2. **Compare fill.** Restore the children. If one end of the patch is sparse and the other crowded, inspect the actual **Density** group. Adjust the two ends separately and soften the internal transition without spreading weight past the belly edge. Recheck the shaded crop before changing the secondary layer.
+3. **Compare the smaller locks.** Where the base covers the skin, inspect the fine layer's roots in a clipped view. A lock can be present but hidden because it cuts across the underlying turn. Check against visible base parents, then restore full settings. If the addition reads as a dense stripe, inspect the spacing again and thin only the crowded part. Check that no gap opens at either end.
+4. **Compare stray hairs.** On a visibly angular flyaway, compare **Viewport Display → Strand Steps** and **Render → Path → Steps** before editing roughness. If the paths are smooth but too erratic, trace the vertex groups in both **Roughness 2** and **Roughness End**. A shared group changes both responses. Preserve variation higher up when only the lower patch is distracting.
+
 ### Separate the shoulder gathering from the direction of individual locks
 
 1. Trace where the two banks meet in the reference. A nearly straight meeting line can be fed by curved paths. If the whole gathering bows toward the foreleg, redirect short sections on either side toward that line. Preserve the fan above it and check where the ends overlap the elbow.
@@ -156,6 +165,14 @@ Use the standing pose and reference side to label the direction changes. Confirm
 - **Chest to belly.** Sight along the underside from the paws. If lifting a chest tuft leaves a ledge, lay its ends closer to the adjacent sweep. Grow a short forward belly locally. Exclude the established lower edge and the tuck ahead of the hind leg before turning the posterior belly downward and the upper flank back.
 - **Foreleg.** Hide the hair display temporarily and rotate the Solid studio light to locate the hollow. Where available, use **Annotate → Placement → Surface** to trace it. Orbit to confirm the stroke stays on the intended skin. Restore the coat and trace each side separately. In a profile with downward flow ahead of the hollow and an upsweep behind it, check where that upsweep levels out and turns down again near the foot. Protect any extra length near the elbow.
 - **Hock.** Compare the side, rear and inside. A rearward sweep in profile may turn down along a hollow and inward in the back view. Check the inner skin above the paw for missed roots. With **Add → Interpolate**, a stroke confined to one side can repeat only that direction. Check support at the actual division and comb each new path into its own bank. If filling the split erases it, undo that patch and work one guide at a time.
+
+### When the rear fringe needs independent settings
+
+If reducing children cleans up the long rear hair but leaves the short thigh too thin, preserve the original group and guide data on a separate copy. Trace the boundary of the opening cut for the long roots on the front group. Use the same trace to define the rear group from the preserved footprint. Inspect the inner and far sides. Assign it to a duplicate with independent settings. Check each layer alone, then together. A dark ridge suggests doubled coverage, a bare line suggests a gap. Check the masks and roots before compensating with longer tips.
+
+If the whorl exposes skin only with children enabled, inspect the clump and roughness textures separately. Verify the image, UV map, influence direction and all users first. Preserve originals and make changes only to isolated working images. Where black weakens the effect, reduce grouping at the center first and restore interpolation. If the swirl is legible but stray directions still open gaps, test the roughness mask there separately. Inspect both sides for unintended changes. Save only the intended images.
+
+For a clean but rigid seam, vary the lift of a few guides from below. Check the side view for a protruding ledge and the generated locks for overpopulation. Restore any temporary tail reference settings and confirm the transition with the full coat before accepting it.
 
 ### Separate a thigh whorl from the outer contour
 

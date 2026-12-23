@@ -42,6 +42,14 @@ Separate three decisions. Identify the paired controls, choose which keys to tra
 
 For an in-place Repeat Motion loop, compare values and incoming and outgoing slopes across the seam. A matching height can still hide a sudden acceleration into the first pose. Check the intended displacement separately on traveling roots. Compare the evaluated curve with and without any Noise modifier on a working copy. Scale affects the spacing of the variation and Strength affects its size. Inspect repeated periods, including foot plants, after all modifiers. A repeatable base curve alone cannot establish that the added variation loops.
 
+## When the mirrored foot moves but the hip freezes
+
+Consider a hypothetical 40-interval stride keyed from 0 to 40. A flipped paste that aligns the first key with frame 20 places the opposite side at 20 through 60. The first 20 frames of the shot now depend on evaluation before the new keys. With plain repetition, frame 6 on that side should agree with 46. A flat hip at 6 while the foot swings is a reason to inspect the hip's extrapolation before changing its poses.
+
+- **Before replacing a pass**, preserve the receiving action. Limit the selection to the receiving limb. Reveal hidden curves in the Graph Editor and check the actual key centres, including keys outside the preview range. A merge can leave an old breakdown between incoming keys. If the rig needs destination curves first, key the intended channels at the paste anchor and verify them. Remove only confirmed obsolete keys in the working action. Keep unrelated acting offsets.
+- **After pasting**, check the actual first and last key time for each component, its repeat settings in both directions and any earlier keys extending its period. Compare equivalent samples one period apart in the incoming limb's own space. A flipped pose alone establishes neither the phase nor the extrapolation.
+- **Repair only the affected tracks.** For a closed local curve missing repetition, the demonstrated Graph Editor command is **Shift E → Make Cyclic (F-Modifier)**. Inspect existing modifiers and confirm the repeated values and slopes around both ends. Leave traveling roots and one-time corrections outside this selection. If the hip now cycles but the foot crosses the midline, verify the mirrored axes, rest transforms and control pairs from behind. Replay with travel and inspect the planted toe.
+
 ## Read weight transfer from a walk reference
 
 Choose a steady shot with visible feet on terrain comparable to the intended walk. In the Movie Clip Editor, give the contact, back and neck drawings their own annotation layers on the clip. Check the current drawing frame against the playhead. A stroke from an earlier frame can remain visible over a later pose. Toggle the layer off to confirm the landmark. Keep a separate time base for each clip.

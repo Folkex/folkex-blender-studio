@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a boundary test for diminishing rebounds that restart inside otherwise regular walks.
+
 - Added palette checks for shared fur, separate iris slots and split cloth users, including a grazing-angle sheen test and a fixed-light portrait comparison.
 
 - Added three crop comparisons to separate glare, radial dispersion and painterly filtering from loss of detail in the underlying groom.

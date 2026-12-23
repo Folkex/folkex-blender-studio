@@ -32,6 +32,12 @@ Isolate the intended channel in the Graph Editor. Hiding a curve changes the edi
 - With the path step set to one, update the cached motion path after changing interpolation. If a stepped pose still shows evenly spaced intermediate positions, check for an old path. Compare consecutive evaluated frames in a fixed view. Linear interpolation on one axis can compensate for constant root travel only when its direction and rate match.
 - Inspect short rebounds separately. Free handles can separate the approach and departure at an impact. Long handles copied from a large arc can create two peaks and a dip on a smaller arc. Count reversals between contacts, reduce the offending handles and recheck the floor height. A loaded paw may need a sustained contact interval instead of an immediate reversal.
 
+### When the last small rebound becomes a large one
+
+A Cycles modifier set to Repeat Motion can repeat a diminishing bounce indefinitely. Inspect the **heights of successive peaks** across the boundary as well as the end poses. A tail settling after a single turn can appear to receive a fresh impulse each stride, even if the base pose closes.
+
+Mark each new load or change of direction in the reference. If a large peak returns at the repeat boundary with no corresponding event, isolate the suspected channel in a working copy. Compare the same three peaks with repetition enabled and temporarily muted on that curve. If the restart disappears, keep the settling action on its own time span and cycle only the recurring gait. If it persists, inspect the parent motion and the keys inside the span. Preserve a deliberate renewed bounce when a fresh impact explains it.
+
 ## Transfer a limb and check the loop
 
 Separate three decisions. Identify the paired controls, choose which keys to transfer and measure the phase of the opposite contact.

@@ -341,6 +341,14 @@ Use a wire overlay in profile to follow a row of edges from behind the foreleg t
 
 On a working copy with a suitable belly control, test a small displacement toward the reaching side and a slight forward turn. Compare with the original wire spacing. Check the opposite reach separately and close the cycle at the first pose. Set the intervening poses near the original resting shape. If the belly now pumps with every step, move only the intervening values closer to the reach values on the responsible channel. Scaling the entire curve can undo the correction at both reaches. Confirm the actual direction in the viewport and recheck the outline with the wire hidden.
 
+### When the belly snaps back after a call
+
+Follow the back, the lower abdominal outline and the hollow immediately ahead of the hind leg. If the back and underside rise together, inspect the middle spine first. Check the change in depth relative to that spine before adding belly travel. A profile can show a higher underside while hiding a wider flank. Use a second view to check width. Confirm which local axis changes it and whether the keying set includes scale.
+
+If a small hollow still needs to fill independently, compare a relative shape key at zero and one on a working copy. Keep the Basis intact and topology fixed. Restrict the change to the flank and check the crease beside the thigh in the actual poses with the full modifier stack restored. Scrub an earlier stride as well. A single full-strength key can carry backward through the approach.
+
+Check the release in three passes on the same frames. Watch the belly control alone, then the shape alone, then both together. If the combined motion collapses too quickly, check the frame span in both the rig action and the mesh's shape key action. Widen the transition around the observed release and replay against the head settling. Increasing a ten-interval fall to fifteen intervals reduces its mean rate by one third for the same endpoints. Verify the peak speed separately and retain any observed delay between the two contours.
+
 ## Check the order of a reaction after revising a turn
 
 Mark the first change in direction, target acquisition, first visible facial change and return to travel. For a pet that notices someone and then reacts, check whether the expression gives away recognition before the head presents the target. If it does, move the related face keys together in time. Inspect the selection for unrelated blinks. Preserve the intervals between lip, jaw and nose changes. Check the release against the new return.

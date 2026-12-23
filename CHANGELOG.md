@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic for doubled abdominal motion when a spine lift, belly control and local flank shape overlap during a call.
+
 - Separated walking jaw range from resting gape and added a check for a head turn that snaps at the end of a call.
 
 - Added a frontal test for a neck turn that arrives before support and a check for an unwanted reversal during the lift.

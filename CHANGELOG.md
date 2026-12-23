@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate lash angle from placement, localize dark roots around the eye and check a crowded join before thinning it.
+
 - Distinguish mirrored throat roots from repeated locks, align neighboring grooms and preserve depth across a light chest patch.
 
 - Add a three-view whisker check, a test for excessive tip variation and a way to separate lash width, spacing and root contact.

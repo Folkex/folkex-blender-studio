@@ -300,6 +300,20 @@ Check the generated strip edge-on. If interpolation fills a broad band, test Sim
 
 For roots sitting too high, save a copy and temporarily release Preserve Root Positions only for the affected move. Check for starts floating above or buried in the lid. If necessary, disconnect and reconnect the active hair system on the copy and verify attachment in profile. Restore root protection. Show the eyeball, compare both eyes with shading restored and check a blink separately before accepting motion clearance.
 
+### Separate the lash angle from the height of the row
+
+If the eye looks rounder than intended, compare the outer fringe angle with the bare lid before changing the eye shape. Tip a drooping outer end upward locally. Restore the eyeball and coat and inspect the whole arc in profile. Its outer slope can be right while the entire row still sits high. Correct that offset separately, verify contact, then shorten and soften the ends. Judge expression at portrait size and check both eyes.
+
+On an independent lash copy, trace any inherited particle textures and clump or roughness weights. Keep the lid density group. Only unlink controls verified to be unrelated to this strip. Preserve the original assets and other systems. For a crowded outer corner, thin individual starts and check the gaps from below. Test a wider Simple radius separately from Endpoint noise. If the ends look ragged in shading, compare Endpoint at zero and ease the grouping before adding more parents.
+
+### Blend bright coat roots into dark eyelid skin
+
+Confirm that the pale marks begin on the skin. Inspect the head coat alone and with the fringe. Work on a separate material assigned only to the intended systems. Use the verified skin texture with its matching coordinates. If the existing color attribute is fully occupied, make a fresh black one. Paint a local mask around both sockets, check the inner corners independently when mirroring is off and soften the edges.
+
+1. Preview a rising Intercept ramp with a conspicuous test color in A and ordinary coat color in B. If the ends light up, check the input order before changing the ramp. Narrow the marked root region and compare B-Spline interpolation for a softer transition.
+2. Replace the test color with the local skin sample. Use a second Mix to build the factor for this skin-to-coat blend. Set its A to white, B to the rising ramp and Factor to the isolated socket channel.
+3. Check three points. Outside the socket the factor should be one. Inside the mask it should be low at a root and high near its tip. A uniformly dark brow suggests an overextended mask or ramp. Restore full shading before judging contrast.
+
 ### Recover whisker spots hidden by the short coat
 
 Inspect a few dark centers and the pale intervals between them. Compare the source image, the bare shaded muzzle and the generated coat at matching scale. If the dots are distinct in the image, mark them on the surface before restoring the complete shader. These are marks in the coat. Long whisker placement needs a separate check.
@@ -417,6 +431,12 @@ Start with the front silhouette. A continuous split, a pair of identical locks a
 2. If paired shapes remain, select the underside from the side, hide unrelated guides and clip a working view with Alt+B. Define the large turns at the edges, vary a few arcs inside each and stagger the lower ends. Clear the clip and inspect from below. If prepared groups still look dispersed, briefly zero Children → Roughness → Random and restore it after inspection. Confirm the clumping image and polarity. In a direct strength map, lighten a weak lower group or darken over-grouped brows locally. Save the edited image. A white roughness mask alone says nothing about the underlying amount.
 3. Trace the upper limit of the main throat weights. Temporarily show the main parents thick with children off and Render → Timing → Random at zero. Record the original values first. Against these paths, isolate the neighboring cheek and fine locks in turn. Correct curves that cut across the underlying sweep. If an existing guide lacks control for a bend, try Rekey on just that selection. Four keys were sufficient in one legacy setup. Add brush Keys affects new guides.
 4. Restore the original widths, variation and children. If the fine layer still vanishes despite following the right direction, compare the fraction in Render → Timing → End before growing guides. One trial went from 0.85 to full reach and settled at 0.93 with Random fixed. Compare the front and profile in separate render slots. Protect the finished throat when selecting chest guides from underneath.
+
+### Check where two systems meet before thinning
+
+If a low step remains beside the ear, orbit behind it and look for short parents hidden by the rim. Grade their reach into the crown. Restore normal thickness and child counts before assessing dark accents. If the outline is full but a dark patch remains, inspect the accent density behind the ear separately and soften its boundary.
+
+For a line running down the chest, check the chest, abdomen and throat separately and then together. Filling one thin strip can produce a crowded group above it. In legacy Particle Edit on a saved copy, isolate the crowded patch in profile and select roots to **keep**. Remove excess starts from that selection. Expand to linked strands, invert within the isolated set and verify every highlighted strand is surplus before deleting whole particles. If the inverse includes surrounding paths, undo the selection and isolate again. Compare the generated edge with adjacent systems restored.
 
 ### Give a long throat fringe depth
 

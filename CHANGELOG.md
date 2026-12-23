@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a rear gait check for repeated hip tilt, incorrect curve pivots and excessive sway after changing stance width.
+
 - Added checks for a stalled pelvis crest, unintended subframe keys and pitch timing against hind support.
 
 - Added a two-contact timing check, wrapped support repair and a way to diagnose slipping after root travel.

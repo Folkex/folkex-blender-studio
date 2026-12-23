@@ -224,6 +224,22 @@ Inspect a single paw from above and in profile. Mark the shared lift pivot and e
 
 Judge final pad contact on the posed surface. Correctly paired shafts alone cannot show whether the paw slips or individual pads penetrate the floor.
 
+### When the group curl looks right but the toe tips fold twice
+
+A control can face the right way while sending the wrong local rotation to its readers. Rotate only the shared proximal FK and watch one off-center hinge. If it orbits the central hinge, restore its own parent. If it stays attached but overcurls, trace both paths from the shared proximal turn.
+
+1. Let a common proximal control carry the individual digit bases. Keep each distal link in its own chain. For matching rest frames, add the common distal curl to each local rotation. Keep the per-digit targets intact.
+2. Put the common distal control under a helper that carries the inherited turn. If the control must stay on the proximal tip, copy the tail position with Head/Tail at one. A connected helper cannot freely relocate its head. If location belongs on that helper, disconnect it while preserving the intended parent.
+3. Keep the inherited turn upstream of the local channel sampled for curl. Otherwise the individual chain can carry it once through parenting and again through the copied turn. Test proximal alone, shared curl alone, one independent curl and all three with lift.
+
+### Paw contact tests for roll, compression and spread
+
+**Roll.** Place four pivots at the support edges in sole view. Verify height in profile. Insert the pivot chain below the master and above the existing foot root. On passive pivots, copy only the intended local rotation channel with Replace. Follow with a local limit. For a frame with X pitch and Y bank, the front and rear split the two signs of X, the sides split Y. Test a small positive and negative angle to identify each edge, then sweep through zero and a diagonal. If both edges turn, check axis masks and limit owner spaces. To probe a pivot directly in a test copy, mute the incoming Replace row and restore it before testing the input. Watch claws and pads separately.
+
+**Compression.** Carry one upper target per digit with its FK and the large pad target with the shared base. Let the press input lower the foot branch beneath the master. Where vertical travel is aligned with local Y, counter inherited travel on each weighted pad with an offset, inverted Y-only Copy Location in matching local spaces. Evaluate Stretch To toward its own upper target **after** that correction. If the base stays put but the pad fails to shorten, check row order. Copy only the shared location row and verify order and target on every pad.
+
+**Spread.** Mark the wrist and the rear pad in top view. If sideways press travel moves the wrist, holding a single pad in place will shear the foot. Give spread an independent control. Map bounded local travel to additive splay on the FK roots. Reverse the output endpoints across the centerline. Start with a smaller response for inner digits and tune the gaps on the visible surface. Check that neutral restores the fan and that compression still works at partial spread.
+
 ### When the paw rocks under weight or folds on lift
 
 Hold the master still and rotate only the weight control. Compare the visible floor contacts with the evaluated toe guides. Then reset and lift from the toe tip. These two tests expose different paths through the rig.

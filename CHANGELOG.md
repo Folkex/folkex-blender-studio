@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for doubled group curl, competing edge pivots, pad compression order and toe spread without sideways foot drift.
+
 - Distinguish paw carrier drift, isolated pad gaps and excess pastern pitch. Include a three-link guide that preserves manual weight shifts.
 
 - Add a digit-by-digit check for shared toe lift, crossed tracking targets and independent FK offsets.

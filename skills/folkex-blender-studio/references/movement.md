@@ -206,6 +206,18 @@ Play the whole animal small enough to see the legs, spine and head at once. Ask 
 - **The paws skim the surface.** Compare the lowest toe at the last two airborne poses and at first touch. A high swing peak can still end in a long low glide. If the reference carries the paw higher into the approach, lift only the airborne segment, keeping contact time and position. Inspect the pasted curve at both joins and check each paw against its own ground plane. Stop if a new vertical snap appears.
 - **Both forelegs stretch at reach.** Compare equivalent points half a stride apart in a symmetric walk. If both legs run out of bend and both paws land correctly, test a small downward offset of the chest height curve on a copy. Keep its timing and range. Recheck shoulder shape, elbow bend under load, the lowest chest position and world contact. If the problem occurs on one side only, inspect that limb and its target first.
 
+## Check the chest and belly through a stride
+
+Use a wire overlay in profile to follow a row of edges from behind the foreleg to the belly. Compare each maximum reach with the passing poses. Check the underside for lateral drift. A chest pulled tight only at extension and an abdomen that stays rigid relative to the ribs can share a cause. Rule out excessive limb reach first.
+
+On a working copy with a suitable belly control, test a small displacement toward the reaching side and a slight forward turn. Compare with the original wire spacing. Check the opposite reach separately and close the cycle at the first pose. Set the intervening poses near the original resting shape. If the belly now pumps with every step, move only the intervening values closer to the reach values on the responsible channel. Scaling the entire curve can undo the correction at both reaches. Confirm the actual direction in the viewport and recheck the outline with the wire hidden.
+
+## Check the order of a reaction after revising a turn
+
+Mark the first change in direction, target acquisition, first visible facial change and return to travel. For a pet that notices someone and then reacts, check whether the expression gives away recognition before the head presents the target. If it does, move the related face keys together in time. Inspect the selection for unrelated blinks. Preserve the intervals between lip, jaw and nose changes. Check the release against the new return.
+
+If the head bobs through an attentive look, inspect the neck base and head separately. Compare the walking oscillation before and after the look with the smaller motion around its raised posture. Limit proportional edits to the intended interval, then disable the falloff and inspect both joins. Check the sideways shift from above, the ear line from the front and the muzzle pitch from the side. Replay at shot size with travel restored.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

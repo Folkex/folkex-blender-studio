@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for belly deformation during a stride and for timing facial reactions after a change to the head turn.
+
 - Added checks for abrupt hip deceleration, low paw clearance and excessive reach on both forelegs.
 
 - Added a diagnostic for sustained facial tension, local curve reversals and release timing.

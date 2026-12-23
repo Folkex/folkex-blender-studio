@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add hind-limb diagnostics for retargeted reach, hidden toe axes, pad drift and mirrored-looking controls.
+
 - Add a hind limb transfer checklist for selecting the copied mechanism, registering joints and checking local axes.
 
 - Add a foreleg switch diagnostic covering toe rotation, stretch limits, pole guides and widget display axes.

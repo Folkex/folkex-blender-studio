@@ -198,6 +198,21 @@ Start with an anatomical map. Identify the pelvic attachment, knee, hock, toe ba
 
 Before accepting the transfer, inspect every copied constraint target, settings path, chain length and stretch endpoint. Move one goal at a time. Watch for an unrelated foreleg response, a knee flip, or a pad that slides while the claws hold still.
 
+### Diagnose a copied hind limb in neutral
+
+Compare the fitted bones in Edit Mode with the evaluated chain in Pose Mode at a known neutral pose. Check the first joint that moves, then its inputs. Preserve the original rig and record the old targets and stack order before changing a solver.
+
+| Symptom | Check | Confirmation |
+| --- | --- | --- |
+| The reach helper pulls back toward the old ankle | If the hock belongs inside a three-link solve, locate the old goal and pole before retiring the two-link solver. Put the goal at the third tail and the solver on link three. Check Use Tail, chain count and pole side. Aim and stretch the reach helper toward the intended toe endpoint. Inspect Head/Tail on both constraints. | Recalculate Stretch To rest length in neutral after retargeting. Align the pole angle against the intended bend plane at close range. Recalculate the pole guide's own rest length separately at its chosen pole endpoint. Move foot and pole independently. |
+| All toes swivel together | Inspect the common parent before editing individual digits. A Track To with Target Z enabled uses the target's orientation as well as its position. Find the exact target by name and reveal hidden controls, including the next link. | Compare local up axes and the tracking direction. Align roll against the intended reference where the projection is well defined. Repeat the mode change, then rotate and spread the toes. |
+| A shin twists after Copy Transforms | Compare local frames with neighboring segments. For a confirmed half-turn around an unchanged longitudinal axis, add 180 degrees to the existing roll on the reference. A generic global-axis reset can lose the original tilt. | Match only aligned counterparts using Active Bone. Reveal each overlapping set and repeat the neutral and bent checks with the skin visible. |
+| A pad drifts on secondary stretch | Inspect the parent of the pad and its private helper. For a pad that travels with the toe, verify the toe control is the intended parent of both. Separate the shared local press input from the individual Stretch To targets. | Hold press neutral and move the toe, then leave the toe still and vary press. Check the contact end and each helper in profile. A stable endpoint alone says nothing about force. |
+
+For a middle helper between two controls, inspect the upper world-space Replace copy at full influence, then the lower copy at half influence, then the aiming constraint. A half influence acts on the preceding result. Test each end separately and check scale inheritance on the terminal helper. Clear inherited Custom Object drawings from mechanical copies only.
+
+A static zero and a driven zero can look identical in a neutral pose. Trace the copied variable to the rear settings before distributing the driver. Sweep the front and rear switches independently. If the hock responds in IK but its arrow points backwards, correct the custom shape rotation and offset. Reserve roll edits for a verified frame error. Inspect from two angles, rename only the selected functional set, and recheck the pelvic exception, driver paths and foot response after renaming.
+
 ### Audit a limb switch with two different poses
 
 Place the FK paw visibly away from the IK goal for diagnosis. Keep the settings handle accessible. Record the evaluated pose and display at both ends and halfway. In the following layout the property `s` runs from zero for IK to one for FK. Check the actual polarity before copying a driver.

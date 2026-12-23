@@ -37,6 +37,18 @@ Compare Render Layers **Image** with the first processed stage at the same magni
 
 A node can receive an image without contributing anything to the output. Follow its outgoing wire to confirm which version you are judging. After the test, confirm that the intended final stage reaches Composite, then check the saved result against that stage.
 
+## Diagnose softness in a fur portrait
+
+Save a crop of the pupil, a strongly lit ear and an object near a frame corner. Keep the image, zoom, exposure and display transform fixed while comparing adjacent stages. Include a view at delivery size.
+
+| Symptom | Comparison | Decision |
+| --- | --- | --- |
+| The catchlight washes over the pupil | Compare the input to **Glare** with its **Image** output in Fog Glow mode. Check whether the small white reflection survives the bypass and whether the ear still has individual bright fibers. | A surviving reflection with a much darker surround points to the halo. Judge gaze readability before changing the eye shader. |
+| The ear acquires a colored fringe | In radial **Lens Distortion**, record Distortion and hold it steady. Compare zero Dispersion with the existing value at the corner and near the center. | Opposing colors along the outer contour that disappear at zero implicate dispersion. Check the unfiltered image before repainting the rim. |
+| Short fibers collapse into broad patches | Compare the last detailed stage to the optional **Kuwahara** output. Inspect the edge of the cheek against the background as well as the fabric inside the silhouette. | If both surfaces simplify together, retain a separate detailed version for grooming review. |
+
+For an anisotropic painterly variant, tune **Size** for the scale of the marks. Restore a baseline between trials. Compare **Uniformity** for patch texture, **Sharpness** for separation between patches and **Eccentricity** for alignment with contours. Check the smile and eyelid at the intended size. A stylized still cannot establish that these marks will remain steady during a turn. Save the variant under a distinct name and verify the final output route after restoring the detailed branch.
+
 ## Diagnose competing explanations
 
 - **The face feels distant.** Locate the nearest sharp edge, contrast at the eyes and the first frame with a readable gaze. A face can fill the screen and still be out of focus.

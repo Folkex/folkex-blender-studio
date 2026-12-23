@@ -140,6 +140,25 @@ A convincing wrist response can expose a sudden change of bend farther up the sa
 
 A straight line in one camera view gives no reliable joint limit. Compare the projected bend from a second view before changing a rig constraint.
 
+## Check head height against support
+
+Start with footage where the camera holds still. In the Movie Clip Editor choose a contrasting skull feature that stays visible, such as the fur just outside the eye. Display both tracking boxes. Fit the pattern tightly to a distinctive patch and give the search region room for the largest displacement between adjacent images. Step through the worst turn, a blink and both height extremes. Split the track where it slips. A smooth line on a moving eyelid is poor evidence of skull height.
+
+- Mark first visible forepaw contact, the nearest crest and the following low point on each side. Divide each signed interval by the time between contacts of the same paw. Use that fraction of the target stride when frame rates or speeds differ. Give a range when snow, fur or occlusion hides the first touch.
+- Compare a second point along the skull. Similar vertical motion suggests a common lift. A change in the angle between the points suggests pitch in a side view. Perspective, turning toward the camera and camera motion can all distort this inference. Check a static background feature and use another view when uncertain.
+- Set the neck base rhythm first. Fit the middle and head resting angles separately before tuning their excursions. Write down each peak relative to the base. Two successive small delays add up. Recheck the evaluated eye path against paw contact after changing the chest, neck or head. If the nose dives while the eye timing is good, reduce the distal pitch before shifting the whole rhythm.
+- Inspect the muzzle direction and ear line from the front. A turn and a following tilt may read at different times. Confirm anatomical left in profile, check the local axes and inspect the actual pose after a mirrored paste. A locked channel can leave a partial pose.
+
+## Let one look last across several strides
+
+Keep a reusable walk and a separate editable copy or masked attention layer. For a phase-shifted action, record evaluated poses around both ends before trimming. Capture boundary values, wrap overflow by a whole period and compare samples on either side of the join. Check location and all rotation channels. A quaternion scalar near one can be outside the graph view when the other components are near zero. Check sign continuity and compare normalized orientations and angular speed. Repeating curves can change period when the outermost keys move.
+
+Choose a reason to turn and a target. Anchor the moving walk at departure and at the intended return phase. Ease into the look, let the target move relative to the advancing animal and allow a small correction during the hold. Keep the support rhythm underneath. Check the following failure cases in playback.
+
+- A one-frame snap after the turn can come from an old stride key just beyond the new pose. Inspect the neighboring keys and automatic keying on hidden tracks. Remove only conflicts in the working copy.
+- A frozen muzzle between two matching turns can survive perfectly smooth handles. Follow the target through the hold while retaining the inherited nod.
+- A twitch on return can come from restoring a neutral pose at the wrong gait phase. Compare with the unmodified walk at that instant, including the next sample. Play several strides with the gesture enabled and disabled. The paws should keep their contacts and the look should occur only when motivated.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

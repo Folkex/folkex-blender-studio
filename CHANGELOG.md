@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added contact-relative head tracking, cumulative neck delay, quaternion wrap checks and independent attention during a walk.
+
 - Added a tail follow-through workflow with separate checks for bend order, carry, stride rhythm, twist and clearance.
 
 - Added a three-stride travel check that distinguishes a drifting mirror from a preview restart.

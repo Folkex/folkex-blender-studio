@@ -16,6 +16,17 @@ Give the animal a short identity description. Include the intended age, build, c
 
 For each choice record the subject, view, evidence of a shared identity, pose, useful landmark, obstruction and unanswered question. Treat a claim of common identity as attributed until verified. Keep a reserve view when it answers a specific missing question. Several different poses do not form a calibrated turnaround. A requested library still requires the exact original.
 
+## Measure paw reach against a moving body
+
+Use a steady profile for reach. Confirm the age, condition, grade and pace of the animal first. A tree that hides a forepaw can still leave a useful hip reference. Record the clip, side, direction of travel, frame and visible landmarks for each question. Keep each clip on its own clock.
+
+1. Mark successive first touches of the same paw. Log each intervening arrival and departure separately. A diagonal pair can exchange support at one instant and land at different times. Check the other side before assuming symmetry.
+2. At the front and back limits of each paw, draw the leg axis and a vertical through the same toe. Mark the shoulder and hip on that frame. Measure the signed horizontal offset from the nearer joint toward travel and divide by the projected shoulder-to-hip span. This allows a trailing paw beyond the rump to be compared with a leading paw under the belly. Label an uncertain joint or an oblique view. A nose line can drift with a nod.
+3. Check the two extremes against the intervening stance. If the toe crosses from ahead of the shoulder to behind it while staying over one ground feature, the body has passed over the foot. Shortening that reach to fix apparent sliding will shorten the stride. Check ground drift against a stationary feature at paw depth before changing travel.
+4. At each extreme record the local slope above the leg and the height above the ground separately. Compare both again at lift and compression. A nearly level segment can still be high. A tilted segment can still be descending. Recheck the outline with drawings hidden before transferring either observation to a control.
+
+See [weight transfer](movement.md#read-weight-transfer-from-a-walk-reference) for compression, roll and follow-through.
+
 ## Choose a lead view for each grooming decision
 
 Start with one full side or three-quarter figure for the body, seasonal coat volume, major markings and overall character. Confirm that the model, paint and groom all aim at the same outline. If they disagree over a defining feature, settle that question before refining individual fibers. For an invented creature, the approved design remains the authority on identity.

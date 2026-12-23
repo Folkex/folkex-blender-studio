@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to distinguish paw reach from ground travel, with a separate check for spine pitch and height.
+
 - Added an outgoing segment check for false holds and a comparison of path spacing, cyclic limits and small contacts after noise.
 
 - Added a check for unchanged channels written by Auto Keying and a way to find a missed plant in an existing preview.

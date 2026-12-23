@@ -186,6 +186,34 @@ Pick a hinge, one nearby vertex and one vertex that should stay still. Compare t
 3. **Measure the boundary.** With the relevant group active, inspect Weight Paint overlays. In the standard color ramp, Zero Weights set to Active separates black zero regions from a blue fringe of small positive weights. Check a suspect vertex numerically and inspect adjacent groups at that same vertex. Black for this group says nothing about its influence from other bones. Orbit to see the inside and back of the fold.
 4. **Isolate curvature.** If both ends follow but the middle looks angular, compare a single B-Bone segment with a segmented span on a diagnostic copy. Hold the pose, weights and topology fixed. Inspect the outer contour and the compression inside the bend with overlays hidden. B-Bone display width changes the drawing. Segments can change actual deformation. Check mesh density and playback in the target runtime independently.
 
+### Audit a limb switch with two different poses
+
+Place the FK paw visibly away from the IK goal for diagnosis. Keep the settings handle accessible. Record the evaluated pose and display at both ends and halfway. In the following layout the property `s` runs from zero for IK to one for FK. Check the actual polarity before copying a driver.
+
+| Receiver | Input | Failure to look for |
+| --- | --- | --- |
+| Each upper, lower and ankle helper | First a full IK Copy Transforms, then a matching FK Copy Transforms at influence `s`, both World Space and Replace | Only the upper link switches if the other two later rows stay fixed. Each row needs its own bone target. |
+| Toe links with absolute IK orientation | Give each IK Copy Rotation influence `1 - s`. Keep separate manual or additive corrections intact. | A turning FK ankle leaves the toes pointing in world space. |
+| Shared shoulder and paw master | Check the parent of each proximal chain and the offset parents of the loose foot handles. | The shoulder moves only one chain, or the foot leaves controls behind. Trace any obsolete target, its keys and downstream stretch inputs before removing a control. |
+| Rear pad | Follow both ends through shared toe rotation, press and spread. | A tracked tip can move correctly while the pad root stays fixed under the wrong parent. |
+| Custom shape display | Multiply each fitted component by `s` for FK or `1 - s` for IK. Leave shared controls available. | A hidden handle can still drive the pose. Both sets may shrink during a gradual blend. |
+
+Use the armature object and the exact copied pose property path for a Single Property driver. Check input and result numerically. Copy only the driver after verifying one receiver. An expression of `s + 1` cannot reverse the response. Repeat with matched world poses to check continuity at a switch. Identifying the two source poses alone does not establish a seamless transition.
+
+### Isolate reach, paw size and ankle follow
+
+- Move the IK goal just inside reach and then well outside it. If the paw inflates, trace the active transform source upstream. For a foot intended to retain master scale, inspect a full world-space Copy Scale from the master after ankle tracking, without offset. Check that body scaling and the FK pose still behave as intended.
+- On a stretching link, calibrate a local Y Limit Scale after Stretch To at the onset of bending. A maximum above one still allows some extension. If a property of one permits stretch, the *limit* influence is its complement. Test both values at the same unreachable target.
+- A float labeled chain length can blend two existing solutions. For endpoints two and three, `value - 2` maps to zero and one on a follow helper's Track To influence. Check for half influence at 2.5 and an in-range reset. The actual IK chain counts can remain fixed.
+
+### Fit the drawing to the gesture
+
+On a generated Rigify armature, inspect the widget collection's viewport restriction in the Outliner. Identify the required source objects separately from the generated rig. Check mesh sharing before changing a loop diameter. Independently fitted rings can use distinct mesh data and retain unit display scales. Keep side-specific offsets out of shared bilateral geometry.
+
+- Inspect the local extent of each drawing. A flat XZ ring can collapse on X and Z, a sphere needs all three axes, and a single Y edge needs only Y. Apply display drivers to custom shape scale. Leave pose scale unchanged.
+- Reuse an arrow with a quarter turn in the second control's display rotation to distinguish press from spread. Verify local travel against the skin, enable Affect Transform on the local limit where appropriate, lock unrelated channels and try a free drag.
+- For ambiguous poles, trace a guide from the bending joint to the pole. A separate helper can stretch to the pole and draw a Y edge sized to bone length. Keep the guide out of the solver inputs and skin weights. Orbit and move the pole to check both ends and the clearance around its handle.
+
 ### Read a custom control without changing its motion
 
 Toggle Shapes in Armature Data to compare the widget and the underlying bone at one pose. Record the custom object, transform override, length scaling and local offsets. For one hard-to-read control, inspect its custom shape rotation or scale. For a whole family of rings, check which bones share the source mesh. Editing its vertices changes those drawings together. Rotating the source object in Object Mode can leave the drawings unchanged. Verify the joint center and skin in the original pose after any display edit.

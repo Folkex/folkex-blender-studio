@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a foreleg switch diagnostic covering toe rotation, stretch limits, pole guides and widget display axes.
+
 - Add checks for doubled group curl, competing edge pivots, pad compression order and toe spread without sideways foot drift.
 
 - Distinguish paw carrier drift, isolated pad gaps and excess pastern pitch. Include a three-link guide that preserves manual weight shifts.

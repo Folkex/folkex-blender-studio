@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a pose selection and travel check for a single irregular action with overlapping contacts.
+
 - Added tests for a shortened final stride, the change from following to leading and separate effort and release cues.
 
 - Added checks for two different reference handoffs and for authored accents in a sustained call.

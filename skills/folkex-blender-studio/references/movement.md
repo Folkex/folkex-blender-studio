@@ -327,6 +327,14 @@ Watch the underside of the abdomen during effort and then the flank just ahead o
 
 Measure the ears against the skull and the lid gap against the visible eye. A narrowed eye during effort can reopen before a separate blink on the recovery turn. Check the order at viewing size. If the entire face appears to shut down at once, revisit the first sign of release on each feature.
 
+### Block the approach without moving a planted paw twice
+
+Decide which control carries travel for this shot. Some rigs allow the global control to stay still while body and independent limb targets travel. Check which foot targets and bend guides already inherit that motion. On a working copy, compare the displacement of the floor control, torso and a planted paw against one fixed world mark. An elbow flip with a stable paw warrants checking whether its pole was left behind. Excess travel warrants checking inherited and keyed motion together.
+
+Mark the shot boundaries, contacts and releases, extremes of individual parts and changes of action. A single marker can cover two feet changing support in different ways. A long neck, highest nose and last step can occur at three separate times. Bracket the hold with the arrival and the start of lowering, then mark the change from lowering to turning. Check the actual marker row against the working list. The current playhead may already have moved a frame past a marker.
+
+Timeline markers are timing notes. At each one, pose the largest controlling mass first, then the load-bearing targets and the limbs in flight. Verify the keyed channels for the intended controls. If a later adjustment reaches back through a support interval, look for a missing boundary key on that control. Keep the root strategy consistent until any required export conversion can be checked against world contacts.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

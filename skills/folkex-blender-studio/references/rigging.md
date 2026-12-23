@@ -38,6 +38,31 @@ For a rotation error, track which points stay fixed. On two separate, fully sele
 
 A mesh named for anatomy can be a sculpting reference. Confirm armature objects, deform modifiers, bone names, constraints, actions and any external links before calling a file a usable rig. A recording can establish motion without supplying any of those controls.
 
+## When a bone follows the wrong part of a control
+
+In Pose Mode identify the owner by its constraint stack. Record the target object and bone separately. For Add with Targets, select the target first and the owner last. Check the active name before using Ctrl+Shift+C in the default keymap. Overlapping heads can hide the second shaft. Compare outlines in wireframe with different B-Bone display widths.
+
+| Symptom | Test on a diagnostic copy | Interpretation |
+| --- | --- | --- |
+| An ear tip can turn and scale but refuses to translate | Check whether its head shares the parent tail. Compare a small target translation on a free base. | A connected head stays anchored even with all axes enabled and full influence. Copy Transforms can still pass rotation and scale. Preserve the joint when the intended movement is a hinge. |
+| Two controls snap together | Isolate Copy Location with all axes, full influence, Head/Tail zero and Offset off. Compare World on both sides with Local on both at zero pose translation. | World aligns the heads here. Local can preserve rest spacing. Different rest axes can send the same local X along different paths. Compare Target set to Local Space (Owner Orientation) with Owner still Local. |
+| A marker travels when its target only rotates | Keep the target head fixed and compare Head/Tail at zero and one in world space. | The tip sweeps an arc. Copy Location can follow that arc while the marker stays upright. Check a disabled or inverted axis separately. |
+| An independent pose edit disappears | Compare Offset for Copy Location and Add versus Replace for Copy Rotation. | Check a second rotation axis and a turned parent before accepting an additive mix. A single hinge cannot establish the result of combined rotations. |
+
+Record the evaluated pose and the stored channels before releasing a constraint. Setting Influence to zero can reveal the old input. Disable and Keep Transform beside Influence attempts to hold the current pose with the entry still present. Apply removes the entry. Check the resulting world transform and neighboring frames. One unchanged pose does not establish a baked clip.
+
+### Check a slider from neutral through overtravel
+
+1. Inspect each limit in its own owner space. For a single local translation axis, enable both bounds on each unwanted axis and set them to zero. Drag diagonally. If the visible control stops but the input keeps accumulating, compare the field during a second drag with Affect Transform enabled. Check keyed values separately. For scale the neutral factor is one. Zero along local Y can collapse the shaft.
+2. For a slider driving ear pitch, read the target distance under Map From and the owner angle under Map To in Transformation. If local Y drives local Z rotation, set the Z row's Source Axis to Y. Record units, mix and the actual rest angle. Derive travel from the rig.
+3. Test the two ends, midpoint and return to rest. A symmetric range should map zero to its center. For a one-sided rise from zero, set both lower endpoints to zero. Swapping the output ends reverses travel. Beyond the range a clamped output holds its angle. Extrapolate allows further travel, so check clearance at the ear and coat.
+
+### Distribute a verified constraint stack
+
+Select recipients first and the configured source last. Inspect existing entries before using Pose > Constraints > Copy Constraints to Selected Bones for the full stack. In setups with the verified Copy Attributes Menu add-on, Ctrl+C > Copy Selected Constraints can choose individual entries. Confirm the installed version and keymap. Ctrl+Alt+C can clear the selected bones' existing constraints. Avoid using it as preparation on a working rig.
+
+Compare the target names, stack order, spaces and influence on each recipient. Two ears that tilt together may still point to the same side's control. Test each side alone and then check neutral again.
+
 ## When the chain bends and the skin stays behind
 
 Pick a hinge, one nearby vertex and one vertex that should stay still. Compare the same pose, frame and viewing angle at each check. On a supplied reference, inspect settings without changing the original.

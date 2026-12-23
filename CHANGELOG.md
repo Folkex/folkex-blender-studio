@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add pose constraint diagnostics for connected joints, space conversion, slider limits, mapping and copying between bones.
+
 - Trace skinning failures through the modifier, zero-weight overlay and deform flags. Separate B-Bone curvature from shared control drawings.
 
 - Add a rest and pose diagnostic for mirrored animal limbs, parent links, divergent control axes and rotation pivots.

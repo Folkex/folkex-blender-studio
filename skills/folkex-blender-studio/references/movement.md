@@ -343,6 +343,16 @@ A bad trailing angle just before lift can expose an error several poses earlier.
 
 Equal values only hold the paw still if its control space stays fixed and the curves stay flat between keys. Step through the interval against a floor mark, including the frame before departure. During a roll, check the last supporting toe while the wrist advances. If the paw slides, inspect the handles and parent motion before adding more keys.
 
+### Find a pause in the last stride
+
+If the animal seems to hesitate, flip between three neighboring poses from a fixed view. Check all four paws in each pose. A key for the landing hind leg may still contain the previous toe position on a foreleg that should already be swinging. Look for clearance in profile and check the path past the opposite limb end on. Correct the swing in isolation and watch again.
+
+Track one point on the trunk against a fixed floor mark. Divide forward displacement by elapsed frames for each interval at a constant frame rate. For example, 3 cm over 3 frames followed by 6 cm over 8 frames already shows slowing. A smaller step in less time can still be faster. If the body barely moves and then surges, advance the middle pose or bring the late pose back a little. Check both neighboring intervals and the intended stop before touching the timing.
+
+When a reach now looks strained, identify which support actually needs moving. Test a small value change on one location curve and observe the direction in world space. Revert the test. Move the relevant support keys together vertically in the graph, keeping their frame positions. Recheck the incoming arc and the opposite pair of feet. An adjustment that shortens a trailing reach can lengthen a leading one.
+
+Revisit the chest pitch across the earlier steps when the head starts its independent rise. Inspect the neck base and the angle of the forelegs after changing the chest. With the body in balance, check the upper muzzle against the reference before refining the jaw opening.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

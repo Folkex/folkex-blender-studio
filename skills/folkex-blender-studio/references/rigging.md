@@ -91,6 +91,27 @@ Move only one end by a small distance. Measure changes from rest along the same 
 - Roll one end and sight along the chain. Compare the change in each transverse axis from rest. For a smooth falloff, a helper beside the input should usually turn more than the center. Check every Copy Rotation feeding it, including direct and indirect paths. When local Y alone should pass, test X and Z separately. The intended bend can move the control without copying the driving bone's pitch or yaw.
 - Check the common body parent and the FK branch after restoring neutral. A duplicated helper may retain constraints, a parent or Deform. Trace the center through its existing handle before reparenting anything. Moving the body should carry the controls once. Confirm that the middle still accepts a local adjustment.
 
+## The neck bends but the muzzle drifts
+
+Trace one attachment at a time on a working copy. Identify the free goal, the curved guide, the intermediate followers and the short controls feeding the skin. Several can occupy the same point. Move the chest, reach with the head, then tip the nose without translating the goal. Reset between tests.
+
+| Observation | What to inspect |
+| --- | --- |
+| A connected tip turns but cannot reach a translated target | Its head is fixed to the parent tail. In a stretch setup, aim the long parent at the free goal with Stretch To and let the short tip copy the goal transform to steer the tangent. If the base separates, inspect bone direction. Two coincident heads do not form a head-to-tail connection. |
+| A follower passes the reach test but cuts across a bend | Rotate the middle handle, then twist it about local Y and inspect transverse axes obliquely. A rigid parent can carry the follower without sampling the curved B-Bone. Check the Armature constraint's actual bone target and weight. Remove any duplicate motion path on the test copy before comparing. |
+| The curve responds but the skull or throat stays behind | Follow the endpoint goal to both its guide driver and the separate control driving that deform joint. Check which local handles are intended only to steer tangents before adding parents. |
+| Raising the nose produces too much bow near the skull | If the guide tail ends there, compare Ease Out at a fixed pose. Inspect the full-length guide first when it carries a middle control that in turn steers two shorter spans. Hold follow settings fixed. |
+
+### Check two follow controls independently
+
+For a rig with a root reference, insert a helper between each rotating parent and its child control. Match the reference axes in rest position. A world-space Copy Rotation from the root can then override inherited rotation while the joint travels. Turning the root also turns that reference. Check the intended reference before calling the result a locked gaze.
+
+Define follow as a float from zero to one on the animator's pose bone. If full constraint influence cancels inherited rotation, drive influence with `1 - var`. A direct mapping reverses the slider. Copy the pose property data path into a Single Property variable on the armature object. After copying a driver, replace its path and test unequal settings.
+
+1. Hold the root still. Pitch the chest with neck follow at zero and then one. Check the attachment travels both times and only the latter inherits the pitch.
+2. Leave neck follow at one, pitch the neck and set head follow to zero. Check the muzzle stays aligned to the reference. Raise head follow to one and check it turns with the neck.
+3. Inspect each midpoint separately. Two identical midpoint values can hide a duplicated binding. Intermediate influence blends rotations at the current time. It does not add a delayed reaction or guarantee half the final muzzle angle through two joints.
+
 ## Before an automatic bind
 
 Check the mesh before diagnosing the rig. Keep an untouched source and record the rest pose, object transforms, modifiers and any existing weights. On a rigged asset, changing the rest basis or welding vertices can invalidate animation, shape keys or bindings.

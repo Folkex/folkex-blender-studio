@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a neck diagnostic for connected endpoints, curved followers and independent head and neck rotation drivers.
+
 - Add a five-anchor spine diagnostic for missing translation paths, reversed bends and twist leaking into pitch.
 
 - Add a side-view test separating torso travel from spine flexion during a stride.

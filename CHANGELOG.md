@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a frontal wrist check for the first loaded frames of a short final step.
+
 - Added a stance drift diagnostic that checks a later offset, the next footprint and controller space before adjusting an entire block of lateral keys.
 
 - Added a comparison between shifting a pad response in time and changing its initial slope, with explicit checks for compression in flight.

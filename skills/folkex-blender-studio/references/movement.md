@@ -154,6 +154,12 @@ Mark the last broad contact, toe pivot and first free pose. Plot the elbow and w
 3. If the blade tracks smoothly, keep its curves fixed on a working copy. Reduce the change of pastern angle over the suspect interval, recheck the toe pivot, then adjust the airborne IK target only as needed. Compare the last supporting claw against its floor mark each time. A motion path can locate a jump, but several controls can produce it.
 4. Refresh both paths after each test. If correcting the wrist recreates the elbow hitch, return to the last good pose and divide the change across adjacent poses. Keep the distinct rise at takeoff. Check for a claw entering the floor or an early sideways slip when viewed from the front.
 
+### If the wrist jumps sideways just after contact
+
+In front view, mark the center of the loaded pad and the wrist at first touch, one frame later and after the paw settles. Measure the wrist's lateral distance from that pad at each pose. Use a fixed ground point to check the pad itself. Toe spreading can move an outer claw without moving the center of support.
+
+If the pad holds and the wrist briefly swerves, test a small change of lower leg rotation on a copy. Check where the active pivot lies. A pivot away from the contact can pull the toes off their mark. Refresh the path and check the elbow, inside edge of the pad and claw clearance in profile and from above. Keep a sustained lean into the new support when the body shifts that way. Recheck once chest and shoulder timing are settled.
+
 ## Diagnose an elbow pop at touchdown
 
 A convincing wrist response can expose a sudden change of bend farther up the same leg. Step from the last airborne pose through first contact and the next two loaded poses. Include the end of the previous cycle if contact falls on the loop seam.

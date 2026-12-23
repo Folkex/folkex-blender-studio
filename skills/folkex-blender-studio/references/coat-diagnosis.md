@@ -37,6 +37,14 @@ Choose one lock near the silhouette and another in the interior. Hold the camera
 
 For the Quick Fur stack above, verify **Surface Rest Position** in interpolation and keep **Surface Deform** after the shaping passes. Compare the same patch at rest, halfway through a shape key and at its extreme. If the roots stay attached but the pattern changes, check the space used for the variation fields and the guide assignment before resnapping.
 
+## Decide which fibers should vary
+
+On a copy, use **Move to Nodes** in the 3.5 modifier menu to put the existing asset in an outer tree. Verify the same inputs and silhouette before adding any fields. Preview the mask on the incoming geometry and inspect one strand from root to end.
+
+- For whole flyaways, connect **Curve Info → Curve ID** to **Random Value → ID**. Use Boolean output for a second Noise factor. Probability controls how many strands respond on average. Distance controls how far selected strands move. If the mask flickers along a single fiber, check for a point ID.
+- For graded frizz, use a uniform float from zero to one with the same type of ID. Clamp a linear **Map Range** from 0.8–1 to 0–1. About one fifth of curves get some effect and a sample of 0.9 gets half strength. Use separate seeds if layers should vary independently.
+- For a curl that tightens toward its tip, feed **Spline Parameter → Factor** through a separate range into Frequency. Compare equal output limits first, then lower only the root value. Check the tip for angular bends as frequency rises. Verify the evaluated result in motion before trusting any ID through a change in topology.
+
 ## Diagnose legacy particle hair in Blender 3.6
 
 Work on a versioned copy. Record the emitter scale, active particle system, material slot, settings datablock and user count. Two systems can share curl parameters while retaining different combed paths. Check both silhouettes before changing shared settings. Preserve the edited system and its original file. Never clear the edit to unlock emission controls during diagnosis.

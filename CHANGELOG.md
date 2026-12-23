@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a per-curve field check for restrained flyaways, graded frizz and curls that tighten toward the tip.
+
 - Added a guide selection test for overlapping curl and clump patterns, a check for lost curl tips and a full-density comparison before judging strand radius.
 
 - Added checks for Curves guides left outside an edited surface, empty interpolation and a width control that appears to do nothing.

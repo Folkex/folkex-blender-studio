@@ -465,6 +465,15 @@ Use the bones to establish the gesture first. For a local wrinkle that requires 
 
 For a different range, subtract the neutral reading and divide by the signed difference between full and neutral. Resolve a zero span before connecting the driver. Remove unintended constant offsets. Check return to rest and overtravel, then recheck after assigning the custom drawing. If the variable rises but the output stays weak, check the divisor before deepening the sculpt. A working wrinkle in isolation still needs a combined brow, lip and jaw pass.
 
+### Shape a snarl that still reads in profile
+
+Read the direction of the whisker pad, the line of the upper lip and the visible teeth in the same reference. Pose the nose, jaw, lips and corners first. Where the pad rises toward the bridge, trace the strongest folds and the weaker ends toward the nose or eye. Their number, lengths and asymmetry belong to the individual expression.
+
+1. Hold the mouth pose. Preview the intended relative key at full influence and check its name before editing. Lift the broad mass, place the main troughs and bend their paths with Grab. A faint wire overlay reveals stretched quads. For a faceted preview, compare a live low-level subdivision after the armature on a copy and keep the original vertex correspondence intact.
+2. For a profile that looks painted on, look almost tangent to the bridge. Ease the valley row inward and lift the flanking rows a little. Check the resulting silhouette, then look down the muzzle. Shifting one valley sideways changes the widths of both neighboring crests. A straight run may need a broader arc, while a sudden hook near the eye needs a gentler turn. Disable symmetry before refining unequal ends and check the setting in each editing mode.
+3. At the intended viewing size, hide the cage and compare the mouth and eyes with the reference. Move only the wrinkle control through low, middle, high and back. The bridge should relax while the tooth exposure stays consistent. If the jaw moves too, inspect the channel targets and parent chain before changing the key.
+4. Under full compression, inspect the narrowest trough for folded faces. Leave room for the coat and repeat the sweep with the intended groom visible from the front and side. Opposing tufts can meet even when the skin stays separate. A bare surface check cannot establish a safe gap for the groom.
+
 ## Make small facial controls readable together
 
 Draw the whole working set at the intended framing. A curl ring can appear too large on an isolated tongue and disappear among its point controls. Check one tip, one inner row and the base. Restore the outer face to see which outlines compete with the jaw and gaze controls.

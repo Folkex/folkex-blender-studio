@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a snarl diagnostic covering muzzle compression, ridge spacing, profile checks and an isolated bridge control sweep.
+
 - Added a diagnostic for weak driven expressions that separates sculpt amplitude, measured local travel and shape key output.
 
 - Added paired pose checks for throat, ear, tongue and paw weights, including how to distinguish weak support from excess reach.

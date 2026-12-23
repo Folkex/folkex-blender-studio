@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a hind leg check for an early toe release and a load response that finishes too soon.
+
 - Added checks for a pause between tail lift and sweep, including how to recheck the turn sequence after a hip adjustment.
 
 - Added a Pose Breakdowner workflow for controlling the release of a sustained gesture and checking which poses supply the blend.

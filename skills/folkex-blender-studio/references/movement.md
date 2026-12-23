@@ -184,6 +184,16 @@ A sharp dip in the lid curve can put the lids together for a single sample. At t
 3. When placing another blink near a change of attention, copy only the intended lid channels with their open boundaries. A copied head or aim key can interrupt the turn. Check the new open pose against the gaze at that instant.
 4. Watch several strides and a full wrap. If the blink announces a particular footfall every time, review the placement in the longer action. Where a runtime system also triggers blinks, give the event one owner and test overlapping requests. A recorded viewport cannot establish runtime behavior.
 
+### Keep a hind paw loaded until the intended release
+
+When the paw peels off too early, mark the last fully supported pose, first roll over the toe and first airborne pose. Check the actual pad against a floor mark with travel enabled. In the Graph Editor, find the preceding key on the foot target itself. Other controls may already have keys between these events.
+
+1. If the preceding foot key is far back, changing the roll pose can move the foot through much of the hold. Before editing, key the existing evaluated target pose at the intended start of the roll. Inspect the channels included in the insertion. Recheck the hold between keys for unwanted curvature.
+2. Try the rig's toe pivot first. If the hock still changes direction abruptly, adjust the foot target in small steps. Compare the hock path and the last loaded toe together. A smoother hock arc that lifts the toe early needs another pass.
+3. Check the next landing separately. If contact reads clearly but the lower leg snaps into full compression, preserve the initial touch. Let the load rotation continue into the following support pose and reduce the amount already spent at the intermediate key. Verify the actual hock angle and pad height. A quaternion component alone cannot show the direction of the joint.
+
+Compare at delivery speed. The duration of load transfer depends on the step and on the deceleration into a stop. Check each placement individually.
+
 ## Keep paw response tied to load
 
 Mark first contact, full support, unloading and the last toe leaving the ground. In a fixed front view compare the outer toes with the middle pair. From the side follow the pad and claw tips against a ground line. A paw approaching the lens grows even when its toes stay together. Check the gap relative to paw width at comparable angles. Record uncertainty when fur or loose ground conceals the pads.

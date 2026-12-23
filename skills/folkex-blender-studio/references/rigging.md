@@ -86,6 +86,28 @@ Older rigs may show layer buttons for visibility and Bone Groups for selection a
 - Read the heel, ball and toe pivots as a sequence. Identify when load leaves the pad. If a toe rises correctly and the pad stretches, inspect the bridge from the stretch helper to the pad deform group.
 - For a tail, distinguish a broad curve shared along the chain from a local correction at the tip. Check whether the base already inherits pelvic rotation. Two tails can use one action with separate rest directions and clearance checks.
 
+### When the toes spin during a foot roll
+
+Identify the weighted chain and the control chain. In a reverse foot their directions can oppose each other while the bones overlap. Mark one pad and the outer toe. Rotate the toe control and the upper control separately. Check both landmarks from the side and along the foot. A fixed tip can hide rotation around its own shaft.
+
+- For Track To, choose distinct Track and Up axes. If local Y follows the toe and local Z points through the top of the foot, try Y and Z. Check rest roll before interpreting a twisted neutral pose. Recalculating roll changes the rest basis and can affect existing animation.
+- Compare a small bend with a near-vertical lift. With Target Z enabled, the up reference follows the target's Z direction. Check that direction through the entire lift. An up reference nearly parallel to the aim gives little information about twist.
+- Compare Damped Track at the same target point with only one tracking constraint active at a time. It can agree on aim while the pad turns under an inherited rotation. If the shaft stays steady but one patch of skin travels, check its weights.
+
+### When an IK goal pulls the torso
+
+Trace parents from the IK owner. Count the owner as one when Use Tail is enabled. A chain length of two includes its parent. Zero can extend all the way to the root, including an offset parent added later. Set a deliberate boundary and check that the first bone outside it stays still during an isolated goal drag.
+
+For a neutral setup, compare the independent goal's head to the last tail. A goal extruded from the tip can still be parented inside the chain. Verify its parent and check for feedback. Hold the goal fixed and move only the pole to identify the bend plane. Compare that plane to the intended rest bend from two views before tuning Pole Angle. A quarter turn is specific to a particular rest basis. Test near extension and through the return to flexion.
+
+### When a helper misses one endpoint
+
+For a span between two moving controls, inspect the base and tip separately. A full Copy Transforms in Replace mode can place the base, then Stretch To below it can aim and size the span to reach the far control. Reversing these rows can overwrite the stretch. If the gap appeared after a rest edit, compare Original Length with the intended neutral distance and reset it only in the verified neutral setup. Confirm which end of the target is used. A duplicated helper may carry a copy of the very constraint it should drive.
+
+**Check stack order with a measurable displacement.** For two ordinary Copy Location entries in the same world space, all axes enabled and Offset off, follow the rows from top to bottom. With starting position P, targets A and B and influences a and b, the result is `(1-b)((1-a)P + aA) + bB`. With 1 then 0.5 the owner sits halfway between the targets. With 0.5 twice, a four-unit displacement of A moves the owner one unit and the same displacement of B moves it two. The starting position retains a quarter of the result.
+
+Recheck the assumptions for local offsets, additive rotations and mapped channels. Seeing two controls contribute independently to a single bend does not establish that their order is interchangeable under compound motion. Inspect IK separately at the chain level.
+
 ### When the eye points above a gaze target
 
 Read Damped Track on the owner. Head/Tail chooses a point on the target bone. Track Axis chooses the signed local axis on the owner. With a free owner at full influence and no competing constraints, move the target to one side and compare the direction from the eye pivot to the target head at zero and its tip at one. The shaft can point along that line while its tip remains short of the target.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Trace toe roll, IK reach and stretch endpoints. Add a measurable check for competing location constraints.
+
 - Distinguish the point an eye aims at from the local axis used to aim it.
 
 - Add pose constraint diagnostics for connected joints, space conversion, slider limits, mapping and copying between bones.

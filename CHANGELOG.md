@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a posed foreleg weight check, a controlled brush comparison and a local symmetry test for stray islands.
+
 - Added tests for residual ear rotation, asymmetric jaw travel, lip follow through helpers and local B-Bone corrections.
 
 - Added a panel travel check and a way to diagnose sliding lids, crossed blink targets and excessive cheek follow.

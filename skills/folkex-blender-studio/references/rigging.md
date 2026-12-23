@@ -154,6 +154,21 @@ Treat a uniform temporary scale change as a controlled comparison on an isolated
 
 Finally move the head with gaze fixed relative to it, open each arch alone, curl the tongue, then flex each limb and one digit at a time. Verify both a moving landmark and a stationary neighbor in every test. An eye should travel with the head while turning about its own center. A digital pad should travel with its own toe while the opposite limb stays still.
 
+## When the belly follows a front paw
+
+Hold the torso controls fixed. Mark a rib, the armpit fold and a belly loop behind the foreleg. Sweep the foot goal forward and back, then raise it. Watch the evaluated spine bones. If they travel, trace the solver and parenting first. If they stay put while the belly follows, hold the revealing pose and inspect the skin.
+
+1. **Find the overlap.** View the wire and inspect each upper leg deform group separately, including successive segments. Orbit underneath. A faint band can reach around the rib cage. Compare the same vertices in the supporting spine group and record which groups are locked and whether Auto Normalize is on.
+2. **Control the boundary.** On a working copy use Draw in Mix mode. Weight sets the target. Strength, pressure and falloff govern how closely a stroke approaches it. A low positive target can add influence to clean vertices. Restrict the stroke to the intended region. Check the far side and keep the load-bearing part of the fold.
+3. **Limit smoothing.** Compare one Blur pass with a held stroke that repeatedly crosses the same edge. With Accumulate enabled, repeated dabs can flatten the peak. Check each brush's own pressure and face settings. A flat curve reaches the rim at full effect. Return to a tapered curve for the outer transition and check for a new fringe.
+4. **Retest the pose.** Confirm the supporting torso groups still carry the belly, inspect the total deform weight at the marked vertices and repeat the foot sweep. A smooth map can still pull too far. Check the unshaded loops and the solid silhouette at contact and extension.
+
+### When only one side has stray weights
+
+Check the group pair, mirror plane and real vertex correspondence on the rest mesh. Mark one known zero on the clean side, its unwanted positive counterpart and a neighboring pair outside the brush. Test only a region intended to match.
+
+In some Weight Paint setups, X symmetry with mirrored vertex groups and Topology Mirror can propagate existing values during a **zero-strength Blur** stroke. On a copy, stroke over the clean source and reselect the opposite group. Compare all four numeric samples before and after. The source and outside controls should stay unchanged and the stray value should clear. Moving wire alone cannot confirm success. If pairing fails or values stay unchanged, undo and diagnose correspondence before trying a wider transfer. Preserve intentional asymmetry and restore strength before ordinary smoothing.
+
 ## From the control to a vertex
 
 | Stage | Evidence to record | A failure this can expose |

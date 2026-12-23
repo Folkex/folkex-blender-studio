@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a frontal test for a neck turn that arrives before support and a check for an unwanted reversal during the lift.
+
 - Added a timing check for a delayed walking nod that collides with the first deliberate head lift.
 
 - Added a shoulder check for a supported leg that straightens during a chest lift and a way to test crowded corrections.

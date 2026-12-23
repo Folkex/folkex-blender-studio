@@ -208,6 +208,12 @@ Preserve the last walking low and the first intended look pose before delaying a
 
 After each delay, count the intervals from the last low to the first look pose. Moving a low two frames later while keeping a six-frame rise's destination fixed leaves four intervals. The same angular change now requires fifty percent more average speed. If the muzzle jumps, start the deliberate turn earlier or reduce the last dip where the reference supports it. Check the chest, neck base and head in sequence. Preserve any independent gaze change, check the throat outline and replay through the join with the feet visible.
 
+### When the face turns before the animal takes weight
+
+Watch the approach from the front with both paws visible. Mark contact, the chest moving over that paw, the nose crossing the chest centerline and the widest turn. Label left and right from the animal's perspective. A glance at a target can lead the chest. If this turn is a passive response, match its delay to the transfer of weight you see in the footage.
+
+If the face still catches during the lift, calculate the skull control's motion path. Follow the numbered points around the catch. A small loop from the front can be a smooth path through depth. Check the same frames from above and in profile. If the muzzle actually reverses without a matching change of intent, try delaying just the turn at the neck base. Refresh the skull path, then check the nose and eyes on the mesh. Keep the adjustment only if the turn reads more clearly and the final walking nod still leads naturally into the lift.
+
 ## Let one look last across several strides
 
 Keep a reusable walk and a separate editable copy or masked attention layer. For a phase-shifted action, record evaluated poses around both ends before trimming. Capture boundary values, wrap overflow by a whole period and compare samples on either side of the join. Check location and all rotation channels. A quaternion scalar near one can be outside the graph view when the other components are near zero. Check sign continuity and compare normalized orientations and angular speed. Repeating curves can change period when the outermost keys move.

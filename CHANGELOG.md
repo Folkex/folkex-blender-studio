@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a controller identification check for overlapping spine controls and a test for duplicated hip motion.
+
 - Added a profile test for separating rear spine height, pitch and the speed of a weight shift.
 
 - Added a frontal wrist check for the first loaded frames of a short final step.

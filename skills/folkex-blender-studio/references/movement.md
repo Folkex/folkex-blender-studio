@@ -118,6 +118,12 @@ Choose two landmarks that move with the same part of the pelvis in a stable side
 - **Rhythm.** For a delayed drop, identify the last slow interval and the first rapid one. Hold the measured height near their boundary and shape the descent toward the established low. Check the spacing of evaluated positions. Lowering an intermediate key speeds the approach to it but can slow the remainder or create a new dip.
 - **Recovery.** Compare the last stride with the first sustained stance. Keep a smaller return when the animal absorbs the stop. Check the hind feet for drift and the knees for a sudden lock before approving the change.
 
+### Check which end of the spine is moving
+
+When the controls overlap in front view, switch to profile and locate the selected outline on the rig. Compare the viewport's active bone, the Graph Editor's action group and the full property path for the selected curve. A previously active bone can remain named while a different selection supplies the displayed curves. Check pinning and filters. On a working copy, test a small displacement on one channel at a time and undo it. Verify the response at both ends of the trunk before editing the stride.
+
+From behind, mark the pelvis center and each upper thigh as a hind paw touches, takes weight and releases. Compare a pass with local hip motion held neutral to the combined motion. If a restrained pelvis roll becomes a sharp side tilt only in the combined pass, check how much of the rise is already supplied by the parent. Adjust the overlapping contribution while preserving the movement seen at the opposite hip. In profile, verify which part comes from the local turn and which from the lift. A short final support can require a different delay from the preceding stride. Check the planted paw and hock again.
+
 ## Separate shoulder movement from chest roll
 
 In front view, mark both shoulder contours, two stable points on the rib cage and a point low on the sternum. Log the last pose before the incoming paw touches, the first sustained contact and the last pose before the outgoing paw lifts. Use anatomical left and right throughout.

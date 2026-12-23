@@ -32,6 +32,16 @@ Isolate the intended channel in the Graph Editor. Hiding a curve changes the edi
 - With the path step set to one, update the cached motion path after changing interpolation. If a stepped pose still shows evenly spaced intermediate positions, check for an old path. Compare consecutive evaluated frames in a fixed view. Linear interpolation on one axis can compensate for constant root travel only when its direction and rate match.
 - Inspect short rebounds separately. Free handles can separate the approach and departure at an impact. Long handles copied from a large arc can create two peaks and a dip on a smaller arc. Count reversals between contacts, reduce the offending handles and recheck the floor height. A loaded paw may need a sustained contact interval instead of an immediate reversal.
 
+## Transfer a limb and check the loop
+
+Separate three decisions. Identify the paired controls, choose which keys to transfer and measure the phase of the opposite contact.
+
+1. **One pose.** At the intended frame, copy the source controls in Pose Mode and use Paste Pose Flipped. Inspect the operator's selection restriction. Verify the destination controls actually have keys before scrubbing away. A visible pose is insufficient evidence that it was recorded.
+2. **A sequence.** Check mirrored bone names, corresponding spaces, rotation modes and control dependencies. In the Graph Editor, filter to the intended source controls, reveal any required hidden channels and select the keys in the desired interval. Copy, select the receiving controls, then use the flipped paste in the Graph Editor. In the demonstrated keymap this is Ctrl Shift V. Check the destination channel names, first and last key times, and whether existing curves were affected. A successful single pose test does not guarantee the whole range transferred.
+3. **Phase.** Compare both feet at their first load-bearing contacts. If both extend at once, check whether the paste retained the same times. Apply the offset measured from the reference and wrap the crossing keys by one period. Recheck the toe releases and poles.
+
+For an in-place Repeat Motion loop, compare values and incoming and outgoing slopes across the seam. A matching height can still hide a sudden acceleration into the first pose. Check the intended displacement separately on traveling roots. Compare the evaluated curve with and without any Noise modifier on a working copy. Scale affects the spacing of the variation and Strength affects its size. Inspect repeated periods, including foot plants, after all modifiers. A repeatable base curve alone cannot establish that the added variation loops.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

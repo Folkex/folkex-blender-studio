@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for mirrored key ranges, timing offsets and cycle seams after procedural variation.
+
 - Added checks for stale motion paths, timing pivots and extra reversals in small rebounds.
 
 - Added a keying scope check and a playback diagnostic for distinguishing a slow viewport from a mistimed stride.

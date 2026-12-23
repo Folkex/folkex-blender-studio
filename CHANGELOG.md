@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a body lurch during release and for a Noise modifier cutting out just beyond the playback range.
+
 - Added a diagnostic for doubled abdominal motion when a spine lift, belly control and local flank shape overlap during a call.
 
 - Separated walking jaw range from resting gape and added a check for a head turn that snaps at the end of a call.

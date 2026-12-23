@@ -565,6 +565,18 @@ Mark the start of the drop, the frame where the upper muzzle approaches level an
 
 If the lowering speed now matches but the head still snaps, step through the last few frames from above. Check how far the nose travels between successive frames. For a soft arrival, try completing more of the turn before the last interval and leave a small diminishing motion into rest. Verify that the neck contributes to the descent and the head has no unwanted second glance at the end.
 
+### When the head settles and the body lurches
+
+With the paws in view, compare the horizontal spacing of the pelvis and withers against the ground over successive frames. If both surge and then freeze, inspect the shared forward translation. A middle key that already reaches the resting position can spend the entire advance too soon. Move part of that travel into the remaining interval, then replay before adding a recoil. If only the chest veers, isolate its lateral shift in front view and compare shoulder orientation from above.
+
+Check chest height and pitch separately in profile. A quicker first drop can suggest weight even with less total downward travel. Check the frames immediately after the steepest drop for an unintended rebound. Revisit both shoulders for foreleg overextension after shifting the trunk. Keep the paw contacts visible during this check.
+
+### Check both edges of a Noise modifier on a hold
+
+On a review copy, isolate one channel after the weight transfer reads clearly. Compare the base motion with the evaluated curve. Restrict Noise to the intended interval. Start with a small Strength relative to the movement on that channel, then tune Scale while watching at shot speed. A value that suits one location channel can overwhelm another. For quaternion rotation judge the whole orientation after evaluation.
+
+Step across the start and end with the modifier enabled and muted. A hard cutoff two frames beyond the playback end can disappear from the preview and still affect a longer action. Inspect the full restriction range and blend in and out where continuity is needed. Compare the chest at close range and the full stance at viewing size. If the added movement changes a turn, causes a second weight shift or disturbs a plant, remove it from that channel.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

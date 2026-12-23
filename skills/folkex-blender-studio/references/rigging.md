@@ -38,6 +38,21 @@ For a rotation error, track which points stay fixed. On two separate, fully sele
 
 A mesh named for anatomy can be a sculpting reference. Confirm armature objects, deform modifiers, bone names, constraints, actions and any external links before calling a file a usable rig. A recording can establish motion without supplying any of those controls.
 
+## When the chain bends and the skin stays behind
+
+Pick a hinge, one nearby vertex and one vertex that should stay still. Compare the same pose, frame and viewing angle at each check. On a supplied reference, inspect settings without changing the original.
+
+1. **Check evaluation.** Rest Position can show a straight skeleton with nonzero pose channels still stored. Return to Pose Position to inspect the evaluated bend. Clearing pose channels changes the input. Merely changing the display state preserves it.
+2. **Trace the modifier on the affected mesh.** Confirm the intended Armature object, viewport evaluation and binding method. With vertex group binding, match the exact bone name to the mesh group. Check the optional modifier mask separately. A group can survive a missing target or a disabled Deform flag. A control without direct influence can still drive a deforming child.
+3. **Measure the boundary.** With the relevant group active, inspect Weight Paint overlays. In the standard color ramp, Zero Weights set to Active separates black zero regions from a blue fringe of small positive weights. Check a suspect vertex numerically and inspect adjacent groups at that same vertex. Black for this group says nothing about its influence from other bones. Orbit to see the inside and back of the fold.
+4. **Isolate curvature.** If both ends follow but the middle looks angular, compare a single B-Bone segment with a segmented span on a diagnostic copy. Hold the pose, weights and topology fixed. Inspect the outer contour and the compression inside the bend with overlays hidden. B-Bone display width changes the drawing. Segments can change actual deformation. Check mesh density and playback in the target runtime independently.
+
+### Read a custom control without changing its motion
+
+Toggle Shapes in Armature Data to compare the widget and the underlying bone at one pose. Record the custom object, transform override, length scaling and local offsets. For one hard-to-read control, inspect its custom shape rotation or scale. For a whole family of rings, check which bones share the source mesh. Editing its vertices changes those drawings together. Rotating the source object in Object Mode can leave the drawings unchanged. Verify the joint center and skin in the original pose after any display edit.
+
+Older rigs may show layer buttons for visibility and Bone Groups for selection and color. Check hidden bones and group membership independently. A gap in the visible chain can be a filtered layer. Use the Outliner and Relations to confirm actual parentage. Colors and numeric suffix order alone cannot identify a deform bone.
+
 ## Read the torso and limbs together
 
 - Track the center of mass control, rib cage, pelvis and spine controls. Determine which chain inherits travel. A smooth spine arc can coexist with a second unintended translation on the shoulders.

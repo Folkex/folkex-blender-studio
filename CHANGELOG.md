@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Trace skinning failures through the modifier, zero-weight overlay and deform flags. Separate B-Bone curvature from shared control drawings.
+
 - Add a rest and pose diagnostic for mirrored animal limbs, parent links, divergent control axes and rotation pivots.
 
 - Diagnose transferred particle hair by the first failing step, including reversed donors, misplaced group references and masks on the wrong UV layer.

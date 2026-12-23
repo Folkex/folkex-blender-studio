@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a guide selection test for overlapping curl and clump patterns, a check for lost curl tips and a full-density comparison before judging strand radius.
+
 - Added checks for Curves guides left outside an edited surface, empty interpolation and a width control that appears to do nothing.
 
 - Added a profile check for a brief ridge over the shoulder and a reversible strip timing test that distinguishes editing a strip from changing a shared action.

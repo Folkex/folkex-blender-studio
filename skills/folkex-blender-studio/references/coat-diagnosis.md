@@ -24,6 +24,19 @@ Keep a copy of the old surface and guides. Distinguish a change to mesh vertices
 3. **Check interpolation separately.** If the guides look correct and the evaluated coat is empty, inspect **Surface** and **Surface UV Map** on **Interpolate Hair Curves**. A UV name can remain visible with an empty surface field. Compare the density mask and viewport amount only after verifying the surface.
 4. **Check the display before thickening.** If the coat is visible but changing radius has no effect, test **Render Properties → Curves → Shape → Strip** in the 3.5 setup. On a few isolated fibers check root, midpoint and tip. In **Set Hair Curve Profile**, with radius replacement and factors zero to one, Shape 0.5 gives a linear taper. A higher value thins the strand sooner. Check smoothing separately and restore all diagnostic settings before judging the finished silhouette.
 
+## Keep curled locks legible at full density
+
+Choose one lock near the silhouette and another in the interior. Hold the camera, light, seed and guide shape steady. Record the density per square unit, the effective surface area, the density mask and the preview fraction. Check **Evaluated → Curve → Spline** in the Spreadsheet. A rough count for a fully covered patch is its area times density. Distribution and masks can change the count. The control point count measures a different cost.
+
+| Symptom | Test on a working copy |
+| --- | --- |
+| A seam opens after a guide edit | Compare root coverage with the direction of the new fans. Fibers that switch to neighboring guides can expose a part even though the roots remain. Check the editable guide overlay against the centers of the curls. |
+| A second grouping pass only sharpens the same tips | In Clump Hair Curves check **Existing Guide Map**. For finer bundles, test a separate map with shorter **Guide Distance**. Compare evenly spaced groups with a finer spacing and a partially reduced **Guide Mask**. This mask thins the guide selection. A zero value can collapse a whole patch into one fan. |
+| A cloud replaces the curled tips | Compare the result just before and after Frizz. In the 3.5 asset, try a small Distance with a negative Shape to put more variation near the base. Check for lifted roots and drift from Cumulative Offset. Preserve Length can reduce stretching while leaving a shorter projected reach as fibers bend. |
+| The preview looks airy but the dense coat looks solid | Restore full Viewport Amount for a short comparison. Change profile Radius alone and check separation at the same crop. Record the value as a radius. Repeat at delivery size before returning to an interactive fraction. |
+
+For the Quick Fur stack above, verify **Surface Rest Position** in interpolation and keep **Surface Deform** after the shaping passes. Compare the same patch at rest, halfway through a shape key and at its extreme. If the roots stay attached but the pattern changes, check the space used for the variation fields and the guide assignment before resnapping.
+
 ## Diagnose legacy particle hair in Blender 3.6
 
 Work on a versioned copy. Record the emitter scale, active particle system, material slot, settings datablock and user count. Two systems can share curl parameters while retaining different combed paths. Check both silhouettes before changing shared settings. Preserve the edited system and its original file. Never clear the edit to unlock emission controls during diagnosis.

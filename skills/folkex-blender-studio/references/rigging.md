@@ -26,6 +26,20 @@ Use two freely translating pose bones pointing in different directions. Compare 
 
 For a rotation error, track which points stay fixed. On two separate, fully selected edit bones, Individual Origins keeps each head in place. Bounding Box Center turns the pair around their shared bounds. A 3D Cursor pivot gives both the same external center. Check that point against the intended hinge and restore the previous cursor, pivot and orientation after testing.
 
+## Fit a quadruped in three views
+
+Use an unbound working copy. Mark the shoulder blade, elbow, wrist, hip, knee, hock and paw on a skeletal reference scaled to the character. A stylized silhouette can conceal a high joint. In profile, follow the bends through the spine and neck. Place the root and tip of a tapering tail before dividing the span. Increase joint density only where the intended motion and mesh can support the curvature. Stick display exposes the outline. Use visible axes for twist.
+
+1. Branch toward the shoulder or hip in plan view to establish the correct side. In profile place the joint centers and keep a slight bend in the intended flexion plane. Inspect the parent after removing any temporary construction link.
+2. For a limb drawn in one plane, establish a consistent roll reference before fitting depth. Inspect the local axes, move individual joints transversely in front or rear view and inspect again. If recalculating on the offset chain flips an axis, undo that recalculation and compare the same small local bend along the chain. A reference nearly parallel to a shaft needs an independent check. World X placement and twist about local Y solve different problems.
+3. Isolate one paw with a viewport clipping region when the opposite leg obscures it. Fit digit spread under the pads, then check heights and claw directions in profile. For a flat sole, level only the intended contact endpoints with a shared pivot and an axis perpendicular to the ground. Preserve the other joint heights. Clear clipping and check all feet together.
+
+### A copied hind paw pulls the front toes
+
+Inspect the copied bones alone before binding. Count the digit segments, tips and pads. Refit the copy to the rear footprint. In Batch Rename choose Selected and Bones. Change a delimited region token such as `_front_` to `_hind_` and remove only confirmed duplicate suffixes. Check for collisions and preserve the side ending. Compare one inner digit, one outer digit and the central pad against their originals. Verify each parent, constraint target and intended group independently.
+
+On a bound copy, move the hind paw alone. If the original bones follow, trace the links. If only the front surface moves, inspect the weights and group names. A clean list of names cannot prove either result. For a belly helper, check the centerline from the front and watch for movement in the spine and planted paws during an isolated breath.
+
 ## Before an automatic bind
 
 Check the mesh before diagnosing the rig. Keep an untouched source and record the rest pose, object transforms, modifiers and any existing weights. On a rigged asset, changing the rest basis or welding vertices can invalidate animation, shape keys or bindings.

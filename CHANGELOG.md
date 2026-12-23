@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add three-view limb fitting, a roll-order check and a paw duplication audit before skinning.
+
 - Choose IK or FK by contact and motion intent. Trace a driven limb switch from its constraint order to the paw.
 
 - Add pre-bind checks for reflected transforms, reversed faces, seam separation and misleading automatic weight tests.

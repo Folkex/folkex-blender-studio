@@ -178,6 +178,26 @@ A sharp dip in the lid curve can put the lids together for a single sample. At t
 3. When placing another blink near a change of attention, copy only the intended lid channels with their open boundaries. A copied head or aim key can interrupt the turn. Check the new open pose against the gaze at that instant.
 4. Watch several strides and a full wrap. If the blink announces a particular footfall every time, review the placement in the longer action. Where a runtime system also triggers blinks, give the event one owner and test overlapping requests. A recorded viewport cannot establish runtime behavior.
 
+## Keep paw response tied to load
+
+Mark first contact, full support, unloading and the last toe leaving the ground. In a fixed front view compare the outer toes with the middle pair. From the side follow the pad and claw tips against a ground line. A paw approaching the lens grows even when its toes stay together. Check the gap relative to paw width at comparable angles. Record uncertainty when fur or loose ground conceals the pads.
+
+| Symptom | Inspect | First change to test |
+| --- | --- | --- |
+| The paw looks hard despite a planted leg | Pad height between first touch and full load | Compress the sole locally through loading and release it as support ends. Recheck claw clearance. |
+| The paw fans open in the air | Spread against first contact and the pad curve | Delay the intermediate spread pose while retaining the contact and loaded endpoints. The two sliders may move in opposite directions. |
+| The response arrives late although the poses are right | Distance traveled in the first interval | In the Graph Editor use Individual Centers to shorten a long horizontal departure handle. Verify the key center stayed fixed and inspect the tangent across the wrap. |
+| The digits seem to drum throughout stance | Each toe in isolation, then the combined silhouette | Reduce the late rebound first. Bring the digits back to neutral and bound the quiet section with matching keys. Keep any contact variations small and independent. |
+
+Filter by property and control. A search for an axis can show location and rotation together. A quaternion component is not an angle. Check the resulting orientation of each toe when editing it. Restore hidden channels before checking the loop.
+
+### Transfer a paw response in two passes
+
+1. **Check the destination property.** Keep a copy of the receiving action. Match the sole, spread and each digit by function, local axes, rotation mode and neutral pose. Use flipped paste only across verified side pairs. A forefoot and a hindfoot can have different names or axes on the same rig. If a fan control inherits the sole curve on a dormant axis, undo the paste. Transfer the matching property separately and inspect its evaluated motion. Keep quaternion components together for a matched rotation. Repose when bases differ.
+2. **Check the destination time.** Give each source curve the same period and both boundary poses. Locate first contact on the destination leg. Shift the entire response by the difference between the two contacts, including the end keys. For example, if contact moves from 4 to 13, a response spanning 4 through 28 now spans 13 through 37. Both periods are 24 frames. If support duration differs, also retime the loaded hold and release.
+
+Watch through the wrap and another full stride with root travel restored. A correct shape on the wrong beat points to timing. A slider moving sideways while the fan stays narrow points to channel mapping. If the whole paw travels over the ground during support, check the leg target and root before refining the digits.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

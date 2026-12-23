@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated pad compression, toe spread and individual toe flexion. Added checks for a wrong property after pasting and for correct curves playing on the wrong footfall.
+
 - Added a same-frame test for a blink that disappears during a head turn, including checks for duplicate events during looping playback.
 
 - Added ear carriage, passive flexion and independent listening checks during a walk.

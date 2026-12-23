@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an outgoing segment check for false holds and a comparison of path spacing, cyclic limits and small contacts after noise.
+
 - Added a check for unchanged channels written by Auto Keying and a way to find a missed plant in an existing preview.
 
 - Added a boundary test for diminishing rebounds that restart inside otherwise regular walks.

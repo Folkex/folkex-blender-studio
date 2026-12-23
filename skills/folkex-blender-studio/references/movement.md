@@ -42,6 +42,14 @@ Isolate the intended channel in the Graph Editor. Hiding a curve changes the edi
 - With the path step set to one, update the cached motion path after changing interpolation. If a stepped pose still shows evenly spaced intermediate positions, check for an old path. Compare consecutive evaluated frames in a fixed view. Linear interpolation on one axis can compensate for constant root travel only when its direction and rate match.
 - Inspect short rebounds separately. Free handles can separate the approach and departure at an impact. Long handles copied from a large arc can create two peaks and a dip on a smaller arc. Count reversals between contacts, reduce the offending handles and recheck the floor height. A loaded paw may need a sustained contact interval instead of an immediate reversal.
 
+### When a held pose moves between matching keys
+
+Check the **outgoing** segment on the first key of the hold. In the demonstrated Graph Editor, **T** sets interpolation for segments starting at selected keys. Selecting just the right endpoint can change the release while leaving the unwanted motion in the hold. **V** changes the handle type. Even with equal endpoint values, rotating handles about Individual Centers can introduce a small dip and recovery between keys.
+
+- Compare the start, interior minimum and end on the evaluated channel. For a deliberate hold, inspect both inner handles or try Constant on the first key in a working copy. Keep the next key's release intact. If the property stays fixed and the pad moves, inspect parent transforms and constraints.
+- On an isolated translation in an orthographic view, a straight spatial path can have irregular spacing. Check equal time samples away from the initial hold. Use a freshly calculated path and actual per-frame changes. Graph zoom and normalization can change the apparent angle without changing speed.
+- On a diminishing series, compare the smallest contacts with Noise off and on. If the tallest motion looks fine but the last landing crosses the floor, inspect the evaluated minimum and any extra extrema before changing the base keys. Check the first and last repeat with all intended modifiers enabled. In Repeat Motion, the Before and After counts can differ and zero allows indefinite repetition in that direction.
+
 ### When the last small rebound becomes a large one
 
 A Cycles modifier set to Repeat Motion can repeat a diminishing bounce indefinitely. Inspect the **heights of successive peaks** across the boundary as well as the end poses. A tail settling after a single turn can appear to receive a fresh impulse each stride, even if the base pose closes.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-contact timing check, wrapped support repair and a way to diagnose slipping after root travel.
+
 - Added a preflight for animated mesh stacks, walk controls and the effect of limb settings on the wrist and footprint.
 
 - Added walk reference checks for held annotations, load timing, pelvic roll, back curvature and delayed neck motion.

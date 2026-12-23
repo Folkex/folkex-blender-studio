@@ -169,6 +169,15 @@ For mobile ears, check three things on the same stride. Compare the opening and 
 4. For a listening reaction, let the nearer ear orient before the head completes its look. Check when the movement actually starts. Allow a small continuation into the hold and time the return independently. If the ear snaps back, inspect the first surviving stride key after the hold. Widen the interval before changing the handle type. A clamped curve alone cannot add time.
 5. Mirror shared mechanics before adding asymmetric gestures. A second full mirrored paste can erase the other ear's response. Check both ears at the intended viewing distance with the head moving and verify that attention reads without overwhelming the walk.
 
+## Recover a blink that disappears during a turn
+
+A sharp dip in the lid curve can put the lids together for a single sample. At the viewing size and frame rate of the shot, that closure may read as a shimmer.
+
+1. Mark the last open pose, first complete seal, last complete seal and recovered gaze. Watch the lid margins with the face controls hidden. If a sliver of eye stays visible at maximum closure, inspect aim, deformation and the lid controls before changing timing.
+2. For a seal that vanishes too quickly, keep the approach intact. Move the recovery later and copy the sealed pose to the new end of the hold on both eyes. Inspect the interpolation inside the hold. Compare the **same frame** just after first closure in both versions, then watch the turn at delivery speed. Stop extending the hold if it conceals the change of gaze.
+3. When placing another blink near a change of attention, copy only the intended lid channels with their open boundaries. A copied head or aim key can interrupt the turn. Check the new open pose against the gaze at that instant.
+4. Watch several strides and a full wrap. If the blink announces a particular footfall every time, review the placement in the longer action. Where a runtime system also triggers blinks, give the event one owner and test overlapping requests. A recorded viewport cannot establish runtime behavior.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

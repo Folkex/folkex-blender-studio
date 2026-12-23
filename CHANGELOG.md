@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a same-frame test for a blink that disappears during a head turn, including checks for duplicate events during looping playback.
+
 - Added ear carriage, passive flexion and independent listening checks during a walk.
 
 - Added contact-relative head tracking, cumulative neck delay, quaternion wrap checks and independent attention during a walk.

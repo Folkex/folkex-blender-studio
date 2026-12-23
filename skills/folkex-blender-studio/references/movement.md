@@ -371,6 +371,14 @@ Compare the first outgoing travel tangent with the next few frames of travel. A 
 
 For lateral balance, isolate the location channel that moves the hips across the path. In an unnormalized graph set the 2D cursor's vertical value to the verified neutral value of that channel. This gives a horizontal guide even when the displayed channel is X. Compare the excursions on either side during straight travel and inspect from behind. A turn, a displaced parent or a change of support can justify asymmetry. Keep the landing and weight transfer times independent of this visual guide.
 
+### Separate hip range from bias on the last step
+
+At the widest hind stance, identify the leading paw in profile, check the direction of the pelvis from above and compare the heights of the hips from behind. The pelvis can turn towards the reaching side while the opposite hip stays higher. If it looks as if the body changes support too soon, check the relative timing of yaw, roll and lateral transfer before reducing all three.
+
+For a straight section with comparable loads, check the spread of the roll and its offset from neutral separately. Reducing a large swing can still leave one hip consistently higher. Correct the range first and reassess the midpoint against the neutral pose. Inspect the evaluated line between the hips through both contacts, especially with coupled quaternion channels. Recheck the resting pose if it shared any of those keys.
+
+At the last hind step, compare the shortened reach with the preceding full stride. Look for a smaller turn and a final descent into support. The chest may have another step to finish. If the rear bobs again while both hind paws are planted, check whether the earlier walking pattern continued into the hold. Keep deliberate breathing or acting motion separate.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

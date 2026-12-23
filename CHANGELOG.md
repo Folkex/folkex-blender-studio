@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a comparison of hip roll, lateral drift and reach as an approach ends.
+
 - Added a mid-stride entry check and a neutral reference for lateral spine motion.
 
 - Added checks for planted feet across a long hold, separate chest and pelvis transfers, and a returning head turn.

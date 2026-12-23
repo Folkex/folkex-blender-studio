@@ -224,6 +224,16 @@ A marker can still point to the old contact. Find the last visible gap and the f
 
 Replay once close and once at the intended viewing size. The toes can continue spreading after the pads have begun to compress. Use the load and release to time each response.
 
+### Check the direction of each toe spread control
+
+A mirrored control can close the toes as its partner opens them, even when both channels have the same axis label. Test a narrow airborne paw and a weight-bearing paw on each side. Match the viewing angle and compare each outer claw to its nearest middle claw. Note the channel value for each pose. A foot already on the ground at the start of the shot may need the open pose immediately.
+
+- If both feet open under load but one opens too soon, adjust the timing against that foot's contact.
+- If one foot closes as it takes weight, test a small change to its spread control in both directions on a copy. Map the narrow and loaded poses to the values that work on that side. Negating the whole curve assumes a zero center and equal travel in both directions.
+- Inspect the sole separately in profile. Both pads may compress in the same channel direction while the two fans use opposite directions. Verify that the heel, toe contact and leg target stayed put during the spread test.
+
+Check the first and last loaded poses and one frame of release. Stop if the outer toes cross, curl under or slide along the ground.
+
 ## Check why a walk feels sluggish
 
 Play the whole animal small enough to see the legs, spine and head at once. Ask a fresh viewer when the movement changes character. Keep the cadence fixed for the first comparison.

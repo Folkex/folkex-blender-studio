@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-pose calibration for mirrored toe controls, with separate checks for timing, response direction and sole compression.
+
 - Added a timing check for a drifting hind swing with a smooth path and premature departure.
 
 - Documented how to retime a landing and check sole compression separately from toe spread.

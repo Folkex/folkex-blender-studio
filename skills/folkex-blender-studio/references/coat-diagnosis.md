@@ -941,6 +941,17 @@ For a close wool layer, one useful order is **Set Hair Curve Profile → Trim Ha
 
 Reduce the viewport fraction before increasing density. A five percent preview suggests a nominal twenty-to-one display ratio. Measure the density change from the two actual input values and check evaluated spline counts separately. Even a rendered viewport can display a fraction of the coat. With unshaded white fibers, use the full coat to judge edge coverage and eye clearance. Defer pigment decisions until the strand material is connected.
 
+## Recover a disappearing patch in a combed outer coat
+
+The short coat can hide an entire group of inward-pointing long fibers. Check the long Curves object alone in the viewport on a working copy. Record each layer's viewport and render visibility independently. The Outliner eye alone will leave the base in an isolated image render.
+
+1. **Find the control.** Enter Sculpt Mode on the long coat. Orbit until a thin guide projects against the background. Touch it with Comb and watch its interpolated neighbors. With a pixel radius, zooming in reduces the area reached on the face. Adjust the brush to reach one guide before increasing strength. A drag between guides can appear ineffective even in thick fur.
+2. **Check depth.** If a formerly covered patch goes smooth, trace a guide across the surface in profile. In X-Ray, check whether the shaft has folded into the head. If the outside stroke misses, navigate just inside the shell and try a small outward stroke on the buried segment. Return outside, restore normal display and confirm the root stayed attached and the opposite wall did not move. Shape the exposed section along the surface with a little lift. Undo the trial if neighboring regions moved unexpectedly.
+3. **Follow the form.** On a smiling muzzle, fan the side guides along the smile toward the cheek points. Carry a single central guide down and back under the chin. A distinct fork needs independent guides. On a pointed ear, work up the cup and the back separately, then curl the last few tips around the crest if the design wants a compact outline. Check the cup for holes after every pass on the back. Inspect how the rising ears meet the descending nape from behind on a turning character.
+4. **Restore the pair.** Return to Object Mode. Confirm both visibility controls for each coat and compare the combined silhouette against the short layer alone. A long strand laid flat can disappear beneath shorter curls. Check lift before adding length or density.
+
+If a shared material suddenly wipes out the markings across the whole face, inspect the surface map on **Interpolate Hair Curves** separately from the shader's root attribute. Record and reselect the verified mesh UV layer on a copy. In one viewport, temporarily changing the field and returning to the original map restored the markings. That observation leaves the cause unresolved. Confirm the result after reopening and verify the material inputs before accepting it.
+
 ## Separate a color mismatch from dense fur shadows
 
 When fibers look dirty around a painted marking, find a light patch next to a dark one and a second boundary elsewhere on the face. Inspect individual roots on both sides. An orange forehead can look convincing even when every fiber samples the same orange texel. Orange roots well inside a white cheek expose the fault. Judge roots first because a long tip can legitimately cross a marking.

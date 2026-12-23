@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added recovery for buried Curves guides, silhouette checks on a layered muzzle and ears, and a distinction between two UV inputs after a material change.
+
 - Added a wool material check that separates misplaced pigment from excessive shadows cast by fine fibers.
 
 - Added a short wool troubleshooting sequence for oversized curls, empty density attributes and independent length preservation in Frizz and Noise.

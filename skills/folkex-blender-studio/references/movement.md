@@ -198,6 +198,14 @@ Filter by property and control. A search for an axis can show location and rotat
 
 Watch through the wrap and another full stride with root travel restored. A correct shape on the wrong beat points to timing. A slider moving sideways while the fan stays narrow points to channel mapping. If the whole paw travels over the ground during support, check the leg target and root before refining the digits.
 
+## Check why a walk feels sluggish
+
+Play the whole animal small enough to see the legs, spine and head at once. Ask a fresh viewer when the movement changes character. Keep the cadence fixed for the first comparison.
+
+- **The rump stops abruptly.** In top view mark the midpoint of the hips at equal intervals. Find the last large sideways step before a cluster of almost stationary points. If it occurs before the true reversal, inspect that intermediate key on the lateral track. On a copy, move its value slightly toward the preceding pose and try Auto Clamped handles. Keep the reversal time and position. Confirm a gradual reduction in spacing on both sides of the stride.
+- **The paws skim the surface.** Compare the lowest toe at the last two airborne poses and at first touch. A high swing peak can still end in a long low glide. If the reference carries the paw higher into the approach, lift only the airborne segment, keeping contact time and position. Inspect the pasted curve at both joins and check each paw against its own ground plane. Stop if a new vertical snap appears.
+- **Both forelegs stretch at reach.** Compare equivalent points half a stride apart in a symmetric walk. If both legs run out of bend and both paws land correctly, test a small downward offset of the chest height curve on a copy. Keep its timing and range. Recheck shoulder shape, elbow bend under load, the lowest chest position and world contact. If the problem occurs on one side only, inspect that limb and its target first.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for abrupt hip deceleration, low paw clearance and excessive reach on both forelegs.
+
 - Added a diagnostic for sustained facial tension, local curve reversals and release timing.
 
 - Added a muzzle posing and timing check that uses tooth exposure, cheek travel and fold onset to diagnose a weak or premature expression.

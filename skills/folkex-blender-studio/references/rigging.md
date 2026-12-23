@@ -389,6 +389,28 @@ Trace each incoming stretch at the wrong landmark through the target helper and 
 
 For a nose curl, mark the pivot at the nose base and inspect how the bridge and underside join the muzzle through rotation. A broader upper muzzle lift can pivot farther back above the mouth corner. Track any shared point under jaw opening alone and muzzle lift alone. Record its current parent before changing it. Recheck both actions together, then release each in turn. Reparenting a shared point can silently remove its first motion.
 
+## Preserve two actions at one lip landmark
+
+A point near the corner may need both jaw opening and an upper muzzle lift. On a working copy, compare the displacement of that same point with each input alone. If it already rides a partially driven jaw helper, using that helper again in a blend can leave too little jaw travel.
+
+- To test an Armature constraint, record the original parent and existing offsets. Use one target for each action. Where the blend replaces the inherited jaw motion, remove that redundant direct parent path and put the blend before the local offset rows. Inspect copied rows on the far side, since they may arrive at the bottom.
+- Distinguish relative target weights from overall constraint influence. If the opening works only with the upper target at zero, the lift has been lost. Compare the full jaw control as the second target and reduce its relative weight while both actions remain available. Compare the two isolated poses again, then combine them.
+- A nose group with its own lead can inherit a broader muzzle lift through that lead. Avoid adding the same motion separately to every descendant.
+
+**Bridge pinch.** With the muzzle raised, find the first stationary point above the moving skin. Record the input's local rotation and the small local translation that restores the contour. For a Transformation constraint driven by one rotation axis, explicitly select that source axis on each responding output. One translation can increase while the other decreases. Check the opposite pose before assuming symmetry. With Add mixing, clear the manual test displacement before judging the result. If the bridge spikes, compare the held pose before and after that reset. Verify neighboring points separately and inspect clearance beyond the calibrated range if Extrapolate is enabled.
+
+## Trace gaze through to the eyelid
+
+An eye can track its target while the lid stays still. Follow three points in order. The master moves, the individual aim target moves, then the lid lead should move slightly. A downstream Local Space Copy Location can see no change when the intermediate target only inherits a parent's displacement. Confirm this by moving the individual target directly and comparing the lid response with an equal master move.
+
+For matched axes, try an offset local copy from master to individual target and a weaker one from the individual target to its lid. Confirm both target names in the actual stack. Check rest spacing and roll, then compare up, down and lateral glances. Keep the lower and upper lid responses independently adjustable. Check a separate blink at each extreme. A full-strength copy can pull a margin off the eye even when the aim is correct.
+
+## Recheck the mouth after changing the body bind
+
+Inspect the tongue from below. Move its root and watch both edges. A floating edge can trace back to the first detached member of a side chain. If the tongue follows but a link spans the open mouth, trace the helper at the start of that stretch and its parent before changing weights. A duplicated helper may still carry a deform name.
+
+Record Deform flags by role before a body-only automatic weight pass. The flag belongs to the bone and can affect other meshes sharing that skeleton. Restore required interior deforms for the lining and tongue, keep control-only bones out of the bind and check which groups actually received weights. Repeat the opening with overlay hidden, from below and in profile. One clear open pose leaves the path through closure unverified.
+
 ## Read facial actions as coordinated parts
 
 | Action | First anatomical check | Linked effect to trace | Failure at viewing distance |

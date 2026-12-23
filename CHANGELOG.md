@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for a shared lip target, rotation-driven nose bridge travel, local eyelid follow and restoration of interior deformation after a body bind.
+
 - Document cross-face stretch diagnosis, bilateral jaw tests, regional lip follow and overlapping muzzle pivots.
 
 - Add a facial control audit for missing and overlapping handles, terminal stretch targets and the combined influence of nearby lip, lid and cheek controls.

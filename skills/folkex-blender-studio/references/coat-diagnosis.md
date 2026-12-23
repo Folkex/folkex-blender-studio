@@ -203,6 +203,11 @@ Compare the attachment, middle, last stretch of shaft and end fan separately. Us
 - **Stray fibers erase the locks.** Hold the roughness amplitude and size fixed. Raise the threshold directly under **Roughness → Random** to leave some fibers undisturbed. Check the silhouette and the dark gaps between locks. Test **Render → Timing → Random** separately for length variation. If the upper edge needs softer grouping, verify the clump image, its users and polarity. Weaken it gradually along the top. Restore some strength if the rendered crown becomes a smooth strip.
 - **A seam divides top and bottom.** Check from the end and at a grazing angle. Where roots are present, lift a few paths that drop too early or lower selected upper paths that stand too high. Change one side at a time and restore children. Keep the rise at the attachment and the long lower sweep. Verify the junction again with the neighboring body coat visible. An isolated tail preview cannot establish that blend.
 
+### Separate a dark tail cap from stiff lower locks
+
+- **The underside hangs straight.** Isolate the base coat. Compare strand taper at fixed root diameter, then bend the long guides before testing a subtle **Kink → Curl**. Check that the large arc survives. If the inside attachment needs stronger grouping while the end needs less, verify the clump image and its polarity. With children temporarily hidden, strengthen the signal at the inner base and ease it toward the end. Save the edited image on the copy and restore children.
+- **The end still looks too dark.** Toggle the guard layer. If the cap follows it, inspect its **Density** group separately. Ease terminal weights and check the reach of the last dark tips. If the whole stripe looks heavy, test a lower guard count with the hind leg visible. Recheck the tip afterward. A cap that now ends abruptly may need a little footprint restored while the count stays lower. Trim overlong dark guides at the attachment independently.
+
 ### Finish a tapered tail without losing the end fan
 
 Keep the last section of shaft and the unsupported ends visible together. Save a profile at the intended viewing distance and an end view before editing. A thin, pointed silhouette may still consist of several long overlapping locks.
@@ -249,6 +254,15 @@ Mark the intended transition around each foot before editing weights. If the fur
 - **A noisy toe silhouette after duplication.** Verify the paw has independent settings. Compare **Clump Noise** on and off there with the clump curve unchanged. If the toe groups become clear but remain chunky, compare their profile along the curve. Check child counts in the viewport and render separately.
 - **Clean front toes and widely spaced rear locks.** Keep the settings that worked on the front. Inspect the hind sole obliquely. Look for sparse guide rows on the facing walls of the digits and around the central pad. Correct the emission boundary first. Add support in the remaining strip, preserving the uncovered pad and the cleft. Check that both feet still read as separate toes with children visible.
 - **Variation is absent, then overwhelms the edge.** A near-black roughness image can suppress variation even with Random Threshold at zero. Verify the active influence and image. If white increases it, open up the toe crowns a little and revisit the front and bottom margins. Ease the signal at those edges if they fray. Save the image and check both pairs with the legs visible.
+
+### Select one toe when the guides overlap
+
+In a legacy particle groom, a circle over a toe can catch keys from its neighbor. If the next toe moves during a test stroke, undo the stroke and rebuild the selection from the sole.
+
+1. Isolate the foot on a working copy. Start with all its paths available and use **Select Roots**. Confirm that only root keys are highlighted. Deselect the roots of the toe to edit, following its footprint around both walls. Check from another angle for roots hidden by a pad.
+2. Use **Select Linked** to extend the remaining selection to whole paths. Verify that every other toe is highlighted. Invert the selection within the isolated set. The chosen toe should now have complete paths selected. If another toe lights up, check for stray deselected roots before combing.
+3. Trace the lower density falloff over the current paw. Compare the selected roots with the mark in wireframe. Where a sparse row ends early, add support inside the boundary. Where a bare spot appears only after combing forward, check for paths entering the raised joint first. Lift them just enough to clear it. Preserve the slope toward the claw and the setback of the outer toes.
+4. Restore children. Look down the claws to check separation, across the paw to check the joint profile and from below to check the pads. Repeat the selection for each toe. This checks the resting shape only.
 
 ### Preserve clearance over each toe
 

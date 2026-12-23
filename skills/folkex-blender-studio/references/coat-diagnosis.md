@@ -45,6 +45,15 @@ On a copy, use **Move to Nodes** in the 3.5 modifier menu to put the existing as
 - For graded frizz, use a uniform float from zero to one with the same type of ID. Clamp a linear **Map Range** from 0.8–1 to 0–1. About one fifth of curves get some effect and a sample of 0.9 gets half strength. Use separate seeds if layers should vary independently.
 - For a curl that tightens toward its tip, feed **Spline Parameter → Factor** through a separate range into Frequency. Compare equal output limits first, then lower only the root value. Check the tip for angular bends as frequency rises. Verify the evaluated result in motion before trusting any ID through a change in topology.
 
+## Inspect a small patch at full strand density
+
+If a thin viewport preview makes the space between locks look empty, keep the groom settings and narrow the area under review. In a disposable copy, record the surface, UV map, guide count, seed, interpolation density, viewport fraction and modifier visibility. Pick a part between two locks with enough surrounding surface for neighboring guides and the widest curl.
+
+- On the emitting mesh, put the patch vertices in a separate group. Use a temporary Mask modifier restricted to the viewport. Verify that its camera icon is off and that the evaluated roots really are limited to the patch before increasing the viewport fraction.
+- Set the interpolation viewport amount to one for that area. Compare the evaluated strand count per unit area, fine hair crossings and light gaps in the center. Check for any other viewport-only switches inside nested groups.
+- Widen the patch with the same settings. If the center changes, check which guides survived the cut and whether regenerated IDs changed the stray selection. Disregard the cut edge. A cropped emitter can change interpolation and random choices.
+- Lower the preview fraction before restoring the full surface. Remove the temporary mask and group from the copy, restore the saved settings and verify attachments, count and silhouette on the whole coat. A local density check cannot certify the final camera view.
+
 ## Diagnose legacy particle hair in Blender 3.6
 
 Work on a versioned copy. Record the emitter scale, active particle system, material slot, settings datablock and user count. Two systems can share curl parameters while retaining different combed paths. Check both silhouettes before changing shared settings. Preserve the edited system and its original file. Never clear the edit to unlock emission controls during diagnosis.

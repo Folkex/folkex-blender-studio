@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for ear drift when a held pose was copied with part of the chain hidden.
+
 - Added checks for a body lurch during release and for a Noise modifier cutting out just beyond the playback range.
 
 - Added a diagnostic for doubled abdominal motion when a spine lift, belly control and local flank shape overlap during a call.

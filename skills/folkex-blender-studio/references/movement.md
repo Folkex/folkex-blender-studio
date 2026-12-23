@@ -240,6 +240,14 @@ For mobile ears, check three things on the same stride. Compare the opening and 
 4. For a listening reaction, let the nearer ear orient before the head completes its look. Check when the movement actually starts. Allow a small continuation into the hold and time the return independently. If the ear snaps back, inspect the first surviving stride key after the hold. Widen the interval before changing the handle type. A clamped curve alone cannot add time.
 5. Mirror shared mechanics before adding asymmetric gestures. A second full mirrored paste can erase the other ear's response. Check both ears at the intended viewing distance with the head moving and verify that attention reads without overwhelming the walk.
 
+### When folded ears open during a held call
+
+Watch the rim against the back of the skull through the lift, sustained call and descent. If the rim opens during the hold, compare the base and tip against the same skull landmarks from behind. A turning head can change the visible opening even when all the local rotations agree.
+
+1. On a working copy, reveal hidden curves and clear selection filters for both ear chains. Count the controls from base to tip on each side. Check which rotation channels actually received a key at both ends of the hold. A flat root curve can hide a tip still interpolating toward its recovery pose.
+2. If a transfer was incomplete, preserve the two entry poses and the later recovery before editing. Restore the intended hold on the affected channels from the same side. Check the middle for intervening keys and handle overshoot. Replay with all channels active and view the far ear from the opposite side.
+3. Once the fold stays in place, compare the first rise of the rim with the first drop of the muzzle. They can happen at different times. Keep the ear swept back through the early descent if the reference supports it. Add any deliberate shift during the call separately and check it at normal speed.
+
 ## Recover a blink that disappears during a turn
 
 A sharp dip in the lid curve can put the lids together for a single sample. At the viewing size and frame rate of the shot, that closure may read as a shimmer.

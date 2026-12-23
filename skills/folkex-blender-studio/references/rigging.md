@@ -224,6 +224,18 @@ Inspect a single paw from above and in profile. Mark the shared lift pivot and e
 
 Judge final pad contact on the posed surface. Correctly paired shafts alone cannot show whether the paw slips or individual pads penetrate the floor.
 
+### When the paw rocks under weight or folds on lift
+
+Hold the master still and rotate only the weight control. Compare the visible floor contacts with the evaluated toe guides. Then reset and lift from the toe tip. These two tests expose different paths through the rig.
+
+- **All toe bases rock while their guides stay planted.** Inspect the actual parents of the manual roots. An Outliner name match may be a vertex group. Trace the pose bone. A central helper can inherit position from the pastern and copy the evaluated orientation of the planted guide. Remove inherited rows from new copies first. Parent the manual roots with offsets. If only the rear pad still rocks, trace its separate deform parent.
+- **One outer digit floats.** Keep the primary local curl. Where the frames agree, try a second additive local rotation from the shared lift, reversing the bend axis if the correction opens the gap. Bracket the first gap and first penetration in profile. Retune after any parent change. Recheck a manual curl at intermediate lift.
+- **Neutral changes on switching modes.** Inspect overlapping bones as sticks in wireframe. A hidden deform can retain a different roll from its corresponding mechanism. In a working copy, isolate only the matching rest frames, exclude unrelated controls and check the unposed surface before accepting any roll edit. Preserve existing animation.
+
+If the pastern folds with the master, compare against a manually corrected profile. For a paw that points outward, a toe-tip master can still face the direction of travel. Try an independent three-link IK guide including the pastern. Clear copied constraints, detach its goal from the solved chain and test the three links alone. Carry the goal with the toe lift, preserving its offset.
+
+Aim a helper above the weight control toward the solved pastern joint. Verify the endpoint and up axis in motion. Compare tracking off, full and partial at the same raised pose. Full tracking can remove wanted follow. Keep the animator's weight rotation on the child. Check for a dependency loop, then test forward travel, toe lift, manual weight and return to neutral in combination.
+
 ### When the toes spin during a foot roll
 
 Identify the weighted chain and the control chain. In a reverse foot their directions can oppose each other while the bones overlap. Mark one pad and the outer toe. Rotate the toe control and the upper control separately. Check both landmarks from the side and along the foot. A fixed tip can hide rotation around its own shaft.

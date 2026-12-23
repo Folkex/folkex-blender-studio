@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish paw carrier drift, isolated pad gaps and excess pastern pitch. Include a three-link guide that preserves manual weight shifts.
+
 - Add a digit-by-digit check for shared toe lift, crossed tracking targets and independent FK offsets.
 
 - Add foreleg checks for midpoint roll, solver reach, pastern rotation and unwanted width under extension.

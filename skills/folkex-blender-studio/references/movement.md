@@ -413,6 +413,14 @@ In profile, mark the end of the call, the fastest part of the drop and the first
 
 For a head that stops rising too soon, preserve the intended high angle and try reducing the preceding lift across the neck and head. This leaves room for the last small change while the feet stay planted. Check the silhouette from the front as well. A copied lateral pose can create an abrupt reversal even when the pitch reads well.
 
+### Separate the tail lift from the first sweep
+
+A tail can rise smoothly, seem to wait for a cue and then start wagging. In profile, mark the start of the lift and the return to rest. From above, mark the first departure from the midline of the rump and the first reversal. If an unintended pause separates them, check whether the sideways bend stays at its resting value until the lift is already over. A channel search by axis can include translation as well as rotation. Confirm the property and control before editing.
+
+- Try starting the bend during the lift. If you move the first rightward extreme earlier and leave another rightward extreme at its old time, the tail may stall again. Follow each turn in sequence, including the last swing as the tail lowers. Keep the original rhythm wherever the change still connects cleanly.
+- If the rump looks rigid, test a small pelvic turn during the sweep. Compare the tip relative to the hips and against the background. On a rig that inherits the turn, unchanged tail keys can now send the tip too far. Recheck the planted paws and the space between the tail and each hock before keeping the change.
+- When the reference shows a hanging tail, record a raised sweep as an acting choice. Compare the quiet and active versions at the intended screen size to see which keeps attention on the face.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

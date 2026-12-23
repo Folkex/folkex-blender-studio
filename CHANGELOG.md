@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a pause between tail lift and sweep, including how to recheck the turn sequence after a hip adjustment.
+
 - Added a Pose Breakdowner workflow for controlling the release of a sustained gesture and checking which poses supply the blend.
 
 - Added a timing check for spreading a late head turn across a lift without displacing the contact keys.

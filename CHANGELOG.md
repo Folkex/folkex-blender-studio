@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a three-stride travel check that distinguishes a drifting mirror from a preview restart.
+
 - Added an elbow and wrist check for forepaw touchdown, including the first loaded pose and the recovery from a tilted swing.
 
 - Added a forepaw release check using wrist motion, changing support, pastern angles and a second view.

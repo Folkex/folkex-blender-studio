@@ -50,6 +50,14 @@ Consider a hypothetical 40-interval stride keyed from 0 to 40. A flipped paste t
 - **After pasting**, check the actual first and last key time for each component, its repeat settings in both directions and any earlier keys extending its period. Compare equivalent samples one period apart in the incoming limb's own space. A flipped pose alone establishes neither the phase nor the extrapolation.
 - **Repair only the affected tracks.** For a closed local curve missing repetition, the demonstrated Graph Editor command is **Shift E → Make Cyclic (F-Modifier)**. Inspect existing modifiers and confirm the repeated values and slopes around both ends. Leave traveling roots and one-time corrections outside this selection. If the hip now cycles but the foot crosses the midline, verify the mirrored axes, rest transforms and control pairs from behind. Replay with travel and inspect the planted toe.
 
+## Test a mirrored stride beyond its last key
+
+Extend playback on a working copy far enough to see contacts before, inside and after the shifted keys. Keep the original delivery range on record. With a 40-interval period and the receiving side keyed from 20 to 60, inspect the same phase at 6, 46 and 86. Then step across both ends of the keyed span.
+
+- Compare the shoulder, wrist, individual toe angles and contact order in body space. If the early sample alone freezes, inspect backward repetition. If the late one freezes, check forward repetition. If the relative pose drifts farther on each stride, compare the actual period of each channel, including old breakdowns outside the shot.
+- With root travel enabled, mark the planted pad against the ground during each stance. A repeating body-space pose can still slide. On level ground with constant speed, successive plants of the same foot should advance by the stride distance while each supported pad stays in place.
+- A long preview may stop partway through a stride. Keep its jump back to the beginning out of the motion diagnosis. Check a complete cycle across its intended seam separately and restore the delivery range.
+
 ## Read weight transfer from a walk reference
 
 Choose a steady shot with visible feet on terrain comparable to the intended walk. In the Movie Clip Editor, give the contact, back and neck drawings their own annotation layers on the clip. Check the current drawing frame against the playhead. A stroke from an earlier frame can remain visible over a later pose. Toggle the layer off to confirm the landmark. Keep a separate time base for each clip.

@@ -24,6 +24,14 @@ Compare the scene frame rate with the actual playback rate shown by the viewport
 
 For an authorized viewport preview, record the output settings and use a separate destination. Verify the intended view, frame range, rate and overlays. **View → Viewport Render Animation** can output a PNG sequence or an FFmpeg movie with the selected container. Check the first and last frames, play at the intended rate and restore the original settings. This preview checks motion and framing. Final fur and lighting need their own evaluation.
 
+## Check curve edits against motion paths
+
+Isolate the intended channel in the Graph Editor. Hiding a curve changes the editor display. Muting it changes the evaluated motion. Record both states. Graph X measures time and graph Y measures the selected property, even when that property moves a limb horizontally.
+
+- For a timing change, scale along X around a known contact using the 2D Cursor. For amplitude, put the cursor value at the intended baseline before scaling along Y. Zero may be inappropriate for a raised platform. Use Individual Centers for separate handle adjustments at fixed event frames.
+- With the path step set to one, update the cached motion path after changing interpolation. If a stepped pose still shows evenly spaced intermediate positions, check for an old path. Compare consecutive evaluated frames in a fixed view. Linear interpolation on one axis can compensate for constant root travel only when its direction and rate match.
+- Inspect short rebounds separately. Free handles can separate the approach and departure at an impact. Long handles copied from a large arc can create two peaks and a dip on a smaller arc. Count reversals between contacts, reduce the offending handles and recheck the floor height. A loaded paw may need a sustained contact interval instead of an immediate reversal.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

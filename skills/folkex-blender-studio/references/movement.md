@@ -137,6 +137,14 @@ Check the same paw at its next contact. If release matches but landing drifts, a
 
 Use the frontal movie to trace the forearm and the shorter line from wrist toward paw. Resolve forefoot tilt and lateral clearance there, then return to profile to verify lift height and the last gap before landing. Treat apparent angles from separate performances as evidence of direction. A precise 3D reconstruction would require synchronized, calibrated views.
 
+### Check the last step into a stop
+
+When the final footprint sits closer to the body than in the footage, keep a ground mark for the intended plant. Check whether the model can reach it with some elbow bend. Use the footage to assess the order of events. A longer reach copied from another stop can force the paw to slide back into position.
+
+1. Identify the last gap, first touch and first broad support. If the toes arrive first, work backward from the supported pose. Keep the toe near its mark while raising the back of the paw. Check the toe pivot and any compensating toe rotation together. Look for a claw passing through the floor before the pad arrives.
+2. Measure the pastern's inclination to the floor at touch and at each of the next few frames. Compare the change over each interval with the total bend. For example, successive inclinations of 50, 42, 40 and 39 degrees show the quickest yield in the first interval and the deepest bend in the last pose. Read the evaluated limb in a stable profile. A minimum on one quaternion curve cannot establish either event on its own.
+3. If the foot looks rigid, inspect how much it yields immediately after touch. If it appears to collapse, check the total bend and sole depth separately. Play through the supported hold and verify the footprint again after refining the chest and shoulder.
+
 ## Diagnose an elbow pop at touchdown
 
 A convincing wrist response can expose a sudden change of bend farther up the same leg. Step from the last airborne pose through first contact and the next two loaded poses. Include the end of the previous cycle if contact falls on the loop seam.

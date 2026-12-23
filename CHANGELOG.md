@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a forepaw landing check that separates the rate of yielding from the deepest bend and tests a shorter stopping step against the intended footprint.
+
 - Added a phase alignment check for separate front and profile movies, including a test for timing drift and mistaken limb identity.
 
 - Added a two-pose calibration for mirrored toe controls, with separate checks for timing, response direction and sole compression.

@@ -63,6 +63,20 @@ Choose a steady shot with visible feet on terrain comparable to the intended wal
 
 **Separate reach from speed.** In a fixed view compare the limb angles at touchdown and departure. A correct range displaced forward calls for translating the whole longitudinal curve in value. Scaling the range changes the stance speed and requires another travel check. When adjusting chest rise, isolate the height channel, scale its values around Bounding Box Center and shift the baseline separately. Check the silhouette, joint limits, clearance between passing paws and the world position of each support point on consecutive frames over two strides.
 
+## Fix a hitch as the hind paw leaves the ground
+
+Start with three consecutive poses around the last loaded toe. Include the first airborne pose and the approach to the next plant. In a steady side view track the contact patch, the hock and the line from the pad to the claw. Compare the same landmarks on each side at matching phases. Slow footage helps establish the order. Use an aligned shot at the intended gait speed for timing. Slowing playback alone cannot change an angle in a given frame.
+
+| Visible fault | Check | Adjustment to test in a working copy |
+| --- | --- | --- |
+| The toe creeps forward during roll | With root travel enabled, mark the final loaded pad on the ground. Check horizontal drift and vertical separation independently until release. | Correct the boot's travel and height on the affected poses. As pressure moves toward the toes, update which part of the sole bears weight. Check the lowest claw separately. |
+| The toe holds but the hock catches | Calculate a motion path on the endpoint that follows the hock. Enable **Motion Paths** in Viewport Overlays. Look for a small reversal or a sudden change in point spacing at the hitch. | Check reverse toe rotation, ankle yield and the foot target in turn. Refresh the same path after each change. A path calculated in place needs a separate world-space plant check after restoring travel. |
+| The path looks smooth but the paw snaps | Compare the change in angle over each interval. A large rotation can occur around a nearly stationary point. | If the reference shows the roll starting sooner, distribute some rotation into the previous pose while keeping the loaded toe stable. Check clearance through the whole turn. |
+| The unloaded toes look rigid | Compare the direction of the toe with the lower limb just after departure and before landing. | Bracket the extra curl with neutral poses on its own control. Verify the actual keys. Clearing rotation can erase an existing offset if this control also drives stance. |
+| The foot arrives on time but passes the support leg early | Compare the gap between the feet and the order of the passing hocks midway through swing. | Reshape the forward speed during swing while preserving both contacts. Check for a compensating rush into the next plant. |
+
+**Check the landing as a chain.** Mark contact, deepest yield and recovery separately. Compare the angle of the segment below the hock to the local ground. The hock can settle while the hip on that side rises relative to the pelvis. Examine the motion already provided by the spine before adding a local hip adjustment. If support crosses the loop boundary, carry the loaded pose through the seam and release it at the measured event. Review again with travel, in profile and from behind, watching both pairs of paws.
+
 ## Diagnose a pause at the top of a stride
 
 In a working copy record the root travel channel's evaluation state. Mute just that channel for a stationary profile check, then restore it for the final plant check. A collapsed group may also contain lateral or vertical motion. Isolate the pelvic height curve and compare a visible landmark in the reference and the posed body at equal time intervals.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a hind leg release check for toe slip, claw clearance, hock stutter and abrupt rotation after the foot unloads.
+
 - Added a rear gait check for repeated hip tilt, incorrect curve pivots and excessive sway after changing stance width.
 
 - Added checks for a stalled pelvis crest, unintended subframe keys and pitch timing against hind support.

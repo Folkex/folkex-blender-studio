@@ -159,6 +159,12 @@ Choose a reason to turn and a target. Anchor the moving walk at departure and at
 - A frozen muzzle between two matching turns can survive perfectly smooth handles. Follow the target through the hold while retaining the inherited nod.
 - A twitch on return can come from restoring a neutral pose at the wrong gait phase. Compare with the unmodified walk at that instant, including the next sample. Play several strides with the gesture enabled and disabled. The paws should keep their contacts and the look should occur only when motivated.
 
+### Review the stride and the longer action together
+
+Before applying Cycles, sort tracks by what should repeat. For example, a 24-interval walk with one glance in four strides has two useful boundaries. Step across 24 to check the paws and across 96 to check the whole pose. Count the glances over the full interval. If the head turns four times, inspect the actual key range of the head, neck, ears and face. If the gaze is a one-time response to the player, keep that action outside the repeating set.
+
+Check the advancing root separately. An ordinary repeat on a sloping travel curve can produce a sawtooth and pull the whole animal back at each stride. Undo that repeat on the travel channel and restore the intended displacement. Verify that a planted toe stays over the same ground landmark across a stride boundary. At the longer boundary compare the pose and the change in orientation on either side, allowing for accumulated travel. A viewport rewind at the end of the preview is a separate event.
+
 ## Distinguish ear carriage, flexion and listening
 
 For mobile ears, check three things on the same stride. Compare the opening and rim relative to the skull at rest, the tip response after weight transfer and the change of aim toward a stimulus. A swept ear in one clip may supply good timing for a dip while expressing a different attitude. Record which observation informed each choice.

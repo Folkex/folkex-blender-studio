@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a combined playback check for a short gait, a longer gesture and continuous root travel.
+
 - Added checks for belly deformation during a stride and for timing facial reactions after a change to the head turn.
 
 - Added checks for abrupt hip deceleration, low paw clearance and excessive reach on both forelegs.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a three-pose comparison for judging how fast the chest and rump take weight during a walk.
+
 - Added a way to distinguish a catch in the first tail sweep from normal follow-through as a walking animal stops.
 
 - Added a reversible way to locate excessive tail swing in the middle of the chain and check for twist.

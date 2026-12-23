@@ -124,6 +124,14 @@ When the controls overlap in front view, switch to profile and locate the select
 
 From behind, mark the pelvis center and each upper thigh as a hind paw touches, takes weight and releases. Compare a pass with local hip motion held neutral to the combined motion. If a restrained pelvis roll becomes a sharp side tilt only in the combined pass, check how much of the rise is already supplied by the parent. Adjust the overlapping contribution while preserving the movement seen at the opposite hip. In profile, verify which part comes from the local turn and which from the lift. A short final support can require a different delay from the preceding stride. Check the planted paw and hock again.
 
+### When the highs and lows match but the walk still floats
+
+In a steady side view, track the height of the withers and the rump above the same ground line. For each landmark, choose three equally spaced poses on one descent. Keep the supporting paws and the start of the descent aligned with the reference. Compare how much height is lost before and after the middle pose.
+
+For example, suppose the withers drop 1 unit and then 5 in the reference. A rig that drops 3 and then 3 reaches the same final height but loses the slow start. On a copy, raise the middle pose by 2 units in the measured view. Check the interpolated frames for a stall at the top or a new dip below the final height. A local control value may move the landmark by a different amount.
+
+Repeat the measurement on the way up and at the other end of the trunk. The rump may already be recovering while the chest is still sinking. Replay the next support at normal speed. If one foreleg straightens on contact while the chest rhythm matches, test the blade on that side and check how it yields through the rest of support. Check both hind reaches from above after changing pelvic rotation.
+
 ## Separate shoulder movement from chest roll
 
 In front view, mark both shoulder contours, two stable points on the rib cage and a point low on the sternum. Log the last pose before the incoming paw touches, the first sustained contact and the last pose before the outgoing paw lifts. Use anatomical left and right throughout.

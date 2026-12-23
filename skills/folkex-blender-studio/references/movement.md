@@ -313,6 +313,20 @@ Write down when the incoming head pose becomes useful and when the incoming body
 
 Judge the held call in three ways. In profile, measure the jaw gap relative to the upper muzzle so that pitching the whole skull cannot imitate a change of gape. From above, check the route of the nose relative to the base of the neck. In the final view, check whether the tail draws attention away from the face. If the footage hides the tail or the muzzle barely moves, label a proposed sweep, head turn or small jaw accent as a design choice. Compare each addition separately with the quiet hold. Reduce it if a single call turns into repeated bites or the animal seems to change intent.
 
+### Check the last shortened steps
+
+- Mark where the trunk will finish. Check the remaining forward distance each time another paw leaves the ground. A shorter reach or one small extra placement may be needed to finish over the supports. If a foreleg ends far ahead of the shoulder, inspect the last swing and body spacing before moving any planted keys.
+- For each pair of legs, check the angle just above the planted paw, the low point of the nearby body mass and the release of the other paw. A chest can still sink while the shoulder blade rides up and back. On a final step with no opposite release, find the actual settling pose before adding another rise.
+- Draw a line from pelvis to withers and compare the arch above it at wide and narrow hind stances. This separates changing curvature from the tilt of the entire trunk. A side view leaves lateral displacement uncertain.
+
+### Let the head take the lead
+
+Track the muzzle relative to the chest. During travel it may follow the chest. Mark the first lift independent of that rhythm, the interval of fastest upward rotation and the slower arrival. Forward braking and upward acceleration can overlap. Check that the neck base and forequarters contribute and that the animal can lower and turn its head with a small response farther back along the spine.
+
+Watch the underside of the abdomen during effort and then the flank just ahead of the hip during release. The belly can rise, soften and drop while a smaller hollow appears at the side. Check both contours against the ribcage before changing body height. Compare at speed with fixed feet and stable framing.
+
+Measure the ears against the skull and the lid gap against the visible eye. A narrowed eye during effort can reopen before a separate blink on the recovery turn. Check the order at viewing size. If the entire face appears to shut down at once, revisit the first sign of release on each feature.
+
 ## Move from a cycle into an action
 
 Break a walk-to-call reference into the last travel step, transfer of weight, stable support, preparation, sustained action and release. Track which paw takes the braking load. Follow the chest and abdomen while the head rises. Compare the moment the jaw opens with ear rotation and lid closure. Preserve a recovery interval before resuming locomotion.

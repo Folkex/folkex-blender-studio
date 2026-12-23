@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added tests for a shortened final stride, the change from following to leading and separate effort and release cues.
+
 - Added checks for two different reference handoffs and for authored accents in a sustained call.
 
 - Added a way to plan a single stop and call from references with different views and timing.

@@ -567,6 +567,16 @@ Compare two walking poses in profile. Measure the gap at the same pair of teeth 
 - If the jaw appears to chew, reduce the spread between those openings. In the Graph Editor isolate the walking jaw keys and scale their values around the intended resting opening. Confirm the gap on the mesh because a rotation value may have a nonlinear effect.
 - If both openings are too wide, move the walking values toward closure. Check both extremes again for teeth passing through the lips. Preserve the separate opening into the call and inspect the tangent that joins them.
 
+### When the mouth looks narrow or the chin looks thin
+
+In profile, mark the largest tooth gap, the next local minimum and any second opening. The head can keep rising while the gap shrinks. Track three distances at those poses using the muzzle as a ruler. Compare the same teeth, the corner relative to the nose and the lower lip margin relative to the underside of the chin.
+
+- **The gap is too small.** Identify the opening axis on the rig and change the value at the open pose. If the peak matches but comes on too slowly, check the frames leading into it. Adjust the approach and replay the recovery. Preserve the smaller gap between calls if the teeth never meet there.
+- **The gap matches but the mouth looks short.** Check whether the reference draws the corners back as the jaw drops and brings them forward during narrowing. Mark the corner reversals independently. Inspect the far cheek and the inside of the mouth for stretching before increasing the travel.
+- **The chin loses volume.** Compare the lip over the lower canine with the contour halfway back to the throat. Adjust coverage and the underside separately if the rig allows. Check the in-between where the teeth pass the lip, then the neutral return. Fur can change the apparent thickness in the reference.
+
+Play the opening again at shot scale with the lip edits active. If a small second opening disappears, compare the tooth gap at its onset and peak before adding more keys. A long blink, a changing head angle and the return of the ears can each draw attention away from it.
+
 ### When a turn snaps as the call ends
 
 Mark the start of the drop, the frame where the upper muzzle approaches level and the resting pose. Compare pitch over each interval in profile. Check ear base separation against the eye and nose before interpreting a moving ear tip as a skull turn. From the front, distinguish the head shifting across the chest from a change in its tilt.

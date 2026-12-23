@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated jaw travel, corner motion and lower lip coverage when a call reads poorly.
+
 - Added a check for ear drift when a held pose was copied with part of the chain hidden.
 
 - Added checks for a body lurch during release and for a Noise modifier cutting out just beyond the playback range.

@@ -121,6 +121,17 @@ A trailing foreleg that looks too long can be a timing problem. Restore root tra
 3. **Measure two angles in profile.** Draw the forearm and pastern through the wrist. Compare their included angle and then the inclination of the pastern to the ground. A pastern can hang vertically well after the tightest fold. If the first angle matches and the second misses, check the direction of the whole limb before curling the toes further.
 4. **Check the front view.** Mark the wrist and paw relative to the animal's midline. If the wrist arcs outward as the paw turns inward, shifting the entire leg sideways loses this change of direction. Separate lateral travel from rotation and verify toe clearance on the return. A different animal or camera angle can suggest a motion to investigate. Use the original stride for timing.
 
+## Diagnose an elbow pop at touchdown
+
+A convincing wrist response can expose a sudden change of bend farther up the same leg. Step from the last airborne pose through first contact and the next two loaded poses. Include the end of the previous cycle if contact falls on the loop seam.
+
+1. Locate points that follow the actual elbow and wrist. For auxiliary bones, verify which head or tail stays on the joint as the limb folds. Calculate both motion paths over the same interval. Compare the changes in dot spacing within each trace at the same instant. The two joints cover different distances.
+2. If the paw snaps flat while airborne, inspect the final tilted pose and the next key that returns it to neutral. On a copy, test easing the turn toward the established landing. Preserve the plant and evaluate the complete rotation, including every quaternion component. Check the innermost toe from the front and the lowest claw in profile.
+3. If the wrist moves smoothly but the elbow jumps near full reach, inspect the distance between shoulder and foot target. A small change near extension can consume the remaining bend. While airborne, test a slightly shorter reach. Once the pad is planted, keep it fixed and test a small shoulder adjustment that leaves room for the elbow to flex. Use the rig's actual axes and check the chest silhouette.
+4. Refresh both paths. Carry the corrected local contact pose through the loop and watch the first loaded interval again with travel enabled. Reject any fix that moves the supporting pad, shifts the hitch by one frame or produces a shoulder surge. Confirm at playback speed with controls hidden.
+
+A straight line in one camera view gives no reliable joint limit. Compare the projected bend from a second view before changing a rig constraint.
+
 ## Choose the view for each walk pass
 
 Keep one phase marker visible across the reference, viewport and curve editor. Use a known contact as the marker when comparing different frame rates. A tutorial montage may change reference clips, magnification or time offsets between cuts. Take measurements only inside a continuous shot.

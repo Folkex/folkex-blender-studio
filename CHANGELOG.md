@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an elbow and wrist check for forepaw touchdown, including the first loaded pose and the recovery from a tilted swing.
+
 - Added a forepaw release check using wrist motion, changing support, pastern angles and a second view.
 
 - Added checks for shoulder blade travel, chest tilt, lateral transfer after stance changes and residual back bend.

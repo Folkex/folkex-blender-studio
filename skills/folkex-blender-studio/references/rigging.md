@@ -371,6 +371,21 @@ For a face built from short deform chains, audit one mouth corner from three ang
 
 Hold the lead still and inspect the surface. A raised lip can leave a compressed strip just above the rim. Inspect that strip's own control and follow its nearest moving landmark. A cheek dragged too far behind the corner needs less follow, while a gap beside a closing lid can need more. Retest in both directions and on release. Check anatomical side by bone name. Unexpected movement across the midline needs its own diagnosis. Manual lid contact establishes only that pose, leaving automated blink timing and clearance during gaze changes unverified.
 
+## Make small facial controls readable together
+
+Draw the whole working set at the intended framing. A curl ring can appear too large on an isolated tongue and disappear among its point controls. Check one tip, one inner row and the base. Restore the outer face to see which outlines compete with the jaw and gaze controls.
+
+1. Toggle Shapes off, select by the underlying bones and check the active name and side. Restore Shapes. To reuse an outline, select a configured source bone last and use Copy to Selected on Custom Object. Verify a recipient. The source object name can differ from its mesh data name.
+2. For an edge-on ring, inspect the plane from the side and above. If a whole family needs a quarter turn, check mesh sharing and rotate the intended source vertices. Check the source object's rotation if the edit axes appear tilted. A one-control correction can use the shape rotation field.
+3. If only a subset competes with those rings, try reducing its custom shape scale on all three axes and copy that field only. Inspect length scaling and any driven channels first. Confirm that other users of the source retain their size. Recheck the pose and rest pivots. A jaw helper can fall out of alignment if only its partner is turned in armature Edit Mode.
+
+## Find a missing stretch bone after symmetry
+
+A facial edit that includes the limbs in its selection needs a whole-body check. On a working copy, compare the feet and small interior chains in pose before and after reflection. If a paw separates, trace its first displaced link and target in Pose Mode. Compare with the source side in Edit Mode before changing weights or driver values.
+
+- Go back to the pre-reflection state. Expose the required bone collections or legacy layers and separately reveal individually hidden bones in Edit Mode. Check selection again after revealing. Verify the stretch members, interior mouth points and far limbs by name. A front box selection can miss a short link or pick up a center joint.
+- Confirm the local mirror plane, direction, protected asymmetry and destination names. Check X Mirror before any unilateral edit. Repeat Symmetrize only on the intended source set. Inspect the resulting targets and test head, jaw and feet independently. An aligned standing pose leaves the limb under load untested.
+
 ## Diagnose a mirrored face before tuning the mouth
 
 A neutral eye can collapse after Symmetrize even if the corresponding left and right skin bones both exist. In front view, look for a line crossing the bridge toward the opposite eye. Switch from Wire to Octahedral to identify its head and tail. If the head stays on the intended side, inspect the Stretch To target first. On a disposable copy, compare with that row muted briefly and restore it before accepting any result.

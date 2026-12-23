@@ -485,6 +485,18 @@ In the legacy Bone Groups panel, read custom swatches in the order unselected, s
 - If the root is absent, check the visible layers or collections as well as individual hiding. Then translate and rotate it. Track the body center, all foot targets and the actual pole controls. A pole left in place can change the bend even when the feet travel. Test the body center separately with planted feet. Check shoulder and pelvis response to front and rear spine motion.
 - Raise a middle spine control and inspect the underside. If the back arches above a stationary belly, trace the ventral deform. Where an independent correction is needed, a nondeforming control under the middle spine can drive that deform through Copy Transforms. Check duplicate parents, inherited Deform flags, existing weights and constraint order. A borrowed custom drawing only identifies the handle. Retest the same lift, the independent correction and the reset.
 
+### Check a rig moved from Blender 3.6 to 4.1
+
+Record the legacy layer membership and display colors of a body control, a left limb control and a deform bone before opening a working copy in 4.1. Compare those same bones after migration.
+
+- **Organize the collection tree.** Expect rows from both layers and former bone groups. A left leg handle may belong to both a leg collection and a side collection. Name rows by purpose after checking their contents. Drag a row over the center of a parent name for **Into**. The upper and lower edges reorder rows. Verify the indentation under the parent. This is display organization and leaves skeletal parenting alone.
+- **Trace a missing or persistent control.** Right-click a row and use **Un-solo All** to clear every active star. Check the eyes on the branch and its parents. Select one bone and read the dots beside all its collections. A second visible membership can keep a control on screen when the first eye closes. In the demonstrated default keymap, **M** moves the selection to a destination. **Shift M** toggles individual memberships. Plus offers to add and minus offers to remove. Record the original memberships before changing either.
+- **Check color inheritance.** In Bone Properties under Viewport Display, compare Bone Color and Pose Bone Color. A pose override can change a yellow Edit Mode bone into a purple Pose Mode handle. Set the pose field to Default Colors to inherit the base palette when that is the intended result. Deselect and reselect in both modes to check the actual swatches.
+
+Before painting, expose the deform bones and confirm the active vertex group in the mesh header. In the demonstrated 4.1 Weight Paint keymap, **Alt-left-click** picks the bone. A legacy **Ctrl-left-click** can paint into the previous group. If the header stays on the belly and a red patch appears on the back, undo the stroke, confirm the old map is restored and check the active keymap. Select the named vertex group directly if needed.
+
+With Draw active, **Shift** temporarily smooths and **Ctrl** inverts the target. At a target of zero the inverted stroke can add influence. At one it can remove influence. Verify the target, strength and falloff, then compare numeric weights at the boundary before accepting the change.
+
 ### Diagnose opposite sides with different inputs
 
 Hold the left switch at zero and the right at one, then exchange them. Identical values can conceal a link to the other side. Record the actual property path, raw input, evaluated output, visible shape and resulting pose for each limb. When Shapes hides a zero-scale handle, expose the underlying bone before deciding it is missing.

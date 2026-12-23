@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Blender 3.6 to 4.1 rig migration check for nested bone collections, pose color overrides and accidental strokes during weight inspection.
+
 - Added a controller handoff checklist with palette states, selection filters, head panel orientation, root and abdomen tests, lip targeting and independent switch, stretch and tracking checks.
 
 - Added a snarl diagnostic covering muzzle compression, ridge spacing, profile checks and an isolated bridge control sweep.

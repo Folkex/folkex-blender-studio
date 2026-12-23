@@ -219,6 +219,13 @@ Accept the taper only when the profile reads as one point and the end view still
 - Isolate one foreleg by its roots, excluding the neighboring chest fringe. In a profile with a pointed elbow gathering, draw upper guides down and lower ones up. Set the sag in the longer rear hair with intermediate controls. Check that the front still parts and that the inner coat falls without filling the gap between legs.
 - If the chest shows a broad central hollow, inspect the mask under the jaw. A preview of the forelegs can cut off the upper fan. Include the throat and chest together, then compare the outward throat sweep with the converging inner chest rows. Bring the inner rows toward each other in small passes and let the outer banks fall. Stop when the hollow matches the reference and the elbow turns still read.
 
+### Recover a pale patch in front of an ear
+
+1. **Locate the patch.** On a working copy, inspect the approved color image on the emitter. Mark the patch on the surface and use a line that remains legible over high weights. Hide the dark overlay. If the patch is already absent, verify the image, UVs and base coat first.
+2. **Follow the tips backward.** Show the overlay alone in a contrasting display color. Trace the hairs crossing the mark to their roots in profile. If the sweep agrees with the reference, ease the overlay's density weights at those roots. A mask that ends exactly on the line can still bury the patch. If only a few paths turn the wrong way, correct their bend before reducing coverage.
+3. **Check two landmarks separately.** When the dark mix falls short at the inner ear margins but hides the warm coat in the middle, extend the footprint sideways and weaken its center. Soften the internal weight transition. Check that the brow markings remain distinct. Judge the mixture with both layers restored at the original child counts. The display color shows reach only.
+4. **Verify the outline.** If the face still reads as round, compare the cheek recess and neck depth from the front and below. Inspect the underlying neck coat, outer ruff and small lock guides in turn. A trim to one can leave the old outline in the other two. Check the upper slope in profile before shortening the sides again.
+
 ### Read the head and chest from the front
 
 - **Cheeks.** Compare the height of the widest point in two similar views using the eyes and nose as landmarks. Adjust width and lift separately. If the face grows too wide, trim both sides without moving the corner up or down. Look from below for a step behind the cheek. If the cheek matches, grow only the short neighboring bank to bridge the step.

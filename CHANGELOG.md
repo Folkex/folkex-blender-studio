@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a test for dark tips obscuring a pale ear marking and distinguish crown coverage from local density. Recheck the outer ruff and small locks after a neck trim.
+
 - Separate nose pigment, hair growth and guide reach. Trace faint whisker spots through the painted image, particle influences, copied guides and viewport versus render amounts.
 
 - Add checks for a foreleg with repeated arcs, a chest hollow, a crest obscured by two overlays and a cheek sharing clump weights with the body.

@@ -144,6 +144,17 @@ In elevation, level the bottom on the actual height axis. Widen just the paired 
 
 Refit the separate base to the wider ends, then inspect its depth from the side. Place the center glazing bar between the sill and inner crown. A side bar meets the curve lower. Inspect both of its upper corners against the inner rim before copying it across. Toggle **Viewport Overlays → Wireframe** to compare edges against the shaded result. A custom shortcut for this overlay may differ across workstations.
 
+## Derive a fitted panel from the inside of a frame
+
+A window may need a sheet of glass behind a grille, while an upstairs arch needs a plank insert. Both can start from the opening's actual inner contour. Check for an existing inset face first. A second sheet in the same plane can flicker.
+
+1. On a copy, isolate the frame and inspect the return in section. Where there is a continuous quad band, a loop cut can mark the pane depth. Check that the path crosses the sill and both corners. A midpoint cut through unequal depths may produce a warped loop.
+2. Preserve the frame. Duplicate only the selected contour in place, cancel the move and separate the duplicate with **P → Selection**. Confirm that the new object contains one closed, planar boundary with no internal edges. Select it in Edit Mode and use **F**. Inspect face direction, rim clearance and the original frame after restoring visibility. A single face supplies no physical thickness or opening through the wall behind it.
+3. For a picture across an arch, check image aspect and orient the UV island with the sill horizontal. Match the crown and both feet. Adjust width and height independently only when the design permits distortion. Check a vertical motif behind the middle glazing bars and the bottom band at both ends. On a round insert, center the motif and check the border at four points for white corners or clipping.
+4. Inspect the pane without the selection tint. A white Principled material at Metallic 1 with low roughness can mirror a bright preview environment. To verify transmission on a diagnostic copy, follow the active shader and check a distinct object behind the opening from two angles. Exclude an opaque wall behind the pane. Trace any ray-dependent mixes before attributing a change in reflection to transparency.
+
+When a linked pane stays white, hide the other objects and inspect both panes from an angle. A nearly edge-on recipient can be easy to miss. Make the known source active last, check **Link Materials**, then inspect the recipient's actual slot and face assignment. A user count alone cannot identify which surfaces changed.
+
 ## Fit and bevel narrow glazing bars
 
 Use the inner edge of the reveal as the limit for visible glass. In a semicircle of radius R centered at the origin, the available height above the spring line at horizontal position x is √(R² − x²). For a bar centered at x = 30 cm with a width of 4 cm under a 50 cm radius, the two corners meet the arc at about 41.42 cm and 38.42 cm. A flat end at the center height of 40 cm would cut through one side and leave the other short. Check the actual mesh edges in elevation. Fit the top to the outline or tuck both corners into a recess with measured depth. Mirror the slope as well as the position on the opposite side.

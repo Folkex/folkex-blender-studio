@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a contour extraction workflow for arched panels, image registration checks and a test for reflected scenery versus transmitted detail.
+
 - Added a diagnostic for dark timber marks covering sky direction, relative bounds, separate viewport and render visibility, and refresh timing.
 
 - Added a map import audit, a plank joint diagnostic and a displacement range check independent of UV frequency.

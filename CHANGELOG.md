@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for tile overlap, panel bend and inconsistent bevels on opposing roof slopes.
+
 - Added a pitched roof workflow separating plank gaps, bend, orientation, grain checks and tile assignment.
 
 - Added separate checks for mesh-island color, UV repetition, bevel-normal edge response and the placement of opaque stylized water.

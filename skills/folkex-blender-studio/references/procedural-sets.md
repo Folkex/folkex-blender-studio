@@ -108,6 +108,12 @@ Read the actual units in the panel. A 3 mm bevel on a 56 mm slab leaves most of 
 4. Verify grain along each board after resizing. A different seed can make one preview look right while changing the shape too. Record accepted seeds and check the evaluated UVs again after any regeneration.
 5. On a symmetric footprint, a half turn about the vertical axis can place a duplicate on the opposite slope after translation. Confirm ridge contact and overhang on both ends. Keep the covering editable separately. Verify its material in the generator input and fit the rows to the curved support before judging the silhouette.
 
+## Fit overlapping courses to bowed boards
+
+Look along the eave and then along the ridge. Set coverage and pitch on one slope before adjusting the curl of each exposed tip. If both ends sit well but the middle floats, inspect the panel bend against the boards. If just the corners lift, isolate the tile profile and random tilt. Check for daylight between courses at the extremes of the variation. Give the opposite slope its own seed and repeat both views.
+
+Keep the live source. On a converted copy with closed tiles, inspect exterior face orientation on **both** slopes before diagnosing a pinched bevel. Correct reversed islands and retry one narrow segment in solid view. Compare object scales when equal offsets give unequal rims. Copying the modifier stack from the active panel can overwrite the target stack, so check for other modifiers first. Inspect the uncovered strip at the peak separately before sizing the ridge pieces.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

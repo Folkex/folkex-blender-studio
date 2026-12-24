@@ -618,6 +618,14 @@ Check the foreground plane's object scale before setting displacement strength. 
 
 Paint the banks in a top view with the distant camera frame open alongside. Keep a continuous low-weight lane leading to the destination. Check from the near frame too. Validate that actual grass tips leave a visible path even when the weight map has a clear blue gap.
 
+## Read the lane masks and the moving layers separately
+
+Trace both edges of the grass gap with temporary annotations before switching groups. Paint a separate positive mask for stones between the guides, remove the annotations and check the literal vertex group names. A recorded scene used `grass` and `raod`. A spelling correction in only one field would break that reference. Separate masks allow a bare margin without forcing grass and stones to fill every point.
+
+Bind the banks at the grass group level. Inspect each child for wind settings. A grass pattern, poppies and paperwhites may each have a different turbulence speed. Check motion near the lens with the camera paused, then with camera movement restored. Keep the stone layer independent and inspect its distribution at grazing incidence. A clear overhead stripe can still read as continuous rubble near the lens.
+
+When flowers dwarf the camera, compare the emitter scale with the dimensions of the source plants. Applying a transform can change both apparent size and workload. Keep a copy of the shaped plane, limit the evaluation area and inspect the distribution again before increasing density.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

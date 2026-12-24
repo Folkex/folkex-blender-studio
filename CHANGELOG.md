@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check independent lane masks, per-layer wind and foreground scale before increasing scatter density.
+
 - Check camera travel, shake speed, combined planting density and the foreground path.
 
 - Trace Geo-Scatter placement from painted ledge to group mask and child distribution.

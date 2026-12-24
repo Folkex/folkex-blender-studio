@@ -518,6 +518,14 @@ When moving a component from another open scene, read the destination object nam
 
 For a bowl beneath an uneven cliff, check three views. The approach tests how much ribbing shows, the tangent view reveals a sloping or floating lip, and a view from below reveals an uncovered back. If linked selection takes nearly the whole rock after remeshing, stop trying to translate an original block. Move the broad contact with Elastic Grab and repair small surface breaks with a narrower clay brush. Keep an eye on the inactive part in a second view. After switching modes, verify Dynamic Topology again and compare the displaced result. A distant shot can tolerate a visible join that would need another pass on a close orbit.
 
+## Bring distant kit pieces into a shot without losing their relationships
+
+Place the 3D cursor on the intended landing and verify its position. Selection to Cursor moves a single part there even if the world origin is far below the island. For a group whose offsets matter, inspect the selection and use the keep-offset option. Check the actual high and low ends after snapping. Inspect the door from the approach and the roof spacing from above. A rotation that opens the route can still put a rear wall toward the light. Revisit that judgment once lighting is available.
+
+Choose a canopy by the space it leaves above the roofs. Its roots may be a completely separate object. Seat the broad end against the shell and leave the fine tips free. For a repeated clump, a linked duplicate can share mesh edits while retaining its own position and angle. Verify two object names and a common mesh identifier. Edit the shared geometry only if all users should change.
+
+Read object type before interpreting selection statistics. A visible arcade can have zero directly selected triangles when its geometry is supplied by an instance. Record the source collection, compare evaluated totals with and without that unit, and inspect the final export separately. In a single layout five selected buildings contributed more than five million triangles before adding a canopy. Reuse can save source data while still increasing visible detail and drawing cost.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

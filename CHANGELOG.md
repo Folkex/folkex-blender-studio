@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check cursor snapping, linked root meshes and misleading zero counts when dressing an island with library parts.
+
 - Fit a library shell beneath a fused rock, verify the pasted component and diagnose exposed seams from three directions.
 
 - Compare voxel trials by evaluated triangle count and separate surface displacement from structural sculpt corrections.

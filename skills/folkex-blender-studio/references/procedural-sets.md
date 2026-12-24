@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Inventory the tools behind a demonstration
+
+Read the resource board in two directions. From a sample object, follow its modifier to the assigned node group, the active output and any nested groups. From a visible feature in the target, find its source object, material and controls. Record its status as supplied, built later or unverified. Keep examples from other workshops separate.
+
+Count distinct entry points, modifier uses, helper groups and shader examples separately. A single wall generator may run on many objects and depend on several internal groups. An apparent surplus in the file can coexist with a missing tool. Check the group type and the actual modifier assignment before counting a match. For a shader swatch, check which faces actually use it and which image or attribute inputs must travel with it.
+
+For a meadow, compare the viewport and render density pairs for grass and stems independently. If grass triples but stems only double, the relative mix changes even when both layers become denser. First verify which branches consume those values. Masks, surface area, spacing and later deletions can change the actual counts. Use a visible stair edge or a path opening as a repeatable coverage check.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

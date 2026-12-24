@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a foreleg clearance check that separates shoulder height, elbow travel and paw folding when two steps use different reaches.
+
 - Added a worked check for how much toe spread and pad compression are already visible during loading when their controls move in opposite directions.
 
 - Added a frame-by-frame check for distinguishing an abrupt turn of the lower hind leg from a shared change of travel during toe release.

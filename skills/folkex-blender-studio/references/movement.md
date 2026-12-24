@@ -240,6 +240,14 @@ Check the same paw at its next contact. If release matches but landing drifts, a
 
 Use the frontal movie to trace the forearm and the shorter line from wrist toward paw. Resolve forefoot tilt and lateral clearance there, then return to profile to verify lift height and the last gap before landing. Treat apparent angles from separate performances as evidence of direction. A precise 3D reconstruction would require synchronized, calibrated views.
 
+### Find where a change in forepaw clearance comes from
+
+At the same part of two swings, draw a ground line and mark the shoulder joint, elbow, wrist and lowest claw in profile. Compare their heights above the ground and the vertical drop from each point to the next. Use signed distances if a segment turns upward. Keep the scale and viewpoint fixed.
+
+Suppose the claw clears by two fewer grid divisions in the second swing. If the shoulder also drops two divisions and the other drops along the chain match, check chest height and blade travel before changing the wrist fold. If the shoulder and elbow agree, check the drop from elbow to wrist and from wrist to claw separately. A change in toe angle alone can cost the last part of the clearance.
+
+Trace the upper arm only where both ends are visible. Its angle alone cannot give paw height. Mark a range where the coat obscures the shoulder and use the rig joint on the model. For a shorter step into a stop, preserve the intended footprint and verify clearance from the front as the paws pass. Repeat the measurement after refining the chest.
+
 ### Check the last step into a stop
 
 When the final footprint sits closer to the body than in the footage, keep a ground mark for the intended plant. Check whether the model can reach it with some elbow bend. Use the footage to assess the order of events. A longer reach copied from another stop can force the paw to slide back into position.

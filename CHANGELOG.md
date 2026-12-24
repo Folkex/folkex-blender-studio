@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a curved timber UV workflow with separate edge checks, pivot recovery, grain scale and tile limits.
+
 - Separated library lookup, shared material slots and UV direction checks for timber with similar material names.
 
 - Added a terrain and framing workflow with camera selection checks, a focal length example and a parenting test for static buildings.

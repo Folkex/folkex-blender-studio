@@ -35,6 +35,17 @@ Isolate the intended timber pieces in Object Mode with Shift+H. Look for missing
 2. On a test copy, select the intended recipients and make the source active last. Use Ctrl+L → Link Materials only where sharing the source slots is appropriate. Check one recipient and one excluded piece in Material Preview. A shared shader change affects its users. Count actual objects separately from data-block users.
 3. If a curved beam looks streaked but a straight beam looks correct with the same material, inspect their active UV maps before editing the shared Mapping node. Frame one linked mesh island at a time. Compare its long direction to the grain and check the inside and outside of the turn for scale. Several coincident cube nets can look like a single cross. Material sharing alone neither joins meshes nor repairs an unwrap.
 
+## Make grain follow an arched strip
+
+Check the grain at the crown, the two sloping shoulders and a straight length. A projection that looks convincing at one end can run across the board halfway round. Work on a copy of the active UV map and confirm which side you are editing by selecting a single face on the model. Overlapping front and back projections can look identical in the UV Editor.
+
+1. Identify a continuous run of quads. Check UV Sync Selection before using linked selection or a mesh edge ring. Preview a small UV translation and cancel. If the rest stretches after the selected region, inspect shared UV corners and attached bevels before isolating the strip. Keep the mesh intact.
+2. For a strip running roughly left to right in the UV Editor, select its two long UV edge chains. Leave the short end edges and crossbars deselected so the chains stay separate. Set the **UV pivot** to Individual Origins and use **S Y 0** in the UV Editor. Each chain should keep its own height. If they collapse together, undo and check for a connecting edge or a shared pivot. A single chain at a time also lets you check each result.
+3. Select one transverse edge and check the corresponding ring across the quads. With selection synchronized, the mesh Select Loops → Edge Rings command can supply that selection. Return the pointer to the UV Editor. Inspect the separate crossbars before **S X 0**. Look for missing ends and attached caps. Restore the previous pivot and sync state.
+4. Rotate the resulting strip a quarter turn if the source grain runs vertically. Inspect both sides of the curve for pinching. Squaring each segment can shorten the apparent path on a steep slope. Compare pattern spacing over equal lengths of the actual timber and adjust the UV intervals where needed.
+
+On repeating images, doubling the UV span along an axis halves the apparent pattern size along that axis. Moving by a whole repeat leaves a repeated knot in the same place. Offset by part of a period to vary identical boards. First check the mapping chain, extension mode and populated tiles. A move across a UDIM boundary can sample different artwork or an empty tile. Recheck direction and density after Unwrap, which can recompute these carefully placed coordinates. Even a packing operation may rotate islands unless configured to preserve orientation.
+
 ## Diagnose an unwrap before painting
 
 Verify the image in the Image Editor, its path through the shader and the UV map used by the material. Check Mesh Data on the actual object. A colored surface alone cannot identify a missing image or a missing map. Stop for any missing originals in a supplied scene.

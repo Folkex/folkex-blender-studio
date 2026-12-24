@@ -510,6 +510,14 @@ Count evaluated triangles on the same selected object with the modifier off and 
 
 Compare camera size, the underside, a thin fin and the contact beneath the cap. Restore broad planes and lost channels on the base before judging the noisy surface. Check relief with procedural displacement shown and hidden. Duplicating a modifier can leave two users of the same texture. Check the user count before editing its scale. Distinguish the scale that spaces bumps from the modifier strength that moves vertices. Check the active Dynamic Topology control and the compatibility warnings even when the narration indicates a different plan. Recheck the triangle count after sculpting. Inspect the same deep recess with and without smoothing. Geometry gaps can remain visible even when their edges look softer.
 
+## Fit a library shell to the underside of a sculpt
+
+Save the editable rock before unwrapping or importing a large kit. Keep simple building proxies in a separate collection. In the shot, rank the tallest mass, adjacent gaps and the lower outline. Orbit above to catch hidden intersections. Compare a candidate part with these proxies before judging its detail. A tall shelf asset can completely obscure the composition at its native size.
+
+When moving a component from another open scene, read the destination object name and selected count. A domed building and its ribbed base may occupy one position yet be separate objects. Inspect the imported outline without the rest of the kit. Confirm the texture directory and material links separately. A named add-on and a similarly labeled Blender library can serve different roles. A populated Outliner with an empty viewport during shader loading is inconclusive.
+
+For a bowl beneath an uneven cliff, check three views. The approach tests how much ribbing shows, the tangent view reveals a sloping or floating lip, and a view from below reveals an uncovered back. If linked selection takes nearly the whole rock after remeshing, stop trying to translate an original block. Move the broad contact with Elastic Grab and repair small surface breaks with a narrower clay brush. Keep an eye on the inactive part in a second view. After switching modes, verify Dynamic Topology again and compare the displaced result. A distant shot can tolerate a visible join that would need another pass on a close orbit.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

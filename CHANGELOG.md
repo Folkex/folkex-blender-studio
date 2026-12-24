@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Fit a library shell beneath a fused rock, verify the pasted component and diagnose exposed seams from three directions.
+
 - Compare voxel trials by evaluated triangle count and separate surface displacement from structural sculpt corrections.
 
 - Check suspended structures from the actual approach, distinguish camera and viewport ranges, and audit disconnected support forms against a level guide.

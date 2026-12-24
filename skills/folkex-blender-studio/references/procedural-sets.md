@@ -42,6 +42,14 @@ For a gable proxy, merge the endpoints of each of two opposite top edges at its 
 
 After separating a support from the roof, inspect its pivot before duplication. A remote inherited origin can swing the post away from the footing when rotated. Check the confirmed translation axis in the operator panel. A horizontal move in side view can be along world Y. Compare both rows in plan, since one projection can conceal unequal spacing.
 
+## Read a small set from both sides
+
+Use the approach to explain which side a visitor uses. Give the reverse a reason to be seen during a turn, such as a wheel aligned with a lifting shaft. A lamp and a wheel can occupy the same pixels from the front while sitting on opposite ends of a roof. Sight along the ridge, then across it. Check the bracket, headroom and room for the wheel to turn separately.
+
+Keep a level patch under the structure and let the outer terrain fall away. An inset boundary around the footprint separates those decisions. Inspect the slope in profile. Keep the first and last tread visible and compare a foot with the usable part of a tread after the ground intersects it. A full block width can be misleading when part of it lies underground. Check again after dressing the approach with grass. If a camera can pass below the set, inspect the underside too.
+
+In Solid view, hold the camera and selection still. Toggle Screen cavity and compare a convex lip with the inside of a joint. Record Ridge and Valley separately. Look for a thin bright line that disappears without moving the outline. That line cannot establish a bevel, a contact shadow or the finish under render lighting. For a regular cylinder with 32 sides the wall normals turn by 11.25 degrees between neighbors, while a flat cap meets a straight wall at 90 degrees. Angle smoothing between those values can soften the wall and keep the cap distinct. Verify the option is enabled before reading its threshold.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

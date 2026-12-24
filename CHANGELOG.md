@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for ground slope, usable tread depth, reverse views and the separate effects of cavity and angle smoothing.
+
 - Added a figure-based shelter blockout, independent rim and floor checks, gable construction and support clearance diagnostics.
 
 - Documented matching end profiles, inset continuity across a fold and a shading check for square supports.

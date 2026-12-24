@@ -479,6 +479,14 @@ Mark the toe against the floor. On a working copy, preserve contact and keep the
 
 Trace a point near the paw and one at the hock over the same frames. Fix the roll and lift at the paw, then check the joint above again. Adjusting a reverse toe pivot can alter both arcs. Watch the toe against its mark through the loaded frames and replay the entire body at the original speed.
 
+### Locate a corner in the hind leg path
+
+Display the hock and a point near the base of the digits over the same short span. Verify where the chosen bone heads actually lie. A control drawn over the joint can have its origin elsewhere. Mark both positions at every frame around release in a fixed side view. Follow the lowest claw separately.
+
+- Draw the line from the lower point to the hock at each frame. If both points advance by the same additional distance and their separation and angle stay steady, inspect the shared travel and its timing first.
+- If the lower point follows an even arc while the upper path makes a corner, compare how far that line turns in each interval. For example, a change from two degrees per interval to nine and back to two identifies one interval to check against the footage. A burst of rotation may be intended as the leg unloads.
+- On a copy, vary the reverse toe rotation slightly at that interval. Refresh both paths and inspect the planted tip. Reject an edit that shifts the hitch to the lower point or sends a claw through the ground. If the apparent length of the line also jumps, inspect the leg from behind for a turn out of the viewing plane before attributing it to stretch.
+
 ## Isolate a bump above a loaded shoulder
 
 With the camera fixed in profile, follow three nearby points along the surface above the shoulder blade. At contact, maximum load and recovery, draw a line through the outer two and compare the middle point's distance above it. A smooth distance through a large rise suggests the whole area is moving together. A sudden change on only one side calls for a closer look at the local deformation. Check from above for a turn that could change which vertices form the outline.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a two-plane gable trim workflow with active-quad UV checks, ridge clearance diagnostics and exposed end inspection.
+
 - Add checks for mirrored grain, UV rotation at mitered feet and the distinction between shaded wear and bevel geometry.
 
 - Add a lattice test for roof assemblies and checks for changed bevels, lost modifiers and exposed decking.

@@ -129,6 +129,16 @@ Fit a lattice around the covering in Object Mode. Give it an odd number of contr
 
 Move the middle cage points temporarily in Edit Mode. A stationary slope indicates incomplete coverage or a missing assignment. Patches of exposed decking reveal different motion between covering and support. Cancel the test, resolve the mismatch and inspect the smaller intended bow in profile, from above and under both eaves. Keep a live copy before applying the deformation.
 
+## Trace gable trim from one side
+
+Place the trim origin on the intersection of the two intended mirror planes. For a roof centered locally across X and along Y, the origin can be elevated. Check local axes and any Mirror Object first. Move the sheet out to one gable **in Edit Mode**. Moving the whole object can carry the planes with it. Shape one slope in end view with a few cross cuts, then look along the eaves to catch segments that pierce the decking between cuts.
+
+- Check the signed thickness and offset of Solidify at the ridge and the overhang. Inspect the inner return too. Preview both mirror axes before adding a narrow bevel. At the ridge check for a gap or coincident end walls. The two gables should remain separate.
+- If one gable needs extra clearance, preserve a live source, apply the necessary stack in order on a working copy and adjust just that end. Keep the finish bevel live if possible. Compare the numerical width against the actual board thickness after applying scale. A tenfold slip can consume the entire edge.
+- For a curved strip, square one representative central UV quad. In face mode make it active, extend selection over the connected strip and verify the active face is still highlighted. Try **Follow Active Quads** with **Length Average**. If the guide changes, reselect it last. Inspect spacing and direction on the mesh before changing overall density. See [arched strip UVs](surface.md#make-grain-follow-an-arched-strip) for manual control.
+
+Sight along the cap overlaps before changing the timber below. A sliver sticking through the cap may belong to another roof piece. Identify the face and confirm the transform axis in the viewport. Adjust the beam's reach with its end face and its section with the side band, checking both ends again. Rotate only the exposed end UV if needed. A square UV outline can look unchanged after a quarter turn, so compare a visible grain line. Hide the blockout briefly and check where each gable actually meets the posts.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

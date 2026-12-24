@@ -360,6 +360,14 @@ Preview the denoised occlusion image through a linear Color Ramp before feeding 
 
 On an opaque pixel with a grayscale mask m and blend factor f, the result is `C * (1 - f + f * m)`. The ramp picks the range of contacts. The factor scales their effect. Check zero against the original, then one for problems, then judge the intended strength at output size. Let the Viewer recompute between checks. Increased seam contrast can look sharper even though the filter never detects edges. If the world turns black too, inspect the pass outside the silhouette and check alpha separately before choosing a background.
 
+## Keep luminous detail and background coverage independent
+
+1. Inspect Emit before filtering. A lamp and a pool may share the pass. Use Fog Glow for a diffuse halo. Raise the threshold until the weaker source drops out, then decide which sources should contribute. To target a particular object when brightness overlaps, isolate its contribution explicitly. A brightness threshold cannot identify an object.
+2. Compare a single filter with a second in series. The latter processes an already spread image. Watch the lamp bars, water highlights and adjacent leaves. Check whether the node includes the original emission. Adding this back to Combined can double the core. Preview effect alone where available and compare Add at zero, full and the intended factor. Black in the contribution adds zero RGB. It says nothing about alpha.
+3. Inspect the foreground alpha, then the plate in isolation. With Blender 4.0 Alpha Over, connect the plate to the upper Image and the foreground to the lower Image. If the plate vanishes, check Film transparency and refresh Render Layers. Use Alpha on Viewer cannot make a fully opaque render transparent. Inspect a gap under the roof, fine grass tips and glow beyond the silhouette over contrasting plates.
+4. Filter and transform only the plate before the merge. A temporary half-scale check reveals its boundary. At final scale check all four corners and the gradient center at delivery resolution. For aligned, centered, equal-sized images without rotation, a scale of s above one provides (s - 1) times half the image width or height as offset allowance on each axis. Check actual bounds again after a crop or aspect change.
+5. Trace the intended result into Composite. Branching a new effect to Viewer leaves a previously connected Composite unchanged.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

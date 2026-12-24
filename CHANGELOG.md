@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a roof spill diagnostic for stretched weights, ridge topology, overlapping scale and distribution effects and temporary viewport visibility.
+
 - Distinguished distribution masks from scale masks, added a shared-weight overlap check and separated sky direction, shadow softness and atmospheric color in planted shots.
 
 - Added GScatter 0.12.0 reference checks for emitter changes during selection, mask loss after undo and camera-based planting without blocking the approach.

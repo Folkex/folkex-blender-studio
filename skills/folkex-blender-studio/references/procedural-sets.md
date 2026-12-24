@@ -82,6 +82,14 @@ Use the upper cap on a working cylinder to define the outer limit. Inspect the o
 
 For a radial Array, check the count independently from the offset. Zero relative translation with no other offset can leave all the copies in the same place. Inspect the source origin and the transform of the offset object before interpreting the result. Recheck the first and last slab against the post feet.
 
+## Diagnose a drifting arc
+
+For an upright Array driven by an Empty, compare the first, second and last pieces in side view. A regular climb with each step points to translation along the rotation axis. Check that the origin of the source and the center of the Empty coincide in all three dimensions. To preserve the mesh radius, snap the cursor to the correctly placed controller and set the source origin there. Moving the source geometry to the cursor would collapse the intended offset from the axis. Check scale on both objects if successive pieces grow or shrink.
+
+If the pieces stay level but swing off center, inspect all Relative and Constant Offset components. A nonzero relative factor can move the copies again when the source width changes. For pure rotation, isolate Object Offset and recheck the arc in plan. With five pieces the last center is four angular steps from the first. An error of one degree per step misses the last center by four degrees. Check the angle between centers separately from the gap between edges.
+
+When the spacing is right but the lip looks faceted, split the source top down its middle and adjust the inner and outer midpoints in the slab plane. Leave the end seams fixed. Add thickness below the Array, then check the direction against the surface normals and inspect the underside at wall height. A guide ring left in view can conceal gaps between slabs.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a side-view diagnosis for climbing radial arrays, an end-angle check for open arcs and a way to adjust slab curvature without shifting joints.
+
 - Added rim layout checks for post feet, hidden blockouts, multi-face sectors and overlapping array copies.
 
 - Added mirror plane checks for posts, local axis checks for turned masonry and verification of the editable source after conversion.

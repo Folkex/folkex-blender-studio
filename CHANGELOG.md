@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a side-view test for pelvic pitch reversing while the hips still descend during a transfer of support.
+
 - Added a check for overlapping forelegs at the stop, tracing a stance adjustment back to the correct landing and keeping the last free step intact.
 
 - Added a recovery check for a pose keyed late, including how to detect and correct a swing that crept into a support interval.

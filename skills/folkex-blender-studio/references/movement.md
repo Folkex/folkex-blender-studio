@@ -727,6 +727,12 @@ Compare the first outgoing travel tangent with the next few frames of travel. A 
 
 For lateral balance, isolate the location channel that moves the hips across the path. In an unnormalized graph set the 2D cursor's vertical value to the verified neutral value of that channel. This gives a horizontal guide even when the displayed channel is X. Compare the excursions on either side during straight travel and inspect from behind. A turn, a displaced parent or a change of support can justify asymmetry. Keep the landing and weight transfer times independent of this visual guide.
 
+### Check pelvic pitch independently of height
+
+From the side, mark two points fixed to the pelvis, one near the tail root and one farther forward. Compare the inclination of the line through them with the height of its midpoint. Step from the widest hind stance through release of the trailing toe. In some walks the pelvis starts rotating back up while the midpoint is still descending. Locking the pitch reversal to the lowest point can hide this overlap.
+
+If the rear looks rigid, compare the angle at contact, just before release and just after. Check the existing rotation keys with the height curve unchanged. Then verify the midpoint again because the control pivot can move it. Check the next step separately, especially if the animal is coming to a stop. A swinging tail, loose fur or a turn away from the camera makes the projected slope uncertain.
+
 ### Separate hip range from bias on the last step
 
 At the widest hind stance, identify the leading paw in profile, check the direction of the pelvis from above and compare the heights of the hips from behind. The pelvis can turn towards the reaching side while the opposite hip stays higher. If it looks as if the body changes support too soon, check the relative timing of yaw, roll and lateral transfer before reducing all three.

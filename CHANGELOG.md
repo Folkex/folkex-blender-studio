@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document wrapped stave walls, seam and taper checks, and the intersected floor fit with an editable source.
+
 - Explain curved crank mounts, grip sizing from the base loop and how to check texture distortion with live subdivision.
 
 - Add shaft alignment, alternating spoke layout, boundary recovery and checks for hidden subdivision artifacts at the hub.

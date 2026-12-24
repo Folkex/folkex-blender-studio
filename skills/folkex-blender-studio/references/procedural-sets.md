@@ -291,6 +291,15 @@ Inset the outward face and adjust opposing sides together until the footprint is
 - If metal marks stretch into the shoulder, compare the cage, the subdivided surface and a UV checker at the same angle. Orbit to separate moving highlights from fixed texture distortion. Test one support loop with Correct UVs enabled, varying its distance from the base. A close loop tightens the transition and may produce an unwanted hard line. Inspect the change in the checker as well as the contour. Revisit the UVs if stretching remains. Keep an editable source before any final mesh conversion.
 - Check the crank sweep against the post, roof and stone lip. A plausible silhouette alone cannot establish hand clearance or a working mechanism.
 
+## Wrap a panel into a tapered stave vessel
+
+Start with separate upright boards and enough subdivisions along their height for a smooth taper. Check the transform pivot before standing the panel up. A remote 3D cursor can swing the entire row out of alignment. Keep an editable master with its dependencies and make working copies for the following operations.
+
+1. Generate the row, bend it with **Curve**, then shape the whole ring with **Lattice**. Match the curve and panel origins. Use the axis along the row (X in the example). To keep the modifier target, replace the open spline with a closed circle inside the same curve object. Inspect the first and last boards from above. For a fixed board pitch and count, increasing the guide radius opens the seam and decreasing it can overlap the ends. Check the other joints separately.
+2. Enclose the wall in a cage. A 3 × 3 × 3 B-spline lattice gives a middle layer to adjust the belly separately from the rim and foot. Recheck the interior after narrowing the lower layer. If random length changes both ends, choose the seed and amplitude with the underside visible. A level foot may need a separate correction on the converted working mesh.
+3. For the floor, keep the board generator on a separate copy, remove the two deformations there and lay the panel flat. Reduce spacing, then introduce small thickness differences only if the surface loses its board relief. Run **Boolean → Intersect** after the generator with a closed cutter spanning the full panel thickness at the foot. Hide the operand to inspect. A rectangular surround with an empty center indicates Difference.
+4. If resizing the converted floor makes it drift, set its origin to the geometry and check the pivot. Inspect from below, inside and along the outer wall after setting its height. A lower seat in a taper can expose an edge that was hidden higher up. Verify cutter users before cleanup. Keep the live cutter with the editable source. Check connectedness and boundary edges separately if a sealed volume is required.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

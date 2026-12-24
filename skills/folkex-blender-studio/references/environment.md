@@ -50,6 +50,14 @@ In elevation, level the bottom on the actual height axis. Widen just the paired 
 
 Refit the separate base to the wider ends, then inspect its depth from the side. Place the center glazing bar between the sill and inner crown. A side bar meets the curve lower. Inspect both of its upper corners against the inner rim before copying it across. Toggle **Viewport Overlays → Wireframe** to compare edges against the shaded result. A custom shortcut for this overlay may differ across workstations.
 
+## Fit and bevel narrow glazing bars
+
+Use the inner edge of the reveal as the limit for visible glass. In a semicircle of radius R centered at the origin, the available height above the spring line at horizontal position x is √(R² − x²). For a bar centered at x = 30 cm with a width of 4 cm under a 50 cm radius, the two corners meet the arc at about 41.42 cm and 38.42 cm. A flat end at the center height of 40 cm would cut through one side and leave the other short. Check the actual mesh edges in elevation. Fit the top to the outline or tuck both corners into a recess with measured depth. Mirror the slope as well as the position on the opposite side.
+
+Inspect the three bars from a low oblique angle. Look for a consistent projection from the pane, a clear step back from the outer trim and contact with the sill. If one corner snaps out of plane while adjusting height, constrain the axis and check the snap target before continuing.
+
+Size the bevel separately for the arch, sill and bars. Check object scale first. Two equal offsets b encroaching on a flat strip of width w from opposite square corners leave w − 2b of flat face. Reserve a visible strip and check the shortest return, especially at the sloped top. If a single member limits the bevel unexpectedly, isolate its mesh island. Joining objects leaves their topology intact. Look for a second face, loose edges and collapsed returns before increasing the width. Inspect the result with wire edges both visible and hidden.
+
 ## Recess steps between porch posts
 
 1. Mark the stair width with two loop cuts across a simple closed porch slab. Constrain the spacing adjustment to the width axis. The front edge must stay straight under the posts.

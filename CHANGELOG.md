@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-corner fit check for arched glazing bars and a clearance test for bevels on thin trim.
+
 - Documented stepped dormer trim, paired flare adjustments and glazing clearance checks independent of personal shortcut assignments.
 
 - Added dormer seating checks and a three-rise porch stair construction with independent width, depth and landing checks.

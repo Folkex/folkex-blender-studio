@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a recovery check for a pose keyed late, including how to detect and correct a swing that crept into a support interval.
+
 - Added a check for reversed side cues and hidden contacts when a mirrored close view overlaps the final step.
 
 - Added a four-way playback check for a heavy footfall after editing both the airborne approach and the loaded joint.

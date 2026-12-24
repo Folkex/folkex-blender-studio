@@ -675,6 +675,14 @@ Mark the shot boundaries, contacts and releases, extremes of individual parts an
 
 Timeline markers are timing notes. At each one, pose the largest controlling mass first, then the load-bearing targets and the limbs in flight. Verify the keyed channels for the intended controls. If a later adjustment reaches back through a support interval, look for a missing boundary key on that control. Keep the root strategy consistent until any required export conversion can be checked against world contacts.
 
+### A late key can preserve the wrong pose
+
+Suppose a paw is flat at the first marker, is meant to start rolling at the second and is in flight at the third. Only the ankle rotation got a key at the second marker. After you pose the swing, the foot target may already be rising at the intended start of the roll. Inserting the whole pose there now can record that unwanted lift.
+
+1. Before advancing, record which pad or toe still carries weight and where it meets the floor. Save a view or a world position for that point. Check the target, roll and parent channels separately at the marker.
+2. If you discover the gap later, compare the current result at the marker with that record. On an action copy, restore the confirmed contact first. Copy only channels that really stayed fixed in the same control space. If the pivot changed, recover the toe position with the new roll applied. Keep the swing pose intact.
+3. Key the corrected controls. Step through both adjacent intervals and check the last stationary toe and the first clear frame. A new key can change the approach as well as the lift. When the original contact is uncertain, document the reconstruction and the range of plausible release times.
+
 ### When the trailing leg is too upright
 
 Check the gap between the two pads in profile, then the slope from each pad towards its shoulder or hip. If the feet are too close, revisit where the incoming foot lands. If the gap looks right but both limbs lean the wrong way, look at the mass between them. When only one limb disagrees, also check shoulder or hip orientation. Compare at a similar camera angle before inferring a distance.

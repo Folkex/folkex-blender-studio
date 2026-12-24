@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving-shadow diagnostic covering mask sockets, timing, camera visibility and light on the ground.
+
 - Check independent lane masks, per-layer wind and foreground scale before increasing scatter density.
 
 - Check camera travel, shake speed, combined planting density and the foreground path.

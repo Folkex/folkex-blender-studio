@@ -626,6 +626,17 @@ Bind the banks at the grass group level. Inspect each child for wind settings. A
 
 When flowers dwarf the camera, compare the emitter scale with the dimensions of the source plants. Applying a transform can change both apparent size and workload. Keep a copy of the shaped plane, limit the evaluation area and inspect the distribution again before increasing density.
 
+## Test a moving cloud shadow on the ground
+
+For a sunlit path, place a separate plane between the sun and the ground. Check its projected coverage from above. A large plane centered over the path can still miss it if the sun is low. Leave enough room for the entire camera move.
+
+1. For the demonstrated opacity mask, feed **4D Noise Texture → Color** into a Color Ramp factor. Feed the ramp **Color** into Principled **Alpha** with a black base. The ramp's Alpha socket can stay at one across both stops. If a solid rectangle remains on the ground, trace these sockets before moving the sun.
+2. Tune pattern scale and stop positions with time paused. Inspect the lit gap, the shaded bank and the transition across the path. A larger noise scale makes smaller openings for fixed mapping. Compare flower size separately from density. A few large bright blooms can dominate a patch even inside the shadow.
+3. Drive **W** with the frame number divided by a positive interval. For example, at frame 183, `frame/500` yields 0.366. Increasing the denominator slows the evolution. Check playback at delivery speed. This pattern changes shape in place. For a cloud traveling in one direction, check coordinate translation separately.
+4. In Cycles, clear **Camera** under the blocker's ray visibility and retain **Shadow**. Scrub between a bright and a shaded frame. The sky should clear while the ground still changes. A selection outline can remain in the viewport. Check reflections separately if the shot includes water.
+
+This controls light on surfaces. Verify any visible cloud or aerial haze as a separate element.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

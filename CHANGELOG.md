@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added deck pitch and stair finish checks, a curved bracket width diagnostic, targeted bevel repair and projection checks for small accents.
+
 - Added a square-cell layout for diamond window grilles with inset sizing, border inspection and a check for exposed corners on copied assemblies.
 
 - Separated timber silhouette edits from chamfer wear and documented matching a soffit or round surround to existing geometry.

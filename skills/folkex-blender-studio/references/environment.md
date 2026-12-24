@@ -83,6 +83,30 @@ Inspect the three bars from a low oblique angle. Look for a consistent projectio
 
 Size the bevel separately for the arch, sill and bars. Check object scale first. Two equal offsets b encroaching on a flat strip of width w from opposite square corners leave w − 2b of flat face. Reserve a visible strip and check the shortest return, especially at the sloped top. If a single member limits the bevel unexpectedly, isolate its mesh island. Joining objects leaves their topology intact. Look for a second face, loose edges and collapsed returns before increasing the width. Inspect the result with wire edges both visible and hidden.
 
+## Fit decking and stair noses together
+
+Measure the clear width W of each deck beside the steps. For n boards of equal width and n − 1 interior gaps of size g, the board width is (W − (n − 1)g)/n. Subtract any end margins from W first. Fit one board from the wall to the intended overhang. If a snapped footprint flickers against the slab, inspect its height in section before duplicating. Check the underside, the outer posts and the threshold with the surrounding geometry visible.
+
+Snap matching upper corners on the same end of the first two boards. Constrain the move across the deck, add the intended gap and inspect both ends. Repeat a pair by translating it through twice the board pitch, including the gap between pairs. Check the final board at the stair opening. A slight chamfer creates a joint highlight. It does not guarantee a physical gap.
+
+For a continuous tread cap, raise the horizontal top and push just the new front strip outward. Check the rise between finished tops, including the landing and ground. Equal caps preserve the rise between two capped steps but increase the first rise above unchanged ground. Confirm the door clears the finished landing and compare the shadow lines under the noses from a low view.
+
+## Diagnose a pinched bevel on a curved bracket
+
+Round one depth edge of a disposable box to define a quarter bend. Extract just one open side chain, including the straight ends. Extrude in profile to form a strip, then extrude the strip through its depth. Square both bearing ends against the wall and balcony. Check from the side as well as along the wall. This is a visual fit check for a scene prop.
+
+**Check width through the bend.** Translating the whole arc diagonally can make the middle wider than either end. The local perpendicular separation is the absolute dot product of the translation with the unit normal to the segment. A shift of 2 cm on each axis gives 2 cm on the straight runs but about 2.83 cm where the normal follows that diagonal. For a circular bend of radius R and constant inward width w, use a concentric arc of radius R − w with 0 < w < R. Extend the straight portions tangentially.
+
+**Check a single bad tip before rebuilding.** Inspect both depth layers in wireframe. A canceled move after extrusion can leave a zero-length edge. On a working copy, move one suspect vertex briefly and undo. Inspect for another point at the same location, sliver faces and internal walls. Merge one verified pair at the center if both may move. For a larger selection, limit Merge by Distance to the affected end and use a threshold smaller than the shortest intended spacing. Check the removed count, normals, boundary edges and the bevel at its original width.
+
+If a rebuild is necessary, duplicate a closed planar section halfway through the depth, separate it, inspect the boundary, fill once and extrude. A section can inherit duplicate points from the original. If the defect returns at exactly the same tip, inspect the profile before changing the bevel again. Check both contacts and the neighboring window before copying the bracket.
+
+## Read small accents in section
+
+For a projecting chimney cap, cut a shallow band just below the top, select the side faces of that band and extrude along normals. Keep the top out of the selection. Check the corners and underside before beveling. Space the pots from above and verify their bases after scaling in height. A high camera may reveal a closed cylinder where a hollow rim is needed.
+
+For a raised circular detail on a door, inset the front disk and recess the center. Select the two exposed borders of the raised annulus for a small bevel. Keep the recessed floor and its boundary out of that selection. If moving the door face swallows the accent, restore the intended projection relative to the leaf and inspect from the hinge side.
+
 ## Recess steps between porch posts
 
 1. Mark the stair width with two loop cuts across a simple closed porch slab. Constrain the spacing adjustment to the width axis. The front edge must stay straight under the posts.

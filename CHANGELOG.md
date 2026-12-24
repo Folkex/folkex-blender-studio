@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document contact-centered lantern sizing, isolated chain end edits and a two-distance review of the timber support.
+
 - Add frame boundary selection, Magic UV island transfer diagnostics and weathered atlas placement for lit panes.
 
 - Document bay counts, collar and eave corrections and an aligned side-wall copy for the lantern frame and glass.

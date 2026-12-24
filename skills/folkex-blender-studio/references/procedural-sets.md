@@ -261,6 +261,15 @@ Confirm the requested Magic UV build for the target Blender version. In the UV e
 - With synchronization enabled, select the parked pane stacks and check that no bars light up in the mesh. Assign the glass slot to those faces. Disable sync to isolate their UVs. If dirt cuts through the bright center, check for a painted tile boundary. Move one stack at a time and widen just the narrow end in UV space if needed. Inspect any resulting distortion, padding and texture bleed at distance.
 - Move a few entire islands into neighboring cells for variation. Use shared coordinates only for deliberate repeats. Keep a separate nonoverlapping layout for unique bakes. Inspect the rear bars through the glass against a bright and a dark background. A bright pane alone does not establish how much light reaches nearby wood.
 
+## Resize a hanging prop without losing its contact
+
+Check the suspension in two views. A straight run in elevation can miss the cap entirely in depth. In the editable assembly, put a temporary pivot on the center of the cap's attachment face. In Blender, snap the cursor to the active face and use the cursor as the scale pivot, or set the unrigged housing's origin to that cursor if the origin should move permanently. Scale the housing alone. Watch for the crown drifting away from the terminal ring. Recheck the result against the whole structure before changing the chain.
+
+- Tune gauge on the live run first. Keep the procedural source. Convert a working duplicate to a mesh only when the two ends need different shapes. Confirm one linked selection isolates one ring.
+- For a heavier top fixing, offset that ring along its normals with Shrink/Fatten. Check the opening again. A thicker wire eats into the clearance. For a deeper seat, move the embedded part toward the beam with a small Connected Only falloff. A nearby interlocked ring must stay put.
+- At the cap disable proportional editing. Select one cross section on each leg of the last ring and seat both to matching depths. Orbit at a grazing angle to catch a floating end or a leg piercing the lip. Treat this as a static visual joint. Motion requires a separate clearance and pivot check.
+- Inspect the bracket at display size. Straighten bent quad strips from a reliable active face and check the grain on the model. If only one small face reads across the timber, rotate its UV island alone. If a nearby bearing looks too slight beside the lamp, check the shaft fit up close and the mirror axis before widening its source mesh.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

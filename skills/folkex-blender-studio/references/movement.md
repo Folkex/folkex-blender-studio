@@ -321,6 +321,12 @@ Save the walk range before fitting the scene to a reference clip. Record the cli
 
 For example, suppose support alternates every 12 intervals. An eye high one interval before contact and a low four after it leave five intervals to fall and seven to rise to the next high, provided the other side repeats that pattern. In a slower version with 24 intervals between supports, try ten down and fourteen up. Centering the low halfway between highs would push it two intervals late. If the two sides differ, map each against its own contacts. Restore the walk range and check the visible eye on the complete rig through the first and last step. The neck control can reach its low before the eye does.
 
+### Check whether two neck controls follow the same beat
+
+Record the frame of one recognizable low on the neck base, middle and head tracks. Measure each delay from the same event. Suppose the base reaches its low at 8. Pasting that group twice at the same time and moving both copies two frames later puts both lows at 10. The middle follows the base by two frames and the head follows the middle by zero. A sequence of 8, 10, 12 requires another two frames on the head. Check the actual key times after paste because its time offset can change the starting point.
+
+Both patterns can work. Watch the eye relative to the shoulder and the nose relative to the eye at delivery speed. Parent motion may already carry the head through the turn. If trying the longer delay, preserve the upcoming look and compare how far the nose moves in each remaining interval. Revert the extra delay if it adds a second nod or forces the nose to catch up in a single frame.
+
 ### When the walk flows into a deliberate look
 
 Preserve the last walking low and the first intended look pose before delaying any keys. On a duplicate action, test the walking rhythm on the middle neck and skull separately. Confirm that their local axes and rotation modes agree with the source. Set each resting angle and excursion independently. A matching quaternion component alone cannot transfer the full orientation.

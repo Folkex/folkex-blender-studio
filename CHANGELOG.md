@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a neck timing check that distinguishes two controls following the base together from a delay that travels down the chain.
+
 - Added a check for the final paw adjustment under a rising muzzle and the recovery speed after a deeper chest settle.
 
 - Added two forepaw checks for a rushed landing and a sideways drift that begins before the next lift.

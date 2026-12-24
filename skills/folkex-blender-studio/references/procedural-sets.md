@@ -16,6 +16,14 @@ For a planted patch, distinguish the receiving object from the loose specimens a
 
 For a supplied backdrop, record the exact filename, size, channel layout and alpha range. An RGBA plate can be opaque throughout. Confirm the subject matte on the foreground branch. Check a fine leaf edge against the original plate before attributing a fringe to the plant shader.
 
+## Check a blockout join before adding detail
+
+Inspect three independent facts. Count the objects in the Outliner. Check which faces are connected with linked selection in Edit Mode. Finally orbit below the contact to look for open or internal faces. Joining objects can leave disconnected islands. Duplicating a face makes a loose patch. Extruding it creates connecting sides.
+
+When a span looks closed from above, check the underside and both flanks. Filling one pair of edges makes a single face. For a continuous band, verify two separate boundary paths in one editable mesh, inspect the selected edges for accidental connectors and check the resulting corners for twist. If two selected corners share no edge, use a vertex bevel for isolated tips. Look at the profile from the side before leaving the operator panel.
+
+On a simple unparented mesh, applying location can shift the origin to world zero. Keep hinge and support pivots intentional. Clearing scale later returns the object to unit scale relative to its current mesh. It cannot recover a shape that was edited or baked into the data.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

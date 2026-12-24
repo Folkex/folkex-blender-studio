@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated Skin radii, path bevels and edge highlights and added checks for curved grain and two independent mirror planes.
+
 - Added checks for separating a gable from a blockout, excluding material samples and locating a skinned brace between two seats.
 
 - Distinguish concave cap shading artifacts from grain seams and test cylinder UV scaling independently of its caps.

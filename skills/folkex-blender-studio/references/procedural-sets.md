@@ -354,6 +354,12 @@ Inspect a low-sample camera render at the intended framing. For an object visibl
 - A denoised main image can still have a grainy occlusion pass. Compare the isolated pass before and after a dedicated Denoise branch. Inspect grass, joints and fine edges at delivery scale. Record any auxiliary inputs actually connected. A prefilter menu change alone is weak evidence of a quality or time improvement.
 - To verify wiring, route Combined into the first color input and filtered occlusion into the second. Test ordinary Mix at zero and one. Seeing the gray map at one is expected. Check the selected blend operation and the Viewer and Composite paths before diagnosing lost color.
 
+## Separate the reach of contact darkening from its strength
+
+Preview the denoised occlusion image through a linear Color Ramp before feeding it to Multiply. Move the light stop inward until exposed faces are nearly white. Watch the grass between stones, the underside of a rim and a deeply shaded cavity together. A black stop too far to the right swallows open shadow detail. A white stop too far left erases the fine contacts. Keep the endpoints and add a near-white interior stop if the brightest range still needs a slight slope.
+
+On an opaque pixel with a grayscale mask m and blend factor f, the result is `C * (1 - f + f * m)`. The ramp picks the range of contacts. The factor scales their effect. Check zero against the original, then one for problems, then judge the intended strength at output size. Let the Viewer recompute between checks. Increased seam contrast can look sharper even though the filter never detects edges. If the world turns black too, inspect the pass outside the silhouette and check alpha separately before choosing a background.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

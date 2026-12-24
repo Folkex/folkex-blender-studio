@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate AO mask range from Multiply strength and diagnose world darkening at the Viewer.
+
 - Add render restriction checks for grouped geometry and separate stale render data, viewer routing and pass-specific noise in compositing.
 
 - Separate render effects, device configuration, adaptive stopping and denoising, and add controlled timing and film alpha checks.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a three-zone shadow plan, camera focus checks and final image checks for numeric entry, render regions and setup time.
+
 - Added a fog enclosure check and a dark-preview diagnostic separating density, anisotropy and viewport sampling.
 
 - Added dormer orientation checks, wall mask recovery and tree hierarchy tests for a clear animal sightline.

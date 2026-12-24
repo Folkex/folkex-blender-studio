@@ -289,6 +289,18 @@ For a **World → Background → Sky Texture** using **Multiple Scattering**, re
 - Compare a nearby face with a distant trunk. First tune the loss of distant contrast. Then hold density fixed and compare anisotropy at zero and a positive value with the same sun direction. Positive values favor forward scattering. Judge the silhouette in the resulting light. Raising anisotropy alone cannot guarantee more visible depth.
 - For interactive checks, confirm whether the active sample field belongs to **Viewport** or **Render** before changing it. Record both limits, adaptive thresholds and denoisers separately. Confirm final quality with the intended settings once the framing and lighting are stable.
 
+### Arrange shadows in three depth zones
+
+1. Mark the near ground, action area and far silhouettes on the camera view. Place foliage so its shadows interrupt bright foreground patches while the approach stays readable. In a moving shot check where those shadows cross the eyes. A dark foreground can work for an approach and fail after the animal walks into it.
+2. Keep the clearest contrast on the subject. Reveal a strip of the side plane of a building with a slight turn and compare the outline against the front view. Check projected ear and tail positions against the newly exposed side detail.
+3. Leave physical distance to the rear trees. Use atmosphere to reduce their contrast. Compare with the same planting and exposure. Turning an entire grove on at once changes occlusion and shadows too. Verify camera depth of field independently before attributing a soft background to lens blur.
+
+### Audit the final still
+
+- Read settled fields after confirmation. An extra zero in density can hide the entire subject. If a number grows unexpectedly, select the whole value, replace it, commit and click away. Recheck the field name and value after the viewport responds. **Render → Max Samples** is a ceiling. A lower noise threshold can require more work within that ceiling.
+- Confirm active camera, frame, image size, percentage and pixel aspect. Inspect **Render Region**, its bounds and **Crop to Render Region**. Verify the saved dimensions before handing off masks or aligning a paint layer.
+- Distinguish an interactive preview from **Render Result**. Record synchronization, sampling and completion separately. An initial delay on geometry or shader setup does not establish the total render time. Compare repeated runs only with the same scene, device and settings.
+
 ## Botanical environments with Geo-Scatter
 
 Use Geo-Scatter for new detailed planting. Record the Blender version, add-on version, source libraries, model identifiers and texture paths separately. The seasonal study used Geo-Scatter 5.6.4 in Blender 5.2.6 LTS with Scatter Pro and Gardener Pro. Check the actual project requirements before loading a reference. Preserve its engine and assets. Report any missing dependency and pause the affected render until the original is available or the owner approves a specific change.

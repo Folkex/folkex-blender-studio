@@ -241,6 +241,14 @@ This trial gives one more interval to the approach **before** the last airborne 
 
 In front view, compare the center of support against a fixed floor mark through the entire plant. If an IK location curve links two slightly different levels, the paw can start drifting well before the first key on the second level. For a fixed control space, test moving that later level by the difference. Preserve the change needed for the next step. Shifting all later keys also moves the next footprint, so check that destination separately and preserve it if it was already correct. With a moving parent, derive the required local values from the floor mark at each sample.
 
+### When one foreleg locks as it takes weight
+
+In profile, mark the shoulder joint, elbow, wrist and supporting pad. Compare the last reach, first compression and the instant the opposite paw lifts. Watch the angle **at the elbow**. A planted pad can stay on its mark while a change of pastern pitch moves the wrist far enough to straighten the rest of the leg.
+
+If the chest arc and opposite step already work, keep them as controls. On a copy, try a slight lowering of the affected shoulder at the load. Follow the elbow until the other paw lands. If the lock simply moves to the next pose, spread the correction over the loaded interval. Let the elbow open again as the limb unloads. Verify from an oblique view that the bend stays in the intended plane. Recheck this angle after edits to either end of the chain.
+
+During a long standing gesture, compare the wrist tilt with the moment the chest actually drops. A slow drift across the entire hold can spend most of the available rotation before weight returns. If the reference sustains the tilt, carry it to the last supported pose, then time the return against the descent. Inspect the pads and the entry into the hold again at speed.
+
 ## Check the wrist through forepaw release
 
 A trailing foreleg that looks too long can be a timing problem. Restore root travel and locate the last loaded pad, the last toe pivot and the first unobstructed gap under the paw. Compare the slope of the entire leg at each event. An extra interval of support can pull the shoulder far past a fixed toe. Verify the release timing before changing reach or stretch.

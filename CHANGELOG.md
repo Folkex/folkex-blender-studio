@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check the terrain mask, shadow softness and the contribution of a separate fill before grading the cliff.
+
 - Trace UV scale, displacement mode and both outputs of a cliff shader before mixing a second surface.
 
 - Diagnose drift along inclined lamp rows and distinguish atmosphere controls from the direction of light in the shot.

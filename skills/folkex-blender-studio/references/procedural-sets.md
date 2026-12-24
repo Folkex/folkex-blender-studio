@@ -556,6 +556,18 @@ Group the first material upstream of the output and expose two distinct sockets,
 
 For patchy ground cover, test a fixed Mix factor at zero and one, then at the midpoint. Record which end shows grass. Inspect the control mask alone before grading either material. Noise Color into a scalar ramp input is a different signal from Noise Fac. Identify the active socket, the ramp direction and any connected coordinates before transferring the effect.
 
+## Check mask coverage separately from a shaded surface
+
+Trace the mix inputs before judging the pattern. Preview the factor alone in a responsive material view. For grass in the first socket and stone in the second, black selects grass and white selects stone. Pick two landmarks along the rim and one beneath the overhang. Vary W on a 4D Noise Texture to relocate patches at a fixed scale. To enlarge patches, lower Scale instead. A change from 8 to 3 on one cliff joined speckles into readable areas. Bringing the black and white ramp stops closer narrowed the transition.
+
+Reconnect the surface and inspect the same landmarks in the shot lighting. If a pale rim now hides a correctly placed grass patch, check the color curve on the grass branch before disturbing the mask.
+
+## Separate sky softness from fill direction
+
+Test an overhang with a simple shadow caster. Widen the Nishita sun disc and compare the edge close to contact with the edge farther from the caster. The far edge should soften more. Raising the entire world can wash out the lit facade before it reveals the underside.
+
+For a dark arcade, temporarily raise a separate Sun until you can see which columns it reaches. Aim it from above the set in a second view, then reduce its strength while watching both ends of the bridge and the brightest wall. Inspect the final light swatch in the panel. Its angle and color belong to that lamp, independently of the disc in the sky. Keep the approved bridge placement through the lighting test.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

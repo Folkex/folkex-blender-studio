@@ -42,6 +42,22 @@ Extrude the strip along its normals and check the sign in preview. Measure the i
 
 Check for a continuous highlight after rounding the concentric borders. If the highlight breaks in just one place, inspect the local topology before increasing bevel segments. If the silhouette is polygonal around the entire circle, inspect the number of radial divisions instead.
 
+## Separate timber for local wear
+
+On a working copy, check whether the highlight comes from editable edges or a live Bevel modifier. If only a single edge is selectable, keep an editable master and check the modifier order and mesh users before applying the bevel in Object Mode on an independent copy. Re-enter Edit Mode and verify both boundaries of the strip before cutting across it.
+
+Count the connected mesh islands in a joined frame first. For one object with four disconnected rails, these operations have different outcomes.
+
+| Intent | Edit Mode operation | Result to verify |
+| --- | --- | --- |
+| Detach one rail | Deselect all, hover the rail, select linked (L), then P → Selection | Two objects containing three rails and one rail |
+| Keep a spare | Select one linked rail, duplicate in place, then P → Selection | Two objects containing four rails and one rail. Hide the spare or move it to a comparison area |
+| Edit all four independently | Select all, then P → By Loose Parts | Four objects with one rail each |
+
+A welded joint can keep two timbers together. Detached hardware can add objects. Investigate a count mismatch by hiding one member at a time. If an apparently solid beam remains at the same position, check for a duplicate underneath. Verify both ends and the underside before removing anything.
+
+After separation, the objects can still share the old origin position. For a static frame, select the intended pieces in Object Mode and choose Set Origin → Origin to Geometry. Check that each origin moved to its member and the joints stayed in place. Retain intentional pivots such as a hinge. An origin change cannot recover local axes lost during a join.
+
 ## Fit arched openings between timber braces
 
 Check a wall from a grazing angle. Give the main posts a clear front plane, recess the secondary braces a little and keep the infill behind both. Verify that each beam still meets the frame at both ends. If rotation is stored on the object and its long axis is local Z, use Local orientation and scale along Z to adjust its length. Inspect the axis gizmo first. A beam tilted in Edit Mode may have completely different local axes.

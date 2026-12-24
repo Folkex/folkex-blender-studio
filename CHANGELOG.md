@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a four-rail check for applied bevels, hidden duplicates and per-piece origins after separation.
+
 - Added deck pitch and stair finish checks, a curved bracket width diagnostic, targeted bevel repair and projection checks for small accents.
 
 - Added a square-cell layout for diamond window grilles with inset sizing, border inspection and a check for exposed corners on copied assemblies.

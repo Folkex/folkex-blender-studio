@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguished distribution masks from scale masks, added a shared-weight overlap check and separated sky direction, shadow softness and atmospheric color in planted shots.
+
 - Added GScatter 0.12.0 reference checks for emitter changes during selection, mask loss after undo and camera-based planting without blocking the approach.
 
 - Added a vertex-painted path diagnostic with attribute selection, shader order, brush swatches, falloff and mesh sampling checks.

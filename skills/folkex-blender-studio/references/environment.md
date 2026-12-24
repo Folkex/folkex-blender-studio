@@ -238,6 +238,22 @@ Use this checklist when reading a scene made with GScatter. Keep the recorded en
 4. Paint the visible banks around the path. Check the camera and an overhead view after a few strokes. A stroke near the horizon can reach much farther than expected. Reduce spill with the inverse brush after checking its direction. Confirm that the mask layer still exists after undo. Losing the layer can bring plants back across the entire path.
 5. Leave paint mode and inspect the shaded view at camera size. Check the tread, both path margins, shadows and coverage at the edge of the crop. For a moving camera include every framing and any off-screen plants needed for shadows or reflections. Save a copy of the weight group before editing one shared by several systems.
 
+### Check what the mask actually changes
+
+Record a row per system with emitter object, source variants, effect tab, layer, weight group, blend, seed, density and main scale. A layer suffix and a group suffix can differ. A group named `Group` on a roof is independent of a group with the same name on the ground.
+
+- Under **Distribution**, inspect which parts of the surface admit points. Under **Scale**, inspect the size assigned to generated instances. A patch with no visible leaves can still contain points. Inspect evaluated point counts separately before claiming a performance saving.
+- Reuse one emitter group when two grasses must recede together. Give flowers a separate group for pockets beside the steps. Give creeping stems short connections between larger patches and place loose leaves on a broken strip along the path. Check the resulting opening at camera height. Keep walking clearance independent of cosmetic scatter.
+- When auditing an existing file, list every consumer before changing weights. Compare the number of vertices with both weights above zero and again at a stronger threshold such as 0.5. This distinguishes overlapping falloffs from a common dense center. Vertex counts depend on tessellation. Estimate area from face areas and interpolated weights if area matters. Verify the saved scene's routing again after a working demonstration.
+
+## Read low sunlight against planted ground
+
+For a **World → Background → Sky Texture** using **Multiple Scattering**, record the Sun Disc state, altitude, view transform and exposure. Fix the camera and plant seed. Inspect the shaded bank, the lit bank and a dark recess under the roof in every comparison.
+
+1. Set elevation for shadow length. Rotate the sun to place a shadow against a path edge or step. Follow the moving shadow across the frame before judging the colors of the plants.
+2. Tune angular **Sun Size** for the width of the shadow transition. Judge both a post close to the ground and a distant roof shadow. A very large disc can wash out the direction cue. Record **Sun Intensity** separately from the strength of the entire **Background**.
+3. Change **Air**, **Aerosols** and **Ozone** individually. Compare the porch highlights and shaded foliage after each update settles. Inspect a neutral material in both regions before changing the leaf shader. Keep the chosen values with the lighting setup. Do not transfer a sky parameter described as density into a scatter system.
+
 ## Botanical environments with Geo-Scatter
 
 Use Geo-Scatter for new detailed planting. Record the Blender version, add-on version, source libraries, model identifiers and texture paths separately. The seasonal study used Geo-Scatter 5.6.4 in Blender 5.2.6 LTS with Scatter Pro and Gardener Pro. Check the actual project requirements before loading a reference. Preserve its engine and assets. Report any missing dependency and pause the affected render until the original is available or the owner approves a specific change.

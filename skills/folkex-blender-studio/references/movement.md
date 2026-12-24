@@ -645,6 +645,14 @@ Write down when the incoming head pose becomes useful and when the incoming body
 
 Judge the held call in three ways. In profile, measure the jaw gap relative to the upper muzzle so that pitching the whole skull cannot imitate a change of gape. From above, check the route of the nose relative to the base of the neck. In the final view, check whether the tail draws attention away from the face. If the footage hides the tail or the muzzle barely moves, label a proposed sweep, head turn or small jaw accent as a design choice. Compare each addition separately with the quiet hold. Reduce it if a single call turns into repeated bites or the animal seems to change intent.
 
+### When the inset covers the landing
+
+A comparison edit can solve the head timing while hiding the foot that determines the stop. Check the two original views separately before tagging the rig.
+
+1. Find an asymmetric background feature in the close view. If it trades sides with the subject in the edit, check for a horizontal flip. Reidentify the animal's left and right from the original before assigning an ear flick or a turn. Two noses facing screen right can show opposite sides of the face.
+2. Match the approach to its uncut source using a visible event on either side of the overlap. Step through the interval to check for a speed change or a missing frame. If the mapping holds, read the landing from the uncovered source. Otherwise record the last visible airborne paw and first visible support as bounds. If a second step could fit inside that gap, leave the number of contacts open.
+3. Replay the stop with the close view hidden. Follow the planted paw against a nearby rock or other fixed detail as the nose rises. A drifting background warrants a camera check. A paw separating from the rock after the join warrants a check of contact timing and travel. Only then bring back the face comparison.
+
 ### Check the last shortened steps
 
 - Mark where the trunk will finish. Check the remaining forward distance each time another paw leaves the ground. A shorter reach or one small extra placement may be needed to finish over the supports. If a foreleg ends far ahead of the shoulder, inspect the last swing and body spacing before moving any planted keys.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for reversed side cues and hidden contacts when a mirrored close view overlaps the final step.
+
 - Added a four-way playback check for a heavy footfall after editing both the airborne approach and the loaded joint.
 
 - Added a timing check for a facial reaction after a head turn, including accidental blink selection, camera visibility and release timing.

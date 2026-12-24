@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a bent-strip bevel diagnostic and check chain pitch, ring orientation and endpoint fit after adjusting the guide.
+
 - Cover mirrored ridge trim, even borders, bevel evaluation order and front and rear grain inspection.
 
 - Document coupled bank edits, shared stone projection, separate render visibility checks and prop guide recovery.

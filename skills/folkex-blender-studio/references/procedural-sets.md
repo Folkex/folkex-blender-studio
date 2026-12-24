@@ -228,6 +228,15 @@ Inspect the underside of the lowest row in profile. If the entire run extends be
 - Inspect the base edge loops with the bevel hidden only in Edit Mode. Test sharp shading boundaries separately from bevel width. Nonuniform object scaling can compress an evaluated bevel. With uniform object scale, reshape the selected base mesh in Edit Mode to let the live bevel evaluate the revised angles. Check tile contact again from the side.
 - Check the grain on the panel, side bands and back separately after projection. UV Sync Selection helps locate corresponding faces. Verify island boundaries before moving coordinates. A pleasing front view can hide overlaps or coordinates outside the image. Verify texture wrapping and prepare a separate nonoverlapping layout if a unique bake is needed. When the ornament occupies the apex, sketch a lower lamp brace that echoes the surrounding timber curves and preserves the outline.
 
+## Fit a curved arm and a short chain
+
+Use a loose transverse edge from a working copy of the beam as a width gauge. Build an open bent strip from it. Inspect the corner obliquely before adding depth. A pair of pinched fans indicates a vertex bevel. Undo, check the working object's scale and bevel the shared fold edge so each new row runs across the strip. Keep this broad bend separate from the small finishing bevel on exposed edges.
+
+- Extrude the connected strip once and offset the new skin along normals immediately. Inspect the inside radius for folds. To thin the brace while keeping the outline, select a continuous face path on the inside, adjust that surface and flatten the upper contact again. Check for a floating end, a protruding corner and clearance under the arm.
+- Preserve a spare of the supplied chain path. For a straight drop start with two control points. Turn the first ring into the intended anchor plane. Check the first and last rings from the front and side. A link buried in the beam can stand in for a fitting in a layout review. Resolve the eye and clearance before close shots or motion.
+- In a curve-driven chain, tune ring resolution for screen size, radius for the opening and rod thickness for the weight of the metal. After elongating a ring, adjust pitch again. Look through alternate rings to catch penetrations hidden by a convincing silhouette. Modifier distances may be in the generator's scaled space. Measure the evaluated result.
+- Changing the endpoint or pitch can add or remove a whole ring. On a chain with alternating perpendicular links, an odd change in count turns the final attachment through a quarter turn. Recheck the hanging loop and its orientation before fitting the lamp.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

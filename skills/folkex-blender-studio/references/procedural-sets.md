@@ -470,6 +470,14 @@ For an appended flock, distinguish the library collection from the selected flig
 
 Check the original cloud and any added atmosphere sheet separately from a wide view. A straight line moving across the horizon with one sheet identifies a coverage issue. An alpha surface attenuates the view at that surface. A lone open face does not bound a fog volume. Check the mesh, output socket and light path before diagnosing a density problem. Compare both the sky and the foreground against the prior state. Keep a rejected trial out of the final dependency list.
 
+## Identify the source of a washed-out patch before grading
+
+Check the selected lamp object, its data block, type, power and size or radius together. A point light can retain an area light's name. Confirm collection membership and actual inclusion or exclusion for each receiver. If the summit is unreadable, distinguish loss of surface detail from defocus. Compare the name and position of the focus target with the small object that should read in the shot. A nearby object with a similar name may be the terrain itself.
+
+Compare an unprocessed still with the same frame after glare and again after lens distortion. Trace both Viewer and Composite back to the intended result. Zero distortion can coexist with nonzero dispersion. Check bright edges near the frame boundary for color splitting. Confirm the frame and source of the last render before judging shader edits in a static backdrop.
+
+For an emissive cloud card, trace the image separately to opacity and emission. A darker ramp stop moved toward white can uncover sky through thin parts of the cloud. Lower emission instead when the silhouette is right but high values bury the internal shading. Check shared material users, the glow around the sun and the adjacent sea reflection. If the problem is a pale cliff, inspect its base color curve locally. A color change cannot correct a weak sculpted outline.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

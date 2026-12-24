@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate lighting, defocus, shared cloud opacity, emission and post effects during highlight diagnosis.
+
 - Add checks for tree selection and shared motion, flock controller timing and rejected atmosphere planes.
 
 - Add a two-view focus check for near flowers and distinguish a copied bend angle from shared or independent animation.

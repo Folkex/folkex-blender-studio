@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a polygon-to-material inspection sequence covering slot replacement, shared edits, map interpretation and a lighting check for dark glass.
+
 - Added UV checks for bent masonry, scaled packing margins, persistent seams and narrow connections left by angle selection.
 
 - Added checks for a pinched side strip, directional grain at the cut and shading across a flat cap.

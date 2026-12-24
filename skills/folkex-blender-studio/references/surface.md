@@ -26,6 +26,15 @@ For a broad face that needs its own island, clear the selection and use Select S
 
 Unwrap and zoom into the narrowest connections. A pair of large islands can still touch through a single strip. In the UV Editor select its faces, split with Y and move the selection slightly to verify separation. A UV split edits the current layout. Mark the corresponding mesh seam if the cut must survive another unwrap. Before accepting a small fragment, check its distortion, padding and contribution in the final material. Fine stone noise can hide a break that a long vein exposes.
 
+## Inspect a shader without rebinding faces
+
+Start from one polygon with a recognizable feature. In a working copy, record its material index, the corresponding slot, the material name including any numeric suffix, and the number of users. Confirm that the Shader Editor follows this object and is unpinned.
+
+- Select the slot row to inspect its graph. In Edit Mode, **Select** can reveal the faces assigned to the slot after clearing the selection. **Assign** writes that index to the selected faces.
+- Choosing a different material from the data-block menu replaces the binding for the whole slot. Two slots can now point at one material. Editing that graph affects both. Check linked mesh users and whether the slot belongs to the object or its data before isolating a variation.
+- Selecting an image node can update an image preview without changing a single face. For a color change, follow the actual wire from the image to Base Color and verify that roughness, metalness and normals take independent paths. A gray metalness mask blends material responses. Reflection width is controlled by roughness. Use Normal Map strength to inspect tangent-space relief and check the silhouette separately.
+- If a glass face reads black, keep the graph fixed and check what it sees through the object. On a diagnostic copy, rotate the light or world, inspect the opposite wall, then restore the baseline before judging transmission.
+
 ## Recover a split texture delivery
 
 A scene can look complete on its author's machine while a second machine shows missing maps. The recorded preview establishes a visual target. It cannot verify the contents or links in a delivered archive.

@@ -209,6 +209,12 @@ Inspect the selected object's data type and modifier stack. A finished wall can 
 
 Compare a generated stone against the existing courses before changing transforms. Clearing rotation can lay the row flat. Clearing a nonuniform scale can also change the stone sizes. Check dimensions after each operation and restore the matching scale if needed. On a verified curve copy, replace the spline in Edit Mode with a circle centered on the structure. Adjust the path for the footprint and the brick parameters for individual proportions. Check the result against a foot and the available landing. If the object has only baked faces, return to the editable source before using this procedure.
 
+### Extract a stair from concentric courses
+
+1. Use a single layer of blocks and inspect the joints on both radii. A layer gap changes the space between stacked courses. A brick gap acts between neighbors on the same curve. Check whether changing height also changes the tread depth before setting the rise. Reduce width variation if a very small stone falls in the walking line.
+2. Duplicate the object for each lower course so the generator inputs can vary independently. Lower the copy and enlarge its curve in Edit Mode. If a test rotation opens a crescent on one side, cancel and check the pivot. Set the origins to a cursor on the common axis. Vary seeds and rotate each course to stagger the joints while preserving support under the ends.
+3. Keep the live sources. Convert a working set to mesh, then use multi-object Edit Mode to select the connected stones of the approach. Verify that seam delimiters do not split a stone and that adjacent stones do not share vertices. Invert the selection and inspect it from above and behind before removing the excess. Reveal the ground and inspect every tread from below as well as above. Keep the straight blockout in its own excluded collection.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

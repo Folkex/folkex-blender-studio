@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a three-pose tooth gap check for correcting one jaw accent without widening the next.
+
 - Added a pasted pose timing check for displaced key centers and compressed recovery intervals.
 
 - Added a flank playback check that separates a muted shape, a missing scale key and a fold hidden by the posed thigh.

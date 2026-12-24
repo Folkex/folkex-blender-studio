@@ -865,6 +865,14 @@ Compare two walking poses in profile. Measure the gap at the same pair of teeth 
 - If the jaw appears to chew, reduce the spread between those openings. In the Graph Editor isolate the walking jaw keys and scale their values around the intended resting opening. Confirm the gap on the mesh because a rotation value may have a nonlinear effect.
 - If both openings are too wide, move the walking values toward closure. Check both extremes again for teeth passing through the lips. Preserve the separate opening into the call and inspect the tangent that joins them.
 
+### When fixing the first gape overstates the second
+
+In a steady profile, measure tooth separation perpendicular to the upper muzzle at the first peak, the narrow pose between calls and the second peak. Express all three as fractions of visible muzzle length. If the head turns away, check a matching side view before comparing distances.
+
+Suppose those gaps are 12%, 5% and 9%. The first opening exceeds the narrow pose by seven percentage points and the second by four. Increasing all three by two points keeps both differences unchanged and leaves the second opening wider. If only the first accent needs more contrast, preserve the 5% and 9% poses. Adjust the first peak and check both slopes into the narrow pose for a hitch.
+
+These numbers illustrate a measurement. A uniform offset in jaw rotation need not produce a uniform change in the gap. Recheck the teeth on the mesh, then compare corner travel and lip coverage at playback speed.
+
 ### When the mouth looks narrow or the chin looks thin
 
 In profile, mark the largest tooth gap, the next local minimum and any second opening. The head can keep rising while the gap shrinks. Track three distances at those poses using the muzzle as a ruler. Compare the same teeth, the corner relative to the nose and the lower lip margin relative to the underside of the chin.

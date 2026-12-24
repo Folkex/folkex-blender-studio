@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add controlled Nishita sky comparisons, camera view lock and lens diagnostics, and final frame visibility checks for small sets.
+
 - Explain static winding and bridle layout, profile reuse, retaining tabs, curve end caps and the limits of a static rope assembly.
 
 - Add hoop taper and normal-offset checks, material and shading diagnostics after Join, and carried versus suspended scale checks.

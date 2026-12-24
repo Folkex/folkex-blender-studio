@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add hoop taper and normal-offset checks, material and shading diagnostics after Join, and carried versus suspended scale checks.
+
 - Document wrapped stave walls, seam and taper checks, and the intersected floor fit with an editable source.
 
 - Explain curved crank mounts, grip sizing from the base loop and how to check texture distortion with live subdivision.

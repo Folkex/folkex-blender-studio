@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a guide for transferring climbing foliage, projecting short curve spans and repairing ambiguous branch contacts before increasing density.
+
 - Add controlled Nishita sky comparisons, camera view lock and lens diagnostics, and final frame visibility checks for small sets.
 
 - Explain static winding and bridle layout, profile reuse, retaining tabs, curve end caps and the limits of a static rope assembly.

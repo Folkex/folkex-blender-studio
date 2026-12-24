@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a staged check for environment overlay, local curve slope, sharpening artifacts and color balance across a merged image.
+
 - Separate emitter selection, glow gain and alpha coverage, and add a plate framing check before compositing.
 
 - Separate AO mask range from Multiply strength and diagnose world darkening at the Viewer.

@@ -368,6 +368,14 @@ On an opaque pixel with a grayscale mask m and blend factor f, the result is `C 
 4. Filter and transform only the plate before the merge. A temporary half-scale check reveals its boundary. At final scale check all four corners and the gradient center at delivery resolution. For aligned, centered, equal-sized images without rotation, a scale of s above one provides (s - 1) times half the image width or height as offset allowance on each axis. Check actual bounds again after a crop or aspect change.
 5. Trace the intended result into Composite. Branching a new effect to Viewer leaves a previously connected Composite unchanged.
 
+## Diagnose an overgraded composite in stages
+
+- Label the long Env connection and route it clear of the shorter emission and contact branches. In the default Blender 4.0 keymap, Shift and right drag across a link adds a reroute. Select two reroutes and use S, Y, 0 to align their heights. Keep temporary Viewer wires easy to identify.
+- Check the socket receiving the environment gradient. Feeding it as the second color of Overlay after Alpha Over affects the subject too. Black in that pass darkens much of the foreground. To restrict an adjustment to the backdrop, work upstream on the plate or use explicit coverage. Compare zero, full and reduced factors after each refresh.
+- Read RGB Curves horizontally as input and vertically as output. A point above the diagonal lifts its input. Local slope determines separation in that range. Raising the black endpoint lifts the floor everywhere it applies. Keep it fixed when the goal is to open only the middle values. Recheck hue and saturation on colored surfaces after a combined curve.
+- Judge edge contrast at pixel scale. In Filter, compare Box Sharpen at zero and one, then increase from zero only until the masonry reads. Watch for outlines on leaves, amplified grass noise and clipped bright edges. Recheck at delivery size.
+- In Color Balance, use Lift for shadow bias, Gamma for midtones and Gain for highlights. The ranges overlap. Probe each wheel separately, restore neutral, then apply small corrections. Compare a shaded joint, a neutral midtone and a bright flower. Check the plate as well if grading after the merge. Confirm the final output has the same source as the preview.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

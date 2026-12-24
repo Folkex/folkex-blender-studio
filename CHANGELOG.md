@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check edge transparency on a moving water sheet and preserve the fit of linked copies.
+
 - Shape a distant waterfall and test its surface, travel direction and speed independently.
 
 - Check the terrain mask, shadow softness and the contribution of a separate fill before grading the cliff.

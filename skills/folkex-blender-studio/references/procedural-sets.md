@@ -576,6 +576,14 @@ Isolate the sheet in one viewport and retain the wide shot in another. Inspect s
 
 Trace the coordinate wire after inserting Mapping. Generated and UV can produce very different streaks. For a curve with U along the drop, offset Mapping Location X through Combine XYZ. Drive a Value with `frame / divisor` using a positive number for the divisor, then apply a separate signed multiplier. Track one mark against a fixed point on the rim. Flip the sign if it moves uphill. Increase the divisor to slow travel. Verify speed at the intended frame rate and adjust the crosswise scale separately to control strand width.
 
+## Fade both sides without sliding the edges downhill
+
+Use a second Mix Shader downstream of the water material. Put water in the first input and Transparent BSDF in the second. For a strip with V running across its width, take Y from the original UV through Separate XYZ. Feed it to two linear ramps running in opposite directions. Multiply the ramp colors and preview the product. With full-range ramps, the product is zero at both edges and peaks at only 0.25 in the center.
+
+Remap that small range with a final ramp. Aim for white at the edges and black over the body for this socket order. A dark center in the factor preview preserves water in the middle. If the water disappears there, inspect the final ramp direction and shader order. Leave this width calculation upstream of any animated offset. Play back against a plain background, then against the lit wall.
+
+For several falls, use linked duplicates when the path really is shared. Position and rotate them in Object Mode. Editing a shared spline reshapes every copy. Check each lip after a path edit and watch all the falls together for synchronized repetition.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

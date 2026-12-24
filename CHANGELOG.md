@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Trace multi-system rock presets, repeated source shapes, shared users and hidden weight spill on the underside of a cliff.
+
 - Cover level-specific cliff maps, linked rock placement, shared sculpt targets and color checks under consistent lighting.
 
 - Add a cloud plane check for clipping, oblique views, brightness masks and independent emission.

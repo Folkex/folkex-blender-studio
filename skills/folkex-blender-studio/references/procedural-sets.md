@@ -438,6 +438,16 @@ Use a side view to line up the fracture direction with the cliff and a second vi
 
 Before sculpting again, read the active object name. The same brush can appear on a linked rock and the terrain. An edit to shared geometry can affect all its users. If a strip of the wall looks wrong, check for an open gap or a repeated outline in solid view first. For a color seam, compare adjacent surfaces under the same light. Inspect the individual RGB channel and the combined curve separately. A red lift may warm every linked slab, including the small caps. Restore the shot lighting and review all the joins before accepting the change.
 
+## Trace a particle preset from the sample plane to the terrain
+
+Start with the sample plane's system list. One thumbnail can load several particle settings and several source collections. Write down the exact names, source members, their scale, the settings' user counts and the active slot on the terrain. Match the settings individually and preserve any system already on the terrain. A slot can point at settings shared with the sample. Before a local change, check which other users would inherit it.
+
+When a rock field looks repetitive, count distinct models as well as objects. Two copies of one shape can sit beside a second shape in a three-object collection. Inspect the orientation axis, object transforms, scale randomness, seed and selection options. Changing the seed relocates samples. It cannot supply a missing shape. Keep the source objects and the preset plane out of the shot while checking that the visible terrain emitter survives both viewport and render settings.
+
+For boulders on the underside, record the selected system and inspect its Density group in Weight Paint from below. Look at the lip from both sides. A thin spill into the wall can concentrate the remaining rocks in one patch. Reducing the count alone can conceal the spill. If grass shares those weights, a cleanup changes both distributions. Check all users or give the distributions separate groups where they need different exclusions.
+
+After correcting the mask, assess a large-rock layer separately from the gravel layers. Check the landing of the largest piece from a grazing angle and the spacing at camera scale. Distinguish a count field on the active system from a total across the terrain. A high count, a narrow allowed area and a large footprint can cause crowding together.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

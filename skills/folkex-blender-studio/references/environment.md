@@ -175,6 +175,15 @@ For a raised circular detail on a door, inset the front disk and recess the cent
 3. For three equal rises, add two evenly spaced horizontal cuts across the recessed riser. Extrude the lower two bands forward as one region by one tread depth. Deselect the upper band of that pair and advance the bottom band by one more tread depth. Three risers give two intermediate treads and the porch landing.
 4. In section, verify that the two tread depths fit within the recess, that each tread is level and that the last riser meets the landing. Check the approach at ground height. If a stair clips a post or leaves a gap under the door, revisit the bay or landing before adding trim.
 
+## Keep the approach visible from a low camera
+
+1. Draw both sides of the route in plan and mark the bottom stair, junction and each turn. Hatch the areas that can rise. Start with a shallow channel and raise the shoulders in broad passes. A high bank can help cover the far edge of a plane yet hide the landing from a low camera. Check both silhouettes before detailing either.
+2. Use a working copy before Dyntopo. It can discard UVs, colors and other attributes. Finish major terrain edits before painting distribution masks. In Relative Detail the size is measured in screen pixels. A close pass can make a much denser patch than a distant one. Check the mesh when switching from an overhead view to the camera.
+3. Keep the active camera, ground and building controls separate. In the default keymap, Numpad 0 toggles the camera view. Confirm the border and active object before moving anything. G translates the selected camera and R twice rotates it in trackball mode. Check verticals for accidental roll. Trackball rotation creates no target object.
+4. Compare lens settings with the camera still. With a fixed sensor fit and aspect ratio, going from 30 mm to 25 mm shows 1.2 times the width on a plane parallel to the sensor at the same depth. Changing position also changes foreground parallax. Record the focal length separately from aperture and viewport zoom. Judge only what falls inside the border.
+5. For a static building, select the assembly roots, then the Empty last. Use Ctrl+P → Object (Keep Transform). A cube display can outline the building but enclosure alone creates no relationship. Check the Outliner and test a small turn about vertical. Every fitting should follow, while the ground and camera stay fixed. Cancel the test and compare the original positions.
+6. Restore the terrain and look from above, from the side and through the camera. After any turn, check for floating posts and a buried stair. Reduce a foreground crest with broad Grab or smoothing strokes, then refine the landing locally. Undo a sharp fin or a deep notch before continuing. Check the near and far silhouettes at each bend again after planting. The still composition cannot prove clearance for an animated character.
+
 ## Preserve a planted reference
 
 1. Record the camera, crop, color transform, lighting and scene version. Keep the source framing for the first comparison. A portrait adaptation belongs in a separate file.

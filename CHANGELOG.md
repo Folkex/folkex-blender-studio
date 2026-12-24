@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a terrain and framing workflow with camera selection checks, a focal length example and a parenting test for static buildings.
+
 - Added local weld and bevel diagnostics for repeated curls and a solid-view check for recessed door fittings.
 
 - Added spacing and bend checks for irregular balusters and a mirrored scroll workflow with endpoint and face checks.

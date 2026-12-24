@@ -228,6 +228,16 @@ Check whether the ground material is linked from a library, locally shared or al
 3. For a repair, compare the original and reopened copy. Check vertex order, per-vertex group weights, visibility, scale, density, random seeds and normals on sloping surfaces. Preserve shared masks. Changing one can move multiple plant species at once.
 4. After all dependencies are present, inspect equal-sized crops at the path edge, foreground, roofline and wall. Check blade size, exposed ground, overlapping leaves, shadow contact and the visibility of the route. Keep exposure and camera fixed. Separate differences in the raw render from any grading or retouching on the final reference.
 
+## Diagnose a GScatter 0.12.0 reference
+
+Use this checklist when reading a scene made with GScatter. Keep the recorded engine and linked models for a matching comparison. The Geo-Scatter controls below belong to a separate workflow.
+
+1. Read **Emitter** twice, once after choosing the terrain and again after selecting the plant sources. If the field now names a plant, restore the intended receiver before **Scatter selected**. A blank system list can simply mean the sidebar is showing a different emitter. The tooltip offers Ctrl-click for individual systems. Verify the resulting row count and receiver.
+2. With a single small area in view, record **Distribute On Faces** density, minimum distance, seed and viewport percentage. Hold the seed and preview percentage steady. Set the plant's **Scale → Main** against a familiar feature such as a stair. Raising density adds points. Enlarging plants can hide bare ground while making leaves too big.
+3. For spatial control inspect **Distribution → Add Effect Layer → Weight Mask**. Check the blend mode, influence, invert state and exact **Weight Map** group. With Multiply at full influence, an empty map can make the plants disappear. Check for an assigned group, enter Weight Paint on the emitter and test a small positive patch before increasing density. The weight overlay and a red channel driving path materials are independent.
+4. Paint the visible banks around the path. Check the camera and an overhead view after a few strokes. A stroke near the horizon can reach much farther than expected. Reduce spill with the inverse brush after checking its direction. Confirm that the mask layer still exists after undo. Losing the layer can bring plants back across the entire path.
+5. Leave paint mode and inspect the shaded view at camera size. Check the tread, both path margins, shadows and coverage at the edge of the crop. For a moving camera include every framing and any off-screen plants needed for shadows or reflections. Save a copy of the weight group before editing one shared by several systems.
+
 ## Botanical environments with Geo-Scatter
 
 Use Geo-Scatter for new detailed planting. Record the Blender version, add-on version, source libraries, model identifiers and texture paths separately. The seasonal study used Geo-Scatter 5.6.4 in Blender 5.2.6 LTS with Scatter Pro and Gardener Pro. Check the actual project requirements before loading a reference. Preserve its engine and assets. Report any missing dependency and pause the affected render until the original is available or the owner approves a specific change.

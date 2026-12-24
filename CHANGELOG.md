@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added GScatter 0.12.0 reference checks for emitter changes during selection, mask loss after undo and camera-based planting without blocking the approach.
+
 - Added a vertex-painted path diagnostic with attribute selection, shader order, brush swatches, falloff and mesh sampling checks.
 
 - Added a terrain audit for independent coordinate branches and a neutral-height calculation for masked relief.

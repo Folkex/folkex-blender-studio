@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Cover level-specific cliff maps, linked rock placement, shared sculpt targets and color checks under consistent lighting.
+
 - Add a cloud plane check for clipping, oblique views, brightness masks and independent emission.
 
 - Add a camera-border check and independent UV and density checks after late shoreline edits.

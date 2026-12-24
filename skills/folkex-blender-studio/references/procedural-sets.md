@@ -430,6 +430,14 @@ For a bright cloud photographed against darker sky, trace the image **Color** so
 
 Check the darkest sky patch and a thin shaded cloud edge while setting the ramp. Advancing the dark stop can clear residual haze and also erase the cloud's underside. Where sky and shadow share a value, brightness alone cannot separate them. Preserve the original matte if one exists. Inspect the world and the plane separately. Reducing world strength also changes the light on the terrain and water. Increasing cloud emission cannot fix a bad mask.
 
+## Fit a scanned rock to a sculpted coast
+
+Identify the mesh level in the import and its matching normal map. If the folder offers two displacement images, confirm the selected format and follow its wire to the material output. A separate Bump strength can change fine shading while the physical extent of the rock stays the same. Check any imported parent before detaching it. Record the world transform and compare a known edge against the terrain afterward.
+
+Use a side view to line up the fracture direction with the cliff and a second view to monitor the route along the top. A linked duplicate can expose the tall face on one side and just a broken cap farther up the hill. Bury the straight border, turn the distinctive crack away and check the join from below. Stop where the ridge changes direction. Sharing the mesh saves separate copies of its geometry, but each visible placement still contributes to the shot.
+
+Before sculpting again, read the active object name. The same brush can appear on a linked rock and the terrain. An edit to shared geometry can affect all its users. If a strip of the wall looks wrong, check for an open gap or a repeated outline in solid view first. For a color seam, compare adjacent surfaces under the same light. Inspect the individual RGB channel and the combined curve separately. A red lift may warm every linked slab, including the small caps. Restore the shot lighting and review all the joins before accepting the change.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

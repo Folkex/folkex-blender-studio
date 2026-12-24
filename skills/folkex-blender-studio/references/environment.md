@@ -36,6 +36,19 @@ Check a wall from a grazing angle. Give the main posts a clear front plane, rece
 
 Isolate the cutters, count each opening by elevation and inspect the upper floor. Keep editable originals. For nonintersecting closed solids, join working duplicates into one operand if they share the same operation. Joining leaves separate mesh islands. Add Boolean Difference to the wall with the joined operand. Hide the cutters from view to inspect the evaluated wall, then check the jambs, pocket backs and adjacent rooms in section. If one opening fails, test that island alone for contact, cap closure and depth. Restore the frame and check sill clearance before committing a copy.
 
+## Seat a dormer on a sloping roof
+
+Draw a diameter between opposite rim vertices of a capped cylinder. Inspect the cut straight on. Duplicate the upper face in place, separate the selection and hide the cylinder to verify the isolated semicircle. In side view, extrude the face back until the curved shell enters the roof. A correct front elevation can hide a wedge of daylight under the flat chord.
+
+Fit a separate rectangular base under that chord. Match its width to the two endpoints, then extend the back into the slope. Check the near and far corners from below. Move the base and arch together, then repeat those checks if they cross a change of pitch. Inspect the outline without vegetation. Leave room for the outer frame and compare its crown to the ridge and chimney from the intended camera. A solid projection alone does not provide glazing or an interior opening.
+
+## Recess steps between porch posts
+
+1. Mark the stair width with two loop cuts across a simple closed porch slab. Constrain the spacing adjustment to the width axis. The front edge must stay straight under the posts.
+2. Select the vertical front face between those cuts. Use Extrude Manifold to push it back, leaving a landing at the threshold. Check the underside and side returns for unintended intersections before adding levels.
+3. For three equal rises, add two evenly spaced horizontal cuts across the recessed riser. Extrude the lower two bands forward as one region by one tread depth. Deselect the upper band of that pair and advance the bottom band by one more tread depth. Three risers give two intermediate treads and the porch landing.
+4. In section, verify that the two tread depths fit within the recess, that each tread is level and that the last riser meets the landing. Check the approach at ground height. If a stair clips a post or leaves a gap under the door, revisit the bay or landing before adding trim.
+
 ## Preserve a planted reference
 
 1. Record the camera, crop, color transform, lighting and scene version. Keep the source framing for the first comparison. A portrait adaptation belongs in a separate file.

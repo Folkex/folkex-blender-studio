@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added dormer seating checks and a three-rise porch stair construction with independent width, depth and landing checks.
+
 - Added measured silhouette and arch checks, local brace adjustments and a way to verify recesses before committing Boolean cuts.
 
 - Added a projected width check for arched fascia boards, a return alignment procedure and a way to isolate flickering roof surfaces.

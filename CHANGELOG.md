@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add concave shoulder shaping, proportional influence checks and winding clearance above the shaft.
+
 - Diagnose offsets carried into rotated roof rails and distinguish windlass alignment from verified lifting clearance.
 
 - Add a two-plane gable trim workflow with active-quad UV checks, ridge clearance diagnostics and exposed end inspection.

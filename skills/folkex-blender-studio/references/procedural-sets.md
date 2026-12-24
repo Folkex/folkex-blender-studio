@@ -151,6 +151,14 @@ Lay out the moving parts before closing the walls.
 2. To run a default vertical cylinder along world Y, rotate around global X by a quarter turn. Translation changes its position only. Check shaft thickness against the overall silhouette. Uniform resizing also changes reach, so restore length along the shaft axis. Extend just one end if only the wheel side should protrude.
 3. Treat the shaft, wheel and hanging load as a blockout until the bearings, rope and travel have been checked. For a moving asset verify the spin axis, the wheel's swept clearance from the eave and the path of the loaded bucket through the opening. A visually aligned wheel alone provides no evidence of working motion.
 
+## Shape a recessed shaft support and allow for rope
+
+Start with a block that overlaps the gable crosspiece and covers the shaft end. Compare the projection from the side with the wood remaining at the joint. To cut a concave shoulder, select the lower outer edge in Edit Mode and use a multi-segment bevel. With a Superellipse profile, lower Shape below 0.25 for a concave section. Inspect the profile from the end. Back away from the zero extreme if the inner edges bunch up. Reduce the width before adding segments if the remaining flat seat has become too narrow. Check object scale before interpreting operator distances.
+
+Lengthen the lower part with a limited smooth proportional move while watching the upper joint. Turn off proportional editing before setting an individual depth face. A falloff that helped the curve can displace the opposite contact. Orbit underneath and verify that the shaft still meets the block.
+
+For a boarded ceiling above a windlass, preview the seams running across the shaft from below. Fit the last board against the actual rails after each count, width or gap change. If the panel gets thinner, compare the generator thickness with the object scale and measure the resulting underside. Leave room above the **wound** rope, including the outer layer, through a full turn. A gap above the bare cylinder cannot establish that clearance. Recheck the hub height and both supports if the shaft moves.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -757,6 +757,14 @@ On a rig that allows translation here, test carrying the preceding offset throug
 
 To check the timing, draw one line from the neck base to the skull and another along the upper muzzle. Compare the changes in each over equal intervals from a consistent side view. The neck can already be climbing while the muzzle is almost level. Fit the faster rise and the slower approach to the hold at the base and middle, then correct the remaining skull angle. Recheck the combined motion in the full shot. A camera turn can shorten either projected line.
 
+### Check a sustained call against the last planted paw
+
+In a fixed side view, mark the last settled forepaw, the withers and the nose. At each reversal of the body, measure the horizontal distance from paw to withers and from withers to nose. Keep the signs. If the withers retreat two grid divisions while the nose advances two relative to the withers, the nose holds its screen position. Check the upper muzzle angle and throat outline before adding more motion to the head.
+
+If both distances and the angle stay fixed through a visible weight shift in the reference, try the smallest supported shift on the body control first. Follow the jaw and upper muzzle separately. The head may still tip up as the body starts to rock back. Derive each reversal from the performance. An evenly repeated forward and backward beat can look mechanical.
+
+Play from the last moving step. Compare the spacing just before the stop with the first drift into the call. If the animal brakes twice, inspect the incoming travel curve for a flat section followed by a surge. Preserve a deliberate pause. Check loaded pads in world space and watch for straightening elbows. When the camera moves or the feet are cropped out, use the wider shot for the support check.
+
 ### Spread a late head turn across the lift
 
 When the final pose reads well but the nose darts sideways at the top, check the last key that still holds the earlier direction. Mark the intended onset of the turn and its arrival. Compare those times with the lift. A side view may show a convincing lift while concealing the entire lateral snap. Use a front view with the chest centerline visible.

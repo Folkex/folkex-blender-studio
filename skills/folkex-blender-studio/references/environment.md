@@ -95,6 +95,14 @@ Keep the shape in one plane. For a reference that starts with Extra Curve Object
 2. Keep a separate editable curve with the mirror live. On a working copy, convert the evaluated outline to a mesh in Object Mode. Verify both halves are present. Inspect the two seam locations independently. Merge a confirmed pair at its center only if that midpoint is correct.
 3. A single closed outline should have one connected component, exactly two incident edges per vertex, no doubled edges and no self-intersections. Check planarity from the side. Fill the boundary and inspect both curls. A filled face has zero thickness. Check actual depth separately before beveling or positioning against a door.
 
+## Diagnose a strap with several curls
+
+Make the taper in the flat outline. Reuse the half curl, vary its size along the spine and match the terminal leaf against a short version in orthographic view. Move that guide aside before conversion. Join combines objects. Separate splines can still terminate at the same apparent point. Mark both ends of each junction on the spine and check their reflections.
+
+- **A fill skips the middle curls.** Undo the face. Inspect one junction at a time on the converted mesh. In a local selection, choose a merge distance above the largest intended gap and below the shortest spacing between points that must remain distinct. If that interval is empty, align and merge the pairs individually. For two isolated pairs expect two fewer vertices. Check the contour again and verify that the new face includes every curl.
+- **A bevel throws streaks across the plate.** Extrude the complete face once for uniform stock thickness. Inspect from an angle. Reduce the bevel while watching the tight inside turns and the notch beside the leaf. A width that fits the broad end can fold the narrow end. If streaks remain with the bevel removed, inspect for doubled faces or a crossed outline.
+- **The fittings vanish in solid view.** Keep a copy of the inner jamb loop for the door blank. Fill, extrude and chamfer the blank, allowing clearance around the rim. Place the straps in elevation, then check each one edge-on against the actual recessed surface. Move each back face onto the leaf along the face normal. Check the upper ring and the frame again with the full assembly visible. A static fit does not establish clearance through an opening motion.
+
 ## Fit arched openings between timber braces
 
 Check a wall from a grazing angle. Give the main posts a clear front plane, recess the secondary braces a little and keep the infill behind both. Verify that each beam still meets the frame at both ends. If rotation is stored on the object and its long axis is local Z, use Local orientation and scale along Z to adjust its length. Inspect the axis gizmo first. A beam tilted in Edit Mode may have completely different local axes.

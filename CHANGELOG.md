@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added local weld and bevel diagnostics for repeated curls and a solid-view check for recessed door fittings.
+
 - Added spacing and bend checks for irregular balusters and a mirrored scroll workflow with endpoint and face checks.
 
 - Added a plaster sculpting sequence covering roof overlaps, Dyntopo attribute loss, arch recovery and clearance for displacement.

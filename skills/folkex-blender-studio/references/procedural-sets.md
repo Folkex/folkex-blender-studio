@@ -478,6 +478,22 @@ Compare an unprocessed still with the same frame after glare and again after len
 
 For an emissive cloud card, trace the image separately to opacity and emission. A darker ramp stop moved toward white can uncover sky through thin parts of the cloud. Lower emission instead when the silhouette is right but high values bury the internal shading. Check shared material users, the glow around the sun and the adjacent sea reflection. If the problem is a pale cliff, inspect its base color curve locally. A color change cannot correct a weak sculpted outline.
 
+## Debug falling foliage from birth to contact
+
+Identify the emitter surface, detached leaf source, effector filter and receiving surface separately. When extracting a leaf from a canopy, check both the UV cutout and the inherited deformation stack. A moving branch bend on the instance source can make every leaf flex together. Inspect the original and the isolated card separately. Keep the source outside the shot and check its shadows. On an emitter particle system, inspect Show Emitter independently under Render and Viewport Display. The rectangular surface can disappear while the instances stay visible.
+
+If leaves appear behind the tree, follow a single birth in plan and side views before changing forces. Keep the footprint inside the crown at both extremes of sway. If births are right but travel is wrong, check that the wind belongs to the filtered collection, then distinguish flow from strength and gravity weight from drag. Verify contact against the actual animated sea surface from a low angle. A particle sliding across the screen is weak evidence of contact and says nothing about coupling to water velocity.
+
+Record output frame rate and range, particle start, end and lifetime, and the actual cached range. A negative start can populate the opening frame. It guarantees neither continuity nor a loop. A 240-frame cache can coexist with emission ending at frame 300. Check the final displayed frame after changing the output, emitter transform, collider height or field. Recalculate the affected cache in the working copy and compare the same frames. Inspect the cutout up close, then check that sparse leaves still read separately from distant birds at the intended display size.
+
+When revising the ridge under a populated path, record each scatter slot before changing visibility. Check the remapped surface, painted weights, contact beneath stones and framing after the sculpt. Compare with the same scatter and grade before attributing a difference to shape alone.
+
+## Reconcile a recovered grade with the saved scene
+
+After reopening a scene, check the terrain silhouette and the compositor chain independently. The shape repair may be saved even when the latest color nodes are gone. Record the actual build, open the verified working copy with scripts disabled, inspect both output branches and obtain a fresh still before evaluating color. A blank backdrop can simply mean the previous render is unavailable.
+
+Keep a note of each node's position, active channel and last verified value. A blue curve can put violet into neutral stone while a global saturation increase pushes both the water and the warm crown. Compare a neutral patch, a bright cloud edge and colored rock at the same exposure. Separate the last visible trial, the last verified save and the frame shown in the final still. Do not infer a delivered sequence or a surviving grade from the last screen image.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

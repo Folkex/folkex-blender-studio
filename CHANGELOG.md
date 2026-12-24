@@ -2,6 +2,10 @@
 
 ## Unreleased · Private preview
 
+- Add recovery checks for a saved sculpt, missing grade nodes and the difference between a visible look and a verified save.
+
+- Document emitter placement, inherited motion, wind filters, collision and cache checks for falling leaves, with terrain revision controls.
+
 - Separate lighting, defocus, shared cloud opacity, emission and post effects during highlight diagnosis.
 
 - Add checks for tree selection and shared motion, flock controller timing and rejected atmosphere planes.

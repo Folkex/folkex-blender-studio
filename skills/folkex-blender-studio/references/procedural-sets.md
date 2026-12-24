@@ -594,6 +594,16 @@ Keep the generator outside its target collection. Check the assigned collection,
 
 For another area, record which parts should remain linked. When independent graph edits are required, copy the wrapper and check any shared nested groups. Confirm the second modifier's collection explicitly. Duplicating the wrapper can still leave both modifiers aimed at the first tower.
 
+## Test a Geo-Scatter biome on a narrow ledge
+
+Write down the emitter object, its mesh, the vertex group and the active system in the list. A gallery can show hundreds of choices even when only one was used. Verify the biome pack and the linked species separately from the engine. If the viewport warns about heavy meshes, use bounds for placement and inspect the actual foliage in a small lit view.
+
+Paint a broken strip along the visible shelf. Keep one strong patch and one clear opening for comparison. On the group, enable the vertex group under Group Culling Masks. If the boxes occupy the opening and avoid the strong patch, reverse the mask and verify both places. Walk the camera above the shelf and check the backs of buildings. A crown can cover the parapet even when its trunk starts well below.
+
+Select the child system for Distribution. Distinguish a requested count from density in instances per square meter and from the survivors after culling. Record the distribution seed. Compare density at fixed size, then vary uniform scale. Random scale amplitude, probability and seed are separate settings. Check the actual panel after dragging.
+
+If a painted patch stays empty, inspect the selected emitter, active group, polarity, surface orientation and any slope or collision filters before adding more trees. A denser band elsewhere can hide the defect. Use a clean comparison copy for trials and keep the original collections intact.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

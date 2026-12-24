@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for a second chest lift during release and a two-view test for a tail that follows a flat path through the air.
+
 - Added a profile check for motion across a sustained call, separating a weight shift over planted paws from continued head movement and testing the join with the last step.
 
 - Added a side-view test for pelvic pitch reversing while the hips still descend during a transfer of support.

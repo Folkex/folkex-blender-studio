@@ -791,6 +791,13 @@ A tail can rise smoothly, seem to wait for a cue and then start wagging. In prof
 - If the rump looks rigid, test a small pelvic turn during the sweep. Compare the tip relative to the hips and against the background. On a rig that inherits the turn, unchanged tail keys can now send the tip too far. Recheck the planted paws and the space between the tail and each hock before keeping the change.
 - When the reference shows a hanging tail, record a raised sweep as an acting choice. Compare the quiet and active versions at the intended screen size to see which keeps attention on the face.
 
+### Check the height of a sweep and the release of the chest
+
+Inspect a held call in profile and from above. Mark the last weight transfer, the sustained effort, the fastest part of the head drop and the final look. Use the same times for both views.
+
+- **Chest.** Track the withers above the paws and the muzzle above the withers. If the animal looks as if it takes a second breath during the release, check whether the front of the spine dips and rebounds while the muzzle keeps descending. On a copy, bring the final chest height closer to the low point and replay from the last footfall. Preserve a recovery that belongs to the performance. Watch the elbows for a sudden buckle.
+- **Tail.** An alternating sweep can look lively from above and rigid in profile. Compare tip height relative to the rump at successive side extremes and at the crossings. If the tip travels at one height, try a small change in pitch at the base across several swings. An arc inherited from the pelvis may already supply that variation. Check the evaluated tip path, including the last swing as the tail drops past the hocks. A shorter projected tail can simply be pointing toward the camera.
+
 ### When a small jaw movement still looks wrong
 
 Compare two walking poses in profile. Measure the gap at the same pair of teeth relative to muzzle length. Check the narrowest and widest openings before the deliberate call begins.

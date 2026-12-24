@@ -37,6 +37,17 @@ Compare Render Layers **Image** with the first processed stage at the same magni
 
 A node can receive an image without contributing anything to the output. Follow its outgoing wire to confirm which version you are judging. After the test, confirm that the intended final stage reaches Composite, then check the saved result against that stage.
 
+## Protect detail while finishing a still
+
+Keep a clean render, the layered master and a comparison copy. Match crop, scale, color profile and a few fixed points before evaluating an overlay. A two-pixel translation can turn a thin rim into two edges.
+
+- **Dust and light.** In a normalized RGB working space, Lighten keeps the larger value per channel. Black contributes nothing and a pale fleck can survive. Screen also leaves black neutral but brightens overlapping midtones. Try it for a soft beam aligned with the scene light. Hide the plate with a black mask. Reveal particles only in lit pockets and check that shaded fur retains depth.
+- **Edge control.** Confirm the mask thumbnail is active before inversion. Test one white dab and verify the mask changes while the plate stays intact. An eraser can write the background color to a mask. Check tool opacity, layer opacity and mask density independently. Moving a linked mask with a plate can also move the light off its intended subject.
+- **Attention.** A masked Levels adjustment with a lower white output can subdue a bright foreground. Check the path to the subject at delivery size. If the brightest grass turns grey or a dark arc outlines the frame, narrow the mask or restore some output range.
+- **New detail.** Only compare an authorized variation separately from the reference. Start hidden. Reveal a small patch, then inspect eyes, ear tips, paws, spokes and repeated hardware at full size. Reject new contours or doubled edges even if the texture looks sharper. Preserve the approved silhouette. A still provides no evidence of stability across animation frames.
+
+Grade a composite copy and confirm the source stack survives. Check clarity and noise reduction on both a smooth shadow and a fine edge at actual pixels. If toggling a layer has no effect, inspect its parent group and any full-frame copy above it. An embedded candidate, an export queue and a visible contribution are three different findings. Keep private images local unless the owner separately authorizes a named service and its access.
+
 ## Diagnose softness in a fur portrait
 
 Save a crop of the pupil, a strongly lit ear and an object near a frame corner. Keep the image, zoom, exposure and display transform fixed while comparing adjacent stages. Include a view at delivery size.

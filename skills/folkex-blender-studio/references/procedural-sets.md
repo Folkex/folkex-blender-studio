@@ -114,6 +114,13 @@ Look along the eave and then along the ridge. Set coverage and pitch on one slop
 
 Keep the live source. On a converted copy with closed tiles, inspect exterior face orientation on **both** slopes before diagnosing a pinched bevel. Correct reversed islands and retry one narrow segment in solid view. Compare object scales when equal offsets give unequal rims. Copying the modifier stack from the active panel can overwrite the target stack, so check for other modifiers first. Inspect the uncovered strip at the peak separately before sizing the ridge pieces.
 
+## Control overlap along a ridge
+
+- Shape the cross section of one closed cap against the gable. Use enough segments to describe its crown. Check the small perimeter bevel with flat shading and applied scale on a copy. Set the angle limit between the shallow changes across the arch and the corners that need a rim.
+- Measure the repeat along the ridge. For identical straight repeats of projected length L with constant step D, overlap is L minus D and the run covers L plus (count minus one) times D. A relative offset changes with the source bounds. Use a constant local step with the other offsets off if changing one end must leave spacing fixed.
+- Box-select the full end through the mesh using X-Ray. Inspect the underside before aligning that section along the length axis. Add transverse loops so the raised lip can curve into the next cap. Reduce the proportional editing radius if the opposite end lifts. Check the contact at both gables after changing the profile.
+- Check proportional editing again in the active editor. For unique samples of an image, keep the editable row and apply the array on a working copy. Reproject the islands together. Inspect both UV overlap and the scale of recognizable marks beside the shingles. Applying the array alone can leave stacked UVs.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

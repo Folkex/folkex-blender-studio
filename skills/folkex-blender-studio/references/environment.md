@@ -26,6 +26,22 @@ Use two perpendicular elevations. In the gable view, a simple box with both long
 
 If the width remains stable but a patch flickers as the view moves, hide the original slope temporarily on a working copy. If that removes the patch, inspect for coincident surfaces before changing smoothing. Keep a single intended visible surface at the overlap. Check any inner cap after extrusion. Vegetation can hide the symptom during inspection.
 
+## Refine a timber edge without losing the arch
+
+**Correct the silhouette first.** A centered loop cut on a straight chord still lies on that chord. In elevation, add a transverse section only where a break is visible and reposition the entire new cross section. Move front and back together. Check both the upper contour and the clearance underneath before beveling the long borders.
+
+**Vary the highlight second.** A one-segment bevel provides a strip with two distinct boundaries. Preserve the outer contour. Select one vertex where the chamfer meets the broad face and use Vertex Slide (G twice in the default keymap) toward the interior of that face. Follow the slide guide. Check the result in a grazing view. If the corner changes position or the strip pinches to zero, undo and inspect the chosen edge. Space a few wider stretches between quiet stretches. Keep bearing faces and post contacts fixed.
+
+**Close the underside.** For a porch lining, copy the inward faces of the fascia in place, separate them and extend the new strip as a region toward the wall in a single direction. That carries the same arch through the porch depth. Check the back intersection and both ends from below. Inspect the shared start plane for overlapping visible faces and verify normals on the underside. A radial extrusion along normals would change the arch radius.
+
+## Derive round trim from an existing reveal
+
+Use just the wall of the circular cut. Duplicate its face strip in place and separate it. Keep the original opening intact. Inspect the entire loop and the back edge in wireframe. If the selection stops at a nearly invisible wedge, isolate that area. Dissolve an unnecessary subdivision only if the faces can remain continuous. Merge a confirmed duplicate pair at its center only when the midpoint is acceptable. Recheck the radial edges and face orientation before extrusion.
+
+Extrude the strip along its normals and check the sign in preview. Measure the inner radius, outer radius and projection from the wall separately. Scaling the whole ring about its center by 1.05 increases all three dimensions of the mesh by 5%, including its depth. To preserve depth, constrain scaling to the opening plane. For a pure change of projection, translate along the wall normal. An origin computed from unevenly spaced vertices can drift. Compare the ring center to the original opening center or use the known center as the pivot.
+
+Check for a continuous highlight after rounding the concentric borders. If the highlight breaks in just one place, inspect the local topology before increasing bevel segments. If the silhouette is polygonal around the entire circle, inspect the number of radial divisions instead.
+
 ## Fit arched openings between timber braces
 
 Check a wall from a grazing angle. Give the main posts a clear front plane, recess the secondary braces a little and keep the infill behind both. Verify that each beam still meets the frame at both ends. If rotation is stored on the object and its long axis is local Z, use Local orientation and scale along Z to adjust its length. Inspect the axis gizmo first. A beam tilted in Edit Mode may have completely different local axes.

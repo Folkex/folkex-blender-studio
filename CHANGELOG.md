@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated timber silhouette edits from chamfer wear and documented matching a soffit or round surround to existing geometry.
+
 - Added a two-corner fit check for arched glazing bars and a clearance test for bevels on thin trim.
 
 - Documented stepped dormer trim, paired flare adjustments and glazing clearance checks independent of personal shortcut assignments.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a nose trajectory check for a stalled head lift, including neck cancellation and separate checks of path shape and timing.
+
 - Added a four-event test for a sticky toe caused by premature wrist motion and a second pass on the elbow path.
 
 - Added a foreleg loading check that relates elbow lock to shoulder height, pastern tilt and the end of a standing gesture.

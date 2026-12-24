@@ -847,6 +847,14 @@ On a rig that allows translation here, test carrying the preceding offset throug
 
 To check the timing, draw one line from the neck base to the skull and another along the upper muzzle. Compare the changes in each over equal intervals from a consistent side view. The neck can already be climbing while the muzzle is almost level. Fit the faster rise and the slower approach to the hold at the base and middle, then correct the remaining skull angle. Recheck the combined motion in the full shot. A camera turn can shorten either projected line.
 
+### When the muzzle stalls halfway up
+
+Judge the angle of the upper muzzle and the travel of the nose separately. In a fixed side view, track the nose tip and a point near the base of the skull at equal intervals. If the skull keeps turning but the tip stalls, check whether motion from the neck cancels the rise. A smooth pitch curve alone cannot establish a clean arc.
+
+Use a bone endpoint that stays on the tip through the lift. Verify it against the mesh with any facial motion active. Follow the frame numbers to separate the ascent from the return. Closely spaced dots suggest a slowdown. A corner indicates a change of direction. A clean curve can have uneven spacing. Check for a turn in depth before treating either as an error.
+
+If the pitch already agrees with the reference, try a small change at the neck base over the approach to the corner on a duplicate action. Refresh the path and check the frames on both sides. Preserve an intentional hesitation and the final pointing direction. Reject the change if the throat pinches, the withers pop or the jaw now appears to bite during the lift. Replay without paths from the last moving step.
+
 ### Check a sustained call against the last planted paw
 
 In a fixed side view, mark the last settled forepaw, the withers and the nose. At each reversal of the body, measure the horizontal distance from paw to withers and from withers to nose. Keep the signs. If the withers retreat two grid divisions while the nose advances two relative to the withers, the nose holds its screen position. Check the upper muzzle angle and throat outline before adding more motion to the head.

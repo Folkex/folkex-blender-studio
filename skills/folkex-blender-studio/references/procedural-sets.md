@@ -215,6 +215,12 @@ Compare a generated stone against the existing courses before changing transform
 2. Duplicate the object for each lower course so the generator inputs can vary independently. Lower the copy and enlarge its curve in Edit Mode. If a test rotation opens a crescent on one side, cancel and check the pivot. Set the origins to a cursor on the common axis. Vary seeds and rotate each course to stagger the joints while preserving support under the ends.
 3. Keep the live sources. Convert a working set to mesh, then use multi-object Edit Mode to select the connected stones of the approach. Verify that seam delimiters do not split a stone and that adjacent stones do not share vertices. Invert the selection and inspect it from above and behind before removing the excess. Reveal the ground and inspect every tread from below as well as above. Keep the straight blockout in its own excluded collection.
 
+### Preserve the rise while seating the stair
+
+When two stones lift together, first check whether they share an edge. Smooth proportional editing can reach a nearby disconnected island through space. On a working copy, compare the same vertex, radius and vertical displacement with Connected Only off and on, undoing each trial. If motion still crosses the seam, check for a bridge or a second selected island. A smaller move alone can hide spill. For a corner correction use the global XY plane handle and verify a zero Z delta. Reduce the radius until the next corner holds, but increase it again if the top pinches.
+
+Inspect the underside of the lowest row in profile. If the entire run extends below the base, give the descent enough horizontal room before deepening the hill. Recheck scale and height independently. Carve a shallow corridor with inverted Draw, leaving some stone ends buried. From the side, a small Grab stroke can raise a shoulder. In a setup where Ctrl constrains Grab to the normal, a bank can move outward as well as up. Undo any spike, enlarge the footprint, shorten the stroke and smooth the transition. Orbit to the back and check the silhouette with vegetation hidden. Visible contact does not establish a sealed mesh or a collision surface.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

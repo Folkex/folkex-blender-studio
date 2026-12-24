@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a controlled falloff test for stair joints and a profile check for seating rigid courses into sculpted banks.
+
 - Added a procedure for fitting concentric stone courses, correcting an offset pivot and extracting complete treads across several objects.
 
 - Added checks for a live masonry source, shared node groups and inherited scale before fitting curved steps.

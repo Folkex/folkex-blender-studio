@@ -58,6 +58,16 @@ A welded joint can keep two timbers together. Detached hardware can add objects.
 
 After separation, the objects can still share the old origin position. For a static frame, select the intended pieces in Object Mode and choose Set Origin → Origin to Geometry. Check that each origin moved to its member and the joints stayed in place. Retain intentional pivots such as a hinge. An origin change cannot recover local axes lost during a join.
 
+## Tune wear on a joined frame and correct the exceptions
+
+For a reference using **One Click Damage**, verify the exact build and edition before reproduction. The controls here refer to v2.3.0. Keep source objects and their modifiers intact. On a separate working copy, check which modifiers would survive a join and compare the joined silhouette to the original before adding any wear.
+
+1. Record the active object, dimensions, scale, noise type and seed, Relative Scale setting and reference object. Use Make Damage to create an editable effect. Leave Bake and Apply alone during tuning.
+2. With the viewpoint fixed, examine three places together. Find the thinnest continuous roof strip, a post at a joint and a broad beam. Reduce Damage first if the strip breaks into islands. Check whether opposing dents nearly meet across the post. An intact wide beam can conceal a failing rail.
+3. Hold Damage fixed while comparing Voxel Size. Judge the edge profile and any new gaps at both close and final display size. Keep the chosen voxel setting fixed during the next amount comparison. Record the confirmed field values separately. A Damage percentage does not measure the fraction of the timber removed.
+4. For a single exception, separate its linked base geometry with P → Selection. Check the live modifier and its inputs on both objects. Recheck the result immediately after separation because the bounds may have changed. Adjust only the isolated object's amount and compare a neighboring edge before and after. If both change, check for synchronized controls or a shared node edit.
+5. Restore the walls, roof and trim. Inspect from below, along the rail and across the gable. Reject floating fragments, broken bearing contacts or a change that reads as a collapsed corner at the intended camera distance.
+
 ## Fit arched openings between timber braces
 
 Check a wall from a grazing angle. Give the main posts a clear front plane, recess the secondary braces a little and keep the infill behind both. Verify that each beam still meets the frame at both ends. If rotation is stored on the object and its long axis is local Z, use Local orientation and scale along Z to adjust its length. Inspect the axis gizmo first. A beam tilted in Edit Mode may have completely different local axes.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented how to tune live One Click Damage, detect broken roof strips and adjust one timber independently.
+
 - Added a four-rail check for applied bevels, hidden duplicates and per-piece origins after separation.
 
 - Added deck pitch and stair finish checks, a curved bracket width diagnostic, targeted bevel repair and projection checks for small accents.

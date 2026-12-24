@@ -448,6 +448,18 @@ For boulders on the underside, record the selected system and inspect its Densit
 
 After correcting the mask, assess a large-rock layer separately from the gravel layers. Check the landing of the largest piece from a grazing angle and the spacing at camera scale. Distinguish a count field on the active system from a total across the terrain. A high count, a narrow allowed area and a large footprint can cause crowding together.
 
+## Keep foreground flowers readable through the lens
+
+Use one view for the shot and another for the camera frustum. Check the direction of a snap. Cursor to Selected sets a reference location. Selection to Cursor moves the plant to that location. A temporary marker can establish a point in front of the lens. Verify that the plant is active before moving it. A small accidental camera move alters the composition of the entire coast.
+
+If a near flower becomes an indistinct disk, identify the intended focus subject and check whether an object or a distance controls focus. Hold that plane steady. Compare a higher f-stop, then move the plant away from the lens in the auxiliary view. Depth changes its apparent size too. Recheck petal overlap, stem termination, near clipping and the empty space around the distant subject at the intended output size.
+
+## Transfer a bend without accidentally sharing its timing
+
+Check that the stem has enough geometry to bend, that the local axis gives the intended lean and that the base stays planted. Key the neutral Simple Deform Bend angle and inspect its F-curve. A Noise modifier on that curve can vary the angle. Adjust Scale for the time span of fluctuations and Strength for amplitude. Follow a petal tip and the base through several peaks. Inspect a loop boundary separately.
+
+A copied modifier can leave a second flower frozen at the source's angle on the transfer frame. Select the recipient alone. Check the angle curve, its data path and the actual change between two frames. Linking animation data can make edits propagate to multiple plants. Check action users and slots before adjusting Noise. If the stems need separate timing, use independent animation data or key each recipient and verify that an offset edit leaves its neighbor unchanged. A moving foreground plant proves nothing about the animation of a particle meadow.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

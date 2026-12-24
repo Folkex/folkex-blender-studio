@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a two-view focus check for near flowers and distinguish a copied bend angle from shared or independent animation.
+
 - Trace multi-system rock presets, repeated source shapes, shared users and hidden weight spill on the underside of a cliff.
 
 - Cover level-specific cliff maps, linked rock placement, shared sculpt targets and color checks under consistent lighting.

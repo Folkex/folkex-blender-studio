@@ -610,6 +610,14 @@ On a copy, hold the skull still and preserve the underlying expression. Pick a h
 3. Restore both. If each pass looks small but the opening doubles, check whether the rows travel apart at the same instant. Reduce the secondary excursion around the held pose and recheck the smallest gap. If only the amount of visible tooth doubles, inspect shared and individual lip controls for overlapping lift.
 4. Replay with the walk and turn restored. Keep the pulse subordinate to the main reveal. If the mouth peaks before the intended accent, compare how much lift remains at the end of the quiet interval. Lower an early overshoot and check the transition again before pushing the strongest pose further.
 
+### Did the reaction start before the animal noticed its target?
+
+For a shot where the animal should look first and then react, mark the first readable change of gaze, the arrival of the head and the first visible change at the lip. Record these again after refining the turn. Slowing the arrival can reverse the intended order even when the facial animation was untouched.
+
+Compare a view fixed to the skull with the intended camera. If the canine appears early only from the camera, check which part of the turn uncovers it. Retiming the face may do little for a visibility change caused by the view. If the lip rises early in both views, try delaying the reaction as a unit on a copy. Include its lead-in, correlated folds and return to rest. Check the channel list for blink, gaze and head controls before moving keys. Keep independent events on their own marks.
+
+Replay through the next step. A delayed onset can leave teeth showing after the animal looks away. If the exit was already right, keep its endpoint and shorten the moving hold first. Recheck the last tremor and the time available for the lip to settle. A reaction that anticipates the turn may be intentional in a different performance.
+
 ### Plan one stop and one call
 
 Choose a continuous wide shot for the order of steps. Mark the last moving paw, its first contact, the end of its slide if any, the end of forward travel and the onset of the head lift. The animal may already be lifting its muzzle while a paw is still in flight. A cut from a walk to a standing pose leaves that order unresolved.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added resource checks for one-tile generators, shader swatches, meadow source collections and opaque RGBA plates.
+
 - Added a viewport recovery sequence for orbit drift, opposing views and apparent gaps during reference checks.
 
 - Added a two-way resource inventory and a diagnostic for changes to the mix of meadow layers between preview and render.

@@ -8,6 +8,14 @@ Count distinct entry points, modifier uses, helper groups and shader examples se
 
 For a meadow, compare the viewport and render density pairs for grass and stems independently. If grass triples but stems only double, the relative mix changes even when both layers become denser. First verify which branches consume those values. Masks, surface area, spacing and later deletions can change the actual counts. Use a visible stair edge or a path opening as a repeatable coverage check.
 
+## Tell the generator, its inputs and a swatch apart
+
+A material sample and a roof generator can both start from an eight-vertex box. With each selected in turn, record the object, the base material and the group on the modifier. A repeating roof may show just one tile at its initial count. Check the count in each direction and the material assigned inside the group before concluding that the rows or their surface are missing.
+
+For a planted patch, distinguish the receiving object from the loose specimens arranged beside it. Expand the source collections and match each to the actual modifier socket. Selecting a grass blade may expose only a smoothing angle. Select the receiver to find density and variation. Check the source collection's direct visibility separately from its use by the generator. A visible plant on the sample board cannot establish which species the generator draws.
+
+For a supplied backdrop, record the exact filename, size, channel layout and alpha range. An RGBA plate can be opaque throughout. Confirm the subject matte on the foreground branch. Check a fine leaf edge against the original plate before attributing a fringe to the plant shader.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

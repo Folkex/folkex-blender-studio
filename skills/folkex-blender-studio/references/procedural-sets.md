@@ -139,6 +139,18 @@ Place the trim origin on the intersection of the two intended mirror planes. For
 
 Sight along the cap overlaps before changing the timber below. A sliver sticking through the cap may belong to another roof piece. Identify the face and confirm the transform axis in the viewport. Adjust the beam's reach with its end face and its section with the side band, checking both ends again. Rotate only the exposed end UV if needed. A square UV outline can look unchanged after a quarter turn, so compare a visible grain line. Hide the blockout briefly and check where each gable actually meets the posts.
 
+## Fit four rails and a windlass
+
+Check the top of every post with the wall proxy hidden. Sight along a beam, then around its corner. A convincing front silhouette can conceal daylight above the post or an end poking through the sloping trim. Work on the full span first and change a single face only where an end has to sit deeper. Recheck grain density on any side that grew.
+
+A pair of crossbeams can be a useful starting point for the side rails. A common trap is moving only the rear beam for clearance, then duplicating and rotating the **pair** a quarter turn. The edited spacing and offset rotate too. Compare the signed distances from the center plane. If equal spacing is intended, keep the well-seated side on a copy and mirror it about the center. Check the local axes of the rotated object. A local Y reflection may now work across world X. An explicit centered Mirror Object is useful when the set stands away from the world origin. Inspect the source and the reflection at both ends.
+
+Lay out the moving parts before closing the walls.
+
+1. Mark two bearing centers and a clear vertical path for the bucket. In an end view line up the wheel hub and shaft. In a side view check how far the shaft reaches past each support.
+2. To run a default vertical cylinder along world Y, rotate around global X by a quarter turn. Translation changes its position only. Check shaft thickness against the overall silhouette. Uniform resizing also changes reach, so restore length along the shaft axis. Extend just one end if only the wheel side should protrude.
+3. Treat the shaft, wheel and hanging load as a blockout until the bearings, rope and travel have been checked. For a moving asset verify the spin axis, the wheel's swept clearance from the eave and the path of the loaded bucket through the opening. A visually aligned wheel alone provides no evidence of working motion.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

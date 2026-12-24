@@ -50,6 +50,14 @@ Keep a level patch under the structure and let the outer terrain fall away. An i
 
 In Solid view, hold the camera and selection still. Toggle Screen cavity and compare a convex lip with the inside of a joint. Record Ridge and Valley separately. Look for a thin bright line that disappears without moving the outline. That line cannot establish a bevel, a contact shadow or the finish under render lighting. For a regular cylinder with 32 sides the wall normals turn by 11.25 degrees between neighbors, while a flat cap meets a straight wall at 90 degrees. Angle smoothing between those values can soften the wall and keep the cap distinct. Verify the option is enabled before reading its threshold.
 
+## Wrap a repeated wall around a new path
+
+Check how the modifier uses its input. On an independent working copy of a curve host, move an endpoint along the run. Extra units along the extension and a bend that travels through every row indicate a path-driven arrangement. Keep a reference copy. Verify whether the curve data, node group and settings are shared before editing. A duplicate can still use the same group.
+
+To change a straight run into a ring, keep the working host in Edit Mode. Remove the old spline's points, check that the modifier is still assigned, then add a circle inside the same curve. A blank result between these operations can be the expected response to an empty input. Check the cursor, alignment, center and separate object origin. Isolate the ring with its footing, then alone. Inspect the handles in plan and from below. A small out-of-plane handle move can lift a whole stack of otherwise level blocks.
+
+Inspect the joints with a clear view of the individual blocks. For density checks, compare the wire pattern and memory at a low resolution, raise it in small steps, then revisit the original value. A static triangle counter in Edit Mode can coexist with a much denser evaluated result. Record the selection, mode and memory scope. Whole-scene memory cannot establish the cost of a single unit.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

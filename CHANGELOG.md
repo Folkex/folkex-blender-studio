@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a curve-host check for wall generators, a ring conversion sequence and a way to spot misleading geometry counts.
+
 - Added checks for ground slope, usable tread depth, reverse views and the separate effects of cavity and angle smoothing.
 
 - Added a figure-based shelter blockout, independent rim and floor checks, gable construction and support clearance diagnostics.

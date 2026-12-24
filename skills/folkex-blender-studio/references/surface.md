@@ -87,6 +87,14 @@ Isolate the intended timber pieces in Object Mode with Shift+H. Look for missing
 2. On a test copy, select the intended recipients and make the source active last. Use Ctrl+L → Link Materials only where sharing the source slots is appropriate. Check one recipient and one excluded piece in Material Preview. A shared shader change affects its users. Count actual objects separately from data-block users.
 3. If a curved beam looks streaked but a straight beam looks correct with the same material, inspect their active UV maps before editing the shared Mapping node. Frame one linked mesh island at a time. Compare its long direction to the grain and check the inside and outside of the turn for scale. Several coincident cube nets can look like a single cross. Material sharing alone neither joins meshes nor repairs an unwrap.
 
+## Check mirrored timber and mitered feet
+
+A horizontal line in the image editor can run upright on a post. Trace the active UV set through Mapping first. A quarter turn around Z exchanges the two texture directions. Track a distinctive knot on the shaded model. If four supports repeat the same knot, preserve the mirrored source, apply Mirror to a copy and distribute the resulting face islands across different parts of the image.
+
+Inspect the sloped faces of the foot separately. An angle-based projection can group four sides that need different grain directions. With UV Sync Selection enabled, pick opposing faces and check their highlights on the mesh. Split and rotate only the incorrect pair. Verify that both corners read along the trim. Overlapping coordinates can intentionally sample a repeating image. For a unique bake use a separate, non-overlapping layout with padding.
+
+Compare a flat face and a corner in a lit Cycles preview. Two Bevel shader nodes at different radii can feed a Difference mix and ramp to tint a thin wear band. If the whole sample is dark, check World illumination before changing the mask. Inspect the actual narrow faces from the Bevel modifier separately for stretching. Verify edge color again in the target renderer.
+
 ## Make grain follow an arched strip
 
 Check the grain at the crown, the two sloping shoulders and a straight length. A projection that looks convincing at one end can run across the board halfway round. Work on a copy of the active UV map and confirm which side you are editing by selecting a single face on the model. Overlapping front and back projections can look identical in the UV Editor.

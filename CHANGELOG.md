@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for mirrored grain, UV rotation at mitered feet and the distinction between shaded wear and bevel geometry.
+
 - Add a lattice test for roof assemblies and checks for changed bevels, lost modifiers and exposed decking.
 
 - Document ridge cap spacing, through-selection checks, controlled lip curvature and UV variation.

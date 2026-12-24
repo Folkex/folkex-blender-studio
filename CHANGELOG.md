@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a live masonry source, shared node groups and inherited scale before fitting curved steps.
+
 - Added terrain fitting around stairs, checks for lost sculpt attributes and a wireframe test for relative detail.
 
 - Add a side panel check for normal direction, rib contact, grain placement and modifier inheritance when joining trim.

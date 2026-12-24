@@ -203,6 +203,12 @@ Use short Draw strokes to bias the high ground toward the structure. Reverse a s
 - Check the Dyntopo switch again after inspecting the mesh in Edit Mode. A previously triangulated surface can remain visible with the switch off.
 - For Relative Detail with Subdivide Collapse, compare the wireframe under a fresh stroke at two zoom levels. At a fixed pixel target a close stroke can add small triangles, while a distant pass can collapse them and erase a ridge. Zooming alone does not edit the mesh. Brush radius controls coverage and strength controls displacement. Reduce Detail Size only if the feature needs finer edges and the extra geometry fits the budget.
 
+## Recover a masonry generator for a curved approach
+
+Inspect the selected object's data type and modifier stack. A finished wall can be a mesh while its preparation collection still contains a curve with an editable wall generator. Duplicate that source into the working collection and exclude the preparation collection again. Check that the copy remains visible and still generates blocks. A duplicate may share its node group. Adjust exposed modifier inputs on the copy and avoid editing the shared graph.
+
+Compare a generated stone against the existing courses before changing transforms. Clearing rotation can lay the row flat. Clearing a nonuniform scale can also change the stone sizes. Check dimensions after each operation and restore the matching scale if needed. On a verified curve copy, replace the spline in Edit Mode with a circle centered on the structure. Adjust the path for the footprint and the brick parameters for individual proportions. Check the result against a foot and the available landing. If the object has only baked faces, return to the editable source before using this procedure.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

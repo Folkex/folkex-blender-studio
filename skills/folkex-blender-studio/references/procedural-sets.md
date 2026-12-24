@@ -460,6 +460,16 @@ Check that the stem has enough geometry to bend, that the local axis gives the i
 
 A copied modifier can leave a second flower frozen at the source's angle on the transfer frame. Select the recipient alone. Check the angle curve, its data path and the actual change between two frames. Linking animation data can make edits propagate to multiple plants. Check action users and slots before adjusting Noise. If the stems need separate timing, use independent animation data or key each recipient and verify that an offset edit leaves its neighbor unchanged. A moving foreground plant proves nothing about the animation of a particle meadow.
 
+## Audit wind, flock paths and the distant horizon in the same shot
+
+For a layered crown, look for a second trunk at the base and open gaps at the extremes of sway. Before blaming a wind preset, check that the active object is recognized by the asset tools. Compare the state before and after applying wind, inspect the actual modifier or animation data and follow a named leaf across frames. A menu confirmation alone establishes no motion. Document the exact library and selection if the tree stays still. Obtain approval before changing a required wind system.
+
+If two trees deliberately share one bend, inspect the axis, origin and animation path on each. The same angle can move a taller crown much farther. Compare the fixed trunk, the outer tips and where one crown overlaps the other. Independent timing is useful on separate stems but can expose a join in a composite tree.
+
+For an appended flock, distinguish the library collection from the selected flight controller. Check count, seed, start time, speed and loop on each copy. Hide path guides for a silhouette check, then revisit the guides to find crossings with the canopy and camera. Compare the first and last displayed positions through a wrap. A loop switch on one controller does not establish a seamless shot.
+
+Check the original cloud and any added atmosphere sheet separately from a wide view. A straight line moving across the horizon with one sheet identifies a coverage issue. An alpha surface attenuates the view at that surface. A lone open face does not bound a fog volume. Check the mesh, output socket and light path before diagnosing a density problem. Compare both the sky and the foreground against the prior state. Keep a rejected trial out of the final dependency list.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

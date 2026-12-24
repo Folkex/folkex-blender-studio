@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a pitched roof workflow separating plank gaps, bend, orientation, grain checks and tile assignment.
+
 - Added separate checks for mesh-island color, UV repetition, bevel-normal edge response and the placement of opaque stylized water.
 
 - Added a polygon-to-material inspection sequence covering slot replacement, shared edits, map interpretation and a lighting check for dark glass.

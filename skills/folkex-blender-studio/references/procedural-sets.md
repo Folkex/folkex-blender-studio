@@ -100,6 +100,14 @@ For relief on a thin stone, inspect the order Solidify, Bevel, Simple subdivisio
 
 Read the actual units in the panel. A 3 mm bevel on a 56 mm slab leaves most of a square side intact. A 30 mm bevel on both long edges would exhaust the available height before reaching the requested width. Check overlap clamping, angle selection and scale before changing the number of segments.
 
+## Fit paired board panels under a tiled roof
+
+1. Isolate the active panel and read the modifier group name. Unrelated controls such as mortar or wall layers are a reason to check the active object and pinned properties before changing inputs.
+2. Set the board count and spacing in plan, then check pitch and overhang against the gable in elevation. For an even bow, begin with equal bend limits. Recheck after changing length. Inspect the eaves for individual boards twisting away from their neighbors. Reduce rotation and thickness variation independently.
+3. Check seams from underneath against bright surroundings. Use the gap control for separation. Narrowing a gap still leaves an opening. Inspect the finished covering for stray light and collisions.
+4. Verify grain along each board after resizing. A different seed can make one preview look right while changing the shape too. Record accepted seeds and check the evaluated UVs again after any regeneration.
+5. On a symmetric footprint, a half turn about the vertical axis can place a duplicate on the opposite slope after translation. Confirm ridge contact and overhang on both ends. Keep the covering editable separately. Verify its material in the generator input and fit the rows to the curved support before judging the silhouette.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

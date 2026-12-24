@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a four-way playback check for a heavy footfall after editing both the airborne approach and the loaded joint.
+
 - Added a timing check for a facial reaction after a head turn, including accidental blink selection, camera visibility and release timing.
 
 - Added a way to isolate excessive jaw motion after layering upper muzzle controls and a check for an early peak that steals the main lift.

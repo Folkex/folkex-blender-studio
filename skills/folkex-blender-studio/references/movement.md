@@ -458,6 +458,19 @@ Play the whole animal small enough to see the legs, spine and head at once. Ask 
 - **The paws skim the surface.** Compare the lowest toe at the last two airborne poses and at first touch. A high swing peak can still end in a long low glide. If the reference carries the paw higher into the approach, lift only the airborne segment, keeping contact time and position. Inspect the pasted curve at both joins and check each paw against its own ground plane. Stop if a new vertical snap appears.
 - **Both forelegs stretch at reach.** Compare equivalent points half a stride apart in a symmetric walk. If both legs run out of bend and both paws land correctly, test a small downward offset of the chest height curve on a copy. Keep its timing and range. Recheck shoulder shape, elbow bend under load, the lowest chest position and world contact. If the problem occurs on one side only, inspect that limb and its target first.
 
+### When a shuffle turns into a stomp
+
+A higher approach and a deeper bend under load can each help in isolation. Together they can turn a light step into a stomp. Save the original curves and compare four versions of the same contact on a copy. Keep speed, ground, travel and camera fixed. Use complete poses if the controls are coupled.
+
+| Version | What to compare |
+|---|---|
+| Original | Mark the last two airborne poses, first pad contact, lowest joint position and start of recovery. |
+| Higher approach only | Track the lowest toe. If most of its descent now happens in the last interval, reduce the late lift and keep the intended swing peak. |
+| Deeper yield only | Follow the joint above the planted pad. If it keeps dropping after the body has begun to unload that side, check the timing of recovery before deepening the bend. |
+| Both changes | Watch the full silhouette at speed. If the hard impact appears only here, try a smaller change on one side of contact at a time. |
+
+Confirm that the contact frame and ground point stayed fixed in all four versions. If the pad slips, the comparison cannot isolate impact. Check the support first. Before transferring the revision, compare the opposite limb at its own landing and inspect the next repeat. A visible bend is evidence of a pose change. It does not measure force.
+
 ### When a smooth swing still feels slow
 
 Compare the last loaded toe, the passing pose and the next contact in a fixed view at matched speed. If the foot leaves earlier than the reference but lands on time, it may be spending too long in the air. Pushing it farther forward halfway through the swing can make the approach look better while the early departure remains.

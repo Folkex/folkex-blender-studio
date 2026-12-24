@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add frame boundary selection, Magic UV island transfer diagnostics and weathered atlas placement for lit panes.
+
 - Document bay counts, collar and eave corrections and an aligned side-wall copy for the lantern frame and glass.
 
 - Add a bent-strip bevel diagnostic and check chain pitch, ring orientation and endpoint fit after adjusting the guide.

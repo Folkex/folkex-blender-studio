@@ -245,6 +245,22 @@ Count the openings before choosing the cylinder resolution. For six posts on alt
 - Inspect the eave in smooth shading. Mark a perimeter sharp where a highlight should break and check the normal settings in the actual Blender version. A shading break adds no projection. If the outline still fails in profile, adjust the geometry.
 - Duplicate only the side-wall belt in place, cancel the translation and use Separate by Selection. Verify the two matching parts by temporarily moving one and restoring it. Keep one surface intact until the openings are defined on the other. Coincident full walls are a construction stage. Check for double faces, clearance, inward normals and visible gaps at both lips before evaluating the glass.
 
+### Select the metal frame again without picking each bar
+
+On a duplicate side wall, reserve one horizontal row for curvature and another for a cross rail. Bevel the rail and alternating vertical edges together with one segment. Extrude the resulting strips as a connected region, offset along normals and check the intersections. Change height by moving complete rows through both aligned parts. Scaling everything vertically thickens horizontal rails relative to posts.
+
+1. With the projected faces selected, grow once to include their side walls. Verify where the selection ends. In edge mode use Select Loops → Select Boundary Loop, then mark the perimeter as seams. In face mode test Select Linked with Seam as its delimiter. The metal selection should include the entire rail, all posts and their returns. A missed seam leaks into a pane. A sharp edge controls shading independently.
+2. Restore the caps. Check the original side wall behind the cage. On a working copy remove redundant faces only after confirming that the pane surfaces remain intact. An intentionally separate emissive core has a different role. Check local isolation separately from hidden objects if the scene does not return.
+3. After projection use UV Sync Selection to compare each seam-bounded mesh patch with its UV islands. In this layout a lower pane spans four quads and an upper pane spans two. If one pane maps to separate columns, unwrap just the linked pane. Normalize relative density with Average Islands Scale before art-directed fitting.
+
+### Fit repeated panes to a weathered atlas
+
+Confirm the requested Magic UV build for the target Blender version. In the UV editor sidebar use the **Island** row of Copy/Paste UV. Select one complete source island, copy, then select only matching targets and paste. Work on one topology class at a time. Verify the resulting overlap in both editors. A single outline can conceal a missing face.
+
+- For a removed BMesh reference, reselect and make a fresh copy in the current Edit Mode session. If the error persists, record the build and traceback. For a leftover quad, trace the pane from the mesh and repair its unwrap before retrying. Packing with Merge Overlapping alone does not create a matched stack.
+- With synchronization enabled, select the parked pane stacks and check that no bars light up in the mesh. Assign the glass slot to those faces. Disable sync to isolate their UVs. If dirt cuts through the bright center, check for a painted tile boundary. Move one stack at a time and widen just the narrow end in UV space if needed. Inspect any resulting distortion, padding and texture bleed at distance.
+- Move a few entire islands into neighboring cells for variation. Use shared coordinates only for deliberate repeats. Keep a separate nonoverlapping layout for unique bakes. Inspect the rear bars through the glass against a bright and a dark background. A bright pane alone does not establish how much light reaches nearby wood.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

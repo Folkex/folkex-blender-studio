@@ -68,6 +68,17 @@ For a reference using **One Click Damage**, verify the exact build and edition b
 4. For a single exception, separate its linked base geometry with P → Selection. Check the live modifier and its inputs on both objects. Recheck the result immediately after separation because the bounds may have changed. Adjust only the isolated object's amount and compare a neighboring edge before and after. If both change, check for synchronized controls or a shared node edit.
 5. Restore the walls, roof and trim. Inspect from below, along the rail and across the gable. Reject floating fragments, broken bearing contacts or a change that reads as a collapsed corner at the intended camera distance.
 
+## Sculpt plaster without losing a clean opening
+
+Resolve roof interference before adding relief. If two surfaces coincide, isolate the wall shell. Removing an unused top face leaves an open boundary. Confirm that the shell can stay open. For a lining that must keep its thickness and curve, move its connected upper band down together and inspect clearance at the arch crest and both returns. Check the underside for collapsed faces.
+
+**Save the trim first.** Keep a clean copy of the opening, its sill line and its frame on a separate mesh. Dyntopo changes connectivity and can discard UVs, colors and other attributes. Use an independent sculpt copy before creating surface data that must survive. Keep the original and the sculpt copy distinguishable.
+
+- Check the active wall and the Dyntopo toggle after a mode change. With Relative Detail and Subdivide Collapse, a smaller pixel setting requests finer local triangles at a fixed zoom. Compare two strokes from the same distance with the wireframe overlay. A dense patch beside coarse triangles is expected. Check for long stretched triangles around the rim.
+- Use Clay Strips for shallow raised patches between timbers. Size controls the footprint, strength controls the influence and Ctrl inverts a raising stroke. Brush with Shift over selected peaks to soften the geometry. Shade Flat can help inspect the faces without changing the relief. Check that plaster stays behind the trim from a grazing angle.
+- If a missing trim is discovered after triangulation, use an intact matching frame from the same design. Duplicate only its border and separate the copy. Match the width and sill in elevation. Select the entire curved portion through its depth, including both spring points. Translate this section vertically to lengthen the straight jambs without stretching the semicircle. Check the crown, sill and projection from the side before resuming sculpting.
+- Reserve space for any later displacement. If the nearest wall surface sits 7 mm behind a reveal and the material can push it 5 mm toward the viewer along that axis, only 2 mm of clearance remains. Check the narrowest gap again with the final surface enabled.
+
 ## Fit arched openings between timber braces
 
 Check a wall from a grazing angle. Give the main posts a clear front plane, recess the secondary braces a little and keep the infill behind both. Verify that each beam still meets the frame at both ends. If rotation is stored on the object and its long axis is local Z, use Local orientation and scale along Z to adjust its length. Inspect the axis gizmo first. A beam tilted in Edit Mode may have completely different local axes.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a plaster sculpting sequence covering roof overlaps, Dyntopo attribute loss, arch recovery and clearance for displacement.
+
 - Documented how to tune live One Click Damage, detect broken roof strips and adjust one timber independently.
 
 - Added a four-rail check for applied bevels, hidden duplicates and per-piece origins after separation.

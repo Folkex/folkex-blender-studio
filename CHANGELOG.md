@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added UV checks for bent masonry, scaled packing margins, persistent seams and narrow connections left by angle selection.
+
 - Added checks for a pinched side strip, directional grain at the cut and shading across a flat cap.
 
 - Added independent bay controls, partial array application and checks for subdivision order, displacement sampling and bevel units on narrow stone rims.

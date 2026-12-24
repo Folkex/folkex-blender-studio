@@ -16,6 +16,16 @@ Follow one line in the grain around the corners. At the cut, the two ends of the
 
 A rounded highlight across a flat lid calls for a separate check. Inspect the profile and the cap normals. A dense cylinder can still shade like a dome when smoothing crosses the cap boundary. Mark the rims sharp where the highlight should break and keep the intervening wall smooth. The lengthwise UV cut on a round wall may need continuous shading. Recheck split normals after joining parts and on the imported asset. Record the smoothing controls of the actual host version and whether the importer regenerated normals.
 
+## Choose UV cuts for beveled masonry
+
+Keep a parameterized source separate from the working mesh. Check which procedural objects occupy the same space before conversion. Verify the visible mesh, its UV layers and the remaining modifier stacks afterwards. Moving a spare out of the way in one view does not exclude it from a render or export.
+
+Compare a flat capstone, an upright block and a brick that bends around a wall. Smart UV Project can produce tidy patches for the first two. On the bent piece, compare a central face with one seen obliquely by the projection. Check a square pattern along the entire curve. A densely packed UV tile says little about stretching. Judge spacing in pixels at the target resolution and check the margin method. A Scaled margin reduced from 0.030 to 0.003 changes a packing input by a factor of ten, without specifying a fixed pixel gap.
+
+For a broad face that needs its own island, clear the selection and use Select Sharp Edges to find candidates. Follow each corner across the bevel. Lowering the threshold can close gaps in the outline and also select parallel lines on adjacent bevel segments. Check the hidden lower edge and repair the selection before Mark Seam. Deselecting leaves existing seam flags in place. To compare thresholds independently, start each trial from the same seam state on a copy.
+
+Unwrap and zoom into the narrowest connections. A pair of large islands can still touch through a single strip. In the UV Editor select its faces, split with Y and move the selection slightly to verify separation. A UV split edits the current layout. Mark the corresponding mesh seam if the cut must survive another unwrap. Before accepting a small fragment, check its distortion, padding and contribution in the final material. Fine stone noise can hide a break that a long vein exposes.
+
 ## Recover a split texture delivery
 
 A scene can look complete on its author's machine while a second machine shows missing maps. The recorded preview establishes a visual target. It cannot verify the contents or links in a delivered archive.

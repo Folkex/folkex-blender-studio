@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for the final paw adjustment under a rising muzzle and the recovery speed after a deeper chest settle.
+
 - Added two forepaw checks for a rushed landing and a sideways drift that begins before the next lift.
 
 - Added a foreleg clearance check that separates shoulder height, elbow travel and paw folding when two steps use different reaches.

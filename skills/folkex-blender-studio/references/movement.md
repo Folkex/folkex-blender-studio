@@ -292,6 +292,12 @@ A convincing wrist response can expose a sudden change of bend farther up the sa
 
 A straight line in one camera view gives no reliable joint limit. Compare the projected bend from a second view before changing a rig constraint.
 
+### Separate the last paw adjustment from the next gesture
+
+Follow the sternum through the first apparent stop. Mark the final paw release, replant and transfer of weight. If the animal takes a small extra step as it lifts its head, check for a brief rise and settle of the chest inside the longer climb of the muzzle. From the front, verify that the sternum moves toward the supporting side before the other paw leaves. A camera cut or a rise confined to the neck gives insufficient evidence for an extra bounce.
+
+After deepening a settle, measure the return to the next established pose. A rise of 2 cm over four frames becomes 3 cm over the same four frames if the low drops 1 cm. Average speed increases by half. Softening the first handle alone can concentrate that extra travel just before the next pose. Compare the largest single interval before and after the edit. If the gesture must start on the same beat, test a shallower settle first. Keep the paw timing fixed and check the supporting elbow through the whole return.
+
 ### Check for overreach after changing the chest
 
 A shoulder that rises with the chest can pull a planted foreleg straight several frames after a good landing. In profile mark first contact, the peak of chest lift and the moment the other paw clears the ground. Track the blade relative to the ribs, then the elbow relative to a fixed pad. Check the bend from an oblique view as well.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a worked check for how much toe spread and pad compression are already visible during loading when their controls move in opposite directions.
+
 - Added a frame-by-frame check for distinguishing an abrupt turn of the lower hind leg from a shared change of travel during toe release.
 
 - Added a check for a second chest lift during release and a two-view test for a tail that follows a flat path through the air.

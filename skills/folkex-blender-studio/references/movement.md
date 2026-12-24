@@ -403,6 +403,14 @@ Watch the same landing at first touch, one sample later, halfway into loading an
 
 Compare actual key times, including the first and last keys outside the cropped view. This period test assumes a steady repeating stride and matching playback rates. During a deliberate stop, compare load transfer at each placement instead.
 
+### Measure how much of the paw response has already happened
+
+At first touch, partway through loading and at steady support, measure outer claw spacing from the front and pad thickness in profile. Keep the view and scale fixed for each set. For each measurement use `(current - touch) / (loaded - touch)`. This lets you compare the timing even when one distance grows while the other shrinks.
+
+For example, a width of 20, 26 and 28 units gives 75% of the spread at the middle sample. A thickness of 10, 9 and 6 gives 25% of the compression there. If the reference shows the opposite order, check the intermediate poses before changing the endpoints. Test less spread and more compression at that instant, then inspect clearance at the claws and replay through the next release.
+
+Keep the absolute measurements as well. A deeper final press can reduce the fraction without changing the early pose at all. Skip this calculation if the endpoints are nearly equal, the paw turns out of view or fur obscures the sole. Check an overshoot against the footage before correcting it. These fractions measure changes in shape. They cannot establish contact force.
+
 ### Transfer a paw response in two passes
 
 1. **Check the destination property.** Keep a copy of the receiving action. Match the sole, spread and each digit by function, local axes, rotation mode and neutral pose. Use flipped paste only across verified side pairs. A forefoot and a hindfoot can have different names or axes on the same rig. If a fan control inherits the sole curve on a dormant axis, undo the paste. Transfer the matching property separately and inspect its evaluated motion. Keep quaternion components together for a matched rotation. Repose when bases differ.

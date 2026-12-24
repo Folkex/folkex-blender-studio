@@ -32,6 +32,16 @@ For adjacent panels that turn a corner, inspect the shared edge after an inset. 
 
 If a square support appears swollen, compare the silhouette and the highlight. A smoothing threshold that crosses the angle between the walls may blend an entire corner while the outline stays square. Inspect the normals and sharp edges before adding cuts. Record the smoothing method and host version. A numeric angle alone cannot identify which edges were split.
 
+## Size a small shelter around a user
+
+Put a known scale figure on the intended floor near the working edge. Compare the rim with the waist in front view, then check depth in plan or side view. A figure farther from the camera can make the structure look bigger. Record where the feet land and the lowest point under the eave. A static head beside an eave cannot prove clearance during a lean. Include the frame, hanging props and the approach path in that check.
+
+For an upright, centered cylinder with world height H and center elevation c, the top is c + H/2 and the bottom is c − H/2. A rim at the right height and a buried base call for moving just the bottom cap. Recheck both heights after editing. The old object origin may no longer be at mid-height. To widen a vertical wall, select the band of side faces and inspect the caps before and after a normal offset. Tapered walls and nonuniform scale can move the result away from the intended dimensions.
+
+For a gable proxy, merge the endpoints of each of two opposite top edges at its own midpoint. The line between the two new points is the ridge. Lower just that line to change pitch without lowering the eaves. A solid band may stand for an open set of braces. Compare how much of the space will remain visible between the posts before judging its visual weight.
+
+After separating a support from the roof, inspect its pivot before duplication. A remote inherited origin can swing the post away from the footing when rotated. Check the confirmed translation axis in the operator panel. A horizontal move in side view can be along world Y. Compare both rows in plan, since one projection can conceal unequal spacing.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

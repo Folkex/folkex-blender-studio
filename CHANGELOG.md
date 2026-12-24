@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a figure-based shelter blockout, independent rim and floor checks, gable construction and support clearance diagnostics.
+
 - Documented matching end profiles, inset continuity across a fold and a shading check for square supports.
 
 - Added checks for disconnected blockout parts, incomplete bridges, bevel targets and intentional pivots.

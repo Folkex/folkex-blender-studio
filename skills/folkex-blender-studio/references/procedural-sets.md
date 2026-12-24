@@ -584,6 +584,16 @@ Remap that small range with a final ramp. Aim for white at the edges and black o
 
 For several falls, use linked duplicates when the path really is shared. Position and rotate them in Object Mode. Editing a shared spline reshapes every copy. Check each lip after a path edit and watch all the falls together for synchronized repetition.
 
+## Check a vine generator against a simple growth surface
+
+Identify the generator by object, data, outer node group, nested group and exposed inputs. A matching product name alone cannot establish compatibility. In one supplied scene, the curve IvyGen uses IvyObject data and the wrapper `SWEEP_Ivy_Gen_ENG`. The inner group reads `SWEEP_Ivy_Gen_ING`. Verify both spellings before diagnosing a missing input.
+
+For an original setup or an approved design using this workflow, fit simple shells around broad sections of the building. Allow clearance over stone ribs. Inspect the largest step in profile. Use wire display for fitting. In Cycles, turn off all six Ray Visibility options on the dedicated support that must stay invisible. Keep it evaluable for the collection input. Verify that the shell itself contributes neither visible surfaces nor reflections or shadows. Leave the actual architecture visible.
+
+Keep the generator outside its target collection. Check the assigned collection, support scale and start point before raising counts to fix a tiny tuft. Record transforms before applying scale on an editable copy. Move the growth origin while looking through the camera, then set strand reach, main count, branching, radius and leaf density. Preserve readable windows and strips of masonry in the lit shot.
+
+For another area, record which parts should remain linked. When independent graph edits are required, copy the wrapper and check any shared nested groups. Confirm the second modifier's collection explicitly. Duplicating the wrapper can still leave both modifiers aimed at the first tower.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

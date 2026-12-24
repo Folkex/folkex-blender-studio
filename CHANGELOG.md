@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Verify vine scene identity, fit a growth surface and check independent targets for additional ivy.
+
 - Check edge transparency on a moving water sheet and preserve the fit of linked copies.
 
 - Shape a distant waterfall and test its surface, travel direction and speed independently.

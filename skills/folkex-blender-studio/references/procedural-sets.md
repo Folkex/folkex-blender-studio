@@ -568,6 +568,14 @@ Test an overhang with a simple shadow caster. Widen the Nishita sun disc and com
 
 For a dark arcade, temporarily raise a separate Sun until you can see which columns it reaches. Aim it from above the set in a second view, then reduce its strength while watching both ends of the bridge and the brightest wall. Inspect the final light swatch in the panel. Its angle and color belong to that lamp, independently of the disc in the sky. Keep the approved bridge placement through the lighting test.
 
+## Give a distant waterfall a readable lip and a direction
+
+Shape the drop with a live 3D Bezier curve. Align the first tangent with the shelf and the lower tangent with the drop. Extrude a sheet with zero bevel depth. Look from the side for a floating lip, from above for a missed shelf and through the shot camera for a twist that hides the width. A small intersection concealed by plants in a wide shot still needs inspection if the camera moves closer.
+
+Isolate the sheet in one viewport and retain the wide shot in another. Inspect streaks against plain gray as well as the sky. For a stylized fall, mix a light Principled surface with a transmissive one. Feed Noise Color into Separate Color in HSV mode and remap Hue through a Color Ramp to control the mix. The same Noise Color can feed Bump Height, with the normal shared by both shaders. Check reflections at a grazing angle before raising noise detail.
+
+Trace the coordinate wire after inserting Mapping. Generated and UV can produce very different streaks. For a curve with U along the drop, offset Mapping Location X through Combine XYZ. Drive a Value with `frame / divisor` using a positive number for the divisor, then apply a separate signed multiplier. Track one mark against a fixed point on the rim. Flip the sign if it moves uphill. Increase the divisor to slow travel. Verify speed at the intended frame rate and adjust the crosswise scale separately to control strand width.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

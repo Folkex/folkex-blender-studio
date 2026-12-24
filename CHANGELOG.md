@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document bay counts, collar and eave corrections and an aligned side-wall copy for the lantern frame and glass.
+
 - Add a bent-strip bevel diagnostic and check chain pitch, ring orientation and endpoint fit after adjusting the guide.
 
 - Cover mirrored ridge trim, even borders, bevel evaluation order and front and rear grain inspection.

@@ -237,6 +237,14 @@ Use a loose transverse edge from a working copy of the beam as a width gauge. Bu
 - In a curve-driven chain, tune ring resolution for screen size, radius for the opening and rod thickness for the weight of the metal. After elongating a ring, adjust pitch again. Look through alternate rings to catch penetrations hidden by a convincing silhouette. Modifier distances may be in the generator's scaled space. Measure the evaluated result.
 - Changing the endpoint or pitch can add or remove a whole ring. On a chain with alternating perpendicular links, an odd change in count turns the final attachment through a quarter turn. Recheck the hanging loop and its orientation before fitting the lamp.
 
+## Keep a lantern frame registered to its glass
+
+Count the openings before choosing the cylinder resolution. For six posts on alternate vertical edges use twelve sides. Leave a short flat seat for the hanger, shape the sloped cap and extend the full lower perimeter into the tapered body. Build the finial from successively narrower rings. Use one chamfer where a ledge should read flat and a rounded transition into the pointed foot.
+
+- When a collar changes the body taper, check the selection mode. Sliding a belt of faces carries both its boundaries. Slide only the inner boundary along the sloped edges, then position the outer lip vertically. Inspect a normal offset from below. It can shift the ledge in height. If a fine lip disappears at viewing distance, increase the separation of its borders before adding more tiers.
+- Inspect the eave in smooth shading. Mark a perimeter sharp where a highlight should break and check the normal settings in the actual Blender version. A shading break adds no projection. If the outline still fails in profile, adjust the geometry.
+- Duplicate only the side-wall belt in place, cancel the translation and use Separate by Selection. Verify the two matching parts by temporarily moving one and restoring it. Keep one surface intact until the openings are defined on the other. Coincident full walls are a construction stage. Check for double faces, clearance, inward normals and visible gaps at both lips before evaluating the glass.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

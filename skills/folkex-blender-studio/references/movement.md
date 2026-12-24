@@ -383,6 +383,12 @@ Play through the release with both ears visible. For each side mark the first ch
 
 If the rebound remains hard to place, compare four versions of one ordinary step on a copy. Play both controls, hold only the tip at its local rest pose, hold only the base, then hold both. A tip held locally still follows its parent. If the rim keeps moving relative to the skull with both held, inspect other influences such as constraints and skin weights before editing either curve. Restore the action and verify the entry, release and next step at shot size.
 
+### When a pasted pose lands late
+
+On a copy, compare the intended hold boundary with the frame of each pasted key center. Zoom in until you can distinguish centers from handles. The playhead can sit on the target while several centers lie one frame farther along.
+
+If the whole group is late, shift only the new centers by the measured difference. If one chain is late, inspect its source timing and selection first. Keep intentional offsets. Compare the pose one frame before the boundary, on it and one frame after it. Then check the interval to the next fixed pose. Delaying two recovery keys together gives the approach more time and takes time away from the exit. Watch for a new snap there.
+
 ### When folded ears open during a held call
 
 Watch the rim against the back of the skull through the lift, sustained call and descent. If the rim opens during the hold, compare the base and tip against the same skull landmarks from behind. A turning head can change the visible opening even when all the local rotations agree.

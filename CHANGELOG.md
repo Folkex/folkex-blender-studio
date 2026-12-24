@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a pasted pose timing check for displaced key centers and compressed recovery intervals.
+
 - Added a flank playback check that separates a muted shape, a missing scale key and a fold hidden by the posed thigh.
 
 - Added a neck timing check that distinguishes two controls following the base together from a delay that travels down the chain.

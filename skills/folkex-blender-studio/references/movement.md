@@ -545,6 +545,14 @@ Use a wire overlay in profile to follow a row of edges from behind the foreleg t
 
 On a working copy with a suitable belly control, test a small displacement toward the reaching side and a slight forward turn. Compare with the original wire spacing. Check the opposite reach separately and close the cycle at the first pose. Set the intervening poses near the original resting shape. If the belly now pumps with every step, move only the intervening values closer to the reach values on the responsible channel. Scaling the entire curve can undo the correction at both reaches. Confirm the actual direction in the viewport and recheck the outline with the wire hidden.
 
+### When the flank edit disappears on playback
+
+On a working copy, pick a pose where the change should be easiest to see. Mark a cross section just ahead of the thigh. Keep the same pose and compare the width and depth of that section from two angles.
+
+- **The value changes but the surface stays still.** Confirm the visible mesh owns the relative shape. Check the enable box beside its name. A muted key can still display a value of one. With the key enabled, compare zero and one against its reference shape. Check any vertex group limiting its effect.
+- **The width changes until you scrub.** Look for a scale curve on the control that widens that section. A keyed lift can coexist with an unkeyed scale change. Check the keying set, key the intended scale at rest and at expansion, then leave and revisit both frames. Verify which axis changes width on this rig.
+- **The edit reads only on the unposed mesh.** Restore the intended armature and subdivision evaluation. Compare the same section again through the last step and the held pose. Check the fold against the moving thigh from an oblique view before increasing the shape value.
+
 ### When the belly snaps back after a call
 
 Follow the back, the lower abdominal outline and the hollow immediately ahead of the hind leg. If the back and underside rise together, inspect the middle spine first. Check the change in depth relative to that spine before adding belly travel. A profile can show a higher underside while hiding a wider flank. Use a second view to check width. Confirm which local axis changes it and whether the keying set includes scale.

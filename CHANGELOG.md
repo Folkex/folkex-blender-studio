@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a flank playback check that separates a muted shape, a missing scale key and a fold hidden by the posed thigh.
+
 - Added a neck timing check that distinguishes two controls following the base together from a delay that travels down the chain.
 
 - Added a check for the final paw adjustment under a rising muzzle and the recovery speed after a deeper chest settle.

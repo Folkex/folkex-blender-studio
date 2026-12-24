@@ -546,6 +546,16 @@ Keep a block on a flat plane in the working view so its shadow shows the light d
 
 Check the canopy highlight against the direction of the block shadow. Inspect the rock-to-building contact before changing materials. The lit facade may look finished even when its base floats over an untextured shelf. A close vertical adjustment calls for a second view under the sill. Repeat once relief and vegetation are present.
 
+## Separate surface coverage from displacement on a floating cliff
+
+After remeshing, verify the active UV layer on the actual cliff. For a quick cube projection inspect the overhang, side faces and underside. Follow one recognizable patch across a direction change. Short repeats can be obvious even if the top looks good. A larger Mapping scale gives finer repeats. An RGB curve on Base Color changes the palette without rewriting the roughness, normal or height data.
+
+Check the cool shadow face under scene lighting before deciding the stone is too brown. To inspect relief, compare Bump Only and Displacement and Bump on the same narrow ledge. Watch the silhouette, a crack and its contact with the shell. In one object-space example a midlevel of 0.5 and scale of 0.10 overstated the split. A scale of 0.08 kept smaller marks visible. Repeat that comparison at the working scale of the new object.
+
+Group the first material upstream of the output and expose two distinct sockets, a surface shader and a height value. Keep the Displacement node accessible. Trace the output wires again after loading the next texture set. A Mix Shader changes the surface. It cannot decide which height reaches the Displacement input. An image in the graph can be disconnected or another import can change that route. Confirm both endpoints and look at an exposed edge before describing the resulting relief.
+
+For patchy ground cover, test a fixed Mix factor at zero and one, then at the midpoint. Record which end shows grass. Inspect the control mask alone before grading either material. Noise Color into a scalar ramp input is a different signal from Noise Fac. Identify the active socket, the ramp direction and any connected coordinates before transferring the effect.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

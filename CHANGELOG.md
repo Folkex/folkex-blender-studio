@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added two forepaw checks for a rushed landing and a sideways drift that begins before the next lift.
+
 - Added a foreleg clearance check that separates shoulder height, elbow travel and paw folding when two steps use different reaches.
 
 - Added a worked check for how much toe spread and pad compression are already visible during loading when their controls move in opposite directions.

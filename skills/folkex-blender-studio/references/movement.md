@@ -223,6 +223,16 @@ For a fixed orientation and scale, measure both displacements along one forward 
 
 If the last gap is too large, inspect the timing and tangent of the reach extremum before adding another landing key. Preserve the footprint and verify the first loaded intervals. When the paw rolls, a parent turns or a constraint changes space, sample the evaluated contact point in world space. A boot control's local curve alone cannot predict the path of the claw.
 
+### Test a later landing without losing the last airborne pose
+
+On a copy, mark the last clear gap, first touch and full load. Suppose they occur at 11, 12 and 15. If the paw rushes forward, try moving **both** 11 and 12 one frame later. Select the paired columns together or move 12 first into an empty slot. Include the foot target, pivot and relevant toe channels. Check hidden channels and destination keys before moving anything. An unchanged timeline marker can now name the wrong contact.
+
+This trial gives one more interval to the approach **before** the last airborne pose. The gap from that pose to touch still takes one frame. If that last displacement alone was excessive, inspect the reach and height there. With full load still at 15 the paw now has two intervals to settle instead of three. Step through the evaluated wrist, pads and shoulder with root travel enabled. Reject a smoother swing that produces a hard catch, early pad flattening or a different footprint.
+
+### Check for a sideways slip before the next lift
+
+In front view, compare the center of support against a fixed floor mark through the entire plant. If an IK location curve links two slightly different levels, the paw can start drifting well before the first key on the second level. For a fixed control space, test moving that later level by the difference. Preserve the change needed for the next step. Shifting all later keys also moves the next footprint, so check that destination separately and preserve it if it was already correct. With a moving parent, derive the required local values from the floor mark at each sample.
+
 ## Check the wrist through forepaw release
 
 A trailing foreleg that looks too long can be a timing problem. Restore root travel and locate the last loaded pad, the last toe pivot and the first unobstructed gap under the paw. Compare the slope of the entire leg at each event. An extra interval of support can pull the shoulder far past a fixed toe. Verify the release timing before changing reach or stretch.

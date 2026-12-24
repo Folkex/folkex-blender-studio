@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented matching end profiles, inset continuity across a fold and a shading check for square supports.
+
 - Added checks for disconnected blockout parts, incomplete bridges, bevel targets and intentional pivots.
 
 - Added resource checks for one-tile generators, shader swatches, meadow source collections and opaque RGBA plates.

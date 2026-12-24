@@ -24,6 +24,14 @@ When a span looks closed from above, check the underside and both flanks. Fillin
 
 On a simple unparented mesh, applying location can shift the origin to world zero. Keep hinge and support pivots intentional. Clearing scale later returns the object to unit scale relative to its current mesh. It cannot recover a shape that was edited or baked into the data.
 
+## Carry a profile across a change of width
+
+For a post with a wider foot or a projecting end, identify the section that already has the right corners. A copy of that end face in Edit Mode preserves the order and count of its boundary vertices. Offset it along the intended axis, size it around its own center and extrude away from the gap. Bridge the facing ends. Trace one distinctive corner through the transition and check for a diagonal twist, a doubled cap or an unintended ridge. Rebuilding the second section from a box can lose the first section's bevels.
+
+For adjacent panels that turn a corner, inspect the shared edge after an inset. A continuous inset can cross the fold. Individual insets leave a separate border on each side. Check the operator options on the next use, since a single selected face can hide which mode persisted. Separate the width of the border from the depth of the recess.
+
+If a square support appears swollen, compare the silhouette and the highlight. A smoothing threshold that crosses the angle between the walls may blend an entire corner while the outline stays square. Inspect the normals and sharp edges before adding cuts. Record the smoothing method and host version. A numeric angle alone cannot identify which edges were split.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

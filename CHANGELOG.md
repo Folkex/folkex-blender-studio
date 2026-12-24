@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for separating a gable from a blockout, excluding material samples and locating a skinned brace between two seats.
+
 - Distinguish concave cap shading artifacts from grain seams and test cylinder UV scaling independently of its caps.
 
 - Add concave shoulder shaping, proportional influence checks and winding clearance above the shaft.

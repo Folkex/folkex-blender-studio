@@ -159,6 +159,13 @@ Lengthen the lower part with a limited smooth proportional move while watching t
 
 For a boarded ceiling above a windlass, preview the seams running across the shaft from below. Fit the last board against the actual rails after each count, width or gap change. If the panel gets thinner, compare the generator thickness with the object scale and measure the resulting underside. Leave room above the **wound** rope, including the outer layer, through a full turn. A gap above the bare cylinder cannot establish that clearance. Recheck the hub height and both supports if the shaft moves.
 
+## Reuse a gable blockout without exposing the samples
+
+- If revealing hidden objects covers the finished work, separate guides and sample meshes into a preparation collection. Exclude that collection on the working view layer, then test Reveal Hidden again. Check other layers, collection memberships and modifier targets before trusting the result. A swatch can remain excluded while its material has an active user on the set.
+- In a working copy, isolate the roof and inspect the end face. Split disconnects the selection. Canceling a test move leaves it disconnected. Separate by Selection then extracts it and leaves an opening in the source. Duplicate the face first when the blockout must remain closed. Check the source in isolation.
+- A straight triangle may clear the corners yet break through a bowed fascia halfway up. Confirm a transverse Knife cut, verify the new edge exists and pull the side intersections inward. Compare both slopes and the recess in an oblique view before covering the joint with a post.
+- For a curved brace, locate its two seats and the strongest bend. Build a short edge chain through them. Set its depth from the side. If the first Skin preview obscures the joints, inspect the path through the mesh. Scaling the whole object also changes its reach. Recheck both contacts after resizing and add a control point only where the direction needs to change. Treat a sharp turn and sharp section edges as separate issues.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

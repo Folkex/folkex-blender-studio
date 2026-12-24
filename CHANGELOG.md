@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added dormer orientation checks, wall mask recovery and tree hierarchy tests for a clear animal sightline.
+
 - Added a roof spill diagnostic for stretched weights, ridge topology, overlapping scale and distribution effects and temporary viewport visibility.
 
 - Distinguished distribution masks from scale masks, added a shared-weight overlap check and separated sky direction, shadow softness and atmospheric color in planted shots.

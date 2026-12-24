@@ -254,6 +254,26 @@ Record a row per system with emitter object, source variants, effect tab, layer,
 4. Inspect both **Distribution** and **Scale** before repainting. A mask added to Scale by mistake can still use the same group after returning to Distribution. If both consume a fading weight, plants may become fewer and smaller together. Test the two effects independently on a copy. Check from behind without the weight colors and distinguish remaining stems from tips reaching over the ridge.
 5. Check the camera again with the completed ground systems visible. Record viewport eye and render visibility separately. A viewport-only hide can make the terrain look empty during lighting review. Confirm that trim changes leave roots in contact and the outline of the eave readable.
 
+### Diagnose growth inside a dormer
+
+When a small plant test points into a window, check the receiving faces and the direction of growth independently. Work on a copy.
+
+1. Isolate the cap and inspect a cross section. If a return or soffit also takes paint, select only the outer skin. In the default mesh keymap, Ctrl+Shift-click can use **Pick Shortest Path** with **Fill Region**. Check the actual region at both ends. Shift+H hides unselected geometry. Use **P → Selection** to separate the patch while keeping the backing.
+2. If plants still point inwards on that skin, inspect **Face Orientation** from outside and below. Check source axes, negative transforms and alignment to surface normals. An open strip may have no unambiguous inside. For verified reversed faces use **Alt+N → Flip** on those faces alone. Compare the same small patch on both sides before repainting the arch.
+3. Keep separate receivers where the reference uses them. If a single receiver is required, inspect modifiers and identically named weight groups first. Make the intended receiver active last and use **Ctrl+J** in Object Mode. Joining leaves distinct vertices at a seam and can discard settings from the other object. Verify the emitter, weights, UVs and underside again.
+
+### Recover missing flowers from a wall mask
+
+- Trace the installed source from package to linked directory, variant and level of detail. Distinguish one Blender `.gscatter` package from a full environment and from FBX or Alembic downloads. A cached thumbnail can predate the install. Distinguish **Add to Scene** from **Scatter Selected** by checking for a new system on the intended wall and verifying the linked source.
+- If a painted **Distribution** patch has no visible plants, look for a second multiplier under **Scale**. Clearing the group field can leave a blank layer at full influence. On a diagnostic copy record its settings and try zero influence on that layer alone. If the patch appears, resolve the scale assignment before increasing density. Restore the recorded state for comparison.
+- Keep the painted boundary fixed and vary a multiplicative texture above it for irregular pockets. Record its ramp, scale and seed independently of the point seed and plant scale. Test roots at a door jamb and inspect leaf tips at the step. Correct overhang with size or more clearance. Change texture scale for patch frequency. Judge bloom size with the ground and roof visible.
+
+## Frame a waiting animal with trees
+
+1. Give the animal a destination to watch. Check the muzzle silhouette against the path at delivery size. Preserve a clear route through two foreground clumps. From above, leave room between the house and tall crowns. In camera, smaller trees can close a thin gap at fence height without hiding the roof or competing with the face.
+2. For a multipart tree select foliage and branches, then the root object last. **Ctrl+P → Object (Keep Transform)** preserves placement. Move the root and cancel to test following. Children can follow without being selected. Before **Shift+D**, select the entire intended hierarchy. Check that the copied crown follows the copied trunk and the source stays still.
+3. Check the collection membership of all parts. Toggle the group and look for orphan leaves. Inspect in plan for spacing, in profile for roots above the slope and through the camera for a branch crossing the subject. Recheck an arranged final file from scratch if it differs from the demonstration.
+
 ## Read low sunlight against planted ground
 
 For a **World → Background → Sky Texture** using **Multiple Scattering**, record the Sun Disc state, altitude, view transform and exposure. Fix the camera and plant seed. Inspect the shaded bank, the lit bank and a dark recess under the roof in every comparison.

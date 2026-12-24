@@ -27,6 +27,14 @@ On a working copy, distinguish the donor from the rigged recipient and record th
 4. Return to Pose Position with automatic keying off. Open the jaw temporarily and preview the mask behind the teeth. Trace which Mix input receives the lining. Confirm that the selected UV faces cover the cavity without spilling up the muzzle. Use face masking on the image copy. Check flat shading and cavity display before interpreting gray as mask data. Save the image, verify the actual shader and restore the pose.
 5. Inspect separate claws, teeth and eyes. Inventory the hair material slots in order and distinguish groom groups from bone weights. Save before transferring groups and recheck the rest state before transferring guides.
 
+## Separate material assignment from grain direction
+
+Isolate the intended timber pieces in Object Mode with Shift+H. Look for missing trim and rail uprights, then exclude accidental plaster panels. Restore visibility to inspect the back. If a mesh has several finishes, record its slot order and face assignments before linking anything.
+
+1. A library path makes assets discoverable. A search result or library thumbnail does not establish assignment. Select a known source mesh and check the active material slot, graph and images. Two almost identical names can describe different materials. Compare the actual UV input, map names, tile coverage, packed status and connections to the shader.
+2. On a test copy, select the intended recipients and make the source active last. Use Ctrl+L → Link Materials only where sharing the source slots is appropriate. Check one recipient and one excluded piece in Material Preview. A shared shader change affects its users. Count actual objects separately from data-block users.
+3. If a curved beam looks streaked but a straight beam looks correct with the same material, inspect their active UV maps before editing the shared Mapping node. Frame one linked mesh island at a time. Compare its long direction to the grain and check the inside and outside of the turn for scale. Several coincident cube nets can look like a single cross. Material sharing alone neither joins meshes nor repairs an unwrap.
+
 ## Diagnose an unwrap before painting
 
 Verify the image in the Image Editor, its path through the shader and the UV map used by the material. Check Mesh Data on the actual object. A colored surface alone cannot identify a missing image or a missing map. Stop for any missing originals in a supplied scene.

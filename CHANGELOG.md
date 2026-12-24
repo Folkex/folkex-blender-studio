@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a side panel check for normal direction, rib contact, grain placement and modifier inheritance when joining trim.
+
 - Added mirrored rail recovery, checks for axle contact and hidden vertical reflections, and a way to vary wood sampling on four braces.
 
 - Separated Skin radii, path bevels and edge highlights and added checks for curved grain and two independent mirror planes.

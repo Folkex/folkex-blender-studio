@@ -183,6 +183,14 @@ For a boarded ceiling above a windlass, preview the seams running across the sha
 - Use Local View and frame the entire evaluated object before applying Mirror. For one off-axis brace and two independent horizontal directions, expect four braces at one height. A third axis can create another set below the floor. Inspect the actual local frame, enable only the intended axes and orbit below the center.
 - Map the source before committing the reflections. If a long surface breaks into patches, select just that row between its end faces with Pick Shortest Path. Check the route, then test a higher projection angle on that strip. Inspect stretch and grain across both bends. After applying Mirror on a copy, select one connected timber at a time in 3D and offset its UVs together. Clear selection between moves. Check for repeated knots and unwanted overlaps, including end caps.
 
+## Fit flared ribs to a side panel
+
+Check the panel from both sides before attaching trim. A single sheet has a back face even when it looks solid in the viewport. If it needs thickness, extrude in the intended direction and check the resulting closed shell with Face Orientation. Recalculate outside on the affected connected surfaces, then look up under the eaves for separate reversed braces. Test backface culling from the actual camera. Inspect the UVs on newly exposed side strips.
+
+Use constant spacing for a row whose pitch must survive edits to the source width. Leave a short square contact at the top, offset the shoulder below it and bevel the transition into the straight lower run. Look along the row. If the ribs vanish at viewing distance, try recessing the backing slightly while keeping both ends seated. Check the inside for protrusions.
+
+Keep the pattern editable until spacing is approved. On a working copy, realize the repeats for separate UV placement and keep the fine edge bevel live. Check grain scale against the rail, then slide a distracting knot off the turn in UV space. Before joining, check which object is active. Its modifier stack survives the join and can now affect the entire panel. Inspect a formerly sharp corner in isolation. Reflect the assembly once across the structure center and check for doubled rails on the far side.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

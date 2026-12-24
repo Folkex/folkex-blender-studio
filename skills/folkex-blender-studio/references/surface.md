@@ -35,6 +35,16 @@ Start from one polygon with a recognizable feature. In a working copy, record it
 - Selecting an image node can update an image preview without changing a single face. For a color change, follow the actual wire from the image to Base Color and verify that roughness, metalness and normals take independent paths. A gray metalness mask blends material responses. Reflection width is controlled by roughness. Use Normal Map strength to inspect tangent-space relief and check the silhouette separately.
 - If a glass face reads black, keep the graph fixed and check what it sees through the object. On a diagnostic copy, rotate the light or world, inspect the opposite wall, then restore the baseline before judging transmission.
 
+## Separate pattern scale, piece variation and edge response
+
+For stacked stone, distinguish the patches within a block from shifts between whole blocks. Follow each branch to the final mix. A texture can feed a noise vector before a ramp and curve. A separate Geometry → Random Per Island branch can give connected mesh components different values in a supporting engine. Splitting a UV island keeps the mesh connected. Check the engine and the actual connectivity before cutting additional seams. Give a contrasting cap its own material copy only if the read at camera distance calls for it. Keep a neighboring wall in view as a control.
+
+For opaque stylized water, inspect three signals on the actual receiving mesh.
+
+1. **Pattern.** Check whether a grayscale image feeds a color ramp or the opacity socket. For a repeating UV texture, count bands across the opening. Increasing the UV span fits more repeats in the same space. Keep separate noise coordinates fixed and record the final span relative to the original. This adjustment assumes a tileable source and compatible wrapping.
+2. **Edges.** Trace any comparison of a bevel normal with the surface normal. For unit vectors, a dot product near one means agreement. An inverted remap can emphasize the disagreement near corners. Compare the top rim with the flat center in the intended engine. Let samples settle before attributing grain to faceting. Inspect the cylinder again after changing shading or thickness.
+3. **Placement.** Use the visible courses of the inner wall to set depth. Check for exposed gaps at supports and leakage through the exterior. Inspect both in shadow and from the gameplay camera. A bright texture combined with emission can suggest ripples on an opaque surface. Verify the target renderer separately before promising light patterns on nearby geometry.
+
 ## Recover a split texture delivery
 
 A scene can look complete on its author's machine while a second machine shows missing maps. The recorded preview establishes a visual target. It cannot verify the contents or links in a delivered archive.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added separate checks for mesh-island color, UV repetition, bevel-normal edge response and the placement of opaque stylized water.
+
 - Added a polygon-to-material inspection sequence covering slot replacement, shared edits, map interpretation and a lighting check for dark glass.
 
 - Added UV checks for bent masonry, scaled packing margins, persistent seams and narrow connections left by angle selection.

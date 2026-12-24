@@ -55,6 +55,15 @@ Save the unscaled layout on a working copy. Compare the same selected faces befo
 - Record the target tile, permitted rotation, scale and margin. Disable rotation for direction-critical strips or pack those separately. Check the spacing in pixels at the smallest useful mip level. Keep a positive gutter for separate painted regions. A tight fill on the source image gives no assurance against bleeding.
 - If a joint group scale is needed, restore a common pivot first. Scaling around Individual Origins can make neighbours overlap. Check tile coverage, any deliberate overlaps and the final grain in the material after every pack.
 
+## Reconnect separated UV sections across a curved shell
+
+Identify each rectangular section with a face on the model. Trace the same feature from one side, over the crown and down the far side. Write down the order and which end meets which. An inside wall or an end cap can share the same projection. Check both orientation and winding before rotating the rectangles into a row.
+
+1. Compare the widths of the edges that should meet. Use Average Islands Scale on just these panels if equal surface areas should receive equal texture area. Inspect the width again. Area normalization cannot repair a skewed projection or match different numbers of edge segments.
+2. Bring the corresponding borders close. In the **UV Editor**, select only the two matching borders at one joint. When each pair belongs to the same mesh vertex, restrict the operation to shared vertices where supported. For Merge by Distance, the largest intended gap must be smaller than the shortest unintended gap. If no safe threshold exists, align the pieces more closely or work one pair at a time. Keep unselected UVs out of the merge.
+3. Deselect, pick one face and test linked UV selection across that join with mesh synchronization off. Confirm that the other side comes along and the caps stay behind. Check for a flipped row or a zero-area face. Repeat at the second joint. If another unwrap is planned, inspect seam flags first and repeat the continuity test after solving.
+4. Inspect the material from both ends and across the crown. For a tiling material, verify the actual image sampler before leaving any islands outside the displayed square. For unique painting or baking, establish the destination tiles, non-overlapping coverage and padding separately. A clean viewport result does not verify a paint or bake layout.
+
 ## Diagnose an unwrap before painting
 
 Verify the image in the Image Editor, its path through the shader and the UV map used by the material. Check Mesh Data on the actual object. A colored surface alone cannot identify a missing image or a missing map. Stop for any missing originals in a supplied scene.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented how to reconnect UV islands over a curved shell, bound the merge distance and verify both joins before painting.
+
 - Added a comparison of packing with and without density averaging and a diagnostic for hidden UV bridges, rotation and padding.
 
 - Added a curved timber UV workflow with separate edge checks, pivot recovery, grain scale and tile limits.

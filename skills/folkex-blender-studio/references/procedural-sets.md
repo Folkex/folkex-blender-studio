@@ -270,6 +270,17 @@ Check the suspension in two views. A straight run in elevation can miss the cap 
 - At the cap disable proportional editing. Select one cross section on each leg of the last ring and seat both to matching depths. Orbit at a grazing angle to catch a floating end or a leg piercing the lip. Treat this as a static visual joint. Motion requires a separate clearance and pivot check.
 - Inspect the bracket at display size. Straighten bent quad strips from a reliable active face and check the grain on the model. If only one small face reads across the timber, rotate its UV island alone. If a nearby bearing looks too slight beside the lamp, check the shaft fit up close and the mirror axis before widening its source mesh.
 
+## Lay out a spoked wheel from the axle
+
+Look straight down the axle and compare its center with the blockout disc. Use the actual shaft center as the radial reference. A placeholder can give a good diameter but still put the hub off axis. Move the new cylinder along the shaft to establish depth. Check its clearance from the bearing edge-on. Keep the origin on the rotation axis.
+
+1. Count sockets and spaces before smoothing. For nine single-face spokes with one face between each pair, start with 18 sides. Remove the caps, extrude the band and offset inward to make a closed rim. Confirm the direction of the inner normals. Check a subdivision preview while retaining access to the coarse cage in Edit Mode.
+2. Select the inner face loop and use Checker Deselect with one on and one off. Check the wraparound gap. Inset each socket and keep a narrow supporting border. With Normal orientation and Individual Origins, scale the two in-plane dimensions to set each footprint. Shrink/Fatten moves the faces along their normals, which changes reach. Use it after extrusion to extend the spokes toward the hub.
+3. Compare the cage and preview at each end. If the spokes turn into pointed tips, support the ends with a nearby loop at a small **nonzero** distance. Stop inside a separate hub while the tips are still clear of one another. Check for collapsed bands and crossings even if a cap hides them. A coincident extrusion can appear sharp under subdivision while leaving zero-area faces.
+4. If selecting similar edge lengths also catches the rim, isolate the wheel, select through the tips in axial view and grow the selection along the spokes. Inspect each step. Extract the boundary when it reaches the desired socket loops. Scale the disconnected loops uniformly about their individual centers and inspect the blend. Watch for sharp corners and a wavy inside silhouette.
+
+Restore Global orientation and Median Point when leaving the radial edits. Fit a separate hub on the same axis. A small sloped border with a sharp shading boundary preserves a flat cap. A narrower back peg and a beveled collar explain the connection to the support in profile. Check a full rotation for clearance before treating it as a moving assembly.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

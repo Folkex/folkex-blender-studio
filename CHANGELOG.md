@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add shaft alignment, alternating spoke layout, boundary recovery and checks for hidden subdivision artifacts at the hub.
+
 - Document contact-centered lantern sizing, isolated chain end edits and a two-distance review of the timber support.
 
 - Add frame boundary selection, Magic UV island transfer diagnostics and weathered atlas placement for lit panes.

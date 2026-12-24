@@ -637,6 +637,16 @@ For a sunlit path, place a separate plane between the sun and the ground. Check 
 
 This controls light on surfaces. Verify any visible cloud or aerial haze as a separate element.
 
+## Separate a background card from a foreground cloud
+
+First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.
+
+- **A dark rectangle appears after a shader edit.** Check the actual destination of each wire. In one card setup the same grayscale ramp controls Base Color and Alpha, with independent white emission. Moving the Alpha wire to Emission Color leaves Alpha at one. Restore the coverage branch before tuning brightness. Give a second card its own material if replacing its image would change both. Inspect both cards against the sky at the ends of the shot.
+- **A volume looks empty or too dark.** Check the source path, transform, named density grid and the Volume socket of Material Output. A grid can be visible in solid view even while the material is missing. Compare one small region that includes a thin edge, a dense core and nearby ground. At a fixed time, compare with and without a known light blocker in the working view, then restore its state. If the ground and cloud brighten together, investigate illumination before raising emission.
+- **A volume looks different in the final image.** Record Cycles Render and Viewport Step Rates, Max Steps and density separately. Matching the two rates removes one variable. A higher step rate can trade fine detail for speed. Compare the edge at matched samples and resolution before accepting it. Clear any test border and check the whole composition, including the foreground silhouettes.
+
+Keep the source files for the volumes distinct from the asset browser catalog. A direct file import does not establish which library distributed the grid.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

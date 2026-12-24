@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for accidental loss of card opacity, independent OpenVDB grids, projected shade and Cycles volume step rates.
+
 - Added a moving-shadow diagnostic covering mask sockets, timing, camera visibility and light on the ground.
 
 - Check independent lane masks, per-layer wind and foreground scale before increasing scatter density.

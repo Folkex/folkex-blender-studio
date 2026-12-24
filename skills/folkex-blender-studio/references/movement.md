@@ -319,6 +319,14 @@ Choose a reason to turn and a target. Anchor the moving walk at departure and at
 - A frozen muzzle between two matching turns can survive perfectly smooth handles. Follow the target through the hold while retaining the inherited nod.
 - A twitch on return can come from restoring a neutral pose at the wrong gait phase. Compare with the unmodified walk at that instant, including the next sample. Play several strides with the gesture enabled and disabled. The paws should keep their contacts and the look should occur only when motivated.
 
+### When a single look reads as two glances
+
+Mark arrival, the middle of the hold and release. Watch the muzzle from above with the chest and target in view. If it turns toward the target twice and faces forward in between, check the copied walking keys inside the hold. Two matching poses can bracket a whole unedited stride. Clamping the endpoint handles will still take the head through those interior poses.
+
+On a copy, protect the entry and return, then isolate the lateral shift, turn and tilt involved in the look. Inspect each key between arrival and release. Remove only the competing walk accents. Recheck the complete rotation, including any keys created on hidden channels. Preserve the nod when it still fits the reference.
+
+Restore travel before judging a hold. For a stationary target beside the path, compare the direction from the head to the target at all three instants. As the animal draws level, a fixed turn relative to the chest can let the target slip behind the muzzle. Adjust the follow or release the look earlier. The muzzle shows head direction. Verify the actual eye aim separately, especially when the eyes lead the turn.
+
 ### Review the stride and the longer action together
 
 Before applying Cycles, sort tracks by what should repeat. For example, a 24-interval walk with one glance in four strides has two useful boundaries. Step across 24 to check the paws and across 96 to check the whole pose. Count the glances over the full interval. If the head turns four times, inspect the actual key range of the head, neck, ears and face. If the gaze is a one-time response to the player, keep that action outside the repeating set.

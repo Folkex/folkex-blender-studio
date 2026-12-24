@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document coupled bank edits, shared stone projection, separate render visibility checks and prop guide recovery.
+
 - Add soil depth checks, independent flower sizing, receiver diagnostics and seed recovery for planted stair joints.
 
 - Add a separate grass emitter workflow with path and shaft clearance, a protected front strip and independent surface visibility checks.

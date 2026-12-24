@@ -183,6 +183,14 @@ Choose two landmarks that move with the same part of the pelvis in a stable side
 - **Rhythm.** For a delayed drop, identify the last slow interval and the first rapid one. Hold the measured height near their boundary and shape the descent toward the established low. Check the spacing of evaluated positions. Lowering an intermediate key speeds the approach to it but can slow the remainder or create a new dip.
 - **Recovery.** Compare the last stride with the first sustained stance. Keep a smaller return when the animal absorbs the stop. Check the hind feet for drift and the knees for a sudden lock before approving the change.
 
+### When the chest sinks too soon but reaches the right low
+
+Pick two equal time intervals between the start of loading and the low. From a steady side view, measure withers height above the support surface at all three boundaries. Use a landmark on the trunk that the moving shoulder blade does not obscure.
+
+Suppose the reference drops one unit and then three. The animation drops two and then two. Both arrive four units lower at the right time. Raise the intermediate pose one unit while preserving the endpoints. If the intervals have different lengths, compare distance per frame instead. Confirm the actual heights on the mesh, especially if the rig adds motion from a parent.
+
+Step through the recovery separately. If the rise now looks abrupt, check the spacing around its fastest interval before reducing the whole excursion. Replay with the feet visible and compare the next contact independently, especially when a walk is ending.
+
 ### Check which end of the spine is moving
 
 When the controls overlap in front view, switch to profile and locate the selected outline on the rig. Compare the viewport's active bone, the Graph Editor's action group and the full property path for the selected curve. A previously active bone can remain named while a different selection supplies the displayed curves. Check pinning and filters. On a working copy, test a small displacement on one channel at a time and undo it. Verify the response at both ends of the trunk before editing the stride.

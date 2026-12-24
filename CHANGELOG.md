@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a terrain audit for independent coordinate branches and a neutral-height calculation for masked relief.
+
 - Added a contour extraction workflow for arched panels, image registration checks and a test for reflected scenery versus transmitted detail.
 
 - Added a diagnostic for dark timber marks covering sky direction, relative bounds, separate viewport and render visibility, and refresh timing.

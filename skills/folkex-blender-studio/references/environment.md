@@ -203,6 +203,15 @@ For a raised circular detail on a door, inset the front disk and recess the cent
 5. For a static building, select the assembly roots, then the Empty last. Use Ctrl+P → Object (Keep Transform). A cube display can outline the building but enclosure alone creates no relationship. Check the Outliner and test a small turn about vertical. Every fitting should follow, while the ground and camera stay fixed. Cancel the test and compare the original positions.
 6. Restore the terrain and look from above, from the side and through the camera. After any turn, check for floating posts and a buried stair. Reduce a foreground crest with broad Grab or smoothing strokes, then refine the landing locally. Undo a sharp fin or a deep notch before continuing. Check the near and far silhouettes at each bend again after planting. The still composition cannot prove clearance for an animated character.
 
+## Check ground detail before covering it with plants
+
+Check the unplanted approach from the intended low camera. Include a nearby patch, a step at the building and the dirt at the horizon. A pattern that looks plausible near the house can read as large repeated stains in the foreground. Check the eave from below as well. An intended plant layer may leave a bare strip in silhouette.
+
+1. Record the actual assigned slot after dropping a saved asset. Compare its graph with the saved material and the finished scene. A thumbnail, a working material name and a final material name can all differ. Record the image names or packed identifiers before identifying a substitute or reporting a missing source.
+2. Trace each coordinate path independently. A simple dirt asset may use implicit UVs. A finished terrain can use **Generated → Mapping** for dirt and **UV → Mapping** for rock. Scaling the UV island then changes only the latter branch. On an authorized copy move one island by part of a repeat and undo. Watch one dirt landmark and one rock landmark. Zooming the UV editor alone changes neither.
+3. Follow the surface blend and height all the way to their outputs. A painted red channel can mix two Principled surfaces while a rock image feeds Displacement directly. In that case the mix does not confine relief to exposed rocks. Inspect the height route for a separate mask before changing the paint.
+4. Where a new design requires the same mask for relief, check which end selects rock. For a rock weight **w** between 0 and 1, use `Midlevel + w × (Height - Midlevel)` for the scalar height input. At zero weight this produces zero offset. Multiplying raw height by zero would push the ground down when Midlevel is positive. Preserve authored routing on a reference. Inspect contacts again after displacement and before distributing plants.
+
 ## Preserve a planted reference
 
 1. Record the camera, crop, color transform, lighting and scene version. Keep the source framing for the first comparison. A portrait adaptation belongs in a separate file.

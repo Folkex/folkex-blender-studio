@@ -258,6 +258,12 @@ A trailing foreleg that looks too long can be a timing problem. Restore root tra
 3. **Measure two angles in profile.** Draw the forearm and pastern through the wrist. Compare their included angle and then the inclination of the pastern to the ground. A pastern can hang vertically well after the tightest fold. If the first angle matches and the second misses, check the direction of the whole limb before curling the toes further.
 4. **Check the front view.** Mark the wrist and paw relative to the animal's midline. If the wrist arcs outward as the paw turns inward, shifting the entire leg sideways loses this change of direction. Separate lateral travel from rotation and verify toe clearance on the return. A different animal or camera angle can suggest a motion to investigate. Use the original stride for timing.
 
+### When the wrist moves early and the toes still look stuck
+
+Mark four events on the **same** short step. Record the first sustained wrist rise, the last grounded toe, the first clear gap and the next plant. Compare both the times and the intervals with the reference. If the wrist starts rising early but the gap appears on time, the paw spends too long peeling off the ground. Advancing the entire step would move a good landing.
+
+On a copy, keep the gap and landing fixed. Reduce the first one or two changes of the foot control and let the wrist start later. Check the toe pivot at normal speed. If the first gap is itself late, address release timing separately. Refresh the elbow path over the same frames. A sharp change above a smooth wrist warrants checking the shoulder during the lead-in. Preserve a deliberate push and confirm that the supporting leg still takes the load.
+
 ### Align a separate frontal recording
 
 Keep the main clip's contact times. In the Image Editor select the second movie and enable Auto Refresh. Pick a visible event such as the last supporting toe leaving the ground. Record the anatomical side, scene frame and displayed movie frame. Adjust the movie's Start until the same event appears at the chosen scene frame. Record Offset as well. Scrub away and back to check that the image updates.

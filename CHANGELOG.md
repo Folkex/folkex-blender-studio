@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a four-event test for a sticky toe caused by premature wrist motion and a second pass on the elbow path.
+
 - Added a foreleg loading check that relates elbow lock to shoulder height, pastern tilt and the end of a standing gesture.
 
 - Added a withers height check for redistributing a drop across a contact while preserving its depth and duration.

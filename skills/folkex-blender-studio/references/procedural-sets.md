@@ -90,6 +90,16 @@ If the pieces stay level but swing off center, inspect all Relative and Constant
 
 When the spacing is right but the lip looks faceted, split the source top down its middle and adjust the inner and outer midpoints in the slab plane. Leave the end seams fixed. Add thickness below the Array, then check the direction against the surface normals and inspect the underside at wall height. A guide ring left in view can conceal gaps between slabs.
 
+## Fit repeated bays before finishing the stone
+
+When the source and its offset Empty set the angle together, move both by the same world translation to raise a finished arc. For a second Array that repeats whole bays, use a separate controller at the same pivot. Give the two controls distinct display shapes. Set the second turn from the bay count and check *both* ends of each bay. Four turns of 90 degrees can close the circle exactly while the slabs still run through wider footings on two sides.
+
+Keep an editable master. On a working copy, put the two layout arrays first and apply those in order if the ends need independent fitting. Switching off the four finishing modifiers' Edit Mode display leaves a light cage for shifting terminal edges and recentering the middle cuts. Compare the evaluated rim in Object Mode after each adjustment. Check the inside corner, the outer overhang and the underside of the lip. Keep the viewport and render switches on for this check.
+
+For relief on a thin stone, inspect the order Solidify, Bevel, Simple subdivision, Displace. Simple adds sampling points without rounding the broad faces. Placed after Displace, it can only divide the already displaced surface. Compare both the texture preview and the resulting profile. Texture size controls the scale of the features, while Strength controls travel relative to Midlevel. Recheck both after increasing mesh density. A texture in the modifier slot does not establish a surface material.
+
+Read the actual units in the panel. A 3 mm bevel on a 56 mm slab leaves most of a square side intact. A 30 mm bevel on both long edges would exhaust the available height before reaching the requested width. Check overlap clamping, angle selection and scale before changing the number of segments.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -386,6 +386,20 @@ On an opaque pixel with a grayscale mask m and blend factor f, the result is `C 
 
 Record the software version for the actual working file at this step. Keep the view transform, look, render sample cap and pass filtering separate in the comparison log. For a replacement plate with a painted border, start from centered unit scale before reusing a crop designed for a gradient. Verify a fresh full frame after any geometry or lighting change. A staged still and an updated settings panel alone cannot confirm which render produced the image.
 
+## Make two approaches read on one headland
+
+Keep a camera pane beside an orbiting work view. Use Camera to View to find the shot, then release that lock in the pane used for modeling. Check dimensions and scale separately. A two metre cube resized to fifty metres across can still show a scale of twenty-five. If the view suddenly fills with gray, check whether the camera is inside the enlarged mass.
+
+In plan, trace two walks from the shore to the same high point. Raise one edge for a grade. Divide the side and extend only the low portion to form a second landing. Shift the near corner until a thin face of cliff shows between the shelf and the rise. Look back from underneath to catch a folded lip, then trace both routes again in the camera crop. Keep a simple editable save before increasing density. Establish the waterline before treating a route as accessible.
+
+### Separate a failed stroke from a display problem
+
+Read the last accepted edit cuts, the modifier stack and the sculpt header independently. A trial voxel size may belong to an abandoned modifier. A level count on a Multires panel with an unsupported-mode warning is poor evidence of active subdivision. If the object vanishes after a mode switch, check selection and statistics and let evaluation finish before rebuilding anything. Record the viewport monitor and render camera switches separately.
+
+A broad Elastic Grab can change the outline with dynamic topology off. For finer cuts, check the Dyntopo box after returning to sculpt and note the detail method, refinement rule, zoom and pixel target. At a fixed zoom a smaller relative pixel target can increase the triangle count and cost. Compare counts during an actual resolving stroke within the same mode. A jump between object and sculpt statistics can simply reflect a different evaluation.
+
+On an authorized sculpt copy, shape the projection first. Alternate raised and recessed Clay Strips to break the wall, smooth only the pinched join, then plane a few hard rims with Scrape/Fill. Check which marks actually change the skyline. Preserve the original topology and modifier state for any matched comparison.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

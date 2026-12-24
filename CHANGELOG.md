@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a two-route headland blockout and a check for inactive dynamic topology, modifier warnings and viewport-only changes.
+
 - Add final frame checks for instanced roughness, proportional editing reach, independent filter strengths and border-aware plate placement.
 
 - Add a staged check for environment overlay, local curve slope, sharpening artifacts and color balance across a merged image.

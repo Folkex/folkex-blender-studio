@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Diagnose drift along inclined lamp rows and distinguish atmosphere controls from the direction of light in the shot.
+
 - Inspect stair arrivals, bridge array seams and inverted terraces. Correct the interpretation of a zero triangle readout against the mesh icon and evaluated counts.
 
 - Check cursor snapping, linked root meshes and misleading zero counts when dressing an island with library parts.

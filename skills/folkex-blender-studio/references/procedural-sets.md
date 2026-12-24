@@ -534,6 +534,18 @@ Extend the straight arcade separately. A relative X offset of one repeats the fu
 
 An inverted platform can double as a perimeter. Its hanging details now rise above the walking plane. Keep a clear way through the posts. For a two-stage turret, fit the foot of the upper component to the center of the lower opening before resizing the pair. Orbit below the canopy to catch an unsupported cap. Separate details visible in the current frame from possible additions for another shot.
 
+## Keep repeated details on a sloping bridge
+
+Anchor one foot beside the parapet, then tune a second copy in plan. On a diagonally oriented prop, the run may need components on two local axes. Relative offset depends on the source bounds. Changing the mesh orientation or scale can alter the spacing. Check the evaluated first and last feet again after an edit. Along the deck, inspect facing and clearance. From the side, inspect vertical drift. A four-post line can appear correct from above while the last post floats outside the rail. Give the level and sloping runs separate placement checks.
+
+If the props vanish in the camera, try a larger silhouette and recheck the supports before changing the bridge. Making the deck level can weaken a rising diagonal. Document the compromise and inspect traversal separately if this will be a playable path.
+
+## Read the sky against an untextured set
+
+Keep a block on a flat plane in the working view so its shadow shows the light direction. First judge the sky brightness behind the pale facade. Next separate altitude and ozone from sun direction. In a high-altitude example a world strength of 0.5, Nishita altitude of 9,000 m and ozone near 7.6 yielded a strongly blue gradient. This is a stylized trial. The elevation settled near 21 degrees and rotation near 65 degrees. The earlier high sun had a similar numeric value on a different control. Label both fields.
+
+Check the canopy highlight against the direction of the block shadow. Inspect the rock-to-building contact before changing materials. The lit facade may look finished even when its base floats over an untextured shelf. A close vertical adjustment calls for a second view under the sill. Repeat once relief and vegetation are present.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

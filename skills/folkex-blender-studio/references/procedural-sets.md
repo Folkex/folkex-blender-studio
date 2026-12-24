@@ -524,7 +524,15 @@ Place the 3D cursor on the intended landing and verify its position. Selection t
 
 Choose a canopy by the space it leaves above the roofs. Its roots may be a completely separate object. Seat the broad end against the shell and leave the fine tips free. For a repeated clump, a linked duplicate can share mesh edits while retaining its own position and angle. Verify two object names and a common mesh identifier. Edit the shared geometry only if all users should change.
 
-Read object type before interpreting selection statistics. A visible arcade can have zero directly selected triangles when its geometry is supplied by an instance. Record the source collection, compare evaluated totals with and without that unit, and inspect the final export separately. In a single layout five selected buildings contributed more than five million triangles before adding a canopy. Reuse can save source data while still increasing visible detail and drawing cost.
+Read the object type and the evaluated result before interpreting selection statistics. In one case the Outliner showed a mesh while the visible arcade reported zero selected triangles. After a two-span array the same object read 29,708 triangles. The earlier zero does not prove instancing, a mesh conversion or free geometry. Check for shared data, compare evaluated totals with and without that unit, and inspect the final export separately. In a single layout five selected buildings contributed more than five million triangles before adding a canopy. Reuse can save source data while still increasing visible detail and drawing cost.
+
+## Verify both ends of a bridge before dressing the route
+
+Use a known-size gauge placed on the walking surface. Confirm its dimensions in scene units. A small cube seen between the rails checks width at that point. It cannot show that the stairs meet the deck. Inspect the arrival along the travel direction and from above. For a bent stair, check the uphill end after mirroring and the low end after turning the whole unit to improve the diagonal in the camera.
+
+Extend the straight arcade separately. A relative X offset of one repeats the full local bounding width. Decorations can make this larger than the usable deck. Inspect one seam before increasing the count. Count two includes the original. Lower a high span or adjust the landing before committing to an end tower. A thin screen overlap can conceal a vertical step. Inspect the last riser and the destination gate in profile.
+
+An inverted platform can double as a perimeter. Its hanging details now rise above the walking plane. Keep a clear way through the posts. For a two-stage turret, fit the foot of the upper component to the center of the lower opening before resizing the pair. Orbit below the canopy to catch an unsupported cap. Separate details visible in the current frame from possible additions for another shot.
 
 ## Start with the support
 

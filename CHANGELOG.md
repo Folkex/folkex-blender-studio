@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Inspect stair arrivals, bridge array seams and inverted terraces. Correct the interpretation of a zero triangle readout against the mesh icon and evaluated counts.
+
 - Check cursor snapping, linked root meshes and misleading zero counts when dressing an island with library parts.
 
 - Fit a library shell beneath a fused rock, verify the pasted component and diagnose exposed seams from three directions.

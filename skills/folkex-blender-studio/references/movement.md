@@ -393,6 +393,16 @@ Mark first contact, full support, unloading and the last toe leaving the ground.
 
 Filter by property and control. A search for an axis can show location and rotation together. A quaternion component is not an angle. Check the resulting orientation of each toe when editing it. Restore hidden channels before checking the loop.
 
+### A paw can react late and still open too early
+
+Watch the same landing at first touch, one sample later, halfway into loading and at full support. Record pad depth and outer claw spacing separately. If the pad barely responds on the first sample and the digits reach full spread before the leg settles, the two observations call for different edits.
+
+1. With the first touch and loaded poses fixed, shorten the outgoing horizontal handle on the sluggish channel in small steps. Check how far the first sample moved. Restore the graph pivot afterwards.
+2. On the spread curve, keep some opening in reserve at the intermediate pose. Check that the digits continue to separate as weight arrives. If the paw looked wider only because it moved toward the lens, repeat the comparison in a fixed orthographic view before editing.
+3. Check the next three contacts of this same paw. Write down the delay from each touch to a clearly identifiable point in the opening. A constant delay suggests placement or easing. An increasing delay suggests different periods. For example, keys at 5 and 29 span 24 intervals even though there are 25 numbered poses including both ends. A second run spanning 5 to 30 falls one more frame behind on each repeat.
+
+Compare actual key times, including the first and last keys outside the cropped view. This period test assumes a steady repeating stride and matching playback rates. During a deliberate stop, compare load transfer at each placement instead.
+
 ### Transfer a paw response in two passes
 
 1. **Check the destination property.** Keep a copy of the receiving action. Match the sole, spread and each digit by function, local axes, rotation mode and neutral pose. Use flipped paste only across verified side pairs. A forefoot and a hindfoot can have different names or axes on the same rig. If a fan control inherits the sole curve on a dormant axis, undo the paste. Transfer the matching property separately and inspect its evaluated motion. Keep quaternion components together for a matched rotation. Repose when bases differ.

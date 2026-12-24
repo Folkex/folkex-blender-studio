@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated a slow response at first touch from a paw opening too soon under load. Added a three-contact check for a drifting spread cycle.
+
 - Added a way to separate an ear's resting bias from its response to a step and diagnose a simultaneous return during a head turn.
 
 - Added a three-pose check for a look that drops its target between matching head keys, with a separate check for travel past the target.

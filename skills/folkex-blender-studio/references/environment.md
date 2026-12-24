@@ -212,6 +212,15 @@ Check the unplanted approach from the intended low camera. Include a nearby patc
 3. Follow the surface blend and height all the way to their outputs. A painted red channel can mix two Principled surfaces while a rock image feeds Displacement directly. In that case the mix does not confine relief to exposed rocks. Inspect the height route for a separate mask before changing the paint.
 4. Where a new design requires the same mask for relief, check which end selects rock. For a rock weight **w** between 0 and 1, use `Midlevel + w × (Height - Midlevel)` for the scalar height input. At zero weight this produces zero offset. Multiplying raw height by zero would push the ground down when Midlevel is positive. Preserve authored routing on a reference. Inspect contacts again after displacement and before distributing plants.
 
+## Paint a path with one channel of a color attribute
+
+Check whether the ground material is linked from a library, locally shared or already independent. If an edit is authorized, make the intended working copy editable and preserve the source. Clearing the slot removes the assignment. Check the user count and actual datablock after making a local copy.
+
+1. Build the two Principled branches in the same material. Trace **Mix Shader → Material Output → Surface** and check for any height link created automatically on import. Choose the mesh color attribute explicitly and paint that same layer. Connect **Color → Separate Color (RGB) → Red → Factor**. A second Principled node can be fully textured while a direct wire from the first still bypasses the mix.
+2. On a test copy put rock in the upper Shader input and dirt in the lower. At full strength black gives rock and pure red gives dirt. White also gives dirt because its red channel is one. If the result is reversed everywhere, inspect the two shader sockets before repainting. Exchanging them reverses the whole blend. Swapping brush colors with **X** in Vertex Paint affects subsequent strokes. Check the swatches in the active keymap.
+3. Test one dab by a step and another along the approach. A high plateau followed by a steep falloff can leave a stamped edge. Lower the shoulder and taper toward zero. If edges still follow large triangles, inspect mesh density and the attribute domain before changing image resolution. Preserve painted attributes before any topology changes.
+4. Build up the bend and the landing in short passes. Check the camera crop and verify that the path reaches the first tread. Inspect the surface blend separately from the displacement route and the planting masks. A working paint stroke only proves the branch it controls.
+
 ## Preserve a planted reference
 
 1. Record the camera, crop, color transform, lighting and scene version. Keep the source framing for the first comparison. A portrait adaptation belongs in a separate file.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a vertex-painted path diagnostic with attribute selection, shader order, brush swatches, falloff and mesh sampling checks.
+
 - Added a terrain audit for independent coordinate branches and a neutral-height calculation for masked relief.
 
 - Added a contour extraction workflow for arched panels, image registration checks and a test for reflected scenery versus transmitted detail.

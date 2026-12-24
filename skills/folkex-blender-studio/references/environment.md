@@ -17,6 +17,15 @@ Use two perpendicular elevations. In the gable view, a simple box with both long
 3. **Check the two curves independently.** If the crown fits but the lip curls too far, preserve the outer arch and adjust the inner rows in section. Scaling all selected heights can flatten the crown as well. If the lip looks right but the doorway is pinched, change the crown and its neighboring columns in elevation. Orbit underneath to check the return into the slope and look for folded faces.
 4. **Check with thickness.** The bottom of a thickened eave can cut into the trim even when its top edge follows the guide. Check the gap at the crown and on both sides. Hide the guide and inspect the silhouette from the intended camera.
 
+## Keep a fascia legible around an arch
+
+1. Duplicate the exposed edge run and its end returns in place. Separate the selection. A downward extrusion gives the fascia its drop. Extruding the resulting strip along its normals gives it depth away from the wall. Inspect the underside and the outside corner after each operation.
+2. In a square elevation, measure across the band perpendicular to its edge. On two parallel straight segments inclined by angle θ from horizontal, a vertical drop d produces width d × cos(θ). A 10 cm drop on a 30° slope reads as 8.66 cm across the band. A target width of 10 cm there requires about 11.55 cm of vertical separation. This is a local geometry check. For a near-vertical tangent, offset the profile in its plane and resolve the joins directly.
+3. Check the horizontal run, each shoulder and the crown. Keep the top silhouette fixed, adjust the lower edge where needed and check the remaining space for door trim. Test the alignment of the crown and door center separately from side clearances. A view along the wall reveals depth errors that the elevation hides.
+4. At a straight return, isolate the two members. For an axis-aligned mating plane, select only its intended coplanar vertices and scale to zero along the axis perpendicular to the plane. Snap a known corner to its counterpart and verify the far corner in a second view. Keep curved runs and pitched faces out of that selection.
+
+If the width remains stable but a patch flickers as the view moves, hide the original slope temporarily on a working copy. If that removes the patch, inspect for coincident surfaces before changing smoothing. Keep a single intended visible surface at the overlap. Check any inner cap after extrusion. Vegetation can hide the symptom during inspection.
+
 ## Preserve a planted reference
 
 1. Record the camera, crop, color transform, lighting and scene version. Keep the source framing for the first comparison. A portrait adaptation belongs in a separate file.

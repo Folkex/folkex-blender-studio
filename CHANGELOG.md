@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a projected width check for arched fascia boards, a return alignment procedure and a way to isolate flickering roof surfaces.
+
 - Added a two-view method for a flared eave over a round doorway, with separate checks for ridge topology, trim clearance and projection.
 
 - Added a nose trajectory check for a stalled head lift, including neck cancellation and separate checks of path shape and timing.

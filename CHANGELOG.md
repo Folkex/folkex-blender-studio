@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add soil depth checks, independent flower sizing, receiver diagnostics and seed recovery for planted stair joints.
+
 - Add a separate grass emitter workflow with path and shaft clearance, a protected front strip and independent surface visibility checks.
 
 - Document failed meadow transfers, preservation of source collections, independent viewport density checks and safe inspection of generated stem materials.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a timing check for a copied tail dip that arrives early on an uneven stride.
+
 - Added a three-pose tooth gap check for correcting one jaw accent without widening the next.
 
 - Added a pasted pose timing check for displaced key centers and compressed recovery intervals.

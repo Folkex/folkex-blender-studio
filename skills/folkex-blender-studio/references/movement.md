@@ -618,6 +618,14 @@ Pause at the widest swing in rear view. Mark the tip relative to the hocks and n
 
 With travel restored, follow the gap to each hock in two views. Check each branch of a divided tail against its neighbor. For a plain repeat, compare the poses one period apart, including the portion before the first visible key. If simplifying keys leaves a repeating ramp with a sudden reset, check for a missing matching endpoint before changing the handles.
 
+### When a copied tail dip misses the second step
+
+In profile, mark each high and low of the tail attachment relative to the ground. Then mark the corresponding turn of the visible end. Check how long each descent takes and how far the end trails at each turn. One lateral cycle can contain two descents of different lengths.
+
+For example, suppose the attachment drops from frame 10 to 15 and again from 26 to 34. Moving both keys of the first descent forward by 16 frames puts the second low at 31, three frames early. If the first drop looks right and the second feels rushed, line up the two highs, then time the second low against its own step. Allow for the intended delay at the free end. Check the slope into the following rise.
+
+Scrub the last segment against the hock and compare the same frames from behind. A sideways sweep can move the end out of profile without a dip. If the height and timing match but the end still hooks sharply, examine the curl on the last controls before changing the root lift.
+
 ### When the tail catches on the first sweep after a walk
 
 A sharp turn in a world-space path can come from the animal slowing down. Before changing the tail, mark the last step, the first change of direction at the base and the first reversal of the visible tip. Calculate a motion path through that interval. Check how far the tracked point sits from the end of the mesh.

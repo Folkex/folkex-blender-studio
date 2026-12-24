@@ -494,6 +494,14 @@ After reopening a scene, check the terrain silhouette and the compositor chain i
 
 Keep a note of each node's position, active channel and last verified value. A blue curve can put violet into neutral stone while a global saturation increase pushes both the water and the warm crown. Compare a neutral patch, a bright cloud edge and colored rock at the same exposure. Separate the last visible trial, the last verified save and the frame shown in the final still. Do not infer a delivered sequence or a surviving grade from the last screen image.
 
+## Check a suspended platform from the approach and from underneath
+
+Keep one pane framed by the active camera while using a second to inspect depth. Record the camera lens and clipping separately from the free view. Raising the viewport far clip need not bring distant architecture into the render. Check Camera to View before orbiting. A near marker can appear to support a distant island in a flat view. Inspect the gap from the side and along the actual approach. Check when foreground leaves clear the silhouette and when the underside first becomes visible.
+
+A broad platform can start as several inverted, tapered blocks. Duplicate in Edit Mode to retain one object with independently selectable mesh islands. Verify the selected vertex count on one linked piece. One object can contain disconnected shells and internal faces. Keep an editable copy before any unification. Use the operation name Select Linked when the instructor has remapped its shortcut.
+
+Place a flat circular guide on top and compare the underside to the shoulders of the blocks. Inserting geometry at the 3D cursor does not move the existing object origin. Check both if the next primitive appears at the lookout. Orbit below the guide to find gaps, tips crossing the rim, coincident faces or a repetitive fan. Break up aligned tips selectively. A thin spike that reads as a crack from one angle may dominate the silhouette a few frames later.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

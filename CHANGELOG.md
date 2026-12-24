@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check suspended structures from the actual approach, distinguish camera and viewport ranges, and audit disconnected support forms against a level guide.
+
 - Add recovery checks for a saved sculpt, missing grade nodes and the difference between a visible look and a verified save.
 
 - Document emitter placement, inherited motion, wind filters, collision and cache checks for falling leaves, with terrain revision controls.

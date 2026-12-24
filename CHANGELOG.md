@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a pinched side strip, directional grain at the cut and shading across a flat cap.
+
 - Added independent bay controls, partial array application and checks for subdivision order, displacement sampling and bevel units on narrow stone rims.
 
 - Add a side-view diagnosis for climbing radial arrays, an end-angle check for open arcs and a way to adjust slab curvature without shifting joints.

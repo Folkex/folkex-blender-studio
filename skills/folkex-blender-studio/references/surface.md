@@ -8,6 +8,14 @@
 4. Identify image tiles and their assignment. Allow additional texel resolution where the camera reaches the face. A large island on an unused tile provides no visible detail.
 5. Check the light and view transform. Record the requested transform as well as any automatic fallback applied by the reader. A change in the display transform is a comparison blocker even if all textures exist.
 
+## Read a wrapped side wall and a hard rim separately
+
+For a beam or canister, compare the face proportions in the mesh with the active UV layer. A tall beam can still carry a cube's six equal squares after its top face moves. Cutting around both end caps separates the ends but leaves a closed band. If the wall pinches toward a point in the UV Editor, trace one uninterrupted seam between the cap boundaries. Unwrap again and look for a strip of four rectangles on a square post. Confirm the caps have their own usable area.
+
+Follow one line in the grain around the corners. At the cut, the two ends of the strip can sample unrelated parts of the image. Move that cut to the underside of a fixed grip, or check a rotating one from every intended angle before choosing a side. Rotate the strip in UV space to orient the grain. Keep its density consistent with nearby parts and check all islands together for overlaps after the rotation.
+
+A rounded highlight across a flat lid calls for a separate check. Inspect the profile and the cap normals. A dense cylinder can still shade like a dome when smoothing crosses the cap boundary. Mark the rims sharp where the highlight should break and keep the intervening wall smooth. The lengthwise UV cut on a round wall may need continuous shading. Recheck split normals after joining parts and on the imported asset. Record the smoothing controls of the actual host version and whether the importer regenerated normals.
+
 ## Recover a split texture delivery
 
 A scene can look complete on its author's machine while a second machine shows missing maps. The recorded preview establishes a visual target. It cannot verify the contents or links in a delivered archive.

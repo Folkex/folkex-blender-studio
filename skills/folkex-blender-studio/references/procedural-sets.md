@@ -66,6 +66,14 @@ For a circular path the arc length between two angular positions is the angle in
 
 Distinguish variation along the path, radial movement, tilt and surface displacement. Excessive outward movement can reopen fitted seams. Inward movement can narrow the usable opening. Test a small displacement strength at a nonzero noise scale, find a feature size that reads at the intended distance, then tune strength against an edge highlight. At zero coordinate scale a spatial noise lookup can return a single value across the surface. Raising strength alone cannot restore spatial variation.
 
+## Align a projecting pier with a mirrored post
+
+Read the footprint of the post, the wider foot and the projection below it from the reference. Place the posts against the revised rim before sizing the stones. With a Mirror modifier and no external mirror object, the host's origin and local axes define the planes. If a symmetric post looks unchanged, the reflection may lie directly on top of it. Check the plane location first. For four positions around a centered structure, place the origin at its center, verify the axes and move the source geometry off both planes in Edit Mode. Check each quadrant for a leftover proxy. A diagonal face angle alone cannot establish equal spacing around the ring.
+
+A generator can turn a short two-row strip into a pier. Check whether the row offset must return to zero and which variation changes the level of the bearing surface when the strip stands upright. After a quarter turn around Y, the local X axis runs vertically. Use the transform orientation and the operator panel to distinguish length, breadth and outward projection. Verify the top and base after scaling about a midpoint. Look down the face of the timber for overhang, then into the opening for an intrusion.
+
+If the working result is converted to mesh, retain an editable duplicate in place. Check which copy actually keeps the curve icon, generator and input values. Verify viewport, render and export inclusion independently. Inspect the converted geometry and the reflection planes before relying on the repeated result. Applying transforms to an unparented mesh at a world-centered site can align those planes. An offset site or an animated pivot requires its own reference frame.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added mirror plane checks for posts, local axis checks for turned masonry and verification of the editable source after conversion.
+
 - Added diagnostics for vertical and circumferential joints, inner contact, staggering and noise controls on circular masonry.
 
 - Add a curve-host check for wall generators, a ring conversion sequence and a way to spot misleading geometry counts.

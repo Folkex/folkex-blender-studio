@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic for dark timber marks covering sky direction, relative bounds, separate viewport and render visibility, and refresh timing.
+
 - Added a map import audit, a plank joint diagnostic and a displacement range check independent of UV frequency.
 
 - Added a circular frame distortion check using arc length, selection extent and bevel spacing.

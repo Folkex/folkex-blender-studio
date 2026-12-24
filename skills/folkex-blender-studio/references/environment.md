@@ -68,6 +68,14 @@ For a reference using **One Click Damage**, verify the exact build and edition b
 4. For a single exception, separate its linked base geometry with P → Selection. Check the live modifier and its inputs on both objects. Recheck the result immediately after separation because the bounds may have changed. Adjust only the isolated object's amount and compare a neighboring edge before and after. If both change, check for synchronized controls or a shared node edit.
 5. Restore the walls, roof and trim. Inspect from below, along the rail and across the gable. Reject floating fragments, broken bearing contacts or a change that reads as a collapsed corner at the intended camera distance.
 
+## Trace dark streaks under a timber arch
+
+1. Capture the first view in which the streak is present. Check the scene world, sun direction, exposure and view transform. For an authorized lighting check on a copy, keep sky elevation fixed and move only the sun around the building. Watch the edge of a cast shadow cross the timber and wall. If a mark stays pinned to a brace, inspect that member before changing the wall shader. Return to the original light.
+2. Compare an affected curved brace with a straight neighbor using the same material. Inspect UV direction, face orientation, overlaps and the evaluated surface at both ends. If separation is authorized, record the result after separation alone. An effect using relative scale can change with object bounds.
+3. When the original add-on is present and a diagnostic is authorized, record the modifier's **monitor** and **camera** switches separately. On the test copy, change only viewport visibility, let the view finish updating, restore the switch and recheck. A mark that clears and returns implicates the evaluated stack. It does not identify a single faulty node. Check generated faces, normals and material indices next. A clean viewport with the camera switch still enabled leaves the final render unresolved.
+
+For a slow refresh, record the scene's Cycles Device and the enabled compute devices in Preferences. The interface graphics backend is a separate setting. Record viewport and render sampling and denoising independently. Compare like-for-like updates after initialization before attributing a delay to displacement or a speedup to GPU selection.
+
 ## Sculpt plaster without losing a clean opening
 
 Resolve roof interference before adding relief. If two surfaces coincide, isolate the wall shell. Removing an unused top face leaves an open boundary. Confirm that the shell can stay open. For a lining that must keep its thickness and curve, move its connected upper band down together and inspect clearance at the arch crest and both returns. Check the underside for collapsed faces.

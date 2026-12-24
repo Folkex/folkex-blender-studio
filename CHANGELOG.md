@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a camera-border check and independent UV and density checks after late shoreline edits.
+
 - Separate rock relief, orientation masks and paint weights. Check animated sea assets against the terrain and sky independently.
 
 - Add a two-route headland blockout and a check for inactive dynamic topology, modifier warnings and viewport-only changes.

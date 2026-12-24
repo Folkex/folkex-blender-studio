@@ -416,6 +416,12 @@ Record the exact Asset Browser entry, the active renderer and the object that ap
 
 Keep world altitude, water elevation and terrain translation in separate fields. The atmospheric setting changes the sky. Only the relative geometry sets the depth at the landing. Check the camera border as well as the wider viewport when placing the sun. An off-frame disk can still cast a bright reflection across the route. Check disk size and rotation independently before grading the water.
 
+### Recheck the painted route after a late sculpt change
+
+A low shelf may sit outside the camera border while a raised lip in front hides the path. Compare the same frame in solid and rendered views. Lower the obstruction before pulling the missing shelf into the crop. Undo a pull that drags the underside into a spike. Treat all surfaces visible during a camera move as part of the shot.
+
+Keep the pre-sculpt UVs and weights on a separate copy. After any topology change, verify both. If repeating a projection, confirm the operator panel after the menu closes. A passing highlight over another projection is easy to misread. Inspect the updated seam, scale and displacement along the silhouette. Reopen the intended grass group to check the summit, path and shore weights before reconnecting distribution. Reprojecting texture coordinates does not repair a painted exclusion.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

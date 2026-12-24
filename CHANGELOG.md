@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a cloud plane check for clipping, oblique views, brightness masks and independent emission.
+
 - Add a camera-border check and independent UV and density checks after late shoreline edits.
 
 - Separate rock relief, orientation masks and paint weights. Check animated sea assets against the terrain and sky independently.

@@ -422,6 +422,14 @@ A low shelf may sit outside the camera border while a raised lip in front hides 
 
 Keep the pre-sculpt UVs and weights on a separate copy. After any topology change, verify both. If repeating a projection, confirm the operator panel after the menu closes. A passing highlight over another projection is easy to misread. Inspect the updated seam, scale and displacement along the silhouette. Reopen the intended grass group to check the summit, path and shore weights before reconnecting distribution. Reprojecting texture coordinates does not repair a painted exclusion.
 
+## Diagnose a cloud plane that reveals its edges
+
+Look at the camera border and a side view. A straight cut through a cloud that follows a tilted rectangle points to the plane or its image bounds. A whole plane disappearing as it moves away calls for a check of camera and viewport clipping distances. Judge coverage through the actual lens at both ends of a move. A plane aligned for one angle can look narrow or leave the shot from another.
+
+For a bright cloud photographed against darker sky, trace the image **Color** socket. One branch can pass through a black-to-white ramp into Principled Alpha. A second can feed Emission Color directly. The first branch derives coverage from brightness. The second retains variations in the cloud. A JPEG has no embedded cutout. Sending the image to Base Color while leaving the material opaque can expose the full sky rectangle.
+
+Check the darkest sky patch and a thin shaded cloud edge while setting the ramp. Advancing the dark stop can clear residual haze and also erase the cloud's underside. Where sky and shadow share a value, brightness alone cannot separate them. Preserve the original matte if one exists. Inspect the world and the plane separately. Reducing world strength also changes the light on the terrain and water. Increasing cloud emission cannot fix a bad mask.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

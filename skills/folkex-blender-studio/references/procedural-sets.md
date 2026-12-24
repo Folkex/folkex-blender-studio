@@ -221,6 +221,13 @@ When two stones lift together, first check whether they share an edge. Smooth pr
 
 Inspect the underside of the lowest row in profile. If the entire run extends below the base, give the descent enough horizontal room before deepening the hill. Recheck scale and height independently. Carve a shallow corridor with inverted Draw, leaving some stone ends buried. From the side, a small Grab stroke can raise a shoulder. In a setup where Ctrl constrains Grab to the normal, a bank can move outward as well as up. Undo any spike, enlarge the footprint, shorten the stroke and smooth the transition. Orbit to the back and check the silhouette with vegetation hidden. Visible contact does not establish a sealed mesh or a collision surface.
 
+### Fit stepped trim over a ridge joint
+
+- Check the gap head-on and in profile. Draw the outline on a centered plane, split along the mirror axis and keep one half. Check the origin and center vertices before using Mirror with Merge and Clipping. Adjust the shoulder independently of the tips. Preserve a live copy before applying Mirror in Object Mode.
+- Extrude twice for two tiers. Select the side face loop in the intended direction. Confirm a zero-travel region extrusion and immediately use Shrink/Fatten to extend the rim. Compare Offset Even at the acute tips. Check for intersections and undo the extrusion too if abandoning the offset.
+- Inspect the base edge loops with the bevel hidden only in Edit Mode. Test sharp shading boundaries separately from bevel width. Nonuniform object scaling can compress an evaluated bevel. With uniform object scale, reshape the selected base mesh in Edit Mode to let the live bevel evaluate the revised angles. Check tile contact again from the side.
+- Check the grain on the panel, side bands and back separately after projection. UV Sync Selection helps locate corresponding faces. Verify island boundaries before moving coordinates. A pleasing front view can hide overlaps or coordinates outside the image. Verify texture wrapping and prepare a separate nonoverlapping layout if a unique bake is needed. When the ornament occupies the apex, sketch a lower lamp brace that echoes the surrounding timber curves and preserves the outline.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

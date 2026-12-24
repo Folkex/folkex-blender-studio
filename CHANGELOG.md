@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Cover mirrored ridge trim, even borders, bevel evaluation order and front and rear grain inspection.
+
 - Document coupled bank edits, shared stone projection, separate render visibility checks and prop guide recovery.
 
 - Add soil depth checks, independent flower sizing, receiver diagnostics and seed recovery for planted stair joints.

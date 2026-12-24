@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to distinguish time from screen distance in a tracked head path and preserve unequal rise and fall durations across stride changes.
+
 - Added a way to transfer tail follow-through between rigs with different numbers of controls and to check lag independently of pose timing.
 
 - Added a timing check for a flipped sequence that loops correctly but reaches every contact early.

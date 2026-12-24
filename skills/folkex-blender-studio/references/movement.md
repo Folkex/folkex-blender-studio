@@ -291,6 +291,12 @@ Start with footage where the camera holds still. In the Movie Clip Editor choose
 - Set the neck base rhythm first. Fit the middle and head resting angles separately before tuning their excursions. Write down each peak relative to the base. Two successive small delays add up. Recheck the evaluated eye path against paw contact after changing the chest, neck or head. If the nose dives while the eye timing is good, reduce the distal pitch before shifting the whole rhythm.
 - Inspect the muzzle direction and ear line from the front. A turn and a following tilt may read at different times. Confirm anatomical left in profile, check the local axes and inspect the actual pose after a mirrored paste. A locked channel can leave a partial pose.
 
+### Read the eye track in time
+
+Save the walk range before fitting the scene to a reference clip. Record the clip frame at a forepaw contact and the frame on each side of the nearest vertical reversal. Step in increasing time even if the animal crosses the screen from right to left. A marker path plots two image coordinates. Its horizontal spacing shrinks as the animal slows or turns toward the camera. Counting pixels along that line can give the wrong delay. Use the numbered images and check the marker against the same background landmark. If several images share a flat top, keep that range for the crest.
+
+For example, suppose support alternates every 12 intervals. An eye high one interval before contact and a low four after it leave five intervals to fall and seven to rise to the next high, provided the other side repeats that pattern. In a slower version with 24 intervals between supports, try ten down and fourteen up. Centering the low halfway between highs would push it two intervals late. If the two sides differ, map each against its own contacts. Restore the walk range and check the visible eye on the complete rig through the first and last step. The neck control can reach its low before the eye does.
+
 ### When the walk flows into a deliberate look
 
 Preserve the last walking low and the first intended look pose before delaying any keys. On a duplicate action, test the walking rhythm on the middle neck and skull separately. Confirm that their local axes and rotation modes agree with the source. Set each resting angle and excursion independently. A matching quaternion component alone cannot transfer the full orientation.

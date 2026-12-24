@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a fog enclosure check and a dark-preview diagnostic separating density, anisotropy and viewport sampling.
+
 - Added dormer orientation checks, wall mask recovery and tree hierarchy tests for a clear animal sightline.
 
 - Added a roof spill diagnostic for stretched weights, ridge topology, overlapping scale and distribution effects and temporary viewport visibility.

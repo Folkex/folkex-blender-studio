@@ -282,6 +282,13 @@ For a **World → Background → Sky Texture** using **Multiple Scattering**, re
 2. Tune angular **Sun Size** for the width of the shadow transition. Judge both a post close to the ground and a distant roof shadow. A very large disc can wash out the direction cue. Record **Sun Intensity** separately from the strength of the entire **Background**.
 3. Change **Air**, **Aerosols** and **Ozone** individually. Compare the porch highlights and shaded foliage after each update settles. Inspect a neutral material in both regions before changing the leaf shader. Keep the chosen values with the lighting setup. Do not transfer a sky parameter described as density into a scatter system.
 
+## Check fog coverage and a dark preview
+
+- Keep the shot visible beside an orthographic layout view. Use a closed mesh to bound the medium. Fit the footprint from above and inspect height from the side with the tallest trees visible. Check the foreground path, camera travel and distant crowns in wireframe. A boundary crossing the shot can produce an abrupt change in haze. Record which plants were hidden during setup and restore them for review.
+- For a fog-only material connect **Principled Volume → Material Output → Volume**. Check that Surface is empty. If the camera goes dark, wait for viewport sampling to finish. On a separate diagnostic copy compare zero density with a small positive value under fixed exposure and lighting. If the subject returns, tune density for the actual distance through the medium. If it stays dark, check the camera, surface socket, overlapping volumes and lights.
+- Compare a nearby face with a distant trunk. First tune the loss of distant contrast. Then hold density fixed and compare anisotropy at zero and a positive value with the same sun direction. Positive values favor forward scattering. Judge the silhouette in the resulting light. Raising anisotropy alone cannot guarantee more visible depth.
+- For interactive checks, confirm whether the active sample field belongs to **Viewport** or **Render** before changing it. Record both limits, adaptive thresholds and denoisers separately. Confirm final quality with the intended settings once the framing and lighting are stable.
+
 ## Botanical environments with Geo-Scatter
 
 Use Geo-Scatter for new detailed planting. Record the Blender version, add-on version, source libraries, model identifiers and texture paths separately. The seasonal study used Geo-Scatter 5.6.4 in Blender 5.2.6 LTS with Scatter Pro and Gardener Pro. Check the actual project requirements before loading a reference. Preserve its engine and assets. Report any missing dependency and pause the affected render until the original is available or the owner approves a specific change.

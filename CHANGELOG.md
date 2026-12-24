@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document failed meadow transfers, preservation of source collections, independent viewport density checks and safe inspection of generated stem materials.
+
 - Add a controlled falloff test for stair joints and a profile check for seating rigid courses into sculpted banks.
 
 - Added a procedure for fitting concentric stone courses, correcting an offset pivot and extracting complete treads across several objects.

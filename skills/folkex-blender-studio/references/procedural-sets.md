@@ -121,6 +121,14 @@ Keep the live source. On a converted copy with closed tiles, inspect exterior fa
 - Box-select the full end through the mesh using X-Ray. Inspect the underside before aligning that section along the length axis. Add transverse loops so the raised lip can curve into the next cap. Reduce the proportional editing radius if the opposite end lifts. Check the contact at both gables after changing the profile.
 - Check proportional editing again in the active editor. For unique samples of an image, keep the editable row and apply the array on a working copy. Reproject the islands together. Inspect both UV overlap and the scale of recognizable marks beside the shingles. Applying the array alone can leave stacked UVs.
 
+## Bow the roof before fitting the gable
+
+Trace the load-bearing shapes in the reference as a visual check. Mark where the uprights meet the crossbeam, then sketch the outline of the gable and its curved braces. Set the overall ridge curve before fitting trim. Preserve the feet of the uprights while adjusting their tops and check the remaining opening from underneath.
+
+Fit a lattice around the covering in Object Mode. Give it an odd number of control sections along the ridge so there is a middle row. Verify the local direction visually. For separately editable slopes and caps, target the same cage from each object's Lattice modifier. If joining meshes, save the sources first. Join keeps the active stack, so a cap can inherit a wider bevel or an entire side can lose its deformer. Check each outline, modifier order, target and strength again.
+
+Move the middle cage points temporarily in Edit Mode. A stationary slope indicates incomplete coverage or a missing assignment. Patches of exposed decking reveal different motion between covering and support. Cancel the test, resolve the mismatch and inspect the smaller intended bow in profile, from above and under both eaves. Keep a live copy before applying the deformation.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

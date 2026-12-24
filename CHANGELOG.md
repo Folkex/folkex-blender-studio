@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a lattice test for roof assemblies and checks for changed bevels, lost modifiers and exposed decking.
+
 - Document ridge cap spacing, through-selection checks, controlled lip curvature and UV variation.
 
 - Add checks for tile overlap, panel bend and inconsistent bevels on opposing roof slopes.

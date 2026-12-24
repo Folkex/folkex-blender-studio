@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added rim layout checks for post feet, hidden blockouts, multi-face sectors and overlapping array copies.
+
 - Added mirror plane checks for posts, local axis checks for turned masonry and verification of the editable source after conversion.
 
 - Added diagnostics for vertical and circumferential joints, inner contact, staggering and noise controls on circular masonry.

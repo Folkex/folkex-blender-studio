@@ -74,6 +74,14 @@ A generator can turn a short two-row strip into a pier. Check whether the row of
 
 If the working result is converted to mesh, retain an editable duplicate in place. Check which copy actually keeps the curve icon, generator and input values. Verify viewport, render and export inclusion independently. Inspect the converted geometry and the reflection planes before relying on the repeated result. Applying transforms to an unparented mesh at a world-centered site can align those planes. An offset site or an animated pivot requires its own reference frame.
 
+## Lay out rim stones between post feet
+
+Set the width and elevation of the projecting foot first. A side band extruded without translation needs its follow-up normal offset immediately. Inspect the underside for collapsed faces and check that the entire bottom, including the narrow border, meets the uneven support. Retain the blockout separately and verify its camera visibility. A hidden cylinder can still close the opening at render time.
+
+Use the upper cap on a working cylinder to define the outer limit. Inspect the overhang at the projecting stones, then inset and remove the center to gauge the inner clearance. Count the radial faces between two feet and inspect the selected patch for an internal edge. A slab made from two adjacent faces occupies twice the angle of one equal sector. Rotating the whole ring changes where the seams start but cannot change their spacing.
+
+For a radial Array, check the count independently from the offset. Zero relative translation with no other offset can leave all the copies in the same place. Inspect the source origin and the transform of the offset object before interpreting the result. Recheck the first and last slab against the post feet.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

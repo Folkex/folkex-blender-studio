@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate render effects, device configuration, adaptive stopping and denoising, and add controlled timing and film alpha checks.
+
 - Add a guide for transferring climbing foliage, projecting short curve spans and repairing ambiguous branch contacts before increasing density.
 
 - Add controlled Nishita sky comparisons, camera view lock and lens diagnostics, and final frame visibility checks for small sets.

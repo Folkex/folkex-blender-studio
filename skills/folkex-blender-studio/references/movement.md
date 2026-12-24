@@ -601,6 +601,15 @@ Follow one point on the upper lip and its two neighbors. Watch for a single poin
 
 Time the first softening and the final return to rest independently. When moving several Graph Editor keys in time, constrain the move to X. A small vertical shift across channels with different units can produce a large deformation. If the muzzle suddenly stretches, cancel the move and compare the values with the saved pose. Restore the original head, neck and spine channel states and check the release at playback speed. If the expression disappears on the walk, check how long the turn presents it to the viewer before increasing the deformation.
 
+### Diagnose a tremor that grows after a second control pass
+
+On a copy, hold the skull still and preserve the underlying expression. Pick a high and a low point of one pulse, then check the frames between them. Compare the same opposing teeth in profile, the chin relative to the skull and the lip edge against the upper canine. Keep the viewing scale fixed.
+
+1. Hold both added pulses at their underlying values. If the gap still changes, inspect parent motion, constraints and driven corrections before editing either pulse.
+2. Restore the jaw pulse alone, then the upper muzzle pulse alone. Record which landmarks actually move. An upper muzzle control can drive soft tissue, teeth or both. Its name says little about the deformation.
+3. Restore both. If each pass looks small but the opening doubles, check whether the rows travel apart at the same instant. Reduce the secondary excursion around the held pose and recheck the smallest gap. If only the amount of visible tooth doubles, inspect shared and individual lip controls for overlapping lift.
+4. Replay with the walk and turn restored. Keep the pulse subordinate to the main reveal. If the mouth peaks before the intended accent, compare how much lift remains at the end of the quiet interval. Lower an early overshoot and check the transition again before pushing the strongest pose further.
+
 ### Plan one stop and one call
 
 Choose a continuous wide shot for the order of steps. Mark the last moving paw, its first contact, the end of its slide if any, the end of forward travel and the onset of the head lift. The animal may already be lifting its muzzle while a paw is still in flight. A cut from a walk to a standing pose leaves that order unresolved.

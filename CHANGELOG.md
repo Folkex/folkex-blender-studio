@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to isolate excessive jaw motion after layering upper muzzle controls and a check for an early peak that steals the main lift.
+
 - Separated a slow response at first touch from a paw opening too soon under load. Added a three-contact check for a drifting spread cycle.
 
 - Added a way to separate an ear's resting bias from its response to a step and diagnose a simultaneous return during a head turn.

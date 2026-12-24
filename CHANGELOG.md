@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added measured silhouette and arch checks, local brace adjustments and a way to verify recesses before committing Boolean cuts.
+
 - Added a projected width check for arched fascia boards, a return alignment procedure and a way to isolate flickering roof surfaces.
 
 - Added a two-view method for a flared eave over a round doorway, with separate checks for ridge topology, trim clearance and projection.

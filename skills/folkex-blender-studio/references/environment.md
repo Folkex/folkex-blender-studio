@@ -26,6 +26,16 @@ Use two perpendicular elevations. In the gable view, a simple box with both long
 
 If the width remains stable but a patch flickers as the view moves, hide the original slope temporarily on a working copy. If that removes the patch, inspect for coincident surfaces before changing smoothing. Keep a single intended visible surface at the overlap. Check any inner cap after extrusion. Vegetation can hide the symptom during inspection.
 
+## Fit arched openings between timber braces
+
+Check a wall from a grazing angle. Give the main posts a clear front plane, recess the secondary braces a little and keep the infill behind both. Verify that each beam still meets the frame at both ends. If rotation is stored on the object and its long axis is local Z, use Local orientation and scale along Z to adjust its length. Inspect the axis gizmo first. A beam tilted in Edit Mode may have completely different local axes.
+
+- **Full circle.** Place a capped cylinder perpendicular to the wall and compare its visible rim to the intended opening. For a regular polygon of radius R pixels with n sides in a head-on view, the maximum inward deviation from the circle is R × (1 − cos(π/n)). At 200 px radius this gives about 0.96 px for 32 sides and 0.24 px for 64. Choose geometry for the largest intended view. Smoothing can soften the side shading while leaving the outline faceted.
+- **Round head with straight jambs.** Start with a box deep enough to intersect the wall. Bevel the two upper edges that run into the wall. Use overlap clamping and sufficient segments, inspect the center seam and verify closure. For a semicircular head, the rise from the ends of the arc to the crown is half the opening width. If the whole profile was squeezed horizontally, correct the rise of the upper vertices about the spring line, where the jambs meet the curve. Adjust the sill separately. Include front and rear vertices in each edit.
+- **Shallow recess or passage.** In section, mark the outer wall, intended back of the recess and inner wall. A pocket must stop within the receiving solid. A through-cut must pass beyond the inner boundary. Avoid ending a cutter flush with a surface. Keep separate trim and posts outside the target.
+
+Isolate the cutters, count each opening by elevation and inspect the upper floor. Keep editable originals. For nonintersecting closed solids, join working duplicates into one operand if they share the same operation. Joining leaves separate mesh islands. Add Boolean Difference to the wall with the joined operand. Hide the cutters from view to inspect the evaluated wall, then check the jambs, pocket backs and adjacent rooms in section. If one opening fails, test that island alone for contact, cap closure and depth. Restore the frame and check sill clearance before committing a copy.
+
 ## Preserve a planted reference
 
 1. Record the camera, crop, color transform, lighting and scene version. Keep the source framing for the first comparison. A portrait adaptation belongs in a separate file.

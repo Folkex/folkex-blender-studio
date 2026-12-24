@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-view method for a flared eave over a round doorway, with separate checks for ridge topology, trim clearance and projection.
+
 - Added a nose trajectory check for a stalled head lift, including neck cancellation and separate checks of path shape and timing.
 
 - Added a four-event test for a sticky toe caused by premature wrist motion and a second pass on the elbow path.

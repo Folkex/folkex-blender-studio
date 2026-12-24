@@ -8,6 +8,15 @@ For a hillside home, block out the façade and the roof volume separately. Check
 
 Vary planting in groups. Use a few large leaf masses in the distance, small contrasts at the edges and quiet grass around the standing area. Repeated elements should have a credible purpose. A chimney, a worn approach and a light near a handle communicate use at small sizes.
 
+## Shape a curved eave over a round opening
+
+Use two perpendicular elevations. In the gable view, a simple box with both long upper edges beveled together gives a quick pitch. Check overlap clamping during the bevel. A single ridge line in projection does not prove a welded ridge. Check for coincident edges and a thin flat face before relying on that seam. Duplicate the working slope in place and separate the selection. Track the original surface so that a coplanar overlap does not survive into the finished roof.
+
+1. **Set projection in section.** Extend the lower edge in short rows, easing the pitch toward a shallower lip. Mark the wall line, outer edge and their height difference. Keep the ridge fixed.
+2. **Set clearance along the façade.** Face a separate circle toward the opening and place it at the intended doorway center. Include clearance for the outer trim. Add cuts across the eave where it will leave the straight run, crest and rejoin it. Lift corresponding vertices across the short rows together. Stop the deformation before it reaches the ridge.
+3. **Check the two curves independently.** If the crown fits but the lip curls too far, preserve the outer arch and adjust the inner rows in section. Scaling all selected heights can flatten the crown as well. If the lip looks right but the doorway is pinched, change the crown and its neighboring columns in elevation. Orbit underneath to check the return into the slope and look for folded faces.
+4. **Check with thickness.** The bottom of a thickened eave can cut into the trim even when its top edge follows the guide. Check the gap at the crown and on both sides. Hide the guide and inspect the silhouette from the intended camera.
+
 ## Preserve a planted reference
 
 1. Record the camera, crop, color transform, lighting and scene version. Keep the source framing for the first comparison. A portrait adaptation belongs in a separate file.

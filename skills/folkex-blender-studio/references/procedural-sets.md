@@ -191,6 +191,18 @@ Use constant spacing for a row whose pitch must survive edits to the source widt
 
 Keep the pattern editable until spacing is approved. On a working copy, realize the repeats for separate UV placement and keep the fine edge bevel live. Check grain scale against the rail, then slide a distracting knot off the turn in UV space. Before joining, check which object is active. Its modifier stack survives the join and can now affect the entire panel. Inspect a formerly sharp corner in isolation. Reflect the assembly once across the structure center and check for doubled rails on the far side.
 
+## Shape terrain around a stair
+
+Place a scale figure beside the provisional treads and allow room for the entire descent. Check from ground level and above. Lower the outer grade until the last tread has a landing. On a radial slope, add rings across long faces before subdividing. If the dense grid still follows a polygonal outline, relax the perimeter vertices in isolation and check for shrinkage. Smooth shading alone leaves the outline intact.
+
+Use short Draw strokes to bias the high ground toward the structure. Reverse a stroke to lower the worn approach and smooth across the outer shoulder. Keep the bank beside the steps steeper than the outer slope. Revisit the contact once the stair is fitted. Check for a buried tread from above and a block poking through the underside from below.
+
+### Diagnose a change of sculpt density
+
+- Protect the source before enabling Dyntopo. The operation changes connectivity and can discard UVs, colors and attributes used for scatter masks. Use a separate sculpt copy and verify every required attribute before returning to surface work.
+- Check the Dyntopo switch again after inspecting the mesh in Edit Mode. A previously triangulated surface can remain visible with the switch off.
+- For Relative Detail with Subdivide Collapse, compare the wireframe under a fresh stroke at two zoom levels. At a fixed pixel target a close stroke can add small triangles, while a distant pass can collapse them and erase a ridge. Zooming alone does not edit the mesh. Brush radius controls coverage and strength controls displacement. Reduce Detail Size only if the feature needs finer edges and the extra geometry fits the budget.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

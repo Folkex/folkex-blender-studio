@@ -2,6 +2,16 @@
 
 Use this guide when references disagree, a character looks stiff or the silhouette changes unexpectedly after grooming. In study mode, work from existing evidence and describe any future test in words. Preserve the source images and exercise files.
 
+## Recover the inspection view before editing
+
+When a second ear seems to disappear or a roof post seems to jump during orbit, record the viewport label, selected objects and one asymmetric landmark. Work in a free user view. Check any camera lock before navigating.
+
+1. **Focus.** Choose the subject by name in the Outliner. Return the pointer to the 3D Viewport and use **View > Frame Selected** (Numpad period in the default keymap). Back out a little and orbit. For a contact check, select both pieces before framing so the orbit includes the joint. A hidden world-axis guide can be restored in Viewport Overlays without touching the object origin.
+2. **Direction.** Read the full view label. Front and Back look along the same axis in opposite directions. Two objects separated in depth can coincide in both views. Use **View > Viewpoint** to switch to a perpendicular axis and check their spacing. On compact keyboards the menu avoids reliance on numpad emulation.
+3. **Projection.** Numpad 5 toggles perspective and orthographic projection in the user view. Parallel spans of the same orientation keep their relative projected size across depth in orthographic view. An angled span can still look short. Align the view to the feature for measurement, then return to the intended perspective for the silhouette.
+
+If the landmark reappears from the side, check overlap before moving vertices. If a face disappears only as the view approaches it, check the near clipping distance and viewpoint before diagnosing a hole.
+
 ## Decide what each view can answer
 
 Give the animal a short identity description. Include the intended age, build, coat state, eye opening, ear carriage and resting mouth. For an invented species, keep the approved design traits explicit. Name the feature that each comparison can resolve.

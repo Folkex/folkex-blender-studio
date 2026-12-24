@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a viewport recovery sequence for orbit drift, opposing views and apparent gaps during reference checks.
+
 - Added a two-way resource inventory and a diagnostic for changes to the mix of meadow layers between preview and render.
 
 - Added still finishing checks for light plates, selective detail, mask targeting and hidden or obscured layers.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a map import audit, a plank joint diagnostic and a displacement range check independent of UV frequency.
+
 - Added a circular frame distortion check using arc length, selection extent and bevel spacing.
 
 - Documented how to reconnect UV islands over a curved shell, bound the merge distance and verify both joins before painting.

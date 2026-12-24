@@ -27,6 +27,21 @@ On a working copy, distinguish the donor from the rigged recipient and record th
 4. Return to Pose Position with automatic keying off. Open the jaw temporarily and preview the mask behind the teeth. Trace which Mix input receives the lining. Confirm that the selected UV faces cover the cavity without spilling up the muzzle. Use face masking on the image copy. Check flat shading and cavity display before interpreting gray as mask data. Save the image, verify the actual shader and restore the pose.
 5. Inspect separate claws, teeth and eyes. Inventory the hair material slots in order and distinguish groom groups from bone weights. Save before transferring groups and recheck the rest state before transferring guides.
 
+## Audit an imported set of surface maps
+
+Select the intended **Principled BSDF** in the Shader Editor before using Node Wrangler's **Add Principled Setup**. Record which material and slot own the node. If the button is unavailable, check the active node and add-on version. Preserve any existing authored connections on the source.
+
+1. Count files in the picker, image nodes in the graph and branches reaching the active Material Output separately. For example, six files can yield five image nodes with only four contributing to the surface or displacement. A Vector input on an occlusion image only establishes where it samples. Trace its output too.
+2. When both a packed ARM image and separate maps exist, verify channel assignments from the supplied material. Check for duplicated roughness or baked occlusion. A texture containing occlusion and a shader evaluating nearby geometry can darken different regions. Keep the original choices for a reference.
+3. Check the color space of pigment separately from numerical maps. For tangent normals verify Non-Color, the Y convention and the Normal Map node's UV basis. For scalar height check the channel, Non-Color and the actual destination. Compare a groove across the pigment, normal and height branches at the same UV.
+4. With repeating plank images, count painted grooves across a **single modeled board**. An apparent crack running through several stair risers may follow the image. On an authorized copy, move one top face's UVs across the grain by a fraction of a repeat, inspect the bevel and undo. A line that travels with the UVs is a mapping clue. A stationary line warrants checking the mesh and other coordinate sources. Retain the UV scale when shifting a joint toward a real gap. Recheck distant shots before hand-aligning every board.
+
+## Distinguish relief depth from texture frequency
+
+For scalar **Displacement**, the signed offset along the normal is `(Height - Midlevel) × Scale` in the chosen space. With Scale 0.010, moving Midlevel from 0.5 to 1 shifts every offset by −0.005. The peak-to-peak range stays constant. With a height range of 0 to 1 and Midlevel 0.5, raising Scale from 0.010 to 2 changes the nominal range from 0.010 to 2 units. Check space, transforms and wall thickness before judging the numbers.
+
+Hold UVs, object scale, lighting and view fixed. Trace Height through the Displacement node to Material Output. Verify the engine, the material displacement method and mesh resolution. A connected socket alone cannot establish geometric relief. Inspect a grazing silhouette and a trim contact as well as the face of the wall. If only the interior shading changes, check for bump-only evaluation or insufficient geometry before increasing Scale. Adjust repeat frequency separately through the coordinate chain.
+
 ## Separate material assignment from grain direction
 
 Isolate the intended timber pieces in Object Mode with Shift+H. Look for missing trim and rail uprights, then exclude accidental plaster panels. Restore visibility to inspect the back. If a mesh has several finishes, record its slot order and face assignments before linking anything.

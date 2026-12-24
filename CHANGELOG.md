@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added spacing and bend checks for irregular balusters and a mirrored scroll workflow with endpoint and face checks.
+
 - Added a plaster sculpting sequence covering roof overlaps, Dyntopo attribute loss, arch recovery and clearance for displacement.
 
 - Documented how to tune live One Click Damage, detect broken roof strips and adjust one timber independently.

@@ -79,6 +79,22 @@ Resolve roof interference before adding relief. If two surfaces coincide, isolat
 - If a missing trim is discovered after triangulation, use an intact matching frame from the same design. Duplicate only its border and separate the copy. Match the width and sill in elevation. Select the entire curved portion through its depth, including both spring points. Translate this section vertically to lengthen the straight jambs without stretching the semicircle. Check the crown, sill and projection from the side before resuming sculpting.
 - Reserve space for any later displacement. If the nearest wall surface sits 7 mm behind a reveal and the material can push it 5 mm toward the viewer along that axis, only 2 mm of clearance remains. Check the narrowest gap again with the final surface enabled.
 
+## Space irregular balcony uprights
+
+Lay out the straight row first. For a span W between the inside faces of the posts, n uprights of diameter d and equal clear gaps at both ends, use gap g = (W − n × d) / (n + 1). Place the first center at g + d/2 and repeat at pitch g + d. A 92 cm span with five 4 cm shafts gives 12 cm gaps, a 14 cm first center and 16 cm pitch. Check these distances on the model. This is a decorative layout example.
+
+- Add intermediate cross sections to the first shaft before duplicating it. Make one constrained duplicate at the chosen pitch and use Repeat Last while that operation is still current. Check both end gaps.
+- Vary the middle rings in a transparent elevation. Select through each shaft so a whole ring moves and both ends stay planted. Two adjacent rings bending toward each other by 3 cm each reduce a 12 cm gap to 6 cm at that height. Check the narrowest gap along the entire row and look from the side for disconnected ends.
+- Copy the completed run in plan. For the perpendicular return, rotate the group a quarter turn about Bounding Box Center. If only the bends swivel and the centers stay on the old line, check for Individual Origins. Recalculate the count and gaps on longer runs instead of stretching the shafts.
+
+## Make a mirrored scroll from a curve
+
+Keep the shape in one plane. For a reference that starts with Extra Curve Objects, check the original version and the Simple → Point tool. A Bézier point with vector handles allows an angular outline. Place points around the inside and outside of the curl. Align the two handles through a smooth join, shorten them near the hook and keep independent directions at the sharp return. Compare the strip width around the turn. Try reshaping the adjacent tangents before inserting another point.
+
+1. Identify the intended symmetry line and check the local axes and origin. Inspect the live mirror at the flat base and pointed end. A crossing along the stem means the two sides overlap. Move the source control points to the correct side of the plane, leaving just the intended endpoints on it.
+2. Keep a separate editable curve with the mirror live. On a working copy, convert the evaluated outline to a mesh in Object Mode. Verify both halves are present. Inspect the two seam locations independently. Merge a confirmed pair at its center only if that midpoint is correct.
+3. A single closed outline should have one connected component, exactly two incident edges per vertex, no doubled edges and no self-intersections. Check planarity from the side. Fill the boundary and inspect both curls. A filled face has zero thickness. Check actual depth separately before beveling or positioning against a door.
+
 ## Fit arched openings between timber braces
 
 Check a wall from a grazing angle. Give the main posts a clear front plane, recess the secondary braces a little and keep the infill behind both. Verify that each beam still meets the frame at both ends. If rotation is stored on the object and its long axis is local Z, use Local orientation and scale along Z to adjust its length. Inspect the axis gizmo first. A beam tilted in Edit Mode may have completely different local axes.

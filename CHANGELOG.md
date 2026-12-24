@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a circular frame distortion check using arc length, selection extent and bevel spacing.
+
 - Documented how to reconnect UV islands over a curved shell, bound the merge distance and verify both joins before painting.
 
 - Added a comparison of packing with and without density averaging and a diagnostic for hidden UV bridges, rotation and padding.

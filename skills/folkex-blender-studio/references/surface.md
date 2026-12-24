@@ -46,6 +46,15 @@ Check the grain at the crown, the two sloping shoulders and a straight length. A
 
 On repeating images, doubling the UV span along an axis halves the apparent pattern size along that axis. Moving by a whole repeat leaves a repeated knot in the same place. Offset by part of a period to vary identical boards. First check the mapping chain, extension mode and populated tiles. A move across a UDIM boundary can sample different artwork or an empty tile. Recheck direction and density after Unwrap, which can recompute these carefully placed coordinates. Even a packing operation may rotate islands unless configured to preserve orientation.
 
+## Repair stretched grain at the sides of a circular frame
+
+A straight UV strip can still bunch up at the ends of a projected semicircle. On a circle of radius r, a short arc through an angle Δθ in radians has length r × Δθ. Flattening it by retaining only its horizontal span throws away most of that length near a vertical tangent. Equal arc segments then sample very different lengths of the source grain.
+
+1. Identify the front band, edge bevels, inner wall and back. Plan one break for a continuous open strip or two for separate half rings. Check where each break lands in the shot. If both halves will be edited together, orient them consistently first. A mesh edge ring can include both halves even when they occupy separate UV islands. Inspect the whole selection at a wide zoom before flattening.
+2. Compare the spacing of transverse UV rows with the corresponding distances along the middle of the band. On equal segments, restore comparable row intervals. For unequal lengths, allocate UV distance in proportion to the measured surface distance. Preserve the much narrower bevel columns.
+3. To open a tight interval on a vertical strip, select all rows beyond it including their bevel corners, and translate along UV Y. This preserves spacing inside the moved block. Moving one row alone borrows space from the next interval. Check both sides of the edit and keep the intended end seam open.
+4. Check grain spacing with the selection tint off at each side, the crown and the base. A star of edges converging on one point after a join suggests the merge caught adjacent bevel rows. Undo and narrow the selection or distance. A later Unwrap can recreate the initial arcs, so compare against the saved straight layout before continuing.
+
 ## Investigate a packed layout that shrinks to a line
 
 Save the unscaled layout on a working copy. Compare the same selected faces before averaging, after **Average Islands Scale** and after **Pack Islands**. A single very long UV edge can set the bounds for the entire pack. An almost empty tile can also hide a stack of tiny islands. Frame all UVs and inspect the outliers and their matching faces on the mesh.

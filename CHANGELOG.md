@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Explain static winding and bridle layout, profile reuse, retaining tabs, curve end caps and the limits of a static rope assembly.
+
 - Add hoop taper and normal-offset checks, material and shading diagnostics after Join, and carried versus suspended scale checks.
 
 - Document wrapped stave walls, seam and taper checks, and the intersected floor fit with an editable source.

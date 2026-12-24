@@ -46,6 +46,15 @@ Check the grain at the crown, the two sloping shoulders and a straight length. A
 
 On repeating images, doubling the UV span along an axis halves the apparent pattern size along that axis. Moving by a whole repeat leaves a repeated knot in the same place. Offset by part of a period to vary identical boards. First check the mapping chain, extension mode and populated tiles. A move across a UDIM boundary can sample different artwork or an empty tile. Recheck direction and density after Unwrap, which can recompute these carefully placed coordinates. Even a packing operation may rotate islands unless configured to preserve orientation.
 
+## Investigate a packed layout that shrinks to a line
+
+Save the unscaled layout on a working copy. Compare the same selected faces before averaging, after **Average Islands Scale** and after **Pack Islands**. A single very long UV edge can set the bounds for the entire pack. An almost empty tile can also hide a stack of tiny islands. Frame all UVs and inspect the outliers and their matching faces on the mesh.
+
+- Check the underside of end caps and the return of each bevel. A seam may stop short of the last face. Confirm the split in UV space by temporarily moving the intended island and undoing. A connecting fan warrants another check of the selection, synchronized mesh vertices and shared UV corners.
+- Restore the saved layout and pack the same selection without averaging. A better result narrows the diagnosis to the input scales or the averaging step. Inspect near-zero UV area on large faces and large UV area on slivers. Compare equal lengths on the model before accepting the new density. Packing alone can preserve a large scale mismatch.
+- Record the target tile, permitted rotation, scale and margin. Disable rotation for direction-critical strips or pack those separately. Check the spacing in pixels at the smallest useful mip level. Keep a positive gutter for separate painted regions. A tight fill on the source image gives no assurance against bleeding.
+- If a joint group scale is needed, restore a common pivot first. Scaling around Individual Origins can make neighbours overlap. Check tile coverage, any deliberate overlaps and the final grain in the material after every pack.
+
 ## Diagnose an unwrap before painting
 
 Verify the image in the Image Editor, its path through the shader and the UV map used by the material. Check Mesh Data on the actual object. A colored surface alone cannot identify a missing image or a missing map. Stop for any missing originals in a supplied scene.

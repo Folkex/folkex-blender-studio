@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate rock relief, orientation masks and paint weights. Check animated sea assets against the terrain and sky independently.
+
 - Add a two-route headland blockout and a check for inactive dynamic topology, modifier warnings and viewport-only changes.
 
 - Add final frame checks for instanced roughness, proportional editing reach, independent filter strengths and border-aware plate placement.

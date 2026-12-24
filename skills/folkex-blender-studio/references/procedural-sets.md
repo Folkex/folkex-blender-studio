@@ -400,6 +400,22 @@ A broad Elastic Grab can change the outline with dynamic topology off. For finer
 
 On an authorized sculpt copy, shape the projection first. Alternate raised and recessed Clay Strips to break the wall, smooth only the pinched join, then plane a few hard rims with Scrape/Fill. Check which marks actually change the skyline. Preserve the original topology and modifier state for any matched comparison.
 
+## Resolve the shoreline, rock and grass in separate passes
+
+A steep face can look correct in plan and vanish behind the near landing from the camera. Move the whole island to test framing. Use a broad proportional move on a saved mesh copy to change the crest without translating the landing. Check the falloff from the side before accepting a move. An unconnected falloff can reach the opposite wall across a narrow gap. Trace the route from the water up to the shelf again after the change.
+
+1. After sculpting, inspect the active UV layer. For a cube projection record the projection size, aspect correction and clipping options. Check a corner and a near-vertical wall for obvious changes of scale. Save the projection before testing texture density.
+2. Compare the selected texture files with the actual node links. Two displacement encodings may sit together. Inspect which one reaches Height, whether the normal chain passes through Bump and whether AO has any outgoing link. A disconnected AO texture cannot darken the base color. If spikes extend past the mesh outline when true displacement is enabled, test displacement scale with the midlevel held fixed before changing bump, UV scale or the sculpt. Check seams if a lower scale only hides the fault.
+3. Isolate the grass and rock branches in turn. Set the apparent size of a recognizable patch on each, then restore the Mix Shader. To retain local hue while adjusting value, compare a combined RGB curve against the original color. A monochrome ramp on albedo removes that variation.
+4. For a slope mask, follow Geometry Normal through Separate XYZ and confirm the Z socket by eye. A newly inserted node can connect X. Test a flat shelf and an upright face. A high Z normal is upward facing. With ground in the first shader and rock in the second, a dark high end of the ramp favors ground, and a white low end favors rock. Widen the transition if every small crease breaks into an isolated speck. Keep the road exclusion separate from that slope test.
+5. Inspect the actual scatter density group from above and from the camera. Fill the summit first, then narrow the brush for the lower ledges. Keep a continuous low-weight passage through the turn. Verify the system reads the named group and check plant overhang separately. The material preview alone says nothing about blade placement.
+
+### Check the imported sea against the sky
+
+Record the exact Asset Browser entry, the active renderer and the object that appears in the Outliner. A library entry may package an animated setup from another tool. Check its source, linked inputs and frame behavior before inferring what must be installed. Compare the same waterline at multiple frames with the camera fixed. Check which landing goes under first.
+
+Keep world altitude, water elevation and terrain translation in separate fields. The atmospheric setting changes the sky. Only the relative geometry sets the depth at the landing. Check the camera border as well as the wider viewport when placing the sun. An off-frame disk can still cast a bright reflection across the route. Check disk size and rotation independently before grading the water.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

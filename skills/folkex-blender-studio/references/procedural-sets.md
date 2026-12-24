@@ -376,6 +376,16 @@ On an opaque pixel with a grayscale mask m and blend factor f, the result is `C 
 - Judge edge contrast at pixel scale. In Filter, compare Box Sharpen at zero and one, then increase from zero only until the masonry reads. Watch for outlines on leaves, amplified grass noise and clipped bright edges. Recheck at delivery size.
 - In Color Balance, use Lift for shadow bias, Gamma for midtones and Gain for highlights. The ranges overlap. Probe each wheel separately, restore neutral, then apply small corrections. Compare a shaded joint, a neutral midtone and a bright flower. Check the plate as well if grading after the merge. Confirm the final output has the same source as the preview.
 
+## Review the last frame at three scales
+
+**Whole frame.** Look for a mechanically round edge, a roof silhouette tangent to the background and a lamp fighting a bright leaf. Edit the support outline where the contour is too regular. Inspect the path and planting footprint again before adding density. Reset proportional editing or reduce its radius when moving from ground to vine. Check the stem against tiles from the side as well as through the camera.
+
+**Material close-up.** If the generator exposes only a stem material, inspect the object in its leaf collection. Record the other users before editing. Follow the Non-Color roughness map to its actual socket. To limit very glossy patches, raise the lower output endpoint while preserving the upper endpoint. A straight line from (0, b) to (1, 1) gives roughness `b + (1 - b) * r`. Lowering the upper endpoint instead smooths already rough patches. Inspect highlight width and color under the original light before changing the sun or look.
+
+**Delivery pixels.** Compare thin edges against the intended plate. Reduce excessive sharpening first. If a following Soften helps, measure it independently. These two factors are neither equal by design nor mathematical inverses. Trace a duplicate glow filter to both destinations, especially after previewing a different branch. Recheck all emitters after a curve change. A combined curve on the emission branch affects every source on that branch.
+
+Record the software version for the actual working file at this step. Keep the view transform, look, render sample cap and pass filtering separate in the comparison log. For a replacement plate with a painted border, start from centered unit scale before reusing a crop designed for a gradient. Verify a fresh full frame after any geometry or lighting change. A staged still and an updated settings panel alone cannot confirm which render produced the image.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add final frame checks for instanced roughness, proportional editing reach, independent filter strengths and border-aware plate placement.
+
 - Add a staged check for environment overlay, local curve slope, sharpening artifacts and color balance across a merged image.
 
 - Separate emitter selection, glow gain and alpha coverage, and add a plate framing check before compositing.

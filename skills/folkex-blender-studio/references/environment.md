@@ -42,6 +42,14 @@ Draw a diameter between opposite rim vertices of a capped cylinder. Inspect the 
 
 Fit a separate rectangular base under that chord. Match its width to the two endpoints, then extend the back into the slope. Check the near and far corners from below. Move the base and arch together, then repeat those checks if they cross a change of pitch. Inspect the outline without vegetation. Leave room for the outer frame and compare its crown to the ridge and chimney from the intended camera. A solid projection alone does not provide glazing or an interior opening.
 
+## Flare the outer dormer frame while keeping the glazing round
+
+Inset the semicircular face for the broad trim, recess the center, inset a narrower lip and recess again. Read the inset widths head-on and the depth steps in a grazing view. Select the curved outer strip, exclude the flat underside and extrude along normals. Check that the inner reveal has not moved.
+
+In elevation, level the bottom on the actual height axis. Widen just the paired outer endpoints about the centerline. Repeat on successive pairs above with progressively less displacement until the silhouette meets the unchanged arc. Check both depth layers. A kink means the displacement changed too abruptly between rows. If the glazing also flares, inspect the selection for inner vertices.
+
+Refit the separate base to the wider ends, then inspect its depth from the side. Place the center glazing bar between the sill and inner crown. A side bar meets the curve lower. Inspect both of its upper corners against the inner rim before copying it across. Toggle **Viewport Overlays → Wireframe** to compare edges against the shaded result. A custom shortcut for this overlay may differ across workstations.
+
 ## Recess steps between porch posts
 
 1. Mark the stair width with two loop cuts across a simple closed porch slab. Constrain the spacing adjustment to the width axis. The front edge must stay straight under the posts.

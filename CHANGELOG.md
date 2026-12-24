@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented stepped dormer trim, paired flare adjustments and glazing clearance checks independent of personal shortcut assignments.
+
 - Added dormer seating checks and a three-rise porch stair construction with independent width, depth and landing checks.
 
 - Added measured silhouette and arch checks, local brace adjustments and a way to verify recesses before committing Boolean cuts.

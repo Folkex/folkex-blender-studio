@@ -281,6 +281,16 @@ Look straight down the axle and compare its center with the blockout disc. Use t
 
 Restore Global orientation and Median Point when leaving the radial edits. Fit a separate hub on the same axis. A small sloped border with a sharp shading boundary preserves a flat cap. A narrower back peg and a beveled collar explain the connection to the support in profile. Check a full rotation for clearance before treating it as a moving assembly.
 
+## Seat a crank on a curved rim
+
+Choose an interval between spokes. Insert two cuts across the rim and inspect the subdivided silhouette next to an untouched interval. Straight interpolation can flatten the arc. Excessive cut smoothness can swell it. Tune curvature first, slide the loops apart to set the sleeve length, then extrude the band around the section and offset it along its normals. Check the direction visually. Support each shoulder and leave room between those loops and the neighboring spoke roots.
+
+Inset the outward face and adjust opposing sides together until the footprint is nearly square. A second narrow inset holds the socket as the grip projects out along the axle direction. Add a short end segment if the tip recedes under subdivision. Inspect the grip in profile and at the intended viewing distance.
+
+- If resizing skews the stem, select its complete base loop. Use Cursor to Selected to center on the loop. Cursor to Active may land on just one edge. Grow a fresh selection from the tip up to the base. Use the 3D Cursor pivot temporarily. Uniform scale changes diameter and reach together. To adjust reach alone, move the end section along the grip axis. Restore the working pivot afterward.
+- If metal marks stretch into the shoulder, compare the cage, the subdivided surface and a UV checker at the same angle. Orbit to separate moving highlights from fixed texture distortion. Test one support loop with Correct UVs enabled, varying its distance from the base. A close loop tightens the transition and may produce an unwanted hard line. Inspect the change in the checker as well as the contour. Revisit the UVs if stretching remains. Keep an editable source before any final mesh conversion.
+- Check the crank sweep against the post, roof and stone lip. A plausible silhouette alone cannot establish hand clearance or a working mechanism.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

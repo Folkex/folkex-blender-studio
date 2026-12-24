@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Explain curved crank mounts, grip sizing from the base loop and how to check texture distortion with live subdivision.
+
 - Add shaft alignment, alternating spoke layout, boundary recovery and checks for hidden subdivision artifacts at the hub.
 
 - Document contact-centered lantern sizing, isolated chain end edits and a two-distance review of the timber support.

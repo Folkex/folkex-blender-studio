@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add render restriction checks for grouped geometry and separate stale render data, viewer routing and pass-specific noise in compositing.
+
 - Separate render effects, device configuration, adaptive stopping and denoising, and add controlled timing and film alpha checks.
 
 - Add a guide for transferring climbing foliage, projecting short curve spans and repairing ambiguous branch contacts before increasing density.

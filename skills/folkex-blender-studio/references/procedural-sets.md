@@ -345,6 +345,15 @@ Record the build, engine, scene, frame, camera, resolution, color transform, loo
 - **Budget the final image.** In Render sampling identify the maximum, the adaptive noise threshold and the denoising option separately. The maximum caps the work, the threshold lets sampling stop earlier and the denoiser filters the result. Check fine leaf gaps, whiskers, eye rims and bright outliers at delivery size. Compare successive frames for shimmer before accepting an animation setting. Use the actual completed frame time and record any change of display look.
 - **Check alpha against a real edge.** Include a sliver of unobstructed world beyond a surface. In the transparent film result the world should show through while the opaque floor remains. Check the alpha channel after compositing and after reopening an alpha-capable output. A checkerboard inside the image editor alone cannot verify the delivered file.
 
+## Diagnose a missing object before grading the frame
+
+Inspect a low-sample camera render at the intended framing. For an object visible only in the viewport, select it there and use **Show Active** with the pointer over the Outliner. Check its render restriction, every sibling in the assembly and the parent collections in the active view layer. A visible eye can coexist with a disabled camera icon. Verify any corrections with a new render. Fit the whole Render Result in the editor before changing framing. Check internal clearances separately from camera visibility, especially where a rim can obscure a liquid surface.
+
+- Keep Combined available. Select the extra passes you need on the correct view layer and render again. An old thumbnail or newly exposed socket does not establish that the geometry and requested data are current. Check the scene, layer and frame.
+- Route one pass at a time to Viewer, retaining the path to Composite. Trace the actual wire after cycling outputs. Inspect Emission for other glowing materials such as water before using it to isolate a lamp. Inspect Environment and Ambient Occlusion separately.
+- A denoised main image can still have a grainy occlusion pass. Compare the isolated pass before and after a dedicated Denoise branch. Inspect grass, joints and fine edges at delivery scale. Record any auxiliary inputs actually connected. A prefilter menu change alone is weak evidence of a quality or time improvement.
+- To verify wiring, route Combined into the first color input and filtered occlusion into the second. Test ordinary Mix at zero and one. Seeing the gray map at one is expected. Check the selected blend operation and the Viewer and Composite paths before diagnosing lost color.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

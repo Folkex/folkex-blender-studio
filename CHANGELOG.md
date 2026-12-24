@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish concave cap shading artifacts from grain seams and test cylinder UV scaling independently of its caps.
+
 - Add concave shoulder shaping, proportional influence checks and winding clearance above the shaft.
 
 - Diagnose offsets carried into rotated roof rails and distinguish windlass alignment from verified lifting clearance.

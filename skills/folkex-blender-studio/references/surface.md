@@ -45,6 +45,16 @@ For opaque stylized water, inspect three signals on the actual receiving mesh.
 2. **Edges.** Trace any comparison of a bevel normal with the surface normal. For unit vectors, a dot product near one means agreement. An inverted remap can emphasize the disagreement near corners. Compare the top rim with the flat center in the intended engine. Let samples settle before attributing grain to faceting. Inspect the cylinder again after changing shading or thickness.
 3. **Placement.** Use the visible courses of the inner wall to set depth. Check for exposed gaps at supports and leakage through the exterior. Inspect both in shadow and from the gameplay camera. A bright texture combined with emission can suggest ripples on an opaque surface. Verify the target renderer separately before promising light patterns on nearby geometry.
 
+## Tell a pinched cap from a break in the wood grain
+
+On a bracket with a scooped underside, inspect the broad side faces in solid shading, then compare the curved strip with its material visible. Two lines near the same corner can have different causes.
+
+- **Streak across a side.** Check for nonplanar vertices, duplicate geometry and inconsistent normals. On a copy, keep the finish bevel live and triangulate just the troublesome side polygons. Leave the quads around the bend alone. Compare the same grazing view before and after the split. Inspect any narrow fan of triangles. Use Tris to Quads only on compatible pairs and preserve intentional seams, materials and sharp boundaries. Removing shared diagonals can change shading again. It does not guarantee fewer vertices or an all-quad result.
+- **Pattern jumps across the bend.** Follow a visible grain line from the flat part to the return. Select that run of faces on the model and locate each part in the UV Editor. Protect the top and adjacent sides. Reproject the band on a working UV copy and verify a continuous island before adjusting density. Check the accepted angle in the dialog and inspect the result. A larger trial value alone proves nothing about which faces joined. If projection still splits the strip, check its boundaries and try [a guided quad unwrap](procedural-sets.md#trace-gable-trim-from-one-side).
+- **Long grain on a drum.** Isolate the cylinder wall and leave both cap islands untouched. Compare a checker with the chosen wood. Elongating a cylinder after unwrapping stretches the sample along the axis. Try scaling only the corresponding UV direction and look at the size of knots and the join around the circumference. An intentional stretch for stylized grain changes sampling density. It leaves the source image resolution unchanged.
+
+If the UVs will drive a unique bake, check all islands again for intersections, bounds and padding. Reprojecting a selection can put it directly on top of the unaffected faces.
+
 ## Recover a split texture delivery
 
 A scene can look complete on its author's machine while a second machine shows missing maps. The recorded preview establishes a visual target. It cannot verify the contents or links in a delivered archive.

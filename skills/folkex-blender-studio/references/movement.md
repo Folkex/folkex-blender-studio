@@ -343,6 +343,16 @@ For mobile ears, check three things on the same stride. Compare the opening and 
 4. For a listening reaction, let the nearer ear orient before the head completes its look. Check when the movement actually starts. Allow a small continuation into the hold and time the return independently. If the ear snaps back, inspect the first surviving stride key after the hold. Widen the interval before changing the handle type. A clamped curve alone cannot add time.
 5. Mirror shared mechanics before adding asymmetric gestures. A second full mirrored paste can erase the other ear's response. Check both ears at the intended viewing distance with the head moving and verify that attention reads without overwhelming the walk.
 
+### When two different ear gestures still end together
+
+Play through the release with both ears visible. For each side mark the first change in the opening relative to the brow, the fastest part of the turn and the first ordinary dip after recovery. Different end keys can still put both fast turns on the same beat. Check from above if the muzzle sweeps past the camera.
+
+- **Both rims turn together.** If the reference calls for independent attention, delay the departure of one ear and check how much time remains before its next step key. If the fast sections still coincide, compare the intermediate poses and the tip control. Retiming the base alone can kink the rim. Preserve a deliberate paired response to a common sound.
+- **The delayed return lands on the wrong beat.** Compare the opening to an ordinary step at the same support phase. A key copied from the earlier release can put the tip high when it should be dipping. Restore the receiving step's pose and direction of travel, then blend the release into it. Keep the subsequent steps in place.
+- **The turn barely registers.** Compare the starting attitude to the strongest listening pose. If the latter already reaches the intended silhouette, adjust the earlier carriage. When that earlier pose crosses the loop boundary, check both ends and their adjacent samples. Preserve any small variation under the hold.
+
+If the rebound remains hard to place, compare four versions of one ordinary step on a copy. Play both controls, hold only the tip at its local rest pose, hold only the base, then hold both. A tip held locally still follows its parent. If the rim keeps moving relative to the skull with both held, inspect other influences such as constraints and skin weights before editing either curve. Restore the action and verify the entry, release and next step at shot size.
+
 ### When folded ears open during a held call
 
 Watch the rim against the back of the skull through the lift, sustained call and descent. If the rim opens during the hold, compare the base and tip against the same skull landmarks from behind. A turning head can change the visible opening even when all the local rotations agree.

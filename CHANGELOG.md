@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to separate an ear's resting bias from its response to a step and diagnose a simultaneous return during a head turn.
+
 - Added a three-pose check for a look that drops its target between matching head keys, with a separate check for travel past the target.
 
 - Added a way to distinguish time from screen distance in a tracked head path and preserve unequal rise and fall durations across stride changes.

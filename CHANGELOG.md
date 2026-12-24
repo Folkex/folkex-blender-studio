@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check camera travel, shake speed, combined planting density and the foreground path.
+
 - Trace Geo-Scatter placement from painted ledge to group mask and child distribution.
 
 - Verify vine scene identity, fit a growth surface and check independent targets for additional ivy.

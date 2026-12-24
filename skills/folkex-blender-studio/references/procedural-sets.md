@@ -604,6 +604,20 @@ Select the child system for Distribution. Distinguish a requested count from den
 
 If a painted patch stays empty, inspect the selected emitter, active group, polarity, surface orientation and any slope or collision filters before adding more trees. A denser band elsewhere can hide the defect. Use a clean comparison copy for trials and keep the original collections intact.
 
+## Check the camera push with all layers visible
+
+Choose the tight composition as the destination, then pull back for the start. Set the frame rate and range first. Linear interpolation on a single position channel gives a constant change on that axis. Perspective still changes the rate at which near and far objects cross the screen. Check the nearest waterfall, the arch silhouette and the far crown at both ends and midway.
+
+Inspect shake separately. For example, a Camera Shakify test with Walk to the Store at Speed 0.45 kept Influence and Scale at 1. Changing speed changes timing. Check a vertical edge against the frame for unwanted motion before keeping a preset. A matching preset label alone cannot confirm a matching release.
+
+Turn the planted trees, procedural ivy and scatter back on together in the working view before judging coverage. Check the overlap at the rim. Density, uniform size and the probability of random scale affect different aspects of crowding. If only one corner is blocked, trim the mask there before thinning the entire island. Record temporary viewport changes and restore the agreed visibility before rendering.
+
+## Leave a route through the foreground
+
+Check the foreground plane's object scale before setting displacement strength. Unapplied scale can amplify local deformation. Keep the live modifier version and inspect the regular grid on an editable copy. Lower a shallow channel with smooth proportional editing and check the endpoint from the side so a block, step or doorway still meets the ground.
+
+Paint the banks in a top view with the distant camera frame open alongside. Keep a continuous low-weight lane leading to the destination. Check from the near frame too. Validate that actual grass tips leave a visible path even when the weight map has a clear blue gap.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

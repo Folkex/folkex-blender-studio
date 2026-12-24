@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added mirrored rail recovery, checks for axle contact and hidden vertical reflections, and a way to vary wood sampling on four braces.
+
 - Separated Skin radii, path bevels and edge highlights and added checks for curved grain and two independent mirror planes.
 
 - Added checks for separating a gable from a blockout, excluding material samples and locating a skinned brace between two seats.

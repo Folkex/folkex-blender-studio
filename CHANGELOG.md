@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a separate grass emitter workflow with path and shaft clearance, a protected front strip and independent surface visibility checks.
+
 - Document failed meadow transfers, preservation of source collections, independent viewport density checks and safe inspection of generated stem materials.
 
 - Add a controlled falloff test for stair joints and a profile check for seating rigid courses into sculpted banks.

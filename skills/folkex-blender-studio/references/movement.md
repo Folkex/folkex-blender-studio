@@ -701,6 +701,14 @@ When a reach now looks strained, identify which support actually needs moving. T
 
 Revisit the chest pitch across the earlier steps when the head starts its independent rise. Inspect the neck base and the angle of the forelegs after changing the chest. With the body in balance, check the upper muzzle against the reference before refining the jaw opening.
 
+### When two forelegs read as one at the stop
+
+Hide the controls and check the last two landings in the shot camera, in profile and from above. If the paws already have depth and width between them, the overlap may be specific to the camera. If the pose is meant to be square, keep it. Otherwise compare the positions of the toes, wrists and elbows to see where the silhouettes merge.
+
+Suppose the near forepaw lands first and stays down while the far paw takes one last short step outwards. If that step matches the reference, test moving the earlier landing slightly back on a copy. Carry the revised footprint through its support. Keep the later paw's outward step and check that the swinging toes can pass the planted wrist. Repose the near shoulder over its support and check the elbow from the camera again.
+
+Reject the change if it creates a new collision on approach or shifts the chest outside the intended support. When the toes are already distinct but the elbows merge, inspect the shoulder and bend direction before changing either landing.
+
 ### Check a plant through the end of the action
 
 A paw can jump during a head turn long after the last step. Frame the entire action in the Graph Editor. Start at touchdown and follow each planted location channel through the hold, the turn and the last pose before release. Later full poses may have captured an old value outside the range of an earlier edit. Look for a step back towards the old placement. Confirm the foot is still meant to bear weight there. Correct only the affected channels in the appropriate space and inspect the world contact again.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Compare voxel trials by evaluated triangle count and separate surface displacement from structural sculpt corrections.
+
 - Check suspended structures from the actual approach, distinguish camera and viewport ranges, and audit disconnected support forms against a level guide.
 
 - Add recovery checks for a saved sculpt, missing grade nodes and the difference between a visible look and a verified save.

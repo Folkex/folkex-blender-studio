@@ -502,6 +502,14 @@ A broad platform can start as several inverted, tapered blocks. Duplicate in Edi
 
 Place a flat circular guide on top and compare the underside to the shoulders of the blocks. Inserting geometry at the 3D cursor does not move the existing object origin. Check both if the next primitive appears at the lookout. Orbit below the guide to find gaps, tips crossing the rim, coincident faces or a repetitive fan. Break up aligned tips selectively. A thin spike that reads as a crack from one angle may dominate the silhouette a few frames later.
 
+## Compare the sculpt and remesh in the same unit
+
+When smoothing makes a flat cap shrink away from its supports, inspect the connected pieces before adding more subdivision. A local Dynamic Topology stroke can change the density of one face without closing a gap. Record relative brush detail and voxel size separately. A number in the remesh popover alone does not demonstrate a completed operation.
+
+Count evaluated triangles on the same selected object with the modifier off and on. A worked comparison starts with 214,334 triangular faces. Three voxel sizes of 0.1, 0.2 and 0.3 m give 1,830,952, 440,500 and 192,672 triangles respectively. The last result has only 96,336 faces. Reporting face reduction alone would suggest a saving over half when the triangle reduction is about ten percent. These numbers describe one object at its working scale. Check the actual exported result separately.
+
+Compare camera size, the underside, a thin fin and the contact beneath the cap. Restore broad planes and lost channels on the base before judging the noisy surface. Check relief with procedural displacement shown and hidden. Duplicating a modifier can leave two users of the same texture. Check the user count before editing its scale. Distinguish the scale that spaces bumps from the modifier strength that moves vertices. Check the active Dynamic Topology control and the compatibility warnings even when the narration indicates a different plan. Recheck the triangle count after sculpting. Inspect the same deep recess with and without smoothing. Geometry gaps can remain visible even when their edges look softer.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

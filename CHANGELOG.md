@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added diagnostics for vertical and circumferential joints, inner contact, staggering and noise controls on circular masonry.
+
 - Add a curve-host check for wall generators, a ring conversion sequence and a way to spot misleading geometry counts.
 
 - Added checks for ground slope, usable tread depth, reverse views and the separate effects of cavity and angle smoothing.

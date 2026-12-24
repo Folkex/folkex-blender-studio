@@ -58,6 +58,14 @@ To change a straight run into a ring, keep the working host in Edit Mode. Remove
 
 Inspect the joints with a clear view of the individual blocks. For density checks, compare the wire pattern and memory at a low resolution, raise it in small steps, then revisit the original value. A static triangle counter in Edit Mode can coexist with a much denser evaluated result. Record the selection, mode and memory scope. Whole-scene memory cannot establish the cost of a single unit.
 
+## Diagnose gaps in a circular wall
+
+First identify the direction of the gap. A dark line under a whole row calls for a check of layer spacing and the thickness of the edge rounding. A slit between neighbors on one row calls for the in-row gap control. A vertical line that continues through successive courses calls for a change in staggering. Compare the same joints with position and rotation variation at their baseline on the working copy. Vary one control, then return to the recorded starting value before testing another.
+
+For a circular path the arc length between two angular positions is the angle in radians times the radius. The inside edge has less room than the outside. A row of straight blocks can already intersect inside while showing daylight outside. Inspect from above, at the visible outer seam, and inside the opening. A negative gap on one generator may merely compensate for its fit around a curve. Carry over the sign, host scale and group version when checking a reference. Recheck the height against the blockout after adjusting the joint between layers.
+
+Distinguish variation along the path, radial movement, tilt and surface displacement. Excessive outward movement can reopen fitted seams. Inward movement can narrow the usable opening. Test a small displacement strength at a nonzero noise scale, find a feature size that reads at the intended distance, then tune strength against an edge highlight. At zero coordinate scale a spatial noise lookup can return a single value across the surface. Raising strength alone cannot restore spatial variation.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

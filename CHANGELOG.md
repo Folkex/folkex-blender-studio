@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate the sky, a building-only fill and a broader shadow lift using fixed camera checks and a neutral scale marker.
+
 - Check hidden terrain gaps, linked ground tiles and the actual Scene World state before interpreting lighting or scattering plants.
 
 - Distinguish a misplaced displacement factor from a sampling failure and count evaluated geometry after selective trail subdivision.

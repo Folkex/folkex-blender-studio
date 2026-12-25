@@ -882,6 +882,12 @@ If a larger set is proposed, distinguish an object with linked mesh data from a 
 
 Before judging sky brightness, inspect **Scene World** in the actual preview editor both before and after a change. **Scene Lights** has its own checkbox. A world shader can be present while the viewport still uses a studio environment. Confirm the transition with a change in the shadow direction or sky, retaining the same framing. A visible lighting extension panel alone does not identify the source of illumination.
 
+## Preserve the bend of a shadow while opening a dark doorway
+
+- Establish the world first. In the camera, steer the solar direction until a shadow describes the crest and reveals part of the trail. Check the sun disc size against a small eave shadow as well as the long cast shadow. Keep world strength, solar intensity and atmospheric color as separate decisions. A darker world can make the same warm bank and cool path easier to compare.
+- Frame a shadowed opening and part of the trail together. Give the buildings a dedicated receiver collection. With a linked Sun temporarily bright, adjust its direction to reveal a door reveal, railing or vine. Toggle this light alone and check that the intended detail improves while the shadow on the road stays legible. Reduce its strength before adding any broader fill.
+- Compare the same shot with and without broad fill. Watch the shaded road, the brightest side of a neutral scale marker and the color of the roof. If the marker looks self-lit, inspect its material and direct lighting before attributing the brightness to emission. Recheck the frame without the temporary marker. Revisit the balance once vegetation adds occlusion.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -937,6 +937,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Frame the illuminated patch on a receiver first. Add a separate closed medium around the visible path and verify the shader reaches the Volume socket. Fit it in Wire display and inspect the boundary from the first and last camera positions. Record the size and distance through the medium alongside density.
 - Compare the lit floor alone, with the medium and with particles at the same exposure. If the shaft reads well but the floor loses detail, inspect highlight clipping and the light pattern before tinting the medium. Check for a legible destination through the haze.
 
+## Check light coverage at the far end of a camera move
+
+- Keep a rendered camera beside a solid overhead view. Mark a nearby patch of floor and a distant silhouette. Scrub to the last camera position before deciding how many pools of light to use.
+- Adjust the first pool against the nearest bright floor. Keep the pattern scale steady while testing intensity and exposure separately. Let the preview settle after each change.
+- Move a second spot higher for a wider footprint. Inspect the far silhouette from the side for overlapping geometry before aiming a third pool at a gap. Check for double exposure where the cones meet midway through the shot.
+- Compare directional fill on and off at the same frames. Verify light linking in the actual receiver settings before claiming a collection is excluded. Organizing lights together in the Outliner only shows membership.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

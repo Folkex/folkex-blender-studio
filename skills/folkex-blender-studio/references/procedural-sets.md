@@ -664,6 +664,15 @@ When a second slope needs its own moving light, inspect the spot and blocker as 
 3. Inspect the moving shadow and the top of the frame together. A canopy used to break up the light can drift into view. Scrub the complete move for exposed supports, clipped tips and shadows that slide off the flowers. Check individual wind settings even when all plants share a node group.
 4. For a transferred cloud rig, record the controller, child count, animation and texture links before the move. Compare the same hierarchy after reopening. Numeric suffixes can change at import. Move the master for global alignment, then fit each child against the silhouette at both ends of the move. Test one low wisp and a distant sky patch separately when changing illumination.
 
+### Diagnose a sharp streak through a canopy
+
+Use a flat receiver already in the shot. Find a frame where a band of sunlight crosses its face. Keep the camera and the leaf pose fixed. Record the light band, a nearby patch of textured ground and the outside edge of the beam. A frame in complete shade cannot reveal the penumbra.
+
+- Isolate the world and individual lights one at a time. Restore every control to its recorded state before the next trial. Identify which change removes the streak.
+- For a spot, hold cone angle and blend fixed while testing the source radius. Look for a wider transition across the internal streak. Reset and vary blend separately to inspect the outer cone. If both changed between two pictures, repeat the comparison before attributing the result to either control.
+- Restore full vegetation and fog for a second frame as the band passes across the ground. Check whether the shadow still reads after the grade. Confirm the Viewer and final output both branch after the last active curve.
+- Record the frame and sample denominator shown in the active render. Compare that cap with the Render panel and record the noise threshold separately. A target discussed while an image resolves does not establish the settings of that job. Adaptive sampling can finish before the cap.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a flat receiver test for leaf shadows and a render status check for sampling claims.
+
 - Added checks for foreground fill, animated canopy shadows and transferred cloud controls.
 
 - Added a terrain seam test that distinguishes an exposed support from sparse vegetation.

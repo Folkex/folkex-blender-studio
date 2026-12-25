@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Cut a diamond pattern on a rounded cap
+
+Keep an uncut margin where the cap turns into the side. On an editable grid of quads, select the crown, use Poke Faces, then Tris to Quads on the resulting fans. Inspect the actual pairings. Where adjacent triangles join across a former cell boundary the new diagonals carry the pattern. The outer row can have short runs or triangles. Trace a path before relying on loop selection.
+
+In edge mode pick the first edge, then Ctrl-click the last for a shortest path. Shift-select a new start for each additional path. Check the path at each crossing. Bevel the intersecting paths together with two segments. Use Select Less once and inspect the selection. You want the middle lines, including their intersections, with both borders free. If the middle disappears, confirm the segment count and selection mode.
+
+For a shallow upright cap, lower those centers slightly on Z and inspect the subdivided result from a grazing angle. Lowering the whole strip makes a wide flat channel. Watch the ends where the crown turns down, since a vertical move there cuts less deeply into the surface. This check covers static relief. A deforming surface needs a separate test in motion.
+
 ## Control the spacing and depth of repeated scores
 
 For three short slashes on a static domed prop, decide the spacing before the depth. Tilt one cross section slightly in plan. A broad bevel with a middle line places three guides. Bevel only short spans across the crown on those guides, preserving a center line in each new strip. Keep a visible band of intact skin between neighboring cuts.

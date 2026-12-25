@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented a diagonal crown grid with checks for triangle pairing, shortest paths and channel depth.
+
 - Added a two-view check for a row of grounded props after changing one object's height.
 
 - Separated guide spacing from groove width and depth and documented the transition beneath a wider crown.

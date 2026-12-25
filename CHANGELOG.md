@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a matched-frame method for reading wave boundaries, recovery, coupled settings and lingering disk counts.
+
 - Added checks for Dynamic Paint volume contact, vertex sampling, downstream smoothing and unsaved cache state.
 
 - Added a particle stream diagnostic for global acceleration, travel range, surface damping and viewport color.

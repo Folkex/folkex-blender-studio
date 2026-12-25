@@ -270,6 +270,14 @@ Read mesh density at Dynamic Paint. Subdivision in the input mesh can increase s
 
 Inspect Cache on the active canvas surface. Where the panel requires a saved file, a disabled Bake button, zero frames on disk or a warning after scrubbing prevents a successful bake claim. Record the displayed range and last reliable frame separately from any live motion.
 
+### Distinguish a returning wave from a slow recovery
+
+Compare the same canvas, visible scene frame and brush path across takes. Check the surface cache first. For a unit-step bake, compare the disk count with the inclusive range and the control state. A previous count can linger when the action has reverted from Delete Bake to Bake. An outdated warning or a new receiver breaks the link to the earlier result.
+
+1. Follow a crest from the contact path to the perimeter. After brush exit, look for rim movement and an inward return. With Open Borders, the rim can settle while interior crests remain. This can suggest an extended water surface without covering a larger mesh.
+2. If a trough persists along the path before a wave could return, check Timescale against the brush keys. Read Speed separately. For a soft impression, inspect the duration of the trough and the amount of oscillation as separate observations.
+3. Record Spring and Damping together. A more elastic wake after raising one and lowering the other supports a combined change. Compare the first ridge and subsequent decay at matching frames before assigning a cause. If mesh density changed too, record a separate trial.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

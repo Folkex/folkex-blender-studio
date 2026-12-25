@@ -684,6 +684,14 @@ Distinguish the starting quad, modifier result and surface evaluated for the cam
 3. Compare the unmodified height signal with the branch after a Multiply mask. A dark mask pushes the input toward zero. With a positive midlevel this can excavate the ground. To keep a flat area at its original elevation in an original design, attenuate the departure from midlevel. Check the supporting surface beneath feet and the resulting waterline.
 4. Inspect the material displacement mode and available geometry together. Read both effective pixel sizes. With an eightfold viewport multiplier a setting of 1 px yields an 8 px preview target. A smaller trial of 0.85 px yields 6.8 px in that preview. Record any reset. Compare at a fixed camera and distinguish material preview from the rendered view before inferring that a map is missing.
 
+## Verify a reflective field across repeated terrain
+
+For a Glass and Transparent mix, record the controlling Light Path output and the two socket positions. With Is Transmission Ray as factor, Glass first and Transparent second, the primary camera sees the glass branch. A ray arriving after transmission selects transparency. Check the reflection and transmitted background separately. Forest highlights that appear only with Scene World off may belong to studio lighting. Check the authored environment before adding a tree asset to the requirements.
+
+Separate the surface mix, the volume shader and the mesh cross-section. A sheet may later become a closed slab. Record the bottom position against the deepest trough and verify that the volume socket actually receives the selected scatter node. A detached volume shader has no effect. Distinguish scatter density and the material output Thickness input from the physical extrusion. Test tint against a submerged landmark in consistent lighting. An unchanged preview cannot establish how a different renderer uses that socket.
+
+For an extended field, list the source collection once, then count its instances separately. Include both ground and water in the footprint. An orange outline can hide a slit. Inspect the seam with overlays hidden from above, then at a low angle following a bright reflection across adjacent tiles. Check for coincident volume walls as well as gaps. Record if the frame displayed in Render Result predates the water or the new lighting. Only a current render can confirm what reaches the camera.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

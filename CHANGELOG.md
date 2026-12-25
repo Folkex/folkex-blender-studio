@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a reflective field review covering transmission switches, slab depth, preview reflections and repeated collection boundaries.
+
 - Trace ground relief through actual shader sockets, displacement midlevel and effective subdivision pixel sizes.
 
 - Add a same-frame diagnostic for shared cloud emission, projected shade, atmospheric lighting, grade and delivery range.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add matching-frame checks for turbulence, cache persistence, visible emitters, foggy fills and serial compositor glow.
+
 - Describe the recursive collection failure on a particle emitter and independent checks for its two visibility settings, shape and drift.
 
 - Add a staged review for tiny emissive variants, overlapping volume distribution controls and separate simulated emitter counts.

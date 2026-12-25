@@ -838,6 +838,15 @@ If the unwanted stripe is gone but the pattern remains mirror-sharp, check the i
 - Record Render and Viewport Display separately. Each can have a Show Emitter toggle. An outline in solid view proves selection, and a missing surface in the viewport says little about the final image. Recheck the render switch after size edits and after leaving isolation.
 - Diagnose drift with a sparse sample large enough to follow. View a ring from above and edge-on. Check the volume cross-section and object scale before increasing particle count to fill a flat silhouette. Distinguish Newtonian mass from the gravity weight and distinguish turbulence strength from its size. Compare over the same simulated interval.
 
+## Finish a particle shot at matching frames
+
+1. Tune field strength, spatial size and Flow separately. Inspect a few early, middle and late frames after pre-roll. An energetic edge can work while the whole cloud drifts away. Check both the centroid and the spread against the subject in camera view. Reduce the diagnostic instance scale before judging the glow.
+2. Check cache coverage after the last physics edit. In-memory frames and a portable disk cache are different evidence. Verify that a reopened working copy can reproduce the required frame before handing it off. Keep original caches intact.
+3. Compare a rendered still to the viewport at the same frame. A smooth opaque band through an irregular halo is a reason to inspect the particle system's render Show Emitter checkbox. Check for rows of colored prototype objects near the frame edges and in reflections over the whole camera move. Test the same frame again before choosing a prettier pose.
+4. In a foggy shot, inspect small fill lights individually. Check their volume contribution if a beam reveals the fill position. Preserve the intended atmospheric light and document any artistic exceptions.
+5. Branch the finished image to Viewer and the actual output after the grade. With serial Glare nodes each pass sees the prior result. Bypass them one at a time to distinguish the white veil from a colored bleed. Inspect a dim and bright frame. Record sizes, strengths and curve channels separately. If you revise a scene light or volume, update the render before judging the compositor.
+6. Confirm the sequence destination, format, frame rate and inclusive range. An open animation menu cannot establish that the sequence was written. Check the files and inspect both endpoints.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -1075,6 +1075,14 @@ Choose three marks on one frame, such as an opening in the canopy, a shaded stre
 2. Inspect the door trim and shaft together. If the entrance is still hard to read, move a soft fill while keeping its power fixed. In Cycles compare its Volume Scatter setting with the same camera and inspect the result at the bend as well. Check the data name and radius on each light copy. A global lift can erase the depth of the forest while leaving a blocked facade dark.
 3. Check the final image path from the retained render to both Viewer and Composite. Count connected glare passes. A spare node can be detached in one version and connected in the next. Compare the same frame number and particle state. A single leaf crossing the roof between adjacent frames can change its outline more than a small grade adjustment.
 
+## Keep alternating fabric panels continuous
+
+- For a balloon, count the intended panels before adding smoothing. A UV sphere with twelve segments and sixteen rings gives two interleaved sets of six gores. An odd count forces two neighbors of the same set at closure. Open the bottom pole and inspect the throat separately from the crown.
+- With a Z taper, compare the base cage with the deformed silhouette from the front. Show the modifier in Edit Mode and check the cage setting before selecting. Trace one face loop through the quads. Check the triangles at the top by hand. A loop that stops before the pole can leave a small unassigned wedge.
+- Check object scale before extruding along the normals. If scale is uneven, compare a scale-applied copy when authorized and recheck the taper before blaming the seam. Preserve an untouched source. Raise the two complementary sets in small steps. Check the shaded crown for folds and the underside for crossing faces after subdivision.
+- Assign the second material to its own face set. Deselect all, select each slot in turn and inspect the returns inside each groove. A single material across the whole surface cannot prove that the selection survived extrusion.
+- Flare the upper ring of an open collar just inside the lobes. Inspect the overlap from below for daylight, then check the silhouette through the planned camera range. Record unresolved pinching if a future high angle would reveal it.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

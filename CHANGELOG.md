@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for alternating fabric gores, taper, material boundaries and an open collar.
+
 - Added a way to isolate a blue cast in a forest and compare lighting changes at the same frame.
 
 - Added a spin and contact diagnostic for detached foliage and a focus check for a camera moving through leaves.

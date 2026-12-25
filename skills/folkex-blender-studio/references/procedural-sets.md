@@ -1,5 +1,16 @@
 # Read a procedural environment
 
+## Read the four dimensions of a tapered coil
+
+Confirm the spiral generator and host version before matching a reference. A legacy Add Curve menu and a newer extension with the same operator name can have different requirements. Record turns, steps per turn, starting radius, radius growth, height, winding direction and spline type. Check four things separately.
+
+- **Opening.** Look straight down the axis. The starting radius sets the first orbit of the centerline. A large tube radius can close the opening even when the path is correct.
+- **Taper.** Compare the first and last orbits. Radius growth controls how the path spreads. Changing bevel depth also changes the width of every turn.
+- **Pitch.** In side view compare the rise per turn with the diameter of the tube. Check the inside as well as the outside for gaps or buried turns. After a quarter turn about global X an initially vertical axis runs along Y. To narrow the whole shape while preserving its length, lock global Y during scale. This also changes the tube section.
+- **Faceting.** Steps around the spiral affect the path. Round bevel resolution affects the cross section. If the opening looks octagonal while the tube is round, inspect the path first.
+
+Keep the curve source. On a converted mesh with uncapped ends, fill each tube end separately and check the subdivided tips. Keep the central opening free for a separate insert. Give the insert a support loop near the lip, then use a small smooth falloff to pull one side forward. Check the exposed edge in profile before joining. A join alone does not weld the two surfaces.
+
 ## Fit an insert and a narrow raised line to a curved surface
 
 Bevel a short ridge to the width of the insert. Extrude that band inward along normals and inspect the ends through the side. Omit the end walls, duplicate the curved floor in place and separate the copy. Check that the original still has a floor. Refine the copied arc in profile, then extrude it outward along normals. Inspect the subdivided fit from the end. If a gap opens at the tips, check the last two cross sections before widening the whole insert.

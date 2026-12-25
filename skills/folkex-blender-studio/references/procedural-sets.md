@@ -902,6 +902,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - If the upper frame starts empty, measure the travel time from the launch plane and extend the lead-in. Moving the first birth earlier changes coverage and the mean birth rate at a fixed count. Measure visible density again before increasing wind.
 - Review vertical travel before adding lateral turbulence. Reduce the field if paths scatter faster than they rise. Compare identical camera frames with a fixed seed, then change the seed to check isolated crossings of the lens. Record the final source mode and settings separately from the volume trial.
 
+## Separate suspended flecks from rising bubbles
+
+- Check the emitter, instance, particle settings and effector collection as four distinct references per layer. A sparse stream can start on one face while fine specks fill a separate box. Confirm each layer still works when the other is temporarily isolated on a working copy.
+- Bound the second volume using both ends of the camera path and a top view. Trim excess volume outside the shot before judging how many specks are needed. Compare projected sizes across the near and far planes. Avoid a tiny handful of near spheres accounting for most of the visible area.
+- For a smooth bead, vary the transmission weight, roughness and alpha independently. Check the active Principled inputs after previewing each change. A high transmission weight can coexist with near-full alpha. Evaluate this at final size before adding a more expensive surface treatment.
+- Direct a separate wind across the frame, record the measured rotation and check its membership in the second field collection. Distinguish the display size of the field object from its physical strength. Recheck the original upward stream when tuning the second system's gravity and turbulence.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

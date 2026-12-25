@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-system check for directional suspended specks and rising bubbles.
+
 - Added a correction for floating particle births using a single launch face and a longer lead-in.
 
 - Added particle volume, field isolation, timing and first-frame population checks for underwater shots.

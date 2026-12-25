@@ -867,6 +867,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Seat the short stem in a rock from a grazing view. Rotate successive fans around different surface normals, then verify that a fork still clears the rock in the camera view. Avoid arranging all the tips along one contour.
 - Before moving several fans, compare the selected object count with the intended cluster and identify any separate source sitting in the open. Check mesh and material names independently. Two differently shaped copies can still share a color edit.
 
+## Layer a prepared specimen over a simple reef
+
+- Split the view between the camera and the rock. Count the objects that travel with a test move on the working copy. A loose guide near the center of the floor can silently increase the selection and change its pivot. Check a side view for stems floating above a curved surface.
+- Compare three states from the actual camera with consistent lighting. Check the handmade skeleton alone, the prepared fine branches alone and both together. Keep the broad silhouette legible. Check a second frame when a nearby moving plant covers the join.
+- Inspect the active material slot on each layer. A library specimen can have separate trunk and flower shaders, while a nearby shelf may expose a hair shader on another slot. Trace the assignments before editing the highlighted node. Bright selection outlines in solid mode give no evidence of emission.
+- Group the structural repeats separately from their source collection and from future scatter inputs. Verify which objects remain visible when each group is isolated on the working copy. Leave the atmospheric density decision until the remaining moving elements have a defined footprint.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

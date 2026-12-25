@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a layered reef check for prepared branches, hand-built forms and foreground occlusion.
+
 - Added a coral repair and rock placement check with separate mesh and material sharing tests.
 
 - Added checks for coral edge graphs, Skin scale, displaced pivots and crowded branch junctions.

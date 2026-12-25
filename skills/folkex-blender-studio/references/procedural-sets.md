@@ -853,6 +853,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - For two height maps with the same role, record the last accepted selection. Compare dimensions, channel precision, range and color handling. File size alone cannot establish relief quality. Trace the active image to the displacement socket and confirm the scale at the intended object size.
 - If a curved fragment appears above the skyline and half buried nearby, inspect mesh sharing and object transforms. Verify the far outline and the nearer grain independently. Check that a foreground adjustment to shared data leaves the distant landmark intact.
 
+## Diagnose branching coral before adding surface detail
+
+- In local view, inspect the source mesh in Edit Mode. One point extruded once should give two vertices, one edge and zero faces. Grow branches from selected junctions and orbit after each tier to catch an empty side or coincident tips. Check the counts even if the object still has the name of an earlier primitive.
+- For a bare edge network, preview Skin first. Solidify in the modifier search can be a false lead. If the result swallows the forks in a blocky mass, compare edge lengths, object scale and the radii assigned to the Skin vertices. Check the pivot separately by watching where a test rotation swings on an editable copy.
+- Distinguish applying object transforms from adjusting Skin radii in Edit Mode. Applying Location can leave the pivot at the world origin. Record the original transforms and any parent before considering changes. Confirm the stem and fork spacing in the evaluated surface after each change.
+- Preview subdivision after Skin. Inspect the first junction from several directions with the underlying edges visible. If a bright shelf or folded patch survives the smoothing, isolate the converging spokes and check their spacing and thickness before adding more subdivision. A round tip alone says little about the join.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

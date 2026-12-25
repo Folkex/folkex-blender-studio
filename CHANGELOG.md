@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for coral edge graphs, Skin scale, displaced pivots and crowded branch junctions.
+
 - Added a source reconciliation check for prepared scenes, raw imports and competing height maps.
 
 - Added a paired arcade check for spacing, duplicated rows and camera clearance.

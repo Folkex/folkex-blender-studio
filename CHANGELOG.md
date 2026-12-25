@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Trace plant animation through shared sources and distinguish heavy object display, group culling and child biome density.
+
 - Add a particle patch transfer check for duplicate linked names, editable settings and independent road exclusions.
 
 - Distinguish camera travel, projected motion and shake timing before measuring a planted shot.

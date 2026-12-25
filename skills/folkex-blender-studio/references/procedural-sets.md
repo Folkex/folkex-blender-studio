@@ -914,6 +914,20 @@ Keep the Cycles compute device distinct from the compositor device. For a time e
 - Copy the exact vertex group spelling from the target. Assign it to **Density** on one system. High weights on the road should trace the route before inversion and clear its center after inversion. Verify that change for each grass system. If one strip of planting remains, identify the responsible layer before repainting. Leave flower placement an independent decision.
 - A nearly empty view can mean too few instances, small meshes or reduced viewport display. Hold two of those controls fixed while diagnosing the third. Inspect an edge at eye level before judging a field by its colored selection outline.
 
+## Trace wind from a source blade to the camera
+
+With engon and botaniq, selecting the emitter can report that the active object has no animation. Follow the system's instance collection to the actual plant. Check all collection memberships before treating two Outliner entries as duplicate plants. A single blade clump can drive more than one layer. Keep the original library intact.
+
+Read the active plant's animation type and strength before editing. The pending preset slider and the applied value can disagree until **Set** and scope confirmation. Check the affected objects first, especially with an all-objects scope. Compare the resulting branch and leaf displacement values and the applied strength. A loop length field can remain visible in procedural mode. Verify the active style before planning a seamless loop.
+
+Evaluate a blade tip against its base in a lightweight view, then judge whether that movement reads against the lit path from the moving camera. A change in amplitude alone does not establish a different wind speed. Record particle grass and Geo-Scatter flower wind separately.
+
+## Keep group culling separate from flower density
+
+Confirm the active emitter in the Geo-Scatter browser. For a heavy biome inspect the warning's object bounds and scatter display choices before accepting. If the system row exists without visible geometry, check its viewport state before importing again. Set the named road exclusion under **Group Culling Masks** and confirm where the empty corridor falls. A newly chosen garden can need its own group binding even on the same terrain.
+
+Select the child system to edit **Distribution**. Record density units, random seed, self-collision radius and the visible portion of the emitter. Hold seed, mask and radius fixed when judging two density settings. Compare the shape of one clump and the spacing of many clumps separately. A lower count cannot reshape a bouquet into individual stems.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added Dynamic Paint checks for displacement persistence, manual strokes, sampled edges and mesh integrity.
+
 - Added a matched-frame method for reading wave boundaries, recovery, coupled settings and lingering disk counts.
 
 - Added checks for Dynamic Paint volume contact, vertex sampling, downstream smoothing and unsaved cache state.

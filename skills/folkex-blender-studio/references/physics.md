@@ -278,6 +278,14 @@ Compare the same canvas, visible scene frame and brush path across takes. Check 
 2. If a trough persists along the path before a wave could return, check Timescale against the brush keys. Read Speed separately. For a soft impression, inspect the duration of the trough and the amount of oscillation as separate observations.
 3. Record Spring and Damping together. A more elastic wake after raising one and lowering the other supports a combined change. Compare the first ridge and subsequent decay at matching frames before assigning a cause. If mesh density changed too, record a separate trial.
 
+### Is a carved mark permanent?
+
+Follow the surface after a volume brush moves away. A depression that holds its footprint suggests Displace. A crest travelling away from contact suggests Waves. Verify the selected canvas surface, Displace Factor, Max Displace, Incremental and Dissolve before generalizing from the silhouette.
+
+Separate persistence during playback, repeatability after rewind and a permanent geometry edit. An unkeyed grab during playback can leave a track until the simulation restarts. Check the brush transform keys and cache for the same pass. Inspect the base mesh separately. A dark recess in the evaluated surface is insufficient evidence for a hole or a Boolean operation.
+
+Compare the lip and floor of the impression in profile and from above. A curved brush can soften the floor while a coarsely sampled canvas still leaves steps at the rim. Check input vertex spacing against the smallest footprint. If the path and depth also changed, leave the contribution of brush shape unresolved.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

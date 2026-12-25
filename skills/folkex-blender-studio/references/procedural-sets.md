@@ -710,6 +710,12 @@ A scatter preset may create one particle system with several species, or several
 3. Compare drift against a fixed trunk with the camera held still. Check gravity weight, particle mass and the time variation on the turbulence field separately. A noise modifier on a field curve can affect many particles together. A change in individual random motion has a different visual signature. Rebuild the cache after changing the distribution, physics or timing and verify playback from the opening.
 4. For a curve driven flock, identify the controller and its body and wing inputs. A collection of source meshes can look complete while providing no travel path. Check whether the route fits the available clearing with the crowns restored. Compare flight speed against the distance between trunks, then count wingbeats over the same interval. Check the time offset in its displayed units and inspect the loop boundary. Verify that guide lines stay out of the final image.
 
+## Recheck lighting and grading after retiming a walk
+
+Record the frame rate and the time of each camera endpoint, lamp pattern key and cached simulation event. After a frame rate change compare their elapsed seconds from the first frame. Moving the camera endpoint can leave an earlier lamp key holding through the last part of the walk. Check which lamps share data before moving a pattern key. Match the phase of visible light pools at the beginning, middle and end.
+
+For a grade approved on a still, follow one bright fern and a dark trunk over those same positions. Wait for the Viewer to update after each change. Check whether a local correction stays attached to the subject when it passes a foreground trunk. If the correction hangs in the air, separate a deliberate screen vignette from a mask that needs tracking and occlusion. Keep proposed still retouching separate from the verified animation settings.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

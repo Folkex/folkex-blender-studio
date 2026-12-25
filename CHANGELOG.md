@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving shot check for local grading and the timing of procedural lamp patterns.
+
 - Added motion checks for airborne particles and compact flock routes through dense scenery.
 
 - Added a walking camera test for shared forest patches and separate checks for ray visibility and fog density.

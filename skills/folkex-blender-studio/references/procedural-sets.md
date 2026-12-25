@@ -837,6 +837,14 @@ Trace the source collection, parent empty, mesh children and collection instance
 - Keep placements outside the collection they reference. Duplicating an instance object with Shift D can preserve the reference. Confirm it on each copy. Inspect the source, two copies and a neighboring prop while toggling their enclosing collection in a working copy. A misplaced pillar in the outer group can vanish along with the plants.
 - Judge burial separately for each scaled placement. From a low view inspect the leaf base through a full sway. A placement that clears a crest can float over the next trough.
 
+## Frame a camera approach with modular arches
+
+Treat the paired arches, a row of placements and the complete passage as three scales of work. On the source mesh, inspect the Array count, relative direction and evaluated width before the Array. Two placements at an X factor of 2.61 have origins 2.61 source widths apart. For an unrotated pair with matching bounds this leaves 1.61 widths between bounding boxes. Measure the actual clear opening between projecting bases at the height of the intended subject.
+
+- Keep the Array on the source mesh. Select the collection instance to adjust the module's position and angle. Identify the source object again before changing spacing, since every reference can inherit that edit.
+- In plan view, check each joint for a missing span or a doubled column. Rotate the opposite row as a group and compare its inner edge against the camera corridor. Verify the nearest column and the last visible gap in each row.
+- Compare both rows from the same camera at matching frame numbers. Look for a sudden gap, a tower disappearing behind a pier or a top edge cutting a distant silhouette. An overlap accepted for one view still needs a full travel check. Keep collision and walkable clearance separate from a visual pass.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

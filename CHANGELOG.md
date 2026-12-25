@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a paired arcade check for spacing, duplicated rows and camera clearance.
+
 - Added checks for displaced collection instances and stray plant parts.
 
 - Added seaweed twist driver checks for amplitude, cycle length and looping.

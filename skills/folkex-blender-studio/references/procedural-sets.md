@@ -738,6 +738,15 @@ Choose one broad slab and one raised stone. Record the object, face filter, cove
 - Identify each generated mesh in the object list. Compare the result with its support from the camera and a low side view. When a rock moves, check the cap registration and the ground gap again. A shared collection alone establishes no transform relationship.
 - Compare the nearest and farthest camera positions. A cutoff that hides the underside in a still may expose a floating stone during an approach. Check both positions before treating the arrangement as ready for motion.
 
+## Find missing flakes before raising their density
+
+Read the operator and the resulting modifier together. In Weather It!, Add Snow creates an object with WI Snow Fall in this workflow. Record its inputs, object scale, frame and collection. Real Snow builds separate caps. Check both dependencies when the reference contains falling and settled snow.
+
+1. Trace the generated field in profile. Confirm flakes between the lens and the subject, then behind the subject against a dark ridge. A generator can exist and miss the entire frame. Check the current frame and neighboring frames before changing density.
+2. Inspect light linking on the emitter. Expand the receiver collection and confirm the actual object name. Collections can differ by a single capital letter. Keep the falling field separate from the caps and any other settled cover in the shot.
+3. Hold the frame and exposure fixed. In an authorized diagnostic copy, compare the dedicated Sun off and on. Watch one flake, the flower and a cap. If all three brighten, verify the receiver list before raising power. If the flake alone stays dark, check its orientation, illumination path and backdrop.
+4. Set the focus target on a distinct part of the subject. Recheck the same flakes at the intended aperture and shutter. A bright defocused disc in front of a pet can obscure the eyes even when the population is sparse. Compare at delivery size.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

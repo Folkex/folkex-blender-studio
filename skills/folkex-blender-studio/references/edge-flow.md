@@ -2,6 +2,12 @@
 
 Start with an action the character must perform. Which two surfaces meet? Which part stretches? Which landmark should stay in place? Use the supplied footage and files. Leave motions absent from the material unverified during a study.
 
+## Locate a displaced mesh before adjusting its rig
+
+A translation of every selected vertex in Edit Mode can look like a whole-object move. Track one mesh through three moments with the same selection. Read **Local Median** in the viewport sidebar before and during the move. Compare **Location** in Object Properties at both moments, then inspect the confirmed state. With the object frame fixed, the median can move away from zero while the object origin stays put. A canceled drag may leave no lasting offset. A rotated object can also give different numbers for the local median change and the world-space drag.
+
+For a wing that swings in a wide arc, first check the shoulder landmark relative to the mesh origin and the actual bone pivot. A median changes with selection and vertex density. It cannot locate a joint by itself. Check parent and constraint motion separately before changing a binding.
+
 ## Compare the same feature across meshes
 
 Identify each object by name, selection and a distinctive row of edges. A comparison can swap the common head from right to left while replacing its neighbor. Separate the editable cage from any subdivided display. Inspect the same corner of the mouth in each view.

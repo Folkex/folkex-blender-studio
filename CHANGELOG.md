@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to distinguish an edited mesh offset from a moved object or joint.
+
 - Separated camera selection, viewport orientation, orbit evidence and changes to the recorded shot.
 
 - Added a comparison of neutral silhouettes, surface cues and grouped props for stylized sets.

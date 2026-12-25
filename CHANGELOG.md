@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a field comparison that distinguishes shape, falloff, mesh targets and overshoot at fixed strength.
+
 - Added a wave loop review that separates orbital keys, surface recovery, glass thickness and backing clearance.
 
 - Added a diagnostic for rain that crosses a flat canvas, including the distinction between source type, system selection and brush filtering.

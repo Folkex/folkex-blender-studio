@@ -449,6 +449,15 @@ Trace the driver before describing a wind effect. A rotated mesh changes the dir
 
 These paths can illustrate deflection. They cannot establish pressure, lift or a measured aerodynamic wake.
 
+## Force fields
+
+### A particle stream gathers in the wrong place
+
+1. Check a free stream under the same gravity, launch velocity, seed and lifetime first. Compare at matching particle ages. Trace where the path first bends and where it overshoots after crossing the target.
+2. Select the actual effector. Read Type, Shape, Strength and Flow separately from the Shape under Falloff. For example a Line force can have spherical falloff. Check axis orientation, distance limits and which other streams are within reach. A maximum distance alone does not establish isolation for every shape. Check the receiving system's effector collection and weights too.
+3. With attractive Force, look for contraction toward an axis for Line, a layer for Plane or a center for Point. Orbit the view. A layer seen edge-on can look like a strand. On a mesh, distinguish attraction toward the surface from contributions at vertices with Every Point. Record the mesh density and scale before changing topology.
+4. If the stream crosses the intended target and returns repeatedly, compare Flow at a fixed Strength. Watch the first arrival, spread on the far side and time to settle. Zero Flow can still give strong attraction. A tighter group alone cannot establish a higher force or a collision. Inspect the underside for particles that pass through.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-sided slice shader check that distinguishes a thickness band from an outline and catches shared material edits.
+
 - Added a grayscale test for centering a narrow belt on tilted loops and checking raised crossings before recoloring.
 
 - Documented a grazing-light test for relief outside a color mask and how face assignments bound both shader paths.

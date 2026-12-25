@@ -19,6 +19,12 @@ A linear gradient follows mapped X. On a tilted loop, align a grayscale transiti
 
 With room on both sides, use light, dark, light controls to expose a diagnostic belt. Check the underside and both free ends. A planar slice can look continuous from above while missing a raised crossover. Once the position works, recolor the center pale and flank it with deeper warm stops. Use a second pair of outer controls to deepen the caps without widening the stripe. Recheck the result in the lit material. If the mapping also drives pore noise, changing the offset moves that pattern too.
 
+## Put a dark rim around both faces of a thin slice
+
+Use this for a thin solid with broad, roughly parallel faces and a rounded edge. Confirm real thickness and the local axis through it. For thickness on local Z, start with Generated coordinates, Point Mapping rotated 90 degrees about Y, a Linear Gradient Texture and a Linear Color Ramp into Base Color. Move black near the midpoint and put white to either side. Inspect the top, side and underside. The curved perimeter passes through the dark middle of the field even where the outline turns.
+
+Recolor the two ends together for matching cut faces. Set the middle separately for the outer skin. Move the lighter stops toward the center to narrow the dark band. This is a height interval, so on a folded or tapered surface it may run across a broad face. It cannot detect open boundary edges on a flat plane. If another piece unexpectedly changes color, check shared material users before editing further.
+
 ## Trace grain through a scalar coordinate
 
 On a legacy material, read the socket names in order. One useful board setup starts with Generated coordinates and a Point Mapping that scales Y much more than X and Z. A 3D fBM Musgrave sends its Height into the **Vector** of a second Noise Texture. The scalar supplies the components of that vector. Sampling along this diagonal creates repeated contours as the height changes. A direct vector input or a blend of the two textures gives a different pattern. Verify the original node and host before matching a legacy graph.

@@ -517,6 +517,12 @@ For a flag or ribbon, check each cloth object's effector collection, Wind weight
 - For a solid core, align a Passive collider with the attraction center. The field pulls inward and the collision shape defines where bodies can touch. Check the actual proxy and initial clearance. Inspect contact from two angles before interpreting a near miss as a bounce.
 - For a repelling point above or near a floor, check whether the bodies ever land. A stronger outward push can redirect them in flight. Compare a weaker pass with the same release before adjusting bounciness.
 
+### The debris seems to bounce off a core with zero Bounciness
+
+Track a single colored body through approach, closest pass and separation in a fixed view. A cluster can divide around a solid and meet again on the far side. Even a straight grazing path increases its distance from the center after the closest pass. Watch for an abrupt change in the velocity component perpendicular to the surface at contact.
+
+Check the collision shapes and surface response on both bodies. In a diagnostic copy, compare an isolated approach with the same release and inward pull, first without turbulence, then with it. Restore neighboring bodies last. If the apparent rebound occurs only in a crowd, inspect arrivals from behind before raising the core's Bounciness. A moving ring of debris alone establishes neither elastic contact nor a stable orbit.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

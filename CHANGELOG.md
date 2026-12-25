@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to distinguish a grazing pass from a possible rebound around a passive core by tracking one body through contact.
+
 - Added checks for rigid body drift before and after contact, gust timing and the separate roles of attraction, turbulence and a passive core.
 
 - Added a localized Drag diagnostic that checks both resistance terms and distinguishes slower transit from a rebound.

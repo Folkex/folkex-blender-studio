@@ -129,6 +129,15 @@ Read the hinge as a line through the constraint origin along its **local Z**. Lo
 - **Arm appears to detach.** Extend the centerline of the arm in the starting pose. A bar shifted sideways can orbit correctly while pointing past the axle. Compare the arm's origin and the actual constraint host before interpreting the gap as a broken connection.
 - **Stops too early.** Record the **Z Angle** checkbox separately from the lower and upper values. Disabled fields can retain numbers. A wide enabled interval still has stops. Look for a repeatable stop at the same relative angle. A pendulum can also reverse under gravity without reaching a stop.
 
+### Slider that travels beyond a visible rail
+
+Identify the constrained carriage, its reference body and the source of motion. A falling object can push a carriage even when **Disable Collisions** is checked for the carriage and its base. Check the two named bodies again after a scene rebuild. Duplicate suffixes may have changed roles.
+
+1. Compare the carriage with its reference along the constraint's local X. Watch a corner for unwanted rotation and check height from the side. If a horizontal carriage remains suspended beyond a ramp, the constraint can explain the support.
+2. Read **Limits → Linear → X Axis**. With this off, translation is still guided. Checking it activates the lower and upper stops. Record both signs and the order of the bodies. A more negative lower bound extends one side. Treat the numbers as relative limits, not coordinates on the world grid.
+3. Find the farthest excursion before any reversal and compare it with the final resting position. Measure the same point on the carriage in both cases. The peak and rest positions may differ.
+4. Establish whether the rails and end block have rigid bodies. A stop already visible before they were added cannot be attributed to those pieces. An overhead view shows the path, while a second view can reveal a gap hidden by the apparent contact.
+
 ## Deformation and contact
 
 **Soft bodies.** Distinguish translation of the center from deformation at the contact patch. Locate the goal weights, edge network, collision objects and self-collision options. A count of collision modifiers includes surfaces that may also deform. Avoid inferring the number of obstacles by subtracting modifier counts.

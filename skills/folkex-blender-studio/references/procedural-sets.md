@@ -797,6 +797,14 @@ Two carved stone packs can have identical lists of map roles. Enter the target c
 - Follow albedo to Base Color and roughness to its scalar input. Follow the normal image through Normal Map to the shader and the height image through Displacement to Material Output. Review data color spaces, tangent convention, coordinate space, midlevel and object scale. Save the two strength controls separately.
 - In a matched close view of a carved fold, change one control at a time. Compare the highlights inside the fold with the contour against the background. Check the active engine, material displacement mode and mesh density before attributing a contour change to height. Reassess the pale stone in its lit surroundings before altering albedo.
 
+## Verify a distant ruin after transfer
+
+When a second carving looks flat, count the image roles in the resulting graph. Four selected files can yield just three roles if two encode the same height and the normal row stayed unselected. Inspect the actual displacement image path and trace the shader normal socket. In a reference study, record the omission and request authorization before making any corrective variation.
+
+- Catalog the selected ruin pieces and their shared material users in the source. After the transfer verify the piece count, relative transforms, facing, material references and image paths. Moving only the active piece can leave a tower or base behind. Keep the imported parts in a named collection and verify that they move together.
+- Check a broken facade from the opening position, the nearest approach and the raised view. A missing back face can reveal sky during a turn. Record the exposed region and the source condition before deciding whether the asset is suitable for a closer shot.
+- Place ruler endpoints on known landmarks and log the actual span. Distinguish plan distance from camera depth. Compare the silhouette under the intended water volume at the same frames. Clip distance determines geometric reach. The lighting, material and water determine how much contrast survives.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

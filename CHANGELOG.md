@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a repeated height-map failure case and a checklist for transferring distant ruins.
+
 - Added checks for a stale texture directory, level-specific normals and independent height response.
 
 - Added a rock silhouette and evaluated mesh check for linked foreground accents.

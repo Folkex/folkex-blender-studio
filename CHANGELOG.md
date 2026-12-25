@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-sided hatch depth check and a sloped awning with a rounded return and repeat-spacing checks.
+
 - Added diagonal region insets, support checks for uneven panel corners and separate mirror references for door hardware.
 
 - Added a wall-to-arch workflow with checks for stray jamb vertices, uneven fit and tapered frame feet.

@@ -258,6 +258,18 @@ Compare the weighted pin group and the Hook selection or influence on those same
 
 When the repair replaces a controller, check its target, transforms and key timing again. A newly created Empty will not inherit the old pull simply because it occupies the same spot. Preserve the original action for comparison. If a cut also changes the selected pin group, label the cause of the improvement unresolved. Use the scene frame number to order the covered pose, the pull and final clearance. A scrub back to a covered pose can look like a second fall. Report the visible repair separately for edge continuity, free folds and clearance.
 
+## Dynamic Paint surfaces
+
+### Why does a moving brush leave no wake?
+
+Follow the receiver and the source independently. A role selector can be visible before the role has been added. Look for an actual canvas surface, the intended format and **Waves** type, then verify the active brush and its Source. Check collection restrictions and whether the crossing falls inside the surface frame range.
+
+For **Mesh Volume**, inspect a side view. A sphere moving parallel to a flat canvas can look centered in plan yet never overlap it. Compare center height above the plane with the radius in the same space. Even with overlap, a small footprint may fall between the sampled vertices. Look for the first indentation, the wake behind the brush and the remaining ripple after it clears. A stationary preview above the surface is inconclusive.
+
+Read mesh density at Dynamic Paint. Subdivision in the input mesh can increase spatial sampling. Subdivision Surface after Dynamic Paint refines the deformed result. Smooth by Angle changes shading. A softer highlight cannot establish finer simulation detail.
+
+Inspect Cache on the active canvas surface. Where the panel requires a saved file, a disabled Bake button, zero frames on disk or a warning after scrubbing prevents a successful bake claim. Record the displayed range and last reliable frame separately from any live motion.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

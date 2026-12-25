@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for Dynamic Paint volume contact, vertex sampling, downstream smoothing and unsaved cache state.
+
 - Added a particle stream diagnostic for global acceleration, travel range, surface damping and viewport color.
 
 - Added school diagnostics for instance visibility, surviving births at playback start, pursuit and spacing.

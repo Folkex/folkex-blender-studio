@@ -7,6 +7,12 @@
 3. Place a white stop near a black stop at the high end of an Ease ramp. Connect its output to Mix Color Factor. Set A white and B black temporarily. In this test a white inset marks **low Factor**, even though the inset is bright. Inspect the Factor directly if the visible patch appears reversed.
 4. Put a mottled light palette into A and the original broad gradient into B. For an existing 4D texture, hold scale, detail and thresholds fixed while changing W to choose the sample. When sharing a Mapping node, resizing the opening also stretches the mottling. Split the mapping if granularity needs to stay fixed. Follow Result through Base Color to the active surface and clear the diagnostic preview.
 
+## Audit relief outside a color mask
+
+Draw two paths from the textured color ramp. One enters a Mix controlled by an oval mask. The other goes straight to the second Bump Height. Only the first path sees the mask. The color can be perfectly confined while the relief extends across the whole material, and a change in ramp brightness can change the relief. On a diagnostic copy, set just the second Strength to zero and compare grazing highlights outside the oval. Preserve the original connections for a reference match.
+
+For several sculpted openings, keep a body material with its original fine Bump and a second material containing the composite. Assign that second slot to the opening faces and reselect by slot. Orbit low enough to see both walls of each opening. The face assignment limits the entire shader, including the extra Bump. The procedural field still spans the object's coordinates. It does not restart at each selected island. Check the two outer openings as well as the center before accepting the mapping.
+
 ## Trace grain through a scalar coordinate
 
 On a legacy material, read the socket names in order. One useful board setup starts with Generated coordinates and a Point Mapping that scales Y much more than X and Z. A 3D fBM Musgrave sends its Height into the **Vector** of a second Noise Texture. The scalar supplies the components of that vector. Sampling along this diagonal creates repeated contours as the height changes. A direct vector input or a blend of the two textures gives a different pattern. Verify the original node and host before matching a legacy graph.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented a grazing-light test for relief outside a color mask and how face assignments bound both shader paths.
+
 - Added a donor-safe oval inset workflow with a two-chip test for reversed mask polarity and a check for coupled texture scale.
 
 - Added a legacy wood grain example that distinguishes scalar coordinate sampling from mixing two textures.

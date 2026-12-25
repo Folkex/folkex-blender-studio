@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a light shaft material diagnostic for directional noise, height fade, grazing edges and driver speed.
+
 - Separated sky texture, translucent distance tint and cloud fill with camera travel checks.
 
 - Added checks for wisps crossing a moving silhouette and repeated open frames along a flight path.

@@ -465,6 +465,13 @@ These paths can illustrate deflection. They cannot establish pressure, lift or a
 - Record the enabled distance limits and falloff power. Grayed values can remain after a limit is turned off. A dotted guide shows distance. To test an inner region, compare changes in velocity there against a field-free pass. A still of particles inside a circle cannot establish where the field begins acting.
 - A redirected branch can keep drifting after leaving the outer limit. If it overshoots, separate that motion from downward acceleration by checking the scene gravity vector and the receiver's gravity weight. An enabled scene switch can have three zero components. Zero gravity still allows initial motion and acceleration by the field.
 
+### Turbulence looks too uniform or too scattered
+
+- After switching Type, check the Physics panel. The object can keep its previous name, signed Strength, transform and distance restrictions. Record the actual type and restart playback before reading the path. Turbulence can give irregular motion with Noise Amount at zero.
+- Track a few neighboring particles at equal ages. Change Size alone to inspect how far neighbors travel together before their paths separate. Keep the field transform, seed, Flow and emitter fixed. Then vary Strength for the extent of the excursions. A simultaneous change in Flow and Strength leaves their contributions unresolved.
+- If a path looks empty, inspect emission count, lifetime and viewport display first. A denser sample can reveal several shared branches where a sparse sample showed only outliers. Compare a second view and a second replay at the same frame. Irregular motion alone does not prove a new pattern on every replay.
+- For a proposed effect around a moving character, check the nearest branch against the eyes and face throughout the shot. Confirm the response on the actual receiving system before carrying settings from particles to cloth or props.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

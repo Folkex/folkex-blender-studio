@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Turbulence review for reused field settings, shared motion among neighboring particles and emission density.
+
 - Added a split-stream diagnostic for point forces, retained velocity, enabled distance bounds and zero scene gravity.
 
 - Added a field comparison that distinguishes shape, falloff, mesh targets and overshoot at fixed strength.

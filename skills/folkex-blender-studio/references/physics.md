@@ -307,6 +307,14 @@ Compare the source, first density and later plume against the wire bounds from t
 
 For a resolution comparison, match the enclosure and scene frame. Finer cells can make playback less responsive even at an unchanged Time Scale. Use scene frames to compare how far the plume travels. Report viewport fps separately. A visible plume in solid view establishes neither a saved bake nor a connected volume shader.
 
+### Diagnose a smoke ring that breaks up too soon
+
+Read the first few frames at the source. **Sampling Substeps** on the flow add positions between frames for a moving emitter. A missing stretch along its path calls for a different check than a blocky stationary ring. For the latter, compare the hole and cross section to the domain cell width and note Surface Emission and Volume Emission. Inspect the source mesh silhouette separately. A faceted torus under detailed smoke cannot demonstrate the benefit of a denser mesh without another trial.
+
+Follow the center of the cloud and its rim separately. **Initial Velocity** can give the smoke a sideways launch without a sustained wind. Recheck that switch when an emitter is replaced. With **Heat** at zero, a nonzero **Buoyancy Density** can still accompany rising smoke. Compare height and the persistence of the central opening at matched frames. Strong **Vorticity** can turn a recognizable band into disconnected billows well before it reaches the top. A finer grid and a vorticity adjustment in the same trial confound the source of the new detail.
+
+Track **Replay** restarts during tuning. For **All**, verify the cache end independently of the timeline end, the volume format, the transition from **Bake All** to **Free All** and the locked settings. A cut between these states leaves bake time unknown. If the emitter is hidden in the viewport after baking, scrub back to the early density footprint. Its shape can still identify the source. This test says nothing about whether the emitter will appear in a render.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

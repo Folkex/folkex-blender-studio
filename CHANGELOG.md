@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added smoke ring diagnostics for emitter sampling, launch direction, buoyancy, breakup and cache evidence.
+
 - Added gas preview checks for source behavior, domain clipping and playback speed versus simulated motion.
 
 - Added checks for camera-only helper leaks, enclosed letter details, backing-plane intersections and final-frame evidence.

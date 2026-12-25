@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Inspect emitter pivot direction, defocused flower coverage, turbulence speed and side-light blockers across the shot.
+
 - Track the canopy exit during camera travel and check foreground scatter targets, support visibility and residual shadows.
 
 - Separate flock coverage from instance count, and test insect trajectory, per-object travel speed and render requirements independently.

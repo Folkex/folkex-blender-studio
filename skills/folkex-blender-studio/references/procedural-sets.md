@@ -969,6 +969,14 @@ For a separate near flower strip, inspect the full support from above and the si
 
 Wire display changes the editing view. In Cycles, a surface excluded from camera rays can still block light, appear in reflections or affect indirect illumination. For an authorized comparison, isolate the support, its instances and their shadows on separate checks. Look for a straight dark strip, hovering flowers and a gap across the path. Verify the instance visibility and the output flags on the intended view layer. Never turn off an original dependency to conceal a mismatch.
 
+## Judge the near flowers after focus
+
+Check where the emitter rotates before changing its orientation. If a narrow strip swings away, inspect the transform pivot and origin in a side view. Moving an origin to the geometry and moving geometry to its origin have different effects. Preserve object-space masks, parents and animation when considering either operation. Confirm the footprint against the camera and the silhouette after the change.
+
+With a moving camera, place the focus target at the important facade detail and confirm it in a second projection. A disabled manual distance can still display a number when focus follows an object. Inspect the opening, mid-shot and arrival through the actual lens. Defocused petals can merge into a solid band even at modest density. Recheck each child's density and minimum spacing after choosing focus. Check whether the path and doorway remain legible. Keep turbulence strength fixed when comparing two wind speeds, and verify the setting on the active layer.
+
+For directional side light, inspect a blocker from outside the set and through the lens. An overhead plate can miss low rays. Rotate it toward the light and move its edge across the foreground in small increments. Keep a lit break on the path. Check for direct obstruction, reflection and a ruler-straight shadow across the camera move. Recheck once distant scatter and the final depth of field are visible together.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

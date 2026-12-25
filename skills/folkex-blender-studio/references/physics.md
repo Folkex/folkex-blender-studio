@@ -98,6 +98,15 @@ Check the object's transform, dimensions, collision proxy and margin before comp
 
 A complex assembly can use several constraints per visible part. Count constraints by type, inspect one full chain and compare the outermost body with the central one. A falling board surrounded by identical pegs also needs passive boundaries. Visible copies alone do not establish which bodies participate in the world.
 
+### Fixed joint or two objects falling together?
+
+The most useful moment is the first impact affecting only one member. Two unconnected objects released together under uniform gravity can keep the same gap until then.
+
+1. Identify the object carrying **Rigid Body Constraint**. It can be one of the bodies. Check **First**, **Second**, **Enabled**, **Breakable** and the selected **Type**. A relationship line alone cannot identify the joint. Active describes a body, Fixed describes the link.
+2. Compare the pair before impact, as one member leaves the support and on landing. A fixed pair can turn as a whole while preserving its internal position and orientation. Track a visible mark on each member to judge relative rotation. Two featureless spheres let you follow centers but can conceal spin.
+3. Check the scope of **Disable Collisions**. The two connected bodies can ignore each other and still hit the ramp. A collision against an external object says nothing about contact between the two members.
+4. When only one mass changes, locate the new center of mass nearer the heavier member. An impact away from that center can turn the pair. If the upper member ends up below its partner after contact, describe the turn. That observation cannot establish a faster fall under gravity.
+
 ## Deformation and contact
 
 **Soft bodies.** Distinguish translation of the center from deformation at the contact patch. Locate the goal weights, edge network, collision objects and self-collision options. A count of collision modifiers includes surfaces that may also deform. Avoid inferring the number of obstacles by subtracting modifier counts.

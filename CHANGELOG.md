@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a first-impact check for Fixed constraints, including collision scope and the limits of inferring spin or free fall from a rotating pair.
+
 - Added a narrow-passage diagnostic for immediate ejection, slow travel, group jams and misleading pile heights.
 
 - Added a diagnostic for newly added bodies left suspended by a timeline jump, including the limits of a memory count after a bake is released.

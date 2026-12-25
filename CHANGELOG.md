@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a first-impact test for liquid obstacles and separate checks for particle motion, mesh reconstruction and surface finishing.
+
 - Added liquid source and border diagnostics, evaluated bounds, grid scale and cache evidence across playback modes.
 
 - Added checks for controller replacement, edit cuts and reversed playback during a cloth repair.

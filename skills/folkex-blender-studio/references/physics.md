@@ -277,6 +277,14 @@ Select the surface and check the Outliner. When the domain displays a generated 
 
 **Replay** may show motion on playback. In **All** mode, the bare enclosure can reappear before calculation. Look for the enabled Mesh stage, cache path, range, offset, change from **Bake All** to **Free All** and actual playback within range. A box at this transition alone is weak evidence of a broken source. Hiding the flow object's eye after baking can expose the surface for inspection. Check camera visibility independently and keep the source available for any future recalculation.
 
+### Separate obstacle response from liquid surface defects
+
+Start at first impact on a ledge. Follow the liquid from the center of the top face to the edges and then below. A pool beneath the object can come from legitimate runoff. Look for an early stream crossing the middle of the solid **before** the advancing front reaches an edge. A side view of the particle display and a view from below help distinguish the two paths.
+
+- **Contact.** Check Fluid > Effector > Collision on the obstacle, Use Effector, Is Planar, sampling substeps and Surface Thickness. Compare the slab's physical thickness with the base cell width. A wide platform can still be only one or two cells thick. Enlarging the enclosure while lowering divisions coarsens that test twice. A successful splash in one shot establishes no minimum thickness for another.
+- **Reconstruction.** If solid view shows a box, check the liquid particles in wireframe and read the Mesh checkbox for the relevant bake. Moving points that spread across the ledge are evidence of a simulation even when no continuous surface is generated. With Mesh enabled, record the upres factor and particle radius before judging gaps or bridges against the point motion.
+- **Finish.** Read the modifier order. Downstream subdivision rounds the reconstructed shape. Angle-based smoothing changes shading. Neither recovers an unrecorded collision. Compare thin curtains and holes across consecutive frames. Record viewport and render switches independently of subdivision levels. A level of one in the viewport and two in the render with both switches active still incurs viewport work.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

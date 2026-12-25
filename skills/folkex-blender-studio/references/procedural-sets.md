@@ -965,6 +965,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 3. Add a separate Area light near the wall. In Cycles inspect its ray visibility and turn off Volume Scatter for this accent if the beam competes with the subject. Check that the wall gains definition while the existing shafts stay legible. Keep scattering on the sources intended to light the water.
 4. When duplicating an accent, verify its parent, data users and visibility. Solo each contribution at the same camera position. Leave some depth cues soft so the new rim does not bring every tower forward at once.
 
+## Keep information in a low-key underwater shot
+
+- Choose a dark plant, a nearby rock and a distant opening. Look for internal separation in the leaves, a contact edge at the rock and a softer shape in the distance. Check both ends of the move before relying on a future grade.
+- Hold the same frame after navigating. Speckle that changes as samples accumulate needs a sampling check. A silhouette that stays flat needs a lighting, material or occlusion check. A uniform loss of distant contrast can also come from the medium.
+- For production review compare the same crop at known preview and output settings. A soft preview alone cannot predict that a later render will reveal a hidden edge. Keep any visible stand-in on the shot checklist.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

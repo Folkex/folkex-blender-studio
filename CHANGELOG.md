@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for distinguishing deliberate darkness from preview noise.
+
 - Separated tracked camera fill from surface accents in underwater haze.
 
 - Added a moving shot check for visible beam origins and camera fill.

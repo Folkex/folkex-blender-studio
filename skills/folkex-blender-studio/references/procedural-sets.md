@@ -1037,6 +1037,16 @@ A brush that draws long bands on a pitched roof may be hitting only the ends of 
 
 Return to a low rendered view before adding dense growth. A shadow under a raised patch can appear only after terrain displacement is evaluated. Compare the perimeter with the foot of the stairs and inspect from the side to locate a gap. Covering the edge with grass leaves the underlying contact unresolved.
 
+### Check a sparse roof before repainting
+
+Freeze the frame, distribution seed, preview fraction and weight map. Mark a bald spot inside the intended strip and a clean board beyond it. On a copy with independent settings, increase only the placement count. If the gap fills while the board stays clear, keep the weights and reduce clump size at that higher count until the eave reads again. If the same gap survives, inspect the weights on the evaluated surface and the orientation of the clumps. If both marks fill, inspect the boundary. Confirm that the terrain settings have stayed unchanged.
+
+## Reveal a slope beyond a short set
+
+A turn or a higher camera can show the end of a trail even when an environment image fills the sky. Check the path edge against a fixed distant landmark from two positions. Look for the near growth ending in a straight line or a gap with no intermediate layer moving against the horizon.
+
+For an approved shot variation, keep the original camera and confirm the new view has independent animation. Check the active camera and inherited shake after clearing any copied transform keys. In a side view, place a distant group beyond the lip and lower it until only the crowns break the edge. Watch the overlap with the destination as the camera moves. Stop if the trunks appear suspended or the crowns mask the entrance. This treatment can imply a descent in a bounded shot. A freely rotating view still needs supported terrain.
+
 ## Diagnose a visible shaft with no detail on the road
 
 Keep a rendered camera beside a wide solid view of the lamp, blocking planes and fog bounds. Trace the cone to a recognizable patch of ground. A plane hidden from camera rays can still stop a new lamp. Inspect its shadow visibility and move it clear on a working copy before raising the lamp power. A volume box displayed as wire can still scatter light. Check that the camera path remains inside its intended coverage.

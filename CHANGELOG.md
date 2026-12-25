@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for sparse roof coverage under fixed weights and for terrain edges exposed by a second camera.
+
 - Added a tracing sequence for patterned spotlights, ray-dependent fog and planes that can block new lighting.
 
 - Added a check for road exclusion, weighted roof strips, interior spill and a displaced entrance seam.

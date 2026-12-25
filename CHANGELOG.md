@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented a two-stage coverage mask for contour bands, the effect of shared coordinates and how to keep cut faces clean.
+
 - Added a two-layer bump check for shared color and height patterns with independent fine relief.
 
 - Added controls for narrow color bands, directional grain, temporary shader previews and restrained surface relief.

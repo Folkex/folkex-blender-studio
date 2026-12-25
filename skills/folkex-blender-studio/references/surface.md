@@ -1,5 +1,14 @@
 # Surface, paint and asset continuity
 
+## Fade a repeated pattern over a crown and keep the cut clean
+
+Inspect a pattern and its coverage separately. A round object can show apparent rings when parallel bands intersect its curved surface. Branch the same rotated vector to a linear height gradient and a Wave Texture. Verify the band direction against the mapped axis. Look from the side as well as above. With Bands along X, a quarter turn around Y can put successive bands at different heights. Turning this shared mapping also turns the fade.
+
+1. Preview a first Mix Color with A white and B black. Drive Factor with a height ramp. For a white crown the ramp must read zero there. If the bottom lights up, check the handle order and the A and B sockets. Widen the interval to soften the falloff.
+2. Replace A with the wave. The first result is a coverage mask. It must show black on the lower sides and stripes across the top. Check band count at delivery size.
+3. Drive a second Mix Color Factor with that result. Put the underlying color in A and the dust color in B. If the dust affects the normal, branch the coverage signal before this blend. Changing the dust tint should leave its relief intact.
+4. For a cut that opens through the dust, preserve the exterior material. Use an independent slot and material for the cut faces. Keep the underlying variation and its normal path there. Confirm that the dust mask reaches neither color nor height inside the cut. Reselect by slot and inspect the lip from a low angle.
+
 ## Keep fine pitting independent of colored ridges
 
 If raised lines should follow a color pattern but pores should cross it, use two height signals. Feed the pore factor to the first Bump Height. Branch the directional factor before its color ramp to the second Bump Height. Connect the first Normal output to the second Normal input, then the second Normal output to the shader. Check the sockets after inserting a duplicate. Feeding a vector to Height or replacing the first normal link loses the intended layering.

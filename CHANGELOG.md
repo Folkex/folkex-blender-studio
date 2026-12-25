@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check hidden terrain gaps, linked ground tiles and the actual Scene World state before interpreting lighting or scattering plants.
+
 - Distinguish a misplaced displacement factor from a sampling failure and count evaluated geometry after selective trail subdivision.
 
 - Trace painted path masks through separate surface and relief mixes, including a displaced input connected to its own mix factor.

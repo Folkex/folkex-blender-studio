@@ -874,6 +874,14 @@ Expand the material properties for both Surface and Displacement and compare the
 
 A painted region does not automatically create a face selection. When the path is the close subject, select a band of faces along the visible course, including its soft shoulders. Preserve the undivided master. Each single-cut subdivision of a regular quad makes four quads. A still-active subdivision modifier multiplies that cost again. Compare **selected faces** in Edit Mode with **evaluated faces and triangles** for the object in Object Mode. Inspect the boundary for pinching, the UV transition for stretching and the closest camera position for folds. Increasing source image resolution cannot smooth a coarse geometric silhouette by itself.
 
+## Verify a skyline set before adding vegetation
+
+A building can appear planted in a camera view while its foot projects beyond the back edge of the terrain. Check a top view against the full footprint, a low side view for daylight and the shot for how much of the approach is hidden. Move the building onto the support before lowering a foreground rise with a smooth proportional edit. Recheck its contact after applying transforms or changing object-space displacement. Compare the original terrain, a near-camera view and the end of the move. Mark any deliberately hidden gap as a limitation if the shot will later be orbitable.
+
+If a larger set is proposed, distinguish an object with linked mesh data from a collection instance. Read the operator result, object names and the remaining objects after temporary tiles are removed. Linked copies can repeat a distinctive path and need edge-height checks. Keep the single patch when only that patch survives in the evaluated shot.
+
+Before judging sky brightness, inspect **Scene World** in the actual preview editor both before and after a change. **Scene Lights** has its own checkbox. A world shader can be present while the viewport still uses a studio environment. Confirm the transition with a change in the shadow direction or sky, retaining the same framing. A visible lighting extension panel alone does not identify the source of illumination.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

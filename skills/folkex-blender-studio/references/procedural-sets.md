@@ -978,6 +978,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Record the school count on both objects. Edit an exposed modifier value on the intended object and recheck its sibling. If the change belongs inside a shared node tree, make an independent copy of that tree first and verify the nested references.
 - Inspect source meshes near the origin independently of the generated animals. Check visibility and instance transforms again after moving a source. Verify each requested detail level still produces the right species.
 
+## Scatter small shells along a camera path
+
+- Preserve the editable floor. On an independent copy, verify the evaluated relief before applying modifiers. Trim the copy to the visible route with a margin for camera travel.
+- Paint the density corridor from above and inspect it obliquely. Verify that the scatter system actually reads the painted group. A painted surface alone cannot constrain distribution.
+- Reserve distinctive large props for intentional placement. Check the smaller sources individually for pivot, contact and orientation. A centred pivot can bury a thin shell halfway into the sand.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

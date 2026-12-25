@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a bounded shell emitter and source pivot check.
+
 - Added a school placement and shared Geometry Nodes check.
 
 - Added checks for distinguishing deliberate darkness from preview noise.

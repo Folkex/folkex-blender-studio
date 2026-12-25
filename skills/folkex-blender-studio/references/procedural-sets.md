@@ -13,6 +13,14 @@ Keep the wider path separate. With the verified Extra Curve Objects spiral opera
 3. If only the center remains open, inspect the start of the guide. Extend the inner end in its horizontal plane and check the bottom for intersections and the rim for a shifted endpoint. Changing the number of iterations to cover a local hole can bring back the projecting tail.
 4. Keep an editable master with the guide intact. On a delivery copy apply the stack from the top down and compare the silhouette before separating it from the guide. Check the base against each new support after scaling a duplicate. A closed-looking silhouette cannot establish mesh continuity.
 
+## Make a fitted grate with a rounded front and straight back
+
+Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.
+
+1. Separate the footprint, center its origin, allow a small margin and check its scale. Inset once for the continuous rim. If the back must be square, retain the curved front strip, extend its inside boundary toward the back and flatten the new row along the depth axis. Extrude the final row by the rim width. Check in plan for a continuous border and for overlapping vertices near the corners.
+2. Cut across the central strip of quads. Ten centered cuts through one span give eleven spans there. Count any extra corner spans separately. Select alternating interior faces and delete **Faces**. Keep the surrounding rails and the vertices they share with the ribs. Look through each hole before adding thickness.
+3. Extrude the remaining connected region once. Check the openings after the bevel, especially the shortest near the curved ends. If a slot appears filled, inspect from below with the grate isolated, then check how far it sinks into the supporting ledge. A solid shelf immediately below can hide a real opening. Visible slots alone give no evidence of a working drain.
+
 ## Put relief on one side of a counter and storage on the other
 
 Start with a block seated on the finished floor. Bevel a horizontal loop with a single segment to define the middle band. Select the narrow side bands against the top and bottom and extrude along normals. Inspect the short end for a consistent overhang and check Offset Even at the corners. Divide the main face into bays with centered vertical cuts.

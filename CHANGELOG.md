@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a fitted grate workflow that preserves the curved front, rear bar and shared rib boundaries.
+
 - Added a side-view check for the seat pad, rigid board, backrest posts and feet before duplicating a chair.
 
 - Added a two-stage shelf check for sloping boards, upright lips, clear cabinet width and vertical tray spacing.

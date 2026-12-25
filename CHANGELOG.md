@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish a misplaced displacement factor from a sampling failure and count evaluated geometry after selective trail subdivision.
+
 - Trace painted path masks through separate surface and relief mixes, including a displaced input connected to its own mix factor.
 
 - Add camera and grazing-angle checks for path occlusion, slope orientation and localized smoothing of sculpted banks.

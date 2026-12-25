@@ -868,6 +868,12 @@ Use a named brush such as Clay Strips, checking its direction and strength. The 
 3. On a working copy, inspect the surface at solid black, solid white and a soft boundary. Check which shader belongs to each endpoint. Swap the two surface inputs if only their order is wrong. Keep the unique trail mask on its own coordinates when increasing texture repeats to shrink the gravel.
 4. Trace the displacement factor all the way back to its source. A displacement node can accidentally feed both a mix input and the factor. Swapping A and B leaves this fault intact even when grass and gravel colors look right. If relief must follow the same boundary, verify the same scalar mask and endpoint order in both branches. Check whether the values being combined are heights or displacement vectors and choose a matching data type. Verify the path to Material Output and inspect the edge under grazing light. A material preview showing a colored stripe cannot confirm displaced geometry.
 
+## Separate a wrong displacement region from a sampling failure
+
+Expand the material properties for both Surface and Displacement and compare the names beside their factor sockets. Temporarily raise the relief of just one branch on a copy. If the entire field moves or the wrong side rises, trace its factor before changing geometry. Restore the test value. If the correct strip rises but breaks into angular peaks, compare a lower amplitude and finer topology separately. Check the actual displacement mode and engine in the intended view.
+
+A painted region does not automatically create a face selection. When the path is the close subject, select a band of faces along the visible course, including its soft shoulders. Preserve the undivided master. Each single-cut subdivision of a regular quad makes four quads. A still-active subdivision modifier multiplies that cost again. Compare **selected faces** in Edit Mode with **evaluated faces and triangles** for the object in Object Mode. Inspect the boundary for pinching, the UV transition for stretching and the closest camera position for folds. Increasing source image resolution cannot smooth a coarse geometric silhouette by itself.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

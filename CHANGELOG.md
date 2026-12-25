@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a midpoint check for distant mirrored supports and separate interior and exterior contact checks.
+
 - Added checks for room dimensions, local Solidify thickness, floor height and opening markers on a side wall.
 
 - Added a two-view test for tapered contact, a continuous board handle and a pivot check for arranging joined props.

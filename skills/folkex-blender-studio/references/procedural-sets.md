@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Diagnose supports scattered across a room
+
+When one copied leg produces supports on both sides of a wall, compare the source mesh with the evaluated dimensions. In a two-axis Mirror, each reflection lies as far beyond its plane as the original lies in front. A small cylinder can have a room-sized evaluated footprint when the reference is still a chair across the room. A large bounding box alone is poor evidence that the leg is too thick.
+
+Locate the midpoint of an opposing pair in plan. For a simple perpendicular reflection the midpoint lies on the reference plane. Check whether both midlines cross at the new seat or at some older object. Confirm the modifier reference and its local axes, then check thickness and height from the side. Recheck the original chair as well as the copy.
+
+In a cutaway, inspect the exterior and the space below the slab before accepting the camera view. A tall cabinet scaled about its middle can pierce the floor. A window stool belongs to the exterior ground level, which may differ from the raised interior. If the exterior ground is absent, record that contact as unverified.
+
 ## Measure the interior and exterior of a room separately
 
 A cutaway can start with the floor and two adjacent walls of a single box. Remove the ceiling and the two near faces. Separate the floor if it needs to thicken in a different direction. Record the height of the original plane and of the finished walking surface. A floor that thickens upward can bury a door whose bottom still sits on the original plane.

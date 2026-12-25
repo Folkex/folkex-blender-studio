@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a stale texture directory, level-specific normals and independent height response.
+
 - Added a rock silhouette and evaluated mesh check for linked foreground accents.
 
 - Added checks for two-axis terrain arrays, corner gaps, overlap and repeated scatter.

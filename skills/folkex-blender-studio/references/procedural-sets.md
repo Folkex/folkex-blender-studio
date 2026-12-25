@@ -789,6 +789,14 @@ A cube with six levels of Catmull-Clark produces 6 × 4⁶ = 24,576 quads before
 - With Alt D, check the mesh data name and user count. Placement, object scale and modifier settings belong to the objects. A texture data block referenced by both modifiers can still propagate a change across the set. Inventory shared data before adjusting the second silhouette.
 - Inspect each close pass for a one-frame obstruction and a floating base. A rock that covers a terrain join on the opening frame can uncover it as the view moves. Check the nearest approach and the first unobstructed view beyond it. Profile the evaluated copies before repeating a dense modifier stack.
 
+## Verify the second imported carving
+
+Two carved stone packs can have identical lists of map roles. Enter the target collection first and check the imported object there. Preserve the source folder, asset code, mesh level and import scale while that directory is open. When opening Principled Texture Setup for the second material, read the directory again. A browser can reopen the first statue folder even after a different mesh was selected.
+
+- Compare the prefix of every selected file with the new mesh. Verify the normal map level against the mesh and UVs. When both JPG and EXR versions of the same height map exist, record which member was accepted and trace its image node. A temporary highlight in the browser is weak evidence.
+- Follow albedo to Base Color and roughness to its scalar input. Follow the normal image through Normal Map to the shader and the height image through Displacement to Material Output. Review data color spaces, tangent convention, coordinate space, midlevel and object scale. Save the two strength controls separately.
+- In a matched close view of a carved fold, change one control at a time. Compare the highlights inside the fold with the contour against the background. Check the active engine, material displacement mode and mesh density before attributing a contour change to height. Reassess the pale stone in its lit surroundings before altering albedo.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

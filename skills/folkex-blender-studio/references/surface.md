@@ -1,5 +1,11 @@
 # Surface, paint and asset continuity
 
+## Trace grain through a scalar coordinate
+
+On a legacy material, read the socket names in order. One useful board setup starts with Generated coordinates and a Point Mapping that scales Y much more than X and Z. A 3D fBM Musgrave sends its Height into the **Vector** of a second Noise Texture. The scalar supplies the components of that vector. Sampling along this diagonal creates repeated contours as the height changes. A direct vector input or a blend of the two textures gives a different pattern. Verify the original node and host before matching a legacy graph.
+
+Follow the second Noise Fac to its two destinations. A narrow range of warm ramp colors can leave the board quiet under a brighter object while a separate branch from Fac to Bump Height keeps the grain visible in a grazing highlight. Inspect a corner, the handle and the broad face. If the face looks speckled, preview the first height and the second factor separately. Adjust orientation and spacing upstream before increasing contrast. If the palette is right but relief is excessive, lower Bump Strength. A high detail value in the second texture does not prove that the final crop resolves the grain.
+
 ## Fade a repeated pattern over a crown and keep the cut clean
 
 Inspect a pattern and its coverage separately. A round object can show apparent rings when parallel bands intersect its curved surface. Branch the same rotated vector to a linear height gradient and a Wave Texture. Verify the band direction against the mapped axis. Look from the side as well as above. With Bands along X, a quarter turn around Y can put successive bands at different heights. Turning this shared mapping also turns the fade.

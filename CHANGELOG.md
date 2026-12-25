@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a legacy wood grain example that distinguishes scalar coordinate sampling from mixing two textures.
+
 - Documented a two-stage coverage mask for contour bands, the effect of shared coordinates and how to keep cut faces clean.
 
 - Added a two-layer bump check for shared color and height patterns with independent fine relief.

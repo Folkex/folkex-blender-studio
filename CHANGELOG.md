@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a comparison of neutral silhouettes, surface cues and grouped props for stylized sets.
+
 - Documented how to check facial contrast when replacing a lighting proxy with a character.
 
 - Added checks for surface selection and exposed patch edges.

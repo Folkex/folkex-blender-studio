@@ -1081,6 +1081,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - A bright cube can establish the intended point of attention. It cannot show whether the iris, upper lid, pale muzzle or fur tips will merge into the glow.
 - At the character review stage, compare a blink and head turn at both ends of the approach in the intended phone crop. If the eye line disappears, isolate the fill and glare contributions before changing the expression.
 
+## Read a stylized prop at two scales
+
+- Compare the neutral shape and finished object at the same angle. A three-lobed crown reads in silhouette. A toasted gradient only describes the surface. Inspect a second angle before deciding that a seam in the color belongs in the mesh.
+- Look at a repeated prop alone and again where its neighbors overlap it. Count which cues survive the overlap. A braid may lose its crossing while a scored top remains legible.
+- In a small room view, judge the arrangement at display size before evaluating individual toppings. Keep an irregular accent where it separates similar forms. A montage can show the intended read without revealing how a mesh or shader was built.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

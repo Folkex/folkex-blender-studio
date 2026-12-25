@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a soft body drop diagnosis covering goal restraint, collision participation, edge collapse, downstream smoothing and truncated cache holds.
+
 - Added checks for repeated spring pairs, shared materials, load footprint and camera coverage across a rolling impact.
 
 - Added a motor diagnostic that traces the hinge and drive axes, channel switches, endpoint order and load response.

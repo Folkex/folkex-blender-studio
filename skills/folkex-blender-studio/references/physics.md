@@ -193,6 +193,21 @@ Read a low angle across the gap between the two layers. Track a loaded corner, i
 
 **Dynamic paint.** Trace brush → canvas → surface type → stored attribute or image → consumer. A visible brush path can produce displacement, a weight group, wetness, color or waves. Record the output name and receiving material or particle system. If a trail vanishes, check persistence, drying or dissolve before assuming the brush missed. In a loop compare both the height and velocity of the wave across the seam.
 
+### Soft body drop that sticks, crumples or freezes
+
+Follow one visible point on the upper surface and the width of the contact patch. Record release, first contact, deepest compression and the first recovered outline. Keep drop height, mesh density and viewpoint in the comparison.
+
+| Symptom | Read first | Discriminating observation |
+| --- | --- | --- |
+| Suspended from the start | Goal, its weights and the target pose | A strong goal can hold the surface near its starting shape and position. Preserve intentional attachment weights on a partly anchored object. |
+| Passes through a rigid support | Collision on the obstacle, collision collection, surface side and thickness | A Passive rigid body can support a rigid drop while allowing a soft body through. Confirm the obstacle participates in soft contact. |
+| Folds into a rim or heap | Edges, Bending, Pull, Push and Damp | Bending can preserve a local rim while the center caves in. Compare resistance to stretch and compression separately. Track how much height returns before judging damping. |
+| Appears stuck late | Current frame and the moving object's Soft Body cache range | Check motion before the last simulated frame. A held pose after that boundary cannot establish permanent contact. A memory count may persist after the bake is released. |
+
+Read the stack from top to bottom. When Softbody precedes Subdivision Surface and Smooth by Angle, the latter two can improve the outline or highlights without supplying extra simulation vertices. Compare the upstream mesh before claiming improved physical resolution. A viewport display switch and a render switch can differ.
+
+Two soft bodies reacting to the same ramp do not establish mutual contact. Check Collision on the relevant surfaces and look for a change of trajectory at their meeting point away from supports. Self Collision concerns folds within one body.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

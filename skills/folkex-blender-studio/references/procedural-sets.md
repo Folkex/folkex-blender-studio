@@ -730,6 +730,14 @@ For a grade approved on a still, follow one bright fern and a dark trunk over th
 - Read the numeric range at the end of the mask chain. A clamped Map Range with a destination maximum above one can still output values above one. Check the next node for factor clamping and inspect the transition at both endpoints. Trace which layer occupies each shader socket. Mixing two colors that control a factor and mixing two complete shaders are separate operations.
 - Check the final material at shot distance in the intended World lighting. Compare crest, shaded face and flat base. A mottled albedo can pass a distant test without adding any thickness at the outline. Inspect the displacement path separately before crediting geometric relief.
 
+## Check the edge of a snow cap
+
+Choose one broad slab and one raised stone. Record the object, face filter, coverage and height separately. A face selection left over from the ground can leave the next stone bare. Inspect the intended upward faces before generating another cap.
+
+- Keep height fixed while checking isolated dots against a continuous patch from above. Adjust coverage in a controlled copy. Keep coverage fixed while checking how much of the dark front edge is visible in profile. A thicker patch can hide a good silhouette.
+- Identify each generated mesh in the object list. Compare the result with its support from the camera and a low side view. When a rock moves, check the cap registration and the ground gap again. A shared collection alone establishes no transform relationship.
+- Compare the nearest and farthest camera positions. A cutoff that hides the underside in a still may expose a floating stone during an approach. Check both positions before treating the arrangement as ready for motion.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

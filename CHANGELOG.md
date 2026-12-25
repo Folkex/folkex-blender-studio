@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added independent checks for cap thickness, missing patches and camera-dependent rock contact.
+
 - Added checks that separate slope, altitude, rock color and noise breakup in distant snow materials.
 
 - Added checks for Real Snow face selection, mirrored supports and generated mesh cost across Blender packages.

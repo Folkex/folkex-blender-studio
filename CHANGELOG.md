@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a soft body cascade review covering failed arrivals, mirrored guide gaps, population changes and the scope of bake evidence.
+
 - Added a soft body drop diagnosis covering goal restraint, collision participation, edge collapse, downstream smoothing and truncated cache holds.
 
 - Added checks for repeated spring pairs, shared materials, load footprint and camera coverage across a rolling impact.

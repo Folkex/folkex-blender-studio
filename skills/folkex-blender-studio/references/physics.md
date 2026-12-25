@@ -208,6 +208,16 @@ Read the stack from top to bottom. When Softbody precedes Subdivision Surface an
 
 Two soft bodies reacting to the same ramp do not establish mutual contact. Check Collision on the relevant surfaces and look for a change of trajectory at their meeting point away from supports. Self Collision concerns folds within one body.
 
+### Trace a missed landing from the inlet
+
+For a group of deforming objects, follow one successful arrival and one outlier from release. Record the launch gap, first supporting edge, exit from the guide and resting silhouette. A body balanced on a tread, one caught on the open end of a rail and one that caves in on the floor diverge at different times. A pleasing pile can hide all three. Count the released, caught, escaped and resting bodies again if an edit removes a troublesome member.
+
+- **Collapsed on arrival.** Compare the first contact and recovery immediately before and after the receiving object's Softbody & Cloth > Thickness Outer edit. Keep the inner margin, sidedness, normals and body size in view. Solidify changes the shell geometry. Raising the floor changes the drop. Neither is the outer contact margin. A larger margin can also leave a visible gap.
+- **Outside the guide.** Inspect an end view of the entry ramp and both panel ends. A reflected panel follows the mirror reference origin. A misaligned reference can leave unequal gaps even when the source panel fits. Clear glass, a mirrored outline and a mesh conversion each say little about collision. Check the evaluated surfaces and which objects actually carry Collision.
+- **Apparently baked.** Identify the cache owner and the exact control. A progress bar after Bake in Rigid Body World does not certify the caches of separate Soft Body objects. Distinguish that control from Bake All Dynamics. Require evidence of the affected caches and frame ranges after the last population or geometry edit. Mark uninspected caches unknown.
+
+For a camera review, compare a solid angle that exposes the contact with the final view through the rail. Material roughness, focus distance and the viewport mask can obscure the release or the landing. Keep those visibility changes separate from the contact diagnosis.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

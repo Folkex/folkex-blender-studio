@@ -655,6 +655,16 @@ Inspect uncertain shading in a single cloud first. A ray flag multiplied into De
 
 For placement, view the boxes from above and from the side. If two clouds should overlap only in projection, separate their depth ranges. Compare the shapes at the intended camera distance. Large smooth lobes that look repetitive close up may work behind a bridge. Restore the near volumes and check a few specific gaps between architecture and water throughout camera travel. A layer that fits in isolation can erase those gaps when the foreground returns.
 
+## Check a field of luminous particles through a moving camera
+
+Identify four things separately: the emitter, instance source, force field and focus target. A wireframe cube may emit particles from its volume and also be a focus target during a trial. A decimated Icosphere can read like a round point while still having only a few faces. Check the primitive in the modifier header and inspect its largest projected size before reducing geometry.
+
+- **Too many bright marks.** Read total count, emission interval and lifetime together. When lifetime spans the shot, the population can build up. Compare early, middle and late frames. Adjust scale variation and review overlap before changing the light level. Check Show Emitter separately for viewport and render. The original instance mesh can also appear as one large stray point.
+- **Unexpected drift.** Read the gravity weight numerically. A slider near the left edge can retain a small nonzero value. Trace any noise modifier to its animated property. Noise on turbulence strength changes the force over time, while random scale changes appearance. Check the cache range and freshness after changes to emission or force. A complete in-memory bake alone does not establish a persistent disk cache.
+- **The points look attractive but the subject is soft.** Check whether depth of field is enabled at that frame. An inactive panel can retain a focus target and f-stop from a trial. Compare the subject edge, the nearest point and a middle-distance point, then inspect the whole move. Moving focus from the emitter to a foreground prop can change the distant silhouette even at the same aperture.
+
+For a flock in the same shot, keep a separate row for each circular controller, its duplicates and any crossing curve. Record count, seed, timing, source body and wing per row. Compare projected silhouettes in a clean view with paths in a second view. Summing the configured counts cannot tell you how many birds are visible between the treetops.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

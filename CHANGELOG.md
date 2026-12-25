@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera review for particle sources, emitter visibility, residual gravity, bake state, depth-of-field trials and overlapping flock controls.
+
 - Distinguished mesh clouds from file-backed grids and added checks for ray-dependent density, display shortcuts and combined occlusion.
 
 - Added checks for accidental loss of card opacity, independent OpenVDB grids, projected shade and Cycles volume step rates.

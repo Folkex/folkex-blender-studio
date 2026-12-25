@@ -543,6 +543,12 @@ Check the collision shapes and surface response on both bodies. In a diagnostic 
 - Set manual focus on a recognizable crossing in preview and compare the same frame under the intended world lighting. Widen the sharp region if blur obscures which stream passes in front. Moving the focus distance changes where the sharp band falls. The aperture controls how much depth reads clearly.
 - Inspect a metallic sample from several angles against the backdrop before linking materials. Keep the driver curve and backdrop outside the recipient selection. Count bodies from rigid body membership. A material's users can include an extra curve or other geometry. Confirm that a shared color change leaves the background untouched.
 
+### Two blocks spring apart at release or appear to float after landing
+
+- For an immediate jump, inspect the release pose before changing damping. With two axis-aligned box shapes, use the actual box centers and half widths in world units. On each axis subtract the absolute center separation from the sum of the half widths. Positive values on all three axes establish overlap of the box interiors. A negative value on any axis establishes geometric separation. A zero with no negatives indicates a boundary contact within measurement precision.
+- This test describes the boxes before any additional clearance. An overlap of bounding boxes around rotated shapes or concave meshes is only a reason to inspect further. Check the actual collision proxies in another view. For a crowded release, isolate a suspect pair and replay from the same reset frame with a small measured gap.
+- For a persistent gap after landing, identify the Active and Passive bodies by name and compare their custom margin switches. The last distance can remain visible when its override is off. Change one override on one named body at a time, replay and measure the settled gap from the side. Avoid assuming every collision shape adds its margin outside the surface.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

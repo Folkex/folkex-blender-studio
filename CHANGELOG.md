@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a signed overlap check for aligned boxes and a separate investigation for a persistent gap after impact.
+
 - Added checks for crowded curve crossings, copied body settings, cache completion, camera coverage and unintended shared material recipients.
 
 - Added a curve field check for source shape, falloff and temporary crowding along a bend.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added diagnostics for upright shell instances and overlapping emitters.
+
 - Added a bounded shell emitter and source pivot check.
 
 - Added a school placement and shared Geometry Nodes check.

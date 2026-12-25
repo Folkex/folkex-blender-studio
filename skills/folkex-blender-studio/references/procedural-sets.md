@@ -984,6 +984,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Paint the density corridor from above and inspect it obliquely. Verify that the scatter system actually reads the painted group. A painted surface alone cannot constrain distribution.
 - Reserve distinctive large props for intentional placement. Check the smaller sources individually for pivot, contact and orientation. A centred pivot can bury a thin shell halfway into the sand.
 
+## Check the axis before increasing scatter density
+
+- Inspect a single flat prop at ground level. If it stands on edge, compare its local axes with the particle rotation basis. Try a global axis on a level patch and check the same prop again on a slope.
+- Keep scale variation modest until the smallest props still make contact. Inspect the frame closest to the ground before committing to the count.
+- In a Hair system inspect Show Emitter under both Viewport Display and Render. A coincident duplicate can remain visible in final output even after it disappears from the working view. Preserve the underlying floor.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

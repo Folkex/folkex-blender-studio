@@ -40,6 +40,14 @@ Orbit with smoothing enabled and look for an even seam on both sides. A sloping 
 4. Restore Solidify above the edge Bevel. The deleted strips set the physical gaps. The live Bevel only rolls the highlights. Reduce both thickness and rounding from the slab values. If the finish looks upholstered, check whether opposing roundovers meet. Check seating on the slab and furniture feet in elevation.
 5. Copying the slab stack to a wall transfers its offset too. Inspect normals and choose the side that preserves the intended interior face. Check corners, the door reveal and the new floor height before fitting trim.
 
+## Derive an arched surround from a wall opening
+
+Mark both jambs and the window limits on the wall sheet before hiding the blockout guides. Lift the middle vertices over the door and bevel the raised center loop into several columns to spread the crown. Straighten the sill row before removing the opening faces. If sliding a doorway leaves an elbow halfway up a jamb, check for a vertex where the window sill continues across the wall. Include that point in the move.
+
+Preserve an editable wall before applying its thickness on a working copy. Select the inner faces around the opening, duplicate in place and separate. Extrude the band along normals with an even offset. Check the sign on the actual mesh. Adjust width and height against the opening, then change depth along the wall normal. Orbit past the shoulders to check for coincident surfaces. A uniform scale about the bounding center changes the clearances differently on a tall opening.
+
+Remove the lower crosspiece where traffic must pass. Lower the remaining ends to the finish level and cap each foot separately. If the inherited wall bevel spoils the crown, evaluate subdivision on the independent trim with supports at the feet and shoulders and across the depth. Check for pinched tips in isolation and a floating frame back in the room. For a door leaf, duplicate a continuous band across the **underside** of the arch and separate it before extruding down. The new bottom inherits the crown. Flatten just that row to form the threshold.
+
 ## Check a cutaway from inside and outside
 
 Keep the approved interior camera. Make an independent duplicate and verify the camera data are separate before changing projection settings. In plan, move the copy to the storefront side and rotate it about world Z to face the same corner. This gives a second starting angle with the same elevation and tilt. Check which camera the viewport is using and which one the scene will render. Selecting a camera alone does not establish the render view.

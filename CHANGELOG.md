@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a wall-to-arch workflow with checks for stray jamb vertices, uneven fit and tapered frame feet.
+
 - Added a staggered floor technique separating cut gaps from live edge rounding, with a wall offset check.
 
 - Added a two-camera check for orthographic cutaways, exterior props and accidental edges in the interior view.

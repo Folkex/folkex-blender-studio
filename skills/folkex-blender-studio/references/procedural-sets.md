@@ -1013,6 +1013,14 @@ Keep the camera frame visible beside a plan view. Pick the first frame where a s
 
 If the camera cuts the inside of the bend, inspect heading and position together through that interval. If the eye stays over the road, inspect the offending instance for overhang, scale and height. On an approved copy, turn the instance slightly and watch whether it pivots in the clump or sweeps across the path. Check the instance origin and collection offset before modifying the source. A source moved below the terrain can still affect shadows and reflections. Verify its visibility separately and recheck all instances after any source edit.
 
+## Join a painted road to a raised entrance
+
+Test the footprint in solid shading before extending the mask. Inspect the outer corners of a platform, the bottom step and the floor through the open door at a grazing angle. Lowering the building to bury a floating fence can put terrain through the interior. Keep the landing as the height reference and adjust the surrounding support locally on a working copy. Check again with final displacement.
+
+Follow the entrance in the 3D paint view and verify the branch on the active mask. A rotated UV layout can reverse the apparent turn. Widen the junction where feet change direction and check that the branch meets the stair width. Confirm the image save and the material preview independently. A magenta neighboring object during painting warrants checking the ordinary material view and file paths before reporting a missing image.
+
+For an approach that ends on a reveal, inspect the last output frame as well as the last camera key. Moving an end key beyond the output range can preserve motion through the cut while removing the intended view from the delivered shot. Check when the doorway first clears the foliage, how long it stays visible and whether the camera passes it before the cut.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

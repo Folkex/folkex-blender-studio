@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for raised entrances, painted trail branches and camera keys outside the output range.
+
 - Added an eye-height check for instance overhang, collection pivots and moving cameras in dense foliage.
 
 - Added a two-point camera check for steering, end easing and walk shake at a bend.

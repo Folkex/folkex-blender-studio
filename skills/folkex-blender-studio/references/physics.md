@@ -329,6 +329,14 @@ At a cut from smoke to flames, compare the source dimensions, position, obstacle
 
 **Read the light relative to the camera.** A lamp at the side of the plume in the working view can be behind it in the camera view. For a square area lamp, record the Size field and both in-plane scale factors. Halving Size with object scale unchanged halves each side. Compare the rim and the shadow-side curls after preview noise settles. Darkening the world can separate the silhouette while losing detail in shadow. Verify the active camera border, lens, position and source render visibility before treating an attractive orbit as the delivered frame.
 
+### Diagnose a particle stream that ends too early
+
+In the legacy particle interface confirm the emitting mesh, active particle system and **Emitter** mode before reading **Emission**. Distinguish three times. **Start** and **End** delimit births. **Lifetime** is measured from each birth. The scene playback end can interrupt either interval. Check a frame just past the last birth. An empty strip beside the emitter with points still traveling farther away is consistent with supply stopping normally.
+
+For evenly distributed births, estimate the rate from **Number** divided by the duration of the birth window. Compressing the same total into half the time roughly doubles the rate. With fixed lifetime, no early losses and enough spatial coverage, the count alive at a frame is roughly the rate times the overlap between the birth window and the preceding lifetime. Cap the estimate at the total. Display fraction, children and occlusion can change the apparent count.
+
+Keep the seed and view fixed when comparing **Lifetime Randomness**. A replenished stream can hide the disappearance of individual points. Follow a cohort after the last birth and check for a timeline wrap before interpreting a point as returning. If playback stops before the last birth plus the maximum lifespan, the tail remains unverified.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

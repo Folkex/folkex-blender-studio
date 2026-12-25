@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added particle emitter checks for birth rate, individual lifetime, simultaneous population and truncated playback.
+
 - Added checks for interrupted smoke bakes, density attribute and multiplier, scaled area lighting and camera evidence.
 
 - Added underside contact checks for gas obstacles and continuity checks for fire sources across scene edits.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a motor diagnostic that traces the hinge and drive axes, channel switches, endpoint order and load response.
+
 - Added a Generic Spring check for off-center loading, interrupted rebounds and the difference between first return and settling.
 
 - Added a six-axis Generic joint review that distinguishes an unassigned endpoint, unrestricted fall, displaced starting poses and a stop along only one direction.

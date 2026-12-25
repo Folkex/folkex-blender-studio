@@ -168,6 +168,14 @@ Read **Limits** and **Springs** separately for each axis. The first panel define
 
 If the pad snaps upward yet tips sharply, check the impact offset and angular spring rows. Increasing linear stiffness leaves angular settings independent. A model of a coil may follow the pad as decoration. Verify the actual constraint owner and both object slots even when a coil is visible.
 
+### Motor enabled but the rotor appears stationary
+
+Trace two jobs in the recorded setup. A Hinge defines the axle and allows rotation about local Z. An angular Motor drives about its own local X. In a vertical assembly, two helpers can sit at different heights on the same axle. Turning the drive helper a positive quarter turn about Y from an unrotated start points its X toward negative world Z. For a tilted assembly, use the actual local arrows.
+
+- **No spin.** Read the constraint owner at the top of each panel. Check both body slots, the main Enabled switch, the Angular switch and the hinge stops. Grayed speed values can remain visible on a disabled channel.
+- **Wrong direction.** Record the positive direction of the drive axis and the order of the bodies on the Motor itself. The hinge can list the same bodies in the opposite order. Follow a distinctive point through several adjacent frames from a known end of the axle.
+- **Slow under load.** Target Velocity requests relative motion. Max Impulse caps how much the drive can apply. Compare the same landmark over equal frame intervals before and during contact, keeping playback timing fixed. A symmetrical outline or an unloaded preview cannot establish the sustained speed under load.
+
 ## Deformation and contact
 
 **Soft bodies.** Distinguish translation of the center from deformation at the contact patch. Locate the goal weights, edge network, collision objects and self-collision options. A count of collision modifiers includes surfaces that may also deform. Avoid inferring the number of obstacles by subtracting modifier counts.

@@ -917,6 +917,14 @@ If the unwanted stripe is gone but the pattern remains mirror-sharp, check the i
 5. Branch the finished image to Viewer and the actual output after the grade. With serial Glare nodes each pass sees the prior result. Bypass them one at a time to distinguish the white veil from a colored bleed. Inspect a dim and bright frame. Record sizes, strengths and curve channels separately. If you revise a scene light or volume, update the render before judging the compositor.
 6. Confirm the sequence destination, format, frame rate and inclusive range. An open animation menu cannot establish that the sequence was written. Check the files and inspect both endpoints.
 
+## Frame a valley before adding the ridges
+
+1. Use a familiar object as a size reference. Draw the distant peaks, the opening between them and two near sight lines over the camera view. Reserve a strip for sky. Clear the marks and release Camera to View before orbiting to inspect the ground.
+2. If a square patch ends too soon, try looking along its diagonal. This extends the centerline but narrows coverage near both corners. Look for empty wedges on the left and right through the whole move. Extend the sides on separate patches before trimming. Inspect crossings from the side to catch floating edges and avoid scattering twice over an overlap.
+3. Inspect the ground in profile. The tilt of the whole patch controls the descent toward the valley. Local Clouds texture size controls the spacing of the rolls. Displace strength controls their relief at the current scale. Keep the reference object still while testing each control. Check foot contact again after smoothing.
+4. Check the order of subdivision. Extra cuts **before** Displace add positions where the texture is evaluated. Catmull-Clark **after** Displace smooths an already sampled profile. If a ridge is missing, inspect the first grid before increasing the last subdivision level.
+5. Measure the intended ridge distance in plan and allow for the camera offset, terrain height and the rear edge of the range. Compare the camera data clip end with the View sidebar clip end in every working viewport. A mountain that disappears only while orbiting can be outside the editor range even when the final camera sees it.
+
 ## Diagnose a relief change after normalizing scale
 
 A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.

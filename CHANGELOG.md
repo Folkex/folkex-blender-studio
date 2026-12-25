@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added valley layout checks for terrain sampling order, diagonal coverage and separate camera and viewport distances.
+
 - Added a moving cloud shot check for linked Sun direction, basket clearance, duplicate curve transforms and render cost.
 
 - Added a light shaft material diagnostic for directional noise, height fade, grazing edges and driver speed.

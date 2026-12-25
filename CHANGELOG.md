@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic for rain that crosses a flat canvas, including the distinction between source type, system selection and brush filtering.
+
 - Added a Weight canvas diagnostic for group assignment, underside thickness, retained faces and hair coverage.
 
 - Added a Dynamic Paint diagnostic for missing color, coarse strokes and the difference between initial wetness and drying.

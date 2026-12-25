@@ -302,6 +302,17 @@ Trace the mask in two steps. On a Vertex canvas with surface type Weight, verify
 - **Wireframe.** Track Replace Original separately from the group. To understand why the unpainted sheet vanished, inspect whether the original faces remain beneath the lattice. Read the thickness on this modifier, even when a preview used the same group.
 - **Particle hair.** Compare the group's Density and Length assignments independently. When both use the same field, a visible stripe of hair alone cannot distinguish fewer roots from shorter strands. Inspect roots and tips at matching frames. Check for a loop reset before inferring removal or regrowth. This check concerns particle hair, not a separate Curves groom.
 
+### Rain falls through a flat canvas
+
+Trace a single crossing before increasing the number of drops. With the emitter above a Waves canvas, distinguish four checks.
+
+1. Do particles actually reach the receiving mesh within the canvas frame range and their lifetime?
+2. Does the emitter carry a Dynamic Paint brush after its particle system? A Mesh Volume source follows the emitter mesh. If that mesh stays overhead, a falling particle alone will not make it intersect the sheet.
+3. Does the brush use Particle System **and** name the intended system in the separate selector below it? The type can look right while this field is empty. A canvas Brush Collection filter can admit the emitter but cannot fill in the missing selection.
+4. Are the effect radius and smoothing region large enough for the vertex spacing and motion per simulation step? Check whether the particle radius is in use. Compare the first small rings, then the overlap after multiple impacts.
+
+Replay from the simulation start after a change. Track emitted count, canvas resolution and smooth shading separately. Fewer drops help isolate individual rings. More input vertices can resolve a narrow rim at greater cost. Smoother shading can hide facets without adding samples. A visible ripple can coexist with particles continuing below the plane. Verify collision behavior separately if drops must stop.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

@@ -368,6 +368,14 @@ Separate three observations when reviewing a blocked route:
 - **At contact**, check Collision on the obstacle and its particle response. A pileup and rebound can redirect the stream even if steering ahead of the wall is unproven.
 - **Beyond the edge**, compare path clearance, arrival at the actual target and available travel time. If a gap widens, track passage through it separately from arrivals. If even the oldest birth is younger than the minimum lifetime, check occlusion, frame resets and kill settings before attributing a thinning stream to age.
 
+### Why is a school thin, late or tightly packed?
+
+Trace three links separately. The emitter owns the particle settings, the instance object supplies the silhouette, and the leader supplies a moving target. Verify the assigned data-block even if another system has a more descriptive name. A hidden source can still appear through its instances. A flat silhouette seen edge-on can nearly disappear. Check the view and source scale before interpreting density.
+
+- **Sparse opening.** Number covers the emission range. At visible frame F with fixed lifetime L, ordinary survivors must be born after F minus L and no later than F. Intersect that interval with Start through End. With even births over twice the lifetime and a full lifetime of pre-roll, roughly half the scheduled population can be alive at once. Check simulation history, lifetime variation, display percentage and early deaths before using that estimate.
+- **Slow pursuit.** Compare the target move, speed ceiling, acceleration and turn limits at matching frames. For a volumetric school using flight, inspect Air Personal Space separately from Follow Leader distance. A loose school can still respond promptly to the target.
+- **Crowded turns.** Check Boids under Avoid Collision and record its position relative to Separate, Flock and Follow Leader. Capture fuzziness with the order. Read Banking, Pitch and Height alongside visible orientation. If several values change between loops, describe the combined result and leave individual causes open.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

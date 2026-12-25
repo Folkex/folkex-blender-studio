@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added school diagnostics for instance visibility, surviving births at playback start, pursuit and spacing.
+
 - Added a boid diagnostic separating movement permissions, early steering, contact and survival through a detour.
 
 - Added checks for missing particle instances, collision control groups, termination on contact and shared emitter settings.

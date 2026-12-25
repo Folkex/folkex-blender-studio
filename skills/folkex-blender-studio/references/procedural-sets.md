@@ -1,5 +1,11 @@
 # Read a procedural environment
 
+## Separate cord twist from basket flare
+
+Start the cord with an unfilled octagon. In Edit Mode duplicate it to one side, then duplicate the pair and turn the new pair a quarter turn around their common midpoint. Center the object origin on the four profiles. Inspect the cross section for overlap before using a full-turn Screw along local Z. The offset sets the pitch per revolution and the iteration count sets the run length. Applying object scale can change the pitch relative to the strand width. Check one turn after each scale operation. Merge alone does not establish a watertight union.
+
+Keep the wider path separate. With the verified Extra Curve Objects spiral operator, inspect the open 3D poly curve in plan and profile. Radius growth changes flare and height separates successive coils. Extend the bottom endpoint around the base at constant Z and the upper endpoint around the lip at its own Z. Check each end from the side. Making the whole path cyclic would connect the lip back to the base.
+
 ## Count the supports after rounding a furniture set
 
 Before copying a tray bevel, record each support count, the open space under each seat, the second side of the folding sign and the modifier order on every receiving mesh. Copy Modifiers replaces the recipient stack. A shelf can look better at the same moment three legs vanish. On a separate copy, transfer just the intended bevel where possible and keep the original mirror relationships.

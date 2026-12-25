@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated the twist of a four-profile cord from the open basket guide and its level end extensions.
+
 - Added support counts, separate mirror and parent checks, and cap controls for rounding a furniture set.
 
 - Added a camera and profile check for floating catalog shots, displaced cast shadows and contact on real supports.

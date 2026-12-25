@@ -1021,6 +1021,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - If the reflection moves but smaller flecks remain hard to see, check their projected size at delivery resolution before raising the count. More particles can obscure the silhouette without resolving a single fleck.
 - Return the light to its working strength and inspect a bright foreground surface outside the link. Check any new shadow blocker separately for a conspicuous straight edge.
 
+## Light transitions along a moving route
+
+- Trace the overlap of adjacent projected pools from above. Shift one source at a time until the seam closes. Return to the lens to judge whether the destination is still visible.
+- Check a stationary landmark fill against the path of every traveling group. A sudden flash on a passing subject can disclose an otherwise convincing light.
+- Inspect the actual receiver list and scrub the crossing on both sides of the beam. A checked landmark collection documents the setting. Only the moving shot can confirm the result.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

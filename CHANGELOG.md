@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for light transitions along a moving route.
+
 - Added checks for lighting fine particles independently.
 
 - Added checks for foot contact between travel keys.

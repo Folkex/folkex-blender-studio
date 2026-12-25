@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added controls for narrow color bands, directional grain, temporary shader previews and restrained surface relief.
+
 - Added a lighting and workspace check for apparent material changes, including directional light placement.
 
 - Added cross-revision checks for reused shader names, silent value changes and distinct face assignments on related props.

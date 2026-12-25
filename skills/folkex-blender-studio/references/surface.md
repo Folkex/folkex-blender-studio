@@ -1,5 +1,15 @@
 # Surface, paint and asset continuity
 
+## Separate a soft band, directional grain and fine relief
+
+Identify which features repeat across the references. For a warm crown, a thin pale band and a deeper base, first preview a Linear Gradient alone. Check which end is light. Horizontal stripes require values that change with height. On an upright local Z mesh, try Generated coordinates through Point Mapping with Y rotation of 90 degrees. Inspect the underside and a second lobe. Separate meshes may each restart the gradient at their own bounds.
+
+Feed the gradient into a Color Ramp. With B-Spline, a narrow light zone may disappear between warmer neighbors. Bring the flanking controls closer to the light stop and leave room for the broader transitions outside it. Test the width at viewing distance. Route Color to Principled Base Color and verify that the BSDF drives Surface again. A temporary Node Wrangler preview can bypass the shader even when the Base Color wire is present.
+
+For layered grain, preview Noise Fac in isolation. Increase one Mapping scale to compress the pattern along that axis. Then adjust the magnitude of Noise Scale to control overall spacing. Preserve its sign for a match. A setting near -1 can give much wider spacing than 5. Check whether visible streaks follow the bends at both ends before coloring the signal. Axis scaling alone does not ensure alignment around a curve.
+
+For fine irregularities, feed a separate Noise Fac to Bump Height and its Normal to the shader Normal. If the illuminated side turns into dark speckles, reduce Strength before refining frequency. One small prop used a strength near 0.02 with noise scale near 28. Retune for the object's size and mapping. Compare a moving highlight with the silhouette held in view. Noise Roughness affects pattern detail, shader Roughness affects highlight spread and bump cannot create an overlapping edge.
+
 ## Diagnose a color shift across workspaces
 
 Keep a fixed view of a matte neighbor, the target surface and a cast shadow. If a new Base Color seems to do nothing, check the active slot and trace its socket first. Solid view can show a separate Viewport Display color. Material Preview can introduce a studio environment as soon as the workspace changes. Compare again with scene lights and World, matching the engine, view transform, Look and exposure. An unchanged shader can look much paler against a different environment.

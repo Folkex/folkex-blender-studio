@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Keep a taper seated and a handle continuous
+
+A tapered, folded shape has two curves to control. In top view, angle the end face and offset it in the support plane to bend the footprint. In side view, compare its lowest point with the surface it sits on. Insetting a vertical end or shrinking it about its center can lift the bottom edge. Lower that section only as much as the elevation requires. Extend it, taper again and compare the smoothed tips with the contact plane. One mirrored half can carry the edits while both ends remain alike.
+
+For a handled board, reserve a strip down the middle of the slab before rounding the corners. Size that strip to the intended neck. A bevel around each upright corner softens the footprint. Insetting the two broad surfaces as regions supports the perimeter. Keep a continuous middle section on the short end wall to extrude a short root, a wider grip and a taper at the tip. Check thickness from the side after subdivision. A flare in plan need not make the handle thicker.
+
+Arrange props across the board in plan. A small change in the board's length and width can close a distracting gap without disturbing its thickness. Recheck clearance at the rounded corners, inspect for a buried base in elevation and judge overlapping shapes from the actual camera. Check the pivot before turning a joined group. An origin left on an end piece makes the opposite end sweep a much wider arc.
+
 ## Separate the crown, seam and score of a soft prop
 
 Compare the drawing from the side and above. A broad dome, the valley between lobes and a cut through a crust have different causes. Use a low, widened support ring to control the footprint of a dome and lower its top face to set its height. Check the underside after subdivision. A wide ring alone cannot guarantee ground contact.

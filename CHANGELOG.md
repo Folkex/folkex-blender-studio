@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-view test for tapered contact, a continuous board handle and a pivot check for arranging joined props.
+
 - Added separate checks for a domed footprint, mirrored lobes and an inset score on a static prop.
 
 - Added separate checks for rounded contours, internal proportions and surface detail while preserving family traits and expression.

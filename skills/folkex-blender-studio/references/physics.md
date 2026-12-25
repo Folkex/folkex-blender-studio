@@ -68,6 +68,19 @@ When similar props behave differently, separate three questions.
 
 Check the next recorded contact for independent changes in spacing and rotation. Matching settings do not force matching trajectories when release locations and neighboring impacts differ.
 
+## Follow a prop through a narrow passage
+
+Use the first failed part of the route to choose the next check.
+
+| What the recording shows | Evidence to inspect |
+| --- | --- |
+| A ball jumps out before reaching a ramp | Look at the proxy around the entire fixed assembly. A single Convex Hull across the rim can place the starting ball inside the collider. Check the release position and whether the next take actually uses a Passive Mesh and an Active Sphere. |
+| It enters and stops halfway | Compare the ball diameter with the inlet, staggered gaps and front-to-back clearance in two views. Check the narrowest diagonal, effective margins and any hidden shelf. Track the same center for several later frames. Slow rolling can resemble a jam. |
+| One ball gets through but the group backs up | Compare the release spacing and the number of layers across the depth. Look for initial intersections and two bodies wedging across the same throat. Record which surfaces had their friction changed. A zero-friction trial establishes passage under those conditions only. |
+| The group settles in unexpected places | Compare the last row of obstacles with the divider tops, end pocket widths and contact with the floor. Changing the thickness of a fin can also change its pitch under Relative Offset. Check the spacing again after subdivision into objects. |
+
+Report the shape of the pile separately from successful passage. In a deep tray a low stack can hide several rows. Compare the number of objects in each compartment from the recorded data if available, then account for objects still in transit, trapped above the dividers or outside the tray. If only a front view survives, describe visible height and mark counts unknown. A larger release alone cannot establish a particular distribution.
+
 ## Rigid bodies and guides
 
 Check the object's transform, dimensions, collision proxy and margin before comparing friction or bounce. Distinguish an active body, a passive collider and a body driven by animation. Record transitions between animation and simulation. Identify the two connected objects, pivot position and local basis of each constraint.

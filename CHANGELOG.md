@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a narrow-passage diagnostic for immediate ejection, slow travel, group jams and misleading pile heights.
+
 - Added a diagnostic for newly added bodies left suspended by a timeline jump, including the limits of a memory count after a bake is released.
 
 - Added a way to distinguish scene acceleration, world timing and viewport load, plus checks for stale in-memory results and mismatched cache limits.

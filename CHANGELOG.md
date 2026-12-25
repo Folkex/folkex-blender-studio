@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Compare complementary gravel and flower masks, isolate placement seeds and flag viewport versus render surface mismatches.
+
 - Check inherited house weights, shared particle settings, roof silhouette and the actual Geo-Scatter emitter before comparing plant coverage.
 
 - Add a three-point culling polarity check, local trail repairs and separate controls for placement and size variation.

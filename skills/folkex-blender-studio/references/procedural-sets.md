@@ -945,6 +945,14 @@ Use a temporary render region for close checks, then clear it and verify the who
 3. Confirm the emitter shown inside Geo-Scatter after selecting the house. A prior terrain binding can remain active. Check the group mask on the building and whether the painted weights are an inclusion or an exclusion. Inspect doorways, window openings and roof trim before layering a second biome.
 4. For each child record distribution, collision radius, random scaling and wind independently. Identical names on the ground and roof do not imply the same seed or motion. If the surface scale warning appears, record the transform and any shared mesh, modifiers and animation before considering a correction on a separate copy. Compare the same masked patch before and after. Never infer a corrected transform from a plausible preview.
 
+## Inspect flower placement and gravel together
+
+Record the terrain and house emitter names with the literal mask, the parent group, reverse influence and the specific distribution seed for each child. If flowers repeat in a line over a roof edge, isolate the responsible child. Hold density, scale and mask fixed while testing its placement seed. Inspect the ridge against the sky and the opening below it, then record the retained seed. A reroll redistributes that whole child. Check the other side of the house and the wide view.
+
+For one high-weight path, compare two complementary uses of the same group culling control. Flowers should vacate the red corridor. Road gravel should occupy it. Test center, shoulder and field with both groups visible before adding density. Check the distribution again along the camera move. A restricted planting group can save work but leave bare bands outside its painted footprint. Keep the previous binding available during the comparison.
+
+A heavy scatter count warning and a viewport/render modifier mismatch need separate checks. Reduce preview load with the available visibility controls and inspect one rock size at a time. Check the target surface modifier stack for viewport and render differences, including subdivision. Until they agree, a responsive preview cannot establish the final distribution. Record instance density per unit area separately from the estimated total.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

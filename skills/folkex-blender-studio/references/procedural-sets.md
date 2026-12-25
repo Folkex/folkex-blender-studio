@@ -896,6 +896,16 @@ Give the nearer cloud plane its own material before changing the image. For a br
 
 Check the crest against the roof and its lower mass against the ridge. A horizontal mirror may improve that spacing while reversing the photographed light direction. Check both land and cloud highlights before keeping it.
 
+## Time a push toward a landmark before planting the terrain
+
+Use the light scene to check the start, middle and end of a camera move. Key the intended camera channels, confirm their keyed state, then compare the two transforms. If only one world coordinate changes, measure the distance and check lateral drift in frame. A world axis need not coincide with the lens axis. Linear position keys can yield steady travel while nearby features still grow rapidly toward the end. Inspect the actual projected trail width and the roof clearance.
+
+For an image sequence the inclusive count is end minus start plus one at step one. The elapsed time between the first and last keys is one frame interval shorter than the playback duration. Keep those two quantities separate when deriving speed.
+
+For Camera Shakify record the exact preset, influence, scale, speed, timing mode, offset and scene frame rate. Inspect each field after the last edit. Influence alone cannot document a setup with both scale and speed changed. On an approved working copy compare the base move with the layered move, watching the roof edge and the near trail for different excursions. A demonstration of a roll during scrubbing is insufficient evidence of a keyed roll. Check the channels before copying it.
+
+Keep the Cycles compute device distinct from the compositor device. For a time estimate measure the first frame and a later frame separately, recording Persistent Data, the actual render sample cap, noise threshold, denoising and memory usage. A preview of empty terrain is a poor predictor of full vegetation cost.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

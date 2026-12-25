@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a rock silhouette and evaluated mesh check for linked foreground accents.
+
 - Added checks for two-axis terrain arrays, corner gaps, overlap and repeated scatter.
 
 - Added checks for seabed sample spacing, camera keys outside the output range and a tilt reveal.

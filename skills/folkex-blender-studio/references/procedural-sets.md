@@ -781,6 +781,14 @@ Read the stack from the original patch to the final field. Displacement followed
 - Inspect a four-way junction from above for pinholes and from grazing height for steps. Compare the gap against the displaced edge profiles. A relative step of 0.98 advances by 98 percent of the evaluated width on that axis. Three placements span 2.96 widths. Recheck distant coverage after tightening the spacing.
 - Record any overlap as an art decision. Its footprint can conceal a hole while leaving two separate surfaces. Test coincident shading, repeated shadows and scatter density on both sides of the join. For a continuous walking surface, verify connectivity and height across the join independently of the camera image.
 
+## Make a rock read at the lens
+
+A cube with six levels of Catmull-Clark produces 6 × 4⁶ = 24,576 quads before any topology changes. Subdivision above Displace lets the texture act on those samples. Check the actual viewport and render levels. Keep a budget for the nearest silhouette and inspect how much detail survives at the farthest placement.
+
+- Set the broad scale of a local Clouds texture first. Raise depth while watching the smaller ridges. If the outline turns into a spray of spikes, reduce normal displacement strength with the midlevel held still. Orbit the asset, then judge it at its delivered size against the ground.
+- With Alt D, check the mesh data name and user count. Placement, object scale and modifier settings belong to the objects. A texture data block referenced by both modifiers can still propagate a change across the set. Inventory shared data before adjusting the second silhouette.
+- Inspect each close pass for a one-frame obstruction and a floating base. A rock that covers a terrain join on the opening frame can uncover it as the view moves. Check the nearest approach and the first unobstructed view beyond it. Profile the evaluated copies before repeating a dense modifier stack.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

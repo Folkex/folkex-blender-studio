@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a four-part audit for copied particle modifiers, separate emitter weights and shared grain colors on dissimilar surfaces.
+
 - Added legacy object-particle checks for path display, child budgets, off-camera sources and the coverage change after binding a density group.
 
 - Added a two-sided slice shader check that distinguishes a thickness band from an outline and catches shared material edits.

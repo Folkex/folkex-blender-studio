@@ -6,6 +6,14 @@
 - Hold the parent count, seed, source, scale and mask fixed. With 100 parents and Interpolated children, Display Amount 10 and Render Amount 100 request roughly 1,000 versus 10,000 children. The ratio of the two child budgets is ten. Do not report a hundredfold increase over that viewport, assume the same visible count, or infer a render speedup. Overlap, occlusion and the actual output settings matter.
 - For a dusting that should stop above the lower edge, paint a high crown with a soft shoulder on the emitter. Check the underside, the lip and the separate filling. Name the mesh group and select it under the particle system's Vertex Groups → Density. Confirm the wire-up with a matched crop of the crown and lower edge at output density. Concentrating the same budget on a smaller patch can thicken the crown. Check grain size again before adding more parents.
 
+## Copy a dusting across different relief without sharing every edit
+
+Treat the modifier stack, the particle settings, the emitter weights and the source object as four separate checks. On a working copy, record the target stack first. Ctrl+L → Copy Modifiers with the donor active can replace other modifiers too. Verify subdivision order and the silhouette on the recipient. A second particle settings user means changes can still reach the donor. Make an independent settings copy for a different grain size, confirm the new name and check the donor again.
+
+Paint on the recipient. A spiral can use a continuous high-weight crown. A scored dome needs separate islands on the raised pads, with low-weight channels between them. Orbit down to the last row to find overspray hidden from above. On a braid follow the exposed ridge of each strand and leave the underpasses clear. Check the receiving system's Density group and compare the crop at final child density.
+
+Independent settings can still reference the same grain object. A source material edit then reaches both dustings. Keep one pale and one dark emitter in the same comparison when grading shared grains. If the change should be local, verify a separate source and material on that system.
+
 ## Count the subdivision already in the mesh
 
 When a smoothed dome has more geometry than its visible modifier suggests, compare the saved cage with the current base mesh. A level-two Catmull-Clark pass applied to an ordinary quad produces sixteen quads in that patch. A fresh level-two pass on the result shows the same number in its panel but evaluates to 256 quads from the original face, before triangulation. This estimate assumes regular quads, no adaptive subdivision and no intervening edits.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a nested effector collection diagnosis and cache check for overlapping particle systems.
+
 - Added a two-system check for directional suspended specks and rising bubbles.
 
 - Added a correction for floating particle births using a single launch face and a longer lead-in.

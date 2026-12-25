@@ -909,6 +909,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - For a smooth bead, vary the transmission weight, roughness and alpha independently. Check the active Principled inputs after previewing each change. A high transmission weight can coexist with near-full alpha. Evaluate this at final size before adding a more expensive surface treatment.
 - Direct a separate wind across the frame, record the measured rotation and check its membership in the second field collection. Distinguish the display size of the field object from its physical strength. Recheck the original upward stream when tuning the second system's gravity and turbulence.
 
+## Trace wind leaking between two collections
+
+- Expand both effector collections in the Outliner. Check whether one is a child of the other and whether a field belongs to both. Different names in the field filters can still resolve to an overlapping set. Compare the members against the intended wind and turbulence pair for each system.
+- On an editable copy, place independent field groups at the same level. Check any collection instances, visibility settings and other users before changing the hierarchy. Reinspect both emitter filters and check the existing cache or bake status before trusting playback. Preserve the original simulation.
+- Compare a fresh evaluation from the same start frame with a fixed seed. Track a few large bubbles against the architecture while watching the finer lateral drift. A change of seed, wind strength or particle size during the test makes it harder to isolate the cause.
+- Once the fields work independently, inspect the nearest specks in camera view. If they read as more bubbles, first reduce their projected size and check variation. Retest the far view for lost detail before increasing the count.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-camera check for orthographic cutaways, exterior props and accidental edges in the interior view.
+
 - Added a single-tray and saucer workflow, a section check for cup-derived liquid, and checks for duplicating a complete upright serving.
 
 - Added shelf label profile extraction, shell direction and fit checks for repeated rails and freestanding cards.

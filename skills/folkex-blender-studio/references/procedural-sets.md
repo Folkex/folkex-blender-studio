@@ -32,6 +32,14 @@ Check the open cylinder at unit scale with Solidify before Subdivision. If apply
 
 Orbit with smoothing enabled and look for an even seam on both sides. A sloping seam can mean a back row was missed. Equal outside diameters suit a flush display prop. For a removable slip-over lid inspect the evaluated inside diameter against the jar exterior and allow clearance before approving the fit.
 
+## Check a cutaway from inside and outside
+
+Keep the approved interior camera. Make an independent duplicate and verify the camera data are separate before changing projection settings. In plan, move the copy to the storefront side and rotate it about world Z to face the same corner. This gives a second starting angle with the same elevation and tilt. Check which camera the viewport is using and which one the scene will render. Selecting a camera alone does not establish the render view.
+
+- In orthographic view, translate parallel to the image plane to reposition the subject. Adjust Orthographic Scale for coverage. Moving along the viewing axis can fix clipping but cannot make the set fill more of the frame.
+- Read the outside border first. Keep both feet of a folding sign in view, check the route to the steps in plan and compare the feet against the ground line in elevation. A prop can project across the doorway while standing well clear of it.
+- Return to the inside border. Look for a sliver beyond the open wall, a second silhouette through the window or a stool merging with the sill. If repositioning a prop, check contact and both borders again. If changing only a crop, check that the first camera stayed intact. Restore the intended scene camera for handoff.
+
 ## From stored trays to a served cup
 
 1. Trace the stack before taking one tray out of storage. If an Array creates the pile, duplicate the object independently, remove just the Array from the copy and verify the original count. Keep the bevel that defines the rim. Recheck the underside against the draped cloth in elevation and keep the handle accessible from the aisle.

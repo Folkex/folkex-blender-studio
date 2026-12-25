@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added underside contact checks for gas obstacles and continuity checks for fire sources across scene edits.
+
 - Added smoke ring diagnostics for emitter sampling, launch direction, buoyancy, breakup and cache evidence.
 
 - Added gas preview checks for source behavior, domain clipping and playback speed versus simulated motion.

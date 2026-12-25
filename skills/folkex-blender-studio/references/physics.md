@@ -315,6 +315,12 @@ Follow the center of the cloud and its rim separately. **Initial Velocity** can 
 
 Track **Replay** restarts during tuning. For **All**, verify the cache end independently of the timeline end, the volume format, the transition from **Bake All** to **Free All** and the locked settings. A cut between these states leaves bake time unknown. If the emitter is hidden in the viewport after baking, scrub back to the early density footprint. Its shape can still identify the source. This test says nothing about whether the emitter will appear in a render.
 
+### Trace smoke around a ledge and check a switch to fire
+
+A dark patch over a solid face in a front view may be foreground smoke. Check **Fluid > Effector > Collision** on the ledge, then look for the first contact from below with the source temporarily out of view in the recorded bake. A narrow ring widening along the underside and then curling up the sides supports deflection. If the source extends beyond the obstacle, smoke can rise beside it without ever meeting it. Compare the source footprint, gap and edge clearance before crediting a finer grid for a clearer result.
+
+At a cut from smoke to flames, compare the source dimensions, position, obstacle visibility and **Flow Behavior** on both sides. A **Geometry** puff and a **Fire** source set to **Inflow** differ in supply as well as content. Check **Use Flow**, **Fuel**, **Absolute Density** and the domain's heat, buoyancy, vorticity and cache range. Follow the initial bright rim through several frames. A continuing flame can have dark smoke above it even with **Fire** selected. The cloud alone cannot distinguish **Fire** from **Fire + Smoke**. Verify the source menu and inspect the volume material separately before promising the same look in camera.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

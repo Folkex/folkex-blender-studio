@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated sky texture, translucent distance tint and cloud fill with camera travel checks.
+
 - Added checks for wisps crossing a moving silhouette and repeated open frames along a flight path.
 
 - Added a cross-scene cloud transfer check with measured depth marks and independent checks for World lighting and render settings.

@@ -688,6 +688,13 @@ Start with a narrow strip across the camera and extrude both end edges down. Che
 
 Place the first frame against the largest projected subject. For a relative Array after Solidify, a change to the source depth can change the distance between copies. Recheck the spacing from above, then scrub past each post. Use the gap around the subject and the interval between crossings to judge the spacing.
 
+### Find the layer that washes out a distant silhouette
+
+1. For a sky image on a plane, view the outline from the camera at both ends of the move and at the widest view. Leave margin on every edge. Use Wire for the object's viewport display to see through it while placing the set. Confirm actual visibility in a rendered view.
+2. Trace the two uses of the image. Color can feed emission while a ramp remaps its brightness to opacity. A JPEG has no embedded transparency. Inspect the mask alone and check emission strength separately. A color connected to emission at zero strength contributes no emitted light. After reflecting the image, check that the bright side agrees with the illumination on the subject.
+3. For an art-directed haze layer, locate a separate tinted sheet between two landmarks. At full opacity, verify exactly which landmarks disappear. Then lower opacity until the near silhouette stays crisp and the far one is subdued. Scrub the path. A sudden contrast change as a prop crosses the sheet, or an edge entering frame, exposes the trick. A single sheet cannot describe continuous scattering through depth.
+4. If a bright opening under the subject persists, inspect the cloud floor from above. In an original layout a wider soft bank can cover a gap without attracting attention. Check the silhouette and shadows again after stretching it. A stretched bank can turn opaque along the long axis. Keep recorded source geometry and materials intact for a reference comparison.
+
 ### Identify the cloud by its data and check it in context
 
 Read the library selector after the menu closes, then compare the resulting collection and child types with the hovered thumbnail. A group named VDB can contain both imported grids and ordinary boxes with procedural volume materials. A box outline in Wire display is a placement aid. Check the actual shader and render visibility before diagnosing a missing cloud. An artist's custom shortcut for the display mode may be absent on another machine.

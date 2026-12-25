@@ -294,6 +294,14 @@ Compare the lip and floor of the impression in profile and from above. A curved 
 
 A wetmap displayed through Base Color visualizes moisture in grayscale. It does not establish a change in roughness or the loss of pigment. Compare a fresh contact at fixed brush Alpha to an older point along the same path. Brush Wetness changes the starting signal. Canvas Dry Time and Slow affect how that signal evolves. Record repeated contact and loop boundaries. A loop shorter than the drying interval cannot demonstrate complete drying.
 
+### The weight moves but the effect stays uniform
+
+Trace the mask in two steps. On a Vertex canvas with surface type Weight, verify that the named output actually exists under Vertex Groups. Select that group in Weight Paint and follow the brush across the mesh. The colors display influence. They say nothing about the brush material. Next, check the modifier order and the exact group each later operation reads. Adding another modifier does not automatically bind that group.
+
+- **Solidify.** Check group, inversion, Factor and Offset. With zero thickness contribution outside the group and Offset at −1, the front can still look flat. Look below the sheet and across the edge. Cavity shading can clarify the relief without changing the thickness.
+- **Wireframe.** Track Replace Original separately from the group. To understand why the unpainted sheet vanished, inspect whether the original faces remain beneath the lattice. Read the thickness on this modifier, even when a preview used the same group.
+- **Particle hair.** Compare the group's Density and Length assignments independently. When both use the same field, a visible stripe of hair alone cannot distinguish fewer roots from shorter strands. Inspect roots and tips at matching frames. Check for a loop reset before inferring removal or regrowth. This check concerns particle hair, not a separate Curves groom.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

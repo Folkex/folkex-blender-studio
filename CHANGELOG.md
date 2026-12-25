@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Weight canvas diagnostic for group assignment, underside thickness, retained faces and hair coverage.
+
 - Added a Dynamic Paint diagnostic for missing color, coarse strokes and the difference between initial wetness and drying.
 
 - Added Dynamic Paint checks for displacement persistence, manual strokes, sampled edges and mesh integrity.

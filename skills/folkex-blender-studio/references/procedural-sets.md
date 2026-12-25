@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Separate repeat length from strand spacing in a braid
+
+Start with one open edge chain spanning a full period along X. Move its quarter points to opposite sides in plan. Subdivide the spans and give the passing sections different heights. Both ends must meet the next period at the same transverse position and height. Inspect the incoming and outgoing directions across the seam.
+
+Use one Array to extend that single line. Merge only coincident neighboring ends with a tolerance smaller than the nearest unrelated gap. Use a second Array without merging to create three staggered strands. Its relative offset depends on the evaluated width of the first array. For a strip exactly two periods wide, one third of a period is about one sixth of that width. If the repeat count changes, recalculate the fraction or use an explicit distance.
+
+Compare the repeating diamonds from above, then orbit to check which strand actually passes over at each crossing. Keep the wire source. Convert a copy to curves, add a small round bevel and trim the staggered ends. Check for branches at seams, fused strands and disappearing inner gaps at the final thickness.
+
 ## Route a crossing before thickening the strand
 
 Trace the open centerline in the view that defines the silhouette. Mark which run goes over at each crossing. Orbit almost along the drawing plane and pull the local controls apart in depth. Rotating the whole object leaves coincident runs coincident. Check the gap against the sum of the two local radii, then judge contact and the remaining holes from the delivery camera.

@@ -1051,6 +1051,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Inspect each side wall where it meets the shifted group. Look for physical gaps in plan view and for missed light receivers through the camera. Either can read as a broken edge.
 - Track camera fills separately from fixed architecture lights. A clear diagnostic view can reveal their reach. Judge the final balance through the intended atmosphere.
 
+## Isolating material brightness under fog
+
+- Judge the landmark with its intended fog before tuning the subject. Check that a subject fill is not making a bright patch in the medium around it.
+- If a surface still looks bright after lowering its fill, inspect the color curve and other incident lights. Keep exposure fixed while comparing them. Verify the settled power field when a spoken number differs.
+- Count the material users before changing a channel. Inspect other affected objects in the full camera frame, especially if a local correction cools every rock.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

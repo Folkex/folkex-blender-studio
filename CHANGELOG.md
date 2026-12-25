@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for isolating material brightness under fog.
+
 - Added checks for continuity after moving a distant landmark.
 
 - Added checks for balancing a local fill against the whole shot.

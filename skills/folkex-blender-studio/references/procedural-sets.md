@@ -828,6 +828,15 @@ Identify the driven property on one mesh before moving the group. A Simple Defor
 - Compare the four quarter-cycle poses and the returns to the same phase. Check the root, the narrowest apparent leaf width and overlaps at the reversal. Inspect the actual driver expression and its targets. A purple field alone gives no period or amplitude.
 - At 30 fps a 200-frame cycle takes about 6.67 seconds. A 300-frame export contains one and a half cycles. For a looping shot choose a period that divides the delivered frame count and compare the virtual next pose to the first one. Check other animated channels independently. A one-way camera move can still break the loop.
 
+## Find an instance that lands far from the cursor
+
+Trace the source collection, parent empty, mesh children and collection instance as separate items in the Outliner. An instance and its source can share a name. Inspect the icon and the referenced collection. Check which items were selected during the last snap before adjusting the origin.
+
+- Frame all source members, then each leaf individually. If one card lies far away, check its parent and world position. A single missed child can stretch the bounds and make a center-based operation misleading. Verify all pieces against the intact source first.
+- Compare the world position of the insertion point with the source root and the collection's instance offset. On an unrotated unit-scale instance, the visible root lands at the insertion point plus the source root position minus that offset. Scaling or turning the instance transforms that residual displacement as well.
+- Keep placements outside the collection they reference. Duplicating an instance object with Shift D can preserve the reference. Confirm it on each copy. Inspect the source, two copies and a neighboring prop while toggling their enclosing collection in a working copy. A misplaced pillar in the outer group can vanish along with the plants.
+- Judge burial separately for each scaled placement. From a low view inspect the leaf base through a full sway. A placement that clears a crest can float over the next trough.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

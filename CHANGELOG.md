@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for displaced collection instances and stray plant parts.
+
 - Added seaweed twist driver checks for amplitude, cycle length and looping.
 
 - Added a placement check for grouped seaweed, visible fronds and per-object deformation.

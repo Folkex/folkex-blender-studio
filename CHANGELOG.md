@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a terrain seam test that distinguishes an exposed support from sparse vegetation.
+
 - Added a two-distance projection test for independent cloud shadows, pattern travel and shape change.
 
 - Added a diagnostic for procedural fog that stays bright after its density is reduced.

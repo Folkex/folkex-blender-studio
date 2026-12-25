@@ -1000,6 +1000,13 @@ A mix that fails near the lens can still describe the far slope. Evaluate the co
 - Once the footprint is correct, compare a few larger crowns with a denser stand of smaller ones. Record density per area and uniform scale independently for each emitter. Use space visible between crowns, snow patches and the transition into the next planting as criteria. A compact foreground and a distant ridge can need different spacing even with the same tree source.
 - For lighting, keep a neutral shape in the frame as a shadow reference. Save the full vegetation state and restore it at the same camera after a lighter viewport pass. Check the collection eye, individual system switches and render flags separately before judging a missing forest.
 
+### Identify which surface owns a bare strip
+
+1. Keep a camera crop on the strip and a second view across the slope. At the same frame inspect the lit result, a solid view with planting visible and the bare supports. Record the emitter name and mesh name separately. A painted rear hill can project behind a bare foreground lip.
+2. On the inspection copy change only one density by a large factor and restore it. If the trees change while the strip stays fixed, trace the camera sightline to its first surface. Check the local weight, any parent mask and the overlap of neighboring meshes there. The density test alone cannot identify which of those caused the gap.
+3. If the lip projects through in the bare view, compare a small local height correction with moving the entire hill. Preserve the other end of the ridge. Recheck seams, exposed mesh borders, the forest line and shadows with vegetation restored at both camera extremes and the widest reveal.
+4. A hill that hides a defect from one view can expose it again through parallax. For a moving camera, scrub through the crossing with the render border cleared. Keep the earlier mask available if removing the patch leaves a larger gap elsewhere.
+
 ## Diagnose a relief change after normalizing scale
 
 A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.

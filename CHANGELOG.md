@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic for procedural fog that stays bright after its density is reduced.
+
 - Added a terrain coverage check for forest seams, scale and patch continuity before lighting.
 
 - Added a check for nested woodland masks and a controlled test for black gaps between distant crowns.

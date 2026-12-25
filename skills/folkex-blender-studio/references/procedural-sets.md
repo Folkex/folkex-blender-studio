@@ -668,6 +668,15 @@ Keep a separate inspection scene with the verified grids, their transforms and t
 - In Cycles record the total path bounce limit and the volume-specific allowance. A high volume allowance alone does not establish the number of scattering events along a ray. Where biased volume integration is available, record its enabled state, step rates and maximum steps separately. A step within a grid and a light bounce are different operations.
 - For a performance comparison, hold the World, light direction, camera, sample count and output size fixed. Vary one integration setting, inspect both the rim and the thickest overlap and compare elapsed times. A moving preview with a different cloud selected cannot establish a speedup or an acceptable final step cap.
 
+### Trace persistent light in layered fog
+
+A mesh enclosing a volume may add light through an Emission shader even when another bank has almost no density. Trace each material from **Material Output → Volume**. Note any imported lights, the mesh bounds and which data are shared. Keep all original members in the source collection.
+
+1. On an inspection copy at a fixed frame, compare the plain landscape, the base haze alone, the animated bank alone and both together. Keep all light visibility states identical. Choose a dark facing slope, a pale ridge and a gap of clear sky as references.
+2. Follow **Density** and **Emission Strength** separately back through every Add input. Expand collapsed math nodes and read small factors in the editable field. A rounded zero can conceal a contribution. A multiplier on one branch leaves its sibling active.
+3. Set just the final emission contribution of the suspect volume to zero for one comparison. Restore it before testing density alone. If the dark face reappears while the ridge remains veiled, light added along the sightline was part of the loss of contrast. If a bright patch survives, inspect the second material and collection lights.
+4. Use the upstream mask ramp to shape gaps only after locating all of its consumers. Moving a shared stop can alter both brightness and coverage. Check the mask at the widest and narrowest openings during playback before choosing a level for the static haze.
+
 ### A bank darkens when copied into a larger scene
 
 1. Measure the useful path from the camera in plan and from the side. Mark near, middle and far ranges with annotations, then inspect them from the active camera. Distance marks guide placement. They do not set the camera far plane. Allow for the full thickness of each bank and motion past it.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Piston diagnostic for travel versus roll, external fin contact, and full turns hidden by equivalent Euler endpoint poses.
+
 - Added a Slider diagnostic for external impacts, signed relative travel, peak excursion and visual end markers.
 
 - Added hinge checks for the local axle, its displacement, the release pose and visible reversals before an angular stop.

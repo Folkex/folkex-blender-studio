@@ -138,6 +138,16 @@ Identify the constrained carriage, its reference body and the source of motion. 
 3. Find the farthest excursion before any reversal and compare it with the final resting position. Measure the same point on the carriage in both cases. The peak and rest positions may differ.
 4. Establish whether the rails and end block have rigid bodies. A stop already visible before they were added cannot be attributed to those pieces. An overhead view shows the path, while a second view can reveal a gap hidden by the apparent contact.
 
+### Piston that slides but barely turns
+
+Measure travel along local X and roll about local X separately. Use an end cap against the lip of the guide to read displacement. Use an existing fin, seam or marking viewed end-on to read roll. Compare each against the guide at the same frame, especially when the guide itself tilts. A moving camera can hide one motion and exaggerate the other.
+
+- **X Axis** bounds translation in distance units. **X Angle** bounds rotation in degrees. Record both checkboxes, both signed intervals and which object comes first. A permitted angle does not drive rotation.
+- Watch the contact immediately before the first twist. A plate acting on an offset fin can turn the barrel. If the joint disables collisions within the pair, check whether the plate is a third body and whether the active proxy actually includes the fin. Check for clipping on the return stroke before accepting the motion.
+- For an unexpectedly large flip, examine the animated support before diagnosing the joint. Two poses at 270° and −90° coincide on one Euler channel, but interpolating between the numbers can produce a full turn. Inspect intermediate frames and the keyed values. A cut to neutral transforms, new collision settings and a working joint leaves several possible explanations. Preserve the original keyed rig.
+
+A change in silhouette can make an existing turn easier to see. It can also change the collider. Compare the geometry, collision source and shape across takes before treating a fin as a purely visual marker.
+
 ## Deformation and contact
 
 **Soft bodies.** Distinguish translation of the center from deformation at the contact patch. Locate the goal weights, edge network, collision objects and self-collision options. A count of collision modifiers includes surfaces that may also deform. Avoid inferring the number of obstacles by subtracting modifier counts.

@@ -1003,6 +1003,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Before linking materials, check whether either surface has a unique finish. Preserve its base slots and align the strand slot deliberately. Recheck both surfaces and strands afterwards.
 - If a bright coat hides the supporting relief, shorten a test patch before increasing parent count. Check how many emitters use the settings before editing a shared value.
 
+## Reading a small moving rig inside a crowded set
+
+- Reduce working cost by hiding expensive particle modifiers in the viewport only. Confirm the monitor and camera states per object and record the intended final visibility.
+- Inspect a small armature in Stick display with In Front enabled. Turn the overlay off for a second pass to catch feet disappearing beneath the floor.
+- Scrub before editing. Identify which motion is already in the pose and which moves the whole rig. Preserve the existing action and check the body trajectory separately.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

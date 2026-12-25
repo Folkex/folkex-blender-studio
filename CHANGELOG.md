@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added static drape checks for corner reach, contact resolution, stored collision distances and separate support surfaces.
+
 - Added checks for trailing plant clearances, creased leaf profiles, legacy instance orientation and shared particle settings across stems.
 
 - Added a root pivot and bend order check for a fan of leaves in a recessed planter.

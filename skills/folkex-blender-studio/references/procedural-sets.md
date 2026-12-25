@@ -1,5 +1,18 @@
 # Read a procedural environment
 
+## Recover a blown-out key before tuning the floor
+
+When a normally exposed set goes white immediately after changing a light's type, inspect **the number and the unit together**. A Point set to 1000 W can become a Sun with Strength 1000 in the conversion. The same number now represents irradiance in W/m². There is no general conversion by simply moving the Sun farther away.
+
+1. Hold exposure and the view transform steady. Check for shared light data before changing a duplicate. Restore a readable Sun strength and aim it by rotation. Use a shadow from a tall prop to check direction and the edge of a low prop to check contact.
+2. Give the shadowed face a broad Area and separate the rear outline with a Point if needed. Inspect the fill width, distance and power independently. Switching a duplicate to Area can leave a very small rectangle. Check both dimensions. A large radius Point can soften the back light yet wash out the side.
+3. Recheck with the **actual ground** extending beyond the camera and the shadow. A bright floor can lift the undersides through indirect light. Compare a pale foot, a darker inset and the shelf recess before retinting any of those materials. If several lifted together, revisit the fill and bounce first.
+4. At fixed key strength compare a narrow and a wide Sun angle on the same tall prop. Read the edge far from its foot after noise settles. Restore a useful angle before the last power pass. Save the latest values per light and the render status. A visible image with a running sample counter is a preview of the result.
+
+## Seat tilted objects inside a flared basket
+
+Work from the inner section at the object's lowest end. The mouth may be much wider than the basket at that depth. For three copies with equal scale and origin height, different tilts still put the low tips at different heights. Look along each tilt and across it. Check the end against the base, the middle against the inside coil and the high tip against its neighbor. Correct the height individually before varying the spacing in plan. Keep a sliver of the rim visible in the shot. Use the same check on both lower supports of a triangular stack, where a single top view can hide the third piece entirely.
+
 ## Keep a local finish on a fixture and a separate finish on its inset
 
 Test the change on three surfaces in the same view. Use a light shelf as the control, a sign rail that needs darker timber and the recessed writing face.

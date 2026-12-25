@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a light-type conversion diagnosis, a ground bounce check and a section check for tilted stock.
+
 - Added checks for a local timber variation, a face-assigned inset and decorated stock on raised trays.
 
 - Added seat-relative brace checks after changing stool height and a parenting check for steps copied from a sill.

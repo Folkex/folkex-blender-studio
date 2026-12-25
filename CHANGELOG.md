@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for road exclusion, weighted roof strips, interior spill and a displaced entrance seam.
+
 - Added a source-level check for multi-material leaves, a rotating texture controller, root weights and copied bend channels.
 
 - Added checks for raised entrances, painted trail branches and camera keys outside the output range.

@@ -1029,6 +1029,14 @@ If the coordinate object rotates with a frame driver, read the expression again 
 
 For a lower-stem group, check which end actually receives each bend after inversion. Compare root positions against the ground from front and side at opposite sway extremes. A narrow transition band can create a hinge. Inspect the two bend angles separately on the same frames. One animated angle, one fixed angle and a shifted Noise curve still provide only one varying direction. Confirm each data path before describing independent lateral sway.
 
+## Check a second scatter surface at a trail branch
+
+Compare the painted material image, the terrain weights and the building weights individually from above. Record the exact vertex group name on each mesh, including spelling. Check whether the selected density input inverts the painted weights. A red track may mark an exclusion while a red roof is intended to grow grass. Confirm the junction and the lowest tread after both systems are visible.
+
+A brush that draws long bands on a pitched roof may be hitting only the ends of long plank faces. Inspect the edges and vertices under a short stroke. Orbit beneath the eaves and look through the door. Check rafters, vertical boards and the interior floor for accidental influence. Distinguish intentional courtyard patches from overspray before altering a shared group. On a working copy, use face selection masking to protect adjacent boards when refining the roof.
+
+Return to a low rendered view before adding dense growth. A shadow under a raised patch can appear only after terrain displacement is evaluated. Compare the perimeter with the foot of the stairs and inspect from the side to locate a gap. Covering the edge with grass leaves the underlying contact unresolved.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

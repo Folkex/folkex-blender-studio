@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a bent tube sleeve, open tip and front controls fitted after initial assembly.
+
 - Separated the appliance mirror plane from the split outlet center and added a scale check for small hollow fittings.
 
 - Added a fitted grate workflow that preserves the curved front, rear bar and shared rib boundaries.

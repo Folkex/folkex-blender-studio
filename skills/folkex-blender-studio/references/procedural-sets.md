@@ -28,6 +28,14 @@ Start from a copy of the ledge face. If the appliance is still a block, divide i
 - For a two-way outlet on this one fitting, flatten the small side extension across its direction of travel, then advance and turn successive sections. Inset the tip and remove the inner face for a visible lip. Remove the unused half of the fitting and mirror around **its own center** before subdivision. Inspect the seam from underneath. Clipping constrains movement at the plane. Verify that the center vertices meet and the tip openings survive.
 - If the second tip appears under the other housing, check the mirror reference. If the two tips meet but the throat has a dark crease, check for an internal face or an unmerged row. Confirm clearance to the tray in elevation. A convincing exterior gives no guarantee of a connected internal channel.
 
+## Keep a sleeve on a bent tube and controls on the housing
+
+Shape a short 3D Path in side view. Check the bend in a second view for clearance to the handle and the tray. Preview U controls the steps along the path. Round bevel resolution controls the cross section. Inspect the converted loop spacing before committing to a dense path. Keep the editable curve. For an open nozzle, leave the caps off on the working copy.
+
+After conversion to mesh, apply scale and recenter the origin. Select contiguous rings of faces around the bend and extrude along normals with Offset Even for the sleeve. Check the inside of the tightest bend for folded faces. Add support loops near the shoulders and widen a ring near the outlet separately. Inspect Solidify before subdivision from the open end. If wall thickness approaches the local radius, check for a blocked or self-intersecting bore.
+
+For a row of controls, start from a filled disk facing out from the housing. Extrude and support both caps before subdivision. Derive a smaller button from the front and alternate shallow depth steps and insets for a border and center. Check the side profile against the housing, then the separation between rings at camera size. A control added after the housing was parented can stay behind on a move. Compare the root's child count before and after adding the row and verify the whole assembly moves together.
+
 ## Put relief on one side of a counter and storage on the other
 
 Start with a block seated on the finished floor. Bevel a horizontal loop with a single segment to define the middle band. Select the narrow side bands against the top and bottom and extrude along normals. Inspect the short end for a consistent overhang and check Offset Even at the corners. Divide the main face into bays with centered vertical cuts.

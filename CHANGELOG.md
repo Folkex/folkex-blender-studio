@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a per-emitter material check for shared particle hair.
+
 - Added a macro check for fine growth on curved marine surfaces.
 
 - Added diagnostics for upright shell instances and overlapping emitters.

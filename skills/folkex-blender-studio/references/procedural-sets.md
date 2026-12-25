@@ -997,6 +997,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - At grazing angles, reduce length until the ridges still read. Adjust root diameter and the overall diameter multiplier independently. Read small multipliers in edit mode when a rounded field shows zero.
 - Confirm the committed gravity weight independently of the spoken target. Check actual motion before attributing any bend to this setting.
 
+## Verify which shader each emitter actually uses
+
+- Compare two emitters with the same particle settings. Record the resolved path material on each object and compare the ordered material slots. A common settings name can still produce different strand colours.
+- Before linking materials, check whether either surface has a unique finish. Preserve its base slots and align the strand slot deliberately. Recheck both surfaces and strands afterwards.
+- If a bright coat hides the supporting relief, shorten a test patch before increasing parent count. Check how many emitters use the settings before editing a shared value.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

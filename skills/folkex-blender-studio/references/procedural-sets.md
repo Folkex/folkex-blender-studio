@@ -1009,6 +1009,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Inspect a small armature in Stick display with In Front enabled. Turn the overlay off for a second pass to catch feet disappearing beneath the floor.
 - Scrub before editing. Identify which motion is already in the pose and which moves the whole rig. Preserve the existing action and check the body trajectory separately.
 
+## Foot contact between travel keys
+
+- Record how far the body travels during one existing leg cycle. Compare this to the distance a planted foot appears to cover against a fixed landmark.
+- Set the route endpoints and inspect each change of slope between them. Adjust body height and tilt at contact frames. Scrub on either side to catch a new slide or a lifted opposite foot.
+- Check the exit behind an obstacle from above and through the camera. Confirm that disappearing legs pass behind the obstacle without cutting through it.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

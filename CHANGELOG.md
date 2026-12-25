@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for foot contact between travel keys.
+
 - Added checks for reading a small moving rig inside a crowded set.
 
 - Added a per-emitter material check for shared particle hair.

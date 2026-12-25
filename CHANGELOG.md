@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for repeated spring pairs, shared materials, load footprint and camera coverage across a rolling impact.
+
 - Added a motor diagnostic that traces the hinge and drive axes, channel switches, endpoint order and load response.
 
 - Added a Generic Spring check for off-center loading, interrupted rebounds and the difference between first return and settling.

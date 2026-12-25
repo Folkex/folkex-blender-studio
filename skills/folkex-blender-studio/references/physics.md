@@ -176,6 +176,15 @@ Trace two jobs in the recorded setup. A Hinge defines the axle and allows rotati
 - **Wrong direction.** Record the positive direction of the drive axis and the order of the bodies on the Motor itself. The hinge can list the same bodies in the opposite order. Follow a distinctive point through several adjacent frames from a known end of the axle.
 - **Slow under load.** Target Velocity requests relative motion. Max Impulse caps how much the drive can apply. Compare the same landmark over equal frame intervals before and during contact, keeping playback timing fixed. A symmetrical outline or an unloaded preview cannot establish the sustained speed under load.
 
+### A spring floor that moves like a single slab
+
+Read a low angle across the gap between the two layers. Track a loaded corner, its own support and a distant unloaded pair. If rigid tops tilt and return at different times while their shapes hold, a traveling depression can come from independent joints. Check the spacing of the seams and the clearance between layers at maximum tilt.
+
+- **Repetition.** Identify which objects were selected during duplication. A complete cell includes the driven plate, the support and any separate constraint owner. Inspect First and Second on a remote cell. A repeated reference to the original support needs investigation even when the spacing looks correct. Count surviving rows after any discarded trial copy.
+- **Contact footprint.** Compare a drop over one pair with a crossing from a ramp. Note the ball diameter relative to tile pitch, launch height, mass, slope and entry direction. A broad ball can load several tiles together. Follow first compression, release and return in consecutive rows before attributing the apparent stiffness to a setting.
+- **Appearance.** A shared material can have twice as many users as there are cells when both plates use it. Cross-check against the layer count and inspect the active donor. Shared shading establishes no physical connection. A background plane can become a collider later in the sequence.
+- **Shot.** Trace launch, center contact and exit against the actual camera border. Inspect the named focus object when the sharp strip shifts during compression. A moving focus target can change blur even with a fixed orthographic camera.
+
 ## Deformation and contact
 
 **Soft bodies.** Distinguish translation of the center from deformation at the contact patch. Locate the goal weights, edge network, collision objects and self-collision options. A count of collision modifiers includes surfaces that may also deform. Avoid inferring the number of obstacles by subtracting modifier counts.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added particle volume, field isolation, timing and first-frame population checks for underwater shots.
+
 - Added a bubble shader diagnostic for the center, reflective rim and angle-dependent mix.
 
 - Added an animated bubble check separating the displacement controller from particle travel.

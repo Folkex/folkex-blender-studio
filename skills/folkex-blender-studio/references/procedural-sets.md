@@ -888,6 +888,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Judge the center over a recognizable shape and the edge against both a bright and a dark region. A disconnected Glossy node beside the graph contributes nothing. Confirm the active path all the way to Material Output, then inspect the moving bubble against the intended environment.
 - Hold the material constant and check displacement at zero and at the working strength. If a round bubble becomes a faceted pebble during playback, reduce the large shape changes before adjusting glass roughness. Check again at particle scale.
 
+## Populate an underwater camera path with bubbles
+
+- Fit a closed emitter around the visible corridor. Inspect the box from above and at floor level. Set its viewport display to Wire for placement. Check Show Emitter separately in render settings. A box can disappear from a solid viewport and still obstruct the shot.
+- Select volume emission and instance the verified bubble object. Start with a count low enough to follow individual paths. Temporarily increase the displayed particle size to diagnose movement, then check the actual size and density through the lens. Check the source object's scale when a render scale change seems excessive.
+- Restrict the system's effector collection to the intended fields and check that the wind actually belongs to it. Inspect the gravity weight on this system and establish a simple upward motion before adding turbulence. Verify other particle systems separately because filtering this system does not restrict their own field lists.
+- Set the first birth earlier than the first visible frame. With first birth at -50, a lifetime of 350 takes that cohort to the boundary at frame 300. An emission end at 350 still allows later births. Record count, last birth and lifetime in separate fields. Replay from the start of the simulation and check the first visible frame and the last shot frame for gaps.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for accidental collection membership, reversed volume conversion, offset source chips and heavy scatter evaluation.
+
 - Document rotation-only variation, independent camera and viewport checks and seam corrections for linked road sections.
 
 - Add a version-specific fracture seed diagnostic and separate ridge shaping, route protection and per-piece gap control.

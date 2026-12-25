@@ -1,5 +1,13 @@
 # Character and coat studies
 
+## Test softness, proportion and detail separately
+
+Use the same camera, projected height, pose, broad light and neutral material for each comparison. First vary the radius at one hard transition, such as the outer cheek. Check the outline and the band of light that turns across it. Smoother shading can soften a highlight while the silhouette stays angular. Keep a clear change of direction where the lid meets the eye or a paw touches the ground.
+
+Then compare ratios inside the silhouette. A toy whisk can keep a recognizable wire cage with a shorter grip and thicker loops. Uniform scaling cannot make that change. For a companion, try a fuller ear tip while keeping the ear root and its range of motion fixed. Check whether the ear can still fold, whether the near ear hides the far one and whether a listener can tell an alert pose from a relaxed one at phone size.
+
+Finally compare the same pose with fine markings and without them. Preserve the marks that separate the family from its neighbors. Record which feature the viewer noticed first and where recognition failed. A preference for softer shapes is a design hypothesis until viewers can still identify the creature and read its expression.
+
 ## Form before groom
 
 Review the bare silhouette from the front, side and three-quarter view. Compare the brow, nasal bridge, cheek mass, muzzle and neck under broad light. Check that the lid contour follows the eyeball and that the mouth corners can close. Move the key light to distinguish a reflection from a painted catchlight. Preserve species traits instead of reusing a single set of proportions.

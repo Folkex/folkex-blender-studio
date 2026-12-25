@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added separate checks for rounded contours, internal proportions and surface detail while preserving family traits and expression.
+
 - Added a one-screen reference layout and a check for variants that distort measurements.
 
 - Distinguished movement inherited from a parent from the selection needed to copy a whole assembly.

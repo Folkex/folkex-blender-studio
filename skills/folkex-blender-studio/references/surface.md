@@ -1,5 +1,11 @@
 # Surface, paint and asset continuity
 
+## Keep an indicator ring distinct from its control
+
+For a small round button, separate the base surface, center and narrow annulus in the cage. Select a continuous row of faces around the center and inspect the selection from the side. Assign emission through a second material slot. Reselect by slot to verify that the center cap and outer wall still use their original surface. If other buttons change too, check linked mesh data and repeated geometry before editing another slot.
+
+Judge the ring once in isolation to catch a broken band and again in the lit scene at the target display size. A visible white ring, a halo around it and light falling on nearby trim are three separate results. Check each required effect in the destination renderer. If only part of the band vanishes when viewed from afar, inspect its projected width and the angle before raising emission strength.
+
 ## Judge a palette and a transparent divider in the same shot
 
 Keep a pale surface, a dark surface and a small patterned object visible together. Record the view transform, Look, exposure, camera, engine and which lights and world the preview uses. Compare a shared ramp with a single-user variation under the same conditions. If the entire palette changes between workspaces, check lighting and display settings before editing the stops. Change area light size and power independently so a softer shadow is distinguishable from reduced illumination.

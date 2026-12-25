@@ -81,6 +81,14 @@ Look down on the shared post and then along each pane. Each sheet should land on
 4. Preserve the live setup. For a static prop, apply Cloth on a separate copy at the chosen frame. Check the contact from below after adding Solidify with even thickness and a filled rim, then Subdivision. If a corner clips only after finishing, check the shell offset and smoothing before changing the simulation.
 5. Solve a counter runner separately. Its straight edge supports a different area of fabric. Copy only the finishing modifiers onto the new frozen drape. Inspect both stacks before using Copy Modifiers and compare evaluated hem width at matching scale.
 
+## Preserve different petal bends when assembling a flower
+
+Start with a narrow root and a broader outer third. Put the origin at the root and evaluate a side bend before giving the petal thickness and smoothing. Make a linked duplicate in place. Rotate it in plan around the flower center and check the root gap from underneath. Shared mesh edits change both outlines. Individual Bend modifiers can still give the two tips different heights.
+
+- If the petals flatten or assume one arc after joining, compare the incoming stacks against the active object. Join keeps the active stack. Preserve a linked master and work on copies. Make the data independent where applying each distinct bend requires it. Retain a common shell and smoothing on the active mesh only if they suit every incoming part. A solid stem may need separate treatment. Check the result edge-on before and after joining.
+- Cover the root gap with a raised center. Taper its underside into the shaft and inspect from below for floating roots. Joining objects does not weld their boundaries. Add intermediate rings along the shaft before tilting the whole flower head with proportional editing. Select the petals and hub together. Watch that the falloff bends the upper shaft while the insertion end stays in place.
+- Put two flowers through the same vase neck in plan and a transparent elevation. Stagger their heights and facing angles. Check that both stems stay inside the opening and that the nearer head leaves the other identifiable. For a second location, duplicate the whole hierarchy and check the base against the new ledge and the upper bloom against any canopy.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

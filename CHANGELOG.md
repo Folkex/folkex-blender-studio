@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for linked petal bends, active modifiers on join and two stems passing through a single vase neck.
+
 - Added static drape checks for corner reach, contact resolution, stored collision distances and separate support surfaces.
 
 - Added checks for trailing plant clearances, creased leaf profiles, legacy instance orientation and shared particle settings across stems.

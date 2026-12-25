@@ -1,5 +1,11 @@
 # Read a procedural environment
 
+## Count the subdivision already in the mesh
+
+When a smoothed dome has more geometry than its visible modifier suggests, compare the saved cage with the current base mesh. A level-two Catmull-Clark pass applied to an ordinary quad produces sixteen quads in that patch. A fresh level-two pass on the result shows the same number in its panel but evaluates to 256 quads from the original face, before triangulation. This estimate assumes regular quads, no adaptive subdivision and no intervening edits.
+
+Record the applied steps, live viewport level, render level and smooth shading separately. Compare the contour at the intended screen size and check actual exported counts before accepting another pass. Keep the low-density source for changes to the footprint and crown.
+
 ## Separate repeat length from strand spacing in a braid
 
 Start with one open edge chain spanning a full period along X. Move its quarter points to opposite sides in plan. Subdivide the spans and give the passing sections different heights. Both ends must meet the next period at the same transverse position and height. Inspect the incoming and outgoing directions across the seam.

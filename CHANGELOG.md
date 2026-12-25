@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a face-count check for repeated subdivision when an earlier pass has been applied.
+
 - Separated welded repeats from staggered copies in a three-strand braid and added a phase check after changing repeat count.
 
 - Added a profile check for crossing strands, independent path and bevel sampling, and end support under subdivision.

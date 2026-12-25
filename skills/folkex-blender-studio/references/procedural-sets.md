@@ -805,6 +805,13 @@ When a second carving looks flat, count the image roles in the resulting graph. 
 - Check a broken facade from the opening position, the nearest approach and the raised view. A missing back face can reveal sky during a turn. Record the exposed region and the source condition before deciding whether the asset is suitable for a closer shot.
 - Place ruler endpoints on known landmarks and log the actual span. Distinguish plan distance from camera depth. Compare the silhouette under the intended water volume at the same frames. Clip distance determines geometric reach. The lighting, material and water determine how much contrast survives.
 
+## Interpret a zero count in a repeated skyline
+
+Select one linked tower and read both numbers in the viewport statistics. Then select a foreground stone in the same view. A zero numerator for the tower and a positive numerator for the stone with an unchanged scene total describe a change of selection. They cannot establish the tower's draw cost or how much memory the duplication saved.
+
+- Inspect object names, shared mesh users, parent transforms and per-object modifiers. For a performance claim compare equivalent shots with a single placement and with the repeated set, logging evaluated geometry, peak memory and time. Keep savings unverified until measured.
+- Vary the facing of repeated towers with the camera border visible. Compare the upper contour, the gaps between towers and the base contact at the start, closest approach and delivered end. Read the frame label. With an inclusive end of 300, a check at 299 leaves the last image unverified. Record intentional tower crops separately from accidental clipping.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

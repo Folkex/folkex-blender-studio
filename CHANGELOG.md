@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for misleading viewport counts and tower cropping on the last delivered frame.
+
 - Added a repeated height-map failure case and a checklist for transferring distant ruins.
 
 - Added checks for a stale texture directory, level-specific normals and independent height response.

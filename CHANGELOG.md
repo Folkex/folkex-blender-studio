@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for hooked cloth reveals, pin membership, controller order, trailing edges and obsolete floor contact after reframing.
+
 - Added a cloth clearance diagnostic for fold crossings, support penetration and visible gaps, plus checks on vertex mass and solver quality comparisons.
 
 - Added a cloth drop review that distinguishes support, simulated grid spacing and finishing modifiers, with an example of cumulative cuts.

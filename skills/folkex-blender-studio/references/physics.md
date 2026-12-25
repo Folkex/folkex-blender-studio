@@ -240,6 +240,16 @@ When comparing recorded trials, look for a setting that just clears the protrusi
 
 Keep **Quality Steps** per frame separate from collision **Quality** and from mesh density. Record **Vertex Mass** together with the simulated vertex count. Refining a grid while keeping the same per-vertex mass changes the nominal mass of that sheet. Judge a mass comparison on the same topology with the same starting height, air, stiffness, damping and time settings. A longer hanging fold alone does not measure gravitational acceleration.
 
+### Diagnose an animated cloth reveal
+
+A manual drag can lift the edge even when the simulated cover never leaves the prop. Read the control path in three stages.
+
+1. Check the intended border from two angles. An axial selection through the mesh may include an extra row. Compare actual Hook membership and target with the weighted vertex group selected under Cloth > Shape > Pin Group. Assigning weights and selecting the pin group are separate operations.
+2. Check the first fall while the controller holds still. A straight supported edge with the rest draping freely is evidence of a pin. If the handle then stretches only a flap, read the stack. A Hook below Cloth can distort an already simulated result. A Hook above Cloth supplies moving positions to the pinned edge before simulation. Keep surface refinement downstream. Count live targets separately from modifier names.
+3. Track the free hem past the last protrusion and onto the floor. If a larger sheet still hides the subject, compare the controller's travel and key spacing separately. Extending travel can pull the hem beyond the collider. A floor enlarged later for framing changes the support beneath that trajectory. Require a new cloth solve covering the revised floor and keys before judging the shot.
+
+Look for the cloth cache range and bake control as well as the frames in memory. Frames can remain in memory even when Bake is available again. That count alone cannot confirm that a revision is baked or available on another machine.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

@@ -966,6 +966,16 @@ A mix that fails near the lens can still describe the far slope. Evaluate the co
 - **Check what each layer contributes.** Match the frame, seed and shading. Compare litter with and without the dry stems in an isolated preview. Zoom back to delivery size before deciding which detail survives. Keep these comparisons separate from the original render. A delayed viewport update can make two states look identical. Confirm that evaluation has finished.
 - **Inspect the weight islands from above and from the lens.** Scattered islands can merge in projection. Leave enough overlap for the full travel and check the far edge of the frame. Moving a hill later can expose blue ground even though the group name and weights are unchanged.
 
+## Diagnose a forest that changes when a second canopy is added
+
+**Trace the hierarchy.** A new preset can appear beneath an existing forest. Identify the emitter object, its mesh, the parent group, the nested group and the distribution child by their indentation and controls. The group and its only child can have identical names. Check each ancestor mask even when the new group shows an empty slot. Hide the sibling for inspection without hiding their common parent.
+
+**Prove the coverage.** Mark three small regions in an overhead view with only the first weight, both weights and only the second weight. Compare the nested layer in all three. If only the overlap fills, investigate inherited culling before adding density. Compare the clear valley and a treetop against the ridge through the shot. A bounds preview can locate roots but cannot establish crown clearance. A heavy object warning concerns source complexity, even with few trees.
+
+**Verify the edited field.** A Quick-Math value can sit beside the distribution unchanged until an operation is chosen. Read the actual instances per square metre and displayed seed after evaluation. Hold both constant while testing scale. A new distribution can hide an intersection without solving the height problem.
+
+**Isolate dark holes.** In Cycles, compare a dense area of overlapping leaf cards with an isolated crown in the same crop. Verify the alpha links, textures, scene lighting and real geometry first. If only the dense area breaks into black patches, raise **Light Paths → Max Bounces → Transparent** one step on a copy. Hold Transmission, total bounces, samples, camera and plant positions fixed. Compare the dark gaps, ordinary shaded foliage and elapsed time. Keep the lowest value that resolves the holes at both camera extremes. If isolated leaves stay black, return to their shader and image links.
+
 ## Diagnose a relief change after normalizing scale
 
 A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.

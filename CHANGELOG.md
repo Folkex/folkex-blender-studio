@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added cross-section and overhead checks for underflow, overtopping and blocked channels in liquid title reveals.
+
 - Added a first-impact test for liquid obstacles and separate checks for particle motion, mesh reconstruction and surface finishing.
 
 - Added liquid source and border diagnostics, evaluated bounds, grid scale and cache evidence across playback modes.

@@ -285,6 +285,12 @@ Start at first impact on a ledge. Follow the liquid from the center of the top f
 - **Reconstruction.** If solid view shows a box, check the liquid particles in wireframe and read the Mesh checkbox for the relevant bake. Moving points that spread across the ledge are evidence of a simulation even when no continuous surface is generated. With Mesh enabled, record the upres factor and particle radius before judging gaps or bridges against the point motion.
 - **Finish.** Read the modifier order. Downstream subdivision rounds the reconstructed shape. Angle-based smoothing changes shading. Neither recovers an unrecorded collision. Compare thin curtains and holes across consecutive frames. Record viewport and render switches independently of subdivision levels. A level of one in the viewport and two in the render with both switches active still incurs viewport work.
 
+### Check a liquid reveal at the scale of the lettering
+
+First establish that the advancing sheet crosses the intended title area without the obstacle. For a reveal made by exclusion, check the extruded mesh in section. A gap under a stroke admits underflow. A low top admits overtopping. Compare the highest crest to the top and the lowest vertex to the floor instead of relying on the overhead silhouette. An isolated drop inside a closed letter does not establish which route it took.
+
+Read the collision trial in plan as well. Inspect narrow strokes, enclosed spaces within letters and the smallest spaces **between** letters. Too little separation can let the reconstructed sheet overlap a stroke. Excessive Surface Thickness can turn the whole row into a single dam so liquid only goes around its ends. Judge success by the intended dry strokes **and** the wet channels that separate them. Record obstacle height, contact thickness, base divisions, mesh settings and scene frame for each bake. When a finer grid accompanies reduced thickness, report their combined effect. Do not transfer a thickness value blindly to another title or scale.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

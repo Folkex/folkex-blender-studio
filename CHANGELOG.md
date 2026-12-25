@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added shelf label profile extraction, shell direction and fit checks for repeated rails and freestanding cards.
+
 - Added a placement check for inclined shelves, object axes after applied rotation and changes of support height.
 
 - Added stacked display checks for contact, stray particle sources in selections and alignment of labels with product rows.

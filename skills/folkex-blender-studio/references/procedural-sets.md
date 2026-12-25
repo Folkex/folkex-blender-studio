@@ -104,6 +104,13 @@ Check the shelf profile through the end panel in a transparent elevation. Locate
 - Duplicate along the verified in-plane axis. To vary facing, turn about the perpendicular axis through each intended pivot. A View rotation from the end of the rack changes pitch instead. Recheck the rear corner and nearest lip after each change of footprint. Confirm the recorded operation in Adjust Last Operation.
 - For a separate horizontal counter, return to Global before copying its board across the room. A linked copy can share the slats while receiving its own location. Verify the new height in elevation. The board and the adjacent cutting block may require different product heights even on the same tabletop.
 
+## Fit shelf labels to the actual rail profile
+
+- Inspect the end of the shelf. In a working copy, select just the short run of faces across the top and front of the retaining lip. Verify the back and underside in X-ray. Duplicate the faces in place, separate the selection and check that the original rail is intact. Recenter the new origin before reducing width along the rail. Preserve the cross section over the bend.
+- Apply the label scale before adding thickness. Inspect the inherited stack. Put Solidify above the finishing bevel so the new rim can be rounded. Inspect the normals and choose the offset by checking which side grows into the lip. Compare even thickness through the bend. A bright line flickering on the front calls for a side inspection of the two surfaces before changing materials.
+- Fit one pair in front elevation, matching product centers. A linked pair can be repeated by the shelf pitch where the rail profiles match. Verify from the aisle that the rear return clears the stock on every tier. Linked geometry does not guarantee independent lettering. Check material assignment and image users separately.
+- A folded card that stands on a board has a different support. For a copy moved in plan from a tall counter, compare the base with the new surface in elevation. Check the handle, basket rim and slats in the camera view so the card's association stays clear.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

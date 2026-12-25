@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for checking the compositor preview against the output.
+
 - Added checks for isolating material brightness under fog.
 
 - Added checks for continuity after moving a distant landmark.

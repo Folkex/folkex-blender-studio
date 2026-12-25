@@ -689,6 +689,13 @@ A scatter preset may create one particle system with several species, or several
 - For a perforated shadow screen, record the number of grid cells along each side, the remaining face count and the openings edited by hand. Test the projection on the ground with the medium absent in a diagnostic copy. Check that the light, screen and target keep their intended order through the motion. Use the parent relationship to distinguish moving the assembly from changing the projection within it.
 - Confirm a lamp's unit selector, typed digits and reformatted value before trusting narration. A megawatt readout represents a million watts per unit. Carry the reference scene scale, source radius, cone, falloff and exposure with it. Sample the first and last playback frames as well as the keyed endpoints. A matching position outside the playback range can leave a jump on repeat.
 
+## Diagnose a moving light pattern in fog
+
+1. Trace the lamp type and cone in the data panel. An object called Spot can still be a Point light. A radial pattern in all directions and a footprint inside one cone can come from the same emission graph. Record the active type and units at each comparison.
+2. Follow the coordinate source, mapping and both ends of the ramp connection. Normal into Mapping on a light can vary the projected strength by direction. A ramp driving Emission Strength controls brightness even if it has a color output. A mask on the volume density or on a surface would require a different test.
+3. Inspect the pools on the receiver and the shafts in the air separately. A hard vertical cutoff through several shafts at once suggests checking the finite fog boundary in an overview. After resizing the enclosure, recheck haze from the shot camera. A longer path inside a uniform medium can obscure the far trees at unchanged density.
+4. Hold the lamp and camera fixed while checking keyed W on a 4D Noise Texture. Compare a small receiver patch near the start, middle and end. Larger texture scale can create finer pools. Changing W can reshape them with no lamp motion. Linear interpolation of W guarantees neither uniform light changes nor a seamless loop. Check the last to first transition independently.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

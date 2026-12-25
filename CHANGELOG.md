@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to verify animated lamp patterns and separate fog box coverage from density.
+
 - Added particle tile cost checks, World color link tracing and a masked spotlight diagnostic with power unit checks.
 
 - Added a test for integer species weights, grass patch copies and wind on converted trees.

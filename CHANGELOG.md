@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check inherited house weights, shared particle settings, roof silhouette and the actual Geo-Scatter emitter before comparing plant coverage.
+
 - Add a three-point culling polarity check, local trail repairs and separate controls for placement and size variation.
 
 - Trace plant animation through shared sources and distinguish heavy object display, group culling and child biome density.

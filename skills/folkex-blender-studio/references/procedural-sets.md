@@ -938,6 +938,13 @@ For slow updates, isolate one affected system with viewport controls and retain 
 
 Use a temporary render region for close checks, then clear it and verify the whole camera frame. Under the demonstrated Blender keymap use **Ctrl+B** in the camera viewport to draw and **Ctrl+Alt+B** to clear. Track placement seed separately from random scaling seed and probability. A change in apparent coverage can come from clump size even at fixed density.
 
+## Move vegetation from terrain to architecture
+
+1. Inspect the imported house in Weight Paint **before the first stroke**. A single authored group may already include shingles, an arch and narrow bands around openings. Record its literal name and inspect the reverse slopes in solid view. Missing source weights block a faithful comparison even if the plant library is present.
+2. In an approved trial, give the house a separate copy of any shared particle settings before varying count. Inspect a raking view of the eave, a front view of the ridge and the whole roof in the shot. If lowering count reveals bare patches while long tufts still project past the gable, the clump footprint or orientation warrants inspection. Keep the original setup available.
+3. Confirm the emitter shown inside Geo-Scatter after selecting the house. A prior terrain binding can remain active. Check the group mask on the building and whether the painted weights are an inclusion or an exclusion. Inspect doorways, window openings and roof trim before layering a second biome.
+4. For each child record distribution, collision radius, random scaling and wind independently. Identical names on the ground and roof do not imply the same seed or motion. If the surface scale warning appears, record the transform and any shared mesh, modifiers and animation before considering a correction on a separate copy. Compare the same masked patch before and after. Never infer a corrected transform from a plausible preview.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

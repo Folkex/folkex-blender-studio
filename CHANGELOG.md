@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for trailing plant clearances, creased leaf profiles, legacy instance orientation and shared particle settings across stems.
+
 - Added a root pivot and bend order check for a fan of leaves in a recessed planter.
 
 - Added folded card and two-panel divider fitting checks for a shared ledge.

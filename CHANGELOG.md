@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a particle stream diagnostic for global acceleration, travel range, surface damping and viewport color.
+
 - Added school diagnostics for instance visibility, surviving births at playback start, pursuit and spacing.
 
 - Added a boid diagnostic separating movement permissions, early steering, contact and survival through a detour.

@@ -376,6 +376,16 @@ Trace three links separately. The emitter owns the particle settings, the instan
 - **Slow pursuit.** Compare the target move, speed ceiling, acceleration and turn limits at matching frames. For a volumetric school using flight, inspect Air Personal Space separately from Follow Leader distance. A loose school can still respond promptly to the target.
 - **Crowded turns.** Check Boids under Avoid Collision and record its position relative to Separate, Flock and Follow Leader. Capture fuzziness with the order. Read Banking, Pitch and Height alongside visible orientation. If several values change between loops, describe the combined result and leave individual causes open.
 
+### Read a particle stream around obstacles
+
+Trace the driver before describing a wind effect. A rotated mesh changes the direction of its normals. A redirected **Scene Gravity** changes the acceleration available to every system that uses it. Check the system's field weights. Parallel rows of separate emitter faces can belong to one particle system. Follow both a row aimed at the obstacle and a row that clears its silhouette, then check a second angle.
+
+- If both rows end early, compare age at arrival against Lifetime and inspect Newtonian Drag and Damp. A slower particle has less range within the same lifetime. Verify the actual frame of the last birth before blaming the collider for a gap at the source.
+- If only the impacted row rebounds, inspect **Collision > Particle > Damping**, Friction and Stickiness on the obstacle. A short bounce followed by a slide can look adhesive even with Stickiness at zero. Read the particle controls separately from the cloth thickness settings.
+- When comparing velocity colors, hold the display range, marker size, percentage, view and playback frame constant. Changing Fade Distance can alter the visible gradient. Circle and Cross markers can coexist with a different Render As choice. Require a verified material connection and render before promising the same colors outside the viewport.
+
+These paths can illustrate deflection. They cannot establish pressure, lift or a measured aerodynamic wake.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

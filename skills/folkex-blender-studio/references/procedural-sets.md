@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Measure the interior and exterior of a room separately
+
+A cutaway can start with the floor and two adjacent walls of a single box. Remove the ceiling and the two near faces. Separate the floor if it needs to thicken in a different direction. Record the height of the original plane and of the finished walking surface. A floor that thickens upward can bury a door whose bottom still sits on the original plane.
+
+Check the face normals and object scales before copying Solidify. The sign of Offset is relative to the normals. For an unrotated right-angle wall pair with scale (1.25, 1.40, 1), an outward 0.20 local thickness can extend the outside bounds by 0.25 along X and 0.28 along Y. Even Thickness addresses the angled junction in local space. It cannot remove the different world scale factors. Compare each change in dimension with the relevant wall and inspect the inside corner. Applying scale to an existing setup can change the evaluated thickness.
+
+A duplicate of one wall face makes a useful opening marker on the exact plane. Separate only the duplicate and inspect its inherited stack. For a wall at constant X use Y and Z for width and height, then X for depth. Check the threshold and sill against the finished floor before adding depth. An overlapping slab still leaves the wall intact.
+
 ## Keep a taper seated and a handle continuous
 
 A tapered, folded shape has two curves to control. In top view, angle the end face and offset it in the support plane to bend the footprint. In side view, compare its lowest point with the surface it sits on. Insetting a vertical end or shrinking it about its center can lift the bottom edge. Lower that section only as much as the elevation requires. Extend it, taper again and compare the smoothed tips with the contact plane. One mirrored half can carry the edits while both ends remain alike.

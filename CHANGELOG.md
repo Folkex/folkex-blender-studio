@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for room dimensions, local Solidify thickness, floor height and opening markers on a side wall.
+
 - Added a two-view test for tapered contact, a continuous board handle and a pivot check for arranging joined props.
 
 - Added separate checks for a domed footprint, mirrored lobes and an inset score on a static prop.

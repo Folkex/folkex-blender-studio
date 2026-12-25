@@ -26,6 +26,12 @@ For a tapered open mug, give the body wall thickness before subdivision and supp
 
 For a nested stack without handles, model one inverted tapered shell. Extrude a narrow face band near the wide open end along normals with even offset, then support the rolled lip. Check orientation before choosing the sign of the offset. Put an unmerged Array before Subdivision. Clear lateral factors and tune relative Z on two copies until consecutive lips are distinct. For instance, a pitch of 0.21 of the input height yields a five-cup envelope of 1.84 input heights before smoothing. Duplicate the stack and change only the count to vary the skyline. A sideways row suggests residual X. A solid rib suggests too little pitch, and visible gaps call for a check of taper and pitch in section. An overlapping silhouette alone cannot establish physical clearance.
 
+## Turn a jar body into a shallow matching lid
+
+Check the open cylinder at unit scale with Solidify before Subdivision. If applying scale turns the opening into a dome, reduce the local thickness until the wall and bottom no longer fold through each other. Even Thickness cannot repair an oversized offset. Duplicate the corrected object independently and turn it half a revolution about a horizontal axis through its center. Keep the cap above the opening. In orthographic X-ray select the open end and its support rows through both sides. Translate them toward the closed end to shorten the skirt while keeping the top rounding and both horizontal dimensions. Check that no rows have crossed.
+
+Orbit with smoothing enabled and look for an even seam on both sides. A sloping seam can mean a back row was missed. Equal outside diameters suit a flush display prop. For a removable slip-over lid inspect the evaluated inside diameter against the jar exterior and allow clearance before approving the fit.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

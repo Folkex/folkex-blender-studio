@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an inverted jar lid workflow with seam and clearance checks.
+
 - Added tapered mug handle contact checks and a method for spacing nested cups by the rolled rim.
 
 - Added a rolled bag profile and a conforming label check for curved shelf stock.

@@ -158,6 +158,16 @@ Read the six switches independently. For each local axis, record whether the lin
 
 Use the moving and stationary bodies as landmarks across playback and reset. An unchanged authored transform in the sidebar can accompany visible simulated travel.
 
+### Generic Spring platform that rocks under a load
+
+Read **Limits** and **Springs** separately for each axis. The first panel defines boundaries. The second controls how a displaced body returns. Record the spring formulation separately from the Blender version shown in the window. Compare masses, starting separation and impact locations before transferring stiffness or damping values.
+
+1. Establish the base and the unloaded pad position under gravity. Measure the pad center relative to the base and the tilt of its top edge separately. The lowest corner can move a long way during a small change in center height.
+2. Locate the first contact, the deepest compression and the first clear gap after the final impact. With staggered hits, a fresh contact can interrupt a rebound. Start measuring free recovery after separation.
+3. Compare time to the first return and the decay of successive peaks on the same side. A quick return can coexist with persistent wobble. Check for a travel stop or another contact before attributing a flat peak to damping.
+
+If the pad snaps upward yet tips sharply, check the impact offset and angular spring rows. Increasing linear stiffness leaves angular settings independent. A model of a coil may follow the pad as decoration. Verify the actual constraint owner and both object slots even when a coil is visible.
+
 ## Deformation and contact
 
 **Soft bodies.** Distinguish translation of the center from deformation at the contact patch. Locate the goal weights, edge network, collision objects and self-collision options. A count of collision modifiers includes surfaces that may also deform. Avoid inferring the number of obstacles by subtracting modifier counts.

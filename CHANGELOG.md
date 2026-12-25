@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-layer bump check for shared color and height patterns with independent fine relief.
+
 - Added controls for narrow color bands, directional grain, temporary shader previews and restrained surface relief.
 
 - Added a lighting and workspace check for apparent material changes, including directional light placement.

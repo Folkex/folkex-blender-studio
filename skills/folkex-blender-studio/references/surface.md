@@ -1,5 +1,13 @@
 # Surface, paint and asset continuity
 
+## Keep fine pitting independent of colored ridges
+
+If raised lines should follow a color pattern but pores should cross it, use two height signals. Feed the pore factor to the first Bump Height. Branch the directional factor before its color ramp to the second Bump Height. Connect the first Normal output to the second Normal input, then the second Normal output to the shader. Check the sockets after inserting a duplicate. Feeding a vector to Height or replacing the first normal link loses the intended layering.
+
+Preview each factor in grayscale, restore the lit shader and compare each layer alone by setting the other Strength to zero on a working copy. With the pore layer off, the highlight should still follow the directional pattern. With the ridge layer off, only the finer breaks should remain. A rainbow preview can simply be a normal vector routed to Surface. Restore the BSDF before judging gloss.
+
+Retouching the ramp changes color without reshaping the raw height signal. Editing the shared mapping moves both patterns. If the ridges drift away from the color boundary, inspect the two source sockets before raising Strength. Check the settled Roughness value after the last orbit. A spoken intention to sharpen the highlight can be followed by a trial in the opposite direction.
+
 ## Separate a soft band, directional grain and fine relief
 
 Identify which features repeat across the references. For a warm crown, a thin pale band and a deeper base, first preview a Linear Gradient alone. Check which end is light. Horizontal stripes require values that change with height. On an upright local Z mesh, try Generated coordinates through Point Mapping with Y rotation of 90 degrees. Inspect the underside and a second lobe. Separate meshes may each restart the gradient at their own bounds.

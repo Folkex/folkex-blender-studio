@@ -649,6 +649,14 @@ For a sunlit path, place a separate plane between the sun and the ground. Check 
 
 This controls light on surfaces. Verify any visible cloud or aerial haze as a separate element.
 
+### Separate the near and distant patches
+
+When a second slope needs its own moving light, inspect the spot and blocker as a pair from the side and the shot through the camera. Pause both drivers. On a copy, lower the World temporarily and compare one spot at a time. If the far ridge stays dark, check aim, cone angle and obstacles before increasing power. A larger cone covers more of the ridge. The light radius affects edge softness. Restore the original World before setting final power.
+
+- For a scalar mask, **Noise Fac → Color Ramp Fac** avoids a color conversion. For the Point mapping, animate one **Location** axis with **W** fixed. Track a recognizable hole crossing a fixed rock. Then lock Location and vary W to let the hole change shape. Compare the combined result over the same frame range.
+- Read the two driven fields at two nonzero frames. Confirm the expected changes numerically. If the values change but motion appears frozen, check the active material, visible light and receiver. Judge speed again after editing texture scale. At a fixed mapping rate a finer pattern can cross many more openings per second.
+- A duplicate panel can still use the original material. Check the material user count and any nested groups before adjusting the far slope. Make a local material copy for independent changes, then test one pronounced scale change on a paused frame. The foreground patch should stay put. Restore the intended value and check both panels through the full move.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

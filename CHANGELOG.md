@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-distance projection test for independent cloud shadows, pattern travel and shape change.
+
 - Added a diagnostic for procedural fog that stays bright after its density is reduced.
 
 - Added a terrain coverage check for forest seams, scale and patch continuity before lighting.

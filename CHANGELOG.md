@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add diagnostics for nested emission, separate still and movie inputs, material copies, ambient light, camera retiming and reflected seams.
+
 - Add a reflective field review covering transmission switches, slab depth, preview reflections and repeated collection boundaries.
 
 - Trace ground relief through actual shader sockets, displacement midlevel and effective subdivision pixel sizes.

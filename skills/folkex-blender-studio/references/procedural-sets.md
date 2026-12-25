@@ -692,6 +692,16 @@ Separate the surface mix, the volume shader and the mesh cross-section. A sheet 
 
 For an extended field, list the source collection once, then count its instances separately. Include both ground and water in the footprint. An orange outline can hide a slit. Inspect the seam with overlays hidden from above, then at a low angle following a bright reflection across adjacent tiles. Check for coincident volume walls as well as gaps. Record if the frame displayed in Render Result predates the water or the new lighting. Only a current render can confirm what reaches the camera.
 
+## Inspect nested emissive surfaces in motion
+
+Read the Outliner and the material header together. A small framing reference can sit outside three large concentric objects. Use Local View on one shell, then restore its neighbors. A wire display setting helps placement but a solid outer surface can still hide a correct shader in rendered view. Check material users before making an independently tinted copy. When parenting, confirm the active parent, child count and world positions before rotating the set. A second shape below a reflective sheet may be a reflection.
+
+Follow the opacity and emission links back to their image nodes separately. An RGB image can drive the factor of a grayscale ramp whose Color controls Alpha. A copied graph can retain that still mask while a movie changes only the emitted color. Verify the paths, start frame, frame count, offset, cycling and refresh. Negative Start and negative Offset are different controls. Compare two frames with the camera locked. Changing the blend operation changes color contrast. Motion still needs a time-varying source.
+
+Check each shell against the authored world, then check both together under one exposure. Record Scene World, Scene Lights and the test lamp independently. A zero-strength world can coexist with visible studio reflections in another view. If warm and cool layers lose color together, reduce one contribution before changing the mask. Confirm that holes, highlights and the reflected shape survive the camera move.
+
+For a moving reflection, check the first and last key positions after any range change. Increasing the end frame leaves earlier keys in place. If a straight line cuts across the reflection, inspect both tile axes from above. Mirroring can align edge patterns while leaving a small offset. Move the affected row together and recheck the same reflection without selection outlines at the same frame.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

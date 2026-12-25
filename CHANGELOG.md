@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguished mesh clouds from file-backed grids and added checks for ray-dependent density, display shortcuts and combined occlusion.
+
 - Added checks for accidental loss of card opacity, independent OpenVDB grids, projected shade and Cycles volume step rates.
 
 - Added a moving-shadow diagnostic covering mask sockets, timing, camera visibility and light on the ground.

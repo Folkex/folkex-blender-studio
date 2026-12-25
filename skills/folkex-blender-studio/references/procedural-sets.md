@@ -647,6 +647,14 @@ First identify which element changed. A card has an image, a material and a flat
 
 Keep the source files for the volumes distinct from the asset browser catalog. A direct file import does not establish which library distributed the grid.
 
+### Identify the cloud by its data and check it in context
+
+Read the library selector after the menu closes, then compare the resulting collection and child types with the hovered thumbnail. A group named VDB can contain both imported grids and ordinary boxes with procedural volume materials. A box outline in Wire display is a placement aid. Check the actual shader and render visibility before diagnosing a missing cloud. An artist's custom shortcut for the display mode may be absent on another machine.
+
+Inspect uncertain shading in a single cloud first. A ray flag multiplied into Density sets the value to zero wherever that flag is false. If a cloud loses its internal contrast during that test, restore its original scalar and grid connection and compare before changing the light. A discarded node experiment gives no evidence for a production setting.
+
+For placement, view the boxes from above and from the side. If two clouds should overlap only in projection, separate their depth ranges. Compare the shapes at the intended camera distance. Large smooth lobes that look repetitive close up may work behind a bridge. Restore the near volumes and check a few specific gaps between architecture and water throughout camera travel. A layer that fits in isolation can erase those gaps when the foreground returns.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

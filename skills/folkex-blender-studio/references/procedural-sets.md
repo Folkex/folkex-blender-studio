@@ -855,6 +855,12 @@ On an editable copy, check a low side view for the skyline and a camera view for
 
 Record the scale and stack before baking. If the goal is to keep the relief while refining the surface, keep a live master, apply only Displace on a separate copy and leave the downstream subdivision editable. Check the same crest, trail and foreground at both ends of the camera move before placing vegetation.
 
+## Keep an uphill path visible through its bend
+
+Use one camera view as a stationary witness. Turn off Camera to View when framing is settled. Orbit the ground in a second editor. Rotate the hill to find a slope that leads toward the destination, then inspect it almost edge-on. If a near ridge interrupts the climb, ease the vertical relief before carving a deeper trail. Check again from the shot. The top view alone can hide an occlusion.
+
+Use a named brush such as Clay Strips, checking its direction and strength. The shelf position can change across builds. On a working copy, carve the main bend from above with the inverted stroke. Rotate to a grazing angle and smooth just the high lips where the trail disappears. A continuous black seam in the camera view calls for a bank-height check before changing the path color. Look for a readable entrance, a visible turn and a clear arrival point. Repeat at the nearest camera position before painting scatter masks.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

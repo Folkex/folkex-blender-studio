@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add camera and grazing-angle checks for path occlusion, slope orientation and localized smoothing of sculpted banks.
+
 - Document how to preserve local terrain relief while separating sampling density, object scale and smoothing order.
 
 - Add matching-frame checks for turbulence, cache persistence, visible emitters, foggy fills and serial compositor glow.

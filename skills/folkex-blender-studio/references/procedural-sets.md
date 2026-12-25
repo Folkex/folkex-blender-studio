@@ -32,6 +32,14 @@ Check the open cylinder at unit scale with Solidify before Subdivision. If apply
 
 Orbit with smoothing enabled and look for an even seam on both sides. A sloping seam can mean a back row was missed. Equal outside diameters suit a flush display prop. For a removable slip-over lid inspect the evaluated inside diameter against the jar exterior and allow clearance before approving the fit.
 
+## From stored trays to a served cup
+
+1. Trace the stack before taking one tray out of storage. If an Array creates the pile, duplicate the object independently, remove just the Array from the copy and verify the original count. Keep the bevel that defines the rim. Recheck the underside against the draped cloth in elevation and keep the handle accessible from the aisle.
+2. Build a shallow plate from a filled polygon. Extrude upward, widen the top ring and remove the lid. Put Solidify before Subdivision and check where the underside meets the table. For a saucer, duplicate independently, shrink to fit the cup foot, apply the new scale and tune thickness at that size. A deep bowl in place of a shallow saucer can come from a copied thickness that consumes most of the new profile.
+3. For a static drink, duplicate the cup base and wall faces in place up to a loop below the lip. Exclude the handle. Separate the copy and remove its inherited Solidify while keeping the ceramic shell intact. The cage can describe the **outside** of a thickened cup. Inspect a section through the evaluated wall and base. Fit the copy inside at several heights, accounting for taper and the location of the object origin. Uniform shrink alone cannot guarantee a fit.
+4. Fill the top loop and inset twice to give the edge and center separate controls. Check normals and the smoothed edge. For a stylized uneven surface, move a few interior vertices slightly in Z with a short proportional radius. Keep the edge below the rim and check that the influence has not pulled up the base. An exposed ring of daylight calls for a fit check before changing materials.
+5. Parent the fitted drink to the cup with Keep Transform. When duplicating a serving, explicitly include the drink and any saucer. Inspect both hierarchies and turn the second handle toward the second seat. Check that each cup still contains its own surface. A rigid child works for upright table dressing. A cup that tips during animation needs separate liquid behavior.
+
 ## Check nested trays under a table apron
 
 Borrow the top face of the table, separate it, center its origin and reduce the footprint **between the legs**. Apply scale. Raise and flare the rim, inset and lower the interior while following the outside taper in section. Leave a floor. Revisit any bevel inherited from the table before adding the vertical array. Check two nested rims for intersection and set the unmerged spacing first.

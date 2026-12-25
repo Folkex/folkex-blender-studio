@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a single-tray and saucer workflow, a section check for cup-derived liquid, and checks for duplicating a complete upright serving.
+
 - Added shelf label profile extraction, shell direction and fit checks for repeated rails and freestanding cards.
 
 - Added a placement check for inclined shelves, object axes after applied rotation and changes of support height.

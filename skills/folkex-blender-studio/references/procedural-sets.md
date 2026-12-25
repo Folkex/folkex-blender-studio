@@ -675,6 +675,15 @@ Keep a clean render alongside the glow, lens dispersion, hue and curve adjustmen
 
 Confirm the cache covers the delivery range. At 30 fps, frames 1 through 300 at step 1 make ten seconds. A frame 0 test sits outside that sequence. Write numbered images, check missing frames and isolate stale versions before encoding.
 
+## Audit ground relief from the output sockets back
+
+Distinguish the starting quad, modifier result and surface evaluated for the camera. A statement about avoiding manual cuts can coexist with a later adaptive subdivision modifier. Capture the low-angle silhouette and the contact under a small scale reference. A rounded boundary immediately after adding subdivision points to the smoothing mode. Verify whether the demonstration then switches to Simple.
+
+1. Read the map names in the browser, then follow the actual links after import. A bundled add-on can build the graph even in a lesson advertised as requiring no extra plug-ins. Verify the version and the active shader. Read the coordinate output before assuming that applying object scale changes UV tiling. Object-space displacement can change independently of the UV footprint.
+2. Trace three endpoints independently. A color texture entering a Bump node's Normal input and its vector output entering scalar Roughness can change reflections. It does not establish normal detail at the shader's Normal input. Record unusual routing exactly, including a separate Normal Map branch. For authored work, route roughness data to Roughness and distinguish normal perturbation from material output displacement.
+3. Compare the unmodified height signal with the branch after a Multiply mask. A dark mask pushes the input toward zero. With a positive midlevel this can excavate the ground. To keep a flat area at its original elevation in an original design, attenuate the departure from midlevel. Check the supporting surface beneath feet and the resulting waterline.
+4. Inspect the material displacement mode and available geometry together. Read both effective pixel sizes. With an eightfold viewport multiplier a setting of 1 px yields an 8 px preview target. A smaller trial of 0.85 px yields 6.8 px in that preview. Record any reset. Compare at a fixed camera and distinguish material preview from the rendered view before inferring that a map is missing.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

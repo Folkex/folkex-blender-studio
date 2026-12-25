@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Trace ground relief through actual shader sockets, displacement midlevel and effective subdivision pixel sizes.
+
 - Add a same-frame diagnostic for shared cloud emission, projected shade, atmospheric lighting, grade and delivery range.
 
 - Added a camera review for particle sources, emitter visibility, residual gravity, bake state, depth-of-field trials and overlapping flock controls.

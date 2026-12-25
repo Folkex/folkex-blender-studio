@@ -286,6 +286,14 @@ Separate persistence during playback, repeatability after rewind and a permanent
 
 Compare the lip and floor of the impression in profile and from above. A curved brush can soften the floor while a coarsely sampled canvas still leaves steps at the rim. Check input vertex spacing against the smallest footprint. If the path and depth also changed, leave the contribution of brush shape unresolved.
 
+### Why does a moving brush leave a blank, broken or faint trail?
+
+1. **Blank in Material Preview.** For a Vertex canvas with a Paint surface, trace the intended output from the canvas to the material on that same mesh. Confirm that the Paintmap Layer exists and that a Color Attribute node reads its exact name. Follow Color to Principled Base Color and the shader to the active output. Look for the initial canvas color away from contact. If it appears but the trail is absent, check the brush collection, volume intersection, paint color, alpha and playback range. A white brush object can deposit colored paint. Plain Solid shading may hide the result.
+2. **Broken diagonal.** Compare vertex spacing to the width of the footprint. Inspect the mesh entering Dynamic Paint. A sparse plane can produce a zigzag band even under a smooth cylindrical brush. Compare the same keyed path after a density change on an approved working copy, replaying from the start. Check both the straight sides and the rounded end.
+3. **Faint wet trail.** Inspect the Wetmap Layer independently. Verify the selected name in both the canvas output and the shader. Clearing a field can leave the old attribute available in the picker. A numeric suffix does not identify what the map stores. Preserve any working Paintmap assignment when reviewing an existing scene.
+
+A wetmap displayed through Base Color visualizes moisture in grayscale. It does not establish a change in roughness or the loss of pigment. Compare a fresh contact at fixed brush Alpha to an older point along the same path. Brush Wetness changes the starting signal. Canvas Dry Time and Slow affect how that signal evolves. Record repeated contact and loop boundaries. A loop shorter than the drying interval cannot demonstrate complete drying.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

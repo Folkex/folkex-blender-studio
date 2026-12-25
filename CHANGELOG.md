@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Dynamic Paint diagnostic for missing color, coarse strokes and the difference between initial wetness and drying.
+
 - Added Dynamic Paint checks for displacement persistence, manual strokes, sampled edges and mesh integrity.
 
 - Added a matched-frame method for reading wave boundaries, recovery, coupled settings and lingering disk counts.

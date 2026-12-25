@@ -881,6 +881,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - For a uniform sweep, drive the Empty's Z location using the frame number divided by a positive interval. Doubling that interval halves the coordinate travel over the same frame range at fixed frame rate. At frame 160 a divisor of 30 gives approximately 5.333 scene units without an offset. Record any starting offset before replacing a keyed or driven channel.
 - Compare silhouettes across time with a plain viewport and again at final projected size. Tune the frequency of surface change separately from the strength and the particle speed. Check the controller reference survives when the bubble is instanced.
 
+## Keep a clear bubble center and a readable rim
+
+- In a working shader copy, feed Transparent into the first input of a Mix Shader and Glass into the second. Check the two factor extremes before adding an angle mask. If the edge clears while the center reflects, inspect the input order and mask polarity first.
+- Trace the output socket on Layer Weight. Compare Fresnel and Facing from a fixed view. An additive offset can flatten the center into a hard hole when the factor goes below zero. A positive divisor rescales the mask and retains a gradient. Guard against division by zero. Check that the result reaches the Mix factor.
+- Judge the center over a recognizable shape and the edge against both a bright and a dark region. A disconnected Glossy node beside the graph contributes nothing. Confirm the active path all the way to Material Output, then inspect the moving bubble against the intended environment.
+- Hold the material constant and check displacement at zero and at the working strength. If a round bubble becomes a faceted pebble during playback, reduce the large shape changes before adjusting glass roughness. Check again at particle scale.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

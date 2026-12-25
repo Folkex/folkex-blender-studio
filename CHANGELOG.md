@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a bubble shader diagnostic for the center, reflective rim and angle-dependent mix.
+
 - Added an animated bubble check separating the displacement controller from particle travel.
 
 - Added a layered reef check for prepared branches, hand-built forms and foreground occlusion.

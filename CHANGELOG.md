@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added tapered mug handle contact checks and a method for spacing nested cups by the rolled rim.
+
 - Added a rolled bag profile and a conforming label check for curved shelf stock.
 
 - Added checks for a bent tube sleeve, open tip and front controls fitted after initial assembly.

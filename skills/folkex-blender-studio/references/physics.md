@@ -358,6 +358,16 @@ Read the cache status before calling a test repeatable. Frames in memory and an 
 - **Missing arrivals.** Check **Field Weights > Gravity**, individual birth times, lifetime variation and the playback end. Lower gravity can lengthen the trip. Killing at contact can remove an arrival in the same interval being inspected. Inspect the last approach from a second angle before concluding that all particles expired early. A projected instance touching the rim is inconclusive.
 - **Unexpected changes on another mesh.** Check the user count beside the particle settings data-block. Separate systems can share the same settings while retaining distinct emitter transforms and topology. A shared change from faces to vertices can turn one stream into vertical columns and another into discrete arcs after a bounce. Confirm the settings link before treating either pattern as an independent edit.
 
+### Does a flock steer before impact?
+
+Read locomotion on the emitter first. A rule marked On Land cannot establish that Allow Land is enabled. Record rule order, evaluation method, active conditions and target for each take. A switch from Fuzzy to Average changes the comparison. For Goal, inspect the object slot and Predict. For Follow Leader, inspect Distance and Line, then look for lag across a change of direction. A curving tail alone cannot establish assigned formation positions.
+
+Separate three observations when reviewing a blocked route:
+
+- **Before contact**, check Avoid Collision, its Boids and Deflectors switches and Look Ahead. An entry in the list with unchecked categories is weak evidence for anticipatory turns. Look for a heading change upstream of the surface.
+- **At contact**, check Collision on the obstacle and its particle response. A pileup and rebound can redirect the stream even if steering ahead of the wall is unproven.
+- **Beyond the edge**, compare path clearance, arrival at the actual target and available travel time. If a gap widens, track passage through it separately from arrivals. If even the oldest birth is younger than the minimum lifetime, check occlusion, frame resets and kill settings before attributing a thinning stream to age.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

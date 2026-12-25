@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a boid diagnostic separating movement permissions, early steering, contact and survival through a detour.
+
 - Added checks for missing particle instances, collision control groups, termination on contact and shared emitter settings.
 
 - Added particle checks for subdivided launch grids, residual Newtonian force settings and in-memory cache evidence.

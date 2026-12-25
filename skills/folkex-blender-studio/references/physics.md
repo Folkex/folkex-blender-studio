@@ -107,6 +107,19 @@ The most useful moment is the first impact affecting only one member. Two unconn
 3. Check the scope of **Disable Collisions**. The two connected bodies can ignore each other and still hit the ramp. A collision against an external object says nothing about contact between the two members.
 4. When only one mass changes, locate the new center of mass nearer the heavier member. An impact away from that center can turn the pair. If the upper member ends up below its partner after contact, describe the turn. That observation cannot establish a faster fall under gravity.
 
+### Point joint on a hanging accessory
+
+Follow a marked corner through both ends of a swing. The shared point stays put in world space only if its support does. A Point constraint allows relative rotation about that point. An arc in one camera view alone cannot establish a single allowed axis.
+
+| Marker | What it establishes |
+| --- | --- |
+| 3D cursor | Placement reference for a new Empty. In Edit Mode, **Cursor to Selected** can put the cursor on one selected vertex. Check how many vertices were selected. |
+| Origin dot on a moving body | **Origin to 3D Cursor** in Object Mode can place that dot at a corner. When the body moves, its dot travels with it. The cursor can remain behind. |
+| Axes of the Empty carrying the joint | Its origin defines the joint location at initialization. Check the two body references and the offset to the support in a second view. A corner aligned by eye in one projection can still miss in depth. |
+| Dotted line | A relationship overlay. It does not establish a rendered strap, flexibility, slack or collision along the apparent span. |
+
+If a charm appears to swing from the wrong end, identify the joint host and both attachment offsets at the start frame before suggesting any change to an authored origin. Moving a body origin does not move a separate constraint Empty.
+
 ## Deformation and contact
 
 **Soft bodies.** Distinguish translation of the center from deformation at the contact patch. Locate the goal weights, edge network, collision objects and self-collision options. A count of collision modifiers includes surfaces that may also deform. Avoid inferring the number of obstacles by subtracting modifier counts.

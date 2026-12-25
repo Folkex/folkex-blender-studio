@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Point joint guide for distinguishing cursor, moving origin, joint location and the apparent strap in a hanging accessory.
+
 - Added a first-impact check for Fixed constraints, including collision scope and the limits of inferring spin or free fall from a rotating pair.
 
 - Added a narrow-passage diagnostic for immediate ejection, slow travel, group jams and misleading pile heights.

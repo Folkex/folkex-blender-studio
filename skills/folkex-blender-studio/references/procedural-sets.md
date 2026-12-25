@@ -21,6 +21,13 @@ Start from a copy of the ledge face. If the appliance is still a block, divide i
 2. Cut across the central strip of quads. Ten centered cuts through one span give eleven spans there. Count any extra corner spans separately. Select alternating interior faces and delete **Faces**. Keep the surrounding rails and the vertices they share with the ribs. Look through each hole before adding thickness.
 3. Extrude the remaining connected region once. Check the openings after the bevel, especially the shortest near the curved ends. If a slot appears filled, inspect from below with the grate isolated, then check how far it sinks into the supporting ledge. A solid shelf immediately below can hide a real opening. Visible slots alone give no evidence of a working drain.
 
+## Use different centers for the machine and its split outlet
+
+- For two housings under one head, start with an open low-sided cylinder at the first mounting position. Check scale before setting Solidify thickness. Inspect from below after subdivision. If applying scale turns a small fitting into a disk, revisit the shell width and offset in the new local units. Put Mirror first and reference the appliance body. Check both collars over the grate. Leave any single bracket outside this mirror.
+- To develop one collar differently, keep an editable pair and apply just the leading Mirror on a working copy. Separate a copy of the chosen end loop. Recenter it on the collar. Check whether the copy inherited a wall modifier before building a stepped profile with extruded rings and an inset end.
+- For a two-way outlet on this one fitting, flatten the small side extension across its direction of travel, then advance and turn successive sections. Inset the tip and remove the inner face for a visible lip. Remove the unused half of the fitting and mirror around **its own center** before subdivision. Inspect the seam from underneath. Clipping constrains movement at the plane. Verify that the center vertices meet and the tip openings survive.
+- If the second tip appears under the other housing, check the mirror reference. If the two tips meet but the throat has a dark crease, check for an internal face or an unmerged row. Confirm clearance to the tray in elevation. A convincing exterior gives no guarantee of a connected internal channel.
+
 ## Put relief on one side of a counter and storage on the other
 
 Start with a block seated on the finished floor. Bevel a horizontal loop with a single segment to define the middle band. Select the narrow side bands against the top and bottom and extrude along normals. Inspect the short end for a consistent overhang and check Offset Even at the corners. Divide the main face into bays with centered vertical cuts.

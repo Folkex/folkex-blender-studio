@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated the appliance mirror plane from the split outlet center and added a scale check for small hollow fittings.
+
 - Added a fitted grate workflow that preserves the curved front, rear bar and shared rib boundaries.
 
 - Added a side-view check for the seat pad, rigid board, backrest posts and feet before duplicating a chair.

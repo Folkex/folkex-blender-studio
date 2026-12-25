@@ -847,6 +847,14 @@ If the unwanted stripe is gone but the pattern remains mirror-sharp, check the i
 5. Branch the finished image to Viewer and the actual output after the grade. With serial Glare nodes each pass sees the prior result. Bypass them one at a time to distinguish the white veil from a colored bleed. Inspect a dim and bright frame. Record sizes, strengths and curve channels separately. If you revise a scene light or volume, update the render before judging the compositor.
 6. Confirm the sequence destination, format, frame rate and inclusive range. An open animation menu cannot establish that the sequence was written. Check the files and inspect both endpoints.
 
+## Diagnose a relief change after normalizing scale
+
+A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.
+
+On an editable copy, check a low side view for the skyline and a camera view for the path. If the main hills are too close together, check Clouds Size and the coordinate range first. If the spacing reads well but the crest hides the subject, check Strength and Midlevel. Higher noise depth alone cannot supply missing mesh samples. Compare the grid before displacement with the smoothed result. Subdivision below Displace softens the existing ridges. Moving it above Displace gives the texture more points to move.
+
+Record the scale and stack before baking. If the goal is to keep the relief while refining the surface, keep a live master, apply only Displace on a separate copy and leave the downstream subdivision editable. Check the same crest, trail and foreground at both ends of the camera move before placing vegetation.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

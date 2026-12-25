@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a cloth clearance diagnostic for fold crossings, support penetration and visible gaps, plus checks on vertex mass and solver quality comparisons.
+
 - Added a cloth drop review that distinguishes support, simulated grid spacing and finishing modifiers, with an example of cumulative cuts.
 
 - Added a soft body cascade review covering failed arrivals, mirrored guide gaps, population changes and the scope of bake evidence.

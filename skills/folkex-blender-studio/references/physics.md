@@ -226,6 +226,20 @@ For a camera review, compare a solid angle that exposes the contact with the fin
 
 Keep a free drop separate from a reveal driven by animated pins. A final image of an uncovered prop gives no evidence of how the cloth was pulled away.
 
+### Identify the two surfaces before tuning cloth contact
+
+Use a side or grazing view at the first bad frame. Compare it with the following frames from the same cache revision.
+
+| Visible failure | Evidence to inspect | Risk of the wrong adjustment |
+| --- | --- | --- |
+| Two folds trade places or pass through each other | Cloth > Collisions > Self Collisions, its distance and the spacing of adjacent vertices | Increasing clearance on the obstacle can lift the entire drape while the folds still cross. |
+| A facet of the support protrudes through one layer | Cloth Object Collisions and distance, obstacle Collision and Thickness Outer, direction of normals and any finishing subdivision | Enabling self-contact alone leaves the obstacle gap unresolved. |
+| The cloth floats above a hard ridge | Compare the selected support outline to the cloth silhouette from multiple angles. Check both object distance and the obstacle's outer contact layer. | Large clearances can hide an intersection at the cost of a visible air gap. |
+
+When comparing recorded trials, look for a setting that just clears the protrusion, then check the tightest pose for excess separation. Quote both failing and acceptable settings with scene scale if known. A single angle cannot rule out crossings behind the subject.
+
+Keep **Quality Steps** per frame separate from collision **Quality** and from mesh density. Record **Vertex Mass** together with the simulated vertex count. Refining a grid while keeping the same per-vertex mass changes the nominal mass of that sheet. Judge a mass comparison on the same topology with the same starting height, air, stiffness, damping and time settings. A longer hanging fold alone does not measure gravitational acceleration.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

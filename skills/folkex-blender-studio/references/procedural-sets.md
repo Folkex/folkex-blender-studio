@@ -1067,6 +1067,14 @@ On a patterned spot, trace the socket on Emission. A grayscale ramp driving Stre
 
 Read the power unit and data name of each duplicate after confirming the entry. A bare number in watts can look like a failed light when adjacent sources read megawatts. Inspect spot blend at the cone boundary, radius at a cast shadow and the ramp against the bright islands inside the cone. Check anisotropy from the moving viewpoint before compensating for an excessively opaque distance with more light.
 
+### Locate a blue cast along a shaded route
+
+Choose three marks on one frame, such as an opening in the canopy, a shaded stretch of neutral gravel and the far edge of a doorway. Save the ungraded result and camera settings. A curve between Environment Texture and Background can change the light on the gravel as well as the sky. A similar curve after Render Layers changes the finished image. Locate each one before changing either.
+
+1. Hold exposure and the light pattern fixed. On a diagnostic copy, compare the World correction alone with the previous World. If the new sky works but the entire gap between trees turns blue, compare a less saturated volume color at the same density. Judge loss of contrast with distance separately from hue.
+2. Inspect the door trim and shaft together. If the entrance is still hard to read, move a soft fill while keeping its power fixed. In Cycles compare its Volume Scatter setting with the same camera and inspect the result at the bend as well. Check the data name and radius on each light copy. A global lift can erase the depth of the forest while leaving a blocked facade dark.
+3. Check the final image path from the retained render to both Viewer and Composite. Count connected glare passes. A spare node can be detached in one version and connected in the next. Compare the same frame number and particle state. A single leaf crossing the roof between adjacent frames can change its outline more than a small grade adjustment.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -1,5 +1,20 @@
 # Read a procedural environment
 
+## Keep a local finish on a fixture and a separate finish on its inset
+
+Test the change on three surfaces in the same view. Use a light shelf as the control, a sign rail that needs darker timber and the recessed writing face.
+
+1. Check the material users and the mesh users separately. If the mesh is shared, confirm that a change to the face indices or data-linked slots may affect all its copies. Isolate the mesh first if only this fixture should have an inset. Share the existing finish across pieces that should match. Use Link Materials only after checking the recipient's full slot list.
+2. Give the rail its own copy of the material. In a noise-driven finish, preserve the coordinates, scale and ramp positions while darkening each swatch. If a ramp is inside a node group, check whether the group is still shared. A lighter shelf that also darkens identifies a remaining link.
+3. In Edit Mode select just the recessed faces, add a second slot, assign a matte material, deselect and use Select on that slot. Inspect the corners. A stripe on the bevel points to face selection or subdivision boundaries. Roughness controls the highlight and cannot repair a wrong slot.
+4. Compare the shelf, rail and insert under studio lighting and again with the camera, world and display settings held fixed. If the materials separate in the studio but the whole sign goes black in the shot, inspect the light reaching that side before editing the palette again.
+
+## Check one stocked tray before repeating it
+
+Inspect the Outliner immediately after the first asset drop. A decorated roll can bring a separate source object for scattered granules. Check the particle render target and which objects came in selected. Inspect one move and one rescale for an exposed source, missing toppings or a changed grain size. Preserve a verified source that another object still references. The appearance of the thumbnail cannot establish what the asset contains.
+
+Set the height in elevation. Move in the support plane with global Z locked only on a level tray. From above compare the footprint to the **inside** rim and stagger a pair. If a twisted piece leans, inspect its low tip and opposite end against the actual tray floor in a side section. An outline behind a raised lip does not establish contact. Check the pair in the shot before repeating. For shared mesh edits use a linked duplicate. Verify materials and particle settings independently even on an ordinary duplicate.
+
 ## Separate cord twist from basket flare
 
 Start the cord with an unfilled octagon. In Edit Mode duplicate it to one side, then duplicate the pair and turn the new pair a quarter turn around their common midpoint. Center the object origin on the four profiles. Inspect the cross section for overlap before using a full-turn Screw along local Z. The offset sets the pitch per revolution and the iteration count sets the run length. Applying object scale can change the pitch relative to the strand width. Check one turn after each scale operation. Merge alone does not establish a watertight union.

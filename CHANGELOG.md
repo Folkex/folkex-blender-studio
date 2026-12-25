@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a local timber variation, a face-assigned inset and decorated stock on raised trays.
+
 - Added seat-relative brace checks after changing stool height and a parenting check for steps copied from a sill.
 
 - Added a two-sided hatch depth check and a sloped awning with a rounded return and repeat-spacing checks.

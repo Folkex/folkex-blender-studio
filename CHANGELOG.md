@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a fitted insert workflow and a way to detect lost surface contact after curve conversion.
+
 - Documented a diagonal crown grid with checks for triangle pairing, shortest paths and channel depth.
 
 - Added a two-view check for a row of grounded props after changing one object's height.

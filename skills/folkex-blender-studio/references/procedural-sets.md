@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Fit an insert and a narrow raised line to a curved surface
+
+Bevel a short ridge to the width of the insert. Extrude that band inward along normals and inspect the ends through the side. Omit the end walls, duplicate the curved floor in place and separate the copy. Check that the original still has a floor. Refine the copied arc in profile, then extrude it outward along normals. Inspect the subdivided fit from the end. If a gap opens at the tips, check the last two cross sections before widening the whole insert.
+
+For a raised line, duplicate and separate an edge chain on the insert before joining any other parts. Center it, set its origin to the geometry and check inherited modifiers. Subdivision above Shrinkwrap adds points for fitting. With Nearest Surface Point on a combined target, moving a bend past a lip can snap it to the adjacent shell. Inspect the target and the fitted line from a low angle.
+
+Keep a copy of the editable path. After conversion to a curve inspect the stack. If it is empty, moving the points no longer refits them. Set a small round bevel and check the cross section separately from path smoothness. A zero-offset centerline can bury part of the tube. Check the ends with Fill Caps in mind before converting to mesh. A tidy overhead zigzag can still float or cut into the support.
+
 ## Cut a diamond pattern on a rounded cap
 
 Keep an uncut margin where the cap turns into the side. On an editable grid of quads, select the crown, use Poke Faces, then Tris to Quads on the resulting fans. Inspect the actual pairings. Where adjacent triangles join across a former cell boundary the new diagonals carry the pattern. The outer row can have short runs or triangles. Trace a path before relying on loop selection.

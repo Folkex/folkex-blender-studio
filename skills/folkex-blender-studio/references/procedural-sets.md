@@ -702,6 +702,14 @@ Check each shell against the authored world, then check both together under one 
 
 For a moving reflection, check the first and last key positions after any range change. Increasing the end frame leaves earlier keys in place. If a straight line cuts across the reflection, inspect both tile axes from above. Mirroring can align edge patterns while leaving a small offset. Move the affected row together and recheck the same reflection without selection outlines at the same frame.
 
+## Check the sweep of a nested object above a reflective plane
+
+When the relative size of one shell changes, check the active mesh before and after the edit. Scaling its vertices in Edit Mode can change the gap to another shell without scaling the children. Scaling the parent object changes the assembly. Check for shared mesh data and record which layer moved before interpreting an apparent color change.
+
+For a turn balanced on a corner, inspect the lowest point in two orthographic views and again from the animated camera. Keep an eye on the pivot and the surface height. A reflected vertex can hide a small penetration or create the impression of a second point. An enlargement made after the rotation was keyed can alter clearance across the entire move.
+
+Read the animated axis, start angle, end angle, key times and output range independently. A key past the output end can define the pace of a partial turn. For example, a linear Z turn from frame 0 to 373 sampled through frame 300 has reached about 80 percent of its keyed travel. An angle near 300 degrees in the editor does not tell you which frame reaches it. Check the actual delivered endpoints before claiming a loop. Follow a fixed surface feature to distinguish rotation from moving texture highlights.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for shell scaling, corner clearance and a rotation key outside the delivered range.
+
 - Add diagnostics for nested emission, separate still and movie inputs, material copies, ambient light, camera retiming and reflected seams.
 
 - Add a reflective field review covering transmission switches, slab depth, preview reflections and repeated collection boundaries.

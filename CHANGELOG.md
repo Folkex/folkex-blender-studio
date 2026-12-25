@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving cloud shot check for linked Sun direction, basket clearance, duplicate curve transforms and render cost.
+
 - Added a light shaft material diagnostic for directional noise, height fade, grazing edges and driver speed.
 
 - Separated sky texture, translucent distance tint and cloud fill with camera travel checks.

@@ -705,6 +705,18 @@ For a shot designed around a surface effect, use an open tapered shell with a sm
 - **Drift** — Move Mapping Location manually and verify a change in the noise alone. A direct Normal link to Noise Vector bypasses the control. Once connected, a driver such as `frame / 600` on one translation axis advances at one third the rate of `frame / 200`. The change per second depends on the frame rate. Neither expression guarantees a seamless loop.
 - **Placement** — Inspect the shaft in isolation, then place it with its wire outline visible beside the rendered camera. Widen the lower rim with proportional editing if needed. Recheck the shot with the real World, depth layers and exposure. Reduce emission before grading if the shaft hides cloud texture. Time a matched comparison before claiming a speed benefit.
 
+### Light a tower of clouds and a moving subject
+
+- Pick a camera position where the tower, a nearby bank and a foreground frame are all visible. Save the World strength and the Sun settings. In a diagnostic copy, take the World to zero and isolate the tower with its linked Sun. Keep the emitter outside the receiver collection. Rotate the light until the silhouette separates into bright folds with legible shadow pockets. A bright underside with a hard shelf calls for a direction check. If the same flat edge survives several directions, inspect the grid orientation and bounds.
+- Restore the World, haze and other receivers. Toggle the linked Sun. The tower should change while a nearby bank keeps its original key. Keep sky disk size, Sun angle and exposure fixed during the comparison. Match the key side of a second linked light on the subject to the sky and the frame shadows. Check the small suspended parts and their lines as well as the envelope.
+- Scrub to the closest approach to a bank. If the basket vanishes, check the side view for an intersection before raising power. Compare the outline at both ends of the move after any clearance adjustment.
+
+### Check the grade and the frame budget
+
+Inspect the same bright bar, fine rope and dark fold before and after glare and dispersion. For separate contrast and color passes, reset the master curve of the second RGB Curves node if it was duplicated from the first. Bypass each pass in turn. Two active master curves can erase detail even with neutral channel curves. Trace the final saturation output to both the Viewer and the compositor output.
+
+Time delivered frames at the intended resolution with the whole scene loaded. Include the deepest fog overlap, the closest approach and an open stretch. Log peak memory and elapsed time for the first frame and subsequent frames. A single isolated volume test or a viewport sample limit cannot predict the cost of the flight. Check denoised edges in adjacent frames before lowering the render ceiling for the entire move.
+
 ### Identify the cloud by its data and check it in context
 
 Read the library selector after the menu closes, then compare the resulting collection and child types with the hovered thumbnail. A group named VDB can contain both imported grids and ordinary boxes with procedural volume materials. A box outline in Wire display is a placement aid. Check the actual shader and render visibility before diagnosing a missing cloud. An artist's custom shortcut for the display mode may be absent on another machine.

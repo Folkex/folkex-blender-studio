@@ -291,6 +291,14 @@ First establish that the advancing sheet crosses the intended title area without
 
 Read the collision trial in plan as well. Inspect narrow strokes, enclosed spaces within letters and the smallest spaces **between** letters. Too little separation can let the reconstructed sheet overlap a stroke. Excessive Surface Thickness can turn the whole row into a single dam so liquid only goes around its ends. Judge success by the intended dry strokes **and** the wet channels that separate them. Record obstacle height, contact thickness, base divisions, mesh settings and scene frame for each bake. When a finer grid accompanies reduced thickness, report their combined effect. Do not transfer a thickness value blindly to another title or scale.
 
+### Verify that the final image uses the liquid cutout
+
+Compare the same scene frame with the obstacle visible in solid view, hidden in camera preview and excluded from the recorded render. A white solid title and a bright cube over an otherwise correct pool are strong clues that the obstacle and source still have their render switches enabled. Check both Outliner columns on **each** helper. A box-shaped patch of liquid can persist after the source is hidden. Verify the object state and the shape of the surrounding liquid separately. Keep the domain visible. Preserve the helper meshes and their physics for the original solve.
+
+Look through the openings again. The inside of a closed letter can stay dry if the surrounding wall excludes liquid from its center. The result can be readable while losing the original letterform. Compare the reference contours with the empty regions during the first readable frame and after filling. If the closed shapes have merged into solid holes, report lost detail even if the motion is persuasive.
+
+Check the backing plane from below and along the waterline. A plane placed for contrast after the solve can cut through the cached mesh. A patch of liquid showing through the underside is a useful clue. Verify clearance before interpreting the tint of the refractive surface. Compare light size **and object scale**, background value, focus target and view transform in the same camera crop. Keep solver bake time, viewport playback rate and the elapsed time in the final frame header separate. A single clean still cannot demonstrate a flicker-free sequence.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for camera-only helper leaks, enclosed letter details, backing-plane intersections and final-frame evidence.
+
 - Added cross-section and overhead checks for underflow, overtopping and blocked channels in liquid title reveals.
 
 - Added a first-impact test for liquid obstacles and separate checks for particle motion, mesh reconstruction and surface finishing.

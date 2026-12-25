@@ -673,6 +673,15 @@ Use a flat receiver already in the shot. Find a frame where a band of sunlight c
 - Restore full vegetation and fog for a second frame as the band passes across the ground. Check whether the shadow still reads after the grade. Confirm the Viewer and final output both branch after the last active curve.
 - Record the frame and sample denominator shown in the active render. Compare that cap with the Render panel and record the noise threshold separately. A target discussed while an image resolves does not establish the settings of that job. Adaptive sampling can finish before the cap.
 
+### Thin flowers without opening holes in grass
+
+A scatter preset may create one particle system with several species, or several systems with independent totals. Expand both lists before changing density. Record the confirmed preset ID, its season and the resulting members. A highlighted thumbnail can be a preview of another variant.
+
+1. Keep the emitter, total count, viewing angle and seed fixed. Hide selection overlays only in the checking view. On a working copy, set the suspected flower row to zero and confirm which silhouette disappears. Restore the row.
+2. When each member has an integer weight and the smallest positive weight is still too frequent, raise the other weights proportionally. In a relative mix, weights of 1, 2 and 2 give the first member a nominal share of one fifth. Changing them to 1, 4 and 4 reduces that share to one ninth. Projected area also depends on size, occlusion and camera distance. Check several patches from the intended camera.
+3. Inspect every added rock system before copying the patch. A large count on one row can obscure the grass even if the other rock layers are sparse. Compare totals and scatter settings on an early copy after editing the source. A new system added after duplication can be absent from the copy.
+4. For wind on a library tree, record its starting object type and inspect the animation controls. If the approved workflow requires conversion, retain the linked original and convert a working copy. Confirm the new object type, add the animation and check a branch tip against the trunk over a loop. Ground cover needs a separate motion check.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

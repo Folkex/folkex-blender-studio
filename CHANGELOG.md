@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a test for integer species weights, grass patch copies and wind on converted trees.
+
 - Added a flat receiver test for leaf shadows and a render status check for sampling claims.
 
 - Added checks for foreground fill, animated canopy shadows and transferred cloud controls.

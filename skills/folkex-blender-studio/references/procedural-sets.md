@@ -6,6 +6,13 @@ Start the cord with an unfilled octagon. In Edit Mode duplicate it to one side, 
 
 Keep the wider path separate. With the verified Extra Curve Objects spiral operator, inspect the open 3D poly curve in plan and profile. Radius growth changes flare and height separates successive coils. Extend the bottom endpoint around the base at constant Z and the upper endpoint around the lip at its own Z. Check each end from the side. Making the whole path cyclic would connect the lip back to the base.
 
+## Fit the twisted cord to the guide
+
+1. Check both origins, object scales and the direction of the undeformed cord. Add Curve **after** Screw to the cord mesh. Use the open spiral as the target. If the cord runs up local Z, start with Z as the deform axis. With just a few iterations, locate the start of the first coil before lengthening it.
+2. Check where the last turn ends. For a full 360-degree screw, the axial run before deformation is approximately the absolute screw distance times the number of iterations in local units. Scaling the entire cord to fill gaps also changes its reach relative to the guide. A straight tail emerging from the rim suggests an overrun. Keep the pitch fixed and reduce the count until the end follows the lip. Recheck from above and below.
+3. If only the center remains open, inspect the start of the guide. Extend the inner end in its horizontal plane and check the bottom for intersections and the rim for a shifted endpoint. Changing the number of iterations to cover a local hole can bring back the projecting tail.
+4. Keep an editable master with the guide intact. On a delivery copy apply the stack from the top down and compare the silhouette before separating it from the guide. Check the base against each new support after scaling a duplicate. A closed-looking silhouette cannot establish mesh continuity.
+
 ## Count the supports after rounding a furniture set
 
 Before copying a tray bevel, record each support count, the open space under each seat, the second side of the folding sign and the modifier order on every receiving mesh. Copy Modifiers replaces the recipient stack. A shelf can look better at the same moment three legs vanish. On a separate copy, transfer just the intended bevel where possible and keep the original mirror relationships.

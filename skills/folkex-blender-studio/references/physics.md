@@ -343,6 +343,14 @@ Inspect the first births against the selected mesh before looking at the falling
 
 Check **Use Modifier Stack** and the topology actually sampled. With **Faces**, review the distribution mode and jitter separately from the birth schedule. Compare the footprint from above and the separation of streams from an oblique view. If **Volume** and **Faces** look similar on a sheet, check whether the emitter encloses any space. A broad footprint on an open plane cannot establish how points fill the interior of a closed mesh.
 
+### Separate emitter spacing from changes in particle motion
+
+On a single quad, one cut in each direction adds four edge midpoints and a center. With vertex emission, look for a three-by-three pattern of launch sites. Gaps along the resulting trails can reflect birth order or lifetime even when spacing across the mesh is perfectly regular. Check a few early frames from above and below before blaming the forces. Face jitter affects the launch positions themselves.
+
+For a Newtonian emitter, log **Mass**, **Multiply Mass with Size**, **Brownian**, **Drag** and **Damp** together. Compare vertical travel and sideways variation separately at matched particle ages. A compact band below the emitter is consistent with reduced travel. Check for leftover damping during a drag trial, residual Brownian motion, a short lifetime or a playback restart. With several controls live at once, an apparent lack of lateral change is weak evidence about a single control.
+
+Read the cache status before calling a test repeatable. Frames in memory and an available **Bake** button show a different state from a completed, recoverable bake. Record any warning that the file must be saved before disk options are available.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

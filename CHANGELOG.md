@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added particle checks for subdivided launch grids, residual Newtonian force settings and in-memory cache evidence.
+
 - Added emitter source diagnosis for corner streams, face distribution and the limits of volume tests on open meshes.
 
 - Added particle emitter checks for birth rate, individual lifetime, simultaneous population and truncated playback.

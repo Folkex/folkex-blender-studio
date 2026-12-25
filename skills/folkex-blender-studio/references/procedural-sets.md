@@ -747,6 +747,15 @@ Read the operator and the resulting modifier together. In Weather It!, Add Snow 
 3. Hold the frame and exposure fixed. In an authorized diagnostic copy, compare the dedicated Sun off and on. Watch one flake, the flower and a cap. If all three brighten, verify the receiver list before raising power. If the flake alone stays dark, check its orientation, illumination path and backdrop.
 4. Set the focus target on a distinct part of the subject. Recheck the same flakes at the intended aperture and shutter. A bright defocused disc in front of a pet can obscure the eyes even when the population is sparse. Compare at delivery size.
 
+## Keep distant light off nearby terrain copies
+
+A flattened copy of a mountain can serve as foreground ground cover. It may retain both a shared material and membership in the ridge receiver collection. Audit these separately. Record the donor and every copy, the material users, and the expanded receiver list of each light.
+
+- On an approved working copy, give a foreground variant its own material before changing mapping scale. Compare a fixed distant peak before and after. Moving the new sheet into a near-ground collection changes its organization. Verify the actual receiver list after the move.
+- Identify the visible distant peaks in camera view. Test each ridge lamp alone against the lit crest, dark valley and nearest sheet. Check the duplicated light's data and links independently. If a bright edge appears on the near patch, inspect membership before changing cone size or color.
+- Use a temporary clear view to aim the light. Restore the exact fog boundary and shader, then evaluate the near fill again. Scattered light can erase the separation that looked good on bare surfaces. Compare a low fill against zero at fixed exposure. Retain the darkest useful shadow and a readable connection to the ground.
+- Save a wide and a close comparison at matching frames. Check both ends of the move for a sheet edge cutting through the lens. A dark straight wedge that moves with the camera warrants a geometry check before any lighting adjustment.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

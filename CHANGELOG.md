@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for duplicated terrain, linked ridge lights and lost contrast when fog returns.
+
 - Added a falling snow visibility check that separates airborne flakes, accumulated cover, light linking and camera focus.
 
 - Added independent checks for cap thickness, missing patches and camera-dependent rock contact.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a three-point culling polarity check, local trail repairs and separate controls for placement and size variation.
+
 - Trace plant animation through shared sources and distinguish heavy object display, group culling and child biome density.
 
 - Add a particle patch transfer check for duplicate linked names, editable settings and independent road exclusions.

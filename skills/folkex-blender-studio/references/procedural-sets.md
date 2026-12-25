@@ -928,6 +928,16 @@ Confirm the active emitter in the Geo-Scatter browser. For a heavy biome inspect
 
 Select the child system to edit **Distribution**. Record density units, random seed, self-collision radius and the visible portion of the emitter. Hold seed, mask and radius fixed when judging two density settings. Compare the shape of one clump and the spacing of many clumps separately. A lower count cannot reshape a bouquet into individual stems.
 
+## Constrain expensive flowers to the shot
+
+A negative road mask can keep a path clear while still planting the entire hillside. Keep that mask for systems that need it. For expensive accents, author a second group marking only the intended banks. Start from the camera, allow a margin for the whole move and inspect from above for holes, isolated dots, hidden foundations and distant corners. Check shadows and reflections before concluding an offscreen plant is expendable.
+
+Test the new group on the intended Geo-Scatter parent. A group culling control may use high weight to **remove** instances. When the weights instead describe where flowers should grow, test reverse influence. If the path fills and both painted banks go bare, check polarity first. Verify a known center point, a planted point and a point outside the footprint. A particle Density slot on the same ground can require the opposite toggle state. Confirm each result in the scene.
+
+For slow updates, isolate one affected system with viewport controls and retain its render state. If a stray tuft sits in the road, inspect the weight at its root. Repair isolated low-weight holes in an exclusion mask, or stray high weights in a planting mask. If the root is already outside the corridor, inspect clump radius and wind reach before widening the gap.
+
+Use a temporary render region for close checks, then clear it and verify the whole camera frame. Under the demonstrated Blender keymap use **Ctrl+B** in the camera viewport to draw and **Ctrl+Alt+B** to clear. Track placement seed separately from random scaling seed and probability. A change in apparent coverage can come from clump size even at fixed density.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

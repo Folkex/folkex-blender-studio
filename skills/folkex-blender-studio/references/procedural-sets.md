@@ -977,6 +977,14 @@ With a moving camera, place the focus target at the important facade detail and 
 
 For directional side light, inspect a blocker from outside the set and through the lens. An overhead plate can miss low rays. Rotate it toward the light and move its edge across the foreground in small increments. Keep a lit break on the path. Check for direct obstruction, reflection and a ruler-straight shadow across the camera move. Recheck once distant scatter and the final depth of field are visible together.
 
+## Audit the grade against the retained render
+
+Compare three stages at the same frame and crop. First inspect the unprocessed image. Next follow the wires to the viewer and final output. Last, compare the approved presentation clip. Parked nodes can retain plausible settings while contributing nothing. Confirm that the viewer and output branch after the same correction. A reference cube in the still but absent from a finished camera move is reason to separate the two records.
+
+If only the sky looks washed out, isolate its card, inspect the material curve and return to the complete scene for a new image. Recheck the cloud edge and the foreground. With the material fixed, compare each glow stage separately at the doorway, cloud and brightest petals. Stacked tints can soften the skyline without recovering local detail in a shaded entrance. Track dispersion separately from geometric distortion. Compare the last confirmed values with the trial that made color fringes obvious.
+
+Log frame number, output size, visibility, sample cap, noise threshold, denoising and elapsed render time. Compare repeat frames under the same conditions before attributing a timing change to caching. A moved object changes the comparison. Estimate a sequence from several representative views, including the densest opening. Keep estimates apart from measured times.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

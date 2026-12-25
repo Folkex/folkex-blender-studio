@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Trace compositor branches, distinguish strong dispersion trials from the retained grade and qualify timing comparisons.
+
 - Inspect emitter pivot direction, defocused flower coverage, turbulence speed and side-light blockers across the shot.
 
 - Track the canopy exit during camera travel and check foreground scatter targets, support visibility and residual shadows.

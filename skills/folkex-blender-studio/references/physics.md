@@ -218,6 +218,14 @@ For a group of deforming objects, follow one successful arrival and one outlier 
 
 For a camera review, compare a solid angle that exposes the contact with the final view through the rail. Material roughness, focus distance and the viewport mask can obscure the release or the landing. Keep those visibility changes separate from the contact diagnosis.
 
+### Read a drape in three passes
+
+1. **Support.** Follow an unpinned edge and the center from the cache start. If the entire sheet falls below the obstacle, gravity is already visible. Check initial separation, Collision on the obstacle, object collisions and collection filters on the cloth. If it first catches and then slides off, locate the point where support ends before diagnosing pass-through.
+2. **Fold resolution.** Once the center catches, compare the spacing of the simulated vertices with the narrowest protrusion. A few broad angular spans can bridge a recessed area even with contact working. Count the resulting grid rather than quoting the last Subdivide dialog. On a single quad, ten cuts give eleven intervals per axis. One more cut across every resulting quad doubles those intervals.
+3. **Finish.** Follow the actual modifier order. Subdivision Surface below Cloth rounds the solved mesh and Smooth by Angle affects shading. Neither supplies new input vertices to Cloth. Compare the solved outline and the finished outline at the same time, especially at a pointed support. A polished surface can still intersect.
+
+Keep a free drop separate from a reveal driven by animated pins. A final image of an uncovered prop gives no evidence of how the cloth was pulled away.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a cloth drop review that distinguishes support, simulated grid spacing and finishing modifiers, with an example of cumulative cuts.
+
 - Added a soft body cascade review covering failed arrivals, mirrored guide gaps, population changes and the scope of bake evidence.
 
 - Added a soft body drop diagnosis covering goal restraint, collision participation, edge collapse, downstream smoothing and truncated cache holds.

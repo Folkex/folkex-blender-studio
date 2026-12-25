@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a source-level check for multi-material leaves, a rotating texture controller, root weights and copied bend channels.
+
 - Added checks for raised entrances, painted trail branches and camera keys outside the output range.
 
 - Added an eye-height check for instance overhang, collection pivots and moving cameras in dense foliage.

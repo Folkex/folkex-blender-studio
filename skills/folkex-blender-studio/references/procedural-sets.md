@@ -1021,6 +1021,14 @@ Follow the entrance in the 3D paint view and verify the branch on the active mas
 
 For an approach that ends on a reveal, inspect the last output frame as well as the last camera key. Moving an end key beyond the output range can preserve motion through the cut while removing the intended view from the delivered shot. Check when the doorway first clears the foliage, how long it stays visible and whether the camera passes it before the cut.
 
+## Verify flutter and sway independently on a shared source
+
+Isolate the original plant. In Edit Mode clear the selection, select faces from each leaf material and inspect what remains unselected. A second leaf layer or a shared stem edge can invalidate the group. Check the assigned vertices from several directions. For a Displace modifier using a procedural texture, confirm the coordinate object, direction, midlevel, strength and leaf weights. Inspect the source and two instances at the same frames for synchronized movement.
+
+If the coordinate object rotates with a frame driver, read the expression again after the last trial. For a rotation of frame divided by a positive constant, the change in radians per second is the frame rate divided by that constant. Compare the predicted angle to the displayed degrees at a known frame. This checks controller speed. The apparent rate across the leaves also depends on their distance from the rotation axis and the texture scale. A moving controller with Local texture coordinates can leave the pattern stationary.
+
+For a lower-stem group, check which end actually receives each bend after inversion. Compare root positions against the ground from front and side at opposite sway extremes. A narrow transition band can create a hinge. Inspect the two bend angles separately on the same frames. One animated angle, one fixed angle and a shifted Noise curve still provide only one varying direction. Confirm each data path before describing independent lateral sway.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

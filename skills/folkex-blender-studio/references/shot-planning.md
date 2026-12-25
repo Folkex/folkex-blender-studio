@@ -23,6 +23,14 @@ Start with the attention change. Describe what a viewer should notice first, wha
 
 When versions exist, compare the same narrative moment even if its frame number changed. Record one difference in the framing, one in illumination and one in timing. Say which are visible facts and which are interpretations. Keep the ungraded file, the graded result and any screenshot of a player distinct. A grading tool in the editor may be absent from the Blender project.
 
+## Diagnose a long move with a separate camera
+
+- Confirm what owns the travel keys. A cube-shaped Empty can carry a whole prop, its deformers and its local offsets. The child mesh may also move independently. Check the origin and parent of the camera, the selected object and the active editor before inserting or reviewing a key. Compare world positions on either side of parenting.
+- Pin one view to the intended framing. Orbit in the other. Pick an outer contour and an interior gap, such as two suspension lines. A tidy arrangement in depth can still look lopsided in the shot. Test both the nearest and smallest projected views before refining a guide.
+- Mark the actual first and last key numbers on the subject and camera separately. Zoom in near the start for an unintended second key. A 300-image delivery at 30 fps lasts ten seconds, while keys at 1 and 300 span 299 intervals. Compare the two trajectories at the same frame numbers.
+- With a fixed perspective lens, a face parallel to the image plane and unchanged physical size, projected width varies inversely with camera-space depth. Double the depth and expect half the width. A linear location channel can still give a rapid apparent change near the camera. A matched camera translation can suppress the change entirely. Check relative depth before adjusting interpolation.
+- For an object that disappears on a long path, distinguish frame exit, occlusion and clipping. Check the free viewport's View limits and the active camera's own clipping distances separately. A wider viewport range is evidence only for that viewport. Keep the range as tight as the shot allows and examine both ends of the move.
+
 ## Companion approaching a portrait camera
 
 Read the motion at the far turn, first eye contact, last braking step and nearest settled pose. For each, measure eye height, head width, ground contact, the nearest occluder and the margins around ears, wings and tail. Record whether the camera moves independently. If the apparent approach comes entirely from the lens, look for supporting clues in planted paws, changing overlap and shadows.

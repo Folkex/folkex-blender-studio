@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera and subject travel check for long moves, including control selection, relative depth, clipping and silhouette review.
+
 - Added a procedure to separate rope pitch, bend, attachment and winding errors before copying a suspension rig.
 
 - Added checks for alternating fabric gores, taper, material boundaries and an open collar.

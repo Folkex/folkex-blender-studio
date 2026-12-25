@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a reversible fabric sculpt review with a comparison between seam wrinkles and collapse, plus a check for shared backup materials.
+
 - Added a camera and subject travel check for long moves, including control selection, relative depth, clipping and silhouette review.
 
 - Added a procedure to separate rope pitch, bend, attachment and winding errors before copying a suspension rig.

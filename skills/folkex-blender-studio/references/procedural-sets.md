@@ -1083,6 +1083,14 @@ Choose three marks on one frame, such as an opening in the canopy, a shaded stre
 - Assign the second material to its own face set. Deselect all, select each slot in turn and inspect the returns inside each groove. A single material across the whole surface cannot prove that the selection survived extrusion.
 - Flare the upper ring of an open collar just inside the lobes. Inspect the overlap from below for daylight, then check the silhouette through the planned camera range. Record unresolved pinching if a future high angle would reveal it.
 
+## Inspect wrinkles on an inflated surface
+
+- Confirm which object can recover the design. Before converting evaluated geometry to a mesh, preserve a separate editable source with the original taper, subdivision and face assignments. Compare the modifier stacks, object data and material users. A separate mesh can still share a material. Check visibility in both the viewport and the render so the two skins cannot overlap.
+- Inspect the density of the converted surface near a seam, a broad panel and a pole. Read the total face count separately from the selected subset. Keep the profile and pressure of the large shape visible while judging a small crease.
+- In a study of a seam, look for short folds that taper away from its edge. Grab Cloth can pull a narrow wrinkle. Grab Random Cloth can break its regularity. Check the active brush, radius relative to panel width, strength and view scale for each trial. Shrinking a radius in pixels while zooming out can still affect a large fraction of a panel.
+- Compare the mark from a grazing angle and in the shot. A central depression with radial folds from Push Cloth suggests an impact. For a gently inflated form, restore the earlier shape if the whole panel caves in. Smooth selected distracting peaks without washing out the seam. Smoothing cannot recover an exact prior shape.
+- Test color in the intended light and display transform. With multiple cords, distinguish linking the material from linking the geometry. Confirm that a material edit reaches the intended pieces while each guide remains independently editable.
+
 ## Separate a twisted line from its guide
 
 1. Check the profile in plan. Three overlapping circles can suggest a three-lobed cord. Keep the outer arcs, remove the internal ones and weld each junction pair separately. Trace one closed loop with two incident edges at each vertex. A misplaced axis makes the entire section orbit as it turns. For a centered twist check the axis against all three lobes.

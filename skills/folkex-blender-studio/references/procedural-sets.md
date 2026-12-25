@@ -943,6 +943,14 @@ If the unwanted stripe is gone but the pattern remains mirror-sharp, check the i
 - Isolate ground litter, low cover, broad leaves and tall heads. A neighboring preset can share most children yet change the only flower layer. Compare child names and instance sources before replacing a whole group to fix a missing silhouette.
 - Read the subdivision warning independently of the count warning. Applying a displacement modifier can leave adaptive subdivision active. With the same seed, compare root contact and landmark positions against the final evaluated surface at both ends. Shader displacement alone cannot provide a reliable scattering surface. Record any mismatch before proceeding.
 
+## Combine a flower layer with moving grass
+
+1. Compare the two system lists. A flower mix may bring its own dense grass base. Preserve both original presets. In a separate working variation, isolate any repeated base and compare its contribution before keeping both. Record the retained children by parent, name and seed.
+2. Check the painted vertex group on **each parent** after importing. Orbit above the emitter and display each parent alone. They should both respect the planned openings. A meadow filling the square beyond the camera edge can look fine in the shot while consuming the entire instance budget.
+3. Restore the grass before sizing the blooms. If a head disappears below the blades, test height or uniform scale with the same seed. Then check the roots and leaf size. If a handful of bright seed heads dominates the wide shot, reduce their density separately. A flower visible above the blades can still be rare.
+4. Hold the horizon still for the first motion pass. Compare the foot, tip and neighboring stems against a fixed ground feature at several frames. A whole clump rocking around one pivot can expose sliding roots. Inspect the instance source and test a smaller strength before approving motion for that child. Judge the tall stems and low mat separately.
+5. Keep strength and rate in separate columns. Match the affected row and displayed decimals to the playback. Change one value at a time, restore the combined field and repeat through the actual camera move. Check the distant rim in profile. Paint only enough of a screened slope to cover the visible crest, its shadows and the move margin.
+
 ## Diagnose a relief change after normalizing scale
 
 A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.

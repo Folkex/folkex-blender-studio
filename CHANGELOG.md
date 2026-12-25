@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added guidance for combining meadow layers, checking culling on every parent and judging wind on individual flower forms.
+
 - Added a camera range check for terrain masks, hidden scatter groups and layer counts before increasing meadow density.
 
 - Documented how to check a mountain source, trim terrain for a moving view and distinguish exposed tile edges from haze.

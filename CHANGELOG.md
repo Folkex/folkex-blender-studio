@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added motion checks for airborne particles and compact flock routes through dense scenery.
+
 - Added a walking camera test for shared forest patches and separate checks for ray visibility and fog density.
 
 - Added a way to verify animated lamp patterns and separate fog box coverage from density.

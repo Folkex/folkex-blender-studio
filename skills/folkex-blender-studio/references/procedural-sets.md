@@ -703,6 +703,13 @@ A scatter preset may create one particle system with several species, or several
 - When shafts stop at the canopy, inspect the line from the light to the receiving leaves in side view. Check shadow visibility separately from camera visibility on any blocking plane. Hiding a flag from primary rays can leave shadows and reflections in the image. Move the flag in a diagnostic copy and compare both the shaft and the pool on the ground.
 - Trace any camera ray factor connected to volume density. A multiplier there selects which paths encounter the medium. Compare a constant density in a diagnostic copy at fixed exposure and check indirect fill as well as the visible haze. Record the original connection and restore it before evaluating the shot.
 
+## Inspect airborne detail along a moving route
+
+1. For an emitter inside a shot, check Show Emitter under both Viewport Display and Render. A clear viewport can hide an opaque wall that still renders. Identify the separate fog object before changing either switch. Inspect the source mesh at its own location and confirm its instances remain visible.
+2. Check the first, middle and final frames for particle coverage. A negative emission start can populate the first frame. If the emission interval exceeds the lifetime, the total birth count overstates the number alive at once. Trace the route from above before extending one face of the emitter. Recheck density after enlarging a volume at fixed count.
+3. Compare drift against a fixed trunk with the camera held still. Check gravity weight, particle mass and the time variation on the turbulence field separately. A noise modifier on a field curve can affect many particles together. A change in individual random motion has a different visual signature. Rebuild the cache after changing the distribution, physics or timing and verify playback from the opening.
+4. For a curve driven flock, identify the controller and its body and wing inputs. A collection of source meshes can look complete while providing no travel path. Check whether the route fits the available clearing with the crowns restored. Compare flight speed against the distance between trunks, then count wingbeats over the same interval. Check the time offset in its displayed units and inspect the loop boundary. Verify that guide lines stay out of the final image.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

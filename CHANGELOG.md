@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a six-axis Generic joint review that distinguishes an unassigned endpoint, unrestricted fall, displaced starting poses and a stop along only one direction.
+
 - Added a Piston diagnostic for travel versus roll, external fin contact, and full turns hidden by equivalent Euler endpoint poses.
 
 - Added a Slider diagnostic for external impacts, signed relative travel, peak excursion and visual end markers.

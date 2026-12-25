@@ -148,6 +148,16 @@ Measure travel along local X and roll about local X separately. Use an end cap a
 
 A change in silhouette can make an existing turn easier to see. It can also change the collider. Compare the geometry, collision source and shape across takes before treating a fin as a purely visual marker.
 
+### Generic joint that drops or slides despite a visible link
+
+Read the six switches independently. For each local axis, record whether the linear interval is active, its signed distances, whether the angular interval is active and its signed angles. Grayed values have no limiting effect. A checked interval with different endpoints still permits motion within that range.
+
+- **Free fall.** Check both object slots first. A missing endpoint and a fully assigned pair with all six limits off can produce the same fall. A relationship line alone cannot decide between them.
+- **Unexpected height.** Find the initialization pose and constraint orientation. Measure the change in relative position along the joint axis from that pose. If the moving body starts higher in another take, the same permitted drop can end higher in the scene.
+- **Sideways drift.** A tilted constraint can leave a component of gravity along a free direction. In matched views, compare a pass with linear X and Y free to one with only Y bounded. If the slide now stops, record a Y boundary and leave X marked free. Check angular travel independently. A quiet rotation track under gravity alone gives little evidence about the angular limits.
+
+Use the moving and stationary bodies as landmarks across playback and reset. An unchanged authored transform in the sidebar can accompany visible simulated travel.
+
 ## Deformation and contact
 
 **Soft bodies.** Distinguish translation of the center from deformation at the contact patch. Locate the goal weights, edge network, collision objects and self-collision options. A count of collision modifiers includes surfaces that may also deform. Avoid inferring the number of obstacles by subtracting modifier counts.

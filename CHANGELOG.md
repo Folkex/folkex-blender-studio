@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish object and mesh names when selecting nested shell materials and inspecting overlapping volume enclosures.
+
 - Trace spin and drift separately, verify copied drivers over time, and distinguish the camera view from the active animation target.
 
 - Add checks for accidental collection membership, reversed volume conversion, offset source chips and heavy scatter evaluation.

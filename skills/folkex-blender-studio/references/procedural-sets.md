@@ -774,6 +774,12 @@ Compare the same frame with compositor preview disabled and enabled. Bright, nea
 - For a second size layer, feed both branches from the enclosure and join their outputs. A different distribution seed breaks positional overlap. Check the point density and size range in each branch separately. Duplicated Value nodes can keep the current number without a working driver. Compare each control on two separated frames and inspect its expression. Tiny fragments can retain animated translation with a fixed rotation multiplier if spin contributes little at delivery size.
 - In camera view, confirm the active object by name before inserting keys. Keys on a selected chip move that chip. Check the actual shot range against the key times. A move keyed at 0 and 300 with output 1 through 300 at 30 fps lasts ten seconds of output, with its initial key outside the delivered range. Use linear interpolation on the intended translation curves for steady travel. Inspect near ground clearance, the endpoint and the silhouette of the destination throughout the shot.
 
+## Identify the active shell when several boxes overlap
+
+Keep an object inventory for the scatter host, the fog enclosure and each nested surface. In the Shader Editor read object, mesh data and material names separately. A mesh name may match the name of an unrelated object. Verify the selected object in the Outliner before assigning a shader. For the fog box trace Principled Volume to the Volume input and check Scene World before treating a dark preview as a density problem.
+
+Inspect the nested surfaces in Local View. Use Wire display to check centers and spacing. Two successive in-place duplicate scales of 0.79 leave the inner side about 62.4 percent of the outer side. Verify each shell has its own intended material assignment. An imported movie can sit beside an active still with no output connected. Trace the source socket through the ramp to Alpha and inspect Emission separately. Compare the movie timing only after identifying which shell actually consumes it.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

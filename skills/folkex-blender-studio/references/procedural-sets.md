@@ -59,6 +59,13 @@ Place three square posts around two adjacent sides in plan. Link the posts if th
 
 Look down on the shared post and then along each pane. Each sheet should land on the post centerline with no protruding edge, and the card should clear both. Check for two panes and three posts after parenting. Solid shading establishes fit only. Readability through the divider needs a separate material and camera check.
 
+## Fan leaves from a planted base
+
+1. Set the pot on its support before sizing the blades. Flare the top of a capped cylinder, inset and lower the center, then inset again to keep a recess inside the rounded lip. Check that the planting surface survives smoothing.
+2. Stand a narrow plane upright. With three transverse cuts, widen a lower pair of rows and narrow the tip. Compare the cage and smoothed outline. Put the cursor at the midpoint of the bottom edge and set the origin there **after** applying the intended transforms. Check that a small rotation leaves the root in place.
+3. On a blade upright in XZ with width along local X, start with Simple Deform in Bend mode on X, then Solidify with even thickness, then Subdivision. Inspect edge-on. A ribbon that pinches to a thread may still be using Twist. If a bend hinges abruptly, check how many rows enter the bend before raising the final smoothing level.
+4. Duplicate in place, turn about the vertical and adjust bend and scale separately. Compare a rising blade with a longer arc that turns down near the tip. Inspect from above for repeated spokes, then from the camera for tips hidden behind each other. Check the smoothed roots again against the recess. A fixed origin alone cannot keep a rounded end buried.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

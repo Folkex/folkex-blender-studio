@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a root pivot and bend order check for a fan of leaves in a recessed planter.
+
 - Added folded card and two-panel divider fitting checks for a shared ledge.
 
 - Added terminal support checks and a rotated slat reference for paired runners.

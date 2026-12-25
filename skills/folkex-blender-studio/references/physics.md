@@ -492,6 +492,13 @@ For a flag or ribbon, check each cloth object's effector collection, Wind weight
 - If the group leaves the shot immediately, lower the magnitude while keeping Flow fixed. Check age and emission end before interpreting a hollow center. The same cloud can look full while new particles are entering and open into a ring as the source stops.
 - Switch to a side view to examine travel along the axis and radius at several heights. A spinning disk may still need separate axial motion and radial control to form a rising funnel.
 
+### Particles gather at the rim but leave a prop bare
+
+- Identify the field carrier and the emitter separately. Put the Harmonic field on the mesh whose form should read. Confirm Shape after changing Type. Positive spring strength can draw particles toward the target. Check Rest Length for the intended separation and Damping for the motion after arrival.
+- Compare Surface and Every Point from the same starting state. Hold strength, damping, rest length, particle lifetime and Multiple Springs fixed. Inspect the first patch, the advancing edge and the settled shape after emission stops. Look through openings and along the outer wall as well as from the emitter.
+- Surface attraction can leave a dense band on the near side. Every Point can reveal rows on regularly spaced vertices. Check spacing, topology, live particle count and display radius before raising strength to fill holes. Overlapping markers can conceal gaps and cannot establish one particle per vertex.
+- For an effect that must reveal a particular area first, verify the fill order after any change to the target mesh. A final silhouette cannot certify the sequence or a permanent attachment.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

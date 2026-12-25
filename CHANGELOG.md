@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Harmonic coverage diagnostic for uneven rim deposits, vertex rows and the order of a reveal.
+
 - Added a Vortex check for circulation, radial escape, end-of-emission rings and axial travel.
 
 - Added wind checks for live rotation, flow resistance, turbulence, field absorption and the orientation of pinned cloth.

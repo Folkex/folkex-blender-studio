@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Vortex check for circulation, radial escape, end-of-emission rings and axial travel.
+
 - Added wind checks for live rotation, flow resistance, turbulence, field absorption and the orientation of pinned cloth.
 
 - Added a Turbulence review for reused field settings, shared motion among neighboring particles and emission density.

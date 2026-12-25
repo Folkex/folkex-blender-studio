@@ -485,6 +485,13 @@ For shelter, trace the path from the selected Wind field through the barrier to 
 
 For a flag or ribbon, check each cloth object's effector collection, Wind weight and pins. Read Wind Factor on the field itself. At one, the normal component drives the surface. At zero, parallel force can still act. A strip can respond at either setting. Compare the first lift and later curl of the free edge from the side with the same mesh, anchors and timing. Check for residual movement after the surface turns nearly parallel to the flow.
 
+### Vortex throws particles outward or gives a flat disk
+
+- Identify the axis from the field transform and inspect from one fixed end. Pick an off-axis particle or distinctive group. Follow its angle and distance from the axis across consecutive frames. The spiral icon indicates circulation. It does not constrain a particle to a drawn curve.
+- Compare opposite signs at equal absolute Strength and fixed Flow, with identical starting conditions. For Vortex, the sign selects the sense of rotation. Reversing the view alone can also reverse the apparent direction. A radial attraction test belongs to a different field.
+- If the group leaves the shot immediately, lower the magnitude while keeping Flow fixed. Check age and emission end before interpreting a hollow center. The same cloud can look full while new particles are entering and open into a ring as the source stops.
+- Switch to a side view to examine travel along the axis and radius at several heights. A spinning disk may still need separate axial motion and radial control to form a rising funnel.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

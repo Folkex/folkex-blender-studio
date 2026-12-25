@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera and profile check for floating catalog shots, displaced cast shadows and contact on real supports.
+
 - Added a fresh-file check for asset catalogs, multipart props and support objects brought in by particle systems.
 
 - Added a two-emitter garnish check for occluded weights, shared counts and apparent density across a joint.

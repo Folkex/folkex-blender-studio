@@ -58,6 +58,14 @@ For layered grain, preview Noise Fac in isolation. Increase one Mapping scale to
 
 For fine irregularities, feed a separate Noise Fac to Bump Height and its Normal to the shader Normal. If the illuminated side turns into dark speckles, reduce Strength before refining frequency. One small prop used a strength near 0.02 with noise scale near 28. Retune for the object's size and mapping. Compare a moving highlight with the silhouette held in view. Noise Roughness affects pattern detail, shader Roughness affects highlight spread and bump cannot create an overlapping edge.
 
+## Check where a missing cast shadow went
+
+For a floating catalog image, inspect beyond the camera border and then look from the side. A receiver lowered below the subject can still supply the background while its shadows land outside the crop. Under a directional key, a point at height h above a horizontal receiver projects roughly h × tan(θ) sideways, where θ is the ray angle from vertical. A key straight overhead gives no sideways displacement. For an oblique camera, inspect the actual projection through the camera. Allow extra room for the soft edge and confirm the plane still fills every corner.
+
+Freeze the camera, view transform, key and material. Compare one recessed detail, one rounded edge and the shadow of a separate object. Widen the Area fill at fixed power first, then adjust its power separately. Check the dark side for lost relief. A sharp cast edge from the Sun can coexist with a broad fill. If a bright side and a dark side still read clearly but the shadow is absent, inspect receiver height before blaming the shader.
+
+Keep the offset receiver specific to the intended still. For a prop that must sit on a shelf or a character that plants a foot, restore the actual support height and check contact through the entire move. A different crop or turn can reveal the displaced shadows.
+
 ## Diagnose a color shift across workspaces
 
 Keep a fixed view of a matte neighbor, the target surface and a cast shadow. If a new Base Color seems to do nothing, check the active slot and trace its socket first. Solid view can show a separate Viewport Display color. Material Preview can introduce a studio environment as soon as the workspace changes. Compare again with scene lights and World, matching the engine, view transform, Look and exposure. An unchanged shader can look much paler against a different environment.

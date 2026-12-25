@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for Real Snow face selection, mirrored supports and generated mesh cost across Blender packages.
+
 - Added a moving shot check for local grading and the timing of procedural lamp patterns.
 
 - Added motion checks for airborne particles and compact flock routes through dense scenery.

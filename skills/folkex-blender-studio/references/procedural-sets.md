@@ -716,6 +716,13 @@ Record the frame rate and the time of each camera endpoint, lamp pattern key and
 
 For a grade approved on a still, follow one bright fern and a dark trunk over those same positions. Wait for the Viewer to update after each change. Check whether a local correction stays attached to the subject when it passes a foreground trunk. If the correction hangs in the air, separate a deliberate screen vignette from a mask that needs tracking and occlusion. Keep proposed still retouching separate from the verified animation settings.
 
+## Check snow generation on a mirrored slope
+
+1. Identify the running Blender build and how Real Snow is packaged. The same add-on version can appear in a bundled script and a newer extension with a higher minimum Blender version. Check the manifest and the actual loaded path. Matching version numbers alone do not establish compatibility.
+2. If a small reference block receives snow but the terrain stays bare at full coverage, inspect Selected Faces and the actual face selection on the terrain. Percentage applies within the eligible region. Preserve any intentional restriction. On a separate diagnostic copy compare the selected region with all eligible faces at the same height and coverage.
+3. If snow appears on the wrong side or changes the profile unexpectedly, inspect face orientation, transform signs and the generated object from the side. Compare generation on an unmirrored copy with mirroring the finished layer into position. Check contact and camera clearance again. A discrepancy on one mesh does not establish a universal mirror bug.
+4. Inspect the new mesh and its modifier stack before repeating the operation. A sheet of snow can have many more faces than the support even after decimation. Check subdivision at viewport and render levels. If the preview stalls, first determine whether repeated trials have left overlapping layers.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

@@ -696,6 +696,13 @@ A scatter preset may create one particle system with several species, or several
 3. Inspect the pools on the receiver and the shafts in the air separately. A hard vertical cutoff through several shafts at once suggests checking the finite fog boundary in an overview. After resizing the enclosure, recheck haze from the shot camera. A longer path inside a uniform medium can obscure the far trees at unchanged density.
 4. Hold the lamp and camera fixed while checking keyed W on a 4D Noise Texture. Compare a small receiver patch near the start, middle and end. Larger texture scale can create finer pools. Changing W can reshape them with no lamp motion. Linear interpolation of W guarantees neither uniform light changes nor a seamless loop. Check the last to first transition independently.
 
+## Check the walking route before adding forest instances
+
+- Compare ground clearance at the two travel keys and in the middle. Copy just the height coordinate when leveling a walk on flat ground. Copying the entire location can erase the forward motion. Follow the center of the frame throughout the move. A close trunk passing along one edge gives parallax. A trunk covering the destination for several beats warrants a route or layout check.
+- Hide the extra instances for the first pass and keep their source collection available. Inspect every copy after changing the source seed. Check the collection of any new horizon mesh before accepting the layout. Move unique distant scenery out of the repeating collection, restore the copies and inspect from above for repeated ridges.
+- When shafts stop at the canopy, inspect the line from the light to the receiving leaves in side view. Check shadow visibility separately from camera visibility on any blocking plane. Hiding a flag from primary rays can leave shadows and reflections in the image. Move the flag in a diagnostic copy and compare both the shaft and the pool on the ground.
+- Trace any camera ray factor connected to volume density. A multiplier there selects which paths encounter the medium. Compare a constant density in a diagnostic copy at fixed exposure and check indirect fill as well as the visible haze. Record the original connection and restore it before evaluating the shot.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

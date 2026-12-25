@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a walking camera test for shared forest patches and separate checks for ray visibility and fog density.
+
 - Added a way to verify animated lamp patterns and separate fog box coverage from density.
 
 - Added particle tile cost checks, World color link tracing and a masked spotlight diagnostic with power unit checks.

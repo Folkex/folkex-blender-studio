@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a counter workflow that separates relief, storage depth, door fit and scaling about individual centers.
+
 - Added separate checks for cord overrun, an open center and the result after committing curve deformation.
 
 - Separated the twist of a four-profile cord from the open basket guide and its level end extensions.

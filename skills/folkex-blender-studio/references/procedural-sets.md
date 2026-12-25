@@ -13,6 +13,14 @@ Keep the wider path separate. With the verified Extra Curve Objects spiral opera
 3. If only the center remains open, inspect the start of the guide. Extend the inner end in its horizontal plane and check the bottom for intersections and the rim for a shifted endpoint. Changing the number of iterations to cover a local hole can bring back the projecting tail.
 4. Keep an editable master with the guide intact. On a delivery copy apply the stack from the top down and compare the silhouette before separating it from the guide. Check the base against each new support after scaling a duplicate. A closed-looking silhouette cannot establish mesh continuity.
 
+## Put relief on one side of a counter and storage on the other
+
+Start with a block seated on the finished floor. Bevel a horizontal loop with a single segment to define the middle band. Select the narrow side bands against the top and bottom and extrude along normals. Inspect the short end for a consistent overhang and check Offset Even at the corners. Divide the main face into bays with centered vertical cuts.
+
+- For a raised center in each bay, use an individual inset, recess the centers together, inset a narrower border and bring the centers forward again. Scale the disjoint centers with Individual Origins. Individual inset creates a border per face. The pivot keeps the center of each selected island in place when resizing. If the two outside panels drift toward the middle, check the pivot. Restore Median Point afterward.
+- Preserve a copy of one flat rear bay before carving the openings. Separate it and hide that panel temporarily on the working copy. Inset the rear faces individually and extrude inward. Check in section that the cavities stop short of the deepest front groove. If thinning the counter, check both the remaining wall and the outline of the saved panel again.
+- Restore the panel, center its origin and give it thickness. Inspect the face from the side between the overhangs. Space copies in elevation and inspect the gaps after beveling. Avoid z-fighting, overlapping neighbors and a door behind its frame. Parent the panels to the body for placement. A centered origin helps with fitting. Move the pivot to the hinge line separately if the door must open.
+
 ## Count the supports after rounding a furniture set
 
 Before copying a tray bevel, record each support count, the open space under each seat, the second side of the folding sign and the modifier order on every receiving mesh. Copy Modifiers replaces the recipient stack. A shelf can look better at the same moment three legs vanish. On a separate copy, transfer just the intended bevel where possible and keep the original mirror relationships.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for inherited rigid body roles, apparent alignment in one view, motion control and the limits of a mass comparison against a passive support.
+
 - Added a way to diagnose divergent prop landings from release tilt, first contact, rebound and travel, with separate evidence for a live demonstration and a cached simulation.
 
 - Added a two-camera window lighting check and separate dark-line repairs for real and mirrored pane geometry.

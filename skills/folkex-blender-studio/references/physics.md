@@ -16,6 +16,19 @@ Read separation from the support after impact as evidence of rebound. Track side
 
 Keep the evidence for each take separate. A filmed object beside an idle viewport is a motion reference. To claim a simulated result, find the corresponding moving object and advancing scene frames. To claim a bake, also verify the stored cache and its range.
 
+## Why a platform stays still
+
+A stationary mesh could be decorative or could support a falling body. Use the selected object's name and **Physics Properties → Rigid Body** to resolve the difference. The separate Collision button alone does not establish membership in the rigid body world.
+
+| Observation | What to check next |
+| --- | --- |
+| The support falls with the prop | A duplicate may inherit Active and Dynamic. Check the copy's Type and whether it is supposed to be a Passive support. |
+| The prop stays suspended | Check that the prop has a body, is Active with Dynamic enabled, and whether Animated gives control to animation. Establish that the timeline actually advanced. |
+| The prop misses a platform that looks aligned | Compare the starting gap and footprint in a second view. Track the first contact and whether the body then leaves a sloping edge. |
+| A heavier prop still falls in the same time | Under uniform gravity alone, mass does not set free-fall acceleration. Check the release height, gravity and time scale. A passive target cannot show recoil. |
+
+Check dimensions in scene units separately from scale factors and mass in kilograms. A weight is a force. Solid shading's Random color can help follow copies, though two colors may be similar. Confirm identity in the Outliner. A short scene range can repeat the impact for inspection. Record both frame limits, since the reset can hide the later fall and is independent of any cache range.
+
 ## Rigid bodies and guides
 
 Check the object's transform, dimensions, collision proxy and margin before comparing friction or bounce. Distinguish an active body, a passive collider and a body driven by animation. Record transitions between animation and simulation. Identify the two connected objects, pivot position and local basis of each constraint.

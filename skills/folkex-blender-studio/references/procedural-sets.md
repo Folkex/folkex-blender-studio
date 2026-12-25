@@ -488,6 +488,18 @@ Record output frame rate and range, particle start, end and lifetime, and the ac
 
 When revising the ridge under a populated path, record each scatter slot before changing visibility. Check the remapped surface, painted weights, contact beneath stones and framing after the sculpt. Compare with the same scatter and grade before attributing a difference to shape alone.
 
+### Distinguish an orbiting card from a falling blade
+
+Compare the wire outline, the opaque part of the leaf and the object origin from the side. A newly separated card can still rotate about the trunk. Centering its origin on the mesh can leave the visible blade off center if the texture includes a long transparent margin. Inspect the stem and tip in material preview after straightening a kink or shortening the strip. A large orbit of the whole silhouette calls for a pivot check before increasing drag.
+
+Follow two leaves from birth. Similar starting angles suggest inspecting orientation and phase variation. A blade that never turns after release calls for checking dynamic rotation, the angular velocity axis and amount. Compare silhouettes at equal frame intervals against a stationary background. Vary mass and drag separately. On impact, read friction in the collider's particle section and check the position of the simulated point against the extent of the tilted blade.
+
+### Resolve a missing leaf in a moving shot
+
+Compare a frame reached by continuous playback with a direct jump to the same frame. Keep the camera and emitter fixed. If the particle positions differ, verify the cache owner, evaluated range and bake state. An in-memory frame count alone cannot establish persistence after reopening. If the positions agree, inspect the card edge-on and check focus before changing the simulation.
+
+In the active camera data, follow the focus object to its collection. A numbered duplicate of a subject marker can be an enclosing fog box. A disabled distance value describes the manual setting even when the camera is using an object. On a diagnostic copy, compare the intended target with a fixed distance near the middle of the walk. Use the same aperture and check the first crossing, closest pass and destination with foreground grass restored.
+
 ## Reconcile a recovered grade with the saved scene
 
 After reopening a scene, check the terrain silhouette and the compositor chain independently. The shape repair may be saved even when the latest color nodes are gone. Record the actual build, open the verified working copy with scripts disabled, inspect both output branches and obtain a fresh still before evaluating color. A blank backdrop can simply mean the previous render is unavailable.

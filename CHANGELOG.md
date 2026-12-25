@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a spin and contact diagnostic for detached foliage and a focus check for a camera moving through leaves.
+
 - Added checks for sparse roof coverage under fixed weights and for terrain edges exposed by a second camera.
 
 - Added a tracing sequence for patterned spotlights, ray-dependent fog and planes that can block new lighting.

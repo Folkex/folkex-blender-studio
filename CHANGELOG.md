@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added particle tile cost checks, World color link tracing and a masked spotlight diagnostic with power unit checks.
+
 - Added a test for integer species weights, grass patch copies and wind on converted trees.
 
 - Added a flat receiver test for leaf shadows and a render status check for sampling claims.

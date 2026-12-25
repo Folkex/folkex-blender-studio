@@ -682,6 +682,13 @@ A scatter preset may create one particle system with several species, or several
 3. Inspect every added rock system before copying the patch. A large count on one row can obscure the grass even if the other rock layers are sparse. Compare totals and scatter settings on an early copy after editing the source. A new system added after duplication can be absent from the copy.
 4. For wind on a library tree, record its starting object type and inspect the animation controls. If the approved workflow requires conversion, retain the linked original and convert a working copy. Confirm the new object type, add the animation and check a branch tip against the trunk over a loop. Ground cover needs a separate motion check.
 
+## Check field copies and patterned light separately
+
+- Record visible objects, mesh faces and instance settings before duplicating a ground patch. Compare the difference per copy with the emitter topology and the sum of all active systems. A large jump in object count alongside a handful of new faces can hide heavy instance work. Check render memory and timing independently. Review shared user counts on particle settings before changing scale across tiles.
+- When an environment suddenly goes white, follow the image through its color adjustments into Background Color, then follow Background into World Output Surface. A curve with an unconnected white input can lose the entire image. Test a channel correction separately from the combined exposure adjustment.
+- For a perforated shadow screen, record the number of grid cells along each side, the remaining face count and the openings edited by hand. Test the projection on the ground with the medium absent in a diagnostic copy. Check that the light, screen and target keep their intended order through the motion. Use the parent relationship to distinguish moving the assembly from changing the projection within it.
+- Confirm a lamp's unit selector, typed digits and reformatted value before trusting narration. A megawatt readout represents a million watts per unit. Carry the reference scene scale, source radius, cone, falloff and exposure with it. Sample the first and last playback frames as well as the keyed endpoints. A matching position outside the playback range can leave a jump on repeat.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

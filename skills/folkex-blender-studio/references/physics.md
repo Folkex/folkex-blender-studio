@@ -256,6 +256,8 @@ A stale cloth cache and an incomplete attachment can show up in succession. A st
 
 Compare the weighted pin group and the Hook selection or influence on those same points. New vertices can inherit weights without sharing the same controller motion. Follow an old point and its new neighbor through the pull. Confirm that both track the moving edge while the first free row still bends. A detailed fold elsewhere or a completed bake does not establish that the binding is correct.
 
+When the repair replaces a controller, check its target, transforms and key timing again. A newly created Empty will not inherit the old pull simply because it occupies the same spot. Preserve the original action for comparison. If a cut also changes the selected pin group, label the cause of the improvement unresolved. Use the scene frame number to order the covered pose, the pull and final clearance. A scrub back to a covered pose can look like a second fall. Report the visible repair separately for edge continuity, free folds and clearance.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

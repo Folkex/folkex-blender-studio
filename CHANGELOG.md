@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for controller replacement, edit cuts and reversed playback during a cloth repair.
+
 - Added a check for alternating edge motion after cloth topology changes, independent of visible cache artifacts.
 
 - Added checks for hooked cloth reveals, pin membership, controller order, trailing edges and obsolete floor contact after reframing.

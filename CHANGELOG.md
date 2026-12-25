@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a fresh-file check for asset catalogs, multipart props and support objects brought in by particle systems.
+
 - Added a two-emitter garnish check for occluded weights, shared counts and apparent density across a joint.
 
 - Separated source alignment, normal-axis phase and root placement for thin pieces over a finer particle layer.

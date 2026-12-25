@@ -1,5 +1,14 @@
 # Read a procedural environment
 
+## Verify a reusable prop outside its source scene
+
+Decide what a single drag should place. Marking three selected objects as assets produces three entries. To keep a multipart prop editable, retain the source and check whether a collection asset fits the destination. If a single mesh is required, join compatible meshes on a copy with the intended base active last. Compare the pivot, dimensions, material assignments, modifier stacks and particle coverage on each former part. A joined mesh can keep the material slots while losing part of a two-emitter effect.
+
+1. Mark the intended data in the Outliner. In the Asset Browser, check Current File → Unassigned. Give near-identical thumbnails distinct names, record the source and verified usage terms, then assign them to a catalog.
+2. For cross-file browsing, check Preferences → File Paths → Asset Libraries. Save the asset file inside the registered directory. Keep its catalog definitions with the library. In a clean destination, check the library selector, catalog, filters and effective import method. Follow Preferences can resolve to Append (Reuse Data). A thumbnail visible only under Current File proves local marking.
+3. Drop one prop using the placement grid. Check actual ground contact from the side and compare dimensions at the intended unit scale. Inspect all new Outliner entries. A decorated roll can bring in a separate seed object because the particle system still needs its source. Confirm that reference, source visibility and shadows before treating an unexpected mesh as clutter.
+4. Check a second drop for shared materials or mesh data. Verify both copies before local edits. Confirm external dependencies separately. A catalog is an organizational tool and does not package textures or make an object ready for a game engine.
+
 ## Compare a light particle preview with a dense dusting
 
 - On a verified legacy Hair setup, check Render As before changing the model. A small emitter can vanish behind long default paths. For mesh grains choose Object and confirm the Instance Object, its dimensions at applied scale, the Object Scale option and the system's Render Scale. Inspect the parked source for shadows inside the shot even when the source is outside the camera border.

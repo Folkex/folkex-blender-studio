@@ -14,6 +14,14 @@ Paint on the recipient. A spiral can use a continuous high-weight crown. A score
 
 Independent settings can still reference the same grain object. A source material edit then reaches both dustings. Keep one pale and one dark emitter in the same comparison when grading shared grains. If the change should be local, verify a separate source and material on that system.
 
+## Lay thin instances over a fine dusting
+
+Keep a distinct system for larger pieces on the same emitter. Both systems may read the same Density group while using different objects, counts and child settings. For individually readable pieces start with Children set to None. Verify the active system and the selected source before moving any controls.
+
+1. With only a few samples visible, inspect the widest face at the top and shoulder. If every slice stands on edge, check Render → Object → Object Rotation and the source's local axes. A flat XY source in one legacy setup needed a quarter turn around Y on the source object. Record the resulting transform. Applying the rotation changes the basis, so recheck other systems sharing that source before committing.
+2. Under Advanced, enable Rotation and inspect Orientation Axis. With Normal as the axis, start at zero tilt variation. Vary Randomize Phase to turn the slices around that axis while retaining their contact. Inspect the rim at a grazing angle. Changing Seed redistributes roots and can hide an orientation error without fixing it.
+3. Compare layouts with the same count and scale, then tune how much of the underlying dust is still visible. Count visible pieces separately from Number. If a large slice crosses a groove even though its root is on the crest, inset its density region on a separate group. Leave the fine layer's mask intact.
+
 ## Count the subdivision already in the mesh
 
 When a smoothed dome has more geometry than its visible modifier suggests, compare the saved cage with the current base mesh. A level-two Catmull-Clark pass applied to an ordinary quad produces sixteen quads in that patch. A fresh level-two pass on the result shows the same number in its panel but evaluates to 256 quads from the original face, before triangulation. This estimate assumes regular quads, no adaptive subdivision and no intervening edits.

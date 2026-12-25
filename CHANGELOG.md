@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated source alignment, normal-axis phase and root placement for thin pieces over a finer particle layer.
+
 - Added a four-part audit for copied particle modifiers, separate emitter weights and shared grain colors on dissimilar surfaces.
 
 - Added legacy object-particle checks for path display, child budgets, off-camera sources and the coverage change after binding a density group.

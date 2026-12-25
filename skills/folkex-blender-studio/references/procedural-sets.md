@@ -916,6 +916,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Compare a fresh evaluation from the same start frame with a fixed seed. Track a few large bubbles against the architecture while watching the finer lateral drift. A change of seed, wind strength or particle size during the test makes it harder to isolate the cause.
 - Once the fields work independently, inspect the nearest specks in camera view. If they read as more bubbles, first reduce their projected size and check variation. Retest the far view for lost detail before increasing the count.
 
+## Check the seabed before lighting
+
+- Record the two Show Emitter controls per particle system. A viewport can show only the particles while the render still includes a box or plane. Inspect both flags, the emitter material and the intended output before diagnosing a pale floor or obstruction.
+- Check the exact map selection for sand and rock independently. Confirm the active displacement image when an EXR and a smaller JPG sit side by side. Verify whether AO and bump were selected for this material, even when a second project uses the same asset identifier. Keep separate originals until identity is confirmed.
+- Follow the coordinate wire to the mapping node, then trace the same vector through albedo, roughness, normal and height. Look for an offset between highlights and visible grains. Compare a crop close to the camera and the first frame where a nearby rock crosses the frame edge.
+- Check the physical scale of both UV layouts. Equal mapping values can produce different apparent grain sizes. Review grazing-angle detail and repetition along the camera move before compensating with lighting or subdivision.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

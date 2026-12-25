@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate missing fragment assignments from wrong Mix Shader socket connections and verify the camera and reflection branches in motion.
+
 - Document opening rotation checks, separate movie time offsets on nested surfaces, horizon opacity and camera-dependent haze.
 
 - Explain why tinting an animated emissive surface can reveal the mask between cues and how to test the movie, mask and emission paths separately.

@@ -801,6 +801,14 @@ Add an angular offset to the moving value before the per-instance multiplication
 - For an emissive horizon, trace whether opacity comes from image Alpha or a ramp on Color. In the latter case adjusting the ramp changes coverage while leaving the color branch intact. Check the band height against the ridge and the edges of the plane at both ends of the camera move. A viewport mask cannot increase plane coverage.
 - If haze is gated by Is Camera Ray multiplied by a density scalar, inspect reflections and transmission separately. This changes which rays encounter the volume. Judge it from the shot and avoid assuming physical equivalence or a particular speedup.
 
+## Separate assignment gaps from ray routing errors
+
+A white strip across a fractured path can have two causes at once. Check one small source object, a large tile and a visible instance. Confirm the active material and assigned faces first. For a set meant to share a material, select the targets and make the verified source active last before Link Materials. Check the source collections separately. A high material user count alone cannot establish full coverage.
+
+Then trace every wire into Mix Shader. A ray flag dropped onto a green shader input can displace the intended surface while the original factor stays connected. A whole set of linked objects will repeat the error. With Transparent in the first slot, Glass in the second and Is Camera Ray driving Factor, primary rays see Glass and other rays take the transparent branch. Switching to Is Reflection Ray as factor can make the surface disappear from direct view. This is an art-directed visibility trick with consequences for secondary rays.
+
+Compare the same angle before and after the socket repair. Scrub a moving light or bright subject and watch its reflection pass across several pieces. Confirm the chosen ray and both shader inputs once more after any preview test.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

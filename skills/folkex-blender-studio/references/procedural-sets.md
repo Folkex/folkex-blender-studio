@@ -1083,6 +1083,14 @@ Choose three marks on one frame, such as an opening in the canopy, a shaded stre
 - Assign the second material to its own face set. Deselect all, select each slot in turn and inspect the returns inside each groove. A single material across the whole surface cannot prove that the selection survived extrusion.
 - Flare the upper ring of an open collar just inside the lobes. Inspect the overlap from below for daylight, then check the silhouette through the planned camera range. Record unresolved pinching if a future high angle would reveal it.
 
+## Separate a twisted line from its guide
+
+1. Check the profile in plan. Three overlapping circles can suggest a three-lobed cord. Keep the outer arcs, remove the internal ones and weld each junction pair separately. Trace one closed loop with two incident edges at each vertex. A misplaced axis makes the entire section orbit as it turns. For a centered twist check the axis against all three lobes.
+2. Inspect the Screw result from the side. At a full turn per iteration, the axial distance of one turn controls pitch. Iterations control the number of repeats. Measure the generated length after object scaling. A ring in plan alone says little about the rise. Check the apparent rope width beside its attachment before changing pitch.
+3. Add Curve after Screw. Align a straight guide with the strand and check both origins. Vector handles make the initial segment easy to inspect. Read the deformation axis in local space. A vertical strand in the viewport can still require local X. Pull one control sideways and restore it before changing to automatic handles for a soft bow.
+4. Move the mesh and its guide together to place the assembly. Edit the guide alone to seat the tips. Inspect both ends from underneath and along the next side. Turn overlays off briefly to distinguish handles from exposed geometry. For a suspended load, compare the arc to a taut line and explain any pronounced slack.
+5. Duplicate mesh and guide as a pair. Confirm each copy targets its own guide by perturbing one point and undoing. Reflection can reverse the apparent winding. If identical lay matters, compare the diagonal ridges and adjust the guide placement without reflecting the strand. Check for crossed lines and corners missed in depth before grouping the assembly.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

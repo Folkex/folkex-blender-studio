@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a procedure to separate rope pitch, bend, attachment and winding errors before copying a suspension rig.
+
 - Added checks for alternating fabric gores, taper, material boundaries and an open collar.
 
 - Added a way to isolate a blue cast in a forest and compare lighting changes at the same frame.

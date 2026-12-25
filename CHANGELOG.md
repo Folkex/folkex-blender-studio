@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for surface selection and exposed patch edges.
+
 - Added checks for independent lighting for side walls and a destination.
 
 - Added checks for checking the compositor preview against the output.

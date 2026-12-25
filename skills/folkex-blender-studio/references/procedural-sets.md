@@ -1069,6 +1069,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - With a strong diagnostic light, identify which faces receive it. Record exposure and strength separately. Return to working levels and compare through the full medium.
 - Check the opening view for a readable route and the destination view for a clear hierarchy. A wall that guides the eye from afar may dominate at the end of the move.
 
+## Surface selection and exposed patch edges
+
+- Compare the active object, mesh and material header before adjusting small stones over a broad floor. If a curve changes the entire bed, undo the test and confirm which object is active.
+- Inspect the patch from the side and through the moving camera. Turning a cluster can reveal an open cut edge even after the colors match.
+- Record the render threshold next to the sample cap. A neighboring viewport threshold can look like the suggested final setting. Verify both fields before drawing timing conclusions.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

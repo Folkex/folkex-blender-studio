@@ -1015,6 +1015,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Set the route endpoints and inspect each change of slope between them. Adjust body height and tilt at contact frames. Scrub on either side to catch a new slide or a lifted opposite foot.
 - Check the exit behind an obstacle from above and through the camera. Confirm that disappearing legs pass behind the obstacle without cutting through it.
 
+## Lighting fine particles independently
+
+- Put the intended particle receivers in the light link and expand the nested collection. Use a conspicuous test strength and rotate the light while watching one bubble against a dark patch.
+- If the reflection moves but smaller flecks remain hard to see, check their projected size at delivery resolution before raising the count. More particles can obscure the silhouette without resolving a single fleck.
+- Return the light to its working strength and inspect a bright foreground surface outside the link. Check any new shadow blocker separately for a conspicuous straight edge.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

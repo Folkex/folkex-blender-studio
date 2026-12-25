@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for lighting fine particles independently.
+
 - Added checks for foot contact between travel keys.
 
 - Added checks for reading a small moving rig inside a crowded set.

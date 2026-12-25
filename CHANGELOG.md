@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added folded card and two-panel divider fitting checks for a shared ledge.
+
 - Added terminal support checks and a rotated slat reference for paired runners.
 
 - Added a rail-derived tong profile with mirror, wall and contact checks.

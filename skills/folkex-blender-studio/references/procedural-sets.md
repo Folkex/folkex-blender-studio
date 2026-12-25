@@ -51,6 +51,14 @@ Derive a small base from the counter, reduce the inherited bevel and give the pe
 
 For a small slatted display next to the screen, a rotated crosspiece can serve as the mirror reference for its two runners. Its short local axis controls repetition, its long local axis separates the runners. Before joining, keep a live master. On a working copy move repeat operations ahead of shared thickness and rounding when appropriate, and verify the evaluated spacing again. Applying a late Array can change its input dimensions. Compare slat count, width, both runner contacts and edge highlights before making linked sets.
 
+## Fit a folded card and a two-panel divider to the same ledge
+
+Make the card from a flat footprint on the counter. Extrude the customer-facing edge upward, then shift only that edge back a little in profile. Use inward Solidify with even thickness before a small bevel to retain the outer face. Check for a flat foot and a clean inside fold. Establish the space the card occupies before positioning the divider.
+
+Place three square posts around two adjacent sides in plan. Link the posts if their section and height match. Derive the first pane from an inside face, separate it, center the origin and fit the span. Apply scale, round only the two upper vertices and check that the arcs rise just above the posts. Center the wall with Solidify at zero offset before bevel. Rotate an independent copy a quarter turn, then move its entire end including the corner arc to shorten the return. Recenter the origin. Scaling the whole panel to length can stretch its corner.
+
+Look down on the shared post and then along each pane. Each sheet should land on the post centerline with no protruding edge, and the card should clear both. Check for two panes and three posts after parenting. Solid shading establishes fit only. Readability through the divider needs a separate material and camera check.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

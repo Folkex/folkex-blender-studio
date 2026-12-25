@@ -728,6 +728,14 @@ For a dedicated light, trace the light object to its Light Linking collection an
 
 Read the active light type after duplication. An area light can retain a data name beginning with Sun. For a Sun check direction, angle and strength. For an area light check position, orientation, size, spread, normalization, power and exposure. Moving a Sun closer cannot produce the same falloff as moving an area light. Record the committed power together with the light's exposure, since one stop doubles or halves the contribution at otherwise fixed settings.
 
+## Trace a missing horizon in three passes
+
+1. Identify the physical source. A narrow rectangular light can make a continuous band in fog with no image on it. A separate image plane can carry stars above that band. To locate a cut edge, follow one identifiable star, the lit band and its reflection through the move. If the band ends short, inspect the light's long side, direction and spread. A half turn in the transform and a half sphere of spread describe different things.
+2. Check the plane in isolation from the same camera, then in the scene from a side view. If only the latter cuts it off, read the free view's clip range. If the camera alone loses it, read the camera range. Check the farthest part of a tilted plane. If both show a whole image in isolation, inspect foreground occlusion and the distance through fog. Increasing emission first can make the isolated image unreadable and still leave a clipped backdrop missing.
+3. Trace the opacity input to its source. Image Color can feed emission directly and feed Alpha through a grayscale ramp. In this case moving the black stop can remove faint stars, even if the file has an opaque alpha channel throughout. Compare a dim star, a bright one and the dark gap beside them before changing the exposure of the entire shot.
+
+A moving blue accent may come from a movie on the subject. Find the same recognizable motif at two scene frames and record its interval. A shift of both cues by the same amount suggests a start or offset change. A changed interval warrants checking playback rate, frame mapping and looping. Test a wrap separately. Read the committed fields after scrubbing.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Diagnose clipped horizons, strip light coverage, color-driven opacity and late movie cues with separate visibility and timing checks.
+
 - Separate density trials from scattering direction and trace light linking, active light type and exposure when a small subject disappears against fog.
 
 - Track root contact, reflected branches and the changing canopy opening through a wide camera move. Check viewport lighting before diagnosing dark foliage.

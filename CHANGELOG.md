@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a particle patch transfer check for duplicate linked names, editable settings and independent road exclusions.
+
 - Distinguish camera travel, projected motion and shake timing before measuring a planted shot.
 
 - Add a sky and cloud diagnostic for linked grades, independent opacity and physical card clipping.

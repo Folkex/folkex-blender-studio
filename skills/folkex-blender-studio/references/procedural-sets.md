@@ -906,6 +906,14 @@ For Camera Shakify record the exact preset, influence, scale, speed, timing mode
 
 Keep the Cycles compute device distinct from the compositor device. For a time estimate measure the first frame and a later frame separately, recording Persistent Data, the actual render sample cap, noise threshold, denoising and memory usage. A preview of empty terrain is a poor predictor of full vegetation cost.
 
+## Transfer a particle patch without losing its masks
+
+- Confirm the dragged preset by its Outliner name and particle setting IDs. A tooltip may describe the adjacent thumbnail. Check season and variant in the full names. Count the settings themselves. Two grass components can share a patch with a third flower component.
+- In an editable working scene inspect the Asset Browser import method **before** dragging. If the intended controls are read-only, compare their library path and icon with the local settings. Where editable copies are intended and permitted, choose Append for the same verified asset, then pick the local entries on the target. An earlier linked entry may remain in the list under the very same display name. Check user counts before making edits that could also change the source patch.
+- A grayscale material mask and vertex weights are two different data sources. If the weight colors hide a winding depression, temporarily hide the overlay to trace the surface, restore it and inspect the entire strip. Close low-weight slivers down the center while preserving a soft shoulder. Check the width again from the moving camera.
+- Copy the exact vertex group spelling from the target. Assign it to **Density** on one system. High weights on the road should trace the route before inversion and clear its center after inversion. Verify that change for each grass system. If one strip of planting remains, identify the responsible layer before repainting. Leave flower placement an independent decision.
+- A nearly empty view can mean too few instances, small meshes or reduced viewport display. Hold two of those controls fixed while diagnosing the third. Inspect an edge at eye level before judging a field by its colored selection outline.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

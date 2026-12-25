@@ -8,6 +8,14 @@ Record scene start and end, frame rate and base, current frame, cache start and 
 
 In a clip, measure elapsed time from the frame counter only when playback speed and frame rate are known. Separate the beginning of the screen recording from the scene's first frame. A cut, scrub or repeated playback invalidates the assumption that these clocks run together.
 
+## Compare a drop by first contact
+
+For a prop released from a hand, match an identifiable corner or marking through the last held frame, the first free frame, impact and rest. Two takes from the same height can end on different faces if one lands on an edge and tips. Check the release tilt, spin and lateral movement before attributing the difference to friction.
+
+Read separation from the support after impact as evidence of rebound. Track sideways travel against a fixed point on the support and watch whether the face changes. Sliding and tumbling can cover the same distance. A close crop that loses the prop can establish its exit direction but cannot establish the resting face. If an impact falls between samples, inspect the intervening frames before drawing conclusions.
+
+Keep the evidence for each take separate. A filmed object beside an idle viewport is a motion reference. To claim a simulated result, find the corresponding moving object and advancing scene frames. To claim a bake, also verify the stored cache and its range.
+
 ## Rigid bodies and guides
 
 Check the object's transform, dimensions, collision proxy and margin before comparing friction or bounce. Distinguish an active body, a passive collider and a body driven by animation. Record transitions between animation and simulation. Identify the two connected objects, pivot position and local basis of each constraint.

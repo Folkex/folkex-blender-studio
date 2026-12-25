@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to diagnose divergent prop landings from release tilt, first contact, rebound and travel, with separate evidence for a live demonstration and a cached simulation.
+
 - Added a two-camera window lighting check and separate dark-line repairs for real and mirrored pane geometry.
 
 - Added a light-type conversion diagnosis, a ground bounce check and a section check for tilted stock.

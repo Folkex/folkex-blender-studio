@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a three-part diagnosis for rigid body copies, applied arrays that move as a unit and separated objects with coincident pivots.
+
 - Added a profile-based check for proxy clipping, false support, rebound versus travel, and inactive versus enabled collision margins.
 
 - Added checks for inherited rigid body roles, apparent alignment in one view, motion control and the limits of a mass comparison against a passive support.

@@ -38,6 +38,16 @@ Check dimensions in scene units separately from scale factors and mass in kilogr
 
 For an intentionally hovering prop, document the desired clearance separately from the explanation. A contact offset can suggest an invisible barrier on screen without demonstrating a force field.
 
+## Audit repeated rigid bodies
+
+When similar props behave differently, separate three questions.
+
+- **Who supplied the settings?** A newly added mesh can lack the body of an otherwise identical neighbor. In footage of **Object → Rigid Body → Copy from Active**, identify the recipients first and the configured source selected last. Here “active” means the active selection. Check that the floor is outside the selection. Compare a recipient's type, mass, collision shape, surface response and margin checkbox with the source. A one-time copy does not demonstrate linked future edits.
+- **How many objects can move?** If a row tips like a single bar, count objects in the Outliner. Applying an Array can leave several disconnected mesh islands inside one object. In the recorded workflow, **Edit Mode → Separate → By Loose Parts** makes independent objects from disconnected repeats. This relies on each desired prop being one connected island. Welded neighbors or separate decorative parts change the count.
+- **Where is each pivot?** After separation, distinct objects may still have origins at the first copy's center. Compare the origin dots with the visible centers at both ends of the row, with overlays visible. For uniform balls, **Set Origin → Origin to Geometry** recenters the pivots while preserving the visible layout. **Geometry to Origin** moves geometry. Keep intentional hinge offsets and authored rig pivots separate from this diagnosis.
+
+Check the next recorded contact for independent changes in spacing and rotation. Matching settings do not force matching trajectories when release locations and neighboring impacts differ.
+
 ## Rigid bodies and guides
 
 Check the object's transform, dimensions, collision proxy and margin before comparing friction or bounce. Distinguish an active body, a passive collider and a body driven by animation. Record transitions between animation and simulation. Identify the two connected objects, pivot position and local basis of each constraint.

@@ -953,6 +953,14 @@ For one high-weight path, compare two complementary uses of the same group culli
 
 A heavy scatter count warning and a viewport/render modifier mismatch need separate checks. Reduce preview load with the available visibility controls and inspect one rock size at a time. Check the target surface modifier stack for viewport and render differences, including subdivision. Until they agree, a responsive preview cannot establish the final distribution. Record instance density per unit area separately from the estimated total.
 
+## Read distant flocks and near insects at camera scale
+
+For a flock driven by curves, record route coverage, route spacing, instance scale and amount separately. Compare the silhouettes with the guides hidden and with the same camera and frame. Count the birds visible against sky, cloud and architecture. An amount input may cover a much wider route than the camera sees. If several birds move like a stripe, inspect path spacing and the count before enlarging the models. Recheck the camera move for tangents at the roof line.
+
+A foreground insect patch can read where an identical one at the horizon disappears. Inspect the patch from the side to see where it meets the camera path. After duplicating, check the active object, modifier inputs and shared node group user count. Test a per-object change to a vector or density on the copy and confirm that the source keeps its settings. Avoid editing the shared graph to adjust just one patch.
+
+Distinguish trajectory limits from a direct motion speed control. At fixed camera, density and trajectory, measure the displacement of a recognizable instance over the same frame interval. Check viewport playback rate separately. A slow preview can obscure a large change in frame-to-frame travel. Record any asset-specific warning about realizing instances for animation. Verify the switch and the actual wing poses on several output frames before relying on a single still. Do not generalize that switch to other instancers.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

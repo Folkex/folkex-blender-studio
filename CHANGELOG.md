@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Trace painted path masks through separate surface and relief mixes, including a displaced input connected to its own mix factor.
+
 - Add camera and grazing-angle checks for path occlusion, slope orientation and localized smoothing of sculpted banks.
 
 - Document how to preserve local terrain relief while separating sampling density, object scale and smoothing order.

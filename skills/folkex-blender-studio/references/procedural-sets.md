@@ -861,6 +861,13 @@ Use one camera view as a stationary witness. Turn off Camera to View when framin
 
 Use a named brush such as Clay Strips, checking its direction and strength. The shelf position can change across builds. On a working copy, carve the main bend from above with the inverted stroke. Rotate to a grazing angle and smooth just the high lips where the trail disappears. A continuous black seam in the camera view calls for a bank-height check before changing the path color. Look for a readable entrance, a visible turn and a clear arrival point. Repeat at the nearest camera position before painting scatter masks.
 
+## Check a painted trail from image to displacement
+
+1. Inspect the active paint target and a test stroke in the flat image editor. Paint mode can show the correct stripe with no shader connection at all. A temporary Base Color preview on a working copy tests UV alignment. Record image interpretation and the output socket used. An opaque alpha channel will not reproduce a stripe painted into RGB.
+2. Save the painted image or verify it is packed, save the scene with its resolved reference, and reopen a copy to check persistence. Confirm the last dab was intentional. Verify the file behind the image name as well as the scene title.
+3. On a working copy, inspect the surface at solid black, solid white and a soft boundary. Check which shader belongs to each endpoint. Swap the two surface inputs if only their order is wrong. Keep the unique trail mask on its own coordinates when increasing texture repeats to shrink the gravel.
+4. Trace the displacement factor all the way back to its source. A displacement node can accidentally feed both a mix input and the factor. Swapping A and B leaves this fault intact even when grass and gravel colors look right. If relief must follow the same boundary, verify the same scalar mask and endpoint order in both branches. Check whether the values being combined are heights or displacement vectors and choose a matching data type. Verify the path to Material Output and inspect the edge under grazing light. A material preview showing a colored stripe cannot confirm displaced geometry.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

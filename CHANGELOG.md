@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for a copied fog box blocking the sky, per-light volume visibility, burst lifetime at the last frame and the appearance of glowing particle instances.
+
 - Diagnose clipped horizons, strip light coverage, color-driven opacity and late movie cues with separate visibility and timing checks.
 
 - Separate density trials from scattering direction and trace light linking, active light type and exposure when a small subject disappears against fog.

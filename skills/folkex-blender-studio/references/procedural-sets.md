@@ -736,6 +736,16 @@ Read the active light type after duplication. An area light can retain a data na
 
 A moving blue accent may come from a movie on the subject. Find the same recognizable motif at two scene frames and record its interval. A shift of both cues by the same amount suggests a start or offset change. A changed interval warrants checking playback rate, frame mapping and looping. Test a wrap separately. Read the committed fields after scrubbing.
 
+## Diagnose a glowing particle field in a volume
+
+A fog box and an emitter copied from it can coincide. Identify the two objects before changing a material. Trace the fog to its Volume output and the particles to their instance collection. Check from outside the box as well as through the camera. A bright solid wall in front of a valid sky can be the emitter's unshaded surface. Compare Show Emitter in Render and in Viewport Display independently on the particle system. Removing the fog shader from the copy alone can still leave a visible wall.
+
+If a fill brings out the rocks but obscures the glints, check the light object's Volume Scatter ray setting in Cycles. Compare the water highlight, near bank and distant haze while holding fog density and exposure fixed. This isolates the contribution of that source to scattering. A receiver collection answers a different question. It specifies which objects receive the light. Record each control separately and confirm any duplicated light inherited the intended values.
+
+For simultaneous births at frame B with lifetime L and no variation, inspect B + L and the preceding frame. A burst at −50 with life 350 puts the transition exactly at 300. A cache reporting 300 frames cannot prove survival at that boundary. Check the bake range and particle count there before signing off. Keep a separate diagnostic view with enlarged instances to inspect depth and coverage along the camera path. At delivery size compare one particle near a trunk, one in the sky and one over water. Check for a shared material if a color edit changes all three sources.
+
+Compare the same frame with compositor preview disabled and enabled. Bright, nearly white cores with distinct colored halos can come from separate emissive source colors. Trace the Image sockets through every active Glare node and check for muted stages. In a serial chain a later stage can spread a halo generated upstream. Check the lens dispersion value separately from distortion. Color fringes increasing toward the frame corners can persist with geometric distortion set to zero.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

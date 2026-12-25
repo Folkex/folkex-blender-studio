@@ -13,6 +13,13 @@ Keep the wider path separate. With the verified Extra Curve Objects spiral opera
 3. If only the center remains open, inspect the start of the guide. Extend the inner end in its horizontal plane and check the bottom for intersections and the rim for a shifted endpoint. Changing the number of iterations to cover a local hole can bring back the projecting tail.
 4. Keep an editable master with the guide intact. On a delivery copy apply the stack from the top down and compare the silhouette before separating it from the guide. Check the base against each new support after scaling a duplicate. A closed-looking silhouette cannot establish mesh continuity.
 
+## Roll a bag opening across its width and fit a label to the belly
+
+1. Start with an open box and a subdivision preview. Keep the bottom broad enough to stand. Narrow successive horizontal loops in depth and shift the upper rows toward the back. Read the rising shoulder from the side and preserve the front width. If the base rounds off the shelf, hold the lower contour with a nearby loop before altering the height.
+2. In an orthographic side view, select the full narrow opening and extrude in short steps around a curl. In a compatible keymap, Ctrl and right click can extrude toward the pointer. Check that each new row turns with the fold. Stop before the returning edge cuts through the shoulder. From the front the roll should span the bag. From the side it should retain a small gap. Inspect the ends and cap the terminal loop where required.
+3. Define a continuous patch on the belly with support loops. Duplicate those faces in place, separate, center the origin and extrude along normals with Offset Even. Inspect the bottom corner in profile. Subdivision treats a newly exposed boundary differently, so a patch copied from the body can float at the bottom and sink at the shoulder. Adjust individual rows before adding border support. Check for flicker, a visible air gap and an edge below the base.
+4. If the label must move with the bag, compare the stacks before joining a working copy. Joining leaves distinct mesh islands. Check the raised perimeter again under the active object's subdivision. For shelf stock, link copies and vary their turns and spacing as objects. Verify contact separately when moving one down to a counter.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

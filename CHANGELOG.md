@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a rolled bag profile and a conforming label check for curved shelf stock.
+
 - Added checks for a bent tube sleeve, open tip and front controls fitted after initial assembly.
 
 - Separated the appliance mirror plane from the split outlet center and added a scale check for small hollow fittings.

@@ -765,6 +765,14 @@ Trace the Render Layers image into two branches. Run one through Sun Beams and l
 - Key the mix at zero on the last clear frame and at the chosen value on the arrival frame. Read the actual key positions and the interpolation. Check an intermediate frame and the held value after arrival. Downstream Fog Glow can remain visible at zero. To fade both effects, verify separate controls or a shared blend around both.
 - Follow the final image to Viewer and Composite. Compare before and after glow, dispersion and curves at full resolution. A halo that erases the eyes or a colored fringe that destroys a thin silhouette needs another pass at the responsible node.
 
+## Check a moving shot over a displaced floor
+
+Record the applied width and the number of intervals across the original mesh. A single quad with fifty cuts has fifty-one intervals in each direction. Divide the width by that count. Compare the spacing with the texture coordinates and scale at the Displace modifier. A short noise scale on a coarse grid can yield broad uneven bumps through undersampling. A following subdivision modifier smooths the displaced samples. It cannot recover a crest between those samples.
+
+- Check the low camera angle against a known object. Inspect contact at the crests and troughs and check the floor edges from the nearest and farthest camera positions. Smooth shading alone can hide coarse lighting transitions while leaving an angular outline.
+- Trace the actual transform keys and the output range separately. Keys at zero and 300 span 300 intervals. An inclusive output from one through 300 at 30 fps contains ten seconds of pictures and omits the pose at zero. Inspect the first delivered frame. Verify interpolation per channel after later edits.
+- Mark the intended top and base of a distant structure in camera view before dressing the ground. Test the approach, sideways correction and final tilt separately. A constant world translation can still produce rapidly changing screen motion near the subject. Record the lens and sensor fit alongside the keys.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

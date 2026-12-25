@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for seabed sample spacing, camera keys outside the output range and a tilt reveal.
+
 - Added compositor checks for a timed Sun Beams reveal, socket order, image alignment and retained highlight detail.
 
 - Added checks for duplicated terrain, linked ridge lights and lost contrast when fog returns.

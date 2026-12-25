@@ -1075,6 +1075,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Inspect the patch from the side and through the moving camera. Turning a cluster can reveal an open cut edge even after the colors match.
 - Record the render threshold next to the sample cap. A neighboring viewport threshold can look like the suggested final setting. Verify both fields before drawing timing conclusions.
 
+## Check subject glow against facial contrast
+
+- Record whether the viewport compositor is disabled, camera only or always on. Compare the same frame with and without the grade. Separate the light on the subject from the halo added in compositing.
+- A bright cube can establish the intended point of attention. It cannot show whether the iris, upper lid, pale muzzle or fur tips will merge into the glow.
+- At the character review stage, compare a blink and head turn at both ends of the approach in the intended phone crop. If the eye line disappears, isolate the fill and glare contributions before changing the expression.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

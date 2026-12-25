@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented how to check facial contrast when replacing a lighting proxy with a character.
+
 - Added checks for surface selection and exposed patch edges.
 
 - Added checks for independent lighting for side walls and a destination.

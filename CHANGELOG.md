@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a numbered-grid check for rotated and mirrored lettering and separated full-canvas UV guides from final artwork.
+
 - Added face assignment and screen-size checks for a small emissive ring without assuming glow or light spill.
 
 - Added a controlled palette comparison and a way to distinguish glass distortion from blur on flat and curved surfaces.

@@ -1,5 +1,15 @@
 # Surface, paint and asset continuity
 
+## Prove the reading direction before painting a sign
+
+Identify the visible face from the intended side. Apply scale on a working copy if appropriate and inspect the projected islands. Create a labeled Color Grid and actually bind that image to the sign's Base Color. Showing a grid in the UV Editor alone leaves the material unchanged. Check the active UV layer, then read the letters and numbers on the model.
+
+- Sideways letters suggest a quarter turn. Read the labels again after rotation.
+- Correctly aligned but backward letters call for a front versus back check. If the correct face is mirrored, mirror its UVs on the affected axis. Check a recognizable corner and the number order on each side.
+- Correct direction with missing rows can be the result of the front using only a strip of the tile. Identify its four bounds and leave room for the rim, back and filtering margins.
+
+Export an outline guide at the intended aspect and resolution with zero fill opacity. Keep the working guide and the finished color texture in separate locations. Preserve the full canvas when painting a small region. A design cropped to the island and then mapped over the original tile will land in the wrong place. Verify the full bound path, reload the finished art and compare the sign at reading distance and in the wide shot. A guide and the final color image can have identical filenames.
+
 ## Keep an indicator ring distinct from its control
 
 For a small round button, separate the base surface, center and narrow annulus in the cage. Select a continuous row of faces around the center and inspect the selection from the side. Assign emission through a second material slot. Reselect by slot to verify that the center cap and outer wall still use their original surface. If other buttons change too, check linked mesh data and repeated geometry before editing another slot.

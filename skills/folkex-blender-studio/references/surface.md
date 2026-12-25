@@ -13,6 +13,12 @@ Draw two paths from the textured color ramp. One enters a Mix controlled by an o
 
 For several sculpted openings, keep a body material with its original fine Bump and a second material containing the composite. Assign that second slot to the opening faces and reselect by slot. Orbit low enough to see both walls of each opening. The face assignment limits the entire shader, including the extra Bump. The procedural field still spans the object's coordinates. It does not restart at each selected island. Check the two outer openings as well as the center before accepting the mapping.
 
+## Recenter a belt on a rotated, knotted shape
+
+A linear gradient follows mapped X. On a tilted loop, align a grayscale transition across the thickness of the loop first. Compare the front crossing, lower arc and reverse side. If a tiny ramp edit turns everything black or white, check whether the useful input is crowded against an endpoint. Use Point Mapping Location X to bring the field into the ramp range. Sweep in small steps with the ramp fixed, then leave the mapping alone.
+
+With room on both sides, use light, dark, light controls to expose a diagnostic belt. Check the underside and both free ends. A planar slice can look continuous from above while missing a raised crossover. Once the position works, recolor the center pale and flank it with deeper warm stops. Use a second pair of outer controls to deepen the caps without widening the stripe. Recheck the result in the lit material. If the mapping also drives pore noise, changing the offset moves that pattern too.
+
 ## Trace grain through a scalar coordinate
 
 On a legacy material, read the socket names in order. One useful board setup starts with Generated coordinates and a Point Mapping that scales Y much more than X and Z. A 3D fBM Musgrave sends its Height into the **Vector** of a second Noise Texture. The scalar supplies the components of that vector. Sampling along this diagonal creates repeated contours as the height changes. A direct vector input or a blend of the two textures gives a different pattern. Verify the original node and host before matching a legacy graph.

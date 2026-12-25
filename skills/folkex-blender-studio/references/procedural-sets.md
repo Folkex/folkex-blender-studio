@@ -1677,6 +1677,12 @@ Choose three marks on one frame, such as an opening in the canopy, a shaded stre
 4. Move the mesh and its guide together to place the assembly. Edit the guide alone to seat the tips. Inspect both ends from underneath and along the next side. Turn overlays off briefly to distinguish handles from exposed geometry. For a suspended load, compare the arc to a taut line and explain any pronounced slack.
 5. Duplicate mesh and guide as a pair. Confirm each copy targets its own guide by perturbing one point and undoing. Reflection can reverse the apparent winding. If identical lay matters, compare the diagonal ridges and adjust the guide placement without reflecting the strand. Check for crossed lines and corners missed in depth before grouping the assembly.
 
+## Check which center a duplicated assembly follows
+
+A four-legged table can supply the base of a smaller chair. Duplicate the top and the leg source together. Check the **Mirror Object** field on the copied leg before judging the arrangement. The new seat should own the two reflection planes for its supports. The original tabletop should still own the table's planes. If a foot follows the old table, inspect the reference before moving individual vertices.
+
+An off-center source leg mirrored on two perpendicular axes yields four locations. A rear post needs only the axis across the seat width. With both axes enabled, extra posts can appear at the front. With the wrong single axis, the pair can run front to back along one side. Check placement in plan, then orbit below to see which feet overlap. Verify height again after the assembly is scaled. A correct mirror target sets the reflection planes but does not parent the pieces or guarantee floor contact.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

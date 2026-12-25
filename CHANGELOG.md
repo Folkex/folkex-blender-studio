@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Cross-check a carved route against base grid counts, grazing views and the actual render camera.
+
 - Trace compositor branches, distinguish strong dispersion trials from the retained grade and qualify timing comparisons.
 
 - Inspect emitter pivot direction, defocused flower coverage, turbulence speed and side-light blockers across the shot.

@@ -985,6 +985,14 @@ If only the sky looks washed out, isolate its card, inspect the material curve a
 
 Log frame number, output size, visibility, sample cap, noise threshold, denoising and elapsed render time. Compare repeat frames under the same conditions before attributing a timing change to caching. A moved object changes the comparison. Estimate a sequence from several representative views, including the densest opening. Keep estimates apart from measured times.
 
+## Check the winding path on the editable grid
+
+For a single quad subdivided with n cuts per edge and no other topology edits, the base grid has (n + 2)² vertices and (n + 1)² faces. Confirm the selected object's counts. A nearby cube contributes eight vertices and six faces to scene totals. A live subdivision modifier can smooth the view while the sculpt brush still works against the coarser base. Check the actual mesh under a brush footprint before deciding that extra topology is justified.
+
+Inspect the grade along the route and across it. A wide turn can read as a continuous groove from above but look like a step at walking height. Hold a scale marker beside the bend, trim the high shoulder and smooth only the rough portion. Recheck the intended climb from the low camera. A downward view may depend on the same trail remaining legible through foliage gaps.
+
+Keep a separate editor view for top and side checks. Label the render lens and clips from the camera data. The free viewport has its own lens and clipping range. With Camera to View on, navigating in camera view can change the shot. Verify the camera transform and return to a locked composition before editing the ground.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

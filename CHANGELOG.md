@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a placement check for grouped seaweed, visible fronds and per-object deformation.
+
 - Added checks for misleading viewport counts and tower cropping on the last delivered frame.
 
 - Added a repeated height-map failure case and a checklist for transferring distant ruins.

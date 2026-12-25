@@ -812,6 +812,14 @@ Select one linked tower and read both numbers in the viewport statistics. Then s
 - Inspect object names, shared mesh users, parent transforms and per-object modifiers. For a performance claim compare equivalent shots with a single placement and with the repeated set, logging evaluated geometry, peak memory and time. Keep savings unverified until measured.
 - Vary the facing of repeated towers with the camera border visible. Compare the upper contour, the gaps between towers and the base contact at the start, closest approach and delivered end. Read the frame label. With an inclusive end of 300, a check at 299 leaves the last image unverified. Record intentional tower crops separately from accidental clipping.
 
+## Place a prepared plant without collapsing its leaves
+
+Find the root and expand the hierarchy before moving it. Check the active destination collection after pasting. A plant can arrive inside a building collection and disappear when the building is hidden. Look for a shared material on the mesh children and an empty material panel on the parent.
+
+- Place the 3D cursor from camera view, then verify its depth against the floor from the side. With just the parent selected, use Selection to Cursor. For several independent objects, check whether Selection to Cursor (Keep Offset) preserves the required spacing. Inspect the base after snapping because an origin can sit away from the roots.
+- Compare the selected outline in solid view with the visible frond in textured view. Empty parts of a card can hide the true contact point. Inspect the edge-on angle and a second overlapping leaf before accepting the placement.
+- Read each child's modifier stack and each material's user count separately. A shared material can give four different meshes the same leaf pattern while individual modifiers bend them in different directions. Check the driver source and playback before crediting motion to the shader.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

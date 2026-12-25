@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an animated bubble check separating the displacement controller from particle travel.
+
 - Added a layered reef check for prepared branches, hand-built forms and foreground occlusion.
 
 - Added a coral repair and rock placement check with separate mesh and material sharing tests.

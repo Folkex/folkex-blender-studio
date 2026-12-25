@@ -874,6 +874,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Inspect the active material slot on each layer. A library specimen can have separate trunk and flower shaders, while a nearby shelf may expose a hair shader on another slot. Trace the assignments before editing the highlighted node. Bright selection outlines in solid mode give no evidence of emission.
 - Group the structural repeats separately from their source collection and from future scatter inputs. Verify which objects remain visible when each group is isolated on the working copy. Leave the atmospheric density decision until the remaining moving elements have a defined footprint.
 
+## Animate a bubble surface independently of its path
+
+- Isolate the UV sphere with its control Empty. Keep a procedural Clouds texture on a live Displace modifier above subdivision. Check a low resolution silhouette first. Large dents respond to displacement strength, the spacing of lobes responds to texture size and a faceted rim can come from geometry or shading.
+- Set the texture coordinates to Object and assign the Empty. Translate only that Empty in a reversible test. Watch the dents migrate with the sphere origin stationary. If both travel together, inspect parenting and the coordinate source. The rise of a particle through the scene needs its own motion.
+- For a uniform sweep, drive the Empty's Z location using the frame number divided by a positive interval. Doubling that interval halves the coordinate travel over the same frame range at fixed frame rate. At frame 160 a divisor of 30 gives approximately 5.333 scene units without an offset. Record any starting offset before replacing a keyed or driven channel.
+- Compare silhouettes across time with a plain viewport and again at final projected size. Tune the frequency of surface change separately from the strength and the particle speed. Check the controller reference survives when the bubble is instanced.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

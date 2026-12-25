@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks that separate slope, altitude, rock color and noise breakup in distant snow materials.
+
 - Added checks for Real Snow face selection, mirrored supports and generated mesh cost across Blender packages.
 
 - Added a moving shot check for local grading and the timing of procedural lamp patterns.

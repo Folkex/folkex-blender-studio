@@ -723,6 +723,13 @@ For a grade approved on a still, follow one bright fern and a dark trunk over th
 3. If snow appears on the wrong side or changes the profile unexpectedly, inspect face orientation, transform signs and the generated object from the side. Compare generation on an unmirrored copy with mirroring the finished layer into position. Check contact and camera clearance again. A discrepancy on one mesh does not establish a universal mirror bug.
 4. Inspect the new mesh and its modifier stack before repeating the operation. A sheet of snow can have many more faces than the support even after decimation. Check subdivision at viewport and render levels. If the preview stalls, first determine whether repeated trials have left overlapping layers.
 
+## Trace a broken snow line on a far ridge
+
+- Find two equally tilted ledges at different elevations and two differently tilted faces at one elevation. A mask taken from Geometry Normal Z follows facing. World Position Z follows altitude. Check the coordinate space and the actual wire leaving Geometry before naming the mask. Rock color remapped through a third ramp can resemble patchy snow even with the snow shader disconnected.
+- Trace any second Z connection into Mapping. A scalar feeding Location offsets the texture lookup. It does not directly assign the snow fraction. Inspect that field and the noise separately. Check whether the noise ramp reads Color or Fac and whether its interpolation is stepped. A small move of a stepped stop can expose an entire dark band.
+- Read the numeric range at the end of the mask chain. A clamped Map Range with a destination maximum above one can still output values above one. Check the next node for factor clamping and inspect the transition at both endpoints. Trace which layer occupies each shader socket. Mixing two colors that control a factor and mixing two complete shaders are separate operations.
+- Check the final material at shot distance in the intended World lighting. Compare crest, shaded face and flat base. A mottled albedo can pass a distant test without adding any thickness at the outline. Inspect the displacement path separately before crediting geometric relief.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

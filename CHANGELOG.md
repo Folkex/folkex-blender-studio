@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for crowded curve crossings, copied body settings, cache completion, camera coverage and unintended shared material recipients.
+
 - Added a curve field check for source shape, falloff and temporary crowding along a bend.
 
 - Added a way to distinguish a grazing pass from a possible rebound around a passive core by tracking one body through contact.

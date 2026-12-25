@@ -529,6 +529,20 @@ Check the collision shapes and surface response on both bodies. In a diagnostic 
 - Isolate the field from any earlier attractors, vortices and colliders on a diagnostic copy. Start from the same release pose with a few separated bodies. With negative Strength, inspect the approach from above and from the side. Does each group close on a different section of the bend? Compare Point and Curve before changing Flow.
 - Track one body against recognizable bends and both endpoints. Record distance to the spline separately from travel along it. Vary Flow alone, then restore the crowd. Two groups can collect at opposite ends, leave a gap and later meet. A single packed frame does not establish uniform spacing, fixed speed or a one-way route. Check for a timeline reset before interpreting an apparent return.
 
+### One block follows a crossing path but a crowd scatters
+
+1. Read the full loop from above and in profile. A closed Bézier circle reshaped by moving opposite control points can cross itself in plan. Lift one branch locally and check the gap at the crossing against the width of the moving streams, including rotating corner extents. Total path height can be much greater than the local separation.
+2. Check one body, a short row, then the full array. Give the field and backdrop their own selection restrictions when duplicating. After resizing a group, check actual side length, scale and spacing again on the release frame. An earlier scale application does not survive another object scale operation unchanged.
+3. Inspect the active body's proxy and the custom margin switch. A disabled box showing a distance does not establish the solver's effective clearance. When using Rigid Body > Copy from Active, limit the selection to compatible bodies and verify mass, response and shape on a recipient. Preserve deliberate differences.
+4. Compare outliers at the same frames after restarting each pass. A burst at release warrants checking initial overlap. A burst at the crossover warrants checking branch separation. Change Strength, Flow, rotation influence and absorption independently. An improvement after changing several settings cannot identify a single cause.
+5. Save before baking the revised Rigid Body World. Check the start, end, outdated warning, completed frame count and baked state together. A cache held in memory during the demonstration gives no guarantee of playback on another machine.
+
+### Review the moving silhouette before judging a still
+
+- In the camera, play the release, the first approach, the fullest outline and the widest excursion with simple shading. A composition that fits the most orderly frame can crop the initial release or strays. Check the orthographic scale independently of viewport magnification.
+- Set manual focus on a recognizable crossing in preview and compare the same frame under the intended world lighting. Widen the sharp region if blur obscures which stream passes in front. Moving the focus distance changes where the sharp band falls. The aperture controls how much depth reads clearly.
+- Inspect a metallic sample from several angles against the backdrop before linking materials. Keep the driver curve and backdrop outside the recipient selection. Count bodies from rigid body membership. A material's users can include an extra curve or other geometry. Confirm that a shared color change leaves the background untouched.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

@@ -22,6 +22,12 @@ A timeline cache strip can turn striped after a body is duplicated while the mem
 
 Compare the scene End with the rigid body cache End separately. A shot ending at frame 100 can still have a cache range ending at 250. For a recorded bake, check the inclusive range, frame count, disabled range controls and the change from Bake to Delete Bake. This establishes the state on screen. Confirm the saved file and cache separately before claiming that state will survive a reopen.
 
+### New copies hang above an otherwise moving scene
+
+Compare the same group immediately after an edit, after a jump to a later scene frame and during the next continuous evaluation from the cache start. If the old bodies occupy later positions while the new copies remain at their starting transforms, check for an outdated cache warning before attributing the difference to the copies' physics settings.
+
+Releasing a bake can restore the Bake button and unlock the range while the previous frame count is still visible. Conversely, the new pieces can start moving again while the panel still flags stale data. Record these as separate observations. Visible participation in the new playback establishes motion. A replacement bake needs its own confirmation for the edited scene.
+
 ## Compare a drop by first contact
 
 For a prop released from a hand, match an identifiable corner or marking through the last held frame, the first free frame, impact and rest. Two takes from the same height can end on different faces if one lands on an edge and tips. Check the release tilt, spin and lateral movement before attributing the difference to friction.

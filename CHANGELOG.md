@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic for newly added bodies left suspended by a timeline jump, including the limits of a memory count after a bake is released.
+
 - Added a way to distinguish scene acceleration, world timing and viewport load, plus checks for stale in-memory results and mismatched cache limits.
 
 - Added a three-part diagnosis for rigid body copies, applied arrays that move as a unit and separated objects with coincident pivots.

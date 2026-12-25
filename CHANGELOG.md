@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for continuity after moving a distant landmark.
+
 - Added checks for balancing a local fill against the whole shot.
 
 - Added checks for diagnosing a black frame with particle emitters.

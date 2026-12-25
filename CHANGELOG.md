@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a placement check for inclined shelves, object axes after applied rotation and changes of support height.
+
 - Added stacked display checks for contact, stray particle sources in selections and alignment of labels with product rows.
 
 - Added checks for linked petal bends, active modifiers on join and two stems passing through a single vase neck.

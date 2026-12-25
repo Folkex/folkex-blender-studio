@@ -96,6 +96,14 @@ Start with a narrow root and a broader outer third. Put the origin at the root a
 3. If adjusting one decorated row moves the pivot off the tray, inspect the entire selection and active object. A particle source such as a seed can be very small and sit well outside the display. Compare its name and transform with the particle settings on each emitter. Check whether the selection includes the source, whether it drives multiple assets and whether changing its scale would alter their toppings. Preserve the source and isolate the intended transform targets.
 4. Align one card per product lane after adjusting row widths. Restore the divider to its recorded visibility and check for intersections at the tallest layer and the nearest card. Use the intended view to verify the relationship between each card and its product.
 
+## Place a row on an inclined shelf without changing its seating
+
+Check the shelf profile through the end panel in a transparent elevation. Locate the bearing surface behind the front rail. Align one prop to it and compare both ends of the underside with the shelf line. If the back end floats, correct the pitch before placing the row.
+
+- Inspect the active object, pivot and transform gizmo. In Object Mode, Normal orientation can follow the active object's local axes. It does not find the shelf under a selection. Check whether one axis points out of the supporting plane and one lies along the row. A tilt already applied to the mesh can leave rotation at zero with axes that no longer follow the base.
+- Duplicate along the verified in-plane axis. To vary facing, turn about the perpendicular axis through each intended pivot. A View rotation from the end of the rack changes pitch instead. Recheck the rear corner and nearest lip after each change of footprint. Confirm the recorded operation in Adjust Last Operation.
+- For a separate horizontal counter, return to Global before copying its board across the room. A linked copy can share the slats while receiving its own location. Verify the new height in elevation. The board and the adjacent cutting block may require different product heights even on the same tabletop.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

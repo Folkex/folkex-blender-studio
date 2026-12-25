@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to derive shelf rails and slats from adjacent apron faces and check the array span against the leg spacing.
+
 - Added a counter workflow that separates relief, storage depth, door fit and scaling about individual centers.
 
 - Added separate checks for cord overrun, an open center and the result after committing curve deformation.

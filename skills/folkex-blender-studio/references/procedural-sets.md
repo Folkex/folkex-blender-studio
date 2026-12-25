@@ -21,6 +21,14 @@ Start with a block seated on the finished floor. Bevel a horizontal loop with a 
 - Preserve a copy of one flat rear bay before carving the openings. Separate it and hide that panel temporarily on the working copy. Inset the rear faces individually and extrude inward. Check in section that the cavities stop short of the deepest front groove. If thinning the counter, check both the remaining wall and the outline of the saved panel again.
 - Restore the panel, center its origin and give it thickness. Inspect the face from the side between the overhangs. Space copies in elevation and inspect the gaps after beveling. Avoid z-fighting, overlapping neighbors and a door behind its frame. Parent the panels to the body for placement. A centered origin helps with fitting. Move the pivot to the hinge line separately if the door must open.
 
+## Fit a slatted shelf between mirrored rails
+
+Use two adjacent vertical faces of a fitted apron as templates. Duplicate them in place, separate each into an object and center its origin. Move both to shelf height. On one span, use centered Solidify and mirror it across the tabletop. Inspect the tabletop's local axes first. A quarter turn around Z can put its local Y along world X. In a view from below, expect two parallel rails on opposite sides.
+
+Keep the other span single. Retain Solidify, remove any copied Mirror on the new part, then turn the span flat about its long edge direction. Fit the first board between the legs, apply rotation and scale on the working copy and inspect thickness again. Array along the remaining horizontal direction, with zero offset on the other axes. With only Relative Offset active and a board width w along that direction, n boards at factor f occupy w × (1 + (n − 1) × f). Five at 1.1 need 5.4 widths. Measure the evaluated board entering the array. Center the run for equal end margins and check both ends of every board bear on the rails.
+
+Before joining a delivery copy, realize or apply the construction stacks in order. Count the boards, rails and feet again after the finishing bevel. Keep the source assembly editable for changes in width or clearance.
+
 ## Count the supports after rounding a furniture set
 
 Before copying a tray bevel, record each support count, the open space under each seat, the second side of the folding sign and the modifier order on every receiving mesh. Copy Modifiers replaces the recipient stack. A shelf can look better at the same moment three legs vanish. On a separate copy, transfer just the intended bevel where possible and keep the original mirror relationships.

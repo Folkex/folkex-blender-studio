@@ -958,6 +958,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Adjust density in small steps with the lights fixed. If a small numeric edit blacks out the view, check the decimal place and the distance through the volume before raising power.
 - Treat camera fill as a separate pass. Inspect parenting or constraints and compare camera-relative offsets at both endpoints. A light placed near the opening view can stay behind when the camera moves.
 
+## Bring a wall out of haze without adding another shaft
+
+1. Raise the fill above the camera and move it back until a nearby surface retains detail. With the lamp selected and the camera active, use object parenting. Check the resulting hierarchy, offset and orientation on the first, middle and final frames.
+2. For a distant corridor, inspect the spacing between illuminated surfaces before moving the set. A wide gap in the light can make a nearby wall read as empty water.
+3. Add a separate Area light near the wall. In Cycles inspect its ray visibility and turn off Volume Scatter for this accent if the beam competes with the subject. Check that the wall gains definition while the existing shafts stay legible. Keep scattering on the sources intended to light the water.
+4. When duplicating an accent, verify its parent, data users and visibility. Solo each contribution at the same camera position. Leave some depth cues soft so the new rim does not bring every tower forward at once.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

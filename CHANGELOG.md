@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated tracked camera fill from surface accents in underwater haze.
+
 - Added a moving shot check for visible beam origins and camera fill.
 
 - Added receiver verification and single-light tests for paired silhouette accents.

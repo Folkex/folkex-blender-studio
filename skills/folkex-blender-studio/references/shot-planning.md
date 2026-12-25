@@ -2,6 +2,12 @@
 
 Start with the attention change. Describe what a viewer should notice first, what makes their gaze move and where it should settle. Treat camera choices, performance, lighting, sound and editing as independent evidence. Use a recording and existing project data for study. Reserve new shots for a production request.
 
+## Distinguish camera selection from the shot
+
+Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.
+
+A centered mesh, the cursor and the orbit center can coincide in the startup scene. One orbit cannot tell which point controlled it. Look for a later off-center selection or pan and check the navigation preferences if available. Leave the pivot uncertain when these clues are absent.
+
 ## Read one shot in context
 
 1. Locate the first frame of the shot and the first frame that makes its purpose clear. Identify the last meaningful change and the first frame of the following shot. For constant-rate footage, duration equals the number of displayed frames divided by the delivery frame rate. Exclude the incoming shot from the count.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated camera selection, viewport orientation, orbit evidence and changes to the recorded shot.
+
 - Added a comparison of neutral silhouettes, surface cues and grouped props for stylized sets.
 
 - Documented how to check facial contrast when replacing a lighting proxy with a character.

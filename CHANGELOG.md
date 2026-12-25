@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added gas preview checks for source behavior, domain clipping and playback speed versus simulated motion.
+
 - Added checks for camera-only helper leaks, enclosed letter details, backing-plane intersections and final-frame evidence.
 
 - Added cross-section and overhead checks for underflow, overtopping and blocked channels in liquid title reveals.

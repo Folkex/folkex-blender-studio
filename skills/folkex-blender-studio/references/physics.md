@@ -299,6 +299,14 @@ Look through the openings again. The inside of a closed letter can stay dry if t
 
 Check the backing plane from below and along the waterline. A plane placed for contrast after the solve can cut through the cached mesh. A patch of liquid showing through the underside is a useful clue. Verify clearance before interpreting the tint of the refractive surface. Compare light size **and object scale**, background value, focus target and view transform in the same camera crop. Keep solver bake time, viewport playback rate and the elapsed time in the final frame header separate. A single clean still cannot demonstrate a flicker-free sequence.
 
+### Read a gas preview before judging the plume
+
+Identify the selected objects by name and modifier. A hidden original and two visible duplicates can make the first cube in the Outliner a poor guide to the active setup. The enclosure uses **Domain > Gas**. On the source, **Flow Type** identifies smoke, fire or their combination and **Flow Behavior** controls supply. Initial density around a Geometry source is not evidence of a continuous inlet.
+
+Compare the source, first density and later plume against the wire bounds from two angles. Check headroom in the direction of travel. A flat cutoff that follows the top of the box warrants checking the domain extent and border options before attributing the shape to a ceiling or a change of buoyancy. Record initial temperature, density, gas buoyancy settings, time scale and any initial velocity before generalizing the direction of travel.
+
+For a resolution comparison, match the enclosure and scene frame. Finer cells can make playback less responsive even at an unchanged Time Scale. Use scene frames to compare how far the plume travels. Report viewport fps separately. A visible plume in solid view establishes neither a saved bake nor a connected volume shader.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

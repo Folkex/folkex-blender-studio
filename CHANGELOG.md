@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added stacked display checks for contact, stray particle sources in selections and alignment of labels with product rows.
+
 - Added checks for linked petal bends, active modifiers on join and two stems passing through a single vase neck.
 
 - Added static drape checks for corner reach, contact resolution, stored collision distances and separate support surfaces.

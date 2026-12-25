@@ -89,6 +89,13 @@ Start with a narrow root and a broader outer third. Put the origin at the root a
 - Cover the root gap with a raised center. Taper its underside into the shaft and inspect from below for floating roots. Joining objects does not weld their boundaries. Add intermediate rings along the shaft before tilting the whole flower head with proportional editing. Select the petals and hub together. Watch that the falloff bends the upper shaft while the insertion end stays in place.
 - Put two flowers through the same vase neck in plan and a transparent elevation. Stagger their heights and facing angles. Check that both stems stay inside the opening and that the nearer head leaves the other identifiable. For a second location, duplicate the whole hierarchy and check the base against the new ledge and the upper bloom against any canopy.
 
+## Check a stocked display from three directions
+
+1. Record the visibility of the front divider before a placement pass. In plan, mark the usable rails, the card strip and the area reserved for the next product. Place the first item and check contact from a low side view before duplicating.
+2. For a four-piece base, place three upper pieces over the gaps. Look along the row to see both contacts under each upper piece. An overlapping outline from above cannot establish support. Check the tapered ends from the other side. Vary the angles only after the pieces rest correctly.
+3. If adjusting one decorated row moves the pivot off the tray, inspect the entire selection and active object. A particle source such as a seed can be very small and sit well outside the display. Compare its name and transform with the particle settings on each emitter. Check whether the selection includes the source, whether it drives multiple assets and whether changing its scale would alter their toppings. Preserve the source and isolate the intended transform targets.
+4. Align one card per product lane after adjusting row widths. Restore the divider to its recorded visibility and check for intersections at the tallest layer and the nearest card. Use the intended view to verify the relationship between each card and its product.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

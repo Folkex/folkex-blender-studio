@@ -32,6 +32,14 @@ Check the open cylinder at unit scale with Solidify before Subdivision. If apply
 
 Orbit with smoothing enabled and look for an even seam on both sides. A sloping seam can mean a back row was missed. Equal outside diameters suit a flush display prop. For a removable slip-over lid inspect the evaluated inside diameter against the jar exterior and allow clearance before approving the fit.
 
+## Cut a staggered floor without losing its perimeter
+
+1. Keep the blockout slab under the finish. Duplicate its flat source independently, raise it and temporarily turn off the viewport display of Solidify on the copy. Work on the surface before thickness. The retained base closes the sight line through narrow joints.
+2. Cut parallel rows. In Edit Mode, give just the internal loops a very narrow single-segment bevel, then delete the new strip faces. Check that a test loop cut across one row stops at its sides. A cut that crosses the entire floor signals a surviving bridge.
+3. Alternate one centered cut with two evenly spaced cuts on the next row. Select only the new cross edges, bevel to the same small width and delete those narrow faces. This gives alternating halves and thirds before kerf. Observe the short joints terminating against the long gaps. Avoid beveling the outer boundary away from the slab.
+4. Restore Solidify above the edge Bevel. The deleted strips set the physical gaps. The live Bevel only rolls the highlights. Reduce both thickness and rounding from the slab values. If the finish looks upholstered, check whether opposing roundovers meet. Check seating on the slab and furniture feet in elevation.
+5. Copying the slab stack to a wall transfers its offset too. Inspect normals and choose the side that preserves the intended interior face. Check corners, the door reveal and the new floor height before fitting trim.
+
 ## Check a cutaway from inside and outside
 
 Keep the approved interior camera. Make an independent duplicate and verify the camera data are separate before changing projection settings. In plan, move the copy to the storefront side and rotate it about world Z to face the same corner. This gives a second starting angle with the same elevation and tilt. Check which camera the viewport is using and which one the scene will render. Selecting a camera alone does not establish the render view.

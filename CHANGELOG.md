@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a one-screen reference layout and a check for variants that distort measurements.
+
 - Distinguished movement inherited from a parent from the selection needed to copy a whole assembly.
 
 - Added checks for copied mirror references, four feet and paired rear supports in a furniture set.

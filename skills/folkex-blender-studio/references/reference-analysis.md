@@ -2,6 +2,12 @@
 
 Use this guide when references disagree, a character looks stiff or the silhouette changes unexpectedly after grooming. In study mode, work from existing evidence and describe any future test in words. Preserve the source images and exercise files.
 
+## Separate the chosen variant from the mood board
+
+Write down the base form and the features that would change its dimensions before collecting details. A filled pastry can have a visibly taller center than a plain one because the halves have been pulled apart. A coat puffed out by wind can suggest the wrong skull width in the same way. Keep a compelling picture for color or lighting if useful, and label the measurement it cannot support. Record an independent side view and a close view of the transition. A feed of similar photographs can hide a missing angle.
+
+On one display, split a narrow column into an upper 3D Viewport in camera view and a lower Image Editor. Leave the large working viewport free to orbit. Hide overlays only in the framing view and verify the editing view retains selection feedback. In the Image Editor switch between the full outline and a detail crop using the image selector. Read the image name each time. A render result in the selector is not a loaded reference file, and a collage of warm interiors cannot establish the surface color of an unlit asset.
+
 ## Recover the inspection view before editing
 
 When a second ear seems to disappear or a roof post seems to jump during orbit, record the viewport label, selected objects and one asymmetric landmark. Work in a free user view. Check any camera lock before navigating.

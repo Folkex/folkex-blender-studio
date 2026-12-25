@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a lighting and workspace check for apparent material changes, including directional light placement.
+
 - Added cross-revision checks for reused shader names, silent value changes and distinct face assignments on related props.
 
 - Added a numbered-grid check for rotated and mirrored lettering and separated full-canvas UV guides from final artwork.

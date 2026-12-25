@@ -1,5 +1,11 @@
 # Surface, paint and asset continuity
 
+## Diagnose a color shift across workspaces
+
+Keep a fixed view of a matte neighbor, the target surface and a cast shadow. If a new Base Color seems to do nothing, check the active slot and trace its socket first. Solid view can show a separate Viewport Display color. Material Preview can introduce a studio environment as soon as the workspace changes. Compare again with scene lights and World, matching the engine, view transform, Look and exposure. An unchanged shader can look much paler against a different environment.
+
+If the shadow turns, check the actual lamp type and rotation before repainting the surface. For a standalone Sun, moving its icon closer only changes where the control appears. Rotation sets the direction, Strength sets the direct contribution and Angle affects shadow softness. A Point light has distance falloff and uses power and radius. Do not carry the numeric power across as a Sun strength. Record the orientation before and after a move, especially with constraints that can also turn the light.
+
 ## Reconcile a shared shader across scene revisions
 
 When a surface returns later, record the object, selected faces, slot, material name, shader type, key values and user count again. A numerical suffix can refer to a different graph in another save. A pane and a chair cushion can both appear white while one emits light. Trace the Surface connection before transferring a slot. If a setting differs without a visible edit, retain both readings and mark the cause unknown.

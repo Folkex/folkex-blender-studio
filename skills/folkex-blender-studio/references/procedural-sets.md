@@ -675,6 +675,19 @@ Keep a separate inspection scene with the verified grids, their transforms and t
 3. After transfer, verify the resolved file, grid, scale, material, frame and visible collections. Compare the sky model, angular size of the sun, direction, altitude, Background strength, exposure and view transform. Check whether each viewport actually uses the scene World.
 4. Compare the two scenes' volume path limits and integration controls. Copying a volume object does not copy the source scene's render settings. Restore the recorded light strength before judging a change to volume sampling. If a stronger sky clips the horizon while the shaded side stays wrong, stop increasing the light and identify the first setting that differs.
 
+### Protect the subject as cloud layers overlap
+
+- Match the full numeric suffix in the original volume filename. Compare the grid name, dimensions and voxel transform before treating two variants as equivalent. Close the unused rendered test view while playing the shot.
+- Loop the approach, closest pass and exit. Mark where the basket or another small attachment first disappears. Inspect an orthogonal side view there. If the subject is meant to pass clear, try moving the bank down or sideways before thinning it. If it enters mist, check that the near edge gradually veils it. Stop at a hard cutoff and check the volume bounds and camera clipping before adjusting density.
+- Judge the outline of a twisting column by the sky between its lobes. A second detailed peak can erase that gap. Test one wisp in front and one behind, then check the actual depth order from the side. A farther, larger group can keep its apparent size at one frame while changing parallax and optical depth over the move.
+- Clear a test render region with Ctrl Alt B before judging the full camera. Camera passepartout darkens the surround. If the sky color is suspect, hold geometry, World strength and sun intensity fixed and compare a change to sky ozone against both open sky and a shaded cloud.
+
+### Repeat an open frame along a flight path
+
+Start with a narrow strip across the camera and extrude both end edges down. Check the top rail and posts from the side and through the camera. If the posts thicken but the rail disappears, inspect nonuniform object scale, face normals and the rail edge-on before increasing Solidify thickness. Confirm that the opening stays empty and the corners join.
+
+Place the first frame against the largest projected subject. For a relative Array after Solidify, a change to the source depth can change the distance between copies. Recheck the spacing from above, then scrub past each post. Use the gap around the subject and the interval between crossings to judge the spacing.
+
 ### Identify the cloud by its data and check it in context
 
 Read the library selector after the menu closes, then compare the resulting collection and child types with the hovered thumbnail. A group named VDB can contain both imported grids and ordinary boxes with procedural volume materials. A box outline in Wire display is a placement aid. Check the actual shader and render visibility before diagnosing a missing cloud. An artist's custom shortcut for the display mode may be absent on another machine.

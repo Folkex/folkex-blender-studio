@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a version-specific fracture seed diagnostic and separate ridge shaping, route protection and per-piece gap control.
+
 - Add checks for a copied fog box blocking the sky, per-light volume visibility, burst lifetime at the last frame and the appearance of glowing particle instances.
 
 - Diagnose clipped horizons, strip light coverage, color-driven opacity and late movie cues with separate visibility and timing checks.

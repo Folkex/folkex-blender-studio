@@ -746,6 +746,13 @@ For simultaneous births at frame B with lifetime L and no variation, inspect B +
 
 Compare the same frame with compositor preview disabled and enabled. Bright, nearly white cores with distinct colored halos can come from separate emissive source colors. Trace the Image sockets through every active Glare node and check for muted stages. In a serial chain a later stage can spread a halo generated upstream. Check the lens dispersion value separately from distortion. Color fringes increasing toward the frame corners can persist with geometric distortion set to zero.
 
+## Keep a continuous path across a fractured slab
+
+- Record the operator, build, point source and result independently. A tool appearing under Quick Effects can still require an extension. Inspect the actual scene before adding a particle system to explain an Own Particles selection. In the locally inspected Cell Fracture 0.2.1 code, an empty point result falls back to mesh vertices before limiting the seed count. This can explain a dense result on a subdivided slab. The tutorial build remains unconfirmed. A source limit alone cannot predict the number of finished pieces.
+- For a thick subdivided support, check transforms and count the selected output before moving the pieces to their own collection. Preserve the intact surface separately. If gaps disappear in the render, check camera visibility of the original even when it is hidden in the viewport.
+- Shape the ridge in Object Mode with proportional vertical translation of whole pieces. Watch a neighboring unselected object as a control. If it moves, isolate the terrain and repeat. Choose the radius in profile and judge the travel corridor from above. A steeper falloff also helps localize pulls along an overly straight rim.
+- Turn proportional editing off, select the route in plan and check its continuity from a low angle. Invert within the isolated set. The two counts should sum to the full terrain count. Scale those outer pieces about Individual Origins to open seams while preserving their distribution. If the whole bank contracts, check the pivot and the placement of each origin. Check the path again from the shot camera before dressing the banks.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

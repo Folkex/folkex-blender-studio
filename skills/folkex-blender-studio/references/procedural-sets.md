@@ -809,6 +809,14 @@ Then trace every wire into Mix Shader. A ray flag dropped onto a green shader in
 
 Compare the same angle before and after the socket repair. Scrub a moving light or bright subject and watch its reflection pass across several pieces. Confirm the chosen ray and both shader inputs once more after any preview test.
 
+## Find out why the strip light seems absent
+
+Frame the shot first. Check the emitting side of a thin rectangular Area and where its beam crosses the volume. Record its dimensions and Normalize state. While holding scene exposure fixed, compare the light at two power levels and reset the light's own exposure after the test. A washed-out sky is poor evidence for useful highlights on the subject.
+
+Inspect the socket on Principled Volume. Disconnecting a camera-gated density can restore a very different stored value. Trace the cable and read the active value again before adjusting anisotropy. Check whether a narrow band persists as the camera moves. Strong forward scattering is view-dependent. Keep the fog tint subtle when the emitter is already colored.
+
+Isolate the intended receivers with the light and turn off selection outlines. Pinpoints in the dark may be all the glossy pieces return to the camera. Restore the full view to evaluate the volume and reflections. Record the actual Light Linking collection and its members for each light. Changing from a scatter host to a collection of hero objects changes the test. An inconclusive result cannot establish a limitation of instancing. Check the direction, occlusion and receiving surfaces before making that diagnosis.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

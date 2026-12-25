@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a strip-light diagnostic for disconnected volume inputs, per-light exposure and ambiguous receiver tests on instanced glass.
+
 - Separate missing fragment assignments from wrong Mix Shader socket connections and verify the camera and reflection branches in motion.
 
 - Document opening rotation checks, separate movie time offsets on nested surfaces, horizon opacity and camera-dependent haze.

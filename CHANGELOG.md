@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a tracing sequence for patterned spotlights, ray-dependent fog and planes that can block new lighting.
+
 - Added a check for road exclusion, weighted roof strips, interior spill and a displaced entrance seam.
 
 - Added a source-level check for multi-material leaves, a rotating texture controller, root weights and copied bend channels.

@@ -1037,6 +1037,14 @@ A brush that draws long bands on a pitched roof may be hitting only the ends of 
 
 Return to a low rendered view before adding dense growth. A shadow under a raised patch can appear only after terrain displacement is evaluated. Compare the perimeter with the foot of the stairs and inspect from the side to locate a gap. Covering the edge with grass leaves the underlying contact unresolved.
 
+## Diagnose a visible shaft with no detail on the road
+
+Keep a rendered camera beside a wide solid view of the lamp, blocking planes and fog bounds. Trace the cone to a recognizable patch of ground. A plane hidden from camera rays can still stop a new lamp. Inspect its shadow visibility and move it clear on a working copy before raising the lamp power. A volume box displayed as wire can still scatter light. Check that the camera path remains inside its intended coverage.
+
+On a patterned spot, trace the socket on Emission. A grayscale ramp driving Strength controls where energy reaches the surface. Check the coordinates feeding Noise, any additional input to Mapping Rotation and the animated W channel on a 4D texture. At two frames inspect the same patch of ground and the shaft above it. If the pattern changes on the floor but disappears in the air, inspect volume coverage and the ray conditions at Density. A camera-ray multiplier can suppress density for other ray types.
+
+Read the power unit and data name of each duplicate after confirming the entry. A bare number in watts can look like a failed light when adjacent sources read megawatts. Inspect spot blend at the cone boundary, radius at a cast shadow and the ramp against the bright islands inside the cone. Check anisotropy from the moving viewpoint before compensating for an excessively opaque distance with more light.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

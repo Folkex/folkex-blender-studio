@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Track the canopy exit during camera travel and check foreground scatter targets, support visibility and residual shadows.
+
 - Separate flock coverage from instance count, and test insect trajectory, per-object travel speed and render requirements independently.
 
 - Compare complementary gravel and flower masks, isolate placement seeds and flag viewport versus render surface mismatches.

@@ -961,6 +961,14 @@ A foreground insect patch can read where an identical one at the horizon disappe
 
 Distinguish trajectory limits from a direct motion speed control. At fixed camera, density and trajectory, measure the displacement of a recognizable instance over the same frame interval. Check viewport playback rate separately. A slow preview can obscure a large change in frame-to-frame travel. Record any asset-specific warning about realizing instances for animation. Verify the switch and the actual wing poses on several output frames before relying on a single still. Do not generalize that switch to other instancers.
 
+## Check a moving foreground independently of the meadow
+
+Mark the opening, the frame where the nearest branch clears the picture and the last frame. Inspect both sides of the crossing. A tree can move out of view through camera travel alone. Compare canopy motion against the trunk at a fixed camera position before attributing the exit to wind. Check that the trunk has a support in the wide view even if only the crown enters the shot.
+
+For a separate near flower strip, inspect the full support from above and the side. Check its width against the moving frustum and the terrain along the approach. Record the outliner selection, the scatter target in both creation and tuning panels, the parent collection and the member systems. If a new strip appears empty, check for a hidden shared collection and inspect the system list before importing again. Showing the collection can bring back expensive distant vegetation at the same time.
+
+Wire display changes the editing view. In Cycles, a surface excluded from camera rays can still block light, appear in reflections or affect indirect illumination. For an authorized comparison, isolate the support, its instances and their shadows on separate checks. Look for a straight dark strip, hovering flowers and a gap across the path. Verify the instance visibility and the output flags on the intended view layer. Never turn off an original dependency to conceal a mismatch.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

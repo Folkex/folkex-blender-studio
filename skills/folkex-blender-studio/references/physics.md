@@ -29,6 +29,15 @@ A stationary mesh could be decorative or could support a falling body. Use the s
 
 Check dimensions in scene units separately from scale factors and mass in kilograms. A weight is a force. Solid shading's Random color can help follow copies, though two colors may be similar. Confirm identity in the Outliner. A short scene range can repeat the impact for inspection. Record both frame limits, since the reset can hide the later fall and is independent of any cache range.
 
+## Diagnose a floating or clipping prop
+
+1. **Compare the collision outline with the visible mesh.** A box that rolls smoothly on its side while its corners cut through the floor may have a cylindrical proxy. In an X-Ray view of the demonstration, check which way the cylinder axis points. A box enclosing an irregular prop can produce the opposite error by stopping on an empty corner. A convex hull bridges recesses. Check the collision source and Deforming option separately when evaluating a Mesh proxy.
+2. **Find the first frame where the paths diverge.** In profile, identify the real supporting features, such as the chin and cheek of a tilted head. Then inspect another view for depth. An early stop at a recess calls for checking the proxy before changing friction. A Mesh setting by itself does not establish accurate contact.
+3. **Read the movement relative to the support.** Track travel parallel to the surface and note each change of supporting face. For rebound, track the separation normal to the surface over successive impacts. Check Friction and Bounciness on both bodies. An exaggerated rebound that leaves the image cannot supply a measured peak height or a material preset.
+4. **For a steady gap, check both margins.** Read the Collision Margin checkbox as well as the distance in Sensitivity. A disabled field can still display an earlier value. Compare the settled gap at matching scale, view and frame in the available takes. Record shape, object scale and scene units. The entered distance need not equal the visible gap for every shape.
+
+For an intentionally hovering prop, document the desired clearance separately from the explanation. A contact offset can suggest an invisible barrier on screen without demonstrating a force field.
+
 ## Rigid bodies and guides
 
 Check the object's transform, dimensions, collision proxy and margin before comparing friction or bounce. Distinguish an active body, a passive collider and a body driven by animation. Record transitions between animation and simulation. Identify the two connected objects, pivot position and local basis of each constraint.

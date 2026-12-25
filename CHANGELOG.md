@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a profile-based check for proxy clipping, false support, rebound versus travel, and inactive versus enabled collision margins.
+
 - Added checks for inherited rigid body roles, apparent alignment in one view, motion control and the limits of a mass comparison against a passive support.
 
 - Added a way to diagnose divergent prop landings from release tilt, first contact, rebound and travel, with separate evidence for a live demonstration and a cached simulation.

@@ -957,6 +957,15 @@ Pick two marks in the shot, the lip of the near slope and the route visible behi
 
 If the route is already continuous but the near lip blocks the far bank, test lowering the lip separately. Keep the skyline and camera fixed. Compare the gap at both ends of the shot. Inspect the underside of newly cut corners and the evaluated edges. Repaint the exposed strip only after settling the height. Record each move as a delta with its selection and orientation so a later pass can distinguish a local repair from a shifted sheet.
 
+## Reassess a grass preset on a distant hill
+
+A mix that fails near the lens can still describe the far slope. Evaluate the contour, interruptions in the green band and the color of exposed soil at delivery size. Inspect the closest point of the move for oversized rosettes. Keep the approved plant sources fixed for the comparison.
+
+- **Before showing the new hill**, verify the emitter picker and its empty or existing system list. Record the vertex group on that mesh. The same default group name can appear on both hills. A numbered child suffix can reflect creation order independently of the emitter name.
+- **Estimate the change in load.** Convert hectares to square metres. With the same unedited preset, compare the ratio of warning counts to the ratio of surface areas. A much larger area can explain a jump even when both slopes occupy the same number of pixels. Large residual differences merit a check of scale, active children and distribution mode. The warning alone cannot predict memory or visible coverage.
+- **Check what each layer contributes.** Match the frame, seed and shading. Compare litter with and without the dry stems in an isolated preview. Zoom back to delivery size before deciding which detail survives. Keep these comparisons separate from the original render. A delayed viewport update can make two states look identical. Confirm that evaluation has finished.
+- **Inspect the weight islands from above and from the lens.** Scattered islands can merge in projection. Leave enough overlap for the full travel and check the far edge of the frame. Moving a hill later can expose blue ground even though the group name and weights are unchanged.
+
 ## Diagnose a relief change after normalizing scale
 
 A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.

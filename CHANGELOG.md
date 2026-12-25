@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to compare the cost and visual contribution of one meadow preset across hills at different distances.
+
 - Documented how to separate a proportional valley floor correction from moving a foreground ridge before painting distant vegetation.
 
 - Added guidance for combining meadow layers, checking culling on every parent and judging wind on individual flower forms.

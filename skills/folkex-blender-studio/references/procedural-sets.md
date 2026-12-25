@@ -951,6 +951,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Repeat with the opposite light isolated. Check the receiver list after duplication and confirm that changing one light's strength leaves the other unchanged. Record exposure alongside strength before restoring both to subtle levels.
 - Inspect the combined silhouette through the fog at delivery size. Keep the opening between towers readable. If the foreground remains dark, test a separate Area light while watching the pattern on the floor and the brightness of the mist.
 
+## Keep the source of a shaft out of a travelling shot
+
+- Establish a low general light with the patterned lights isolated, then restore the patterns. Check the far silhouette through the medium and the local contrast on the floor before grading plant colours.
+- Scrub the shot for the narrow end of a bright cone cutting into the picture. Inspect the light position from the side at the offending frame. Raise the source beyond the camera framing and check the changed footprint and intensity on the path.
+- Adjust density in small steps with the lights fixed. If a small numeric edit blacks out the view, check the decimal place and the distance through the volume before raising power.
+- Treat camera fill as a separate pass. Inspect parenting or constraints and compare camera-relative offsets at both endpoints. A light placed near the opening view can stay behind when the camera moves.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

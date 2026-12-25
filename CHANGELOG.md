@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving shot check for visible beam origins and camera fill.
+
 - Added receiver verification and single-light tests for paired silhouette accents.
 
 - Added a moving-camera check for staggered underwater spot coverage.

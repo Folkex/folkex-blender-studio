@@ -351,6 +351,13 @@ For a Newtonian emitter, log **Mass**, **Multiply Mass with Size**, **Brownian**
 
 Read the cache status before calling a test repeatable. Frames in memory and an available **Bake** button show a different state from a completed, recoverable bake. Record any warning that the file must be saved before disk options are available.
 
+### Trace a particle instance from birth to its last contact
+
+- **Missing display.** Identify the emitter and its selected particle system. Under **Render As > Object**, verify **Instance Object**. An empty target can make a moving stream disappear. Check the viewport display mode, the instance object's own scale, **Object Scale**, render scale and scale randomness before estimating the collision clearance. The full-size source mesh can coexist with the small instances.
+- **Wrong contact response.** For legacy emitter particles, inspect the obstacle's **Collision > Particle** controls. Check permeability, damping, friction and **Kill Particles** there. A similarly named damping control in **Softbody & Cloth** is a poor basis for diagnosing particle rebound. Track the incoming path and first outgoing arc before looking for a second contact.
+- **Missing arrivals.** Check **Field Weights > Gravity**, individual birth times, lifetime variation and the playback end. Lower gravity can lengthen the trip. Killing at contact can remove an arrival in the same interval being inspected. Inspect the last approach from a second angle before concluding that all particles expired early. A projected instance touching the rim is inconclusive.
+- **Unexpected changes on another mesh.** Check the user count beside the particle settings data-block. Separate systems can share the same settings while retaining distinct emitter transforms and topology. A shared change from faces to vertices can turn one stream into vertical columns and another into discrete arcs after a bounce. Confirm the settings link before treating either pattern as an independent edit.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

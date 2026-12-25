@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for missing particle instances, collision control groups, termination on contact and shared emitter settings.
+
 - Added particle checks for subdivided launch grids, residual Newtonian force settings and in-memory cache evidence.
 
 - Added emitter source diagnosis for corner streams, face distribution and the limits of volume tests on open meshes.

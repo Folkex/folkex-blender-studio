@@ -993,6 +993,14 @@ Inspect the grade along the route and across it. A wide turn can read as a conti
 
 Keep a separate editor view for top and side checks. Label the render lens and clips from the camera data. The free viewport has its own lens and clipping range. With Camera to View on, navigating in camera view can change the shot. Verify the camera transform and return to a locked composition before editing the ground.
 
+## Resolve the material user before diagnosing the painted path
+
+If a terrain material appears on a scale marker, read the Shader Editor breadcrumbs in order. Record object, mesh and material. Compare them again after selecting the ground, including any editor pin. A material named for the floor can be assigned to the cube. Verify whether both objects still use it before changing either shader.
+
+Paint a short test at a recognizable bend on a working copy. Locate the same mark on the flat image. A rotated island can put the near edge in a different corner. Check which image the brush writes, which one supplies the mix factor, its color space and the saved pixel data. An image name on a node alone proves none of the others.
+
+If the grass occupies a white road, check both shader sockets and the factor before repainting. Inspect the output displacement socket separately. A single gravel height feeding that socket can produce gravel relief well beyond a correctly colored road. At the same grazing angle compare the center, verge and unpainted field. Keep coordinate tiling, height scale and base color curves separate when judging oversized rocks. A combined RGB curve can change perceived color intensity without an explicit saturation control.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

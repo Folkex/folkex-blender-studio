@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Verify the scale marker and terrain material users, locate a test stroke on rotated UVs and diagnose a global gravel height under mixed shaders.
+
 - Cross-check a carved route against base grid counts, grazing views and the actual render camera.
 
 - Trace compositor branches, distinguish strong dispersion trials from the retained grade and qualify timing comparisons.

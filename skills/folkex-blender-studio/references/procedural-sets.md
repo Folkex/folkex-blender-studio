@@ -925,6 +925,16 @@ If the unwanted stripe is gone but the pattern remains mirror-sharp, check the i
 4. Check the order of subdivision. Extra cuts **before** Displace add positions where the texture is evaluated. Catmull-Clark **after** Displace smooths an already sampled profile. If a ridge is missing, inspect the first grid before increasing the last subdivision level.
 5. Measure the intended ridge distance in plan and allow for the camera offset, terrain height and the rear edge of the range. Compare the camera data clip end with the View sidebar clip end in every working viewport. A mountain that disappears only while orbiting can be outside the editor range even when the final camera sees it.
 
+## Verify a range assembled from terrain tiles
+
+**Source.** When two resource files have similar names, record the active file title at the moment the objects are copied. Compare selected mesh names with the pasted collection. Check image paths, packed images and material users on the transferred objects. A highlighted file in a folder and a working material preview each leave part of that question open.
+
+**Placement.** Keep a small camera view fixed beside an oblique working view. Check the approach to the gap between ridges and the silhouette at the sides. For a linked duplicate, turn the copy to expose a different shoulder. Inspect the repeated snow pattern in addition to the outline. Verify the mesh user count before any sculpt or Edit Mode repair that should affect just one tile. Shared geometry still has per-object and rendering costs.
+
+**Edges.** Inspect the saddle at delivery size with fog hidden in a diagnostic copy. Look for a ruler-straight strip of green, a dark triangle beneath a ridge or a floating shelf. Use the working view to identify the offending corner. Lower the tip with a short proportional falloff on an independent mesh, or move the tile behind a neighboring rise. Keep the central route visible and verify the repair with the intended fog restored.
+
+**Trimming.** Retain an uncut original. On a working copy, compare the footprint at the widest and closest framing and through every turn. Use X-Ray only after isolating the intended mesh. Inspect the highlighted vertices from above before cutting. Leave a margin for off-camera shadows, reflections, plants and a possible pullback. Check the evaluated surface again because subdivision can change the boundary.
+
 ## Diagnose a relief change after normalizing scale
 
 A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented how to check a mountain source, trim terrain for a moving view and distinguish exposed tile edges from haze.
+
 - Added valley layout checks for terrain sampling order, diagonal coverage and separate camera and viewport distances.
 
 - Added a moving cloud shot check for linked Sun direction, basket clearance, duplicate curve transforms and render cost.

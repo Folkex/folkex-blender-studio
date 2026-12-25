@@ -888,6 +888,14 @@ Before judging sky brightness, inspect **Scene World** in the actual preview edi
 - Frame a shadowed opening and part of the trail together. Give the buildings a dedicated receiver collection. With a linked Sun temporarily bright, adjust its direction to reveal a door reveal, railing or vine. Toggle this light alone and check that the intended detail improves while the shadow on the road stays legible. Reduce its strength before adding any broader fill.
 - Compare the same shot with and without broad fill. Watch the shaded road, the brightest side of a neutral scale marker and the color of the roof. If the marker looks self-lit, inspect its material and direct lighting before attributing the brightness to emission. Recheck the frame without the temporary marker. Revisit the balance once vegetation adds occlusion.
 
+## Separate the sky gradient from a cloud cutout
+
+When the sky is an image on a distant plane, check the viewport and camera far clips independently. Establish World illumination and a color management baseline first. Return to the recorded view transform and Look after a contrast test. For a lit backdrop, route the same graded color into Base Color and Emission Color. Start with emission strength at zero and compare the lift against the foreground. Record saturation and emission separately.
+
+Give the nearer cloud plane its own material before changing the image. For a bright cloud photographed against a darker field, branch the original image color into a scalar Color Ramp before the color correction and send the ramp's **Color** to Principled Alpha. Check a gray fringe against the actual sky. If changing the grade changes the silhouette, inspect where the opacity branch starts. If the edge is a ruler-straight cut through a lobe, inspect the plane boundary and UV coverage before tightening the ramp.
+
+Check the crest against the roof and its lower mass against the ridge. A horizontal mirror may improve that spacing while reversing the photographed light direction. Check both land and cloud highlights before keeping it.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -935,6 +935,14 @@ If the unwanted stripe is gone but the pattern remains mirror-sharp, check the i
 
 **Trimming.** Retain an uncut original. On a working copy, compare the footprint at the widest and closest framing and through every turn. Use X-Ray only after isolating the intended mesh. Inspect the highlighted vertices from above before cutting. Leave a margin for off-camera shadows, reflections, plants and a possible pullback. Check the evaluated surface again because subdivision can change the boundary.
 
+## Audit a meadow through the camera move
+
+- Check the first delivered frame, a midpoint and the close endpoint. A key at frame zero may precede playback. After pulling the camera back, overlay the weight colors on each actual emitter. A newly visible unpainted strip can sit on a neighboring tile. Extend the appropriate mask with a soft margin and keep the route open.
+- If a biome flashes once and vanishes, inspect the emitter's system list before importing again. A heavy scatter warning can hide the new group. Leave safeguards in place. Check parent and child viewport switches separately from render switches. Bring back one low cost layer at a time.
+- Multiply the preset's estimated instances per square metre by emitter area to sanity check the warning. This estimates workload. Use mask coverage and the camera to judge visible plants. Keep the seed fixed and change one control per pass. Density changes the number of clumps. Uniform scale changes their footprint and silhouette.
+- Isolate ground litter, low cover, broad leaves and tall heads. A neighboring preset can share most children yet change the only flower layer. Compare child names and instance sources before replacing a whole group to fix a missing silhouette.
+- Read the subdivision warning independently of the count warning. Applying a displacement modifier can leave adaptive subdivision active. With the same seed, compare root contact and landmark positions against the final evaluated surface at both ends. Shader displacement alone cannot provide a reliable scattering surface. Record any mismatch before proceeding.
+
 ## Diagnose a relief change after normalizing scale
 
 A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.

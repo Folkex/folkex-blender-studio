@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added emitter source diagnosis for corner streams, face distribution and the limits of volume tests on open meshes.
+
 - Added particle emitter checks for birth rate, individual lifetime, simultaneous population and truncated playback.
 
 - Added checks for interrupted smoke bakes, density attribute and multiplier, scaled area lighting and camera evidence.

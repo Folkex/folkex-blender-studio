@@ -337,6 +337,12 @@ For evenly distributed births, estimate the rate from **Number** divided by the 
 
 Keep the seed and view fixed when comparing **Lifetime Randomness**. A replenished stream can hide the disappearance of individual points. Follow a cohort after the last birth and check for a timeline wrap before interpreting a point as returning. If playback stops before the last birth plus the maximum lifespan, the tail remains unverified.
 
+### Explain regular columns under a particle emitter
+
+Inspect the first births against the selected mesh before looking at the falling trail. On a single quad, **Source > Emit From > Vertices** can produce four narrow streams, one at each corner. **Random Order** can vary which corner supplies the next point while leaving all four paths distinct. Raising **Number** alone can make the columns denser without filling the gaps.
+
+Check **Use Modifier Stack** and the topology actually sampled. With **Faces**, review the distribution mode and jitter separately from the birth schedule. Compare the footprint from above and the separation of streams from an oblique view. If **Volume** and **Faces** look similar on a sheet, check whether the emitter encloses any space. A broad footprint on an open plane cannot establish how points fill the interior of a closed mesh.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

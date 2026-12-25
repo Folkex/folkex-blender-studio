@@ -845,6 +845,14 @@ Treat the paired arches, a row of placements and the complete passage as three s
 - In plan view, check each joint for a missing span or a doubled column. Rotate the opposite row as a group and compare its inner edge against the camera corridor. Verify the nearest column and the last visible gap in each row.
 - Compare both rows from the same camera at matching frame numbers. Look for a sudden gap, a tower disappearing behind a pier or a top edge cutting a distant silhouette. An overlap accepted for one view still needs a full travel check. Keep collision and walkable clearance separate from a visual pass.
 
+## Resolve a landmark missing from a prepared scene
+
+A prepared scene, a raw delivery folder and an artist's local asset cache can contain different revisions. Trace the visible landmark from its library preview to its source folder, import dialog and destination mesh. Keep a separate record for each location.
+
+- Compare asset codes, mesh levels, texture names, sizes and hashes. Check packed and external images inside a safe copy of the prepared scene. A file conflict reports repeated names. It cannot establish identical contents or show that someone saved the imported object into the scene. Preserve both sources while resolving differences.
+- For two height maps with the same role, record the last accepted selection. Compare dimensions, channel precision, range and color handling. File size alone cannot establish relief quality. Trace the active image to the displacement socket and confirm the scale at the intended object size.
+- If a curved fragment appears above the skyline and half buried nearby, inspect mesh sharing and object transforms. Verify the far outline and the nearer grain independently. Check that a foreground adjustment to shared data leaves the distant landmark intact.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

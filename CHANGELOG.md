@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a source reconciliation check for prepared scenes, raw imports and competing height maps.
+
 - Added a paired arcade check for spacing, duplicated rows and camera clearance.
 
 - Added checks for displaced collection instances and stray plant parts.

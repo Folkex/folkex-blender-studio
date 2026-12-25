@@ -944,6 +944,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Move a second spot higher for a wider footprint. Inspect the far silhouette from the side for overlapping geometry before aiming a third pool at a gap. Check for double exposure where the cones meet midway through the shot.
 - Compare directional fill on and off at the same frames. Verify light linking in the actual receiver settings before claiming a collection is excluded. Organizing lights together in the Outliner only shows membership.
 
+## Restrict a pair of rim lights to distant architecture
+
+- Give the mesh collection and each Sun distinct names. Open the light object's Shading settings and inspect the Light Linking receiver collection. Confirm that the intended tower meshes are enabled and that the floor stays outside this set.
+- Hide one Sun in the preview. Raise the other briefly until its coverage is obvious. Rotate the Sun to put a highlight on the intended side. Look for a change on a tower and check a nearby floor patch for spill. Check the Sun angle separately for shadow softness.
+- Repeat with the opposite light isolated. Check the receiver list after duplication and confirm that changing one light's strength leaves the other unchanged. Record exposure alongside strength before restoring both to subtle levels.
+- Inspect the combined silhouette through the fog at delivery size. Keep the opening between towers readable. If the foreground remains dark, test a separate Area light while watching the pattern on the floor and the brightness of the mist.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

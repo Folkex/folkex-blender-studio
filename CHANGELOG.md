@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added receiver verification and single-light tests for paired silhouette accents.
+
 - Added a moving-camera check for staggered underwater spot coverage.
 
 - Added a paired timing check for caustic motion and a controlled light and fog comparison.

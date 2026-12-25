@@ -971,6 +971,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Hold the same frame after navigating. Speckle that changes as samples accumulate needs a sampling check. A silhouette that stays flat needs a lighting, material or occlusion check. A uniform loss of distant contrast can also come from the medium.
 - For production review compare the same crop at known preview and output settings. A soft preview alone cannot predict that a later render will reveal a hidden edge. Keep any visible stand-in on the shot checklist.
 
+## Place a school without exposing the source meshes
+
+- Inventory the controller, species collections and level-of-detail inputs together. Verify the animal by its mesh and collection names when informal narration and screen labels disagree.
+- Move wire guides in a second viewport while watching the camera. Play through the entire crossing. Check fins against walls, sudden turns and repeated motion near the central silhouette. A guide sphere cannot establish collision handling.
+- Record the school count on both objects. Edit an exposed modifier value on the intended object and recheck its sibling. If the change belongs inside a shared node tree, make an independent copy of that tree first and verify the nested references.
+- Inspect source meshes near the origin independently of the generated animals. Check visibility and instance transforms again after moving a source. Verify each requested detail level still produces the right species.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

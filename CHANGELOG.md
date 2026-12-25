@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a school placement and shared Geometry Nodes check.
+
 - Added checks for distinguishing deliberate darkness from preview noise.
 
 - Separated tracked camera fill from surface accents in underwater haze.

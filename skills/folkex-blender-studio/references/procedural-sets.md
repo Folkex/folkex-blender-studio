@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Shape a tapered oval and a continuous rim
+
+Track the long axis of the current mesh. On a short rounded form, select the center loop running **along** that axis. With proportional editing active in Edit Mode, scale along the length. The ends travel farther than the middle. Check the status line and influence circle during the transform. If a narrow ridge forms, check how many neighboring rows actually follow. If the whole form just stretches, reduce the radius and compare the width near each end.
+
+Turn proportional editing off before sliding individual crown vertices along existing edges. Lay out a continuous oval patch and orbit to inspect its boundary. Inset the patch as one region, lower it slightly and adjust the inner span. Read the lip under raking light. A bumpy lip can come from uneven spacing in the original perimeter. Inspect that spacing before adding more subdivision.
+
+For a fuller middle, select a ring **across** the long axis and scale its cross section with that axis locked. This is a different selection from the one that lengthened the tips. Check both width in plan and height in profile. A change that affects both can also lower the base.
+
 ## Diagnose supports scattered across a room
 
 When one copied leg produces supports on both sides of a wall, compare the source mesh with the evaluated dimensions. In a two-axis Mirror, each reflection lies as far beyond its plane as the original lies in front. A small cylinder can have a room-sized evaluated footprint when the reference is still a chair across the room. A large bounding box alone is poor evidence that the leg is too thick.

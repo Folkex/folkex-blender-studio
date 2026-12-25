@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguished the longitudinal loop that tapers the ends from the transverse ring that controls girth and added a check for an uneven inset rim.
+
 - Added a midpoint check for distant mirrored supports and separate interior and exterior contact checks.
 
 - Added checks for room dimensions, local Solidify thickness, floor height and opening markers on a side wall.

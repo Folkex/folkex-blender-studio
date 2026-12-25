@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a localized Drag diagnostic that checks both resistance terms and distinguishes slower transit from a rebound.
+
 - Added a Harmonic coverage diagnostic for uneven rim deposits, vertex rows and the order of a reveal.
 
 - Added a Vortex check for circulation, radial escape, end-of-emission rings and axial travel.

@@ -499,6 +499,12 @@ For a flag or ribbon, check each cloth object's effector collection, Wind weight
 - Surface attraction can leave a dense band on the near side. Every Point can reveal rows on regularly spaced vertices. Check spacing, topology, live particle count and display radius before raising strength to fill holes. Overlapping markers can conceal gaps and cannot establish one particle per vertex.
 - For an effect that must reveal a particular area first, verify the fill order after any change to the target mesh. A final silhouette cannot certify the sequence or a permanent attachment.
 
+### A falling stream appears to hit an invisible shelf
+
+- Read Linear and Quadratic on the Drag field. Zeroing Linear alone leaves speed-dependent resistance if Quadratic remains positive. For a control, exclude that field or zero both terms while holding gravity, particle physics and release conditions fixed. Test each term separately and compare motion at low and high entry speeds.
+- Check the confirmed field transform and enabled distance limits. Follow particles above, inside and beyond the guides for equal frame intervals. Local slowing can produce a dense band as later arrivals catch up.
+- Watch the tail after births stop. If the band empties through its lower edge, continuous arrivals may have sustained the apparent shelf. Confirm a velocity reversal and inspect any actual collider before reporting a bounce. Check particle lifetime before attributing an abrupt disappearance to contact.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

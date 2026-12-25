@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added wind checks for live rotation, flow resistance, turbulence, field absorption and the orientation of pinned cloth.
+
 - Added a Turbulence review for reused field settings, shared motion among neighboring particles and emission density.
 
 - Added a split-stream diagnostic for point forces, retained velocity, enabled distance bounds and zero scene gravity.

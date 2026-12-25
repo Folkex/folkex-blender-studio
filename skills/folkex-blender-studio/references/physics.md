@@ -472,6 +472,19 @@ These paths can illustrate deflection. They cannot establish pressure, lift or a
 - If a path looks empty, inspect emission count, lifetime and viewport display first. A denser sample can reveal several shared branches where a sparse sample showed only outliers. Compare a second view and a second replay at the same frame. Irregular motion alone does not prove a new pattern on every replay.
 - For a proposed effect around a moving character, check the nearest branch against the eyes and face throughout the shot. Confirm the response on the actual receiving system before carrying settings from particles to cloth or props.
 
+### Wind sends particles in the right direction but the trail looks wrong
+
+- Read the effector's local axis and the sign of Strength. The stack of rings helps show direction and relative strength. Inspect the actual falloff controls for bounds. Rotating the field during playback can leave a kink between older and younger particles. Confirm the transform and replay from the start before diagnosing a persistent bend.
+- Compare distance traveled at equal ages using the same launch velocity and gravity. Strength affects the push. Nonzero Flow introduces resistance to motion, so a stronger Flow can shorten the trail at fixed Strength. Check birth rate, lifetime and display percentage before reading density as speed.
+- Keep the average direction legible while comparing two sources of variation. Wind's Noise Amount varies the force. A separate Turbulence field has its own scale, strength, seed and reach. Examine one at a time from a fixed view. Compare the spread across the stream at two downstream distances.
+- Confirm which receiver supports the requested motion. Read Affect Location and Rotation on the intended field. Track both a point on the moving object's centerline and an asymmetric feature to verify translation and turning. Neither checkbox locks an object against other influences.
+
+### Wind reaches behind a wall or flattens a pinned strip
+
+For shelter, trace the path from the selected Wind field through the barrier to the receiver. Check Absorption on the field and Collision with Field Absorption on the blocker. Check particle contact and permeability separately. In an overhead view, follow the sheltered region as the barrier moves. Compare exposed and covered parts of the same stream. Verify the separation in an oblique view. A depleted patch alone could reflect contact, a stop in emission or the end of particle life.
+
+For a flag or ribbon, check each cloth object's effector collection, Wind weight and pins. Read Wind Factor on the field itself. At one, the normal component drives the surface. At zero, parallel force can still act. A strip can respond at either setting. Compare the first lift and later curl of the free edge from the side with the same mesh, anchors and timing. Check for residual movement after the surface turns nearly parallel to the flow.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

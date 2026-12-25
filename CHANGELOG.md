@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added liquid source and border diagnostics, evaluated bounds, grid scale and cache evidence across playback modes.
+
 - Added checks for controller replacement, edit cuts and reversed playback during a cloth repair.
 
 - Added a check for alternating edge motion after cloth topology changes, independent of visible cache artifacts.

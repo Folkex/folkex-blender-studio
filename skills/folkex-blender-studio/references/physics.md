@@ -265,6 +265,18 @@ When the repair replaces a controller, check its target, transforms and key timi
 - For fields, record direction, shape, falloff, influence collection, recipient weights and strength over time. A force can end while the body keeps moving. Attraction to a curve, motion along the curve and rotation about the curve are separate effects.
 - Before attributing a smeared outline to a solver, look for camera movement, frame blending, shutter interval and motion blur. Preserve a distinction between an observed outline and an inferred physical cause.
 
+### Read a liquid preview through impact
+
+A falling block and a continuous stream can look alike at the start. Identify the Fluid **Domain** and each **Flow** in Physics Properties, including Liquid on both sides. Quick Liquid can add an enclosure and change the active selection. Check that the source fits inside it on all three axes. Then compare frames after first contact.
+
+- **Geometry** can release a finite parcel. The source mesh can remain suspended while the parcel separates, splashes and sloshes below it.
+- **Inflow** can keep feeding a column. Check **Use Flow**, its keys and whether the stream stays connected after impact. A single still of the source tells little about the supply.
+- **Outflow** removes liquid where it overlaps. Look for material reaching that region before calling it a drain. A falling waterline alone could have another cause.
+
+Select the surface and check the Outliner. When the domain displays a generated liquid mesh, its evaluated Dimensions can shrink to the moving parcel even at constant object scale. Use the original enclosure for the grid estimate. The corner cube indicates cell scale, not a measured droplet diameter. Flat outer splash walls aligned with that enclosure warrant checking **Border Collisions** before looking for a separate vessel. The simulation extent and the choice of which borders resist flow are distinct.
+
+**Replay** may show motion on playback. In **All** mode, the bare enclosure can reappear before calculation. Look for the enabled Mesh stage, cache path, range, offset, change from **Bake All** to **Free All** and actual playback within range. A box at this transition alone is weak evidence of a broken source. Hiding the flow object's eye after baking can expose the surface for inspection. Check camera visibility independently and keep the source available for any future recalculation.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

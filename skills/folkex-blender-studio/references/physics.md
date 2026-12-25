@@ -8,6 +8,20 @@ Record scene start and end, frame rate and base, current frame, cache start and 
 
 In a clip, measure elapsed time from the frame counter only when playback speed and frame rate are known. Separate the beginning of the screen recording from the scene's first frame. A cut, scrub or repeated playback invalidates the assumption that these clocks run together.
 
+## Distinguish a faster fall from faster playback
+
+Choose two events visible in each take, such as release and first contact, then contact and departure from the support. Compare elapsed scene frames at the same frame rate. Check object dimensions, release height and slope first.
+
+- **The direction changed.** Inspect all three scene gravity components. A horizontal component can remain after the vertical value is restored. Under Rigid Body World, the Gravity field weight scales the world's response. Check its scope before blaming a single object.
+- **Every event happens earlier.** Compare world Speed with the gravity vector and weight. Speed changes simulated time per scene frame. A speed chosen to match one filmed movement is specific to that setup.
+- **The viewport takes longer to show those frames.** Check observed playback FPS, the number of interacting bodies and Substeps Per Frame. More internal steps can improve contact resolution at added cost. Solver iterations and substeps are separate controls.
+
+## Read cache evidence after a change
+
+A timeline cache strip can turn striped after a body is duplicated while the memory count still shows the old length. In recorded playback, look for the solid segment growing from the beginning again. Memory occupancy by itself cannot establish a current result.
+
+Compare the scene End with the rigid body cache End separately. A shot ending at frame 100 can still have a cache range ending at 250. For a recorded bake, check the inclusive range, frame count, disabled range controls and the change from Bake to Delete Bake. This establishes the state on screen. Confirm the saved file and cache separately before claiming that state will survive a reopen.
+
 ## Compare a drop by first contact
 
 For a prop released from a hand, match an identifiable corner or marking through the last held frame, the first free frame, impact and rest. Two takes from the same height can end on different faces if one lands on an edge and tips. Check the release tilt, spin and lateral movement before attributing the difference to friction.

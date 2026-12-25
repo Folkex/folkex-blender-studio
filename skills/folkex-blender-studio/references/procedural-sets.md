@@ -61,6 +61,14 @@ Use the inner reveal of a rectangular window for its frame. Separate a duplicate
 
 For a segmented canopy, fit one narrow strip first. Keep its back edge on the wall. Pull the front edge outward, lower it for the pitch and extrude the edge down for a return. Under subdivision, spread a support cut into a pair with a small bevel to control the rounded lip. Give the strip thickness along normals with even offset. Check the bend from the side. Repeat across the opening, measure the two outer overhangs and check the sight line above the counter. Recheck the gaps between strips after any Shrink/Fatten adjustment. It can enlarge the sides as well as the top.
 
+## Refit the braces after changing stool height
+
+Shape the seat with three cross cuts. Lower the two flanking rows and bevel all three bends, preserving the ridge between the two hollows. Splay one leg in two orthographic views. Use the centered seat as the reference for a two-axis mirror. If the seat needs to rise, extend the leg along its own direction, return to world axes and recheck the four feet, the seat underside and the clearance under the counter.
+
+Fit each stretcher at its working height. With splayed legs, the span changes with height. Mirror a rail across the seat, duplicate it and turn the copy a quarter turn about vertical. Switch the copy to the other horizontal mirror axis and adjust its length in the second elevation. Rotating the rail leaves the reference axes on the seat unchanged. Check for doubled rails, exposed ends and missing contacts before duplicating the complete assembly. Confirm the new mirrors reference the new seat.
+
+When borrowing the nearby sill for a step, detach the copy from the window while preserving its placement. Recenter after editing. Fit the higher block at the threshold and the lower one against the approach. Group both with the fixed surround so a moving door leaf cannot carry the steps.
+
 ## Check a cutaway from inside and outside
 
 Keep the approved interior camera. Make an independent duplicate and verify the camera data are separate before changing projection settings. In plan, move the copy to the storefront side and rotate it about world Z to face the same corner. This gives a second starting angle with the same elevation and tilt. Check which camera the viewport is using and which one the scene will render. Selecting a camera alone does not establish the render view.

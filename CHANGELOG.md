@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added seat-relative brace checks after changing stool height and a parenting check for steps copied from a sill.
+
 - Added a two-sided hatch depth check and a sloped awning with a rounded return and repeat-spacing checks.
 
 - Added diagonal region insets, support checks for uneven panel corners and separate mirror references for door hardware.

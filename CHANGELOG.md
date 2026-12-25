@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added separate checks for a domed footprint, mirrored lobes and an inset score on a static prop.
+
 - Added separate checks for rounded contours, internal proportions and surface detail while preserving family traits and expression.
 
 - Added a one-screen reference layout and a check for variants that distort measurements.

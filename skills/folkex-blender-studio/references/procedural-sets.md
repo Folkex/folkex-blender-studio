@@ -1,5 +1,14 @@
 # Read a procedural environment
 
+## Separate the crown, seam and score of a soft prop
+
+Compare the drawing from the side and above. A broad dome, the valley between lobes and a cut through a crust have different causes. Use a low, widened support ring to control the footprint of a dome and lower its top face to set its height. Check the underside after subdivision. A wide ring alone cannot guarantee ground contact.
+
+- **Lobes.** Establish one taller center and a shorter end. Lower the end's upper band through the full depth, leaving the baseline intact. Bring its free side inward and drop its outside shoulder more than the inside one. Reflect this end about the center object's plane before smoothing. Check both valleys from above and the front. Joining the pieces collects their geometry in one object and can leave separate shells.
+- **Score.** Preserve a copy of the simple cage. On a static dome with a regular patch of editable quads, Poke Faces gives each quad a center and four triangles. From above select a connected X from these triangles. Inset the whole region once, depress its floor and add a short second extrusion to support the lower turn. Compare the raw wall, the subdivided surface and the smooth shading from a grazing angle.
+
+If the X becomes a field of tiny dents, check for individual insets or missing selected triangles. If one arm vanishes, check the available width at its tip before increasing depth. Inspect the center for creases under a moving highlight. This triangular patch solves a static surface detail. It provides no evidence of good bending at a facial crease.
+
 ## Inventory the tools behind a demonstration
 
 Read the resource board in two directions. From a sample object, follow its modifier to the assigned node group, the active output and any nested groups. From a visible feature in the target, find its source object, material and controls. Record its status as supplied, built later or unverified. Keep examples from other workshops separate.

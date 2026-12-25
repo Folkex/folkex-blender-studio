@@ -756,6 +756,15 @@ A flattened copy of a mountain can serve as foreground ground cover. It may reta
 - Use a temporary clear view to aim the light. Restore the exact fog boundary and shader, then evaluate the near fill again. Scattered light can erase the separation that looked good on bare surfaces. Compare a low fill against zero at fixed exposure. Retain the darkest useful shadow and a readable connection to the ground.
 - Save a wide and a close comparison at matching frames. Check both ends of the move for a sheet edge cutting through the lens. A dark straight wedge that moves with the camera warrants a geometry check before any lighting adjustment.
 
+## Fade in Sun Beams without losing the subject
+
+Trace the Render Layers image into two branches. Run one through Sun Beams and leave the other intact. On a Mix node in Mix mode, connect the intact image to the first image input and the ray result to the second. At factor zero, verify that the untouched branch reaches the next node. At one, verify the ray result. Swapped inputs reverse the meaning of both keys.
+
+- Set the source crosshair against the projected bright opening. Check the near and far camera positions and the middle of the move, including any shake. The origin lives in image space. A fixed coordinate can drift off the light as the camera moves. Compare actual rendered frames. Scrubbing a compositor parameter over one Render Result only tests the parameter.
+- Adjust ray length for reach, then blend the rays back with the factor for strength. A bright second highlight can send an unintended streak across the subject. Inspect the isolated branch first, especially at wet surfaces and snow edges.
+- Key the mix at zero on the last clear frame and at the chosen value on the arrival frame. Read the actual key positions and the interpolation. Check an intermediate frame and the held value after arrival. Downstream Fog Glow can remain visible at zero. To fade both effects, verify separate controls or a shared blend around both.
+- Follow the final image to Viewer and Composite. Compare before and after glow, dispersion and curves at full resolution. A halo that erases the eyes or a colored fringe that destroys a thin silhouette needs another pass at the responsible node.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

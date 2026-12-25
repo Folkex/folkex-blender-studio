@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added compositor checks for a timed Sun Beams reveal, socket order, image alignment and retained highlight detail.
+
 - Added checks for duplicated terrain, linked ridge lights and lost contrast when fog returns.
 
 - Added a falling snow visibility check that separates airborne flakes, accumulated cover, light linking and camera focus.

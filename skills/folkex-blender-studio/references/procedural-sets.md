@@ -44,6 +44,14 @@ Before copying a tray bevel, record each support count, the open space under eac
 - A shared bevel width can swallow the rim of a thin tray or leave a low-sided seat visibly polygonal. Check applied scale and narrow gaps first. For an intentionally soft disk, compare a subdivided copy with equal zero-depth insets on its upper and lower caps. Inspect the edge in profile and the support footprint from above.
 - When thickening one mirrored leg, scale its mesh in the horizontal plane to hold the floor and seat heights. Adjust its distance from the mirror center separately. After duplicating the assembly check that the new legs track the new seat and that the tray stays independent if it needs to move.
 
+## Give a seat a soft top and a firm base
+
+In profile, trace the pad, the seat board and the feet separately. On a subdivided round seat, inset the top with zero depth and lift the center a little. Keep a visible ledge on the board. Widen that ledge in the seat plane if the pad obscures it. Check the evaluated result at the intended subdivision level from above and below. A soft rim can still have an angular outline in plan.
+
+Check the backrest from behind and from the end. A support loop near each end can keep the arc broad while leaving the outer corners rounded. Follow each post from under the pad up into the back. If the post pokes through the upper edge, inspect its top in a transparent elevation before lowering the entire rest. Recheck the clearance to the table and compare each foot with the top of the floorboards. If the pad height is right and the feet float, adjust the legs at their bottom ends.
+
+When facing a linked pair across a table, share the corrected mesh and turn the second assembly in plan. Inspect the passage behind each chair. A change to shared mesh data can affect both chairs, while object transforms and modifier settings can still differ.
+
 ## Verify a reusable prop outside its source scene
 
 Decide what a single drag should place. Marking three selected objects as assets produces three entries. To keep a multipart prop editable, retain the source and check whether a collection asset fits the destination. If a single mesh is required, join compatible meshes on a copy with the intended base active last. Compare the pivot, dimensions, material assignments, modifier stacks and particle coverage on each former part. A joined mesh can keep the material slots while losing part of a two-emitter effect.

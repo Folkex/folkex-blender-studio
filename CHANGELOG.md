@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a side-view check for the seat pad, rigid board, backrest posts and feet before duplicating a chair.
+
 - Added a two-stage shelf check for sloping boards, upright lips, clear cabinet width and vertical tray spacing.
 
 - Added a way to derive shelf rails and slats from adjacent apron faces and check the array span against the leg spacing.

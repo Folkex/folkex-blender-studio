@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated cloud material sharing, optical depth, path limits and biased integration controls in the volume comparison workflow.
+
 - Added a reversible fabric sculpt review with a comparison between seam wrinkles and collapse, plus a check for shared backup materials.
 
 - Added a camera and subject travel check for long moves, including control selection, relative depth, clipping and silhouette review.

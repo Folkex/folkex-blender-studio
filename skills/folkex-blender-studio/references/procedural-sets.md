@@ -659,6 +659,15 @@ First identify which element changed. A card has an image, a material and a flat
 
 Keep the source files for the volumes distinct from the asset browser catalog. A direct file import does not establish which library distributed the grid.
 
+### Compare a cloud in isolation and in the shot
+
+Keep a separate inspection scene with the verified grids, their transforms and the intended World. For each candidate, note the actual source basename, imported object, grid name, material and material user count. A suffixed object can point to an unsuffixed file. A volume with a box-shaped density field can also look like the bounds of a different object. Check the data type before changing display settings.
+
+- At fixed scale and illumination, compare a bright rim, a shaded core and a thin gap. Measure the same features at the intended camera distance. Scaling the volume can change how far a ray travels through it. For a uniform section with unchanged extinction per unit length, doubling path length doubles optical depth. A density copied from a smaller test can close the gaps.
+- Check which material is active after switching objects. An existing shared volume shader can have a very different density multiplier from the new default material. A change to that shared shader can affect every candidate. Record the user count and isolate any authorized local variation before comparing.
+- In Cycles record the total path bounce limit and the volume-specific allowance. A high volume allowance alone does not establish the number of scattering events along a ray. Where biased volume integration is available, record its enabled state, step rates and maximum steps separately. A step within a grid and a light bounce are different operations.
+- For a performance comparison, hold the World, light direction, camera, sample count and output size fixed. Vary one integration setting, inspect both the rim and the thickest overlap and compare elapsed times. A moving preview with a different cloud selected cannot establish a speedup or an acceptable final step cap.
+
 ### Identify the cloud by its data and check it in context
 
 Read the library selector after the menu closes, then compare the resulting collection and child types with the hovered thumbnail. A group named VDB can contain both imported grids and ordinary boxes with procedural volume materials. A box outline in Wire display is a placement aid. Check the actual shader and render visibility before diagnosing a missing cloud. An artist's custom shortcut for the display mode may be absent on another machine.

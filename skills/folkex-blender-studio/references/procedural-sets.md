@@ -1007,6 +1007,12 @@ Track two points in the frame through the approach, bend and exit. Use the trail
 
 Play through the last interval as well. Compare travel over equal frame counts to distinguish an unintended stop from a deliberate ease. With the route established, review the walk layer for cadence and excursion separately. Count the oscillations across the bend, then compare the largest horizontal displacement with the clearance to the verge. Check any animated influence at the entry and exit. A preset label and a single panel reading cannot establish either the camera route or the shake over time.
 
+## Find foliage that crosses the lens between keys
+
+Keep the camera frame visible beside a plan view. Pick the first frame where a stem fills the image and step back to identify the side it entered from. Trace that instance from its crown down to its base in a side view. A clear line between roots leaves no guarantee of clearance at eye height. Include the full extent of any recorded shake. Test the interval between keys as well as the endpoints.
+
+If the camera cuts the inside of the bend, inspect heading and position together through that interval. If the eye stays over the road, inspect the offending instance for overhang, scale and height. On an approved copy, turn the instance slightly and watch whether it pivots in the clump or sweeps across the path. Check the instance origin and collection offset before modifying the source. A source moved below the terrain can still affect shadows and reflections. Verify its visibility separately and recheck all instances after any source edit.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-camera window lighting check and separate dark-line repairs for real and mirrored pane geometry.
+
 - Added a light-type conversion diagnosis, a ground bounce check and a section check for tilted stock.
 
 - Added checks for a local timber variation, a face-assigned inset and decorated stock on raised trays.

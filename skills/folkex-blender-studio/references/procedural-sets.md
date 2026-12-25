@@ -32,6 +32,12 @@ Check the open cylinder at unit scale with Solidify before Subdivision. If apply
 
 Orbit with smoothing enabled and look for an even seam on both sides. A sloping seam can mean a back row was missed. Equal outside diameters suit a flush display prop. For a removable slip-over lid inspect the evaluated inside diameter against the jar exterior and allow clearance before approving the fit.
 
+## Check nested trays under a table apron
+
+Borrow the top face of the table, separate it, center its origin and reduce the footprint **between the legs**. Apply scale. Raise and flare the rim, inset and lower the interior while following the outside taper in section. Leave a floor. Revisit any bevel inherited from the table before adding the vertical array. Check two nested rims for intersection and set the unmerged spacing first.
+
+Measure the lowest obstruction on the withdrawal path, including the apron in front of the shelf. With relative Z only, a count of three and a factor of 0.63 give an overall height of 2.26 times the input height at the Array stage. Check the evaluated stack from below the apron and in plan. If it fits the cavity but cannot slide out, reduce count or change the opening before compressing the pitch. A linked duplicate carries the mesh to another bay. Recheck its modifier values and contact height independently.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

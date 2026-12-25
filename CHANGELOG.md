@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a nested tray clearance check at the shelf and the withdrawal opening.
+
 - Added an inverted jar lid workflow with seam and clearance checks.
 
 - Added tapered mug handle contact checks and a method for spacing nested cups by the rolled rim.

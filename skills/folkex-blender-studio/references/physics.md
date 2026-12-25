@@ -523,6 +523,12 @@ Track a single colored body through approach, closest pass and separation in a f
 
 Check the collision shapes and surface response on both bodies. In a diagnostic copy, compare an isolated approach with the same release and inward pull, first without turbulence, then with it. Restore neighboring bodies last. If the apparent rebound occurs only in a crowd, inspect arrivals from behind before raising the core's Bounciness. A moving ring of debris alone establishes neither elastic contact nor a stable orbit.
 
+### Blocks crowd the origin instead of outlining a bend
+
+- Select the spline object and read three separate settings. A Bézier curve can carry a field of type Force whose source Shape is still Point. Choose Curve under the field settings for an extended source. Sphere in the Falloff section may remain visible. Circular guides alone cannot settle which source shape is active.
+- Isolate the field from any earlier attractors, vortices and colliders on a diagnostic copy. Start from the same release pose with a few separated bodies. With negative Strength, inspect the approach from above and from the side. Does each group close on a different section of the bend? Compare Point and Curve before changing Flow.
+- Track one body against recognizable bends and both endpoints. Record distance to the spline separately from travel along it. Vary Flow alone, then restore the crowd. Two groups can collect at opposite ends, leave a gap and later meet. A single packed frame does not establish uniform spacing, fixed speed or a one-way route. Check for a timeline reset before interpreting an apparent return.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a curve field check for source shape, falloff and temporary crowding along a bend.
+
 - Added a way to distinguish a grazing pass from a possible rebound around a passive core by tracking one body through contact.
 
 - Added checks for rigid body drift before and after contact, gust timing and the separate roles of attraction, turbulence and a passive core.

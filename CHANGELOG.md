@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a paired timing check for caustic motion and a controlled light and fog comparison.
+
 - Added an underwater light diagnostic for linked data, active emission sockets and frozen patterns.
 
 - Added separate emitter visibility checks and a camera test for seafloor and rock maps.

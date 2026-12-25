@@ -930,6 +930,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Inspect whether the object, light data and nested node group are shared or linked. Making one data block local can leave another shared. Preserve the original asset and its drivers. Check editability and existing animation separately at each level.
 - If the projected pattern remains fixed, trace the exposed animation switch to the wave controls. Inspect the inputs feeding phase or time for an unchanging value, missing driver, broken target or disconnected branch. A visible toggle alone does not establish that the wave function receives a changing value.
 
+## Verify both time paths before judging underwater fog
+
+- In the verified light group, follow the wire from the value multiplied by wave frequency. Trace the separate animation value feeding the evolution speed branch as well. A repaired first branch can move the surface while the other remains frozen. Check the switch and each downstream multiplier.
+- Record the expression and the evaluated value on each input. For a shared clock of frame divided by 100, frame 157 gives 1.57 and frame 102 gives 1.02. These are input checks before each multiplier. Equal input clocks can still produce different rates. Check whether retiming the shot changes the intended speed per second.
+- Frame the illuminated patch on a receiver first. Add a separate closed medium around the visible path and verify the shader reaches the Volume socket. Fit it in Wire display and inspect the boundary from the first and last camera positions. Record the size and distance through the medium alongside density.
+- Compare the lit floor alone, with the medium and with particles at the same exposure. If the shaft reads well but the floor loses detail, inspect highlight clipping and the light pattern before tinting the medium. Check for a legible destination through the haze.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

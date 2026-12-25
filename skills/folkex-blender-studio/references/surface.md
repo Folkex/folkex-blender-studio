@@ -1,5 +1,13 @@
 # Surface, paint and asset continuity
 
+## Judge a palette and a transparent divider in the same shot
+
+Keep a pale surface, a dark surface and a small patterned object visible together. Record the view transform, Look, exposure, camera, engine and which lights and world the preview uses. Compare a shared ramp with a single-user variation under the same conditions. If the entire palette changes between workspaces, check lighting and display settings before editing the stops. Change area light size and power independently so a softer shadow is distinguishable from reduced illumination.
+
+Read a divider against that same patterned object. Watch the displacement of a straight edge through the pane, the loss of fine detail and the width of a reflected highlight separately. Check wall thickness and normals. Record the shader, index of refraction and roughness after the controls settle. A near-unity index chosen to keep a display readable is an art direction choice. Do not report it as a physical glass measurement.
+
+If the pane and a curved jar share the shader, compare both. Keep any opaque lid or frame in its own slot and inspect the face assignment at the rim. Confirm the result again in the target renderer before promising the same transmission.
+
 ## Identify the data behind the appearance
 
 1. Trace the image from disk or packed bytes through its coordinates, channel selection, color interpretation and final shader input. Record resolution and format. The same base name with a different extension may represent a different file.

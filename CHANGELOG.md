@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added support counts, separate mirror and parent checks, and cap controls for rounding a furniture set.
+
 - Added a camera and profile check for floating catalog shots, displaced cast shadows and contact on real supports.
 
 - Added a fresh-file check for asset catalogs, multipart props and support objects brought in by particle systems.

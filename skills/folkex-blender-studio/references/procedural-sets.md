@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Count the supports after rounding a furniture set
+
+Before copying a tray bevel, record each support count, the open space under each seat, the second side of the folding sign and the modifier order on every receiving mesh. Copy Modifiers replaces the recipient stack. A shelf can look better at the same moment three legs vanish. On a separate copy, transfer just the intended bevel where possible and keep the original mirror relationships.
+
+- If a stack was already overwritten, compare with the intact source. A quarter layout may need two mirror axes around its own seat while a folding panel needs just one around its local hinge. Verify each reference by name and by moving a single assembly on the working copy. Parenting the leg to its seat and choosing the mirror reference solve different problems.
+- A shared bevel width can swallow the rim of a thin tray or leave a low-sided seat visibly polygonal. Check applied scale and narrow gaps first. For an intentionally soft disk, compare a subdivided copy with equal zero-depth insets on its upper and lower caps. Inspect the edge in profile and the support footprint from above.
+- When thickening one mirrored leg, scale its mesh in the horizontal plane to hold the floor and seat heights. Adjust its distance from the mirror center separately. After duplicating the assembly check that the new legs track the new seat and that the tray stays independent if it needs to move.
+
 ## Verify a reusable prop outside its source scene
 
 Decide what a single drag should place. Marking three selected objects as assets produces three entries. To keep a multipart prop editable, retain the source and check whether a collection asset fits the destination. If a single mesh is required, join compatible meshes on a copy with the intended base active last. Compare the pivot, dimensions, material assignments, modifier stacks and particle coverage on each former part. A joined mesh can keep the material slots while losing part of a two-emitter effect.

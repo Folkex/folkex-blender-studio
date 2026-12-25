@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a staged review for tiny emissive variants, overlapping volume distribution controls and separate simulated emitter counts.
+
 - Explain why widening an unnormalized emitter, changing its receiver hierarchy and softening a nested reflector require separate camera checks.
 
 - Add a strip-light diagnostic for disconnected volume inputs, per-light exposure and ambiguous receiver tests on instanced glass.

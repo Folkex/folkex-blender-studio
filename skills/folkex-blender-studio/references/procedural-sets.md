@@ -825,6 +825,13 @@ Use a solid overview for positioning and a rendered camera view for feedback. La
 
 If the unwanted stripe is gone but the pattern remains mirror-sharp, check the inner core's roughness. Repeat the check against a bright and a dim frame of the animated shells. Keep opacity contrast, emission strength, light exposure and reflected sharpness as separate adjustments.
 
+## Add fine glints without repeating the large fragments
+
+1. Check the source collection in isolation. Start with a few low-face-count silhouettes. After sharing a simple emissive material, make a separate copy for each color you intend to edit. If a second source changes too, undo the color edit and check material users. Strong emission can render warmer colors almost white.
+2. On a second instancing branch, trace the mesh input, the source collection and the final geometry join. Verify Separate Children, Reset Children and Pick Instance if the prototypes are laid out side by side away from the shot. An unchanged duplicate can still reference the large pieces. Give the point distribution its own seed.
+3. Record Mesh to Volume density, Distribute Points in Volume density and the random scale range separately. A distribution seed and a scale seed belong to different controls. Inspect the nearest pass first for distracting large disks, then adjust coverage over both dark sky and bright ground. Check typed precision before interpreting a displayed 0.000 as zero.
+4. Keep a separate simulated emitter identifiable. Record the number on its actual panel, emission interval, lifetime and gravity weight. A negative emission start provides pre-roll. The number requested across the interval differs from the count alive on the opening frame. Verify early motion with the intended cache range before judging coverage.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

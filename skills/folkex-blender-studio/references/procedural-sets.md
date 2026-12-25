@@ -657,13 +657,23 @@ For placement, view the boxes from above and from the side. If two clouds should
 
 ## Check a field of luminous particles through a moving camera
 
-Identify four things separately: the emitter, instance source, force field and focus target. A wireframe cube may emit particles from its volume and also be a focus target during a trial. A decimated Icosphere can read like a round point while still having only a few faces. Check the primitive in the modifier header and inspect its largest projected size before reducing geometry.
+Identify the emitter, instance source, force field and focus target separately. A wireframe cube may emit particles from its volume and also be a focus target during a trial. A decimated Icosphere can read like a round point while still having only a few faces. Check the primitive in the modifier header and inspect its largest projected size before reducing geometry.
 
 - **Too many bright marks.** Read total count, emission interval and lifetime together. When lifetime spans the shot, the population can build up. Compare early, middle and late frames. Adjust scale variation and review overlap before changing the light level. Check Show Emitter separately for viewport and render. The original instance mesh can also appear as one large stray point.
 - **Unexpected drift.** Read the gravity weight numerically. A slider near the left edge can retain a small nonzero value. Trace any noise modifier to its animated property. Noise on turbulence strength changes the force over time, while random scale changes appearance. Check the cache range and freshness after changes to emission or force. A complete in-memory bake alone does not establish a persistent disk cache.
 - **The points look attractive but the subject is soft.** Check whether depth of field is enabled at that frame. An inactive panel can retain a focus target and f-stop from a trial. Compare the subject edge, the nearest point and a middle-distance point, then inspect the whole move. Moving focus from the emitter to a foreground prop can change the distant silhouette even at the same aperture.
 
 For a flock in the same shot, keep a separate row for each circular controller, its duplicates and any crossing curve. Record count, seed, timing, source body and wing per row. Compare projected silhouettes in a clean view with paths in a second view. Summing the configured counts cannot tell you how many birds are visible between the treetops.
+
+## Separate cloud brightness, sky lighting and the final grade
+
+Save an ungraded view at a fixed frame. Compare the camera and plan views to see whether the opening above the cloud actually lights the path below. In a diagnostic copy isolate the sun and the animated shadow caster in turn. Restore visibility for the comparison. A projected shadow crossing the bridge can look like a change in cloud density.
+
+Check the material user count before touching a cloud instance. A duplicate may still share the emission control with its neighbors. If the whole bank brightens at once, trace its shared material before editing a volume grid. Inspect a thin cloud edge against the sky and a shaded structure against the same cloud.
+
+Keep a clean render alongside the glow, lens dispersion, hue and curve adjustments. Compare each step through the viewer and confirm the final connection to the composite. A global hue shift intended for blue sky can turn foliage red. Return hue to neutral, then test atmospheric ozone independently of sun size, sun elevation and observer altitude. Changing the sky can also relight the ground. Render again at the same frame before judging it. An old Render Result or a later camera position cannot isolate the change.
+
+Confirm the cache covers the delivery range. At 30 fps, frames 1 through 300 at step 1 make ten seconds. A frame 0 test sits outside that sequence. Write numbered images, check missing frames and isolate stale versions before encoding.
 
 ## Start with the support
 

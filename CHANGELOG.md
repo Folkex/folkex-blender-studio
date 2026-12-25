@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a same-frame diagnostic for shared cloud emission, projected shade, atmospheric lighting, grade and delivery range.
+
 - Added a camera review for particle sources, emitter visibility, residual gravity, bake state, depth-of-field trials and overlapping flock controls.
 
 - Distinguished mesh clouds from file-backed grids and added checks for ray-dependent density, display shortcuts and combined occlusion.

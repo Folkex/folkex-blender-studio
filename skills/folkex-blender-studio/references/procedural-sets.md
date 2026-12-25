@@ -710,6 +710,14 @@ For a turn balanced on a corner, inspect the lowest point in two orthographic vi
 
 Read the animated axis, start angle, end angle, key times and output range independently. A key past the output end can define the pace of a partial turn. For example, a linear Z turn from frame 0 to 373 sampled through frame 300 has reached about 80 percent of its keyed travel. An angle near 300 degrees in the editor does not tell you which frame reaches it. Check the actual delivered endpoints before claiming a loop. Follow a fixed surface feature to distinguish rotation from moving texture highlights.
 
+## Check a pair of trees along a wide camera move
+
+Pick three landmarks on each side of the shot. Use the root flare for ground contact, the trunk for the opening around the subject and the inner edge of the crown for clearance above it. Check the wide shot, the closest approach and the interval where a branch passes the subject. A pair that looks balanced from the start can close the opening halfway through. Turning a duplicate changes the outline, the root footprint and the branches reflected in water.
+
+Switch the occluding ground to wire display for placement. Restore the evaluated ground surface and check the root flare from the side and from the camera. A tip below the water plane can coexist with a floating trunk on a displaced bank. Check both against the bank at their own positions. Keep the playhead fixed while comparing.
+
+If the crown goes black, clear selection outlines and read Scene World and Scene Lights separately. A bright studio sphere can reveal the leaves while the scene world has zero strength. Verify the actual world, light paths and leaf mask before raising exposure. If the leaves disappear only against a bright opening, inspect their coverage against a darker portion of the same frame.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

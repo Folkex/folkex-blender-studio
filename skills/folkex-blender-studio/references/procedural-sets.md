@@ -895,6 +895,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Restrict the system's effector collection to the intended fields and check that the wind actually belongs to it. Inspect the gravity weight on this system and establish a simple upward motion before adding turbulence. Verify other particle systems separately because filtering this system does not restrict their own field lists.
 - Set the first birth earlier than the first visible frame. With first birth at -50, a lifetime of 350 takes that cohort to the boundary at frame 300. An emission end at 350 still allows later births. Record count, last birth and lifetime in separate fields. Replay from the start of the simulation and check the first visible frame and the last shot frame for gaps.
 
+## Correct bubbles that appear halfway up the shot
+
+- Step through the first visible frames from the simulation start. Trace one bubble back to birth. A volume fills the interior of a box. Switching to Faces on the same closed box still permits births on its sides and lid. Decide whether the shot calls for suspended flecks throughout the water or bubbles emerging from a floor.
+- For a floor stream, preserve the box and use just its bottom footprint on a working copy. Confirm a single face and inspect its normal and initial velocity. Check for any early births clipping through the floor. Refresh the working simulation after changing geometry and verify that the original emitter is preserved separately.
+- If the upper frame starts empty, measure the travel time from the launch plane and extend the lead-in. Moving the first birth earlier changes coverage and the mean birth rate at a fixed count. Measure visible density again before increasing wind.
+- Review vertical travel before adding lateral turbulence. Reduce the field if paths scatter faster than they rise. Compare identical camera frames with a fixed seed, then change the seed to check isolated crossings of the lens. Record the final source mode and settings separately from the volume trial.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a correction for floating particle births using a single launch face and a longer lead-in.
+
 - Added particle volume, field isolation, timing and first-frame population checks for underwater shots.
 
 - Added a bubble shader diagnostic for the center, reflective rim and angle-dependent mix.

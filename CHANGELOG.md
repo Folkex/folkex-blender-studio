@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a terrain coverage check for forest seams, scale and patch continuity before lighting.
+
 - Added a check for nested woodland masks and a controlled test for black gaps between distant crowns.
 
 - Added a way to compare the cost and visual contribution of one meadow preset across hills at different distances.

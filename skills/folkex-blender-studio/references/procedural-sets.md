@@ -976,6 +976,13 @@ A mix that fails near the lens can still describe the far slope. Evaluate the co
 
 **Isolate dark holes.** In Cycles, compare a dense area of overlapping leaf cards with an isolated crown in the same crop. Verify the alpha links, textures, scene lighting and real geometry first. If only the dense area breaks into black patches, raise **Light Paths → Max Bounces → Transparent** one step on a copy. Hold Transmission, total bounces, samples, camera and plant positions fixed. Compare the dark gaps, ordinary shaded foliage and elapsed time. Keep the lowest value that resolves the holes at both camera extremes. If isolated leaves stay black, return to their shader and image links.
 
+## Find the cause of an opening in a tree line
+
+- Keep the camera, random seed and density fixed. Compare the two canopy layers separately and together. A tall crown appearing after shrinking the lower layer points to occlusion. Check the skyline again at delivery size.
+- For a persistent opening, look down the surface normal at both weight maps. Trace a line across the gap. A strip with zero support on both maps can survive every seed change. Check parent culling and the intended bare areas before connecting any patches. Retain exposed rock where it explains the slope.
+- Once the footprint is correct, compare a few larger crowns with a denser stand of smaller ones. Record density per area and uniform scale independently for each emitter. Use space visible between crowns, snow patches and the transition into the next planting as criteria. A compact foreground and a distant ridge can need different spacing even with the same tree source.
+- For lighting, keep a neutral shape in the frame as a shadow reference. Save the full vegetation state and restore it at the same camera after a lighter viewport pass. Check the collection eye, individual system switches and render flags separately before judging a missing forest.
+
 ## Diagnose a relief change after normalizing scale
 
 A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.

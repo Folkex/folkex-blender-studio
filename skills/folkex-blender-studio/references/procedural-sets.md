@@ -923,6 +923,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Follow the coordinate wire to the mapping node, then trace the same vector through albedo, roughness, normal and height. Look for an offset between highlights and visible grains. Compare a crop close to the camera and the first frame where a nearby rock crosses the frame edge.
 - Check the physical scale of both UV layouts. Equal mapping values can produce different apparent grain sizes. Review grazing-angle detail and repetition along the camera move before compensating with lighting or subdivision.
 
+## Diagnose a stationary caustic pattern
+
+- Verify the asset library, catalog entry and object type. A plane material and a projected light from the same catalog can share a thumbnail style. Inspect the light data and the receiving surface together with the rest of the scene temporarily isolated on a copy.
+- Hold the camera still. Compare the pattern against a fixed point on the receiver across several frames. A larger pool after moving the lamp establishes coverage only. Check that the light shader supplies both color and strength to the active emission path.
+- Inspect whether the object, light data and nested node group are shared or linked. Making one data block local can leave another shared. Preserve the original asset and its drivers. Check editability and existing animation separately at each level.
+- If the projected pattern remains fixed, trace the exposed animation switch to the wave controls. Inspect the inputs feeding phase or time for an unchanging value, missing driver, broken target or disconnected branch. A visible toggle alone does not establish that the wave function receives a changing value.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

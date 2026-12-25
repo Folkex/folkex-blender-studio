@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an underwater light diagnostic for linked data, active emission sockets and frozen patterns.
+
 - Added separate emitter visibility checks and a camera test for seafloor and rock maps.
 
 - Added a nested effector collection diagnosis and cache check for overlapping particle systems.

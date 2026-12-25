@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-point camera check for steering, end easing and walk shake at a bend.
+
 - Verify the scale marker and terrain material users, locate a test stroke on rotated UVs and diagnose a global gravel height under mixed shaders.
 
 - Cross-check a carved route against base grid counts, grazing views and the actual render camera.

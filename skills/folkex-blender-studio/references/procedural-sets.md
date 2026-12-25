@@ -1001,6 +1001,12 @@ Paint a short test at a recognizable bend on a working copy. Locate the same mar
 
 If the grass occupies a white road, check both shader sockets and the factor before repainting. Inspect the output displacement socket separately. A single gravel height feeding that socket can produce gravel relief well beyond a correctly colored road. At the same grazing angle compare the center, verge and unpainted field. Keep coordinate tiling, height scale and base color curves separate when judging oversized rocks. A combined RGB curve can change perceived color intensity without an explicit saturation control.
 
+## Diagnose a turn on a walking camera
+
+Track two points in the frame through the approach, bend and exit. Use the trail center at the lower third and the crest against the sky. If the near point slips onto the verge while the crest stays steady, inspect camera translation across the path. If the crest swings as the trail stays centered, inspect heading and the aim target. Check the surrounding keys and their handles before adding a correction. An extra key on the centerline can still create a wide excursion between keys.
+
+Play through the last interval as well. Compare travel over equal frame counts to distinguish an unintended stop from a deliberate ease. With the route established, review the walk layer for cadence and excursion separately. Count the oscillations across the bend, then compare the largest horizontal displacement with the clearance to the verge. Check any animated influence at the entry and exit. A preset label and a single panel reading cannot establish either the camera route or the shake over time.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

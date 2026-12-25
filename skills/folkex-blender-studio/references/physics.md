@@ -321,6 +321,14 @@ A dark patch over a solid face in a front view may be foreground smoke. Check **
 
 At a cut from smoke to flames, compare the source dimensions, position, obstacle visibility and **Flow Behavior** on both sides. A **Geometry** puff and a **Fire** source set to **Inflow** differ in supply as well as content. Check **Use Flow**, **Fuel**, **Absolute Density** and the domain's heat, buoyancy, vorticity and cache range. Follow the initial bright rim through several frames. A continuing flame can have dark smoke above it even with **Fire** selected. The cloud alone cannot distinguish **Fire** from **Fire + Smoke**. Verify the source menu and inspect the volume material separately before promising the same look in camera.
 
+### Diagnose a striking smoke still with an incomplete bake
+
+**Check the last usable frame.** Quick Smoke can produce a convincing preview immediately. Compare the timeline, requested cache interval and last frame actually demonstrated after the final grid change. **Free All** and a visible plume at an interior frame can coexist with an interrupted bake. A scene containing a Fluid modifier and a volume material does not include evidence that its external cache traveled with it. A finer still is insufficient to approve an animation.
+
+**Separate shape from extinction.** Hold the frame and camera constant. Check the domain's **Principled Volume** connection to **Material Output > Volume**, the **Density Attribute** (often `density`) and the numeric **Density** multiplier. A very high multiplier can erase the interior folds and leave a narrow lit rim. A low one can wash the plume out. Track the last value in the panel after the spoken recommendation. Recoloring or rescaling the material response can leave the cached motion untouched. If the cap looks cut off, compare the wire bounds and individual border switches before assuming a solid ceiling.
+
+**Read the light relative to the camera.** A lamp at the side of the plume in the working view can be behind it in the camera view. For a square area lamp, record the Size field and both in-plane scale factors. Halving Size with object scale unchanged halves each side. Compare the rim and the shadow-side curls after preview noise settles. Darkening the world can separate the silhouette while losing detail in shadow. Verify the active camera border, lens, position and source render visibility before treating an attractive orbit as the delivered frame.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

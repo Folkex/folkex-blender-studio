@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for interrupted smoke bakes, density attribute and multiplier, scaled area lighting and camera evidence.
+
 - Added underside contact checks for gas obstacles and continuity checks for fire sources across scene edits.
 
 - Added smoke ring diagnostics for emitter sampling, launch direction, buoyancy, breakup and cache evidence.

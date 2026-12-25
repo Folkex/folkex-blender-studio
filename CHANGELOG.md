@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for alternating edge motion after cloth topology changes, independent of visible cache artifacts.
+
 - Added checks for hooked cloth reveals, pin membership, controller order, trailing edges and obsolete floor contact after reframing.
 
 - Added a cloth clearance diagnostic for fold crossings, support penetration and visible gaps, plus checks on vertex mass and solver quality comparisons.

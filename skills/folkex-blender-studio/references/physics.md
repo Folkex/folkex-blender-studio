@@ -250,6 +250,12 @@ A manual drag can lift the edge even when the simulated cover never leaves the p
 
 Look for the cloth cache range and bake control as well as the frames in memory. Frames can remain in memory even when Bake is available again. That count alone cannot confirm that a revision is baked or available on another machine.
 
+### Check the driven edge after a topology change
+
+A stale cloth cache and an incomplete attachment can show up in succession. A striped surface immediately after editing the simulation mesh is poor evidence of the new motion. Find a replay calculated on the new topology. If the sheet now drapes but the raised border forms a regular zigzag, inspect adjacent old and new vertices along that border before attributing it to fabric stiffness.
+
+Compare the weighted pin group and the Hook selection or influence on those same points. New vertices can inherit weights without sharing the same controller motion. Follow an old point and its new neighbor through the pull. Confirm that both track the moving edge while the first free row still bends. A detailed fold elsewhere or a completed bake does not establish that the binding is correct.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

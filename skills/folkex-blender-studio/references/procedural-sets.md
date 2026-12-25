@@ -1027,6 +1027,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Check a stationary landmark fill against the path of every traveling group. A sudden flash on a passing subject can disclose an otherwise convincing light.
 - Inspect the actual receiver list and scrub the crossing on both sides of the beam. A checked landmark collection documents the setting. Only the moving shot can confirm the result.
 
+## Separating simulation caches from render reuse
+
+- Check each emitter separately. Verify the cached range and the control to free the bake. A smooth viewport alone cannot confirm that both simulations are baked.
+- Read the compute backend, scene render device and compositor device separately. A CPU compositor can coexist with a GPU render. Treat reports of older driver issues as version-specific until reproduced.
+- For a repeated render, compare the first frame and later frames with Persistent Data on and off at the same settings. Record peak memory as well as time. It cannot repair a missing simulation cache.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

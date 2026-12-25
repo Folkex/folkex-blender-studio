@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a wave loop review that separates orbital keys, surface recovery, glass thickness and backing clearance.
+
 - Added a diagnostic for rain that crosses a flat canvas, including the distinction between source type, system selection and brush filtering.
 
 - Added a Weight canvas diagnostic for group assignment, underside thickness, retained faces and hair coverage.

@@ -313,6 +313,14 @@ Trace a single crossing before increasing the number of drops. With the emitter 
 
 Replay from the simulation start after a change. Track emitted count, canvas resolution and smooth shading separately. Fewer drops help isolate individual rings. More input vertices can resolve a narrow rim at greater cost. Smoother shading can hide facets without adding samples. A visible ripple can coexist with particles continuing below the plane. Verify collision behavior separately if drops must stop.
 
+### Does the water loop when the brush returns?
+
+- Put the pivot at the resting surface. Offset a volume brush vertically and parent it to that pivot. A full Euler turn about a horizontal axis crosses the sheet twice if the radius clears the brush and both impact sites fit. Scrub the underside as well. Check the deepest point against the floor and the nearest approach to the sides. Revisit the actual key to confirm that a revised turn count was stored.
+- Audit the last rotation key, playback end and Waves range separately. Compare position and angular change on either side of the cut. For uninterrupted motion avoid displaying the same endpoint twice. For a resting beat, allow time after the last pass and keep the simulation running through it.
+- Compare the final two surface states with the first two in solid shading. A ridge can pass through zero height with appreciable speed. Test extra settling time first, then adjust damping separately and replay from the start. Check that the impact still reads. A jump from residual crests to an empty canvas remains a visible reset even with a perfectly closed orbit.
+- Use input vertices to sample the waves. Subdivision after Dynamic Paint refines the relief for display. Follow with Solidify for refracting sides and inspect shading last. Check thickness against object scale and view from below. This is a moving shell with a visible underside.
+- Keep the camera fixed while testing the floor, reflected environment and glass. Read the active material and saved index of refraction after each edit. A glossy backing can change the contrast inside the same crest. If the ring carries the action, inspect focus at both impacts and at the cut.
+
 ## Volumes, particles and fields
 
 - Locate the fluid domain, flow objects and effectors. Compare the thinnest obstacle to approximate cell size, using the longest domain dimension divided by the base resolution as a first estimate. Domain scaling, adaptive bounds and detail stages can affect this estimate. Separate liquid data from meshing, and gas motion from shading, fire emission and added noise.

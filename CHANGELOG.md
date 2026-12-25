@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguished movement inherited from a parent from the selection needed to copy a whole assembly.
+
 - Added checks for copied mirror references, four feet and paired rear supports in a furniture set.
 
 - Added a way to distinguish an edited mesh offset from a moved object or joint.

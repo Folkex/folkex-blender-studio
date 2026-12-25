@@ -1683,6 +1683,12 @@ A four-legged table can supply the base of a smaller chair. Duplicate the top an
 
 An off-center source leg mirrored on two perpendicular axes yields four locations. A rear post needs only the axis across the seat width. With both axes enabled, extra posts can appear at the front. With the wrong single axis, the pair can run front to back along one side. Check placement in plan, then orbit below to see which feet overlap. Verify height again after the assembly is scaled. A correct mirror target sets the reflection planes but does not parent the pieces or guarantee floor contact.
 
+## Verify a copy can move independently
+
+Moving a parent is a poor test of which objects will be duplicated. An unselected child can follow a parent. Select the seat last when parenting the legs, posts and back as separate objects with **Object (Keep Transform)**. Check the operator panel, then verify the pieces keep their contacts when the seat travels. For a copy, start from the seat and extend the selection to children. In a deeper hierarchy, expand the tree and account for grandchildren as well.
+
+After duplicating, canceling the initial translation can leave two assemblies in the same place. Compare root and child counts in the Outliner before invoking Duplicate again. Once separated, inspect the new back, all feet and the mirror references. A half turn about the vertical axis should turn the second seat toward the table without dragging the first one. A drift during the turn calls for a pivot check. A missing piece calls for checking selection and parent links.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

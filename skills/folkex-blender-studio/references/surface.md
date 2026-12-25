@@ -1,5 +1,11 @@
 # Surface, paint and asset continuity
 
+## Reconcile a shared shader across scene revisions
+
+When a surface returns later, record the object, selected faces, slot, material name, shader type, key values and user count again. A numerical suffix can refer to a different graph in another save. A pane and a chair cushion can both appear white while one emits light. Trace the Surface connection before transferring a slot. If a setting differs without a visible edit, retain both readings and mark the cause unknown.
+
+Check one recipient in isolation and a second under the original lights. Two flowers can list identical stem, petal and center materials yet have different polygon assignments. Select faces by slot on each mesh and inspect the underside. For a shared window material, check both sides of the building and the other curved or flat surfaces using it. Keep the active shot visible as a control while visiting the reverse angle.
+
 ## Prove the reading direction before painting a sign
 
 Identify the visible face from the intended side. Apply scale on a working copy if appropriate and inspect the projected islands. Create a labeled Color Grid and actually bind that image to the sign's Base Color. Showing a grid in the UV Editor alone leaves the material unchanged. Check the active UV layer, then read the letters and numbers on the model.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added cross-revision checks for reused shader names, silent value changes and distinct face assignments on related props.
+
 - Added a numbered-grid check for rotated and mirrored lettering and separated full-canvas UV guides from final artwork.
 
 - Added face assignment and screen-size checks for a small emissive ring without assuming glow or light spill.

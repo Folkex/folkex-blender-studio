@@ -990,6 +990,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Keep scale variation modest until the smallest props still make contact. Inspect the frame closest to the ground before committing to the count.
 - In a Hair system inspect Show Emitter under both Viewport Display and Render. A coincident duplicate can remain visible in final output even after it disappears from the working view. Preserve the underlying floor.
 
+## Evaluate fine growth on a layered surface
+
+- Inspect the bare edge and the underside of the supporting mesh before adding strands. Keep the emitter visible if it supplies the coloured shelf beneath the growth.
+- Record parent count, strand length and segments separately from path steps and interpolated children. Compare the viewport and render columns for each. Raising children cannot repair a guide growing through the underside.
+- At grazing angles, reduce length until the ridges still read. Adjust root diameter and the overall diameter multiplier independently. Read small multipliers in edit mode when a rounded field shows zero.
+- Confirm the committed gravity weight independently of the spoken target. Check actual motion before attributing any bend to this setting.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a macro check for fine growth on curved marine surfaces.
+
 - Added diagnostics for upright shell instances and overlapping emitters.
 
 - Added a bounded shell emitter and source pivot check.

@@ -817,6 +817,14 @@ Inspect the socket on Principled Volume. Disconnecting a camera-gated density ca
 
 Isolate the intended receivers with the light and turn off selection outlines. Pinpoints in the dark may be all the glossy pieces return to the camera. Restore the full view to evaluate the volume and reflections. Record the actual Light Linking collection and its members for each light. Changing from a scatter host to a collection of hero objects changes the test. An inconclusive result cannot establish a limitation of instancing. Check the direction, occlusion and receiving surfaces before making that diagnosis.
 
+## Preserve the pattern while widening a strip light
+
+Check width at the widest camera framing. With Normalize off, resizing an Area can also change its total output. Save the size, power, light exposure and Normalize state together. Rebalance only after checking both the coverage at the edges and the bright line reflected in the hero. Keep the light color mild enough to leave room for grading.
+
+Use a solid overview for positioning and a rendered camera view for feedback. Label the main strip separately from the restricted copies that add glints at different depths. Trace the actual receiving hierarchy. A group of lights can contain the fog mesh, so leaving it out can remove the atmospheric response. Verify intended exceptions in the rendered view before changing global ray visibility on a hero object.
+
+If the unwanted stripe is gone but the pattern remains mirror-sharp, check the inner core's roughness. Repeat the check against a bright and a dim frame of the animated shells. Keep opacity contrast, emission strength, light exposure and reflected sharpness as separate adjustments.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

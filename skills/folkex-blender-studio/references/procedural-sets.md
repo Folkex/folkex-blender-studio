@@ -951,6 +951,12 @@ If the unwanted stripe is gone but the pattern remains mirror-sharp, check the i
 4. Hold the horizon still for the first motion pass. Compare the foot, tip and neighboring stems against a fixed ground feature at several frames. A whole clump rocking around one pivot can expose sliding roots. Inspect the instance source and test a smaller strength before approving motion for that child. Judge the tall stems and low mat separately.
 5. Keep strength and rate in separate columns. Match the affected row and displayed decimals to the playback. Change one value at a time, restore the combined field and repeat through the actual camera move. Check the distant rim in profile. Paint only enough of a screened slope to cover the visible crest, its shadows and the move margin.
 
+## Recover a narrow view into a valley
+
+Pick two marks in the shot, the lip of the near slope and the route visible behind it. If the floor sinks out of sight, inspect a side view. On a working copy, a small vertical mesh edit with smooth proportional falloff can lift a depression while keeping the outer seam still. Check the influence radius and neighboring islands before moving. A whole tile move shifts every overlap.
+
+If the route is already continuous but the near lip blocks the far bank, test lowering the lip separately. Keep the skyline and camera fixed. Compare the gap at both ends of the shot. Inspect the underside of newly cut corners and the evaluated edges. Repaint the exposed strip only after settling the height. Record each move as a delta with its selection and orientation so a later pass can distinguish a local repair from a shifted sheet.
+
 ## Diagnose a relief change after normalizing scale
 
 A hill can keep its outline in plan view while its ridges change completely. Compare the object scale, the coordinates read by Displace and the spacing of vertices **above** the modifier. A large plane scaled as an object still has a small local coordinate range. Applying that scale changes which part of a local Clouds texture the mesh samples and how far a local offset travels in the scene.

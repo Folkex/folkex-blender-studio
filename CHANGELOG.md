@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added terminal support checks and a rotated slat reference for paired runners.
+
 - Added a rail-derived tong profile with mirror, wall and contact checks.
 
 - Added a nested tray clearance check at the shelf and the withdrawal opening.

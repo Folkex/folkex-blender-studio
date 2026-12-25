@@ -45,6 +45,12 @@ Measure the lowest obstruction on the withdrawal path, including the apron in fr
 3. Widen and curl one gripping end in stages. Add support near the change of width, keep the crown center row and remove the unshaped half. Mirror across the plane between the arms with Merge, then Solidify, then Subdivision. Check the local mirror axis in end view. A doubled ribbon beside the first indicates reflection across the width.
 4. Sight down the rail after smoothing. Adjust wall offset and thickness separately until the bend clears the rail and the jaws remain apart. Check for a split along the crown and for contact with stored trays. A static fit cannot establish spring motion.
 
+## Tilt a counter screen without tilting its feet
+
+Derive a small base from the counter, reduce the inherited bevel and give the pedestal its own top plate. Inset the center, extrude a post and translate just the top face to establish lean. Rotate a separate thin slab into place in profile. Inspect the back in an oblique view for a floating corner or a post piercing the front. Place one foot inside a corner of the lower housing and mirror in both horizontal axes using the **housing** as reference before subdivision. Count four contacts from underneath and confirm the base still sits level. Referencing the entire counter can put the other feet outside the terminal.
+
+For a small slatted display next to the screen, a rotated crosspiece can serve as the mirror reference for its two runners. Its short local axis controls repetition, its long local axis separates the runners. Before joining, keep a live master. On a working copy move repeat operations ahead of shared thickness and rounding when appropriate, and verify the evaluated spacing again. Applying a late Array can change its input dimensions. Compare slat count, width, both runner contacts and edge highlights before making linked sets.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

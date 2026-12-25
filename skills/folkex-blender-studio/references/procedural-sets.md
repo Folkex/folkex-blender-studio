@@ -1,5 +1,13 @@
 # Read a procedural environment
 
+## Control the spacing and depth of repeated scores
+
+For three short slashes on a static domed prop, decide the spacing before the depth. Tilt one cross section slightly in plan. A broad bevel with a middle line places three guides. Bevel only short spans across the crown on those guides, preserving a center line in each new strip. Keep a visible band of intact skin between neighboring cuts.
+
+Widen the middle of each narrow strip and taper the ends. Select three disconnected face patches. Depress them together, then lift just the center vertices in each floor to leave a dark border around a raised middle. Check from overhead and from the intended angle. A shallow view can hide a sound recess. Inspect the profile before deepening all three.
+
+For a square loaf with an overhanging top, place two horizontal rings close together below the crown. Widen the upper selection through the mesh and leave the footprint unchanged. Shape the arch with the central vertices and distribute its curvature by beveling the central loops in perpendicular views. Inspect a corner for squeezed faces where the two bevels meet.
+
 ## Shape a tapered oval and a continuous rim
 
 Track the long axis of the current mesh. On a short rounded form, select the center loop running **along** that axis. With proportional editing active in Edit Mode, scale along the length. The ends travel farther than the middle. Check the status line and influence circle during the transform. If a narrow ridge forms, check how many neighboring rows actually follow. If the whole form just stretches, reduce the radius and compare the width near each end.

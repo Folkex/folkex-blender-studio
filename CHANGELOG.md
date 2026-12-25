@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated guide spacing from groove width and depth and documented the transition beneath a wider crown.
+
 - Distinguished the longitudinal loop that tapers the ends from the transverse ring that controls girth and added a check for an uneven inset rim.
 
 - Added a midpoint check for distant mirrored supports and separate interior and exterior contact checks.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added diagonal region insets, support checks for uneven panel corners and separate mirror references for door hardware.
+
 - Added a wall-to-arch workflow with checks for stray jamb vertices, uneven fit and tapered frame feet.
 
 - Added a staggered floor technique separating cut gaps from live edge rounding, with a wall offset check.

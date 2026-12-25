@@ -48,6 +48,13 @@ Preserve an editable wall before applying its thickness on a working copy. Selec
 
 Remove the lower crosspiece where traffic must pass. Lower the remaining ends to the finish level and cap each foot separately. If the inherited wall bevel spoils the crown, evaluate subdivision on the independent trim with supports at the feet and shoulders and across the depth. Check for pinched tips in isolation and a floating frame back in the room. For a door leaf, duplicate a continuous band across the **underside** of the arch and separate it before extruding down. The new bottom inherits the crown. Flatten just that row to form the threshold.
 
+## Four raised panels and two knobs on a mirrored door
+
+- Inspect the door edge-on. Split at half **depth** and mirror the retained side across the thickness before subdivision. Check the origin and local axis, clipping and merge distance. A width mirror would repeat left to right and would not finish the reverse face.
+- Inset the front as one region. Level a divider below the crown and align the verticals below it. Recess the upper field. Divide the lower rectangle into four areas. If each area contains several faces, inset two diagonal areas together as regions, then the complementary pair at the same width. An individual inset would outline every polygon. A single regional inset of the whole connected patch would give just one border.
+- Recess the four interiors, inset slightly and bring the centers forward. If the inner corners are rounder than the outer corners, compare the support rows at the middle stile, outer margins and horizontal rails. Check both axes under subdivision before changing inset width. A loop added through all four fields can also sharpen the upper arch.
+- For an integral stem, aim the pole of a low-resolution UV sphere at the leaf, remove that pole and extrude the open ring inward in radius, then axially toward the door. Support the neck. Check whether the mounting end needs a cap. Mirror the knob using the door's midplane as the reference and check both handles in profile. If the origin will move to a hinge, keep a separate midplane reference attached to the moving leaf.
+
 ## Check a cutaway from inside and outside
 
 Keep the approved interior camera. Make an independent duplicate and verify the camera data are separate before changing projection settings. In plan, move the copy to the storefront side and rotate it about world Z to face the same corner. This gives a second starting angle with the same elevation and tilt. Check which camera the viewport is using and which one the scene will render. Selecting a camera alone does not establish the render view.

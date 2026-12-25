@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-stage shelf check for sloping boards, upright lips, clear cabinet width and vertical tray spacing.
+
 - Added a way to derive shelf rails and slats from adjacent apron faces and check the array span against the leg spacing.
 
 - Added a counter workflow that separates relief, storage depth, door fit and scaling about individual centers.

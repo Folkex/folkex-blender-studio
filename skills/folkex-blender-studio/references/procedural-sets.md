@@ -29,6 +29,13 @@ Keep the other span single. Retain Solidify, remove any copied Mirror on the new
 
 Before joining a delivery copy, realize or apply the construction stacks in order. Count the boards, rails and feet again after the finishing bevel. Keep the source assembly editable for changes in width or clearance.
 
+## Stack inclined trays without carrying the tilt into the uprights
+
+1. Use the cabinet block as a gauge. Derive a mirrored pair of sides from a side face. Check which way the thickness grows in plan. Changing from a one-sided shell to a centered one changes the usable width. Refit the tray between the finished inner faces.
+2. Extract a strip from the top footprint. With the view along its long edge, tip the strip and array it in its own depth direction. Hide other geometry in Local View and read the profile. The pieces should follow one slope with open gaps. If they climb in steps, inspect the local axes and whether rotation was applied too soon.
+3. For an upright lip, duplicate one board on the working copy, remove the repeat and orient the long edge across the opening with the narrow edge vertical. Check both ends in profile. A matching lip at the high end needs a different elevation. Test that its lower corner meets the last board.
+4. Keep this editable tray. On a copy, commit the individual stacks, join one complete tray, align the assembly axes to the cabinet and center the origin. Repeat the whole tray on the cabinet's vertical axis only. A taller lip or steeper pitch increases the bounding height and therefore the vertical spacing with Relative Offset. Use Constant Offset for a fixed shelf pitch. Check that the top tray fits below the cap and the lower door clears the first tray.
+
 ## Count the supports after rounding a furniture set
 
 Before copying a tray bevel, record each support count, the open space under each seat, the second side of the folding sign and the modifier order on every receiving mesh. Copy Modifiers replaces the recipient stack. A shelf can look better at the same moment three legs vanish. On a separate copy, transfer just the intended bevel where possible and keep the original mirror relationships.

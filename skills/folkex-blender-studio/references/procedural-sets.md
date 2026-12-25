@@ -780,6 +780,14 @@ Keep an object inventory for the scatter host, the fog enclosure and each nested
 
 Inspect the nested surfaces in Local View. Use Wire display to check centers and spacing. Two successive in-place duplicate scales of 0.79 leave the inner side about 62.4 percent of the outer side. Verify each shell has its own intended material assignment. An imported movie can sit beside an active still with no output connected. Trace the source socket through the ramp to Alpha and inspect Emission separately. Compare the movie timing only after identifying which shell actually consumes it.
 
+## Preserve dark intervals on a moving emissive surface
+
+Trace the opacity and light paths independently. With an image ramp on Alpha, a temporary white emission on a working copy can reveal the mask. Check the black and white stops before increasing exposure. A larger lit area and a brighter source can look similar in a single picture.
+
+For a movie feeding Emission Color, compare a near-black frame with the brightest streak at a fixed camera and strength. Let A be the movie color after saturation adjustment, B the constant tint and f the mix factor. Ordinary Mix gives (1 − f) A + f B. Black input retains f B, which can reveal the entire masked surface before the cue. Multiply gives (1 − f) A + f A B per channel and keeps a black input black. Lowering saturation upstream can retain the moving brightness structure under a stronger tint. Check the actual mode after any trials and inspect other light paths if a dark interval still shows the shell.
+
+Read the field captions with their values. Movie frame count, emission strength and the position of the movie start on the timeline are independent. Compare a later evaluation where a different movie frame is expected before diagnosing a constant tint as stopped playback.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

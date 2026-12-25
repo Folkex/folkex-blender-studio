@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Explain why tinting an animated emissive surface can reveal the mask between cues and how to test the movie, mask and emission paths separately.
+
 - Distinguish object and mesh names when selecting nested shell materials and inspecting overlapping volume enclosures.
 
 - Trace spin and drift separately, verify copied drivers over time, and distinguish the camera view from the active animation target.

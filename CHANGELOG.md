@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a cross-scene cloud transfer check with measured depth marks and independent checks for World lighting and render settings.
+
 - Separated cloud material sharing, optical depth, path limits and biased integration controls in the volume comparison workflow.
 
 - Added a reversible fabric sculpt review with a comparison between seam wrinkles and collapse, plus a check for shared backup materials.

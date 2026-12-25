@@ -668,6 +668,13 @@ Keep a separate inspection scene with the verified grids, their transforms and t
 - In Cycles record the total path bounce limit and the volume-specific allowance. A high volume allowance alone does not establish the number of scattering events along a ray. Where biased volume integration is available, record its enabled state, step rates and maximum steps separately. A step within a grid and a light bounce are different operations.
 - For a performance comparison, hold the World, light direction, camera, sample count and output size fixed. Vary one integration setting, inspect both the rim and the thickest overlap and compare elapsed times. A moving preview with a different cloud selected cannot establish a speedup or an acceptable final step cap.
 
+### A bank darkens when copied into a larger scene
+
+1. Measure the useful path from the camera in plan and from the side. Mark near, middle and far ranges with annotations, then inspect them from the active camera. Distance marks guide placement. They do not set the camera far plane. Allow for the full thickness of each bank and motion past it.
+2. Give the shape a purpose. A long bank can frame an edge while a broken one leaves gaps for a moving subject. Check the projected gap around the smallest hanging detail. If the near bank takes over, compare a smaller footprint with a change in distance. Recheck both the opening and exit because the two changes produce different parallax.
+3. After transfer, verify the resolved file, grid, scale, material, frame and visible collections. Compare the sky model, angular size of the sun, direction, altitude, Background strength, exposure and view transform. Check whether each viewport actually uses the scene World.
+4. Compare the two scenes' volume path limits and integration controls. Copying a volume object does not copy the source scene's render settings. Restore the recorded light strength before judging a change to volume sampling. If a stronger sky clips the horizon while the shaded side stays wrong, stop increasing the light and identify the first setting that differs.
+
 ### Identify the cloud by its data and check it in context
 
 Read the library selector after the menu closes, then compare the resulting collection and child types with the hovered thumbnail. A group named VDB can contain both imported grids and ordinary boxes with procedural volume materials. A box outline in Wire display is a placement aid. Check the actual shader and render visibility before diagnosing a missing cloud. An artist's custom shortcut for the display mode may be absent on another machine.

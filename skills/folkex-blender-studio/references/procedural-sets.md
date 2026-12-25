@@ -773,6 +773,14 @@ Record the applied width and the number of intervals across the original mesh. A
 - Trace the actual transform keys and the output range separately. Keys at zero and 300 span 300 intervals. An inclusive output from one through 300 at 30 fps contains ten seconds of pictures and omits the pose at zero. Inspect the first delivered frame. Verify interpolation per channel after later edits.
 - Mark the intended top and base of a distant structure in camera view before dressing the ground. Test the approach, sideways correction and final tilt separately. A constant world translation can still produce rapidly changing screen motion near the subject. Record the lens and sensor fit alongside the keys.
 
+## Diagnose a tiled seabed before scattering
+
+Read the stack from the original patch to the final field. Displacement followed by subdivision and two arrays repeats the same relief at every placement. Inspect one marked crest in each row. A regular sequence can become obvious as the camera advances even when the nearby join looks clean.
+
+- Record the count and active relative axis for each array. Set the unused components deliberately. With three positions on each axis, a 41,616-face patch produces 374,544 faces before merging or further processing if each placement is realized. Confirm the result in the evaluated scene. Check the cost again before adding plants.
+- Inspect a four-way junction from above for pinholes and from grazing height for steps. Compare the gap against the displaced edge profiles. A relative step of 0.98 advances by 98 percent of the evaluated width on that axis. Three placements span 2.96 widths. Recheck distant coverage after tightening the spacing.
+- Record any overlap as an art decision. Its footprint can conceal a hole while leaving two separate surfaces. Test coincident shading, repeated shadows and scatter density on both sides of the join. For a continuous walking surface, verify connectivity and height across the join independently of the camera image.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

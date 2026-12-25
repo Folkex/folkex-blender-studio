@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added seaweed twist driver checks for amplitude, cycle length and looping.
+
 - Added a placement check for grouped seaweed, visible fronds and per-object deformation.
 
 - Added checks for misleading viewport counts and tower cropping on the last delivered frame.

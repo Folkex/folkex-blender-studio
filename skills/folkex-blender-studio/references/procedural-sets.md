@@ -820,6 +820,14 @@ Find the root and expand the hierarchy before moving it. Check the active destin
 - Compare the selected outline in solid view with the visible frond in textured view. Empty parts of a card can hide the true contact point. Inspect the edge-on angle and a second overlapping leaf before accepting the placement.
 - Read each child's modifier stack and each material's user count separately. A shared material can give four different meshes the same leaf pattern while individual modifiers bend them in different directions. Check the driver source and playback before crediting motion to the shader.
 
+## Tune a seaweed card through one oscillation
+
+Identify the driven property on one mesh before moving the group. A Simple Deform twist turns sections around a local axis. Check the card in solid and material views. If the base spins or the tip turns edge-on, inspect the origin, orientation, topology and limits before increasing the angle.
+
+- For a cosine driver, express angle as amplitude in radians times the cosine of a phase. Advance the phase by one full turn per cycle. With a 200-frame period the angle reaches its opposite extreme after 100 frames. An amplitude of 0.2 radians gives about 11.46 degrees either side of zero. Doubling amplitude changes travel and peak speed while leaving the period unchanged.
+- Compare the four quarter-cycle poses and the returns to the same phase. Check the root, the narrowest apparent leaf width and overlaps at the reversal. Inspect the actual driver expression and its targets. A purple field alone gives no period or amplitude.
+- At 30 fps a 200-frame cycle takes about 6.67 seconds. A 300-frame export contains one and a half cycles. For a looping shot choose a period that divides the delivered frame count and compare the virtual next pose to the first one. Check other animated channels independently. A one-way camera move can still break the loop.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

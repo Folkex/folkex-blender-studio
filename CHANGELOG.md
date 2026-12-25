@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-view check for a row of grounded props after changing one object's height.
+
 - Separated guide spacing from groove width and depth and documented the transition beneath a wider crown.
 
 - Distinguished the longitudinal loop that tapers the ends from the transverse ring that controls girth and added a check for an uneven inset rim.

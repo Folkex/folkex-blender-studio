@@ -8,6 +8,12 @@ Widen the middle of each narrow strip and taper the ends. Select three disconnec
 
 For a square loaf with an overhanging top, place two horizontal rings close together below the crown. Widen the upper selection through the mesh and leave the footprint unchanged. Shape the arch with the central vertices and distribute its curvature by beveling the central loops in perpendicular views. Inspect a corner for squeezed faces where the two bevels meet.
 
+### Keep a row grounded in an oblique camera
+
+Align the lowest visible points of the evaluated meshes in side view. In a global orientation, move a prop with G then Shift Z and confirm that the readout locks global Z. A move across the floor can still shift a silhouette vertically in the camera. Check the tip against the frame and the gap to its neighbor there.
+
+If you then flatten the prop about an interior pivot, the base rises toward the pivot. Return to the side view and reseat it before adjusting spacing again. Equal origin heights only align the feet of objects with the same vertical offset to their bases.
+
 ## Shape a tapered oval and a continuous rim
 
 Track the long axis of the current mesh. On a short rounded form, select the center loop running **along** that axis. With proportional editing active in Edit Mode, scale along the length. The ends travel farther than the middle. Check the status line and influence circle during the transform. If a narrow ridge forms, check how many neighboring rows actually follow. If the whole form just stretches, reduce the radius and compare the width near each end.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a rail-derived tong profile with mirror, wall and contact checks.
+
 - Added a nested tray clearance check at the shelf and the withdrawal opening.
 
 - Added an inverted jar lid workflow with seam and clearance checks.

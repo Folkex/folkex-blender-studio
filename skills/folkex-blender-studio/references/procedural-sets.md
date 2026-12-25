@@ -38,6 +38,13 @@ Borrow the top face of the table, separate it, center its origin and reduce the 
 
 Measure the lowest obstruction on the withdrawal path, including the apron in front of the shelf. With relative Z only, a count of three and a factor of 0.63 give an overall height of 2.26 times the input height at the Array stage. Check the evaluated stack from below the apron and in plan. If it fits the cavity but cannot slide out, reduce count or change the opening before compressing the pitch. A linked duplicate carries the mesh to another bay. Recheck its modifier values and contact height independently.
 
+## Form hanging tongs from the rail section
+
+1. Keep an editable rail. Round the two outside turns of a three-edge outline with a vertex bevel. Convert to a curve and choose a modest round bevel resolution before converting a working copy back to mesh. Check the two short ends against their mounting points.
+2. Add a transverse loop on a straight section. Duplicate the loop in place and separate the copy. Center its origin and apply rotation. Keep the top arc, extend both ends downward and extrude the entire open profile along the rail to form a ribbon. The borrowed arc initially sits on the rail surface, so allow room for the finished wall.
+3. Widen and curl one gripping end in stages. Add support near the change of width, keep the crown center row and remove the unshaped half. Mirror across the plane between the arms with Merge, then Solidify, then Subdivision. Check the local mirror axis in end view. A doubled ribbon beside the first indicates reflection across the width.
+4. Sight down the rail after smoothing. Adjust wall offset and thickness separately until the bend clears the rail and the jaws remain apart. Check for a split along the crown and for contact with stored trays. A static fit cannot establish spring motion.
+
 ## Make a fitted grate with a rounded front and straight back
 
 Start from a copy of the ledge face. If the appliance is still a block, divide it with a horizontal loop, bevel the loop with one segment and lower the band for a thick head and thin foot. Extrude the upper and lower front faces together. In profile, leave space under the head for the nozzle and its container. Round the projecting corners before taking the ledge outline.

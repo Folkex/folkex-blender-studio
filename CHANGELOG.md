@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added hinge checks for the local axle, its displacement, the release pose and visible reversals before an angular stop.
+
 - Added a Point joint guide for distinguishing cursor, moving origin, joint location and the apparent strap in a hanging accessory.
 
 - Added a first-impact check for Fixed constraints, including collision scope and the limits of inferring spin or free fall from a rotating pair.

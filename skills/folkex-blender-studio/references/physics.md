@@ -120,6 +120,15 @@ Follow a marked corner through both ends of a swing. The shared point stays put 
 
 If a charm appears to swing from the wrong end, identify the joint host and both attachment offsets at the start frame before suggesting any change to an authored origin. Moving a body origin does not move a separate constraint Empty.
 
+### Hinge that swings out of plane
+
+Read the hinge as a line through the constraint origin along its **local Z**. Look along the shaft to judge the arc, then across it to check depth. A disk or pin mesh can remain perfectly aligned while a separate constraint Empty tilts.
+
+- **Wrong plane.** Trace the arrow labeled Z on the host at initialization. The upright arrow in a side view might be local X. A horizontal axle allows a vertical swing. When the axle is parallel to gravity, gravity alone supplies no torque about it.
+- **Right plane, wrong arc.** Check where that axis passes relative to the visible hub. Moving the origin perpendicular to the shaft moves the rotation line. Sliding the origin along the same line preserves the line. Look for a constant offset from the intended hub through the sweep.
+- **Arm appears to detach.** Extend the centerline of the arm in the starting pose. A bar shifted sideways can orbit correctly while pointing past the axle. Compare the arm's origin and the actual constraint host before interpreting the gap as a broken connection.
+- **Stops too early.** Record the **Z Angle** checkbox separately from the lower and upper values. Disabled fields can retain numbers. A wide enabled interval still has stops. Look for a repeatable stop at the same relative angle. A pendulum can also reverse under gravity without reaching a stop.
+
 ## Deformation and contact
 
 **Soft bodies.** Distinguish translation of the center from deformation at the contact patch. Locate the goal weights, edge network, collision objects and self-collision options. A count of collision modifiers includes surfaces that may also deform. Avoid inferring the number of obstacles by subtracting modifier counts.

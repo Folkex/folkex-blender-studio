@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a profile check for crossing strands, independent path and bevel sampling, and end support under subdivision.
+
 - Distinguished spiral radius, growth, pitch and path sampling from tube bevel controls and documented the open center.
 
 - Added a fitted insert workflow and a way to detect lost surface contact after curve conversion.

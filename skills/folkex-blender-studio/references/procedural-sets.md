@@ -1,5 +1,11 @@
 # Read a procedural environment
 
+## Route a crossing before thickening the strand
+
+Trace the open centerline in the view that defines the silhouette. Mark which run goes over at each crossing. Orbit almost along the drawing plane and pull the local controls apart in depth. Rotating the whole object leaves coincident runs coincident. Check the gap against the sum of the two local radii, then judge contact and the remaining holes from the delivery camera.
+
+Keep an editable path. On a copy, set the resolution along the path separately from the bevel resolution around it. Compare tight bends at both densities before converting. Close each open rim separately. Inspect how far subdivision pulls the cap back, then add a nearby support ring only where the end needs to hold its length. If the entire piece already fits the layout, adjust the strand radius or use a small normal offset on an appropriately scaled mesh. Recheck the crossing, inside bends, cap and support contact after thickening. An offset can close a hole even when the centerline has not moved.
+
 ## Read the four dimensions of a tapered coil
 
 Confirm the spiral generator and host version before matching a reference. A legacy Add Curve menu and a newer extension with the same operator name can have different requirements. Record turns, steps per turn, starting radius, radius growth, height, winding direction and spline type. Check four things separately.

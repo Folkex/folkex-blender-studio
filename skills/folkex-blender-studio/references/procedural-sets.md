@@ -1,5 +1,11 @@
 # Read a procedural environment
 
+## Compare a light particle preview with a dense dusting
+
+- On a verified legacy Hair setup, check Render As before changing the model. A small emitter can vanish behind long default paths. For mesh grains choose Object and confirm the Instance Object, its dimensions at applied scale, the Object Scale option and the system's Render Scale. Inspect the parked source for shadows inside the shot even when the source is outside the camera border.
+- Hold the parent count, seed, source, scale and mask fixed. With 100 parents and Interpolated children, Display Amount 10 and Render Amount 100 request roughly 1,000 versus 10,000 children. The ratio of the two child budgets is ten. Do not report a hundredfold increase over that viewport, assume the same visible count, or infer a render speedup. Overlap, occlusion and the actual output settings matter.
+- For a dusting that should stop above the lower edge, paint a high crown with a soft shoulder on the emitter. Check the underside, the lip and the separate filling. Name the mesh group and select it under the particle system's Vertex Groups → Density. Confirm the wire-up with a matched crop of the crown and lower edge at output density. Concentrating the same budget on a smaller patch can thicken the crown. Check grain size again before adding more parents.
+
 ## Count the subdivision already in the mesh
 
 When a smoothed dome has more geometry than its visible modifier suggests, compare the saved cage with the current base mesh. A level-two Catmull-Clark pass applied to an ordinary quad produces sixteen quads in that patch. A fresh level-two pass on the result shows the same number in its panel but evaluates to 256 quads from the original face, before triangulation. This estimate assumes regular quads, no adaptive subdivision and no intervening edits.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added legacy object-particle checks for path display, child budgets, off-camera sources and the coverage change after binding a density group.
+
 - Added a two-sided slice shader check that distinguishes a thickness band from an outline and catches shared material edits.
 
 - Added a grayscale test for centering a narrow belt on tilted loops and checking raised crossings before recoloring.

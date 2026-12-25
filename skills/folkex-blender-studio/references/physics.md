@@ -458,6 +458,13 @@ These paths can illustrate deflection. They cannot establish pressure, lift or a
 3. With attractive Force, look for contraction toward an axis for Line, a layer for Plane or a center for Point. Orbit the view. A layer seen edge-on can look like a strand. On a mesh, distinguish attraction toward the surface from contributions at vertices with Every Point. Record the mesh density and scale before changing topology.
 4. If the stream crosses the intended target and returns repeatedly, compare Flow at a fixed Strength. Watch the first arrival, spread on the far side and time to settle. Zero Flow can still give strong attraction. A tighter group alone cannot establish a higher force or a collision. Inspect the underside for particles that pass through.
 
+### A point field splits one side of a falling stream
+
+- Read both transforms. Moving the emitter changes where particles start. Moving the field changes which existing paths pass close to it. Use a side view and a second angle to locate the center relative to the stream.
+- With Point and Force selected, use equal absolute Strength on either side of zero to isolate repulsion and attraction. Keep launch velocity, Flow and gravity fixed. Return to the start for each pass. Compare the first lateral change near the center and follow particles that miss it.
+- Record the enabled distance limits and falloff power. Grayed values can remain after a limit is turned off. A dotted guide shows distance. To test an inner region, compare changes in velocity there against a field-free pass. A still of particles inside a circle cannot establish where the field begins acting.
+- A redirected branch can keep drifting after leaving the outer limit. If it overshoots, separate that motion from downward acceleration by checking the scene gravity vector and the receiver's gravity weight. An enabled scene switch can have three zero components. Zero gravity still allows initial motion and acceleration by the field.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

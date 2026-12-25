@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a split-stream diagnostic for point forces, retained velocity, enabled distance bounds and zero scene gravity.
+
 - Added a field comparison that distinguishes shape, falloff, mesh targets and overshoot at fixed strength.
 
 - Added a wave loop review that separates orbital keys, surface recovery, glass thickness and backing clearance.

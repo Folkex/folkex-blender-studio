@@ -718,6 +718,16 @@ Switch the occluding ground to wire display for placement. Restore the evaluated
 
 If the crown goes black, clear selection outlines and read Scene World and Scene Lights separately. A bright studio sphere can reveal the leaves while the scene world has zero strength. Verify the actual world, light paths and leaf mask before raising exposure. If the leaves disappear only against a bright opening, inspect their coverage against a darker portion of the same frame.
 
+## Keep a small subject readable through illuminated fog
+
+Use two views at one frame. Keep the camera view at delivery framing and use the other for placement. Identify three things the shot must retain, such as a lit face on the small subject, a dark break between it and the ground, and texture in the bright background. Inspect the face close up, then judge its size and separation at delivery scale.
+
+Check the enclosure, the path inside it and the connection to the material's Volume socket. A wire display can hide an unintended opaque surface in the layout view. Hold the emission and view fixed. Bracket density with two trials that respectively lose depth and bury the silhouette. Compare intermediate values while keeping anisotropy fixed. Change anisotropy separately and recheck the view toward the emitter. A decimal place in density or a change in distance through the volume can dominate the comparison.
+
+For a dedicated light, trace the light object to its Light Linking collection and expand the receiver list. Check the inclusion state and test one receiver beside an unaffected neighbor. Check Shadow Linking separately. A collection used to organize lights does not establish which objects receive them. Look for indirect light and reflections before attributing every surrounding change to a broken link.
+
+Read the active light type after duplication. An area light can retain a data name beginning with Sun. For a Sun check direction, angle and strength. For an area light check position, orientation, size, spread, normalization, power and exposure. Moving a Sun closer cannot produce the same falloff as moving an area light. Record the committed power together with the light's exposure, since one stop doubles or halves the contribution at otherwise fixed settings.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

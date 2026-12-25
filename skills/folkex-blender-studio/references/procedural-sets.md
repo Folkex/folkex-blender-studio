@@ -657,6 +657,13 @@ When a second slope needs its own moving light, inspect the spot and blocker as 
 - Read the two driven fields at two nonzero frames. Confirm the expected changes numerically. If the values change but motion appears frozen, check the active material, visible light and receiver. Judge speed again after editing texture scale. At a fixed mapping rate a finer pattern can cross many more openings per second.
 - A duplicate panel can still use the original material. Check the material user count and any nested groups before adjusting the far slope. Make a local material copy for independent changes, then test one pronounced scale change on a paused frame. The foreground patch should stay put. Restore the intended value and check both panels through the full move.
 
+### Check a moving foreground in sunlight and shade
+
+1. Pick a frame under cover and a frame in the open. Mark a leaf edge, a nearby flower and a patch of terrain beyond the plants. Keep framing and exposure fixed within each comparison.
+2. Toggle the fill at each frame. Inspect one receiver inside its light linking collection and one surface outside. A linked light can lift a shaded leaf and blow out its sunlit tip. Recheck both after moving objects between collections. Check nested membership if the control changes too.
+3. Inspect the moving shadow and the top of the frame together. A canopy used to break up the light can drift into view. Scrub the complete move for exposed supports, clipped tips and shadows that slide off the flowers. Check individual wind settings even when all plants share a node group.
+4. For a transferred cloud rig, record the controller, child count, animation and texture links before the move. Compare the same hierarchy after reopening. Numeric suffixes can change at import. Move the master for global alignment, then fit each child against the silhouette at both ends of the move. Test one low wisp and a distant sky patch separately when changing illumination.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

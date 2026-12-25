@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for foreground fill, animated canopy shadows and transferred cloud controls.
+
 - Added a terrain seam test that distinguishes an exposed support from sparse vegetation.
 
 - Added a two-distance projection test for independent cloud shadows, pattern travel and shape change.

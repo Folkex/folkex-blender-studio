@@ -860,6 +860,13 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Distinguish applying object transforms from adjusting Skin radii in Edit Mode. Applying Location can leave the pivot at the world origin. Record the original transforms and any parent before considering changes. Confirm the stem and fork spacing in the evaluated surface after each change.
 - Preview subdivision after Skin. Inspect the first junction from several directions with the underlying edges visible. If a bright shelf or folded patch survives the smoothing, isolate the converging spokes and check their spacing and thickness before adding more subdivision. A round tip alone says little about the join.
 
+## Carry a coral repair into the shot
+
+- On a working copy, remove one crowded spur and reposition its neighbors. Check the change in vertex and edge totals, then inspect the join from the back with the overlay off. Watch for a disconnected tip or a crease hidden by a crossing branch. Keep the original skeleton available.
+- Compare the color in a material preview and the silhouette in solid mode. Record roughness and subsurface weight separately. A uniformly pink viewport can confirm the base color while leaving the effect of scattering unresolved. Judge the thin tips in shot lighting at their final size.
+- Seat the short stem in a rock from a grazing view. Rotate successive fans around different surface normals, then verify that a fork still clears the rock in the camera view. Avoid arranging all the tips along one contour.
+- Before moving several fans, compare the selected object count with the intended cluster and identify any separate source sitting in the open. Check mesh and material names independently. Two differently shaped copies can still share a color edit.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

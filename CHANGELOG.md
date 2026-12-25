@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for rigid body drift before and after contact, gust timing and the separate roles of attraction, turbulence and a passive core.
+
 - Added a localized Drag diagnostic that checks both resistance terms and distinguishes slower transit from a rebound.
 
 - Added a Harmonic coverage diagnostic for uneven rim deposits, vertex rows and the order of a reveal.

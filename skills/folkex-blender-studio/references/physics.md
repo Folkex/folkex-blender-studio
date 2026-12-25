@@ -505,6 +505,18 @@ For a flag or ribbon, check each cloth object's effector collection, Wind weight
 - Check the confirmed field transform and enabled distance limits. Follow particles above, inside and beyond the guides for equal frame intervals. Local slowing can produce a dense band as later arrivals catch up.
 - Watch the tail after births stop. If the band empties through its lower edge, continuous arrivals may have sustained the apparent shelf. Confirm a velocity reversal and inspect any actual collider before reporting a bounce. Check particle lifetime before attributing an abrupt disappearance to contact.
 
+### Wind barely moves a group of rigid bodies
+
+- Replay one Dynamic, Active test body above a Passive floor from the first simulation frame. Verify the drop without a field first. Read all three scene gravity components even when Gravity is enabled. A zero vector is useful for floating debris and easy to leave behind in a drop test.
+- Compare sideways travel before touchdown and distance slid after contact. If the body drifts in air but sticks on landing, inspect Surface Response on both objects. Test a lower floor friction on a copy. If it hardly drifts in air, hold the Wind direction, placement and Flow fixed and change one of Mass or Strength per replay. Read mass in the rigid body panel separately from dimensions.
+- If the intended gust starts after landing, try holding Strength at zero through the measured contact frame, then ramp it up. Check the interpolated values before impact. Save a checkpoint before duplicating the tested body and verify starting gaps from a second angle. Random viewport colors help track individual bodies through a pile.
+
+### A floating cluster swings as one mass or scatters too far
+
+- With gravity set to zero, check a negative Point Force alone. Watch whether the cluster crosses the center as a compact group. Add Turbulence to vary the paths. Keep the release positions, field transforms and seed fixed while tuning its strength. Compare the spread at the first crossing and the return of outliers later in the shot.
+- For a solid core, align a Passive collider with the attraction center. The field pulls inward and the collision shape defines where bodies can touch. Check the actual proxy and initial clearance. Inspect contact from two angles before interpreting a near miss as a bounce.
+- For a repelling point above or near a floor, check whether the bodies ever land. A stronger outward push can redirect them in flight. Compare a weaker pass with the same release before adjusting bounciness.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

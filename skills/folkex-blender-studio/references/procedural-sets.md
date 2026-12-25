@@ -1063,6 +1063,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Inspect the combined curve and the individual channel tabs separately. Compare the same pale object, a saturated subject and a shadow before and after each edit.
 - If only one corner feels disconnected, revisit its illumination in the ungraded image. A global tint also changes regions that were already convincing.
 
+## Independent lighting for side walls and a destination
+
+- When a shared light restores a distant building but makes a corridor too prominent, inspect the side receivers separately. Check all repeated segments, including the far ends.
+- With a strong diagnostic light, identify which faces receive it. Record exposure and strength separately. Return to working levels and compare through the full medium.
+- Check the opening view for a readable route and the destination view for a clear hierarchy. A wall that guides the eye from afar may dominate at the end of the move.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

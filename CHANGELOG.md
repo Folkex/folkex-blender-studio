@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-emitter garnish check for occluded weights, shared counts and apparent density across a joint.
+
 - Separated source alignment, normal-axis phase and root placement for thin pieces over a finer particle layer.
 
 - Added a four-part audit for copied particle modifiers, separate emitter weights and shared grain colors on dissimilar surfaces.

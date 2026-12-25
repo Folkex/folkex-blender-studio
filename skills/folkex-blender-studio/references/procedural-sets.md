@@ -22,6 +22,12 @@ Keep a distinct system for larger pieces on the same emitter. Both systems may r
 2. Under Advanced, enable Rotation and inspect Orientation Axis. With Normal as the axis, start at zero tilt variation. Vary Randomize Phase to turn the slices around that axis while retaining their contact. Inspect the rim at a grazing angle. Changing Seed redistributes roots and can hide an orientation error without fixing it.
 3. Compare layouts with the same count and scale, then tune how much of the underlying dust is still visible. Count visible pieces separately from Number. If a large slice crosses a groove even though its root is on the crest, inset its density region on a separate group. Leave the fine layer's mask intact.
 
+## Carry one garnish across two touching meshes
+
+In the assembled view mark where the garnish should cross the joint. Isolate the base and paint a band on it, then isolate the raised insert and paint a second band where it is actually exposed. Assign each emitter's own group under Density. Reassemble with any intervening trim visible. A continuous red stripe hidden under an insert contributes no visible coverage on top of it.
+
+Use matching source objects for a consistent grain. With a shared settings block, a count edit affects both emitters. A narrow patch and a wide patch can therefore have very different crowding. Compare equal areas on either side of the joint in an unselected render. If only the narrow patch is crowded, give that system independent settings before lowering its count. If a fixed amount should skip a clean raised trim, also check whether long pieces overhang from adjacent roots.
+
 ## Count the subdivision already in the mesh
 
 When a smoothed dome has more geometry than its visible modifier suggests, compare the saved cage with the current base mesh. A level-two Catmull-Clark pass applied to an ordinary quad produces sixteen quads in that patch. A fresh level-two pass on the result shows the same number in its panel but evaluates to 256 quads from the original face, before triangulation. This estimate assumes regular quads, no adaptive subdivision and no intervening edits.

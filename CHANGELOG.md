@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Trace spin and drift separately, verify copied drivers over time, and distinguish the camera view from the active animation target.
+
 - Add checks for accidental collection membership, reversed volume conversion, offset source chips and heavy scatter evaluation.
 
 - Document rotation-only variation, independent camera and viewport checks and seam corrections for linked road sections.

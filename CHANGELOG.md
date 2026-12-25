@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for balancing a local fill against the whole shot.
+
 - Added checks for diagnosing a black frame with particle emitters.
 
 - Added checks for separating simulation caches from render reuse.

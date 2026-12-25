@@ -1039,6 +1039,12 @@ A prepared scene, a raw delivery folder and an artist's local asset cache can co
 - Identify surfaces that also supply visible ground before changing a switch. On a diagnostic copy, test one confirmed helper at a time on the same frame. Check that its instances survive.
 - Keep a focus reference in place for the comparison and check whether its geometry appears in the result. A successful retry after several changes cannot identify the individual obstruction.
 
+## Balancing a local fill against the whole shot
+
+- Use a render region for the target and one neighboring surface. Name the light for its job. Compare the fill alone before lifting the base color curve, which changes that material under every light.
+- Clear the region and revisit the opposite end of the camera move. Watch for a bright near prop competing with a distant landmark.
+- Verify which surfaces belong in the landmark receiver collection before raising global illumination. Check the moving subjects outside it again after any global change.
+
 ## Separate a background card from a foreground cloud
 
 First identify which element changed. A card has an image, a material and a flat boundary. An imported OpenVDB cloud has a grid, a transform and a volume shader. A third object can project a changing shadow onto both the cloud and the ground.

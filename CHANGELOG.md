@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Describe the recursive collection failure on a particle emitter and independent checks for its two visibility settings, shape and drift.
+
 - Add a staged review for tiny emissive variants, overlapping volume distribution controls and separate simulated emitter counts.
 
 - Explain why widening an unnormalized emitter, changing its receiver hierarchy and softening a nested reflector require separate camera checks.

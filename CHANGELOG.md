@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a donor-safe oval inset workflow with a two-chip test for reversed mask polarity and a check for coupled texture scale.
+
 - Added a legacy wood grain example that distinguishes scalar coordinate sampling from mixing two textures.
 
 - Documented a two-stage coverage mask for contour bands, the effect of shared coordinates and how to keep cut faces clean.

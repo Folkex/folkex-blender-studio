@@ -1,5 +1,12 @@
 # Surface, paint and asset continuity
 
+## Fit a colored inset without repainting the donor
+
+1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.
+2. Leave the broad color gradient on its existing coordinates. For a local oval, send Object coordinates through a separate Mapping node to a Spherical Gradient Texture. Inspect the local origin and axes. Increasing one scale component narrows the field along that axis. Inspect the underside as well as the top since this is a volume sampled at the surface.
+3. Place a white stop near a black stop at the high end of an Ease ramp. Connect its output to Mix Color Factor. Set A white and B black temporarily. In this test a white inset marks **low Factor**, even though the inset is bright. Inspect the Factor directly if the visible patch appears reversed.
+4. Put a mottled light palette into A and the original broad gradient into B. For an existing 4D texture, hold scale, detail and thresholds fixed while changing W to choose the sample. When sharing a Mapping node, resizing the opening also stretches the mottling. Split the mapping if granularity needs to stay fixed. Follow Result through Base Color to the active surface and clear the diagnostic preview.
+
 ## Trace grain through a scalar coordinate
 
 On a legacy material, read the socket names in order. One useful board setup starts with Generated coordinates and a Point Mapping that scales Y much more than X and Z. A 3D fBM Musgrave sends its Height into the **Vector** of a second Noise Texture. The scalar supplies the components of that vector. Sampling along this diagonal creates repeated contours as the height changes. A direct vector input or a blend of the two textures gives a different pattern. Verify the original node and host before matching a legacy graph.

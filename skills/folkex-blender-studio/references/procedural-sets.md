@@ -788,6 +788,19 @@ For a movie feeding Emission Color, compare a near-black frame with the brightes
 
 Read the field captions with their values. Movie frame count, emission strength and the position of the movie start on the timeline are independent. Compare a later evaluation where a different movie frame is expected before diagnosing a constant tint as stopped playback.
 
+## Separate the start pose from the rate
+
+Check a debris field at the actual opening frame and again during motion. With a time driver that starts at zero, multiplying time by a random value gives every instance the same starting angle. Changing the seed cannot fix it. Trace the socket order. A second Multiply with a nonzero vector still returns zero at the start.
+
+Add an angular offset to the moving value before the per-instance multiplication. Each piece now gets a different multiple of the offset and continues turning. Check the silhouettes at time zero, at a recognizably later frame and across the camera move. This construction correlates the starting angle and turning speed. If those must vary independently, use separate stable fields for the start pose and the rate.
+
+## Diagnose a dark shell against a bright horizon
+
+- Check the material on each nested surface. Two users of one movie can have different Start frames. With identical Offset, rate and cyclic playback, Start values of -30 and 1 shift source sampling by 31 frames modulo clip length. Verify the first visible pulse separately. Its timing also depends on the mask, brightness and occlusion. Label transient scrub tests separately from saved settings.
+- Keep a reflective center readable. When parenting the shells to it, preserve their transforms and check registration during rotation. Inspect from the shot camera with the same scene lights and world settings.
+- For an emissive horizon, trace whether opacity comes from image Alpha or a ramp on Color. In the latter case adjusting the ramp changes coverage while leaving the color branch intact. Check the band height against the ridge and the edges of the plane at both ends of the camera move. A viewport mask cannot increase plane coverage.
+- If haze is gated by Is Camera Ray multiplied by a density scalar, inspect reflections and transmission separately. This changes which rays encounter the volume. Judge it from the shot and avoid assuming physical equivalence or a particular speedup.
+
 ## Start with the support
 
 Use the architecture to establish scale. Compare the rim, doorway, tread, handle, roof clearance and the expected occupant in one projection. Trace the path of a load from roof to post to footing. A curved timber can have an expressive outline while still meeting its support. Distinguish a viewport cavity effect from actual contact shadows.

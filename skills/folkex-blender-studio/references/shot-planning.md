@@ -1059,6 +1059,14 @@ Pick a recognizable fold such as a tip rolling over a printed corner. Compare it
 
 Play the proposed cut at delivery speed. If the same fold fires twice in lockstep, report the shared motion. For a short insert, test whether an interval already in the cache conceals the repetition. For independent motion, require a separately timed deformation source and check the same landmarks again before committing to a wider view.
 
+## Vary worn hems without sliding the print
+
+Choose one letter or motif near the center and one notch at the hem. Keep the print coordinates fixed while placing a separate wear mask. A photograph can have a light center and dark surround without an alpha channel. Verify which output carries the variation. Inspect the value feeding the ramp, its polarity and the connection to surface alpha. A bright backdrop can reveal unwanted transparency across the entire motif.
+
+Translate and rotate only the mask branch. If a straight dark band crosses the sheet, inspect the image boundary and repeat mode. Watch the two landmarks through a fold. The notch should stay with the fabric and the motif should keep its registration. Check the far row too. Repeated notches in the same color can identify a shared material even when the animation differs.
+
+Inspect the result both close up and through the final lens. Opacity can make a convincing frayed outline while the underlying cloth still collides as a full rectangle. Escalate to an actual change of surface or simulation only when the shot needs a physical tear.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

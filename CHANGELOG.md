@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a two-landmark check for cloth wear, alpha input selection and shared material edits.
+
 - Add a camera test for repeated cloth, separating instance placement and transform keys from surface timing.
 
 - Added a procedure for choosing a short section of simulated motion while preserving the buildup and verifying frame counts.

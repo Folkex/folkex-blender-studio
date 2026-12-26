@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for directional dust, surface relief and an animated attachment across the actual edit range.
+
 - Added independent checks for particle material assignment, child cost and attention shifts after repeating dressed elements.
 
 - Added a thin trim and hair-root inspection for attached tassels, including checks for projection errors and child spread.

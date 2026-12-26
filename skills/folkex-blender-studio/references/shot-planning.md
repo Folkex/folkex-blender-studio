@@ -488,6 +488,14 @@ Measure the cost of a single drop before repeating it. Record parent count, view
 
 Once the rail sags, inspect each connection in side view. Rotate hanging pieces around their attachment and preserve the direction of gravity. Compare the dense arrangement, a sparser rhythm and the undecorated frame in separately approved variants. If the band dominates, test how much of its top edge needs to remain visible for the pattern to read.
 
+## Separate dust coverage, surface relief and motion
+
+Trace the asset from its author and library entry to the specific node group in the material that shades the object. Where an overlay accepts a shader, check the full path from the original surface through the group to Material Output. Compare a bypass with an exaggerated test on adjacent upward-facing ridges and vertical walls. A grazing sheen can lighten edges without placing any dust. Validate apparent grain size at the nearest view and again at delivery size. A group control called size can make the visible flecks finer as the number rises.
+
+For independent surface wear, trace the scalar image into Bump Height and check the resulting Normal link. Record any previous normal input before editing. Compare bump alone, dust alone and both with a fixed light. Use a temporary monochrome view to diagnose crushed shadows, then restore color and inspect the motion. Keep layer values specific to the verified group and scene scale.
+
+For a suspended detail, list the fixed support separately from every moving piece. Check the parent pivot against the actual contact from two angles. Play the object motion alone against the fixed edge, then add the camera move. Review keys just beyond the output range since they can influence the last visible interval. Read start and end as frames and check the project rate before quoting seconds. Inspect the first finished frame, the isolated clip and the cut between its neighbors. A convincing still can conceal a mechanical first swing or distracting surface sparkle.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

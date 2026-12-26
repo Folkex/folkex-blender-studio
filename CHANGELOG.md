@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for filling a circular boundary with quads and preserving contact with the vessel as the surface is roughened and smoothed.
+
 - Document separate profile and corner checks for folded sheets, with a small-vessel scale check.
 
 - Separate radial silhouette resolution from shading, bevel smoothness and dish depth.

@@ -1161,6 +1161,14 @@ If the outline is too square, compare a vertex bevel at the free corners with a 
 
 A scaled copy of a shallow dish can suggest a matching small vessel. Recheck the wall thickness, base, rim highlight and proportions after changing height separately. Arrange copies in plan, then lower the view to look for rim collisions and floating bases before judging the set through the moving lens.
 
+## Check the contact between a serving and its bowl
+
+Fit a closed, even-count mesh loop to the inside wall at the intended fill height. If a single face already caps it, use Only Faces to keep the edges. Run Grid Fill on that selected boundary. If a square patch crosses the vessel, check whether search executed Add Grid. Undo the extra geometry and verify that the new faces share the original loop. Adjust Span and Offset until the interior rows have usable spacing.
+
+For a thick, still serving, subdivide the patch before moving interior vertices vertically with Random proportional falloff. Keep the perimeter out of the deformation by hiding the boundary vertices during the edit. Restore them and inspect a low side view. A few high points should interrupt the highlights without climbing over the rim. Check the evaluated surface again after subdivision, which can pull a free boundary inward.
+
+Compare the closest and lowest camera views at both preview and render subdivision levels. Look for a bright slit at the wall, a second cap flickering through the patch, or stray peaks above the rim. Correct the boundary contact before increasing detail. This technique describes a static surface. A tilting vessel needs a separate motion test.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

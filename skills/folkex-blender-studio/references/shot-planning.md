@@ -994,6 +994,14 @@ For a line of moving fabric, draw the two attachment points, the lowest point in
 
 Use a known height on the walking surface to judge rail and roof clearance. Then inspect the closest support at its projected size. A good overall outline can hide stretched grain or a flat joint beside the moving cloth. Record which parts actually need close detail. A reference thumbnail establishes neither mesh scale nor permission to import, replace or redistribute an asset.
 
+## Is the close beam convincing through the lens?
+
+In an approved working variant, compare the same frame with the added pieces shown and hidden. Lock the lens, focus, world and exposure. Identify which difference survives at output size. The clearest change may be a deeper edge at the joint, a darker face or a single visible nail. Compare the silhouette in solid view before crediting the texture alone.
+
+Look along the joint from a second angle. A diagonal can cover its target in the camera and still extend past the fascia or sit in front of the post. Inspect both ends, the mirrored side, and the join between repeated sections of the structure. Recheck at the extremes of the camera move.
+
+If two woods differ in colour, trace the base colour wire and count the material users. Preserve the data map connections. Check a shaded and a lit face after each adjustment, including a distant instance that shares the material. Similar colour does not establish agreement in roughness, scale or relief. A pale environment visible through openings also says nothing about snow on the roof.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

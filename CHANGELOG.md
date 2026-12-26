@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for accidentally replacing a scan with a library material and for confirming a droplet layer.
+
 - Add an audit of hidden selections and original scan slots before adjusting a local highlight.
 
 - Add an editorial check for a comparison shifted in time while the main subject stays near the same screen point.

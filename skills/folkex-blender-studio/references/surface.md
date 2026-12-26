@@ -1,5 +1,11 @@
 # Surface, paint and asset continuity
 
+## Confirm what the water treatment changes
+
+Before testing moisture on a scan, record the face assignments and a distinctive dry feature such as a vein in the stone. Check the active slot again after selecting a different patch. A drag from a library can assign an entire material to one region. If the substrate turns blue or the markings vanish exactly along a slot boundary, inspect that assignment before touching the lighting.
+
+Trace the surface and displacement outputs. A material preview showing beads can include its own base color. A separate geometry generator can create objects that need their own placement, shading and visibility checks. Verify the required original for the selected method. Inspect the dry feature between drops, the edge of a bead against the background and the surface during motion. A still image of wet stone cannot confirm that any drop moves.
+
 ## Fit a colored inset without repainting the donor
 
 1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.

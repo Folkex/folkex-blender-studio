@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a camera test for repeated cloth, separating instance placement and transform keys from surface timing.
+
 - Added a procedure for choosing a short section of simulated motion while preserving the buildup and verifying frame counts.
 
 - Added checks for duplicate Hooks, post-simulation smoothing and cloth stopping before the end of a take.

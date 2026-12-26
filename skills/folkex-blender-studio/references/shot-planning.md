@@ -1051,6 +1051,14 @@ If the cloth swings through the subject too often, inspect the path of the field
 
 Review in the intended lens. Mark when the nearest panel covers the subject, when the line reads clearly and when the fold settles. Check the whole interval including its neighbours at both cuts. Count expected output files before committing to a long render. For an inclusive range at step one, the count is end minus start plus one. Confirm the editorial in and out convention separately.
 
+## Check for synchronized folds after instancing cloth
+
+First verify where the duplicate hangs. Trace the source endpoints, collection offset and instance origin in a side view. Check the top edge against its support again through the lens. Moving the instance can fix a floating line while its origin still sits far from the attachment.
+
+Pick a recognizable fold such as a tip rolling over a printed corner. Compare its onset, reversal and recovery on corresponding pieces in adjacent runs, relative to each piece's own supports. A transform action can change where the row sits without changing when the fabric creases. A block of object keys shifted in time is weak evidence for an independent deformation cache.
+
+Play the proposed cut at delivery speed. If the same fold fires twice in lockstep, report the shared motion. For a short insert, test whether an interval already in the cache conceals the repetition. For independent motion, require a separately timed deformation source and check the same landmarks again before committing to a wider view.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

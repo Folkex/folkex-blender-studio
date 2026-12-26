@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a staged before-and-after review that separates master bypass, the corrected baseline, creative color and optical effects.
+
 - Added a check for misleading grain comparisons, disabled optical effects and vignette placement on moving subjects.
 
 - Added checks for effect order, true bypass states and profile selections that change immediately after the menu closes.

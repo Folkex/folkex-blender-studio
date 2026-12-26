@@ -1767,6 +1767,12 @@ When the same effect appears twice, record each node, its active sections, prese
 
 For a vignette, lower the feather briefly to locate the boundary. Fit it around the subject through the shot, including the widest gesture. Restore softness, then reduce the exposure difference until the edge disappears at viewing size. Toggle back to check whether the face still leads the eye. If a bright ring follows the character or part of the body crosses a dark band, increase coverage or leave the effect out of the approved variation.
 
+## Rebuild a fair before-and-after
+
+Label the state of each comparison image. A master bypass may drop the viewing correction along with the creative nodes. If a plausible shadow turns almost black, restore the viewing path and bypass only the creative stages. Save that corrected baseline. Restore the color stage alone, then the optical treatment. Hold frame, crop and display fixed and note the first stage at which the intended difference appears.
+
+If the color pass already separates the subject, test whether the optical pass contributes at delivery size. Attribute a change to grain only after comparing it alone. Use a storyboard comparison for staging, scale and silhouette. A blockout with different surfaces or lighting cannot establish how much improvement came from the grade.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

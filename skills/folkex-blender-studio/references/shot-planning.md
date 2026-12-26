@@ -365,6 +365,21 @@ An object can contain disconnected pieces. A box through a wireframe may catch b
 
 Before repeating the part, inspect one instance at delivery size. Check for identical rust marks on every copy and for a second, photographed copy exposed under the raised detail as the view changes.
 
+## Why the edges of a projected set break
+
+Use one fixed view to compare the plain mesh, the UV layout over the source and the shaded surface. Mark the last pixel of usable coverage. A foreground projection can cover the subject perfectly and still leave an extension with no suitable texture.
+
+| What appears | How to check it |
+| --- | --- |
+| Background visible in a vertical strip | Look for a gap in solid view first. If a face spans the gap, inspect UVs beyond the image, the image extension mode and any connection from Alpha to surface opacity. Clip can return transparent pixels outside the image. Preserve any intended cutout. |
+| Horizontal streaks beyond a vertical edge | Check whether the new face has a collapsed UV island or samples a single border column through Extend. Changing the extension mode cannot give a collapsed island area. |
+| A second entrance or symmetrical damage | Inspect the outer faces from above and from both ends of the intended move. Mirror reverses alternate tiles. Repeat can reintroduce an entire motif. Neither setting removes a distinctive mark from the source. |
+| The join shows only at the bottom | Compare the height and scale of the weathering line across the join. Check whether the two faces receive different light. Inspect the floor and stair contact separately. |
+
+For an approved original extension, keep the detailed front and a plain wall image in separate material slots. Inspect the plain image for remnants of openings, invented hollows and shadows from the removed structure. Match the base course first and then check the top and side boundaries. Record which faces use the extension. An edited patch needs its own provenance.
+
+Check the framing again with the ground plane and steps visible from the side. A higher threshold can require another tread. If the cut omits the ground, check the shadow it casts or receives before changing it. A prop that masks a seam from a locked camera can expose the same seam when the view shifts. Record the range of usable views and keep any change to an exact reference separate and subject to approval.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -311,6 +311,19 @@ Use Geo-Scatter for new detailed planting. Record the Blender version, add-on ve
 4. For the seasonal setup, we used world positions, Euler angles in radians and scale relative to the prepared models. Check the emitter’s coordinate space and account for transforms already applied to the meshes. Check for extra offsets, rotation or scale variation that would move imported points a second time.
 5. Save a new file, reopen it with automatic script execution disabled and check links, packed images and evaluated instances per system. Compare each fixed point against its intended model, position and scale. Inspect the skyline, edge gaps and contact shadows at the same crop. Keep paid libraries, private scenes and placement files outside the shared gallery.
 
+### Diagnose a roadside planting strip
+
+Preserve the position and scale of the camera and a known object such as a lamp post. Verify the assigned strip in Geo-Scatter, its dimensions and coordinate space. Try one representative tree on an editable copy before filling the strip. Identify the symptom first.
+
+| Observation | Check | Decision |
+|---|---|---|
+| One trunk fills the frame | Compare original plant dimensions, object transforms, parent scale and an evaluated instance beside the post. | Resolve the source transform on a copy before tuning density. A normalized emitter can still distribute an oversized tree. |
+| Plants are the right height but the path disappears | Check **Distribution**, area, density units and masks on this system. | Start with an estimate of usable area in square meters times instances per square meter. Check actual counts after exclusions and preserve gaps visible in motion. |
+| Every crown has the same outline | Compare silhouettes across the camera path with a fixed seed. | Allow broad spin around upright trunks and limited tilt. If the large branches still repeat, inspect the available approved variants. |
+| A second layer hides the first | Inspect **Default Scale**, **Random Scale** and the probability separately on each layer. | Set the base height first. Adjust variation and its probability once spacing reads clearly. Verify trunk contact and clearance below the crowns. |
+
+Scrub the shaded view after adding the canopy. A convincing static shadow can obscure a face for half the shot. Compare the brightest opening and deepest shade with the same exposure before replacing the light.
+
 ## Cloverbank controls
 
 The included generator produces a fictional sod-roof cottage with an arched plank door and two round windows. The optional integer seed controls decorative variation. The default is 31. Use a separate output directory for each run. Use `--build-only` to save the scene without rendering.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Geo-Scatter diagnostic for oversized instances, repeated crowns and motion cues lost behind dense planting.
+
 - Added a check for parallax, roadside gaps and finite set coverage when motion extends beyond keyed frames.
 
 - Added tests for occlusion behind an opening and for unwanted correlations among metallic, roughness and bump inputs.

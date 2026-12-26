@@ -442,6 +442,14 @@ When a small object looks dull, compare the nearest contour, a patch of fine sur
 - Trace the suspension from the fixed pin, through the loop and weight to the terminal knot. Check at full size and in the actual crop. A tiny visible end may explain the support better than another decorative layer.
 - Inspect background contrast through the intended blur. A grille can remain a strong crossing shape and a bright bracket can appear to sprout from the subject. Check where each line terminates before accepting the set. Keep the source and any approved comparison separate.
 
+## Check an oblique close-up at its weakest joint
+
+Pick three landmarks in the actual crop. Mark the attachment point, the detail that should be sharp and the far edge of the backing. Inspect the joint from the side first. Look for a thread drawn onto the cursor plane that only appears to wrap the fastener. Inspect the other extreme of the move for exposed seams or thin patches of missing geometry. A convincing still can hide both failures.
+
+Use a rendered camera view alongside a solid view. Display an obstructing flag as wire in the working view and verify it still casts the intended shadow in the render. Hold the lens, exposure and focus fixed. Compare a baseline, flag only, extra lamp only and both together. Check whether the extra light makes the connection clearer or reveals baked shadows and rough triangles. Record the result for both the subject and its backing.
+
+Read the active focus target before copying the distance. When the object controls focus, note its origin and check where the sharp plane actually lands. Test the widest intended aperture for contact clarity and the smallest for exposed repairs. Return to the chosen aperture and record the accepted frame. Keep exploratory values out of the delivery settings.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a close-up scan test that separates focus targeting, flag placement, physical contact and scan defects.
+
 - Added a focus and packed roughness check for small hanging subjects against busy backgrounds.
 
 - Added a close-up check for clustered props, separating silhouette, pigment and scattering from lighting.

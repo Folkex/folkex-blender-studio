@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for comparing a timed edit with moving staging, distinguishing gaze from camera tilt and tracking shot revisions independently of render coverage.
+
 - Added a stopping rule for reference searches, a test for using an insert and checks for remote previews on local boards.
 
 - Added a reference-to-edit workflow for tagging visual evidence, tracking open alternatives and comparing a finished action to a timed panel by sound cue.

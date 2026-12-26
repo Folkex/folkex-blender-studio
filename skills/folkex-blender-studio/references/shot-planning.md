@@ -57,6 +57,18 @@ When new results keep repeating the same ideas, choose the missing detail that w
 
 Inspect how the board stores each image. A local note can display an external address through a cached preview. Distinguish a remote link, an embedded image and a separate local file. Check the actual target, creator, permitted use and source quality. Keep model availability separate from image access. A catalog thumbnail cannot confirm the back of the tag, a working pivot, the scale of the attachment or permission to distribute it.
 
+## Compare the timed edit with the moving storyboard
+
+Use the same shot IDs, frame rate, cut points and sound cues for the first comparison. In an existing edit, align the viewport sequence above the still panels. Toggle between versions at the same frames. Check the start, the moment of greatest overlap, the last readable pose and the first frame of the next shot. If the cue is already late in both versions, revisit the timing. If the moving view alone hides the action, check the path, foreground and framing first. Preserve both versions when revising the cut.
+
+Name the observer. Where are their eyes, what can they see and what prompts them to move? A pet looking up at a returning owner can be framed from above with a downward tilt. The pet's gaze points up. Write those directions separately. A low camera can also look straight ahead at the pet's eye level. Check the ears, posture, distance and pause before attributing a feeling to the angle.
+
+Consider a pet stepping around a chair as a latch clicks. In a still panel both ears clear the seat. In motion the near leg briefly covers the first ear turn. Record the obscured frames against the click and the next cut. A later camera move might preserve the reaction. If the viewer is meant to discover the pet only after the sound, the obstruction may already serve the shot.
+
+### Keep a shot list that helps the next session
+
+For each shot record the current edit version, inclusion, reference, technique, estimated effort, actual effort and next decision. Track work status, frames delivered and review outcome separately. An old render can cover every frame while a revised shot awaits review. A blank delivery field means unknown until verified. Keep removed shots identifiable so their work remains in the cost history without counting toward current coverage. A useful revision note names the moment and what obscures it, such as the chair leg crossing the ear on the click.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

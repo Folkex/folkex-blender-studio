@@ -646,6 +646,17 @@ For a printed scarf, isolate the hanging panel that frames the paw. Check the bo
 
 Finally, watch the edit without sound. If a bright border or a passing silhouette draws attention before the gesture, compare the same framing with the background orientation adjusted. Track the contrast on the accessory and the gap around the paw through the cut.
 
+## Does a loose accessory land when the paw stops?
+
+A paw turns, the metal band moves and a highlight crosses the rim. Track three different things in the available frames. Follow the paw, a specific point on the band such as a stamped mark, and the reflection. A highlight can travel across a rigid object that hardly moves. Check which side of the band approaches the paw and where a gap opens.
+
+- Identify the control that carries the limb motion and the local keys that allow the band to slip or tilt. Verify the actual bone parent, helper and inherited scale in the file if available. A parenting menu records a choice in progress. A short successful follow test cannot confirm the hierarchy.
+- If a rigid band seems to grow, compare the same cross section of the posed limb before and after the turn. Check the far side, apparent width in perspective, scale channels and deform weights before changing diameter. A single camera can conceal penetration and changing scale can masquerade as a slide.
+- Mark the start of a quick turn, the first contact after it, any rebound and the resting edge. A sudden return to the previous height needs a visible cause. Check spacing between keys around the reversal, particularly if the limb has already stopped. For several bands, track each pair of neighboring edges in depth. A projected overlap can be harmless. An unexplained exchange of order needs investigation.
+- Compare the full shaded motion, a first viewing of the cut with adjacent shots and a quiet replay. Changing clip speed changes the gesture and the accessory together. A shorter insert might retain the flick but exclude the landing. Record which portion survives, which defects remain and whether a proposed impact sound ever appears on the timeline.
+
+For a companion that can turn freely on screen, review the entire settle, reverse view and return to idle. Approval of a short film insert establishes only that edit. If a solver trial appears solely in a montage, leave the failure cause open. Keep any proposed change of animation method separate from the reference.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

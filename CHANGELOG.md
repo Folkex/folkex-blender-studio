@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a diagnostic for judging fine hair at the edge of a moving shot when preview child counts change.
+
 - Add a controlled way to diagnose a bright moving highlight when roughness and relief both change.
 
 - Add checks for a repeated food layout, motion and finishing effects across an edit.

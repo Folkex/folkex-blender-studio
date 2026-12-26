@@ -1671,6 +1671,12 @@ Track one highlight on the same knuckle through a short turn. Save the view, pos
 
 On an approved copy, hold the normal path fixed for a roughness comparison. With a conventional Principled specular response, lowering roughness can concentrate the highlight and make its peak more distracting. Restore the baseline and isolate bump strength for a second comparison. If the small ridges subside while the broad bright patch persists, examine the source and its blockers before smoothing away more skin detail. Check the result during motion and at delivery size. A change in the shadow cast by a nearby character makes the two frames unsuitable for isolating the shader.
 
+## Check fine hair near the frame edge
+
+View a fixed patch of short hair close enough to resolve several roots. Record the child count for display and render separately. A thinner root can open gaps between strands. Increasing only Display Amount to match an unchanged Render Amount then fills some of those gaps in the viewport. This sequence can make a preview look as if the final render gained fibers. Verify the actual render count before drawing that conclusion.
+
+Return to the delivery crop and compare three states on a working copy when authorized. Keep the limb and guides visible for the first. Hide only the hair for the second. Hide the whole limb for the third and check how much rail, scenery and shadow it had covered. Use the same frames, lens, exposure and lighting. A visible difference between the last two states establishes the contribution of the limb. It says little about the value of individual strands. Check the moving cut for a flashing edge or a distracting band of contrast before deciding how much detail survives.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

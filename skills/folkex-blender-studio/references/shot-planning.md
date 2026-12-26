@@ -272,6 +272,18 @@ For a cool morning interior, compare three cues in the same framing. Can the vie
 
 Record the panorama identifier, rotation, world strengths, tint and exposure independently. Compare the direction of the brightest reflection on glass with the shadow on the support. Distinguish the time suggested by the image from a word in the panorama filename. Save an attractive alternate as a separate lighting idea only when permitted. Keep the reference unchanged.
 
+## Separate a scan without losing its contact edge
+
+On a working copy, look straight down at the textured surface to trace the join to its backing. Check the inside corners in face selection. Switch to wire view and tip the view sideways. A solid patch of selection color can hide unselected islands or an entire second layer. Confirm the underside before deleting any faces.
+
+If two parts share a bridge of triangles, keep the joined source. Try a visible cutter on each of two copies, retaining opposite parts. Check for open cuts, scraps of the backing and lost contact shadows before applying. A sphere that just clears one tip from above can remove the far side. Check each result separately from a low angle.
+
+For a prop sitting inside a container, look just below the rim. If a patch sticks out through the wall, shrink the proportional edit radius until the lip, top profile and neighboring piece stay still. Compare the full shot again. For a reusable asset, also inspect the base and the back. A convincing single view leaves the other angles untested.
+
+## Why a metal prop turns the color of the sky
+
+Trace the packed map to each socket and verify its channel convention. Record the original ramps. Hold the view and light still, vary only roughness and watch the width of a recognizable reflection. Restore that baseline before changing the metallic mask. A sharper reflection of a blue sky can make a neutral surface look blue. Check what is reflected before correcting the paint. Finally compare foreground and background placements at viewing size. Keep the position where the contour reads without covering the subject.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

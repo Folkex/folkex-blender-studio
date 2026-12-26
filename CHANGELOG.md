@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-view check for removing scan backings and separating touching props. Included a reflection test for packed material maps.
+
 - Added an imported scan lighting diagnosis, a support and contact check for slats, and a way to judge morning cues independently of glass highlights.
 
 - Added a camera-matched review for a transparent prop moving from storyboard to production, including inherited material settings.

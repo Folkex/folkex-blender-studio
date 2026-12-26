@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving focus check for repeated offers and a provenance check for unlabelled imports across editorial cuts.
+
 - Added checks for an editable rail, diameter-dependent post spacing and the source of visible scratches under changing illumination.
 
 - Added a rotation check for raised accents on textured scans and a way to isolate bump, scatter and opacity changes.

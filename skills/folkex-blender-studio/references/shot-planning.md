@@ -1341,6 +1341,14 @@ For vertical posts, change the cross section with the height axis excluded. A re
 
 If scratches compete with the subject, follow them across color, roughness and normal previews. A ramp on roughness cannot rotate the grain or suppress marks baked into color. Hold the lighting steady while checking UV direction. Then keep the graph fixed while checking environmental reflections. A desaturated metal can still reflect a strong hue. Record any simultaneous material and lighting change as a combined look.
 
+## Choose a usable arc through a repeated display
+
+Use a distinct fold or silhouette to identify the intended subject across the move. Check whether a viewer can follow that same item through the first, middle and last frames. Track a recognizable feature below the brightest accent as well. A row of red dots can survive an obstruction even when the underlying objects are indistinguishable.
+
+Compare near and far copies at delivery size. Vary the rotation of the whole assembly so the small attached parts travel with it. Check which foreground lid overlaps the chosen fold, when its reflection becomes the brightest spot, and whether the focus plane still favors the intended subject. Mark an in and out point while the fold stays legible. Compare that shorter selection with its neighbors in the edit before committing to a longer orbit.
+
+A fast cut from a marketplace listing to a populated scene establishes a candidate. Require a matching asset record and permitted use before attributing the visible geometry or reusing the file. Track restrictions on the model separately from those on its printed packaging.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

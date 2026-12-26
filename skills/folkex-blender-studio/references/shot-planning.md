@@ -1239,6 +1239,12 @@ A front view of a tapered container can give a plausible label at one angle. It 
 
 Verify what artwork is available for each face. A readable front photograph cannot establish the back or the top design. When a shot requires unbranded props, review the whole camera move at output size, including the reflective surfaces nearby. A legible mark can leave the direct frame and remain visible in the counter or in the curve of a metal vessel. Record any missing artwork or failed visibility requirement before approving reuse.
 
+## Follow the strip of floor beyond a counter
+
+A slight turn can expose a wide bright triangle beside a dark worktop. Compare the two widest reveals and the narrowest one at the final framing. When testing interior lighting, hold the camera, exposure and focus fixed. Judge the floor, the top of the subject and the vertical reflections together. A world that flatters a metal side can still leave the brightest patch in a corner.
+
+If a floor prop belongs there, check where its color first enters the crop and whether the eye follows it away from the subject. Inspect the reflection even when the object itself is outside the frame. Review the actual edit at speed, then pause on the brightest reveal. Record the frame numbers, selected world and prop identity. A single still with a soft color at the edge cannot establish how long that color stays visible.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

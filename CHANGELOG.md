@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving crop check for floor brightness, defocused props and their reflections beyond a countertop.
+
 - Added separate label checks for sidewall compression, lid orientation and reflected graphics.
 
 - Added a view-dependent decision for modeling the foot, lid flange and pull tab on a small sealed container.

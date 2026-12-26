@@ -634,6 +634,18 @@ Start with the cross-section. A round hoop has a narrow moving highlight. A broa
 4. Trace the color and normal image coordinates separately. An identity Mapping node on one branch can conceal a mismatch until the first scale or rotation edit. Inspect extension mode and tangent orientation at the join. Reduce inferred relief if the moving highlights sparkle over an already shaded motif.
 5. Record the visible metal, roughness and transmission settings separately from the intended look. Review focus on the ornament through the entire wrist motion. Check how the nearby body and fabric change its reflection. A good highlight gives no evidence of contact or clearance.
 
+## Balance a reflective accessory against patterned fabric
+
+When a metal band looks bright in an asset preview and dull on a character, start with a matched camera view. A bare ring in a studio environment reflects different shapes from one surrounded by dark fur or a sleeve.
+
+1. Hold focus, exposure, pose and material constant. Record the world image and rotation. Inspect the reflection as the limb turns. A bright edge sweeping over a broad darker area describes the section. A constant white patch can hide the engraving. Keep a matched view before adjusting saturation or replacing any material.
+2. Identify the source of the base metal response, scratch roughness and ornament normal separately. A borrowed material can keep its own roughness mapping while a licensed relief map uses the ornament UVs. Check both scales. Compare the plain metal and the same metal with the normal contribution enabled. Inspect the narrowest strip at output size.
+3. Check a cross-section of any thickened hoop. Solidify on a closed mesh can add a second shell. Inspect inner clearance, self-intersections and extra refractive interfaces. Check object scale, offset and normals before treating the thickness field as a physical measurement. Review focus at both limits of travel if the distance is fixed.
+
+For a printed scarf, isolate the hanging panel that frames the paw. Check the border across its adjoining folds and through the full viewpoint range. A projection fitted to one angle may stretch sideways. Keep the printed image in its UV path. A separate fine scalar field can supply Bump Height and, through an independent ramp, Alpha for an intentionally open weave. Keep opaque cloth opaque. High bump and strong transparency together can produce sparkling edges over a moving background. Check relief alone, opacity alone, then sheen in a grazing light. Judge them at delivery size during playback before accepting a still.
+
+Finally, watch the edit without sound. If a bright border or a passing silhouette draws attention before the gesture, compare the same framing with the background orientation adjusted. Track the contrast on the accessory and the gap around the paw through the cut.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

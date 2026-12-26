@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for metal under changing world light, double shells, cloth grain, opacity and foreground emphasis.
+
 - Added checks for ring sections, UV joins, material coordinates and focus on small moving accessories.
 
 - Added cross-rig checks for finger distortion and a way to judge a small gesture through cloth occlusion and changing light.

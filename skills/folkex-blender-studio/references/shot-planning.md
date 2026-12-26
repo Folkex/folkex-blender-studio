@@ -30,6 +30,15 @@ Record the observation first. A pet lifts one ear when a key turns and keeps loo
 
 Keep several possible orders before choosing. Mark where each image, lighting change or sound first came to mind. If a cut adds only another attractive view, specify what new evidence it offers. When the sound is essential, consider what a silent viewer could infer from a moving shadow or a pause at the threshold. Check the selected version against the available assets and time. Record audience response separately from any estimate of how the story will travel.
 
+## Keep a short brief honest as estimates change
+
+Write one sentence with a point of view, an intended audience and a change the audience can notice. For a homecoming, a pet waiting under the kitchen table might recognize someone before a visitor at the door does. The owner should be able to spot what gave the arrival away. A claim about repeat visits or sharing needs its own evidence.
+
+- **Running time.** Keep the current target beside earlier ranges and the reason for the change. At 24 fps, twelve seconds allow 288 frames. Reserve time for the look and the last hold before dividing the balance across the approach. An extra cut may cost preparation even if the edit stays the same length.
+- **Hardware.** Name the creation machine, the machine used to capture a demonstration and the intended playback device. Note which ones were actually tested. A recording that runs well on a desktop gives no frame-time or memory measurement for a phone.
+- **Time and money.** For each option list the hours it might save, integration and revision hours it adds, the approved cost and the source of each estimate. Record a range if uncertain. An allowance alone establishes neither availability nor a purchase.
+- **Scope.** Label a proposed experiment separately. For example, a moving camera and a simulated curtain each require different review passes. Which one reveals the arrival? Account for the extra occlusion checks or a cache rebuild before committing to both. Preserve agreed requirements and record any unresolved dependency.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

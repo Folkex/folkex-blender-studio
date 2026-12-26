@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added guidance for revising a short production brief, including edit length, capture hardware, target evidence and exploratory work.
+
 - Added a story selection example that links a familiar sound, a wrong guess and a visible change in a pet's response.
 
 - Added shot planning checks for working memory, revision time and a single unfamiliar skill, illustrated by a pet turning under a bench.

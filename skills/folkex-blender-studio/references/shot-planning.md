@@ -173,6 +173,27 @@ For a pet watching a painted ball, decide whether to hold the near eye or the de
 
 When an earlier board peeks out beside the new image, inspect one matching source frame and the composite at the same timeline position. Toggle the still and title layers separately. Fill, crop or preserve intentional margins according to the agreed format, then check both transitions. A visible number might belong to a different layer than the old picture. For softness inside the image, compare the same frame at the same scale with focus blur, shutter blur and viewport sampling changed one at a time. Record which comparison resolved the defect. Leave the cause open if the settings changed together.
 
+## Keep a paw, a prop and a moving effect together
+
+Suppose a pet offers a warm cup to its owner. Check the grip, the offer and the rising steam separately. Start with the camera still and the entire reach visible. Keep the source action intact. For a new layout, work on an independent action and preserve the evaluated pose across all contributing controls. Record the source and scene frame rates, active constraints and any additional animation layers.
+
+1. Inspect the grip from above and from the side. A rigid cup can follow a paw bone. Check the parent type, active bone and offset, then rotate the wrist and upper limb independently. A sliding handle suggests a binding or pose problem. A bending handle warrants a check for unintended deformation.
+2. Trace a point on the rim. A small turn near the shoulder travels farther at the rim than the same turn close to the grip. For a live blocking pass with standard Blender shortcuts, press R twice for trackball rotation and hold Shift for fine movement. Check the channels Auto Keying actually recorded. Restore its previous state and the intended shot range. Inspect real playback speed and the spacing between samples before retiming the take.
+3. Check the return motion with the second paw visible. Verify clearance at the closest approach and between keys. An F-curve named Y Quaternion Rotation holds one component of a four-component rotation. Noise on this curve can change several apparent axes. For a deliberate repeated action, mark the extremes, pauses and contact times. A smooth-looking repeat still needs a check of position and velocity across the loop boundary.
+4. Recheck from beside the shoulder. Watch the handle against the cheek at both extremes. If the prop disappears, compare the silhouette with and without camera movement before changing the gesture.
+
+### Separate the steam anchor from its orientation
+
+For an approved movie plane, place an Empty at the cup opening and make it follow the cup. Align the plane's origin with the visible base of the steam. A Child Of constraint can carry the plane with the Empty. Check its inverse at the binding frame. A subsequent Copy Rotation from the camera in world space can keep a compatible plane parallel to the image. Verify its local normal and up axis. Copying rotation also copies camera roll, which may tilt a plume that should rise vertically.
+
+Scrub the first and last used source frames with the movie offset and refresh settings visible. Check opacity against light and dark backgrounds before adjusting emission. If a second rectangle appears only in camera view, inspect camera background images separately from scene geometry. A plane visible from the front can still slide at its base or turn edge-on in a reflection.
+
+### Read motion behind grass
+
+At the intended display size, follow one leaf tip against a fixed landmark and one point on the distant pet. Count how far the leaf travels and how often it reverses direction over the same interval. In Geo-Scatter, record the affected system, wind mode, Strength and Speed separately. A smaller excursion can look calmer at unchanged speed. Check each contributing system before describing a change as global.
+
+If the pet vanishes, pause at its highest and lowest poses. Check whether the silhouette clears the grass, whether the focus plane reaches the pet and whether the cut allows time to read the gesture. A foliage preview alone cannot establish the final visibility of the leaves or the animal.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

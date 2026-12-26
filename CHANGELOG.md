@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added separate label checks for sidewall compression, lid orientation and reflected graphics.
+
 - Added a view-dependent decision for modeling the foot, lid flange and pull tab on a small sealed container.
 
 - Added identification and lighting checks for small plant assets, including packaged dependencies and shared leaf materials.

@@ -1233,6 +1233,12 @@ From above, extend a short contiguous part of the flange into a tab. Keep its ro
 
 Check the shape at the intended frame size with flat shading. If the only identifying feature is a label that will be out of focus, adjust the placement so the overhang and tab break the silhouette. Verify that any movement of the package carries all parts together.
 
+## Review the sidewall and lid as separate projections
+
+A front view of a tapered container can give a plausible label at one angle. It compresses the far sides and collapses a horizontal lid into a narrow strip of pixels. If the cap shows long streaks, inspect its UV area. Isolate the seal, rim and pull tab in plan view, then check that the intended top faces are selected and that the sidewall remains unchanged. Check the underside of any exposed overhang independently.
+
+Verify what artwork is available for each face. A readable front photograph cannot establish the back or the top design. When a shot requires unbranded props, review the whole camera move at output size, including the reflective surfaces nearby. A legible mark can leave the direct frame and remain visible in the counter or in the curve of a metal vessel. Record any missing artwork or failed visibility requirement before approving reuse.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

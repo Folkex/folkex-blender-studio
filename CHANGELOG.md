@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a reuse check for thin overlapping layers, shared mesh selections and the reflection exposed when a layer is removed.
+
 - Added exterior clearance checks after editing a mound and continuity checks for furniture, highlights and small props.
 
 - Added a check for unintended channel radii and separate opacity, transmission and subsurface trials.

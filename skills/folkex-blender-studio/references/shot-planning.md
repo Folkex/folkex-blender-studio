@@ -1291,6 +1291,12 @@ Compare frames where the table edge comes closest to the vessel, where a tall pr
 
 For a brief insert, choose one large readable silhouette and check whether small objects reinforce its scale. Watch the cut between neighboring shots, then inspect the transition frame for merged shapes. Record visible objects separately from ideas in the narration. A quick cut from a reference page to a furnished scene leaves file identity and import settings open.
 
+## Inspect thin stacked pieces in the new camera
+
+A stack that reads clearly in a wide table shot may resolve into flat discs when the plate fills the frame. Inspect the overhead footprint, the lowest camera angle and the opposite side of the turn. Look for a shared outline, a perfectly straight fold, a gap between layers or a printed dark spot running through an edge. Identify the layer with the strongest silhouette.
+
+On an editable copy, check whether the pieces are separate objects or connected components of one mesh. Preview a linked selection in wireframe and confirm the rim, utensils and adjacent slices stay outside it. If the whole serving is selected, establish component boundaries before editing. Compare the reflection exposed beneath any removed piece. Judge whether the missing cue is thickness, a lifted edge or a surface mark before adding displacement.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

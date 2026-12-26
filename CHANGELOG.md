@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera test for barely visible scatter motion, distracting background color and the difference between a lighting comparison and a complete shot comparison.
+
 - Added checks for a swap over existing edit layers, a fixed focus plane and a motion that already reaches the clip boundary.
 
 - Added a comparison for droplet controls when the modifier switches from constant weight to a named group.

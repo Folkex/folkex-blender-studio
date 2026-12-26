@@ -1695,6 +1695,16 @@ Record the gesture at the first visible frame, the release and the recovery. Try
 
 When removing a focus pull, keep depth of field enabled for a separate comparison. Check the evaluated focus target or distance at the beginning, middle and end. A fixed distance follows the camera as it travels. Track the same hand against a nearby stem in all three frames before deciding whether the gesture itself needs another timing change.
 
+## Set a useful range for motion in a soft field
+
+Pick an exposed tip against a quiet patch and a group of stems behind the subject. Keep the scatter seeds, focus, clip timing and camera fixed. Check the animated channel and the time scale of its noise. Test a strength where movement disappears and a stronger setting where several tips visibly reverse together. Compare an intermediate value at delivery size and speed. A clear graph curve can still be invisible in the shot. If synchronized turns dominate before the motion reads, inspect which instances share the same signal before increasing it again.
+
+## Weigh a color accent against the silhouette
+
+Compare the empty background with the proposed addition, holding exposure and depth of field constant. Watch the upper edge of the frame during the main gesture. A blurred trunk or bright canopy can still draw the eye away. Check the shadow on the foreground as well. Record whether the addition was kept, discarded after a test or left untried.
+
+For two finished versions, compare a near patch, the horizon and the light rim on the moving subject. A color transition from foreground to distance can survive blur when fine textural differences vanish. Check whether that separation costs the subject its outline. If prop geometry, pose, focus or lighting differ between versions, record a preference for the complete shot. To attribute the change to one setting, compare the same pose and hold the other inputs fixed.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

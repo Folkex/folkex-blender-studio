@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a check for layered dirt, nested translucency and incidental edits inside shared materials.
+
 - Document how to verify Mix Shader polarity and recover a clipped second mask.
 
 - Add checks for mapping, mask range and light response on handled glass.

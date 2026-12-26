@@ -1495,6 +1495,14 @@ Keep three decisions separate. The mask determines where the marks land. The sec
 
 Give any second map its own range check. A ramp tuned to pull faint detail out of near-black values can turn a different image solid white. Inspect the raw values and open the ramp range before diagnosing missing coordinates. Restore the intended focus and compare the lip and liquid line in the delivery frame.
 
+## Keep a handled prop inviting in the wide shot
+
+Scale broad contact marks and fine speckles independently. Inspect both masks and their sum. Where bright areas overlap, check whether a much larger region now selects the rough surface. For a drinking vessel, a few handling marks can communicate use while uniform, chalky deposits can make the drink look unsafe. Make this judgment at the intended framing as well as in a detail crop.
+
+A hard highlight that remains on a clean patch calls for a separate check. Trace the active shader branches inside the material group. Record the values before and after any test of coat, sheen or gloss. A visible setting alone cannot establish which branch contributed the reflection. Restore the baseline in an isolated working copy before the next comparison.
+
+If testing a translucent contribution to soften the clean surface, label its blend factor separately from the wear mask. Compare zero against a small contribution with the tint fixed. Watch the brightness of the contents, the background visible through the glass and the prominence of individual marks. Reject a softer highlight if the drink disappears in the wider composition.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

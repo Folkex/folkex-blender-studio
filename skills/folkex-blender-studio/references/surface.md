@@ -42,6 +42,12 @@ Inspect the open end in Solid and identify whether the thickness comes from a li
 
 Inspect the contact line from a grazing angle without reflections, then from the shot camera with reflections restored. A dark doubled contour can coincide with a real gap. Check several points around the rim. Compare the corrected frame with the original at delivery size and log any unresolved contact separately from the decision to retain the shot in the edit.
 
+## Check a small cluster beside a focal object
+
+Look for equal gaps, repeated orientations and a bright area that competes with the subject. Move one piece outside the cluster, leave a small overlap within it and review at final size. If the spacing works but the group still dominates, inspect the brightest material separately. Preserve the transparency connection on cutout leaves when correcting their color.
+
+Before rotating or scaling a duplicate, check its object origin and the transform pivot. Inspect the side view for hovering and the top view for intersections. For neighboring vessels on one mesh, verify the intended faces with the material slot selection tools. Check shared users and inspect an untreated neighbor after assignment. A plausible material name alone gives no assurance about the faces it affects.
+
 ## Fit a colored inset without repainting the donor
 
 1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.

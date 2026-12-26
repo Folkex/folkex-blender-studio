@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check small prop clusters, object origins and neighboring metal face assignments at delivery scale.
+
 - Add a check for fold thickness, reflected gaps and unresolved support contact.
 
 - Add a controlled skin test for pale lines, strong reflections and lost volume.

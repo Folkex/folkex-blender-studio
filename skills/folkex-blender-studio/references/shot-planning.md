@@ -1407,6 +1407,14 @@ Find the gap that opens next to the foreground silhouette. From above, place a c
 
 Inspect visible bulbs, emissive surfaces and actual lights separately when an imported stall changes the exposure. A bulb visible in wireframe proves only the shape. Record the chosen world separately from any local key. Recheck the rim and the small details inside it before changing the subject's color map or scattering.
 
+## Diagnose a pale patch inside a small opening
+
+When an insert represents liquid in a brief close-up, check its fit with an opaque working view. Look along the rim for a sliver through the outer wall. Lower the insert just enough to keep the opening readable in every approved view. This shortcut represents a surface in one shot. A tilted container or a pour needs a separate level and motion check.
+
+If a tinted transmissive surface appears white, compare the same camera with and without the suspected key in a diagnostic copy. Restore the light and rotate it slightly. A highlight that moves off the opening explains why a large base color adjustment had little effect. Keep a small readable reflection. If the patch looks mechanically smooth, feed noise into Bump Height and its Normal output into the shader. Check for flicker through the move.
+
+Check the shell independently. A ramp connected to Alpha can reveal the bowl through large parts of the food. Judge the silhouette against both light and dark surroundings before interpreting that loss of coverage as translucency. If only one colored band survives isolation, examine the base color image and clone from nearby intact regions. Confirm the active paint target and preserve its variation around the opening.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

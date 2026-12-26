@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate shell opacity, liquid reflections and local paint errors in food close-ups.
+
 - Add checks for counter height, partial gestures and light sources in moving close-ups.
 
 - Added a paint target check and a moving review of small effects.

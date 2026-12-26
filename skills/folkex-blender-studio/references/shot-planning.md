@@ -1447,6 +1447,14 @@ For a stray side image, park on a contaminated frame and record the track stack.
 
 Record what already reads well. A successful cut can keep its timing while receiving a single local detail change. Compare that change at playback size before expanding the scope.
 
+## Resolve a surface note that changes direction
+
+When feedback alternates between too rough and too shiny, keep the correction with the exact region it concerns. Ask which feature should change in the image. A sharp continuous reflection over a broad shoulder and a pleasant highlight on raised trim can coexist. Identify the area to preserve before testing different local responses. Watch the highlight move across both under the same lighting. A broader highlight alone cannot establish a change in total reflected energy.
+
+Check visible wetness independently. Static sheen may read as a permanent coating. Follow a few drops across a light and a dark region at delivery size. The wet effect should strengthen without making the entire form uniformly glossy. Keep any proposed aperture shape as a separate comparison across shots with visible background points.
+
+If an adjacent cloth pattern disappears while a bracelet stays crisp, compare the same area near the focal plane and inspect the mapped image before requesting new detail. Magnifying a defocused frame cannot establish missing texture data.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for common orbit phase, render cost, material slot assignment and actual sequence inventory.
+
 - Explain how to check a partial turn against edit duration, framing and a persistent aim target.
 
 - Document how to preserve subject offsets and test travel, aiming and continuity across subject changes.

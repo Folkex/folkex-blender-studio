@@ -1115,6 +1115,14 @@ Read the curve's duration and the change in Evaluation Time over the cut. With t
 
 Give the camera a persistent aim target separate from the replaceable subject parent. Recheck the constraints after a swap, then review the first and last silhouette through the lens. Aiming keeps the target in frame. Check depth of field independently. Raising the path changes the view into the vessel, while increasing focal length from the same position tightens the crop.
 
+## Cut between alternatives on the same orbit
+
+If every variation uses one camera move, choose whether to render full alternatives or only the windows needed by the edit. Multiply the number of variations by the complete frame count and time a representative frame before spending that budget. Shorter ranges with handles save work when the edit is stable. Full alternatives allow later adjustments if their camera timing stays identical.
+
+Use a common start frame and place full alternatives in sync. At a replacement, inspect the outgoing frame and the next frame of the incoming sequence at the same timeline position. Restarting each clip from its own first frame can snap the viewpoint backward. Check a rim ellipse, background edge and projected motion across each join. If the background changes completely, compare camera transforms and the subject's contact point.
+
+Audit the active material slot and actual face assignment before importing another copy of a tabletop material. Test grain size separately from normal strength or physical displacement. Confirm the numbered file range, missing frames, color channels and codec for each take. A folder view of thumbnails and an output preset cannot verify a completed sequence.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

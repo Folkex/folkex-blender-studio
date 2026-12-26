@@ -1791,6 +1791,12 @@ Solo the cue first. If one side is missing, inspect the source channel count and
 
 Play from before the cut with the picture, other effects and score running. Listen separately for the onset and the decay. A competing hit can conceal the onset while the tail still distracts. Try moving the event a little if it has no visible sync requirement. Compare with the lane muted. If the action still reads and the extra hit suggests movement that never happens, remove it from the proposed cue list. For wind on a still prop, a quiet irregular rattle may convey the cause without implying a slam. Clear each source before use.
 
+## Time the air and the response separately
+
+Mark where the wind should become perceptible and where the carried object actually turns or snaps. Search for the texture first. Sorting by shortest duration often brings back isolated clicks or transition sweeps. In a longer source, locate the most legible part of the gust and allow enough room for it to build. Check the edit at the intended listening level before asking for another layer.
+
+On the response track, align the main flap by its audible peak. A softer earlier movement can prepare the eye for the motion. Remove a later repetition if it implies an extra swing. For something hanging in a close shot, try the quieter contact or decay within the cleared recording. Check whether the apparent source follows the object in focus or draws attention to the background. Recheck the cut on headphones and on the target speaker with the complete mix. Record any intentional difference between the screen position and the chosen sound position.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a method for choosing a usable gust, retaining a lead-in and checking the visual anchor of a ring.
+
 - Added a channel mapping check and a listening test for competing attacks and tails.
 
 - Added checks for short ambience edits, misleading audition labels, fade boundaries and the limits of mono monitoring.

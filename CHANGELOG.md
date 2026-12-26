@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an orbit timing example with checks for projection limits, ground continuity, joint motion and exposed layers at the edges of an edit.
+
 - Added a moving collar charm example covering attachment, projected edges, material channels, focus and how to estimate travel from stationary landmarks before adding camera shake.
 
 - Added storyboard checks for projected surfaces, shared mesh edits, lens changes, moving effects and selective grade transfers.

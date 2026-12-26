@@ -159,6 +159,20 @@ Use evenly spaced stationary markers beside the path for a timing check in an or
 
 Play just the edited range with shake off. If no marker passes, check the cut length, marker position and camera crop before speeding up the rig. With shake restored, log influence, scale, speed and offset separately. Inspect the largest excursion for clipped lettering and confirm that the passing marker stays visible. A good full-length preview can lose both cues in a short cut.
 
+## Check what a short orbit proves
+
+For a pet watching a painted ball, decide whether to hold the near eye or the design on the ball. A camera orbit can keep one feature in place while revealing the back of the other.
+
+- **Set the pivot.** In a working layout, put a Plain Axes Empty at the chosen point. Check its depth in a second view. Parent the camera to it while preserving the starting pose, then rotate the Empty. Look for apparent drift at the first, middle and last used frames. Orbiting a fixed point will not track a moving eye.
+- **Read the timing.** In the timeline, select the relevant keys and inspect interpolation. Keyframe Type changes how a key is marked. Linear interpolation on one rotation axis gives a constant rate on that channel. At 30 fps a turn from 0 to 60 degrees over frames 1 through 181 spans 180 intervals, or six seconds. The cut from frame 46 to frame 76 spans one second of motion and ten degrees. Check the actual on-screen path separately. A drifting pivot or a shake layer can change it.
+- **Check the hidden surface.** A front photograph projected from the camera can preserve the design in that one view. On a closed sphere, near and far surfaces can land on the same pixels. Look for mirrored markings, white edges and photographic shadows at the side of the turn. Mark the range over which the projection is usable. An approved wrap for a rotating object needs its own check around the seam.
+- **Check the ground.** Follow World Output back to the connected environment image and its vector input, including any ground projection. A thumbnail in a browser can refer to a different image. Look across the join with the mesh floor as the camera moves. Matching color can conceal a shift in grain size, a height discontinuity or a missing contact shadow.
+- **Check the performance.** Follow two landmarks such as a toe and its paw pad relative to the wrist. If they stay frozen while the whole image shifts, review the joint animation with the camera held still. A glint on a tag can come from a change in view alone.
+
+### Locate a defect in the edit
+
+When an earlier board peeks out beside the new image, inspect one matching source frame and the composite at the same timeline position. Toggle the still and title layers separately. Fill, crop or preserve intentional margins according to the agreed format, then check both transitions. A visible number might belong to a different layer than the old picture. For softness inside the image, compare the same frame at the same scale with focus blur, shutter blur and viewport sampling changed one at a time. Record which comparison resolved the defect. Leave the cause open if the settings changed together.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

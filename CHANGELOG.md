@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added separate checks for gaps in ground cover, shared UV edits and a lighting change that hides exposed soil.
+
 - Added a low-density scatter diagnostic, a painted aisle check and a test for inverted or buried plants.
 
 - Added a field layout check linking visible crop maturity and height to a pose, plus a way to catch stacked source objects before scattering.

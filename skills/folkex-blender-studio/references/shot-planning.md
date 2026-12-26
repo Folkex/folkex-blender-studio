@@ -958,6 +958,14 @@ For two planted bands with an open aisle, assign a dedicated image and the actua
 
 Set the height of one plant before tuning density. Compare uniform scale with surface offset in profile. Sinking a tall plant leaves the head large and can bury its lower leaves. With Z up, random yaw and modest tilt have different effects from flipping Z. Inspect from below for inverted copies. Check the base in camera as well. A brighter strip of bare ground may need a material review even when more points obscure the subject.
 
+## A bright floor may persist under a dense field
+
+Check one gap near the lens from above, at ground level and through the camera. Identify what used to cover it. Short grass, dead leaves and tall stems perform different jobs. If you see soil between the bases while the heads already obscure the subject, higher density can make the upper frame harder to read without solving the gap. Compare root coverage, the tone of the soil and the subject silhouette separately.
+
+Check which UV layer drives the distribution mask before unwrapping the ground. Save an overhead view showing the aisle relative to the character. If the soil needs different coordinates, use a separate named mapping for the soil on the working copy. A shader Mapping node may change only the texture tiling. Reprojecting the UV layer used for placement can also move the plants. With the same seed, compare both ends of the aisle and a distinctive boundary after the edit. Check again after reloading the saved mask.
+
+For a lighting comparison keep the crop, shader and exposure fixed. Rotate the same environment first, then try each approved alternative with its orientation logged. Check the lit heads, the shaded bases and the figure together. Backlighting that hides a bright patch is a lighting solution for that view. Verify physical cover separately. Record the raw angle for animation. Angles a full turn apart can give the same still and very different intervening motion.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

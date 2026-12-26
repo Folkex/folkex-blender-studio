@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added identification and lighting checks for small plant assets, including packaged dependencies and shared leaf materials.
+
 - Added a parallax check for garnish cards and overhead mapping of still surfaces.
 
 - Added a diagnosis for a spiked rim and a separate check on relief inherited from a previous filling.

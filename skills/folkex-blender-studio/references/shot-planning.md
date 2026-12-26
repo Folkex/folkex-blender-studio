@@ -1217,6 +1217,14 @@ A camera-facing card can work for a distant accent. A garnish touching a surface
 
 For a still, level surface, test a top orthographic projection of the insert with a plan-view texture. Keep the rim out of the island and use an image free of any detail also represented by raised geometry. If a separate accent is required, anchor its base and verify contact and occlusion from the moving camera. Check that any temporary transparency used while tracing has been restored. Judge the unadorned surface at delivery scale before spending time on an accent too small to read.
 
+## Verify a small plant before tuning its color
+
+A shot title may name a plant that the final scene never uses. Read the selected object and the active leaf slot. If the asset browser truncates a name, check the shader breadcrumb for the species, variant and season. A numeric instance suffix alone cannot identify a new variant.
+
+Search the package index for the primary model. Another variant may mention that same file as a dependency. Match the metadata entry to the data record, then check the preview, model and each declared dependency in the archive without extracting the library. Record an unknown source version even if the variant matches.
+
+At shot size, check whether individual lobes survive against the light surface. Compare a front-lit angle with a backlit angle before increasing saturation. If the front is acceptable and only the back is dark, inspect the leaf transmission or translucency controls, their maps and the light direction. Check material users before changing a shared group. A bright tint cannot recover a missing silhouette.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

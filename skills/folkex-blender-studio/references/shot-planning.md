@@ -1631,6 +1631,14 @@ Inspect the original face assignments one slot at a time. A scan can place an ea
 
 Trace the branch entering Roughness and keep normal detail fixed. Compare the highlight at the brightest angle and in the wide view. Preserve a small continuous reflection where the surface should still look wet. Check the edge of the assignment for an abrupt change in sheen.
 
+## Diagnose a weak insert across the cut
+
+Save the existing edit. Check that each replacement has enough usable frames for the new interval, including any transition. Replay the preceding and following shots with the same timing and audio. Mark any transition that still depends on unfinished sound design for a later review.
+
+When comparing lights, align both renders to the same hand pose and timecode. Watch the whole gesture at the length used in the edit. If neither treatment helps, inspect the contact, framing and available set beyond the crop before scheduling another lighting pass. Keep the decision open if the comparison is inconclusive.
+
+For a distracting focus pull, note the original keyed distance, focus target, lens and aperture. Test one fixed distance through the moving subject's path with depth of field enabled. Check the gesture at entry, contact and exit before shifting the action in time.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

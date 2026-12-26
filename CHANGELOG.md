@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add an edit check for short inserts and a fixed focus test for moving subjects.
+
 - Add a camera test for the speed and placement of runoff on a sculpted subject.
 
 - Separate the distribution budget, surface orientation and evaluated motion when diagnosing runoff.

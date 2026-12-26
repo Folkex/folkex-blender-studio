@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a field layout check linking visible crop maturity and height to a pose, plus a way to catch stacked source objects before scattering.
+
 - Added an edit check for a moving shadow followed by a focus pull, including trials for a missed detail or a distracting bright spot.
 
 - Added checks for changing material contexts on scanned trim and for a shadow crossing a focus pull.

@@ -942,6 +942,14 @@ Scrub the last few frames of the outgoing shot and the first few of the incoming
 
 Play the join silently, then with its intended sound. If the outgoing mark disappears before it can be read, compare an earlier shadow entry with a later one at the same cut. If the incoming image feels stalled, check the gap before the first sharp edge appears. Make one timing change per trial. A convincing transition in the edit can establish rhythm without proving that the shots share a light direction, lens or continuous motion.
 
+## Match a crop to the action before scattering it
+
+Describe the work in one verb. A worker inspecting a growing plant can occupy a different field from one gathering dry seed heads. Choose reference images that show both the relevant growth stage and the body position. Name the feature that must appear in focus, such as a seed head against a sleeve. A field can look convincing while the camera only resolves an unrelated plant.
+
+Check a single plant beside the posed subject on the same ground plane. Compare the stem base, the highest head and the reach of the hands in an orthographic view. Confirm the proportions in the intended lens. Crops close to the lens can appear to reach a distant person's head. Never infer a fixed measurement from a seated figure without a depth reference.
+
+Inspect each approved source in isolation. Clearing locations on several meshes can make them appear as a single tuft. Confirm their origins at the soil line, their local up axes, and whether they are meant to be complete individuals or parts of one plant. Check the collection input for individual selection versus instancing the entire group. At low density, inspect a few isolated results for buried seed heads, hovering roots, and repeated clumps. Preserve the original scatter system, version, visibility and dependencies when reviewing alternatives.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

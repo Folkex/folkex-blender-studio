@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a rim contamination check for projected inserts and a separate contact check for shared vessel materials.
+
 - Added a comparison for directional streaks on metal that isolates normals, reflectance and texture mapping.
 
 - Added a way to distinguish local silhouette mismatch from opacity failure when using a projected still.

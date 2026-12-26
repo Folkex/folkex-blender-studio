@@ -1191,6 +1191,12 @@ In a working copy, compare the suspect reflection at the authored tangent normal
 
 For remaining streaks, inspect the roughness map and any connected displacement path independently. Watch a second camera angle as a highlight moves across the prop. Record which test changed the streaks and which only changed overall brightness. A test from one view cannot establish the final material response.
 
+## Limit projected details to the interior surface
+
+When a reference includes its own container, compare the center and both projected axes of the opening with the modeled one. Select the insert alone, check which image the UV Editor displays and align the island inside the usable surface. Inspect the entire circumference. A bright crescent that stays painted on the filling while the actual rim reflection moves can be a second rim sampled from the photograph. Check the UV boundary before changing metal roughness.
+
+Inspect the closest approach in focus and then the intended camera move at delivery size. Look for a shrinking gap on one side and a dark seam on the opposite side. If both change when the assembly moves, check parenting and contact height before remapping. If several containers share a shader, confirm the active data and material users before adjusting one. Compare the shadow under each base with the actual support height. Shared reflections can make two touching parts look fused.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

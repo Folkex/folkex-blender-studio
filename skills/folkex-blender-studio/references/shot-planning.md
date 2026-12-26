@@ -1755,6 +1755,12 @@ For a dark EXR, trace the actual route from the clip through project color manag
 
 Compare the ungraded chain with the approved Blender display of the same frame. Preserve a shadow with texture, a diffuse midtone and an unclipped reflection as checkpoints. On a copy, isolate denoising, viewing corrections and the creative effect. Check the connections before counting new stages. Moving tiles apart can leave one continuous wire. Record a baseline before browsing profiles, then compare the finalists at equal viewing size and recheck each on a second shot.
 
+## Test a grade in two positions
+
+Keep an unchanged reference. On a comparison copy, put the same effect before and after the candidate transform, with only one instance active per trial. Verify the input expected at each position. If the transform changes that encoding, document the required input setting separately and flag any unsupported position. Lock the frame, profile, exposure and viewing scale. Disable generated grain for the tone comparison, then assess grain separately at native size in motion.
+
+Check the profile field again after the menu closes and before the next edit. A briefly selected item may be replaced immediately. Distinguish the bypass for a film profile from bypassing its entire node. If a manual color correction is also being evaluated, restore it to baseline before reactivating the reference. Check neutral shadows and highlight roll-off as well as the overall cast.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

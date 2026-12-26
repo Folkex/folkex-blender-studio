@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for effect order, true bypass states and profile selections that change immediately after the menu closes.
+
 - Added a way to separate EXR viewing transforms from an artistic profile and to verify serial node placement.
 
 - Added checks for edge fringing against padding and for diagnosing halation independently of bloom, diffusion and grain.

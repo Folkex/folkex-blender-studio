@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for an ear rim that appears swollen under wet highlights, including view-dependent smoothing and separate materials.
+
 - Added rain checks for emitter depth, arrival time, motion blur, shared wetness and contact evidence.
 
 - Added a loose jewelry review covering wrist attachment, independent motion, changing fit, stacked contacts and the limits of retiming an insert.

@@ -668,6 +668,14 @@ Read three effects independently in the available shot. Follow drops across the 
 
 Keep a manual rain study and any generator comparison in separate records. Require the original scene, compatible tool version, matching lens, exposure and time range before attributing a difference to the generator.
 
+## Does the wet highlight hide a damaged silhouette?
+
+When a scanned ear appears swollen, compare the same pose in solid and shaded views. Trace the outer tip, the opening and the join below the ear. Then inspect the underside. A smooth bowl from the front can have a collapsed lip or a hook behind it. If the contour is stable but the apparent swelling follows the light, inspect the roughness response and reflected environment before changing geometry.
+
+Read the active brush and its displayed size and strength at each pass. With a screen-sized brush, zooming out can bring both sides of a narrow feature inside the brush. Check whether the ear still has a visible opening, a supported rim and an unbroken join after a broad smoothing pass. Surface bump changes shading. It cannot restore a missing edge. Compare the eye corners, collar seam and small raised ornaments for similar losses.
+
+For an asset with separate head and body shaders, trace base color, roughness and normal connections independently on each side. A shared roughness group may coexist with a bump branch on only one slot. A connected Bump node with zero strength contributes no relief. Where an image supplies both color and height, check whether painted marks become false ridges. Keep any proposed geometry repair separate from a reference review.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -12,6 +12,12 @@ Look along the ground plane when a wet surface vanishes. A generator can output 
 
 Check gravity against a fixed upright edge. If the receiving object's transforms change, recheck direction, size and coverage before tuning speed. Keep the seed fixed and move the animation input by hand. Compare the tip of one streak to a nearby ridge at two frames. If manual motion works but playback stalls, compare the evaluated input values and inspect the exact expression, including letter case. A colored field alone cannot establish that the value advances. Leave untrusted scripts disabled.
 
+## Compare bead spacing across two mask settings
+
+Check whether the weight input holds a number or reads a named group on the receiving mesh. When a group replaces a constant, record the name, inspect its weights and establish a fresh baseline. A higher density on a small painted area can leave most of the object dry.
+
+Choose a patch between two fixed landmarks inside the wet area. Hold the seed, frame, mask and transforms fixed. Count bead centers there as you vary density. Restore density, then compare bead width against a surface feature as you vary scale. If overlapping beads make the count ambiguous, inspect centers in the geometry view. Check the dry side of the mask again after enlarging the beads. A center inside the boundary can still produce a silhouette that extends outside it.
+
 ## Direct a few readable rivulets
 
 Test the animation input with two explicit keys. Confirm the keyed value at both ends and watch one drop through the middle in a viewport preview. With eased interpolation a short test near the endpoint can hide most of the motion. Establish travel first, then judge speed over the actual cut.

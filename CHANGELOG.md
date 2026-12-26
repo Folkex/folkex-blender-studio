@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Compare viewport noise, local light blocking and world intensity at both detail and thumbnail scales.
+
 - Add checks for copied shot headings, action timing and the choice of a longer hold in a montage.
 
 - Add a controlled montage comparison for timing, action and lighting feedback.

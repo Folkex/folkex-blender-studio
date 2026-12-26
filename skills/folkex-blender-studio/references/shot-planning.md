@@ -1471,6 +1471,14 @@ Ask which image needs time for the audience to discover something. A face emergi
 
 Split focus, framing and performance into separate trials. If action starts too late, first check an earlier source range at the existing crop. Removing a rack focus changes where detail is sharp. Stopping a zoom changes the scale progression. Test these independently and keep the surrounding action visible when evaluating each.
 
+## Brighten the subject while keeping a distracting edge quiet
+
+Compare the same frame, crop, display transform and background in the scene viewer and the edit. Let the preview settle. Noise can soften a glass edge enough to suggest condensation that disappears in the finished frame. A similar impression in two viewers is a reason to inspect the scene, with no assurance yet of an exact color match.
+
+Check the off-camera set for light blockers. In a diagnostic copy, compare a baseline, a blocker visibility test and a separate world-strength test with the blocker restored. Keep the environment orientation fixed. Shrink all three images equally. If removing the blocker makes a colored table edge the first thing you see, keep that shadow and test a restrained lift elsewhere.
+
+Return to full size. Check the rim, the liquid line, the table highlights and the defocused background. Close only the brightness issue if the ungraded image now reads. Keep glass haze and plume behavior separate until each survives a clean preview.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

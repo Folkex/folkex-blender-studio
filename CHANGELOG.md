@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added separate flow and collision checks, a wick visibility test and a background comparison for dark smoke.
+
 - Added a moving flame diagnostic for stale cache data, flow sampling, trail persistence and the visible emission threshold.
 
 - Added separate checks for head and shoulder motion, the moving flame source, volume bounds and cache handoff.

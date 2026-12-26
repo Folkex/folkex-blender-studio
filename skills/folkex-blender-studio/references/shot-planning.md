@@ -732,6 +732,14 @@ For an intermittent trail, compare the distance traveled between frames with the
 
 When a trail seems to fall, compare its world height with the rising hand. Hold the emitter, cache range and shader fixed while testing buoyancy, then test smoke persistence separately. Check for clipping at the domain faces. Dissolve alone does not guarantee clearance. Inspect the shader as well. A ramp on the Flame output controls which parts emit visibly, while a separate Density path can obscure the tip. Compare both paths on the same cached frame before changing the simulation.
 
+## Check the wick and the collision surface
+
+A dark wick, a flow source and the bowl wall can occupy the same few pixels. Identify all three in solid view. Trace the camera visibility of the source separately from the physical inflow. Check which object owns each sampling field. Flow substeps concern the moving source. Effector substeps concern the moving wall. Inspect the underside at the fastest point to distinguish a reflection on polished metal from a luminous trail passing through the bowl. A saturated patch in one camera view is inconclusive.
+
+Before another expensive bake, compare the same cached frame with the volume color, density and flame ramp identified. If the wick vanishes inside a bright core, check the head of the wick against the emission threshold and the projected size of the source. Record the grid divisions and motion blur state for the successful preview as well as for any failed attempt. Verify the actual output settings after a cut.
+
+Check the dark smoke against both the intended environment and the plain preview. Hold the camera, exposure and simulation frame fixed while changing environment rotation. Watch the metal highlight, the near hand and the edge of the smoke together. If the subject still seems suspended, check whether the background supplies an identifiable surface, distance and scale before spending more time adjusting the flame.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

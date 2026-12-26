@@ -1861,6 +1861,14 @@ For an approved asset record the input reference and rights, service and node, m
 
 Inspect decorative relief in profile and under changing light using approved views. Verify that a boundary which will need separate shading, recoloring or movement has usable geometry and material assignments. A plausible photograph of an ornate object cannot establish those properties. A close shot of a moving face or independently colored coat markings needs its own deformation and material review. Flag missing originals before any recreation.
 
+## Recheck the opening when the sequence changes
+
+Write down what the first shot must still establish. If a later cut removed the payoff for a particular hour, color or repeated motif, name the remaining reason for keeping it. Preserve any time cue that still matters to the action or sound. Consider a change when the cue only survives in an old storyboard.
+
+For a lighting decision, compare the same pose, crop and viewing transform. Use neutral labels and keep one baseline. First ask what the viewer noticed or felt like doing. Then ask which light made that reaction easiest to read. A leading share in a small preference poll may be well below half. Record the runner-up and sample size when known. Keep individual reactions separate from the vote.
+
+Take the leading candidates back to the actual cut. On the first frame check the silhouette and brightest reflection, then play through the entrance with its grade and sound. For a companion greeting, look for whether the viewer notices the eyes turn toward them before the environment draws attention. If the character moves differently in the candidates, resolve that difference before attributing the response to lighting.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a lighting review that separates preference, audience response and remaining continuity requirements.
+
 - Added cut-level color checks and a source record for distinguishing visible ornament from editable surface boundaries.
 
 - Added a targeted shot replacement workflow that separates reusable decisions from new work and checks focus, light and prop continuity.

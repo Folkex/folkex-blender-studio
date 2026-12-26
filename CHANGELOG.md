@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a targeted review after sound and finishing, with prompts for non-specialists and a method for reconciling feedback.
+
 - Added checks for an environmental trigger, particle scale and the effect of small details on the subject.
 
 - Added a layer audit for black-backed particles, atmospheric depth and lens reflections.

@@ -1829,6 +1829,14 @@ Play the interaction at delivery size. If a passing insect is meant to explain a
 
 For a spatial effect, record the exact preset and version, domain shape and dimensions, bounding scale switch, size limits, count, seed and loop range. Check the camera view and orbit the domain to find intersections. Compare the projected size and number of visible particles before copying settings to a different animal. Preserve a clean view for checking the underlying pose and lighting.
 
+## Ask for a reading of a specific shot
+
+After the grade, effects and mix are together, watch a saved export once before consulting the old issue list. Note the first moment a voice, light change or particle pulls attention away from the action. If the schedule allows, leave a gap before this pass. Choose a shot where the answer could change the edit.
+
+In an authorized review, let someone unfamiliar with the tools describe the event first. Then ask one question about the doubt. For lighting, ask where the eye went first. For scale, ask how large the subject seems beside a familiar object. For a character, ask what triggered the gesture and when they noticed it. Record the moment and the viewer's interpretation separately from any suggested fix.
+
+Group repeated observations about the same moment. If two people propose opposite brightness changes, check whether both lost the face against the background. Compare a single change in context with the saved cut. Keep the choice that supports the intended reading and record why. Unresolved preferences can remain open without forcing another draft.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

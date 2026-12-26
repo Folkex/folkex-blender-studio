@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic for duplicate emitters and a way to distinguish particle age limits from collision boundaries.
+
 - Added checks for exposed emitter surfaces, sharp highlights and false relief on a printed wrapper.
 
 - Added a way to diagnose particle trails and catch collection members that retain an earlier material.

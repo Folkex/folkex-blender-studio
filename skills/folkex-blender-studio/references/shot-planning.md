@@ -812,6 +812,14 @@ Keep the reference visible at subject scale. Review the source attachment, the b
 
 On a printed reflective surface, magnify the smallest recognizable marking before using a color image for bump. A height input can emboss the borders of every printed symbol and make a distorted logo more prominent. Compare the surface detail with real folds and check where highlights move across the printing. Record the material source and camera focus independently. Soft focus cannot establish texture fidelity.
 
+## Test a bright core separately from falling particles
+
+If a second system is meant to create a narrow core inside a broad shower, inspect both particle settings data blocks and their user counts. A duplicated emitter can still share settings. Check the instance object, its material and visibility, and the cache belonging to each system. An almost black frame can mean that the line instances lack emission. A featureless white wedge may come from many large overlapping instances. Inspect their silhouettes in solid view before changing exposure.
+
+Decide whether the art direction specifies age or position. For a brief core, measure the desired visible time and multiply by frame rate to obtain a starting lifetime in frames. Faster particles will travel farther. Check the apex and the return path on the fastest and slowest trajectories. Keep the surrounding shower independent if it should fall all the way to the ground.
+
+For termination at a surface, verify collision physics on the surface, membership in the emitter's collision collection, coverage of the trajectories and the particle system's Die on Hit setting. Look for particles crossing the boundary on adjacent frames with a fresh cache on an approved copy. Choosing a collection and ticking Die on Hit cannot establish that a passive plane was configured as a collider. A short lifetime can satisfy a visual brief while leaving the collision diagnosis open.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

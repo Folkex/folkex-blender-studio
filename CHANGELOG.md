@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added rain checks for emitter depth, arrival time, motion blur, shared wetness and contact evidence.
+
 - Added a loose jewelry review covering wrist attachment, independent motion, changing fit, stacked contacts and the limits of retiming an insert.
 
 - Added checks for metal under changing world light, double shells, cloth grain, opacity and foreground emphasis.

@@ -657,6 +657,17 @@ A paw turns, the metal band moves and a highlight crosses the rim. Track three d
 
 For a companion that can turn freely on screen, review the entire settle, reverse view and return to idle. Approval of a short film insert establishes only that edit. If a solver trial appears solely in a montage, leave the failure cause open. Keep any proposed change of animation method separate from the reference.
 
+## Can the camera distinguish rain from a wet surface?
+
+Read three effects independently in the available shot. Follow drops across the air, look for a response where they hit and compare the surface highlights before and after rain. A glossy coat alone cannot establish that a drop reached it.
+
+1. Mark the near and far limits of the emitter against the camera. Extending it toward the lens can introduce soft out-of-focus lights while thinning the shower over the subject. Compare particle count per unit area over the same emission interval. Verify the plane itself stays out of the sky while drops remain visible.
+2. Record emission start and end, lifetime, height, initial velocity and gravity weight. Reducing acceleration can delay the first visible drops past a short insert. Check the first used frame and the steady shower separately. For contacts, verify collision on the receiving surface. Removing a particle on impact provides no splash by itself.
+3. Compare a shaded frame with the recorded render. Distinguish an elongated source shape from the additional streak during the shutter interval. If marks become spikes, compare shutter length at the same frame before changing the drop geometry or speed. Check that foreground streaks leave the character's eyes readable.
+4. Trace the wetness mask to roughness and record its image color space. A near-black region can sharpen a reflection enough to change the perceived material. Compare the silhouette and recessed areas. When the head and body use different materials, check the group data and both outputs after a shared ramp change. Preserve separate base colors and inspect the seam under the same light.
+
+Keep a manual rain study and any generator comparison in separate records. Require the original scene, compatible tool version, matching lens, exposure and time range before attributing a difference to the generator.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

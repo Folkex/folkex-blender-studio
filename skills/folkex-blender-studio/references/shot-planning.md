@@ -314,6 +314,16 @@ Find the same location in the camera, solid mesh and texture atlas. A continuous
 
 Keep an untouched UV map. On a copy, isolate the smallest patch that includes the mark. Check where its coordinates land before moving anything. If remapping is appropriate, match the stripe direction, color and scale at the boundary. Recheck the patch under the intended lighting and along the move. A local color fix does not close a hole. Save the earlier composition before trying an extra prop to cover the area.
 
+## Test three reasons a glass edge disappears
+
+Record the initial framing, exposure, world, focus and material users. Revisit this check once the background is dressed. A bright coat behind glass or a new patch of sky can change which edge disappears.
+
+1. **Transmission.** Trace the group color to the shaders it controls. On an isolated material and node group copy, compare a nearly neutral input with a deliberately obvious tint. Inspect the empty rim, the liquid and the thick base separately. If the drink changes color before the base reads, inspect the shared paths and glass thickness before increasing saturation.
+2. **Reflected light.** For an original lighting study, rotate a matte black flag beside the set. Compare the front edge of the support and the reflected strip in the glass with the flag in and out. Check for direct occlusion across the camera move. A darkened frame alone does not establish improved separation.
+3. **Haze.** Hold the flag still. Compare the clear image with a bounded volume, controlling density first and anisotropy separately. Inspect the rear silhouette, the liquid line and any steam against the sky. Record scene scale and distance through the volume. Density is meaningful in relation to that distance. Check the light direction again after changing anisotropy.
+
+Compare plausible skies against a specific time cue. A pale mist and a blue predawn sky can both suggest morning while implying different hours. Keep the variant that preserves the intended hour and the local color of the subject. Save the alternative with its sky name, rotation, strength and tint.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

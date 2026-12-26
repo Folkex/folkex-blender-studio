@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added separate tests for glass tint, light blockers and local haze, with a time of day check after dressing the set.
+
 - Added checks for animated crowd placement, cloth contrast and selective repairs to dark scan marks.
 
 - Added UV checks for tapered props and a way to compare out-of-focus set pieces before adding more detail.

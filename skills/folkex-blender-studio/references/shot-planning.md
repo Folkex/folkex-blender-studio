@@ -433,6 +433,15 @@ On an authorized working copy, inspect mesh connectivity before separating a pie
 
 Keep the light fixed while checking pigment. For translucent pieces compare a thin tip and a thick center. Trace the scattering Radius input separately from Base Color. Compare Scale against actual thickness, then adjust Weight while watching for lost texture and glowing tips. Review the chosen material again under the intended environment and focal blur. Preserve the original map and record the exact lighting variant.
 
+## Check focus before changing the material
+
+When a small object looks dull, compare the nearest contour, a patch of fine surface detail and the attachment point at the same magnification. If the detail comes back with a focus adjustment, hold the new focus while investigating the highlights. Record whether a target or a distance drives the camera. A bright reflection alone cannot establish focus.
+
+- Follow the cable backward from Roughness through the ramp to the actual source socket. A file with a specular name may feed a scalar from Alpha while the visible color channels carry unrelated information. Inspect a grayscale preview for variation before moving stops. Record the packing, color space and material user count. If Alpha is constant, changing the ramp cannot recover spatial detail.
+- Check highlight width under the same light and angle. Keep the response of the thin stem and the body separate. Treat extreme values in imported shaders as observations to investigate. Do not carry them into a physical preset on appearance alone.
+- Trace the suspension from the fixed pin, through the loop and weight to the terminal knot. Check at full size and in the actual crop. A tiny visible end may explain the support better than another decorative layer.
+- Inspect background contrast through the intended blur. A grille can remain a strong crossing shape and a bright bracket can appear to sprout from the subject. Check where each line terminates before accepting the set. Keep the source and any approved comparison separate.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

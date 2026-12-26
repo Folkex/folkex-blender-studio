@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for parallax, roadside gaps and finite set coverage when motion extends beyond keyed frames.
+
 - Added tests for occlusion behind an opening and for unwanted correlations among metallic, roughness and bump inputs.
 
 - Added checks for layered openings, front registration and curved inserts before fitting moving displays.

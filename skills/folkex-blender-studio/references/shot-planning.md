@@ -533,6 +533,14 @@ When a single photograph drives several inputs, preview each mask separately. Id
 
 Trace height into **Bump → Height** and its normal output into the shader normal. Compare zero strength with the intended value at the final object scale. If the printed mark seems engraved, exclude it from the height signal. If all relief vanishes, check strength and distance as well as the connection. Inspect the result with the normal shader output restored, then check the details in the intended depth of field.
 
+## Read motion through gaps in a moving shot
+
+When the camera rides with a vehicle, identify one attached edge, one nearby opening between roadside objects and one distant feature. At three or more times, compare where the near and far features pass the attached edge. The near gap should usually cross faster during lateral translation. Camera rotation, a very distant skyline and a ground projection can change that reading. Scrub without shake first, then restore the intended camera motion.
+
+Check an alternate curb or fence through the shot camera. Even spacing can appear stationary at certain frame rates. A recognizable gap can reveal travel. If that gap pops, inspect the end of the repeated geometry and the ground projection before adding motion blur. When a color dominates, trace the active object's Base Color and Roughness links separately. A ramp controlling reflections will not repaint a stripe.
+
+For constant travel, inspect the keyed interval and the outer portions of the position curve separately. Linear interpolation governs segments between keys. Linear extrapolation follows the end slope beyond the keys. Check the correct action and channel, then scrub just inside and outside each boundary. A flat end tangent can still give a hold. Confirm the road, contact shadows and reflected scenery cover the new positions through the final frame.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -324,6 +324,18 @@ Record the initial framing, exposure, world, focus and material users. Revisit t
 
 Compare plausible skies against a specific time cue. A pale mist and a blue predawn sky can both suggest morning while implying different hours. Keep the variant that preserves the intended hour and the local color of the subject. Save the alternative with its sky name, rotation, strength and tint.
 
+## Find why a short effect works only on pause
+
+Consider a pet sniffing a warm bowl. The steam looks plausible in a still, but the viewer misses it between the pet noticing the bowl and drawing back. Keep the edit duration, framing, viewing transform and neighboring shots fixed while separating three questions.
+
+1. **Where does it start?** Inspect a side or overhead view at the first and last visible frames. A card beyond the far rim can line up with the food from one angle. In the camera, check where the plume crosses the lip and whether the approaching nose should occlude it. Follow any change in bowl scale through to the effect.
+2. **When does it read?** Watch the available source alone at playback speed. Mark the first readable rise, the clearest curl and the point of dispersal. A long startup or sudden puff can consume most of a brief insert. Record which part is visible in the cut. A library preview alone cannot establish the source used in the edit.
+3. **What else moves then?** In a copy of the cut, slip the selected take a few frames within its available handles. A slip changes the source range and keeps both cuts in place. Keep the adjacent sound cue fixed. Does the ear turn now coincide with the only visible curl? Check that the pet can still appear to notice the steam before responding. Recheck both joins at normal speed.
+
+If the effect reads alone but disappears over the dish, inspect the material behind it. For a model inferred from one photo, compare the original view with the opposite rim and the underside. A front projection can stretch into stripes on the side, and the generated texture may have different seams. Compare the same view and focus with each documented material state. Keep the source and permissions for the model and each texture separate. A convincing angle gives no assurance about the unseen surfaces.
+
+Record the selected source range, the cue that now reads and any unresolved lighting or color work. Keep the working view consistent across versions. Schedule the final grade after the timing and visibility decisions, with the editable scene and earlier cut still available.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

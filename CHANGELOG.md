@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added UV checks for narrow striped props and a way to distinguish scan brightness, surface relief and reflected highlights.
+
 - Added a timeline and cache diagnostic for rigid bodies, with camera checks after per-object rescaling and manual gap filling.
 
 - Added a montage comparison by pose and a separate geometry and rights review for the main item and repeated support meshes.

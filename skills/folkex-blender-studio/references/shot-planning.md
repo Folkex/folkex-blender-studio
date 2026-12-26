@@ -1365,6 +1365,12 @@ If copies scatter immediately, inspect the initial hulls for intersections. Reco
 
 When too few objects fit the camera, compare changing each object's size about its own origin with tightening the entire cluster. The first preserves center positions and changes clearances. On an approved working copy, return to the initial state, release the old bake, verify pivots and scales, rebuild the cache and compare from the same camera. Keep manually positioned filler pieces separate from simulated bodies. Check for floating or intersecting fillers in profile and review the color of the support only after the contacts hold.
 
+## Keep narrow stripes readable and separate brightness from wetness
+
+For a hollow tube, examine the rim and wall in profile. Trace the UV island for the outer wall to a single stripe family in the image. Allow a margin at both sides of the band and inspect the seam from the reverse angle. If the tube changes color along its length, compare the UV footprint with adjacent rows before changing the shader. Repeat at the smallest on-screen width because filtering can draw neighboring colors into an otherwise well placed island.
+
+For a scan with color reused as height and roughness, follow each wire from the image. Check whether a dark painted area becomes both a dent and a mirror in the same place. Inspect the mask alone and identify where moisture would plausibly collect. Test the ramp polarity, then raise the darkest roughness value gradually if a sharp glint persists. Adjust the color branch independently. Keep lighting fixed while comparing these edits, then check the approved environment through the full camera arc. Record the final frame and the neighboring cut alongside any close inspection.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

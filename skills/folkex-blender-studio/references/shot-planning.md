@@ -796,6 +796,14 @@ Inspect how the wheel stores orientation. Constraining a transform to local Z do
 
 For a driver, measure two frames and compute the difference in radians per frame before matching the machine. A driver expression of `frame/5` gives 0.2 radians per frame. Frames 1 and 49 should read about 11.46 and 561.50 degrees on an unwrapped display. This verifies a rate. The number of strokes per turn and the starting phase still need independent reference. Check the return arm and the thread path in the final crop. Moving an unrigged linkage behind the housing can hide an inconsistency without solving the mechanism.
 
+## Distinguish short streaks from soft highlights
+
+Look at a fast particle near the edge, a slower one near the peak and a fixed detail on the subject. If only the fast point should stretch, compare two shutters at the same frame with focus, simulation and camera unchanged. At approximately constant speed, multiply image displacement per frame by the shutter interval in frames to estimate the travel during exposure. Wide or defocused particles can produce marks wider than that travel. A still viewport full of round highlights is poor evidence of final trail length.
+
+For a collection of instanced shapes, inspect the actual emitter separately from the visible subject, the floor and the source meshes. Check the collection, random selection, whole collection option, object scale, orientation and simulation range. A populated collection with no assigned instance collection in the render settings can give an empty result. Verify coverage at the last delivered frame even if the emission interval continues longer.
+
+Check each source mesh and its material slot after assigning an asset. Replacing one slot can leave several other instances on the old material even when their original material had multiple users. Distinguish a separate material using a shared node group from a separate copy of that group. A falloff driven by the surface normal can show facets on a coarse sphere. Compare the center and rim on several orientations before assuming the effect will be radial.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to diagnose particle trails and catch collection members that retain an earlier material.
+
 - Added a test for wheel rotation beyond the keys, angle units and sliding fabric in a close shot.
 
 - Documented how to inspect generated pins, stale point counts and the moving end of a thin strand.

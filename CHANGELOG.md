@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added exterior clearance checks after editing a mound and continuity checks for furniture, highlights and small props.
+
 - Added a check for unintended channel radii and separate opacity, transmission and subsurface trials.
 
 - Added a diagnostic for disappearing scatter, exposed support textures and bump adjustments under shallow focus.

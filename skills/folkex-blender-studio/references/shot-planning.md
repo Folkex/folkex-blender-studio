@@ -1281,6 +1281,16 @@ Lock the lighting and framing, then compare a single source, a dense patch and a
 
 For a controlled test on an original asset, keep alpha at full coverage and transmission at zero while varying the subsurface settings. Judge a backlit edge and a thicker center at the same exposure. Test transmission separately if light should pass through the object. Reducing alpha can reveal the colored surface below and disguise a mismatch in the grains. Before adjusting saturation again, compare that area against a full-coverage view.
 
+## Check the outer wall after shaping a mound
+
+Lower the edge of the support before raising the middle. Inspect the near wall, the far rim and the steepest slope in a low view with selection outlines hidden. An outline visible through a wall is a reason to inspect the shaded surface. Look for actual ends breaking through the exterior and for the contact shadow disappearing at the rim. A narrower inside cross section lower in the bowl can expose pieces after a downward adjustment. Recheck with the largest source and the intended rotations.
+
+## Follow supporting props through a short turn
+
+Compare frames where the table edge comes closest to the vessel, where a tall prop passes behind a topping and where a reflection crosses the silhouette. A chair may establish scale from outside the camera yet contribute only a few blurred bars in the cut. Observe those bars in motion. Rotate the lighting independently of tint to move a distracting reflection before changing the apparent color of every object.
+
+For a brief insert, choose one large readable silhouette and check whether small objects reinforce its scale. Watch the cut between neighboring shots, then inspect the transition frame for merged shapes. Record visible objects separately from ideas in the narration. A quick cut from a reference page to a furnished scene leaves file identity and import settings open.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

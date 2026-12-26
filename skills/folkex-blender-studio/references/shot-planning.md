@@ -724,6 +724,14 @@ Track the base of the flame against the inside of the vessel. Then track the top
 
 Compare the longest domain dimension with the source diameter at the recorded resolution. If the source spans only a few cells, record this before interpreting a thick, blocky flame as excess fuel. Adaptive domain and adaptive time steps answer different questions. Inspect the cache start, end, offset, type and folder against the delivery range. A path starting with `//` may point to simulation data beside the scene. Preserve the actual directories and test a reopened copy before accepting a handoff. A completed bake still needs a camera check with the volume shader active.
 
+## Diagnose a plume that travels like a rigid part
+
+Compare a fixed world landmark, the bowl center and the tip of the flame over the same few frames around a reversal. A plume that translates as a rigid column warrants a check of the domain parent. On an authorized copy, compare a fixed domain covering the entire motion with the original moving domain. Keep the emitter attached to the vessel. Match the cell size and leave clearance for the trail. Preserve the old cache and use a fresh path for the new bake. If old fire hangs in empty space immediately after a hierarchy change, check the cache and frame range before moving the emitter to meet it.
+
+For an intermittent trail, compare the distance traveled between frames with the source diameter. Flow sampling substeps add intermediate source samples. Domain noise changes small detail. Test timing at normal speed before adding breakup. For an oversized glowing ball, record both the source mesh diameter and **Surface Emission**, which is expressed in grid units. Shrink one at a time and verify continuous emission at the fastest point. A very small source can disappear on a coarse grid.
+
+When a trail seems to fall, compare its world height with the rising hand. Hold the emitter, cache range and shader fixed while testing buoyancy, then test smoke persistence separately. Check for clipping at the domain faces. Dissolve alone does not guarantee clearance. Inspect the shader as well. A ramp on the Flame output controls which parts emit visibly, while a separate Density path can obscure the tip. Compare both paths on the same cached frame before changing the simulation.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

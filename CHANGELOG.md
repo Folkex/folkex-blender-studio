@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a timing check for early particle attraction, per-system influence and motion beyond the last field key.
+
 - Added checks for a rounded surface that still lands like a box, including source choice, editable edges and a controlled incline test.
 
 - Added a signed overlap check for aligned boxes and a separate investigation for a persistent gap after impact.

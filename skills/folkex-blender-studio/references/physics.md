@@ -557,6 +557,12 @@ For a controlled comparison, use the same shallow incline, release orientation, 
 
 If a fixed contact mesh is needed, preserve the editable original and test a duplicate separately. Apply only the intended geometry change on that copy. Verify the new edges in Edit Mode, then recheck the collision source and replay. Converting a whole evaluated object to a mesh can discard editable relationships. A conversion performed after the stack was already empty cannot demonstrate what happens to a live stack.
 
+### A particle stream bends before the intended cue
+
+- Scrub the signed Strength on the field first. A small negative point force already attracts particles. To hold a baseline, key it at the start and again where the transition begins, then key the target later. Use zero for an initially absent pull. Inspect the curve and sample between keys for overshoot. In the recorded keymap, hovering over Strength and pressing I keys that property. Check the diamond and value at each key.
+- Choose who should respond. Animate the field to change its contribution to every eligible system, the field object's location to move its center, or a supported system's Force weight to change its response to that category. Check the other effectors that share the category and any linked particle settings first.
+- Extend the playback range beyond the last key while keeping the emission End and Lifetime fixed. Replay from the simulation start with an up-to-date cache. Follow particles already in flight separately from new births. A tight knot can lag the strength change as particles carry their previous velocity.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

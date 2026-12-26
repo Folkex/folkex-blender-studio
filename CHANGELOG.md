@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added separate tests for a projected setting, the contact surface and texture edges on a rounded foreground prop.
+
 - Added camera checks for pedestrian speed, repeated walkers, passing shadows and lighting decisions at thumbnail size.
 
 - Added a Geo-Scatter diagnostic for oversized instances, repeated crowns and motion cues lost behind dense planting.

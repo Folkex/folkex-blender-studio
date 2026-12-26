@@ -555,6 +555,16 @@ Compare a short list of skies with framing, exposure and subject placement held 
 
 Record the environment file, rotation, sky and sun strengths, ground projection settings and any edits inside the World group. A vertical Location offset in a Mapping node changes the sampled directions. Check the horizon and where highlights land before accepting it. Keep rejected trials distinct from the last visible settings. Record pending props or animation separately so a lighting choice can stand even while the shot is unfinished.
 
+## Check three edges in a ground-level close-up
+
+A pet has dropped a worn toy beside a low wall. The foreground can appear convincing while the far side of the yard feels enormous. Keep the lens, camera height, distance to the toy and focus fixed. Compare the extent of visible ground between the toy and the first wall, hedge or doorway. A familiar nearby boundary can establish the size of the yard even when out of focus.
+
+- **Edge of the floor.** Locate where the local mesh meets the projected ground. Check the grain size, shadow length, direction of reflections and level of the horizon from the first and last camera positions. Inspect the footprint of a cast shadow as well as the point of contact. If the shadow reaches the mesh boundary, the join can show in motion.
+- **Edge of the view.** Inspect a little beyond the planned crop for a pan, camera shake or changed aspect ratio. A small turn can reveal a different building or move a bright opening behind the pet. Record the environment orientation and the usable range of the view.
+- **Edge of the texture.** Trace the outermost UV vertices on a rounded prop, especially elongated triangles near the poles. If a vertex lands outside the photographed object, inspect the material there. Check the reverse angle and any proposed roll. Decide whether a single view covers the required movement before committing to animation.
+
+Compare the material with its relief branch isolated. Dark paint in a color photograph may become a pit when sent to Bump Height. Inspect under changing light, then check the silhouette for missing geometry. Normal strength cannot produce a projecting edge. Confirm permission to use the image and retain the original material for comparison.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

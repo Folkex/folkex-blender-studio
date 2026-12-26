@@ -1591,6 +1591,14 @@ Frame the hand with the prop and nearby hardware visible. Place the wrist and pa
 
 If the lit result looks uniformly waxy, follow the active surface input back to its source. An unconnected color attribute supplies no variation to that input. Verify the mesh data and the expected shader links before changing the material.
 
+## Diagnose coarse skin and an overbright foreground separately
+
+Compare a grazing view of the wrist with the wide shot. If the silhouette itself has folds, inspect the posed geometry. If a regular pattern crosses several joints or starts to resemble scales, trace the texture coordinates, normal and bump paths. A library search for procedural skin may return image maps. Check the actual nodes and mapping requirements.
+
+Keep the light and pose fixed while comparing the size of the marks to a knuckle. A group control named Scale can alter their spacing while Subsurface Scale and Subsurface Weight control separate properties. Check the labels and connections in the specific group. Record a color adjustment and a scattering test separately.
+
+Finally compare the hand and the main subject at viewing size. A forearm can lead toward the subject through its angle yet take over the image through brightness. Inspect the sunlit patch and the nearby shadow on the same limb before changing the skin tone again.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

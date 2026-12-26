@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a controlled check for oversized skin detail and distracting light on a supporting hand.
+
 - Document checks for asset identity, opposing thumb contact and inactive color inputs on a rigged hand.
 
 - Add an editing check for lens motifs across foreground glints, distant lights and floor falloff.

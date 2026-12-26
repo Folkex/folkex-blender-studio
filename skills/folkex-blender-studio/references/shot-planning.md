@@ -240,6 +240,16 @@ Before judging the result, write what a new viewer should understand without hea
 
 Before another pass, state the visible improvement expected and how to recognize it. If successive versions leave the same failure, revisit the cause and preserve earlier work. Flag any change of scope or required asset for approval. A personal satisfaction estimate cannot certify a deliverable.
 
+## Index references by the question they answer
+
+Give a reference one primary reason for saving it. A forest scene can answer a question about the value behind an ear, camera height, or the spacing of trunks. Store a source locator, frame or region, viewing scale and the useful relationship. Keep interpretation separate. A subject can be outlined by a lighter background, by a bright edge on the subject, or by both. Calling all three cases rim lighting can send a search in the wrong direction.
+
+For a pale tuft against a dark doorway, inspect the interior of the tuft, its tips and the adjacent wall. Follow the edge during a head turn. Does the bright strip move with the outline, stay on the same strands or remain fixed on the wall? Record the observation before suggesting a cause. A moving highlight and a fixed marking can produce similar still images. Use a second angle or the supplied material and light data to distinguish them. Leave the cause open if evidence runs out.
+
+Turn the unresolved part into a narrow technical question. Identify the relevant Blender build, renderer, active editor, known inputs, expected appearance and observed difference. Verify proposed controls against the actual interface or matching documentation. A search result can suggest a test. Only record a result when the evidence supports it.
+
+Distinguish an intentionally excluded project from a damaged download. Check the archive inventory and any statement of scope. A reduced file may establish a camera transform while leaving reflections, occlusion or simulation inputs unresolved. Note which source is available, which dependency is absent and which comparison that blocks. A creator link is a lead. Keep permission to inspect, render and redistribute separate.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

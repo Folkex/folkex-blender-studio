@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added cross-rig checks for finger distortion and a way to judge a small gesture through cloth occlusion and changing light.
+
 - Added a wrist transfer check that separates acting intent, parent motion, handedness and deformation.
 
 - Added a controlled surface comparison for worn toys, including inferred normals, height, seam visibility and a removable coat.

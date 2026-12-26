@@ -615,6 +615,15 @@ A pet nudges a loose cuff and lets the paw drop. Identify the first contact, the
 - Verify the source action and target rig, then map the wrist and each intended digit by function. Equal bone counts and matching names cannot validate a pose. Check a relaxed open pose and one joint bend at a time. If the skeleton already collapses, inspect rest alignment and mapping. If only the mesh folds, check the bind, deform groups and weights.
 - Review contact with the actual cuff and garment in the shot. A proxy can answer whether the timing reads. Keep the detailed model until its transfer has been evaluated against the same beats. Use the approved rigging tool and record unresolved dependencies.
 
+## Diagnose a gesture that only works in one frame
+
+Check the same source instant on the original capture rig and each authorized target. Mark a relaxed hand, the most closed pose and the first frame clear of the clothing. Display the skin with overlays off, then the joint chains in wireframe. A bone tip drawn past a fingertip can coexist with intact skin. A folded thumb visible in the shaded surface is a deformation issue.
+
+- If the curl repeats, inspect the shared action and side mapping before looking for another mesh. Isolate one joint on a copy. A bend already present on the source, a bend introduced by a rest-axis mismatch and a crease caused by weights call for different corrections. Repeated failure alone does not identify the cause.
+- Preserve the full action. Record the exact playback range and frame rate for a candidate cut. Check the first readable shape, maximum overlap, first clear frame and recovery in order. Include the silhouette against the garment. A longer visible pause or a slight change in viewpoint may let a small movement read. Review the result at speed. Changing the scene range alone leaves keys outside it.
+- Inspect the socket before tuning a skin map. For a linear black-to-white ramp with black at zero and white at position p, a normalized input x gives min(x/p, 1) for positive p. Moving white from 1 to 0.55 takes an input of 0.33 to 0.60. Connected directly to Roughness, this raises roughness. Compare with the untouched graph under the same light. Change subsurface separately.
+- Keep the world image and rotation with a provisional lighting reference. Reassess the hand with the actual approved metal or glass accessory in place. Track the highlight through the motion and check that its passing flash leaves the contact readable.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

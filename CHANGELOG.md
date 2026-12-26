@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera check for repeated objects, cut surfaces and fine scatter seen together in a divided container.
+
 - Added a targeted review after sound and finishing, with prompts for non-specialists and a method for reconciling feedback.
 
 - Added checks for an environmental trigger, particle scale and the effect of small details on the subject.

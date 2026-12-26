@@ -1837,6 +1837,12 @@ In an authorized review, let someone unfamiliar with the tools describe the even
 
 Group repeated observations about the same moment. If two people propose opposite brightness changes, check whether both lost the face against the background. Compare a single change in context with the saved cut. Keep the choice that supports the intended reading and record why. Unresolved preferences can remain open without forcing another draft.
 
+## Keep the contents of a divided container distinct
+
+Look at one still from the closest view and another where the camera sees the whole container. Cover the dressing outside it on a review copy. Can someone still tell which compartment contains the subject? Check whether a blurred green foreground object competes with a much smaller sharp one of the same color. Compare the two ends of the move before committing to that overlap.
+
+For an approved scatter, inspect the source pieces beside the filled compartment. A single object repeated as fine grains and a collection of larger whole and cut pieces call for different checks. Look for a flat sheet showing through gaps in the small fill. For the collection, isolate one instance and verify that it draws a single intended piece. Check that the exposed cross section has its own readable interior and that the opening faces the lens somewhere in the pile. Check for protrusions through the divider in a side view. A convincing top view can hide all three faults.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -1623,6 +1623,14 @@ A fixed foreground landmark can make two clips look synchronized even when the b
 
 Then play both versions at their intended edit points. Note whether a bright patch competes with the focal subject during the cut and whether an edge figure enters at the right time. If the timings differ, keep the editorial preference separate from any conclusion about the shader. When the event cannot be aligned, report the combined result and leave the individual cause open.
 
+## Check which scan materials cross a wet patch
+
+Mark the distracting reflection in camera view. Select the region on a working copy and orbit to the opposite side and underneath. A selection through a dense scan can also pick up the plinth. Save the verified region in a named vertex group for recall and check the boundary faces when reselecting.
+
+Inspect the original face assignments one slot at a time. A scan can place an ear tip in the body material or divide the jaw across two textures. Intersect the desired area with each original assignment. Preserve each source material and UV mapping separately wherever the region crosses a boundary. Confirm the copies reproduce the baseline before adjusting them.
+
+Trace the branch entering Roughness and keep normal detail fixed. Compare the highlight at the brightest angle and in the wide view. Preserve a small continuous reflection where the surface should still look wet. Check the edge of the assignment for an abrupt change in sheen.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

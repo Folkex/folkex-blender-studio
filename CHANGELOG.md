@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add an audit of hidden selections and original scan slots before adjusting a local highlight.
+
 - Add an editorial check for a comparison shifted in time while the main subject stays near the same screen point.
 
 - Add a socket-level diagnostic for missing strands when the selected material still reports an empty surface.

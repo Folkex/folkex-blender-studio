@@ -1415,6 +1415,14 @@ If a tinted transmissive surface appears white, compare the same camera with and
 
 Check the shell independently. A ramp connected to Alpha can reveal the bowl through large parts of the food. Judge the silhouette against both light and dark surroundings before interpreting that loss of coverage as translucency. If only one colored band survives isolation, examine the base color image and clone from nearby intact regions. Confirm the active paint target and preserve its variation around the opening.
 
+## Review a draft after time away
+
+Save the cut and its shot versions. If the schedule allows, leave the film alone long enough to stop anticipating each edit. Prepare a place to write, close the production views and watch the cut straight through. Write down where your attention wandered, what you expected to see and what you actually saw. A fixed break length or completion percentage cannot tell you whether the story reads.
+
+On replay, locate each first impression. A jarring size change might come from the camera angle, the object scale or the adjacent shot. Watch the transition at speed and then inspect the two sides independently. Keep the first reaction alongside the suspected cause. Repeat while the review uncovers distinct issues.
+
+For each accepted issue, record what the next viewer should be able to follow. Decide whether a trim, a local shot change or a new staging best preserves that intent. Compare the revised cut with its saved predecessor and include both neighboring shots. Keep unresolved items visible if time or dependencies rule out a revision.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

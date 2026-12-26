@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Capture first reactions to a draft, test concerns in context and track revisions against the original cut.
+
 - Separate shell opacity, liquid reflections and local paint errors in food close-ups.
 
 - Add checks for counter height, partial gestures and light sources in moving close-ups.

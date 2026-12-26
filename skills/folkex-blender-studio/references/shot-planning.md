@@ -1297,6 +1297,14 @@ A stack that reads clearly in a wide table shot may resolve into flat discs when
 
 On an editable copy, check whether the pieces are separate objects or connected components of one mesh. Preview a linked selection in wireframe and confirm the rim, utensils and adjacent slices stay outside it. If the whole serving is selected, establish component boundaries before editing. Compare the reflection exposed beneath any removed piece. Judge whether the missing cue is thickness, a lifted edge or a surface mark before adding displacement.
 
+## Resolve broad facets in thin, pliable sheets
+
+For a shallow round sheet, Grid Fill on a suitable even loop can give a regular interior. Extrude just enough to establish the edge and check it from the side. On a working copy, compare the mesh spacing with the narrowest fold. If Drag Cloth lifts a rectangle or a sharp wedge, inspect how many vertices span the stroke. A smoothing modifier after the stroke can soften the shading while leaving very few points available to shape the bend. Compare a denser editable surface before increasing brush strength.
+
+Treat a Dyntopo attribute warning as a decision point. Preserve any needed UVs and colors on a separate copy. Check the lower surface and perimeter for pinches after the stroke. Record the brush size and zoom together, since a radius in screen pixels alone does not establish the affected area.
+
+For a top projection from an authorized photograph of a stack, isolate the upper piece from its neighbors and the fabric beneath it. Check the textured object from the lowest intended angle. A border belonging to the next layer can look like a crack, and a thin side wall can stretch a dark mark down its full thickness.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

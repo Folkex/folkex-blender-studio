@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a check for shared node groups and test the scope of roughness edits against a second region.
+
 - Add a diagnostic for judging fine hair at the edge of a moving shot when preview child counts change.
 
 - Add a controlled way to diagnose a bright moving highlight when roughness and relief both change.

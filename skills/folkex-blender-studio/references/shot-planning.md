@@ -1677,6 +1677,12 @@ View a fixed patch of short hair close enough to resolve several roots. Record t
 
 Return to the delivery crop and compare three states on a working copy when authorized. Keep the limb and guides visible for the first. Hide only the hair for the second. Hide the whole limb for the third and check how much rail, scenery and shadow it had covered. Use the same frames, lens, exposure and lighting. A visible difference between the last two states establishes the contribution of the limb. It says little about the value of individual strands. Check the moving cut for a flashing edge or a distracting band of contrast before deciding how much detail survives.
 
+## Check whether a local material edit reaches the rest of a scan
+
+After isolating a patch, identify two comparison points. Choose one inside the patch and one on the original material where a highlight is easy to see. Check which material each face uses and follow the link into Roughness. A distinct material slot can still contain a reference to a shared node group. A group editor with a familiar ramp can therefore affect more than the selected faces.
+
+Check the material and nested group users separately. If the design calls for local control, use an exposed input on the local group instance or an independent adjustment in its parent material on an approved copy. Verify that the parent itself is local to the patch. Preserve the source mapping and bump branch. Compare both points at a fixed frame, then restore the baseline. A response outside the patch calls for another assignment and sharing check. A dark control point without a visible reflection makes the test inconclusive.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

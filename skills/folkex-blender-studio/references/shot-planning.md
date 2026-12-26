@@ -1075,6 +1075,14 @@ For a collection-driven generator, keep its carrier outside the target collectio
 
 Lock the camera. Test resolution while holding amount fixed, then compare amounts at one resolution. Inspect the gap under the eave and the nearest projecting tile. A convincing repeating ridge from above may look like blunt white teeth through a short lens. Record the pairing that preserves both the timber and the snow silhouette. Track falling particles as a separate effect.
 
+## Separate static snow variation from the path of falling flakes
+
+For noise-driven buildup, find the texture that actually displaces or selects coverage. If the approved working graph uses 4D noise, a float connected to W gives continuous variation at fixed spatial coordinates. Label this input clearly and save it with amount and resolution. Changing resolution may change apparent coverage. Keep W constant for a stationary deposit and inspect two distant frames for crawling.
+
+When falling flakes seem absent, enlarge a few instances for diagnosis, zoom out and view the path from two angles. A cloud leaving the frame sideways suggests a scene influence. Look for wind and turbulence used by other simulations before applying transforms to the emitter. Record the particle system's field weights. In a diagnostic copy isolate each influence on the receiver and replay from the same start. Leave the cloth's field strengths alone.
+
+Check the initial direction, the later trajectory and the cloth at matching times. If the path changes only when two weights are cleared together, that identifies a combined influence. Test one at a time before attributing the whole drift to a single field. Restore the approved size, then repeat after replacing or copying the emitter.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

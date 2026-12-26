@@ -563,6 +563,12 @@ If a fixed contact mesh is needed, preserve the editable original and test a dup
 - Choose who should respond. Animate the field to change its contribution to every eligible system, the field object's location to move its center, or a supported system's Force weight to change its response to that category. Check the other effectors that share the category and any linked particle settings first.
 - Extend the playback range beyond the last key while keeping the emission End and Lifetime fixed. Replay from the simulation start with an up-to-date cache. Follow particles already in flight separately from new births. A tight knot can lag the strength change as particles carry their previous velocity.
 
+### A liquid surface disappears when the cache directory changes
+
+- Before replay or baking, record the domain, resolved path, mode, range and offset. Keep the original scene and the complete corresponding directory together, including any configuration, data and mesh subfolders. Never point another simulation at that directory to test it.
+- Give each new domain and revision an empty destination under durable project storage. Check the parent location as well as the final name. A freshly named directory inside a temporary folder can still disappear. After saving a variant, resolve its path again to catch two files targeting the same location.
+- An empty domain at a previously wet frame can mean the selected directory has no corresponding data. Check both paths without writing to the old one. To test a new Replay result on a copy, return to its cache start and advance in order. A splash that reappears demonstrates playback. To verify a saved bake, check coverage and reopen the matching copy with scripts disabled before allowing a fresh simulation to mask missing data.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

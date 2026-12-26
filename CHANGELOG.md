@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for temporary fluid directories, shared paths between revisions and an empty domain after switching caches.
+
 - Added a timing check for early particle attraction, per-system influence and motion beyond the last field key.
 
 - Added checks for a rounded surface that still lands like a box, including source choice, editable edges and a controlled incline test.

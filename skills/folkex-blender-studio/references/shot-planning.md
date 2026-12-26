@@ -1743,6 +1743,12 @@ Name the target and two areas to protect. For a dull subject, one useful alterna
 
 Use tonal balance for a cast shared by shadows, midtones or highlights. The dark side of a face and dark furniture may fall into the same zone. For a printer-light control with ambiguous direction, hold the other axes neutral and compare a small positive and negative step against the same neutral patch. Record the response, build and strength before copying settings. Recheck both the protected areas and the subject on adjacent frames.
 
+## Check the plate boundary before treating bright edges
+
+Inspect a bright interior edge, a soft highlight and the boundary with any black padding at full size. A colored stripe following the entire image rectangle can come from splitting channels on an already padded frame. Check the unpadded source and the approved compositing order. If the fringe appears only on a padded copy, test the optical pass upstream on a working copy with enough edge coverage for distortion. Confirm framing and the absence of exposed corners before adding bars. Keep the source and any reference grade untouched.
+
+For a missing glow, view each effect mask separately. Change the threshold first if intended highlights are absent. Check for unrelated bright faces and signs. Once coverage is right, judge the radius against a fine edge and adjust strength back in color. Recheck halos with diffusion, sharpening and grain active at delivery resolution. A mask showing where the effect can act cannot tell you how strong the tint will look.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

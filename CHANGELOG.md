@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added tests for a stretched thread, whole-rig translation and a bright defocused wheel.
+
 - Added a check for seated reach, thin strands and the transform that actually drives a moving point.
 
 - Added a moving prop composition check for sightlines, repeated prints, local lighting and crop limits.

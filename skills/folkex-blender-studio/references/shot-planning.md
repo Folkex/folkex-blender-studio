@@ -764,6 +764,14 @@ For a thin strand built from edges, inspect the rounded bend on the source mesh 
 
 When a hand-placed control moves a vertex but the animated needle leaves it behind, watch the needle, the suspected driver and the hooked point over the same stroke. Identify which transform actually changes. Check the selected vertices and weights of the Cloth pin group separately from the Hook assignment. A weight field alone does not identify which vertices received it. Preserving the initial world transform while parenting does not establish that the parent follows the stroke.
 
+## Diagnose a strand that stretches during a fast stroke
+
+Compare the same three times in the control motion, the cached shape and the camera. A helper that copies a position in world space may jump to an object's origin, leaving the intended attachment offset behind. Inspect the target, spaces and offset first. Track the hooked vertex relative to the tip through both reversals. A control following the motion does not prove that the simulated strand is following. Compare the deformed edge path and its generated surface before attributing an apparent sheet of geometry to simulation speed.
+
+A tight crop can conceal a shortcut in hand motion. Read the key owner in the header. Translating an armature object moves the seated figure with both arms. Compare the feet and elbows in a wide view, then follow the fingertip against a cloth marking in camera. Check the relative displacement at the first and last visible frames. A cloth key from an earlier pass can double the impression of travel or make the fingers slide.
+
+For a defocused metal wheel and a dark hand, check the wheel, fingertip and upper housing separately. Move a blocker across the suspected reflection path while checking the camera for direct occlusion. Hold the world fixed while comparing a local light with and without its contribution. A small improvement on the fingertip can leave the housing as a featureless silhouette. Check the cut at its actual size before relying on an exposure change.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

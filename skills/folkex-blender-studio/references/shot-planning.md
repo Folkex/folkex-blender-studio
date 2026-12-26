@@ -1002,6 +1002,14 @@ Look along the joint from a second angle. A diagonal can cover its target in the
 
 If two woods differ in colour, trace the base colour wire and count the material users. Preserve the data map connections. Check a shaded and a lit face after each adjustment, including a distant instance that shares the material. Similar colour does not establish agreement in roughness, scale or relief. A pale environment visible through openings also says nothing about snow on the roof.
 
+## Distinguish visible rope twist from the motion driver
+
+For a three-lobed profile, arrange three overlapping mesh circles in one flat edit mesh. Retain the outer arcs. Merge the adjacent endpoint pair at each valley separately. Follow the perimeter once and check for an open end, a spur or a surviving inner arc. Centre the object origin on the intended twist axis. An offset origin can make the entire cord orbit.
+
+Inspect one Screw turn before repeating it. A flat profile rotating around its normal with zero axial travel sweeps a flat ring. Increase travel for a helix and judge the distance per turn relative to cord diameter. Compare a full turn's two boundary loops along the axis. In a following Array, remove lateral offset and check that one repeat advances by exactly the pitch. Check the joint in wireframe and under grazing light. Realizing instances does not prove that adjoining rings share vertices.
+
+Save the editable stack before applying it to a working copy. Fit the result to its span and line up a separate narrow grid if cloth will drive the motion. Compare both ends, the midpoint and their longitudinal direction before binding. A long textured cable or a subdivided strip alone demonstrates no transfer of motion.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

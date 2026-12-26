@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a rope profile and modifier checklist with seam, pitch and deformation checks.
+
 - Added a near-beam comparison to separate missing surface detail, joint placement and shared colour changes.
 
 - Added a framing test for a changed insert, covering sight lines, support spacing, texture detail and visible attachment points.

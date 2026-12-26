@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a particle hair check for a sparse forehead patch, unintended surface shaders and side light that hides the eye.
+
 - Added an eye shading check that distinguishes missing reflections, excessive iris color and a bypassed adjustment.
 
 - Added contact and rebound checks for a short strike, including a safeguard against misleading rim occlusion.

@@ -2,6 +2,16 @@
 
 Use this when a character looks plastic, its coat floats, or hair hides an expression. Identify the actual hair system first. An editable Curves object attached to a surface, a legacy particle system with children and mesh strips require different evidence.
 
+## Keep a sparse forehead patch subordinate to the eyes
+
+When the skin should remain visible through short fibers, identify the positive area and the clear spaces around the eyelids first. Inspect the density mask across the moving brow. Keep the first comparison free of extra clumping or waves. A painted group only controls distribution when assigned to Density. It does not select a shader, even if a material has the same name.
+
+For particle hair, record the parent count, both child amounts, length, root diameter, diameter scale and tip settings. Interpolated children allow a small amount of variation even at low counts. A large render count can turn a few preview fibers into an opaque patch. Compare wave amplitude with the actual strand length. If a wave sweeps through the eyelid, correct its excursion and check the roots before shrinking the entire patch.
+
+Verify the particle Render material and follow its Surface link. Read the complete shader name. Principled BSDF, Hair BSDF and Principled Hair BSDF have distinct controls. When sampling the coat color from an emitter image, inspect the named UV map, coloring mode and root alignment on both sides of a visible color transition. Copying the image node alone cannot establish that a given strand samples the intended skin patch.
+
+Compare a broad light and a grazing light at the same exposure and head pose. Check both the size of the individual fibers and the expression at delivery size. A backlit ear can glow while the eye sinks into shadow. Return to the friendly expression as the deciding criterion. Check ear and forehead scattering independently at the actual scene scale.
+
 ## Read the stack in evaluation order
 
 Record the rest surface, its UV map, region masks, guide count, point count, modifier order, material inputs and final deformation. Distinguish guides, evaluated strands and visible fibers. Counting editable curves cannot tell you the rendered density. Dividing points by curves gives a mean sampling rate, which says nothing about how many children are generated.

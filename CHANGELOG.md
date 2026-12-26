@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a type hierarchy and color check for a main title and a short supporting line in each locale.
+
 - Added a two-anchor spin diagnostic, an angular damping correction and a title contrast comparison at small size.
 
 - Added camera and lighting checks for a moving title subject, including off-axis inspection and readable space across the hold.

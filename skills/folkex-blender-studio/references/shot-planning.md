@@ -1889,6 +1889,12 @@ To shorten the coast after the collider leaves, inspect Rotation damping on the 
 
 Overlay identical text at the same position and size on each candidate. Reduce the complete composition to a small preview. Check which letters disappear into the blurred background and whether a highlight crosses their strokes. Compare again at the delivery size with the actual motion. Preserve the lighting decision and type treatment together.
 
+## Choose which word should be read first
+
+Compare the body of the main letters, the spaces cut into them and any dots at the smallest expected size. Use a quieter face for the small line. Test it above the dominant word before trying an overlap. Cover the main word to see whether the second line can be read on its own. Then uncover both and check the reading order. A striking shape at a distance can hide an unreadable second word.
+
+Try a color already present in the scene. Check each line against its own patch of background. A muted hue can work on the large word and disappear on a thin line above it. Review the lightest and darkest frames and remove competing highlights from behind essential text. Compare each supported language independently. Allow joined letters, dots and marks their own space and preserve the intended order of reading.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -1869,6 +1869,14 @@ For a lighting decision, compare the same pose, crop and viewing transform. Use 
 
 Take the leading candidates back to the actual cut. On the first frame check the silhouette and brightest reflection, then play through the entrance with its grade and sound. For a companion greeting, look for whether the viewer notices the eyes turn toward them before the environment draws attention. If the character moves differently in the candidates, resolve that difference before attributing the response to lighting.
 
+## Find usable space for a title in a moving shot
+
+Start with the frame where the moving subject needs to settle. Mark the feature that must remain legible and the area where the selected language will appear. Compare the near edge, a supporting surface and the strongest background line. If the subject looks too low, inspect the angle and the implied horizon before shifting a whole row of props. A wider frame can gain blank space and lose the detail that gives the title meaning.
+
+Keep a second viewport for the actual spacing behind the subject. Check focus on the feature and contrast under the lettering at the start, fastest movement and final hold. Watch for the blurred edge of a lamp, a window reflection or a bright horizontal band drifting behind a thin stroke. A different separation can change the blur without a change of lens. Recheck support and contact if a later camera move reveals the base.
+
+Compare lighting candidates from that same view. Ask whether the blurred world still suggests the intended location. A pleasing highlight can make an indoor object look outdoors. Check the actual title in each supported language separately at delivery size, including the moment the subject first stops.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

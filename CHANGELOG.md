@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added camera and lighting checks for a moving title subject, including off-axis inspection and readable space across the hold.
+
 - Added a lighting review that separates preference, audience response and remaining continuity requirements.
 
 - Added cut-level color checks and a source record for distinguishing visible ornament from editable surface boundaries.

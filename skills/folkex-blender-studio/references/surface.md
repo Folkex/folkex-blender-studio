@@ -26,6 +26,12 @@ On a working copy compare three changes independently. Raise local power and che
 
 If the complaint concerns a patch of skin, compare light saturation separately while watching the rest of the subject. A warmer patch and a harsh highlight can have different causes. Record which symptom changed and restore the baseline before revising roughness or scattering.
 
+## Read the falloff before lowering an uneven edge
+
+Check the transform readout as well as the proportional editing icon. Record the falloff mode, radius, axis and amount. In particular, Random can give nearby vertices different displacements. Increasing its radius can affect both layers of a thin fold. An irregular border may suit the material while introducing small gaps in the supporting edge.
+
+Separate two inspections. Check thickness across the bend after Shrink/Fatten. Then follow the lower edge along the support, marking several neighboring vertices and the closest point on the far layer. After a proportional move, compare their heights on a side view. Confirm that a gap has closed without putting an adjacent vertex under the support or pulling the top layer down. Recheck both ends from the camera. A dark reflection that follows the surface can obscure a small remaining gap.
+
 ## Direct a few readable rivulets
 
 Test the animation input with two explicit keys. Confirm the keyed value at both ends and watch one drop through the middle in a viewport preview. With eased interpolation a short test near the endpoint can hide most of the motion. Establish travel first, then judge speed over the actual cut.

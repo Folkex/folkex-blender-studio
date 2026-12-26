@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for Random proportional falloff near a folded edge and a test for distinguishing rim irregularity from lost contact.
+
 - Added independent tests for local power, world fill and exposure, with a check for temporary slider values during lighting review.
 
 - Added a camera test for barely visible scatter motion, distracting background color and the difference between a lighting comparison and a complete shot comparison.

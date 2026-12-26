@@ -1431,6 +1431,14 @@ Compare the upper source alone with the composite in a review copy. Check the in
 
 Test the rhythm again after isolating edge distractions. Keep the adjacent shots and soundtrack fixed for the comparison. If the hand enters on time but its contact disappears at the cut, try shifting the used source range inside the existing duration before changing the sequence length.
 
+## Identify the connection between three opening images
+
+Describe each image from the cut without its production label. If two descriptions name weather and the other names a time of day, ask what a viewer could actually use to group them. Decide which idea the sequence should convey. Write one visible cue for each shot. Check any later repetition of the same cue for a different story purpose.
+
+A drink can suggest a cold or rainy setting, but a blue cast alone may simply read as dawn. At playback size, check where the visible vapor begins, how wide it is relative to the mouth and whether the vessel shows the intended warmth. A single persistent thin strand can suggest a point source. Test subtle fogging near the liquid separately from overall exposure. Preserve the rim and fill line.
+
+Keep lighting proposals provisional until a comparison in sequence. An overcast sky can soften shadows while leaving the viewer uncertain about rain. Check for a convincing wet surface or movement already in the frame before requesting more effects.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

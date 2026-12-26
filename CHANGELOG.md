@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a review of cloth inflation, repeated markings and separate color and bump branches.
+
 - Added checks for Drag Cloth on thin grids, the Dyntopo attribute warning and texture projection over overlapping layers.
 
 - Added a reuse check for thin overlapping layers, shared mesh selections and the reflection exposed when a layer is removed.

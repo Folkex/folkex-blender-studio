@@ -1305,6 +1305,14 @@ Treat a Dyntopo attribute warning as a decision point. Preserve any needed UVs a
 
 For a top projection from an authorized photograph of a stack, isolate the upper piece from its neighbors and the fabric beneath it. Check the textured object from the lowest intended angle. A border belonging to the next layer can look like a crack, and a thin side wall can stretch a dark mark down its full thickness.
 
+## Check inflated forms before adding small surface marks
+
+Read the active brush at the stroke. A pass through Grab Random Cloth on the way to Inflate Cloth is easy to miss. Start from a recoverable copy. Inspect an inflated patch in profile and against the support. Excessive lift can make a thin sheet look like a cushion or leave a second layer suspended underneath. Check the contact shadows without the selection overlay.
+
+When reusing a textured shape, look for the same dark spots and creases appearing in the same order on adjacent copies. Inspect the overlap from both ends of the camera move. Vary the exposed region only within the available artwork. Preserve a separate version of the original assembly while deciding which folds to keep.
+
+If a photo also drives Bump Height, branch before the artistic color correction to keep saturation and value adjustments from changing that relief. Check the focused area with bump muted and restored on an authorized working copy. Reject an effect that makes every toasted mark a deep pit. Use geometry to establish the outer contour.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera and side view check for splash contact, a sequence audit and a comparison of rendered drops and surface spray.
+
 - Added shot checks for cut edges on scanned backdrops and independent playback of small flame cards.
 
 - Added checks for an ear rim that appears swollen under wet highlights, including view-dependent smoothing and separate materials.

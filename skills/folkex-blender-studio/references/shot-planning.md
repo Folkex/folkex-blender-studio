@@ -228,6 +228,18 @@ For a small burst of luminous dust, compare the same frame at three stages.
 
 Allow simulation lead-in before the usable range. Frames 60 through 90 inclusive supply 31 images. Mark the exact frames retained by the edit and check the adjacent shots at delivery speed.
 
+## Choose which shot to make next and when to move on
+
+Keep the viewing order on the board. Choose the production order for a reason. When all inputs are ready, story order avoids repeated ranking. A difficult shot can go first if it decides whether a shared rig will work. An easy shot can establish a reusable lighting setup. A personal favorite may help start an independent sequence. Name the decision that finishing this shot will unlock.
+
+Before judging the result, write what a new viewer should understand without hearing how the image was made. For a startled pet, this might be “the ear turns toward the door before the head lifts.” Watch the cut once at delivery speed and size. Mark the first frame where the meaning changes or gets lost. Check a small image for silhouette and contrast, then inspect motion, eye direction and contact at full size.
+
+- If a highlight on the handle draws attention away from the ear, identify which department can correct that specific conflict. Compare the next version at the same point in the cut. Hours spent detailing the handle tell you little about whether the glance reads.
+- If viewers understand the beat and disagree about how warm the room should feel, record the art direction and compare it with the brief. Disagreement alone does not prove a defect.
+- If a minor flaw appears only while examining a paused close crop, record where it matters. A distant shot can move on while a later close-up still needs work. Required references, accessibility, technical checks and owner approvals remain in force.
+
+Before another pass, state the visible improvement expected and how to recognize it. If successive versions leave the same failure, revisit the cause and preserve earlier work. Flag any change of scope or required asset for approval. A personal satisfaction estimate cannot certify a deliverable.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to choose the next production shot and to separate visible failures from harmless detail and differences of taste.
+
 - Added checks for a repeating stroke, a rolling wheel and a slow feed in the same cut, plus a way to separate particle flight, contact and glow.
 
 - Added a timed reward reveal with checks for nonuniform scale, support contact and the distinction between three frames and three elapsed intervals.

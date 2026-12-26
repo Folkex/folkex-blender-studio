@@ -1169,6 +1169,12 @@ For a thick, still serving, subdivide the patch before moving interior vertices 
 
 Compare the closest and lowest camera views at both preview and render subdivision levels. Look for a bright slit at the wall, a second cap flickering through the patch, or stray peaks above the rim. Correct the boundary contact before increasing detail. This technique describes a static surface. A tilting vessel needs a separate motion test.
 
+## Review a foreground object twice
+
+When a subject occupies too little of an orbit, compare the existing shot with a uniformly enlarged subject group using a shared pivot such as Median Point. Verify that the distances between its parts scale with them. Individual Origins can enlarge each component in place and cause overlaps. Check the underside against the support and compare the apparent size with neighboring props before accepting the change.
+
+For a nearby chair or branch, scrub to the first overlap, the deepest crossing and the exit. In a silhouette view, check whether the foreground hides an identifying feature, especially at the intended cut. Then check the same frames with the chosen world lighting and depth of field. A blurred edge can leave a readable outline while its shadow obscures the feature. Move the foreground object slightly sideways and compare both passes again with the camera unchanged.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

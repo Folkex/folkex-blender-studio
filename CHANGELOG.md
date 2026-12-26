@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for two visually similar scan listings, open liquid surfaces and ambiguous thin film changes.
+
 - Added UV checks for narrow striped props and a way to distinguish scan brightness, surface relief and reflected highlights.
 
 - Added a timeline and cache diagnostic for rigid bodies, with camera checks after per-object rescaling and manual gap filling.

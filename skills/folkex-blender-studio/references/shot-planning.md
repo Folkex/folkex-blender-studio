@@ -1371,6 +1371,14 @@ For a hollow tube, examine the rim and wall in profile. Trace the UV island for 
 
 For a scan with color reused as height and roughness, follow each wire from the image. Check whether a dark painted area becomes both a dent and a mirror in the same place. Inspect the mask alone and identify where moisture would plausibly collect. Test the ramp polarity, then raise the darkest roughness value gradually if a sharp glint persists. Adjust the color branch independently. Keep lighting fixed while comparing these edits, then check the approved environment through the full camera arc. Record the final frame and the neighboring cut alongside any close inspection.
 
+## Identify the vessel and the retained liquid surface
+
+A scan and a lighter adaptation can share every visible dent. Compare the inventory code, creator, terms and triangle count with the object name and import record. Record the choice separately from any other listing used for comparison. For the framing reference, inspect both a raised batch that reveals section thickness and an overhead view where the food actually meets the liquid.
+
+Before applying a Boolean to a dense open sheet, record the active object, operand, operation, solver and face direction. Inspect the preview in isolation. Verify that the desired center survives and the four outer corners are gone. A round outline seen through the vessel can conceal an uncut sheet. Check the cut border for tiny faces and compare its height against the inner wall around the entire circumference.
+
+For a glossy transparent surface, inspect a clear reflected edge before attributing any change to thin film. Hold the view and lighting fixed and record the visible difference against zero thickness. If the effect is barely perceptible, document the uncertainty and keep the comparison separate from any tint or surface relief change.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

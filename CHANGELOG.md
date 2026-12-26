@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a blink review for rigged faces that checks the eyelid in the active pose and its timing alongside ear motion.
+
 - Added checks for inherited plant assets, leaf occlusion and multiple material branches affected by a revised texture.
 
 - Added a two-slot portrait review with independent checks for fiber detail, expression and surrounding shots.

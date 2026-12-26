@@ -904,6 +904,14 @@ Inspect the nearest leaf against the eye at entry, closest approach and exit, th
 
 If a close-up also prompts a texture revision, trace all branches of the image. A color map feeding a roughness ramp can change the highlight as well as the marking. A second shader may still sample the original through a different image node. Compare dimensions, alpha handling, UVs, material users and both branches on the approved working copy. Report any sharpening as a variation. More pixels alone do not establish restored detail.
 
+## Review a blink on a moving face
+
+Pause on a pose with the eye clearly visible. Save a neutral camera view. If a separate eyeball appears displaced in Edit Mode, compare the head and globe with the armature evaluated in Object Mode. Check their parents, constraints and modifier display before moving either object. On a working copy confirm the active relative shape key and its reference. Protect the neutral shape.
+
+Inspect the opening, midpoint and closure from the camera and a grazing angle. A flattened band of vertices can leave the globe visible or fold a corner under the lid. Follow the curvature of the eye with a small correction. Keep both corners stable and watch the lower rim highlight. Verify that returning the value to zero restores the original silhouette. Repeat at the other extreme of the head motion.
+
+Play the open, closed and open keys at delivery speed. If the blink looks abrupt, try lengthening just the return. Compare the two versions over the same ear flick or head turn. Check that the covered eye still reads through the moving foreground under final lighting. Inspect any repeated blink at its own pose and cut point. Approval from one shot covers only the visible eye and poses tested.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

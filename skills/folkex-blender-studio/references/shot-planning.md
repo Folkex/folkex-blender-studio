@@ -1333,6 +1333,14 @@ Rotate the source under a steady light. Watch the accent's contour, highlight an
 
 Inspect the shading in stages. A scalar connected directly to a normal socket can turn the lit side dark. Trace the scalar through Bump Height and the resulting normal to the shader. With coordinates fixed, lower noise scale gives broader features. Tune their strength separately. Freeze opacity while judging subsurface scattering, then compare the outline and the visibility of the underlying texture if alpha changes. Finish at shot size, where the brightest glint may be the only surviving cue.
 
+## Keep the top rail and the repeating posts independently adjustable
+
+Check the scale of the counter before insetting its underside. Read the overhang in profile. For a simple bent rail, inspect the edge chain on its own. Skin supplies thickness at the vertices. Subdivision below it rounds the resulting profile. Adjust radius separately from the path and inspect the clearance at the two bends after smoothing.
+
+For vertical posts, change the cross section with the height axis excluded. A relative array offset follows the bounding dimension along the repeat axis. If the diameter changes, measure the first gap and the last post again. For a straight run of N posts with center spacing d, the outer centers span (N − 1) × d. Check that the last post actually meets the rail. A camera crop can conceal a gap or an overrun.
+
+If scratches compete with the subject, follow them across color, roughness and normal previews. A ramp on roughness cannot rotate the grain or suppress marks baked into color. Hold the lighting steady while checking UV direction. Then keep the graph fixed while checking environmental reflections. A desaturated metal can still reflect a strong hue. Record any simultaneous material and lighting change as a combined look.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for an editable rail, diameter-dependent post spacing and the source of visible scratches under changing illumination.
+
 - Added a rotation check for raised accents on textured scans and a way to isolate bump, scatter and opacity changes.
 
 - Added an edit review for crossing foreground objects, projected print and a roughness link that changes between views.

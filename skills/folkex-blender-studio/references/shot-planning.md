@@ -1439,6 +1439,14 @@ A drink can suggest a cold or rainy setting, but a blue cast alone may simply re
 
 Keep lighting proposals provisional until a comparison in sequence. An overcast sky can soften shadows while leaving the viewer uncertain about rain. Check for a convincing wet surface or movement already in the frame before requesting more effects.
 
+## Verify the target of a revision before editing
+
+When the reviewer talks through several inserts, record the exact timeline location, the visible subject and the written heading together. If a speed comment comes during vehicle playback but the note sits under a hanging prop, keep the assignment unresolved until checked. A request for more rotation changes angular travel. A request for faster rotation concerns when that travel occurs. Check the first, middle and last used orientation against the background before changing either.
+
+For a stray side image, park on a contaminated frame and record the track stack. In a copy, toggle only the suspect underlying still. The central subject should remain registered while the exposed edges change. Verify the tracks above and below and both neighboring cuts before any cleanup. Black sides can confirm the cause without being the intended final framing.
+
+Record what already reads well. A successful cut can keep its timing while receiving a single local detail change. Compare that change at playback size before expanding the scope.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

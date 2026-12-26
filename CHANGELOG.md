@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Verify the target of ambiguous motion feedback and document a reversible lower-track test.
+
 - Check whether adjacent images convey the same organizing idea and whether local heat cues agree.
 
 - Separate edge contamination in stacked edits from an insert that cuts before its action reads.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for inactive source variants, smoke attachment and glare settings through a focus change.
+
 - Added a diagnostic for duplicate emitters and a way to distinguish particle age limits from collision boundaries.
 
 - Added checks for exposed emitter surfaces, sharp highlights and false relief on a printed wrapper.

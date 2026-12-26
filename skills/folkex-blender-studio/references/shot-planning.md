@@ -820,6 +820,14 @@ Decide whether the art direction specifies age or position. For a brief core, me
 
 For termination at a surface, verify collision physics on the surface, membership in the emitter's collision collection, coverage of the trajectories and the particle system's Die on Hit setting. Look for particles crossing the boundary on adjacent frames with a fresh cache on an approved copy. Choosing a collection and ticking Die on Hit cannot establish that a passive plane was configured as a collider. A short lifetime can satisfy a visual brief while leaving the collision diagnosis open.
 
+## Check the result through the focus change
+
+Check a frame before focus reaches the source, the sharpest frame and a frame with fewer particles. A tiny cap can read as a floating ball for just a few frames. Compare its edge against the silhouette of the casing and the first visible sparks. Check the active particle render mode again after making a new source variation. When a system instances one named object, a second colored bar in the same collection does not automatically join the distribution.
+
+For an upright steam card, place the first visible wisp in relation to the source. Snapping the object origin to a cursor gives a starting point. The first nontransparent part of a texture can sit far from that origin. Confirm the placement from above and from the camera, then follow the wisp over the actual edit. A convincing cloud behind the object at one instant can detach or hide the subject as it drifts.
+
+Read the image before and after compositing. Record whether color fringes are introduced upstream of glare. Compare halo profiles on the same frame, then separate tint, the highlight threshold and strength. A red halo near a bright center can evoke halation. Treat that as an aesthetic observation. Confirm whether the halo hides the attachment, changes the apparent spark color or removes the faint steam at delivery size.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

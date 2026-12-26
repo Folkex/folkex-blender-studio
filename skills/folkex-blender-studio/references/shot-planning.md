@@ -714,6 +714,16 @@ If the exception reports that a solver value is outside an enumeration, record t
 
 When a wood grip turns reflective with the bowl, inspect which faces use each material slot and which slots reference the same material. A single color atlas can serve several materials. Selecting faces, creating an independent material and assigning it to the intended faces are separate steps. Check the metal shaft, the wood end grain and the joint from the far side. Verify that a change to the wood response leaves the bowl unchanged. If dimples disappear under a duller metal, compare the silhouette, solid shading and the normal, roughness and color paths separately. A broad reflection can hide surface errors.
 
+## Track secondary motion through the camera crop
+
+For a gesture framed past a shoulder, watch the gap between the moving wrist and the near cheek. Mark the moment the hand first disappears and the first frame on which it returns. A shoulder curve changes the path of the whole arm. A head curve can change which part of that path the viewer sees. Inspect each in the camera and in a wider view. Check the actual bone and channel before interpreting a noise setting. Small, slow movements can preserve a clear gesture even where an energetic head movement would obscure it.
+
+## Follow a flame across a moving vessel
+
+Track the base of the flame against the inside of the vessel. Then track the top and trailing side of the plume against the gas domain. Inspect the fastest passage, the reversal and a few frames after the stop. A source that stays on the vessel can still leave its trail outside a small moving box. Check the source and domain parents independently. Record which transforms were preserved and whether the bounds move or remain in world space. A menu hover alone cannot establish the hierarchy.
+
+Compare the longest domain dimension with the source diameter at the recorded resolution. If the source spans only a few cells, record this before interpreting a thick, blocky flame as excess fuel. Adaptive domain and adaptive time steps answer different questions. Inspect the cache start, end, offset, type and folder against the delivery range. A path starting with `//` may point to simulation data beside the scene. Preserve the actual directories and test a reopened copy before accepting a handoff. A completed bake still needs a camera check with the volume shader active.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

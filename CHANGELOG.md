@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added separate checks for head and shoulder motion, the moving flame source, volume bounds and cache handoff.
+
 - Added a way to distinguish a Boolean solver failure from a bad cut and trace unintended metal across a joined prop.
 
 - Added checks for a repeated hand action, a changing prop grip and the displaced pivot of a separated handle.

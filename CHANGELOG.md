@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Explained how to diagnose a drifting hinge, separate rotational noise from camera motion and verify what Camera Shakify Scale controls.
+
 - Added checks for a moving camera, mirrored lettering, photographed shadows and ring clearance.
 
 - Added checks for inactive source variants, smoke attachment and glare settings through a focus change.

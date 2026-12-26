@@ -836,6 +836,14 @@ Check an asymmetric letter and the entire border after projection. A mirrored is
 
 Verify scale before making an even rim. Separate the printed face from the material on its surround. Check both rings obliquely against the holes in the sign and support. If a duplicate ring served as a cutter, compare it again after reshaping the visible ring with proportional editing. A plausible opening at rest gives no assurance of clearance at the extremes of a swing.
 
+## Check which object owns each movement
+
+A hanging sign can rotate convincingly in place and still get left behind. At two widely separated frames, track a fixed bolt, the control pivot between the rings and the lower edge of the sign. The pivot should travel with the bolt while the lower edge can move relative to it. For a manually animated assembly, the sign and any parts that swing with it can follow an Empty at the hinge. That Empty must follow the moving support. Use Keep Transform when the current alignment needs preserving and verify the new relationship away from the setup frame.
+
+Choose the local rotation axis by testing a small turn through the hinge before adding F-Curve Noise. Check the active channel name and the base key. Start with low Strength and inspect the extremes for penetration. Increase the noise Scale to space out changes over time. Check cross-axis movement separately. A visually plausible wiggle gives no guarantee of physical clearance.
+
+Camera shake has its own controls. In the inspected Camera Shakify 0.5.1 package, Bike On Gravel (2D) contains three rotation channels and no location channels. The Scale control multiplies the location contribution. It cannot amplify this preset's rotations. Inspect Influence for overall amplitude and Speed for timing. Check the installed revision and the preset's actual channels before drawing conclusions from a Scale change. Compare motion of a fixed feature on the vehicle with the swinging sign in the same frames.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

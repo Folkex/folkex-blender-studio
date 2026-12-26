@@ -464,6 +464,14 @@ For an approved static import, keep the original in an isolated collection and e
 
 For a pet face, add a deformation review. Compare a full blink, an asymmetric gaze and an open mouth in a three-quarter view. Watch for painted features that swim across the mesh, a lid cutting through the cornea or teeth joined to the lip. A rigid ornament passing the camera check establishes no evidence about these motions.
 
+## Audit a secondary prop across the focus range
+
+Save a matched pair with and without the candidate. Lock the crop, light and focal plane for the comparison. Note which detail you see first, then repeat at the nearest and farthest focus settings used in the shot. A face can redirect attention even when small. A patterned border can do the same through contrast repeated across the entire frame. Check for misleading seasonal cues or text that becomes readable during a focus change.
+
+For a dense rigid sign, isolate the import by collection. Preview a Collapse modifier on a copy. Record original and evaluated face counts, projected width and the closest, sharpest frame. Inspect mounting holes, warped lettering, glints, the silhouette against the wall and the line of contact. Stop reducing when those change visibly. A retained fraction alone says little about the remaining cost.
+
+For a repeated textile, count motifs, thin ties and open gaps on the reference. Inspect the join and both ends from an angle. Keep references, individually tested parts and the final strip distinct in the asset log. Check attribution and generation restrictions before any upload or processing.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

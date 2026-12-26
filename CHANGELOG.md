@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a moving-view check for one-view material repairs, including rim registration, hidden faces and normal response.
+
 - Add guidance on moving from a timing test to a hand-supported shot and reconciling conflicting rig names.
 
 - Add checks for common orbit phase, render cost, material slot assignment and actual sequence inventory.

@@ -1131,6 +1131,14 @@ For an open-hand carry, keep the serving at its chosen anchor and fit the body t
 
 Distinguish the catalog character, download filename and imported hierarchy. If the labels disagree, verify the original armature, mesh and rest pose before claiming a match. A fast cut from an arms-out pose to a finished hold provides no evidence of the constraints, finger adjustments or parenting used in between.
 
+## Define the usable arc of a one-view texture
+
+A single projected image may repair a small prop in a short cut. Establish which views must hold before editing. Keep the source material and UVs intact on the original. In an approved copy, record the projection camera, frame, image dimensions and crop. Isolate the prop in the chosen pose and retain a reference of the rim, inner wall and base. Confirm that the new image preserves those landmarks.
+
+After projecting from that view, check the start, middle and end of the intended edit with the hand, contents and actual lighting restored. Watch the inside of the rim, the side that rotates toward camera and any surface revealed by the fingertips. A dark stripe that stays fixed under changing light can be a painted shadow. New surfaces sharing the same projected pixels can carry stretched or mirrored detail.
+
+Inspect color alone first. If a color image also drives bump, reduce the relief and compare the edge in motion. Color contrast can describe pigment or illumination as easily as height. Record the accepted range and failures outside it. Require independent coverage checks for a longer turn or a reusable asset.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

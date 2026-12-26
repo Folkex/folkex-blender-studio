@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for unintended channel radii and separate opacity, transmission and subsurface trials.
+
 - Added a diagnostic for disappearing scatter, exposed support textures and bump adjustments under shallow focus.
 
 - Added a shared 4D Noise recipe with separate duplicate and evaluated instance checks.

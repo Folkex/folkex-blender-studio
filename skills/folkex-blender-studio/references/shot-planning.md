@@ -1275,6 +1275,12 @@ Check what fills the gaps. For an original setup using an authorized overhead te
 
 Use a separate noise for fine surface detail. Inspect its vector input, preview the Bump normal, then reconnect the shaded output and judge a piece inside the focal plane. Record Strength, Distance and Filter Width by their field names. When a described filter change appears to have altered distance, preserve both observations and isolate each control before recommending a setting.
 
+## Trace a color cast to the socket that receives the value
+
+Lock the lighting and framing, then compare a single source, a dense patch and a neutral object nearby. If the neutral object also shifts, check the lighting first. If a cast appears mainly in the pile, inspect the exposed bed and the channel values in the material. A color picker connected to Principled subsurface Radius supplies three scattering distances. A change of hue there changes the balance of travel distances. Record the radius triplet, scale, weight and real thickness of the piece.
+
+For a controlled test on an original asset, keep alpha at full coverage and transmission at zero while varying the subsurface settings. Judge a backlit edge and a thicker center at the same exposure. Test transmission separately if light should pass through the object. Reducing alpha can reveal the colored surface below and disguise a mismatch in the grains. Before adjusting saturation again, compare that area against a full-coverage view.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

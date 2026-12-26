@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document separate profile and corner checks for folded sheets, with a small-vessel scale check.
+
 - Separate radial silhouette resolution from shading, bevel smoothness and dish depth.
 
 - Add a short-cut review for background gestures and keep unresolved contact or material problems distinct from grading.

@@ -1153,6 +1153,14 @@ Set the radial count on the primitive while it is still easy to revise. Adjust d
 
 Judge the rim by its width in the intended crop as well as the reflected line it carries. Extra bevel segments round the cross section. They solve a different problem from adding sides around the plate. Recheck the profile if the depth changes later.
 
+## Separate the fold from the corners of a thin sheet
+
+Block the width and length in context first. Isolate the sheet and look along the fold. Shape the returning edge so the lower surface, rounded turn and upper flap remain legible in section. Check the gap at the mouth from both ends. Return to the plate or support to verify that it still sits on the intended plane.
+
+If the outline is too square, compare a vertex bevel at the free corners with a bevel along the hinge. Corner rounding changes the plan silhouette. Hinge segments control the profile. Recheck the negative space after subdivision. A smooth top can conceal an opening that has closed or a flap floating above its support.
+
+A scaled copy of a shallow dish can suggest a matching small vessel. Recheck the wall thickness, base, rim highlight and proportions after changing height separately. Arrange copies in plan, then lower the view to look for rim collisions and floating bases before judging the set through the moving lens.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

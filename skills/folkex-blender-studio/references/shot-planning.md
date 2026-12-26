@@ -110,6 +110,19 @@ For a pet riding in a basket, a vibrating buckle can suggest a rough path. In a 
 
 For the 3D pass, decide which motion the observer shares with the basket, where the strap flexes and when the pet compensates. A shake over the whole image cannot answer those questions. Carry over the useful timing and leave the physical explanation open until the moving view supports it.
 
+## Check a brief insert in the moving storyboard
+
+Suppose a pet's ear turns toward the sound of a latch. The cut gives the turn 18 frames at 30 fps. With six extra frames at each end for editing, the preview needs 30 frames. For an inclusive range starting at frame 81, end at 110. Check the clip rate and the timeline rate before judging the speed of the response.
+
+1. **Check the crop at delivery size.** For square pixels, 800 by 600 at 200% produces 1600 by 1200. At 400% it produces 3200 by 2400. Both remain 4:3. A portrait cut needs a separate framing check. Use a known body dimension to judge scale and view the ear at both ends of its turn.
+2. **Check the outline before blur.** A distant rail can appear to grow from the ear. Inspect the camera view and a side view to distinguish an overlap in projection from physical contact. In an original layout, try moving the rail sideways. Recheck the whole turn. A gap in the first frame can close at the peak of the action.
+3. **Identify what holds focus.** If a focus object is assigned, locate its origin or the selected bone. A grayed distance value cannot tell you whether the near eye stays sharp. Check the actual focal plane as the head moves. Log the aperture after any undo.
+4. **Watch the insert at speed.** Start with the ear movement alone. If an existing camera preset sweeps the ear off screen, check the largest excursion inside the cut. Inspect any flat effects card from the side too. A change of angle can expose an edge or detach the effect from its source.
+
+### Trace a darker preview back through the handoff
+
+Match one frame by content in the viewport, exported sequence and edit. Record whether Material Preview used scene lights and the scene world. A named environment in a side panel alone cannot establish the lighting in that view. Check the source color space, any baked display transform, the editor's input interpretation and its output view. Verify whether the intended viewing transform is missing or applied twice. An EXR extension and a darker image alone cannot identify the cause. Leave the lighting decision open until the same frame agrees under equivalent viewing conditions.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

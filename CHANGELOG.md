@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for framing a short action, budgeting preview frames, following focus and tracing color changes between a viewport and an edit.
+
 - Added a method for reading layered timing cards, tracing subject changes and separating temporary shake from motion that needs staging in 3D.
 
 - Added a way to check catalog duration filters, missing audition audio and the time actually available for the picture edit.

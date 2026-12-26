@@ -1043,6 +1043,14 @@ If the fabric crumples immediately, record the first bad frame. Inspect the rest
 
 Before recording a moving force, compare the scene range with the support cache and every cloth cache. Mark the first frame at which keys continue and deformation stops. Verify the end value individually after a multi-object edit. Replay from the cache start and check a frame beyond the former stop before choosing a take.
 
+## Choose an interval of moving cloth
+
+Keep the simulation start, end of the valid cache, scene playback range and delivery range in separate fields. An edited End value next to a stale cache warning is a request for a longer solve. Verify the active object, the other moving pieces and their support. Keep the lead-in that produces the chosen folds, even if the delivered shot starts much later.
+
+If the cloth swings through the subject too often, inspect the path of the field. Compare a slow translation with a hold, then change the directional field angle independently. Save the keys, seeds and cache state associated with each usable interval. A fast sweep during interactive playback may record a very different distribution of keys than intended.
+
+Review in the intended lens. Mark when the nearest panel covers the subject, when the line reads clearly and when the fold settles. Check the whole interval including its neighbours at both cuts. Count expected output files before committing to a long render. For an inclusive range at step one, the count is end minus start plus one. Confirm the editorial in and out convention separately.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

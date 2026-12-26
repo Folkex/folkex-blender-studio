@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a procedure for choosing a short section of simulated motion while preserving the buildup and verifying frame counts.
+
 - Added checks for duplicate Hooks, post-simulation smoothing and cloth stopping before the end of a take.
 
 - Added a moving fabric check for UV borders, bump scale and transparency under changing focus.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a scale test for repeated multipart props and a camera check for mirrored or cropped signs.
+
 - Added a test for shared leaf materials and a separate check of roughness contrast and reflection tint on polished metal.
 
 - Added a check for Random proportional falloff near a folded edge and a test for distinguishing rim irregularity from lost contact.

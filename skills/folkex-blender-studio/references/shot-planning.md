@@ -1705,6 +1705,16 @@ Compare the empty background with the proposed addition, holding exposure and de
 
 For two finished versions, compare a near patch, the horizon and the light rim on the moving subject. A color transition from foreground to distance can survive blur when fine textural differences vanish. Check whether that separation costs the subject its outline. If prop geometry, pose, focus or lighting differ between versions, record a preference for the complete shot. To attribute the change to one setting, compare the same pose and hold the other inputs fixed.
 
+## Resize repeated assemblies in place
+
+Treat each base and its attached detail as one unit. Test the first, middle and last unit with a reversible move on a copy. Confirm which root carries the detail, including any constraints. A detail can sit in the right place initially and stay behind on the last copy.
+
+Record the spacing between roots and the offset from a detail to its base. To keep spacing, select one independent root per assembly in Object Mode and use Individual Origins with a uniform test factor. With ordinary inherited scale the distances between roots should stay fixed and the internal offsets should change by that factor. Check the outer copies again. If a detail drifts, check its parent and pivot before repeating the transform. Check support contact separately because a centered origin can lift the bottom when a prop shrinks.
+
+## Inspect a sign through the actual camera move
+
+Use a verified graphic and compare an asymmetric mark and the reading direction from the intended side. Check the face normal, UV orientation and object scale if the sign reads backward. After correcting it, compare the full front view to the first, widest and last camera frames. A panel visible in full from the front may contribute only a sliver of color below the subject. Record whether the shot needs readable words, a recognizable shape or only a color break. Check the entire move for unwanted fragments of the source image.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

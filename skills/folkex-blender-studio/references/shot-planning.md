@@ -1253,6 +1253,12 @@ For an original curved grain, a short chain of edges controls the bend. Add Skin
 
 Inspect the source origin. A chain drawn from the cursor may pivot at its tip. Rotate a single instance on the support and look for an end swinging beyond the rim or dipping through the bed. Decide where the contact point belongs before increasing density.
 
+## Diagnose a row appearing at each scatter point
+
+In Scatter on Surface, isolate a sparse patch and inspect one point. When the entire source lineup repeats as a group, check the collection and Pick Instance. If a single piece still floats away from its point, check its origin and review Reset Transform against the intended source transforms. Keep individual sources separate when each point should pick one. Confirm the several intended silhouettes actually appear before raising density.
+
+With a fixed seed and fixed source size, compare the visible gaps, crossed tips and rim spill as minimum distance changes. Poisson Disk separates points. Long bent shapes can still overlap, especially on slopes. If increasing spacing exposes a different color, inspect the material on the retained surface as well as the instances. Check the widest source against the tightest curve at the lip. Record base scale separately from the amount of random scale variation.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

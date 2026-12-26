@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for scratch scale, ramp endpoints and child alignment across a row of small props.
+
 - Check small prop clusters, object origins and neighboring metal face assignments at delivery scale.
 
 - Add a check for fold thickness, reflected gaps and unresolved support contact.

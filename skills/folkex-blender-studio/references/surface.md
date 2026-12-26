@@ -48,6 +48,12 @@ Look for equal gaps, repeated orientations and a bright area that competes with 
 
 Before rotating or scaling a duplicate, check its object origin and the transform pivot. Inspect the side view for hovering and the top view for intersections. For neighboring vessels on one mesh, verify the intended faces with the material slot selection tools. Check shared users and inspect an untreated neighbor after assignment. A plausible material name alone gives no assurance about the faces it affects.
 
+## Read a scratch mask on reflective metal
+
+Record the exact map variant, input color space, mapping and ramp endpoints. Preview the scalar result directly on a work copy. Judge mark width against a familiar edge. Change mapping for size, then adjust the ramp for the fraction of the plate that shows wear. Confirm whether the bright or dark end represents a scratch. Restore the surface output and inspect roughness under a moving highlight. Adjust the low end if the remaining polished area is too pristine. Verify that reflections still describe nearby objects.
+
+For repeated props with separate toppings, test one parent and its child before scaling the row. Check both ends for detached parts. Scale the verified parent objects around their own origins and inspect child height and contact as well as spacing in the camera.
+
 ## Fit a colored inset without repainting the donor
 
 1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.

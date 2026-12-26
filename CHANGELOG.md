@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a wrist transfer check that separates acting intent, parent motion, handedness and deformation.
+
 - Added a controlled surface comparison for worn toys, including inferred normals, height, seam visibility and a removable coat.
 
 - Added checks for open grooves and double-counted relief around foreground contacts.

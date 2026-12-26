@@ -1761,6 +1761,12 @@ Keep an unchanged reference. On a comparison copy, put the same effect before an
 
 Check the profile field again after the menu closes and before the next edit. A briefly selected item may be replaced immediately. Distinguish the bypass for a film profile from bypassing its entire node. If a manual color correction is also being evaluated, restore it to baseline before reactivating the reference. Check neutral shadows and highlight roll-off as well as the overall cast.
 
+## Isolate texture from attention cues
+
+When the same effect appears twice, record each node, its active sections, preset, amount and position in the chain. Temporarily bypass both texture sections and check that the underlying grade stays stable. Restore only one at a time with matching grain settings. A large value in a disabled section contributes nothing. If halation seems absent, verify the node and section switches before looking for a sharp highlight in the mask. Keep exposure modulation separate from grain. Check temporal flicker in playback and fine texture on the encoded output.
+
+For a vignette, lower the feather briefly to locate the boundary. Fit it around the subject through the shot, including the widest gesture. Restore softness, then reduce the exposure difference until the edge disappears at viewing size. Toggle back to check whether the face still leads the eye. If a bright ring follows the character or part of the body crosses a dark band, increase coverage or leave the effect out of the approved variation.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

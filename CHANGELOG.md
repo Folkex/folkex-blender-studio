@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for misleading grain comparisons, disabled optical effects and vignette placement on moving subjects.
+
 - Added checks for effect order, true bypass states and profile selections that change immediately after the menu closes.
 
 - Added a way to separate EXR viewing transforms from an artistic profile and to verify serial node placement.

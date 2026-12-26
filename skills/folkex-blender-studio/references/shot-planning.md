@@ -18,6 +18,18 @@ Take a small pet crossing under a bench. From floor height, one leg of the bench
 
 Separate motion caused by contact or gravity from a choice the viewer should recognize. A swinging tag can trail a stop. It cannot establish whom the pet noticed. Identify the gaze target, the delay before the head follows and the hold that lets the viewer read intent. If this performance is the unfamiliar part, keep the camera and set familiar. In a later shot, a single camera move can be the new skill. Give it a specific success condition, such as revealing the face without losing the planted paw.
 
+## Find a premise in a familiar sound or gesture
+
+Record the observation first. A pet lifts one ear when a key turns and keeps looking at the door after the sound stops. Leave the feeling open. What if two people use the same door, and the pet can tell them apart from their steps? The question gives the viewer something to discover.
+
+| Moment | What the viewer can notice | What the next shot must add |
+| --- | --- | --- |
+| An ordinary arrival | The ear turns toward a key. | Establish the direction of the sound. |
+| A wrong guess | The pet stays curled up as the steps pass. | Give the audience time to notice the lack of a greeting. |
+| A familiar rhythm | The ear leads again, then the whole body uncurls. | Let the difference in response carry the recognition. |
+
+Keep several possible orders before choosing. Mark where each image, lighting change or sound first came to mind. If a cut adds only another attractive view, specify what new evidence it offers. When the sound is essential, consider what a silent viewer could infer from a moving shadow or a pause at the threshold. Check the selected version against the available assets and time. Record audience response separately from any estimate of how the story will travel.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a story selection example that links a familiar sound, a wrong guess and a visible change in a pet's response.
+
 - Added shot planning checks for working memory, revision time and a single unfamiliar skill, illustrated by a pet turning under a bench.
 
 - Added a short-film feasibility check for artist hours, shared workstations, approved spending and story-critical shots.

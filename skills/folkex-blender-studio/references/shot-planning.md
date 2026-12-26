@@ -1803,6 +1803,14 @@ Name the seat or roadside position first. Listen separately for engine state, mo
 
 Before a comparison, read every mute and solo indicator, including tracks outside the current scroll area. Restore the intended playback state and repeat the same interval. If a horn or alert seems to come from the listening room, pause and repeat at the identical time, then check the stem and the rendered mix separately. Keep uncertain noises out of the cue inventory until located. Separate competing events in time where sync allows. Modest panning can help on headphones. Recheck in mono to catch masking and make sure an incidental alert cannot be mistaken for a message to the viewer.
 
+## Perform an original prop sound to a picture loop
+
+For an original scene, describe the gesture in terms of contacts, speed changes, weight and decay. If a specific action is taking longer to find than to perform, plan a short recording with permission. Keep reference reconstruction separate. A newly performed effect cannot replace a required reference file without explicit approval.
+
+Set the picture range around one complete gesture. Play through two returns and check both sides of the loop for neighboring shots. Keep the recorder visible and the guide out of the microphone. Mark takes with a little quiet between them. A looping picture can accompany a continuously advancing recording. Inspect the entire waveform before trimming so quiet setup time stays out of the cue. Preserve the raw take, session rate, render range, actual output rate, channel layout and verified filename.
+
+Align the first meaningful contact, then check a later one for drift. Match timing and level against the neighboring cuts before processing the sound. Listen to the weakest decay and any room noise. If the ring extends into a new action, adjust the exit independently of the first strike. Verify the isolated sound and the mix before deciding whether cleanup is needed.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

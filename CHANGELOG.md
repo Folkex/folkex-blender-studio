@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Foley recording review for picture loops, independent recording clocks, source labels and ringing across cuts.
+
 - Added a vehicle perspective check, a solo reset and a test for background sounds that leak into a review.
 
 - Added a method for choosing a usable gust, retaining a lead-in and checking the visual anchor of a ring.

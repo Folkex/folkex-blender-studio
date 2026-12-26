@@ -69,6 +69,16 @@ Consider a pet stepping around a chair as a latch clicks. In a still panel both 
 
 For each shot record the current edit version, inclusion, reference, technique, estimated effort, actual effort and next decision. Track work status, frames delivered and review outcome separately. An old render can cover every frame while a revised shot awaits review. A blank delivery field means unknown until verified. Keep removed shots identifiable so their work remains in the cost history without counting toward current coverage. A useful revision note names the moment and what obscures it, such as the chair leg crossing the ear on the click.
 
+## Inspect a model along the planned view
+
+Give each candidate a purpose in the edit. For a new design, separate a useful reference, a possible production asset and an approved dependency. Save the exact creator, asset ID, revision if available and use restrictions with the proposed shot. Two results with the same subject can have different geometry, maps and permissions. A collection groups listings. A hosted player inside a note still points to an external service. Keep the reference record readable without the player.
+
+Consider a pet nudging a dish. A high view of a scan might show a crisp pattern and an intact rim. Follow the intended move down to eye level. Inspect the outer edge, the underside near the floor, the far side as the bowl turns and any piece of the photographed surface attached to the base. A hole first exposed halfway through the move matters even when both end views look clean. Record the affected views and leave the cause open until the mesh and material can be inspected.
+
+- Check geometry and surface evidence separately. A low triangle count can coexist with convincing worn paint. Look for an actual normal map, a silhouette change and a moving highlight before explaining how the wear was made.
+- Check the action. A spoon and dish appearing together may be joined in one scan. A stream of liquid may be static geometry. Verify independent transforms or animation data before relying on separation or motion.
+- Check the reason to keep the prop. An object remembered from childhood can motivate a personal film. If the audience changes, identify the gesture that makes that memory readable to someone seeing it for the first time. Keep unresolved items off the approved list and preserve the original for any exact comparison.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

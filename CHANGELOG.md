@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added shot-specific inspection of scan edges, hosted model identity, independent motion and changes in a prop's purpose.
+
 - Added checks for comparing a timed edit with moving staging, distinguishing gaze from camera tilt and tracking shot revisions independently of render coverage.
 
 - Added a stopping rule for reference searches, a test for using an insert and checks for remote previews on local boards.

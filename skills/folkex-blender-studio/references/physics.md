@@ -549,6 +549,14 @@ Check the collision shapes and surface response on both bodies. In a diagnostic 
 - This test describes the boxes before any additional clearance. An overlap of bounding boxes around rotated shapes or concave meshes is only a reason to inspect further. Check the actual collision proxies in another view. For a crowded release, isolate a suspect pair and replay from the same reset frame with a small measured gap.
 - For a persistent gap after landing, identify the Active and Passive bodies by name and compare their custom margin switches. The last distance can remain visible when its override is off. Change one override on one named body at a time, replay and measure the settled gap from the side. Avoid assuming every collision shape adds its margin outside the surface.
 
+### A rounded object lands like a box
+
+Check the visible surface, the editable vertices and the rigid body Shape in that order. A live Bevel can round a displayed cube while Box still gives it flat collision faces. For a Mesh or Convex Hull, also record the selected Source. A test using Deform leaves the behavior of Final unresolved.
+
+For a controlled comparison, use the same shallow incline, release orientation, friction and start frame. A vertical drop onto a level support can settle even with a round proxy. Follow a distinctive facet through contact to distinguish rolling from sliding. Check for a stale cache before comparing runs.
+
+If a fixed contact mesh is needed, preserve the editable original and test a duplicate separately. Apply only the intended geometry change on that copy. Verify the new edges in Edit Mode, then recheck the collision source and replay. Converting a whole evaluated object to a mesh can discard editable relationships. A conversion performed after the stack was already empty cannot demonstrate what happens to a live stack.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

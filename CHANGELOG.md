@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a rounded surface that still lands like a box, including source choice, editable edges and a controlled incline test.
+
 - Added a signed overlap check for aligned boxes and a separate investigation for a persistent gap after impact.
 
 - Added checks for crowded curve crossings, copied body settings, cache completion, camera coverage and unintended shared material recipients.

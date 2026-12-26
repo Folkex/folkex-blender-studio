@@ -472,6 +472,14 @@ For a dense rigid sign, isolate the import by collection. Preview a Collapse mod
 
 For a repeated textile, count motifs, thin ties and open gaps on the reference. Inspect the join and both ends from an angle. Keep references, individually tested parts and the final strip distinct in the asset log. Check attribution and generation restrictions before any upload or processing.
 
+## Separate a thin border from its swinging fringe
+
+For an authorized image-based model, decide which shapes share a continuous sheet and which hang independently. Compare the end loops, inward corners, leaf tips and narrow necks against the front guide before cutting away the surrounding image on a copy. Preserve the front UVs. Inspect the cut edge from the side. Extrusion can stretch a single row of pixels across the entire thickness. Check which circles are reflective inserts and which actually need an opening. Keep a reference match and an artist-authored variant in separate files.
+
+For a tassel made with legacy hair particles, finish the hard connector and keep a copy before grooming. Show the density weights on the underside and confirm zero emission on the beads, rim and outside walls. Establish the parent length and segment count before entering Particle Edit. Check the parent fan from the front and side. Comb the outer guides toward the intended silhouette and inspect the underside before increasing children.
+
+Record display and render child counts separately. If the dense fringe develops a split or a scalloped hem, compare parents alone, interpolation and roughness in that order. Inspect the hard connector UVs separately from the strand color. A front projection that aligns the beads can still let the lower cap sample the fringe color.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

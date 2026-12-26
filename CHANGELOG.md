@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a thin trim and hair-root inspection for attached tassels, including checks for projection errors and child spread.
+
 - Added an in-frame budget check for scanned signage and repeated background decorations.
 
 - Added shot-specific review criteria for imported static reliefs and a separate check for deforming pet faces.

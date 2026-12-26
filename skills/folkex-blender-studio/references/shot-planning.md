@@ -1487,6 +1487,14 @@ Restore the full material with the camera and highlights locked. Compare a clean
 
 When the mask is clear but the surface change is hard to read, check a focused detail and the delivery frame separately. Treat blur as a hypothesis until a comparison isolates it. Preview each candidate shader on its own before judging a masked blend. A milky response across the entire vessel only establishes what one endpoint does.
 
+## Verify which glass surface a bright mask selects
+
+Follow each wire into Mix Shader. A factor of zero selects the first shader input and one selects the second. Record the material names in that order. Node positions can be rearranged and a wire can pass behind an unrelated socket. When an explanation conflicts with the graph, check the result at both factor extremes. Inverting a nearly black factor should switch most of the vessel to the other surface.
+
+Keep three decisions separate. The mask determines where the marks land. The second surface determines how strongly they scatter a reflection. The clean surface sets the baseline shine between marks. If the untouched area looks implausibly polished, evaluate the baseline before covering more of the vessel in dirt.
+
+Give any second map its own range check. A ramp tuned to pull faint detail out of near-black values can turn a different image solid white. Inspect the raw values and open the ramp range before diagnosing missing coordinates. Restore the intended focus and compare the lip and liquid line in the delivery frame.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

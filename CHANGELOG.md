@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document how to verify Mix Shader polarity and recover a clipped second mask.
+
 - Add checks for mapping, mask range and light response on handled glass.
 
 - Compare viewport noise, local light blocking and world intensity at both detail and thumbnail scales.

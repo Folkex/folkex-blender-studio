@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for animated crowd placement, cloth contrast and selective repairs to dark scan marks.
+
 - Added UV checks for tapered props and a way to compare out-of-focus set pieces before adding more detail.
 
 - Added a two-view check for removing scan backings and separating touching props. Included a reflection test for packed material maps.

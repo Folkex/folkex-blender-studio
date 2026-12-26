@@ -300,6 +300,20 @@ At the end of a session, name one unresolved part of the image, its screen posit
 - A small patch of saturated roof or reflected sky can pull attention off a face. Check its position along the full move.
 - With repeated scenery, compare the largest bright and dark shapes on either side of the join. Mirroring makes paired highlights particularly visible. Check for reversed lettering and preserve room for passing figures. Remove extra detail from the proposed layout if it hides the only useful gap.
 
+## Keep a background action readable without stealing the shot
+
+Give the figure a reason to be there and identify what has to read. A conversation needs room for a gesture and a partner. A resting animal needs a clear patch of ground below the moving legs. A running action can travel beyond the set even when the starting pose fits.
+
+1. Check the imported collection, motion root and scale before moving a body mesh. Look at the ground contact and the full path. Inspect the nearest approach to the lens before deciding how much geometry or shading detail is warranted.
+2. In camera, look for a bright sleeve or pale shorts crossing the subject. Try placing the figure behind an appropriate counter. It can hide the competing patch while preserving visible upper body action. Recheck the extremes of the gesture for intersections.
+3. Compare the frame with and without the background figure at playback size. If only someone who knows where to look can see the animal, treat it as incidental. A required action needs a clearer outline or a different time to play.
+
+## Diagnose a black fleck on a scan
+
+Find the same location in the camera, solid mesh and texture atlas. A continuous face patch over dark pixels points to a mapping problem. A boundary visible through the mesh still needs geometric investigation. Both faults can exist together.
+
+Keep an untouched UV map. On a copy, isolate the smallest patch that includes the mark. Check where its coordinates land before moving anything. If remapping is appropriate, match the stripe direction, color and scale at the boundary. Recheck the patch under the intended lighting and along the move. A local color fix does not close a hole. Save the earlier composition before trying an extra prop to cover the area.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

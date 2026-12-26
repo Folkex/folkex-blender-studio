@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera test for the legibility of a cropped scan and for fused details on a proposed foreground prop.
+
 - Added a blink review for rigged faces that checks the eyelid in the active pose and its timing alongside ear motion.
 
 - Added checks for inherited plant assets, leaf occlusion and multiple material branches affected by a revised texture.

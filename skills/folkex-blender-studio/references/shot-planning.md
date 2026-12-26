@@ -912,6 +912,14 @@ Inspect the opening, midpoint and closure from the camera and a grazing angle. A
 
 Play the open, closed and open keys at delivery speed. If the blink looks abrupt, try lengthening just the return. Compare the two versions over the same ear flick or head turn. Check that the covered eye still reads through the moving foreground under final lighting. Inspect any repeated blink at its own pose and cut point. Approval from one shot covers only the visible eye and poses tested.
 
+## Does the visible fragment carry the story?
+
+A close shot may use only the bottom of a large decorative panel. Make a note of the smallest mark the viewer needs to read and look at it at delivery size for the actual duration. Can a viewer identify the event from that fragment without seeing the rest? Record the focus target and inspect the sharpest and softest frames. If the mark clears only at one instant, review focus timing before spending time on surface detail.
+
+Check the approved scan in an oblique view. A projecting ledge can support a foreground object even when the painting above it is almost flat. Test any proposed addition independently. Extra relief can turn fine strokes into broken lines. A flower that seems detailed from the front may reveal a solid lump when the camera sees its side. Turn it through the intended viewing range and look for separate outer petals and a believable attachment to the stem. Then check the planned blur. A soft silhouette may carry the color cue while failing to communicate the species.
+
+Keep the original view alongside the trial. A successful crop establishes only the visible fragment. Record the creator, rights, source model and texture set separately before reuse.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

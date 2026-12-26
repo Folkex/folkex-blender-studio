@@ -1773,6 +1773,12 @@ Label the state of each comparison image. A master bypass may drop the viewing c
 
 If the color pass already separates the subject, test whether the optical pass contributes at delivery size. Attribute a change to grain only after comparing it alone. Use a storyboard comparison for staging, scale and silhouette. A blockout with different surfaces or lighting cannot establish how much improvement came from the grade.
 
+## Give each sound a job in the cut
+
+Mark the information already clear from the silent picture, then listen with the approved music alone. Name one missing fact per proposed effect. A distant human murmur can place a quiet counter in a busy street. A close scrape can explain why a companion turns its ear. Identify the first visible response and reserve space for it. If a sound suggests the wrong distance or pulls attention from that response, reconsider its role before turning it up.
+
+For each candidate, record the exact source, variant, use permission and location in the edit separately from search terms. A catalog preview and an account tier cannot identify a file on the timeline. In a reference comparison, keep an unidentified cue unresolved. In an original brief, check the same passage with music off to see whether the effects carry location and cause when the score falls silent.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

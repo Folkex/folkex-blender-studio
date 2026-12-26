@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a cue review for character actions and off-screen geography that distinguishes an effects search from a verified recording.
+
 - Added a staged before-and-after review that separates master bypass, the corrected baseline, creative color and optical effects.
 
 - Added a check for misleading grain comparisons, disabled optical effects and vignette placement on moving subjects.

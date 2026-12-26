@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-slot portrait review with independent checks for fiber detail, expression and surrounding shots.
+
 - Added a particle hair check for a sparse forehead patch, unintended surface shaders and side light that hides the eye.
 
 - Added an eye shading check that distinguishes missing reflections, excessive iris color and a bypassed adjustment.

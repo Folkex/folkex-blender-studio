@@ -890,6 +890,12 @@ Compare the image at delivery size and at a crop of the near eye. Check whether 
 
 For a shallow portrait, establish the focus plane on the near eye first. Inspect the head at both ends of its motion. Then compare apertures with the focus distance held constant. Judge the ear outline, near eye and projecting muzzle individually. A soft background does not guarantee the eye stays in focus.
 
+## Compare portrait lighting in context
+
+Keep one Render Result in a populated slot. Select a different slot before rendering the second option. Verify that it contains the intended image and pass before cycling. Record the frame, camera, resolution, color management, world source and rotation for each. To compare light direction, hold the source constant. If both source and rotation vary, label the results as alternative looks. Save approved images explicitly if the comparison must survive the session.
+
+Read the same eye and ear at equal zoom. At full size inspect the roots, highlight shape and skin detail. At delivery size decide whether the gaze and expression still read. Check the entrance and exit cuts. A warm rim can be beautiful in isolation while a cooler face gives clearer separation between two warm scenes. Name the reason for the choice. Keep wire-like strands or low-resolution maps on the repair list even if one lighting angle conceals them.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

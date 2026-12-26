@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a controlled montage comparison for timing, action and lighting feedback.
+
 - Resolve roughness reversals by region and keep lens experiments distinct from material repairs.
 
 - Verify the target of ambiguous motion feedback and document a reversible lower-track test.

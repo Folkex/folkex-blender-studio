@@ -1455,6 +1455,14 @@ Check visible wetness independently. Static sheen may read as a permanent coatin
 
 If an adjacent cloth pattern disappears while a bracelet stays crisp, compare the same area near the focal plane and inspect the mapped image before requesting new detail. Magnifying a defocused frame cannot establish missing texture data.
 
+## Find out why a short insert feels out of place
+
+Keep the original edit. Mark the entry, intended emphasis and exit of a group of short inserts. Test a different order against the same sound and total running time. Keep each source range intact for this first comparison. If the problem follows a cut position, check the outgoing and incoming action there. If it follows one image, inspect that image separately.
+
+For a hand striking a surface, locate approach, contact and release. Check whether a bright rim, shallow focus or a nearly identical hand and surface color hides contact even in the best frame. Compare silent playback with the existing sound to distinguish visual ambiguity from an accent that lands early. Try a lighting change with the timing held fixed only when contact exists and the image still hides it.
+
+Keep a reported single-frame fault open until located. A viewer jumping between inserts during scrubbing is insufficient evidence of a damaged frame. Step through the used frames and repeat the uninterrupted cut before requesting a new simulation.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

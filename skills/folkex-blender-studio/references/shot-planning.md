@@ -204,6 +204,30 @@ For a storyboard using scale, start at the intended full-size frame. Key the obj
 - If an item sinks through the surface, track the base relative to its origin as scale changes. Check the parent transform before moving the geometry. A visual pop does not require a physical collision.
 - If a scale of zero would invalidate a constraint, parent inverse or downstream calculation, keep a small valid transform and handle visibility explicitly in the approved design. Check both sides of the cut for a stray speck, shadow or reflection. Keep shared rig scale intact.
 
+## Give each moving part a test the camera can see
+
+Imagine a pet watching a wind-up bird cross a desk. A wheel turns, a beak taps and paper creeps under the toy. Identify the frame where the pet notices the tap. Check the intended shot length before refining the mechanism. Two images a second apart can miss an entire insert or show the same point in a cycle.
+
+Check scale against a known dimension on the same resting plane. Match the landmarks used for the measurement. When comparing focus, record the sensor, lens, distance to the subject, focus target and aperture. Orbit the camera around a separate pivot with Keep Transform for framing trials. If the camera follows a rig, check whether the object or a bone actually carries the motion. Scrub past the thickest part of a blurred foreground rim to see if the eye and contact point stay readable.
+
+| Part | Curve to inspect | Check in the cut |
+| --- | --- | --- |
+| Beak | Use a high, low, high sequence, for example frames 1, 5 and 9. Make only the intended channels cyclic. Match value and tangent across the join. | Inspect 8, 9 and 10. Repeating just the downstroke can produce a snap back. A separate loop export of 1 through 8 avoids storing the identical end pose twice. |
+| Axle | Read the unwrapped angle about the local axle. Linear interpolation sets the rate between keys. Linear extrapolation continues it outside them. Check for competing modifiers and constraints. | A change of 60 degrees over six frame intervals gives 300 degrees per second at 30 fps. For rolling without slip, a wheel of radius r should travel pi times r divided by three over those six intervals. Check a rim mark against the floor and the opposite wheel. |
+| Paper | For a constant feed, keep the total displacement and move the second key from frame 31 to 121 with the first at 1. | At frame 31 the paper has traveled a quarter of its original distance. For stepwise feed, check whether movement stops during contact. |
+
+Evaluate translation noise and camera shake separately, after the clean pass. Confirm the active axis in the graph. Do not let a displaced axle detach the wheel. For a prop held in a paw, inspect the far side of the grip as well as the outline. A camera projection or cropped atlas can establish color and scale on an approved layout. Check every visible edge, lettering direction and the use rights before accepting that surface for a moving shot.
+
+## Find why a bright particle cue disappears
+
+For a small burst of luminous dust, compare the same frame at three stages.
+
+1. **Flight.** In a build with an emitter particle system, distinguish the source mesh from the object drawn at each sample. Verify the render mode, instance scale and emitter orientation. With a fixed seed and fresh playback from the simulation start, compare height and width before contact. Object-aligned velocity supplies direction. Surface normals add spread on a curved emitter. Damping and the integration timestep can change both reach and timing.
+2. **Contact.** Check that the floor has collision physics and belongs to the emitter's collision collection if one is set. Inspect the last approach, first rebound and next landing. Permeability allows some particles through. Inspect collision damping for lost rebound and friction for sideways travel. Keep airborne damping separate. A mass change alone is weak evidence for a bounce adjustment.
+3. **Visibility.** Inspect the shaded instances against the actual background with blur and glare bypassed for diagnosis on an approved working copy. Check emission on the instanced material. Compare the same camera with its intended shutter and then with the compositor active. In a build with Glare set to Bloom, verify that the processed image reaches the output as well as the viewer. Watch for a bright background merging with the cue or hiding the expression.
+
+Allow simulation lead-in before the usable range. Frames 60 through 90 inclusive supply 31 images. Mark the exact frames retained by the edit and check the adjacent shots at delivery speed.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

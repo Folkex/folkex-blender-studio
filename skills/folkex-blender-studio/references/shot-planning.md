@@ -936,6 +936,12 @@ With light, exposure, view transform and camera fixed, compare the highlight on 
 
 For a faint passing shadow, compare matched frames with the caster present and absent. Use the same focus distance, sampling and light in both. Follow one patch underneath the moving shadow and a second one outside it. A rack focus, noisy preview or a change in the light itself can mimic a soft transition. Check the animated caster from the light side as well as the camera. Its body can stay outside the frame while its shadow crosses a readable mark.
 
+## A moving shadow can lead into a focus pull
+
+Scrub the last few frames of the outgoing shot and the first few of the incoming shot. Mark the last clear view of the subject, the onset and direction of the darkening, the cut, the first edge to come into focus and the moment the new subject becomes identifiable. An outgoing shadow can direct attention into a soft incoming image even if no object crosses the cut. Check whether a bright blur on the opposite side pulls the eye away.
+
+Play the join silently, then with its intended sound. If the outgoing mark disappears before it can be read, compare an earlier shadow entry with a later one at the same cut. If the incoming image feels stalled, check the gap before the first sharp edge appears. Make one timing change per trial. A convincing transition in the edit can establish rhythm without proving that the shots share a light direction, lens or continuous motion.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an edit check for a moving shadow followed by a focus pull, including trials for a missed detail or a distracting bright spot.
+
 - Added checks for changing material contexts on scanned trim and for a shadow crossing a focus pull.
 
 - Added a review of count changes, thin joints, shared materials and the support of a cropped hanging ornament.

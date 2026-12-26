@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for inherited plant assets, leaf occlusion and multiple material branches affected by a revised texture.
+
 - Added a two-slot portrait review with independent checks for fiber detail, expression and surrounding shots.
 
 - Added a particle hair check for a sparse forehead patch, unintended surface shaders and side light that hides the eye.

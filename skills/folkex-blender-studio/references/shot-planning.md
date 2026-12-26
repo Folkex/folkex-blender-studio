@@ -896,6 +896,14 @@ Keep one Render Result in a populated slot. Select a different slot before rende
 
 Read the same eye and ear at equal zoom. At full size inspect the roots, highlight shape and skin detail. At delivery size decide whether the gaze and expression still read. Check the entrance and exit cuts. A warm rim can be beautiful in isolation while a cooler face gives clearer separation between two warm scenes. Name the reason for the choice. Keep wire-like strands or low-resolution maps on the repair list even if one lighting angle conceals them.
 
+## Keep a foreground leaf clear through the performance
+
+Record the exact plant variant and season. A full plant in a library can link to another variant for its materials and textures. Inspect the library records before declaring a leaf map missing. A suffix on an object in the shot may identify a duplicate. Confirm the source asset using its browser entry and links. Keep an intact pack with the relative directory structure.
+
+Inspect the nearest leaf against the eye at entry, closest approach and exit, then play the full interval. Use an external angle to check physical clearance. Use the camera with selection outlines hidden to check whether the blurred edge obscures the expression. Correct the leaf placement before changing the animation.
+
+If a close-up also prompts a texture revision, trace all branches of the image. A color map feeding a roughness ramp can change the highlight as well as the marking. A second shader may still sample the original through a different image node. Compare dimensions, alpha handling, UVs, material users and both branches on the approved working copy. Report any sharpening as a variation. More pixels alone do not establish restored detail.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

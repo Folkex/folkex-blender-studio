@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a spill check for selective color changes, plus a way to verify the direction of a printer-light control in the installed build.
+
 - Added a same-frame check for inactive grading sections, provisional presets and brightness shifts after color adjustments.
 
 - Added a pre-grade screening procedure that separates visual defects, sound cues and requests requiring separate render passes.

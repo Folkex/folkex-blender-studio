@@ -1737,6 +1737,12 @@ Record the selected clip, active effect, section switches and numeric values tog
 
 Keep a reset reference beside any trial preset. Compare a neutral surface, the subject's signature color and a bright edge. After adjusting color density, check perceived brightness and edge detail again before changing exposure or the white point. Record the direction of each numeric change separately from the visual result. A control called “white point” can move down while the operator is trying to brighten the image.
 
+## Choose the scope of a color correction
+
+Name the target and two areas to protect. For a dull subject, one useful alternative to increasing its saturation is to quiet a bright background accent. Keep that change in a separate slot. With the sampled hue selected, view its mask across the whole frame. Check distant props, fine highlights and the soft boundaries of the subject. Narrow the range until unwanted response subsides, then make sure the intended surface still reads as one shape. Hide the mask and compare the result at viewing size. If narrowing breaks up the subject before the spill disappears, request a verified spatial matte or return to the original.
+
+Use tonal balance for a cast shared by shadows, midtones or highlights. The dark side of a face and dark furniture may fall into the same zone. For a printer-light control with ambiguous direction, hold the other axes neutral and compare a small positive and negative step against the same neutral patch. Record the response, build and strength before copying settings. Recheck both the protected areas and the subject on adjacent frames.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

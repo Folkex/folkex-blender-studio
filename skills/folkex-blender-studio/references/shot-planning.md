@@ -565,6 +565,18 @@ A pet has dropped a worn toy beside a low wall. The foreground can appear convin
 
 Compare the material with its relief branch isolated. Dark paint in a color photograph may become a pit when sent to Bump Height. Inspect under changing light, then check the silhouette for missing geometry. Normal strength cannot produce a projecting edge. Confirm permission to use the image and retain the original material for comparison.
 
+## Test the action that most depends on contact
+
+Write down the relationship that must survive the transfer. An overarm throw needs a plant, a release and a recovery. A two-handed swing needs both wrists to remain at distinct, nearly fixed points on the same handle while the torso turns. A good throw gives little evidence about the swing.
+
+1. Inspect the take at ready, plant, peak speed and recovery. Mark where hands overlap, a leg crosses the furniture or a prop leaves frame. Check whether a curved approach came from the actor avoiding an obstacle. Keep the performer's path separate from errors introduced by the solve.
+2. If detection is available, trace each elbow to its own wrist through the overlap. Check the adjacent frames for a swap. Establish whether the service can save an edit. Seeing markers says nothing about permission to save changes.
+3. Compare the solved figure to that same take in front and side views. Track the distance between grips and the angle of the line through the wrists. A body solve may supply no prop transform. For a rigid prop, compare the two hand contacts in the prop's local space. A drifting secondary hand needs investigation even if the grip looks plausible head-on.
+4. Record input cut, output frame rate, joint set, first pose, export skeleton, travel mode and any foot or collision options. To isolate an export problem, compare the same take with only that choice changed. If several choices and the performance changed together, keep the cause open.
+5. Inspect the target in its actual shot. Verify the action still reads at the intended distance and blur. Reserve a separate close view for feet and grips. Check that a static calibration frame does not flash at the start of playback.
+
+For a pet carrying a toy, the useful question is whether the same spot on the toy stays at the muzzle during a turn. Mark pickup and release explicitly. A human body solve supplies no direct evidence for jaw contact or paw placement. Use approved local references. Sending a performance to a service requires separate authorization.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

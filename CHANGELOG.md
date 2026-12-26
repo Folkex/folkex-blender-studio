@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a comparison of source footage, joint detection, solved motion and target grip, with checks for changing export and pose settings.
+
 - Added separate tests for a projected setting, the contact surface and texture edges on a rounded foreground prop.
 
 - Added camera checks for pedestrian speed, repeated walkers, passing shadows and lighting decisions at thumbnail size.

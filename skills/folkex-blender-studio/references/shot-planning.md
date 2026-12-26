@@ -676,6 +676,20 @@ Read the active brush and its displayed size and strength at each pass. With a s
 
 For an asset with separate head and body shaders, trace base color, roughness and normal connections independently on each side. A shared roughness group may coexist with a bump branch on only one slot. A connected Bump node with zero strength contributes no relief. Where an image supplies both color and height, check whether painted marks become false ridges. Keep any proposed geometry repair separate from a reference review.
 
+## Will a background scan hold up through a camera move?
+
+Look around the character's outline in the opening, middle and end frames. Identify the visual cue that actually locates the scene, such as a row of arches against open sky. Check its value against the darkest parts of the character. A pale wall can separate two dark ears while a saturated roof can compete with them even through shallow focus.
+
+Inspect the scene from outside the camera to locate the boundaries of each scan. In the shot, follow the line where the scan ends as the camera moves. Foliage may break up that line at one angle and reveal a floating wall at another. Keep the sky shapes needed to convey the weather. Confirm the active tree's species, variant and season from its object and library entry. The visible browser thumbnail may already have changed.
+
+## Does a repeated flame stay on its wick?
+
+For a defocused lamp, first check the size and saturation of the vessel at delivery size. Even a tiny patch of brass can draw the eye away from a mostly gray character. Inspect the flame separately with its supporting geometry visible.
+
+- Trace the movie's color and alpha sockets to the actual shader inputs. Record which channel supplies opacity and check for dark borders. Confirm frame range, start, offset, refresh and wrapping before interpreting a motionless preview.
+- Follow the bottom of the card relative to the wick at both extremes of camera travel. Copying the camera's world rotation can keep a correctly aligned plane parallel to the image. It does not add volume. An offset origin can make the base of the flame sweep sideways. Check for this movement against the rim.
+- For several lamps, verify which material and texture settings each instance shares. Compare the moments when each flame bends or dims. Different offsets into the same loop can separate repeated gestures, but offsets a whole cycle apart can coincide. Inspect a wrap and the return to idle. Confirm any required light on nearby fur or stone separately from the visible flame.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

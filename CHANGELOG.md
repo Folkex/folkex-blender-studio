@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added shot checks for cut edges on scanned backdrops and independent playback of small flame cards.
+
 - Added checks for an ear rim that appears swollen under wet highlights, including view-dependent smoothing and separate materials.
 
 - Added rain checks for emitter depth, arrival time, motion blur, shared wetness and contact evidence.

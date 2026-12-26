@@ -450,6 +450,12 @@ Use a rendered camera view alongside a solid view. Display an obstructing flag a
 
 Read the active focus target before copying the distance. When the object controls focus, note its origin and check where the sharp plane actually lands. Test the widest intended aperture for contact clarity and the smallest for exposed repairs. Return to the chosen aperture and record the accepted frame. Keep exploratory values out of the delivery settings.
 
+## Trace a thin hanging line through the frame
+
+If the line looks wrong, first name the symptom. Angular bends along its length call for a look at spline resolution. A faceted cross-section points to bevel resolution. Thickness depends on bevel depth, transforms and image scale. A stiff arc may need one extra control point to shape the sag. Check the sampled path in solid view, then remove the selection overlay and inspect the actual delivery size. A colored outline can make a nearly invisible cord appear continuous. Check the falloff at the far end and the gap at the fastening point independently.
+
+When a photograph suggests a new ornament, write down the visible evidence and the unknowns separately. A dark terminal shape can justify leaving space below a knot even when its material and purpose are unclear. Preserve the current camera. Test the angle suggested by the image with the existing props and compare silhouettes at thumbnail size. If the proposed ornament contains eyes or a face, decide whether it should become the first read before adding it to the production list.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

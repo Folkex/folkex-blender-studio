@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a reference-to-edit workflow for tagging visual evidence, tracking open alternatives and comparing a finished action to a timed panel by sound cue.
+
 - Added guidance for revising a short production brief, including edit length, capture hardware, target evidence and exploratory work.
 
 - Added a story selection example that links a familiar sound, a wrong guess and a visible change in a pet's response.

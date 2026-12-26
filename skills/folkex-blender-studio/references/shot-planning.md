@@ -39,6 +39,16 @@ Write one sentence with a point of view, an intended audience and a change the a
 - **Time and money.** For each option list the hours it might save, integration and revision hours it adds, the approved cost and the source of each estimate. Record a range if uncertain. An allowance alone establishes neither availability nor a purchase.
 - **Scope.** Label a proposed experiment separately. For example, a moving camera and a simulated curtain each require different review passes. Which one reveals the arrival? Account for the extra occlusion checks or a cache rebuild before committing to both. Preserve agreed requirements and record any unresolved dependency.
 
+## Turn reference images into decisions for the edit
+
+Start with a subject, then narrow it to visible questions. For a pet emerging from a blanket, a wide view may explain how the cloth rests on a cushion. A closer view may show where the nap changes direction under pressure. A sequence can answer when the fabric falls away from the ear. A single attractive still cannot resolve all three.
+
+Keep the origin, intended use and limitations with each reference. Group examples by the question they answer. Separate private study material from assets cleared for delivery. For original design, describe the useful relationship in your own words and choose a silhouette and staging suited to the new character. For an exact comparison, retain the specified sources and flag any missing original.
+
+For each timed panel, record the incoming cue, the first readable action, the outgoing cue and any open choice. Keep spoken words, action notes and alternatives in separate fields. A note about wind suggests intended motion. Look for scene evidence before attributing that motion to a force field.
+
+Compare a draft and a finished sequence by a shared event, such as the second knock. Count frames from the knock to the first ear movement in each version. A draft still may become a turn, a pause and a step across three cuts. Check whether the viewer still sees the ear before the face, whether the pause survives and whether the gaze lands on the door. Report each change separately. If two treatments remain on the board, mark which one the final shot actually uses.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

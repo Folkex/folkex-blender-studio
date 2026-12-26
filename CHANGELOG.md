@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a check for fold thickness, reflected gaps and unresolved support contact.
+
 - Add a controlled skin test for pale lines, strong reflections and lost volume.
 
 - Separate focal depth, bump scale and opacity for liquid seen through a small opening.

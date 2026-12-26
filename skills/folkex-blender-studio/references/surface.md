@@ -36,6 +36,12 @@ Mark the line against a crease or silhouette. Save a full view and a small rende
 
 If reducing subsurface weight suppresses the line but leaves the form flat, restore it in small increments at a fixed radius and scale. Compare the line and the softness of a neighboring thin edge together. Recheck in a second pose and at final size. Record which control changed the symptom. A response to scattering alone cannot identify the underlying mesh or texture fault.
 
+## Verify a thin fold against a polished support
+
+Inspect the open end in Solid and identify whether the thickness comes from a live modifier or modeled side faces. On a copy, inspect both sides after a small offset along normals. Watch for crossings at the inner radius and a pinched seam at the turn. Limit any proportional adjustment to the intended span and check whether the opposite layer moved.
+
+Inspect the contact line from a grazing angle without reflections, then from the shot camera with reflections restored. A dark doubled contour can coincide with a real gap. Check several points around the rim. Compare the corrected frame with the original at delivery size and log any unresolved contact separately from the decision to retain the shot in the edit.
+
 ## Fit a colored inset without repainting the donor
 
 1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.

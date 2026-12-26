@@ -1327,6 +1327,12 @@ Check incidental print where it is largest and sharpest. Inspect the prop from t
 
 When a foreground metal surface changes, compare the input socket and its incoming wire on both sides of the change. A value displayed after a roughness map has been disconnected cannot describe the earlier mapped result. Record the connection, the scalar and the frame separately. Use the width of the moving reflection to assess the final appearance.
 
+## Check an accent that already exists in a texture
+
+Rotate the source under a steady light. Watch the accent's contour, highlight and shadow relative to the folded surface underneath. If the accent stays flat, find its edges on the color map. Before adding volume, check the diameter and contact point against the reference from the front and at grazing incidence. A colored crescent under a sphere can be the original baked mark. Enlarging the sphere to hide it can ruin the scale, and moving it down can bury its silhouette. Flag the texture conflict and keep any proposed cleanup on an authorized copy.
+
+Inspect the shading in stages. A scalar connected directly to a normal socket can turn the lit side dark. Trace the scalar through Bump Height and the resulting normal to the shader. With coordinates fixed, lower noise scale gives broader features. Tune their strength separately. Freeze opacity while judging subsurface scattering, then compare the outline and the visibility of the underlying texture if alpha changes. Finish at shot size, where the brightest glint may be the only surviving cue.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

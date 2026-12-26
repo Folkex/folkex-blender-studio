@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a rotation check for raised accents on textured scans and a way to isolate bump, scatter and opacity changes.
+
 - Added an edit review for crossing foreground objects, projected print and a roughness link that changes between views.
 
 - Added a plan and profile check for reusing a food surface in another vessel, with a separate test for woven borders.

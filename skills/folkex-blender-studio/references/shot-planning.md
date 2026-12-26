@@ -1175,6 +1175,14 @@ When a subject occupies too little of an orbit, compare the existing shot with a
 
 For a nearby chair or branch, scrub to the first overlap, the deepest crossing and the exit. In a silhouette view, check whether the foreground hides an identifying feature, especially at the intended cut. Then check the same frames with the chosen world lighting and depth of field. A blurred edge can leave a readable outline while its shadow obscures the feature. Move the foreground object slightly sideways and compare both passes again with the camera unchanged.
 
+## Check three landmarks before masking a projection
+
+A replacement image may match the subject in outline at first glance while moving a lip, a tip or the exposed underside. Preserve the source camera and the uncropped frame. Overlay the projected UVs on the new image. Align two widely separated landmarks, then inspect a third away from their line. If the third misses while the first two fit, a simple translation cannot fix the discrepancy. Check image aspect, cropping and camera framing before editing the UVs.
+
+For a small discrepancy, move only the affected UVs with a limited falloff. Watch nearby folds and any faces sharing the projection. If the repair drags another edge into the background, restore the original layout and record the views for which it fails. Compare both ends of the camera move with the registration view.
+
+Inspect the image alpha and the final shader connection separately. Black RGB can be fully opaque. A ramp made from brightness can punch holes through dark surface markings. Check edge coverage against contrasting backgrounds and verify that the underside remains solid. An attractive central still establishes neither usable alpha nor coverage from another angle.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a moving camera, mirrored lettering, photographed shadows and ring clearance.
+
 - Added checks for inactive source variants, smoke attachment and glare settings through a focus change.
 
 - Added a diagnostic for duplicate emitters and a way to distinguish particle age limits from collision boundaries.

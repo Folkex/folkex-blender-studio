@@ -828,6 +828,14 @@ For an upright steam card, place the first visible wisp in relation to the sourc
 
 Read the image before and after compositing. Record whether color fringes are introduced upstream of glare. Compare halo profiles on the same frame, then separate tint, the highlight threshold and strength. A red halo near a bright center can evoke halation. Treat that as an aesthetic observation. Confirm whether the halo hides the attachment, changes the apparent spark color or removes the faint steam at delivery size.
 
+## Inspect a hanging sign from a following camera
+
+Read the camera location and lens at both ends of the move. If the lens stays fixed while the camera closes the gap, compare the change in size of the sign with the change in spacing to the distant wheels. Inspect the attachment relative to a nearby bolt before attributing that motion to a swinging sign.
+
+Check an asymmetric letter and the entire border after projection. A mirrored island can look correct at thumbnail size. Inspect the face, narrow edge and inset separately. A chain shadow in a photograph will remain fixed in the print even after adding a real moving chain. Check texture rights and obtain the original clean artwork before committing to that treatment.
+
+Verify scale before making an even rim. Separate the printed face from the material on its surround. Check both rings obliquely against the holes in the sign and support. If a duplicate ring served as a cutter, compare it again after reshaping the visible ring with proportional editing. A plausible opening at rest gives no assurance of clearance at the extremes of a swing.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

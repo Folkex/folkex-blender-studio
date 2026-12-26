@@ -1379,6 +1379,12 @@ Before applying a Boolean to a dense open sheet, record the active object, opera
 
 For a glossy transparent surface, inspect a clear reflected edge before attributing any change to thin film. Hold the view and lighting fixed and record the visible difference against zero thickness. If the effect is barely perceptible, document the uncertainty and keep the comparison separate from any tint or surface relief change.
 
+## Trace the outputs when a displacement preview turns black
+
+Read the mask alone first. For Voronoi Distance, note the distance metric, scale, ramp polarity and stop positions. More cells across the same surface and smaller bright regions inside each cell are different adjustments. Restore the shading connection before assessing relief. Trace the surface shader into Surface and the height signal through Displacement into the separate Displacement socket. An empty Surface input can make further subdivision tests misleading.
+
+Check the material displacement mode, the available mesh detail and the rendered view together. Inspect the result at a grazing angle with the relevant area in focus. Confirm any real profile change before reporting geometry displacement. Compare absorption separately and establish whether the mesh encloses a volume. A darkening observed on an open sheet is insufficient evidence of a physically meaningful liquid depth.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

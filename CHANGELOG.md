@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for Surface, Displacement and Volume after switching away from a monochrome mask.
+
 - Added a check for two visually similar scan listings, open liquid surfaces and ambiguous thin film changes.
 
 - Added UV checks for narrow striped props and a way to distinguish scan brightness, surface relief and reflected highlights.

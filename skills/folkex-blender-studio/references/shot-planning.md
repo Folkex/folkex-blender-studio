@@ -1659,6 +1659,12 @@ Compare the insert with its neighbors. Identify a plausible source of light and 
 
 For an object being made on camera, inspect how the material arrives, where it touches and whether the path is continuous. A sequence of finished shapes can look convincing in a still while leaving the action unexplained. Record the missing event before committing to a simulation.
 
+## Verify what changed between the layout and the graded shot
+
+Compare the overhead arrangement with the camera. Trace a run of neighboring pieces and inspect the gaps where a continuous action would connect them. A row of separate pieces can suggest a sequence while leaving the pouring motion unresolved.
+
+For a fair review, compare the ungraded moving shot with the same frames after finishing. Inspect the size and movement of bubbles at the food boundary as well as the texture across the whole frame. Grain and bloom can affect apparent activity. Record a proposed prop or action separately if the finished shot never shows it.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

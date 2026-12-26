@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for a repeated food layout, motion and finishing effects across an edit.
+
 - Check the light that places a subject in its surroundings and the physical action implied by a reference.
 
 - Test a background actor for intrusions, attachment issues and readable movement behind a counter.

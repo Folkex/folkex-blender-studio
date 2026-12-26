@@ -402,6 +402,17 @@ On reopening a shot, put one visible defect, the evidence for it and the next re
 
 Log the first trial and the last legible graph separately. A jump in the recording can hide an output change or a new operation. Keep unexplained steps open.
 
+## Separate a painted mark from a projected shadow
+
+A stain should follow its surface. A cast shadow can travel across several surfaces. Diagnose these as two different alignment problems.
+
+- For a decal, check the card in profile and the mark in camera. Look for an edge that peels away, intersects an uneven return, eclipses hardware or casts a rectangular shadow. Inspect the alpha route and the selected object's shadow ray visibility. Record the source setting. In an authorized edit, limit any ray change to a card that represents a flat mark. Keep actual shadow casters intact.
+- Find the cause of the mark. A repair can follow a construction joint. A drip should have a believable origin and direction. Check that an exact mirrored copy does not create a conspicuous pair.
+- For an intentional shadow, compare the clean framing with two versions at the same exposure and light angle. Try a recognizable outline and a smaller fragment. Ask a viewer what they notice first and what they infer. A personal association with an object may require context the audience does not have.
+- Inspect the result in the intended camera move. Recheck it after any world rotation. If an experiment distracts, retain the clean version and note the rejected choice with a reason. Keep the original dependency list intact for comparisons.
+
+When reconstructing a recorded decision, check the Outliner after the cut. An empty collection can survive removal of its contents. A visible entry can persist after a verbal rejection. Verify render visibility and the actual image.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

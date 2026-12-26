@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for decal contact, unwanted shadow cards and the readability of intentional off-camera shadows.
+
 - Documented how to trace an edge treatment across graph revisions and tell a tonal overlay from a material change.
 
 - Added a camera check for how seam dressing changes the story, with contact height and shared material checks.

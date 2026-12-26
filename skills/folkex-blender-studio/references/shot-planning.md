@@ -1197,6 +1197,14 @@ When a reference includes its own container, compare the center and both project
 
 Inspect the closest approach in focus and then the intended camera move at delivery size. Look for a shrinking gap on one side and a dark seam on the opposite side. If both change when the assembly moves, check parenting and contact height before remapping. If several containers share a shader, confirm the active data and material users before adjusting one. Compare the shadow under each base with the actual support height. Shared reflections can make two touching parts look fused.
 
+## Revisit support contact after choosing the environment
+
+Choose a frame where the base is visible. In the same camera view, compare the surroundings reflected by the support with the shadow beneath the subject. Under a bright interior, a reflected window can wash out the small cue that places a subject on a table. Compare a second environment orientation at fixed exposure. Watch the contact point as the bright patch moves.
+
+If the apparent gap persists, check the underside from a low side view, then scrub the assembled motion. A gap that changes when the group moves deserves a transform check. If the geometry stays seated and contact disappears only in the glare, inspect the support finish and lighting. A dark reflection underneath the subject can also look like an opening.
+
+Play the actual cut at its intended size and then inspect its first and last unobstructed frames. Record a remaining support issue even if the cut is too quick to expose it reliably. Keep that issue attached to the shot when proposing a longer hold or a different camera path.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

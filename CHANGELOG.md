@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving contact test that distinguishes a distracting reflection from a floating subject during a fast cut.
+
 - Added a rim contamination check for projected inserts and a separate contact check for shared vessel materials.
 
 - Added a comparison for directional streaks on metal that isolates normals, reflectance and texture mapping.

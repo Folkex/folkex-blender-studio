@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a test for wheel rotation beyond the keys, angle units and sliding fabric in a close shot.
+
 - Documented how to inspect generated pins, stale point counts and the moving end of a thin strand.
 
 - Added a way to catch dangling Hook references, changed modifier order and reversed fabric motion.

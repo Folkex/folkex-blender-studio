@@ -788,6 +788,14 @@ Compare the add-on panel, the native Cloth cache and the timeline. Their ranges 
 
 If one end looks stuck, follow that end against the needle through several adjacent frames. Record both Hook strengths and the actual target transforms. Reducing one strength can leave a tip short of its intended position. Evaluate the full stroke at the intended focus and shutter, then compare delivery size. A weakly visible strand can still leave a conspicuous fixed highlight.
 
+## Check the drive wheel and the contact surface separately
+
+Mark a spoke, a stationary screw, a fabric motif and the nearest fingertip. Follow them at the lowest needle position on successive strokes. If the spoke turns but the motif pulls ahead of the fingertip during a supposed hold, the drive and the contact tell different stories. Measure drift relative to the screw. Check the fabric transform and animated texture coordinates before retiming anything. Retiming a finished clip changes how fast the slip occurs and leaves the relative displacement in place.
+
+Inspect how the wheel stores orientation. Constraining a transform to local Z does not turn the Z component of a quaternion into an angle. Keep existing rig animation intact. On an independent single-axis control, an Euler angle can express a signed rate directly. Compare the angle one frame before and one frame after the final key. Linear interpolation sets the path between keys. Extrapolation controls continuation beyond them. Check for other keys, modifiers and drivers when the readings disagree.
+
+For a driver, measure two frames and compute the difference in radians per frame before matching the machine. A driver expression of `frame/5` gives 0.2 radians per frame. Frames 1 and 49 should read about 11.46 and 561.50 degrees on an unwrapped display. This verifies a rate. The number of strokes per turn and the starting phase still need independent reference. Check the return arm and the thread path in the final crop. Moving an unrigged linkage behind the housing can hide an inconsistency without solving the mechanism.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

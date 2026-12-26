@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a repeated hand action, a changing prop grip and the displaced pivot of a separated handle.
+
 - Added a camera and side view check for splash contact, a sequence audit and a comparison of rendered drops and surface spray.
 
 - Added shot checks for cut edges on scanned backdrops and independent playback of small flame cards.

@@ -698,6 +698,14 @@ If the shot already has falling rain, record which system renders the streaks an
 
 Use the height of individual arcs to judge rebound, the width of the footprint to judge dispersion and the number of visible contacts to judge density. For an outline that looks covered in foam, check droplet radius at delivery size first. Play the result at normal speed and check that the underlying contour survives. Preserve the original settings and state which differences were actually tested.
 
+## Check a repeated grip before adding camera motion
+
+Watch the hand against a stationary reference, then view it through the final camera. For a bell in one hand and a moving bowl in the other, track the low point of the bell, the gap between the hands and the visible rim at each reversal. Check one frame on either side of the repeat. A duplicated row of keys past the scene end can affect interpolation without appearing as a second cycle in the export. Record the rendered range, the last key inside it and the next key outside it.
+
+If the wrist buzzes, separate the keyed swing, the rotation modifier and the camera contribution. On quaternion curves the strength of noise on a component does not represent an angle in degrees. Inspect the resulting orientation and grip contact. Compare the same movement with a steady view before deciding how much handheld motion to retain. Shake that hides a sliding finger in one pose can reveal the slip on the next reversal.
+
+Before changing a handled prop, count its independent fire sources and check which fingers are visible around the new profile. A narrow loop and a thick wooden cylinder call for different contact poses. When separating an imported handle, include the full shaft and end cap through the depth of the mesh. Inspect the reverse side for missed islands. Mark the attachment point and watch the origin. **Origin to Geometry** moves the pivot to the mesh. **Geometry to Origin** shifts the mesh to the pivot and can put the handle inside the bowl. Verify the joint in a second view before turning or binding it.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

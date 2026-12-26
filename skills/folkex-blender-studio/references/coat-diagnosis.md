@@ -20,6 +20,14 @@ Block a low or medium weight band along the intended growth region. Orbit to che
 
 Compare the weight overlay with the roots after binding the group to particle Density. Match the displayed and rendered child amounts for the first small comparison. If the intended strip still reads as a solid sleeve in profile, assess length, angle and strand diameter separately. Recheck the bare contact area after closing the grip and inspect the final camera crop before adding detail.
 
+## Distinguish a combing fault from a stalled hair preview
+
+Inspect a limb from the side and along its axis. Opposing sweeps can leave a parting down the middle. Use a low-strength Comb pass across one small patch and inspect it from the other side before adding roots. Where a gap persists, check the density mask and use a small Add count for genuinely missing guides. Inspect the generated children after leaving Particle Edit. Keep the initial parent length, the relative child length and the brush strength as separate observations.
+
+Save a version before changing preview mode. Read the viewport status. A first kernel load can leave the view blank while initialization proceeds. Record any actual error and distinguish this wait from an application exit. On an approved diagnostic copy, compare the same small region with and without the particle display. Record both visibility switches and restore them after the test. A faster bare emitter narrows the search without proving the cause.
+
+Check the particle Render material even after connecting a dedicated hair shader to Surface in a new slot. Until that slot is selected for the particles, they can still shade with the emitter material. Compare a slot change and a change in child counts independently before drawing conclusions about performance.
+
 ## Read the stack in evaluation order
 
 Record the rest surface, its UV map, region masks, guide count, point count, modifier order, material inputs and final deformation. Distinguish guides, evaluated strands and visible fibers. Counting editable curves cannot tell you the rendered density. Dividing points by curves gives a mean sampling rate, which says nothing about how many children are generated.

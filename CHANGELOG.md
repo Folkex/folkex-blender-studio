@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish crossed particle guides, slow kernel startup and a hair shader linked to an unused material slot.
+
 - Add checks for limb hair around a grip, including paint group isolation, weight transitions and silhouette thickness.
 
 - Check gloss map polarity independently of a tint and test the smallest useful foreground silhouette throughout a move.

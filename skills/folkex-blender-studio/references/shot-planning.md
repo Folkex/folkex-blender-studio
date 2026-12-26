@@ -1653,6 +1653,12 @@ Before reusing an actor, verify the source scene, rig, clothing, action and scal
 
 Compare each candidate separately in the same camera range. Test a placement behind the working surface where one gesture can establish activity. Watch the hands against the props and the clothing through the gesture. Check the visible strip of any mapped sign again after the actor is in place.
 
+## Give a tight insert a place and an action
+
+Compare the insert with its neighbors. Identify a plausible source of light and the smallest cue to the surrounding place. Keep the composition fixed while comparing environment direction. If the subject disappears, test a restrained local light with a compatible color and compare with it off. Check the highlight on the focal object and the depth retained among its neighbors.
+
+For an object being made on camera, inspect how the material arrives, where it touches and whether the path is continuous. A sequence of finished shapes can look convincing in a still while leaving the action unexplained. Record the missing event before committing to a simulation.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check the light that places a subject in its surroundings and the physical action implied by a reference.
+
 - Test a background actor for intrusions, attachment issues and readable movement behind a counter.
 
 - Add checks for scratch scale, ramp endpoints and child alignment across a row of small props.

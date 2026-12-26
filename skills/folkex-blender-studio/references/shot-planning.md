@@ -844,6 +844,12 @@ Choose the local rotation axis by testing a small turn through the hinge before 
 
 Camera shake has its own controls. In the inspected Camera Shakify 0.5.1 package, Bike On Gravel (2D) contains three rotation channels and no location channels. The Scale control multiplies the location contribution. It cannot amplify this preset's rotations. Inspect Influence for overall amplitude and Speed for timing. Check the installed revision and the preset's actual channels before drawing conclusions from a Scale change. Compare motion of a fixed feature on the vehicle with the swinging sign in the same frames.
 
+## Change the graphic without moving the mounts
+
+Measure the attachment centers before changing a panel from stacked to single-line text. Inspect the projected lettering and border first. If the physical face needs different proportions, keep the holes registered to the supports and alter the free margins where the design allows. Recheck cutters and fasteners after any scale change. A clean front view can hide a brace showing through the face when the panel swings back.
+
+Inspect the faces selected by Select Similar → Coplanar before insetting a region. Adjacent trim on the same plane can also qualify. Check clearance from the side and at maximum tilt. For small projected fasteners, compare the UV island against the intended patch. A sphere can inherit an entire printed label, or the label can already contain a painted screw. Inspect a grazing view for a doubled head and for highlights that stay painted in place. Recheck both ends after duplicating.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for mounting holes, recessed faces and projected fastener details after an aspect ratio change.
+
 - Explained how to diagnose a drifting hinge, separate rotational noise from camera motion and verify what Camera Shakify Scale controls.
 
 - Added checks for a moving camera, mirrored lettering, photographed shadows and ring clearance.

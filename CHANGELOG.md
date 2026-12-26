@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for layered openings, front registration and curved inserts before fitting moving displays.
+
 - Added sidewall UV checks that protect the printed face and a profile check for modeled fasteners.
 
 - Added a camera test for instrument readability and a UV workflow for fitting a printed plate before beveling its rim.

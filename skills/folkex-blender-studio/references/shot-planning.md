@@ -513,6 +513,14 @@ When the face reads correctly but a bevel stretches the print, save the current 
 
 Before adding modeled screw heads, inspect the source for painted screws. Register their centers from the front and check the seating depth in profile. Review the closest frame for a doubled shadow, exposed painted crescent or faceted silhouette. Choose the lowest resolution that preserves the outline in that view.
 
+## Align a curved insert behind a flat opening
+
+Use a straight-on reference to identify three independent surfaces where a dial has depth. The fascia carries the labels, a recessed mask shapes each aperture, and indicators sit behind it. An oblique view can establish how far the mask sits behind the frame. A frontal photo alone cannot establish a mechanism.
+
+- Register a rough projection **before** cutting if the aperture centers depend on the print. Compare each center with the reference. A row of positions can have unequal gaps. For separate screw heads, clear any unwanted proportional influence and select each connected head without the backing plate. Position the individual UV islands over the matching marks on the source.
+- For a shallow bowed mask, retain a strip of faces across a beveled profile. Fit the depth from above and the width from the front. If capsule cutters turn into ovals, check nonuniform scale on an editable copy before beveling again. Leave the cutters long enough to pass through the deepest part of the bow.
+- Isolate the mask and hide the cutter display. Look through each opening against a contrasting background from both camera extremes. With Difference followed by Solidify, check the new rim for pinches and verify the inward offset against the normals. A convincing shaded preview alone cannot establish clean topology. A missed cut hides a digit. An oversized cut leaves printed ghosts or reveals a neighboring indicator.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

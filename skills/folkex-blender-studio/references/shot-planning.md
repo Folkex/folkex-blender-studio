@@ -456,6 +456,14 @@ If the line looks wrong, first name the symptom. Angular bends along its length 
 
 When a photograph suggests a new ornament, write down the visible evidence and the unknowns separately. A dark terminal shape can justify leaving space below a knot even when its material and purpose are unclear. Preserve the current camera. Test the angle suggested by the image with the existing props and compare silhouettes at thumbnail size. If the proposed ornament contains eyes or a face, decide whether it should become the first read before adding it to the production list.
 
+## Decide whether a sculpt works for this camera
+
+Before changing the material, name the most important visible patch and a few identity cues. Compare reference, unpainted shape and textured model from the intended angle. Include a side view to detect a flat back, a false opening or a painted detail masquerading as depth. At the closest approach, check whether eye outlines slide off raised lids and whether an attachment ring has clearance for the fastener. A good overall outline cannot rescue a broken patch that fills the crop.
+
+For an approved static import, keep the original in an isolated collection and evaluate a working copy beside a familiar surface under the existing key light. If only the new object looks too vivid, inspect its base color path and baked shading before rebalancing the whole set. Compare brightness and saturation separately. Keep the source texture intact and label trial corrections.
+
+For a pet face, add a deformation review. Compare a full blink, an asymmetric gaze and an open mouth in a three-quarter view. Watch for painted features that swim across the mesh, a lid cutting through the cornea or teeth joined to the lip. A rigid ornament passing the camera check establishes no evidence about these motions.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

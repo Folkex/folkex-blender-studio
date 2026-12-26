@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added shot-specific review criteria for imported static reliefs and a separate check for deforming pet faces.
+
 - Separated curve thickness, sampling and sag checks and added a reference test for competing focal points.
 
 - Added a close-up scan test that separates focus targeting, flag placement, physical contact and scan defects.

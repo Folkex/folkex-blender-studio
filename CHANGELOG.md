@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Explain how to check a partial turn against edit duration, framing and a persistent aim target.
+
 - Document how to preserve subject offsets and test travel, aiming and continuity across subject changes.
 
 - Add a final lighting and motion review for weather shots with a partially sheltered subject.

@@ -1107,6 +1107,14 @@ Separate camera location from aim. A circle and Follow Path can provide travel. 
 
 Compare the image at four points around the orbit and both sides of a planned cut. Verify subject center, horizon, apparent scale and direction of background movement. If centering fails only on one replacement, inspect the placement control and aim height before editing a path shared by every shot.
 
+## Budget a partial turn across several cuts
+
+Record the actual timeline in and out, whether the out frame is included and the project rate. Use the intended playback duration to size the render range. A closed curve can carry a short arc. A complete turn is only necessary when the shot calls for one.
+
+Read the curve's duration and the change in Evaluation Time over the cut. With time-based travel and uniform evaluation, their ratio estimates the fraction of a turn. Check for fixed position, animated offsets and easing before using that estimate. Count intervals when measuring motion. A range from 1 through 120 contains 120 pictures but 119 steps between their centers.
+
+Give the camera a persistent aim target separate from the replaceable subject parent. Recheck the constraints after a swap, then review the first and last silhouette through the lens. Aiming keeps the target in frame. Check depth of field independently. Raising the path changes the view into the vessel, while increasing focal length from the same position tightens the crop.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

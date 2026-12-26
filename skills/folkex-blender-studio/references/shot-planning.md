@@ -49,6 +49,14 @@ For each timed panel, record the incoming cue, the first readable action, the ou
 
 Compare a draft and a finished sequence by a shared event, such as the second knock. Count frames from the knock to the first ear movement in each version. A draft still may become a turn, a pause and a step across three cuts. Check whether the viewer still sees the ear before the face, whether the pause survives and whether the gaze lands on the door. Report each change separately. If two treatments remain on the board, mark which one the final shot actually uses.
 
+## Know when to narrow a reference search
+
+Keep three observations beside a promising image. A photo shows a metal tag hanging below a collar. It suggests a pet stopping at a familiar door. The photo leaves open how far the tag swings, how it sounds and which way the pet looks. Use a moving reference for the swing and a separate observation for the response. Verify the species, place or activity from reliable context before treating a search result as representative.
+
+When new results keep repeating the same ideas, choose the missing detail that would change the shot. Search for the joint where the tag hangs, the lighting on worn metal or the delay after a sudden stop. For an original sequence, a close shot of the tag coming to rest can save a wide view only if the surrounding shots already tell us who stopped and where. Keep the face visible if recognition is the point.
+
+Inspect how the board stores each image. A local note can display an external address through a cached preview. Distinguish a remote link, an embedded image and a separate local file. Check the actual target, creator, permitted use and source quality. Keep model availability separate from image access. A catalog thumbnail cannot confirm the back of the tag, a working pivot, the scale of the attachment or permission to distribute it.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

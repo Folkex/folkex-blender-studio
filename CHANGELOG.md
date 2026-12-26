@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a stopping rule for reference searches, a test for using an insert and checks for remote previews on local boards.
+
 - Added a reference-to-edit workflow for tagging visual evidence, tracking open alternatives and comparing a finished action to a timed panel by sound cue.
 
 - Added guidance for revising a short production brief, including edit length, capture hardware, target evidence and exploratory work.

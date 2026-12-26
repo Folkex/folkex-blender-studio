@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a test for apparent connections between repeated shapes across focus, glow, halation and moving grain.
+
 - Added a scale test for repeated multipart props and a camera check for mirrored or cropped signs.
 
 - Added a test for shared leaf materials and a separate check of roughness contrast and reflection tint on polished metal.

@@ -1715,6 +1715,14 @@ Record the spacing between roots and the offset from a detail to its base. To ke
 
 Use a verified graphic and compare an asymmetric mark and the reading direction from the intended side. Check the face normal, UV orientation and object scale if the sign reads backward. After correcting it, compare the full front view to the first, widest and last camera frames. A panel visible in full from the front may contribute only a sliver of color below the subject. Record whether the shot needs readable words, a recognizable shape or only a color break. Check the entire move for unwanted fragments of the source image.
 
+## Can the viewer follow a continuous path?
+
+In the reference, trace one line from its start to the next turn and mark where it connects to its neighbor. Check the silhouette of the path as well as the gaps. Several isolated loops can fill the same area as a continuous strand while suggesting a different action. Review the full outline before choosing how many units to repeat.
+
+In the clean shot, mark the narrowest intentional gap, a join and a bright outer edge. Check each through the camera move and at delivery size. A highlight can disappear into the background as the angle changes. A connection that exists only during defocus needs another look at the geometry.
+
+Compare a clean frame, a graded frame without film effects, and individual effect passes at the same output scale. Check where bloom bridges the gap, where halation adds a colored rim and where grain masks a thin edge during playback. Keep the exposure fixed through these comparisons and check the combined pass last. A more pleasing finish does not show that the missing connection was modeled.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

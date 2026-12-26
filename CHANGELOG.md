@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Test a background actor for intrusions, attachment issues and readable movement behind a counter.
+
 - Add checks for scratch scale, ramp endpoints and child alignment across a row of small props.
 
 - Check small prop clusters, object origins and neighboring metal face assignments at delivery scale.

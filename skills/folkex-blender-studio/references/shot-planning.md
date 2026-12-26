@@ -1647,6 +1647,12 @@ With the camera fixed, watch a few identifiable tips of grass. Hold the noise ti
 
 Compare a clean background with one addition at a time. A blurred canopy can still create the strongest dark shape in the frame. Follow the edge of the moving silhouette through the cut and keep a record of the clean option.
 
+## Choose background activity through the moving camera
+
+Before reusing an actor, verify the source scene, rig, clothing, action and scale against the new set. Inspect the move from above and through the camera. Scrub through the nearest pass and note the longest obstruction of the focal object. A blurred shoulder near the camera can cover almost the entire shot between two clear endpoints.
+
+Compare each candidate separately in the same camera range. Test a placement behind the working surface where one gesture can establish activity. Watch the hands against the props and the clothing through the gesture. Check the visible strip of any mapped sign again after the actor is in place.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

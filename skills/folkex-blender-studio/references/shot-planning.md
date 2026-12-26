@@ -541,6 +541,20 @@ Check an alternate curb or fence through the shot camera. Even spacing can appea
 
 For constant travel, inspect the keyed interval and the outer portions of the position curve separately. Linear interpolation governs segments between keys. Linear extrapolation follows the end slope beyond the keys. Check the correct action and channel, then scrub just inside and outside each boundary. A flat end tangent can still give a hold. Confirm the road, contact shadows and reflected scenery cover the new positions through the final frame.
 
+## Keep passing pedestrians behind the main action
+
+With a moving camera, judge a walk against something fixed to the pavement. Compare a planted foot with a nearby post in successive frames. If the post and foot move together but cross the screen quickly, inspect the camera motion first. If the foot slips relative to the pavement, inspect the path speed and stride. Check the path from above for bends and from the side for changes in height. Check the figure's height against a familiar object at the same depth.
+
+For a Population Follow Curve setup, inspect one walk before raising Count. Record the source figures separately. Ten copies with different starting phases can still show the same coat and silhouette. Compare Random Start with the spline position seed and spread width. Watch the start of a stride, the spacing along the route and the clearance at each edge of the path separately. Record Reverse and Bidirectional Probability independently. Inspect the actual directions in the shot, especially with a small crowd.
+
+For a pet looking up as its owner passes, mark when each background head, sign and bright gap crosses an ear. If the face gets lost, compare that instant with the neighboring frames. A walker, a shadow and a pole call for different edits. Record the obstruction and its timing before proposing a change.
+
+## Decide when the light is ready for the next review
+
+Compare a short list of skies with framing, exposure and subject placement held constant. View the whole image at thumbnail size first. Name the first feature that catches the eye. Then check full size for the expression, surface detail and small bright reflections. Repeat in shadow, in the gap between shadows and during the actual story beat. A striking rim on the back of a head can coexist with unreadable eyes.
+
+Record the environment file, rotation, sky and sun strengths, ground projection settings and any edits inside the World group. A vertical Location offset in a Mapping node changes the sampled directions. Check the horizon and where highlights land before accepting it. Keep rejected trials distinct from the last visible settings. Record pending props or animation separately so a lighting choice can stand even while the shot is unfinished.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

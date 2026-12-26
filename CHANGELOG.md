@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added camera checks for pedestrian speed, repeated walkers, passing shadows and lighting decisions at thumbnail size.
+
 - Added a Geo-Scatter diagnostic for oversized instances, repeated crowns and motion cues lost behind dense planting.
 
 - Added a check for parallax, roadside gaps and finite set coverage when motion extends beyond keyed frames.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to check catalog duration filters, missing audition audio and the time actually available for the picture edit.
+
 - Added shot-specific inspection of scan edges, hosted model identity, independent motion and changes in a prop's purpose.
 
 - Added checks for comparing a timed edit with moving staging, distinguishing gaze from camera tilt and tracking shot revisions independently of render coverage.

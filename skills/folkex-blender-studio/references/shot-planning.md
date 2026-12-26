@@ -79,6 +79,16 @@ Consider a pet nudging a dish. A high view of a scan might show a crisp pattern 
 - Check the action. A spoon and dish appearing together may be joined in one scan. A stream of liquid may be static geometry. Verify independent transforms or animation data before relying on separation or motion.
 - Check the reason to keep the prop. An object remembered from childhood can motivate a personal film. If the audience changes, identify the gesture that makes that memory readable to someone seeing it for the first time. Keep unresolved items off the approved list and preserve the original for any exact comparison.
 
+## Separate a sound search from the length of the edit
+
+Start with what a sound must leave room for. A pet hears a soft latch, raises one ear and waits. Identify the interval where the latch must be clear and the pause the viewer needs to see. In an existing edit, check those intervals with the picture and each available sound layer. A description of excitement tells us little about whether the latch survives the mix.
+
+Record the target duration, actual search bounds, sort order, full source duration and region used in the cut. Sorting the shortest items first still respects the minimum in a duration filter. An alternate mix, a selection from a longer file and a separate short version can share a title. Check the source identifier and version, timeline in and out, frame rate and any fade. A playhead timecode may include a program start offset. Read the duration field separately.
+
+- A catalog tag can suggest a direction. Ask whether the choice supports this particular action and setting and which assumptions about the audience it makes. A place name alone cannot establish that fit.
+- A screen recording may contain microphone speech, a separate transition and one finished excerpt while omitting the audition feed. Mark comparisons you cannot hear as unresolved. A progress bar and a presenter's reaction do not recover the missing sound.
+- Keep source access, permission for this use and a proposed budget separate. If a picture track is empty, mark the audio as a timing reference. Wait for the first assembled cut to evaluate the response and its pause.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

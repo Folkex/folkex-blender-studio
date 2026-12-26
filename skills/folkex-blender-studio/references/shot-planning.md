@@ -1393,6 +1393,12 @@ Review each scale in isolation. A lower texture scale can give broader marks. A 
 
 Check the chronology of small details on generated meshes. Toppings that identify a plated dish can be distracting or implausible during preparation. Inspect whether they are pixels, separate parts or fused geometry. Verify the actual imported mesh count before judging production cost.
 
+## Verify the paint target before committing a correction
+
+Read the active paint image immediately before the stroke. Check the material slot and the image feeding the affected channel. Switching to base color just before saving does not establish which map received a clone stroke. Inspect changed images separately on the working copy. A painted highlight can disappear while a raised piece remains in profile. Check a side view and every instance that shares the material.
+
+Play the intended edit at delivery size. Track one small event against a nearby stationary feature. If camera rotation overwhelms the change, report the overall texture and leave the individual event unverified. Record proposed atmosphere separately until the composite is visible.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

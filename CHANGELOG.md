@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add alignment and near clipping checks for a camera-mounted bokeh plane.
+
 - Separate optical experiments, comparison evidence and final shot acceptance.
 
 - Distinguish local occlusion, environment selection and rotation in highlight tests.

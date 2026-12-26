@@ -1519,6 +1519,14 @@ Restore focus, aperture and the full camera frame. Inspect the image alone first
 
 Track brightness, surface haze and moving steam independently. A still can address the first two. Reserve the steam decision for playback. Treat proposed grading and grain as untested until the processed shot has actually been viewed.
 
+## Check a camera-mounted aperture mask before judging bokeh
+
+Identify the defocused highlights worth changing in a full shot. Keep a baseline with the original aperture. If the design calls for a textured plane, verify the exact licensed image independently of the camera setup. A manually constructed shader can still depend on a paid image collection.
+
+Inspect the plane edge-on. Match camera rotation and location, then give it a small forward offset along the aligned local axis. Keep the intended aperture centred on the optical axis during scaling. Check parenting through the camera move, including any changes in focus and lens settings. Confirm the near clipping distance permits the mask to participate without cutting into it. Use a distance appropriate to the scene.
+
+Trace coordinates through mapping and the image to the transparent surface. Confirm that the image resolves before assessing highlight shape. Compare the corners, subject brightness and background highlights with the baseline. Leave unrelated steam or haze changes for a separate playback check.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

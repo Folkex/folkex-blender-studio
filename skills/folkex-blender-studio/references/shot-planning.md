@@ -858,6 +858,14 @@ Now check the mapped result from the shot and from a wider angle. A support can 
 
 If an unrelated panel suddenly carries a fragment of the graphic, trace the face to its assigned slot and the shader to its actual image and UV input. Compare other users of the same material. An image displayed in the UV editor alone cannot establish which texture is shading the face. Restore the last known assignment before changing coordinates.
 
+## Time a moving shadow against the edit
+
+Keep a clean lighting pass for comparison. At delivery size, identify the feature that must read first. Check whether a wheel, rim or background highlight gets there first. If a foreground shadow appears to jump, step through the boundary and track the light on the same patch of the subject. Compare the shadow with the motion of a nearby rigid edge to separate subject motion from camera movement.
+
+For a series of upright blockers, measure the width and pitch of their **projected shadows** along the path. With nearly constant speed, dividing each distance by the crossing speed gives time in shade and time between entries, respectively. Multiply by the frame rate to estimate frame counts. For oblique light or changing speed, count the crossings directly. Narrowing a blocker shortens the interruption. It does not guarantee a softer edge. With centered origins and upright objects in Object Mode, Individual Origins and S then Shift+Z preserve height and center spacing while reducing the footprint.
+
+Preview the plain and shadowed versions between the surrounding cuts at playback speed. Check the first frame where the subject becomes readable and the number of useful frames left. If a reveal consumes the only clear view, retain the clean pass. Keep the test setup separate so the decision is reversible.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

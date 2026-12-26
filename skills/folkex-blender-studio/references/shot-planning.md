@@ -521,6 +521,18 @@ Use a straight-on reference to identify three independent surfaces where a dial 
 - For a shallow bowed mask, retain a strip of faces across a beveled profile. Fit the depth from above and the width from the front. If capsule cutters turn into ovals, check nonuniform scale on an editable copy before beveling again. Leave the cutters long enough to pass through the deepest part of the bow.
 - Isolate the mask and hide the cutter display. Look through each opening against a contrasting background from both camera extremes. With Difference followed by Solidify, check the new rim for pinches and verify the inward offset against the normals. A convincing shaded preview alone cannot establish clean topology. A missed cut hides a digit. An oversized cut leaves printed ghosts or reveals a neighboring indicator.
 
+## Check what moves behind a mask
+
+For a fixed display, a curved backing can carry one image per aperture. On a copy of the insert, remove the opening operation and retain the curvature. Fit one backing behind the first slot. Look down the gap from above. Step the camera sideways and watch both edges of the slot. If a sliver of background appears, check overlap and depth before moving the UVs. If the wrong symbol appears at every angle, check the crop on that backing. A photograph of one reading cannot animate a changing value.
+
+Group the assembled face under a common parent. A collection alone does not supply a shared pivot. Before copying transforms from an existing mount, inspect its parent space, origin and scale. After fitting, move the carrier in a review copy and check the cutters, sidewalls and backings together. If the openings slide across the symbols, inspect the cutter hierarchy first.
+
+## Diagnose surface relief under a moving highlight
+
+When a single photograph drives several inputs, preview each mask separately. Identify one patch of exposed metal, one of oxidation and one printed mark. Compare the same three points as a highlight crosses them. An embedded shadow or dark letter can accidentally become a polished metal patch or a groove. Use independent controls for the conductive area, highlight spread and height.
+
+Trace height into **Bump → Height** and its normal output into the shader normal. Compare zero strength with the intended value at the final object scale. If the printed mark seems engraved, exclude it from the height signal. If all relief vanishes, check strength and distance as well as the connection. Inspect the result with the normal shader output restored, then check the details in the intended depth of field.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

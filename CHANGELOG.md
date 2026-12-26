@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added tests for occlusion behind an opening and for unwanted correlations among metallic, roughness and bump inputs.
+
 - Added checks for layered openings, front registration and curved inserts before fitting moving displays.
 
 - Added sidewall UV checks that protect the printed face and a profile check for modeled fasteners.

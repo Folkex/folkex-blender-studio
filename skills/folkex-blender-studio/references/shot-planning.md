@@ -1145,6 +1145,14 @@ In a crowded shot, compare the intended trim with a few frames on either side. C
 
 When a shot still feels artificial, identify the affected area in the ungraded frames. Compare contact, silhouette and view-dependent texture first. A planned grade can change contrast and color separation. Record any remaining penetration, projected seam or implausible reach separately and check it again in the final edit.
 
+## Choose the circumference before building a vessel lip
+
+At the nearest intended camera distance, check the outer outline against a contrasting background. Compare a front view of the shallow ellipse with a view from above. An angular outline points to too few radial segments. Smooth shading can change the highlight without adding contour samples. Simple subdivision can add edges along the same straight chords.
+
+Set the radial count on the primitive while it is still easy to revise. Adjust diameter and thickness independently. Check nonuniform scale before choosing a bevel width. Inset the top face alone and lower the center, leaving a base thick enough to clear the underside. Inspect the inner and outer edges separately in profile.
+
+Judge the rim by its width in the intended crop as well as the reflected line it carries. Extra bevel segments round the cross section. They solve a different problem from adding sides around the plate. Recheck the profile if the depth changes later.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

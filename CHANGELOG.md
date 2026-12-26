@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate radial silhouette resolution from shading, bevel smoothness and dish depth.
+
 - Add a short-cut review for background gestures and keep unresolved contact or material problems distinct from grading.
 
 - Add a moving-view check for one-view material repairs, including rim registration, hidden faces and normal response.

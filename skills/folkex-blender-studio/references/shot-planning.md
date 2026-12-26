@@ -804,6 +804,14 @@ For a collection of instanced shapes, inspect the actual emitter separately from
 
 Check each source mesh and its material slot after assigning an asset. Replacing one slot can leave several other instances on the old material even when their original material had multiple users. Distinguish a separate material using a shared node group from a separate copy of that group. A falloff driven by the surface normal can show facets on a coarse sphere. Compare the center and rim on several orientations before assuming the effect will be radial.
 
+## Inspect the source of a bright crescent
+
+After changing a model around a particle system, inspect the overlap again. A wider base does not guarantee the new tip covers the emitter. Compare the outer profile in solid view with the bright edge in the camera. Check whether the emitter itself is shown, whether its material emits light and whether a separate point source occupies the same area. A crisp half circle that follows the mesh deserves a geometry check before raising particle count or increasing glow.
+
+Keep the reference visible at subject scale. Review the source attachment, the brightest core and the falloff around it as separate observations. A satisfactory glow around a bad attachment can disguise it in one frame. Check the least populated frame of the burst as well.
+
+On a printed reflective surface, magnify the smallest recognizable marking before using a color image for bump. A height input can emboss the borders of every printed symbol and make a distorted logo more prominent. Compare the surface detail with real folds and check where highlights move across the printing. Record the material source and camera focus independently. Soft focus cannot establish texture fidelity.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

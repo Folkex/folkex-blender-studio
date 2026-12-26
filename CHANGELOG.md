@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for exposed emitter surfaces, sharp highlights and false relief on a printed wrapper.
+
 - Added a way to diagnose particle trails and catch collection members that retain an earlier material.
 
 - Added a test for wheel rotation beyond the keys, angle units and sliding fabric in a close shot.

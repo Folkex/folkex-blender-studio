@@ -1843,6 +1843,14 @@ Look at one still from the closest view and another where the camera sees the wh
 
 For an approved scatter, inspect the source pieces beside the filled compartment. A single object repeated as fine grains and a collection of larger whole and cut pieces call for different checks. Look for a flat sheet showing through gaps in the small fill. For the collection, isolate one instance and verify that it draws a single intended piece. Check that the exposed cross section has its own readable interior and that the opening faces the lens somewhere in the pile. Check for protrusions through the divider in a side view. A convincing top view can hide all three faults.
 
+## Budget a replacement shot against a working edit
+
+Describe the job of the weak shot in one sentence. Use the surrounding cut to lock its duration, sound cue, lighting direction and the intended first point of attention. Keep the old take underneath a same-length candidate on a separate video track. Toggle the candidate at the same playhead position, then play through both cuts with the same sound. A clearer still can still spoil the timing of a reveal.
+
+Inventory what carries over. Separate the existing look and grade, assets already cleared for reuse, items bundled with a set, and anything that needs new work or approval. Check the source scene before rebuilding a supporting object. A recognizable detail can change roles from a lone accent to a repeated fill. Recheck scale, contact, shadows and the nearest focus distance. In a moving shot scrutinize the frame where a previously blurred detail comes closest to focus. Check the light blocker from outside the camera if a reused glossy surface loses its defining reflection.
+
+Budget the changes, integration, sound and review separately. A late revision can inherit months of previous decisions. Record that advantage before using its duration to estimate work on a new project. Keep the original if the new version cannot demonstrate the intended improvement in context.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

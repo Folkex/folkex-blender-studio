@@ -391,6 +391,17 @@ Save a clean camera view before adding debris to a junction. Ask what the surfac
 
 Preserve the source setup for reference checks. Trial placements belong in a separate approved variation. A similar plant name or preview is insufficient evidence of an asset match.
 
+## Prove what the wear mask changes
+
+On reopening a shot, put one visible defect, the evidence for it and the next reversible check next to the camera reference. Record the view transform, look, exposure and gamma before judging an old render from memory. A display adjustment can change the perceived extent of wear.
+
+1. Mark a worn lip and a nearby intact area in the reference. Inspect the mask alone at both points. Check rounded hardware, relief inside panels and any neighboring object sharing the material. White around every feature can create accidental outlines.
+2. Trace the actual output socket to its destination. A group's first socket may carry ambient occlusion. Record whether the cable starts there or at Color. Check whether a continuous mask or a binary one drives Factor. Confirm A and B after any swap.
+3. Read the operation too. With a clamped factor, a Color Mix at full weight gives B. A Multiply at full weight gives A times B. With a neutral white B, Multiply preserves the photograph. Remapping a pattern toward white can restrain the effect without shrinking the worn region.
+4. Adjust the width and breakup in the mask, then the tonal range in the inserted layer. Check at delivery scale for a continuous bright rim or damage that vanishes. If the result only feeds Base Color, describe it as a color treatment. Check the other shader inputs independently before claiming changes to relief or reflections.
+
+Log the first trial and the last legible graph separately. A jump in the recording can hide an output change or a new operation. Keep unexplained steps open.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

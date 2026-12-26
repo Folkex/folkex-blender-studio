@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented how to trace an edge treatment across graph revisions and tell a tonal overlay from a material change.
+
 - Added a camera check for how seam dressing changes the story, with contact height and shared material checks.
 
 - Added a procedure to diagnose wall extensions that look transparent, streaked or obviously repeated, and to check seams after reframing.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a short-film feasibility check for artist hours, shared workstations, approved spending and story-critical shots.
+
 - Separated companion resource recommendations from verified dependencies, including the difference between a FLIP setting and an extension.
 
 - Added a same-frame shutter comparison with a screen-space estimate for detail loss and a focus check.

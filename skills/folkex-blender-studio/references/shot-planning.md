@@ -2,6 +2,14 @@
 
 Start with the attention change. Describe what a viewer should notice first, what makes their gaze move and where it should settle. Treat camera choices, performance, lighting, sound and editing as independent evidence. Use a recording and existing project data for study. Reserve new shots for a production request.
 
+## Fit the story to available production time
+
+Before committing to a shot list, describe the moment the audience needs to understand. Record three constraints separately. Count hands-on hours after other commitments, usable machine time on the available hardware, and funds actually approved for this film. Leave unknowns open. A person's occupation says little about any of these.
+
+For each candidate shot, list new assets, animation, simulation, rendering and revision work. Count a shared asset once and include shot-specific adjustments wherever it appears. Use existing measurements from comparable shots to estimate machine time. Check whether a long render would occupy the same workstation needed for animation. Leave room for another pass on the most uncertain shot.
+
+If the plan falls short, compare two descriptions of the same beat. A character can recognize an arrival through a familiar sound, a turn and a change of expression in an existing room. A reverse angle showing the visitor may require another rig and a new set. Keep the reverse if the visitor's identity is essential and the audience cannot infer it. Confirm any change to an approved reference or required asset with the owner.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

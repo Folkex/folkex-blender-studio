@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added shot planning checks for working memory, revision time and a single unfamiliar skill, illustrated by a pet turning under a bench.
+
 - Added a short-film feasibility check for artist hours, shared workstations, approved spending and story-critical shots.
 
 - Separated companion resource recommendations from verified dependencies, including the difference between a FLIP setting and an extension.

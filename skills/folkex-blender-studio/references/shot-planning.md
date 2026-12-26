@@ -10,6 +10,14 @@ For each candidate shot, list new assets, animation, simulation, rendering and r
 
 If the plan falls short, compare two descriptions of the same beat. A character can recognize an arrival through a familiar sound, a turn and a change of expression in an existing room. A reverse angle showing the visitor may require another rig and a new set. Keep the reverse if the visitor's identity is essential and the audience cannot infer it. Confirm any change to an approved reference or required asset with the owner.
 
+## Decide which part of a shot can teach a new skill
+
+Count current skills as a fourth constraint. Separate three machine costs as well. Can the artist navigate the set, can a representative frame start rendering within memory, and can the full sequence finish in time? A hardware label or a smooth view of an empty room answers none of these on its own. For a new design, include time to learn, fit and revise any approved asset. Keep required source assets fixed.
+
+Take a small pet crossing under a bench. From floor height, one leg of the bench gives scale. A stripe of light and the moving shadow can lead the eye toward the gap. Mark the instant the pet turns. Does the leg hide the eyes at recognition, or does it hide only the approach? Keep the head clear for the moment that carries the story. A locked view may already have enough motion.
+
+Separate motion caused by contact or gravity from a choice the viewer should recognize. A swinging tag can trail a stop. It cannot establish whom the pet noticed. Identify the gaze target, the delay before the head follows and the hold that lets the viewer read intent. If this performance is the unfamiliar part, keep the camera and set familiar. In a later shot, a single camera move can be the new skill. Give it a specific success condition, such as revealing the face without losing the planted paw.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

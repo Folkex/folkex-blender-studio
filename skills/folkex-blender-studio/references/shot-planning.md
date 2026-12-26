@@ -336,6 +336,15 @@ If the effect reads alone but disappears over the dish, inspect the material beh
 
 Record the selected source range, the cue that now reads and any unresolved lighting or color work. Keep the working view consistent across versions. Schedule the final grade after the timing and visibility decisions, with the editable scene and earlier cut still available.
 
+## Which edges in a photograph need depth?
+
+A low doorway behind a companion can have a plaster surround, a recessed opening, raised rails and painted wear. Each edge needs a different decision. Start with the view the audience will see. Record the photo's usable extent, the extreme camera positions, the subject's height at the threshold and the expected direction of light. A scale figure should stand on the same tread as the subject. A single view gives an estimate of depth.
+
+- **Keep the image registered.** Check that the source is on an editable textured mesh if the design calls for physical relief. Mark two details near opposite corners. After the first cut, compare their positions from the original view. If an inset moves the paint relative to the frame, inspect the UVs and undo the drift before tracing the actual contour. An irregular surround can need a different outline on each side.
+- **Separate pigment from a shadow.** Follow the edge where wood meets plaster and locate the outer plaster break independently. A dark band between them can already contain the photographer's shadow. Compare the plain mesh with the textured view. When the light changes, a second shadow moving away from a fixed dark band exposes a lighting conflict. Record it before changing any reference material.
+- **Keep the recesses readable.** Check a row of panels under the intended side light. When all the centers turn black, compare a shallow version under the same light before changing exposure. A raised rail can cast enough shadow to suggest structure on its own. Check whether the centers regain their local color and whether the shadow points the same way as the one under the lintel.
+- **Check the limits.** A distance along a face normal followed by a move on a world axis does not give an absolute recess depth. Measure between the final surfaces in a side view. Inspect the returns from the most oblique frame for streaking, missing coverage or a stretched patch of paint. A successful frontal shot leaves the unseen sides unverified.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

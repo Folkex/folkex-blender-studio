@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added Blender Action Editor checks for source retention, rig compatibility, individual motion selection, timing and costume colors.
+
 - Added a comparison of source footage, joint detection, solved motion and target grip, with checks for changing export and pose settings.
 
 - Added separate tests for a projected setting, the contact surface and texture edges on a rounded foreground prop.

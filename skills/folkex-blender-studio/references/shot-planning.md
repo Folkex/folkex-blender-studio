@@ -577,6 +577,18 @@ Write down the relationship that must survive the transfer. An overarm throw nee
 
 For a pet carrying a toy, the useful question is whether the same spot on the toy stays at the muzzle during a turn. Mark pickup and release explicitly. A human body solve supplies no direct evidence for jaw contact or paw placement. Use approved local references. Sending a performance to a service requires separate authorization.
 
+## Distinguish an action, its slots and a crowd of copies
+
+Suppose a distant player delivers a ball while another swings. There are three separate decisions. Which motion drives each rig? When does the delivery happen relative to the swing? Which colors let the audience distinguish them?
+
+1. **Preserve the takes.** Record the source action, armature, slot, frame rate, start pose and intended role. Give ambiguous numbered takes descriptive labels. Check bone names, hierarchy, rest axes and root scale. A matching silhouette alone is weak evidence for compatibility.
+2. **Read the active object.** In Blender's Action Editor, Merge Animation collects selected animation in the active object's action. Check which armature is active before using it. The original actions may lose all users. Keep the original file and protect any source actions needed in the working copy. Verify the retained actions and slots after reopening.
+3. **Audition the slot.** On one compatible rig, read the action field and the adjacent slot field separately. Pick a known idle, then a traveling movement. Check the root path, feet, hands and start pose. Slot selection is distinct from sequencing takes or retargeting different skeletons.
+4. **Verify each copy.** Select the hierarchy in the Outliner and check that it includes the bound mesh. After duplication inspect the armature modifier target, assigned slot and material users. Confirm the duplicate follows its own rig. The duplication shortcut alone cannot establish which data remain shared. Copy just the shirt material for a unique color and verify the first shirt stays unchanged. Check joints and waist for gaps between material regions.
+5. **Offset events deliberately.** Locate the release, expected arrival and reaction. Check which slot owns the keys before shifting any of them. If two performers use the same motion, use an independent playback offset for one and check the other on the same frames. Inspect the delivery at the final separation in the intended camera.
+
+A far figure can read through a few colored regions and an arm gesture. If the shot uses a different scale for each performer, record the camera limits. Check another angle for broken ground contact, inconsistent strides and misleading distances before reusing the group. Keep shared pet behaviors and individual rig bindings separate from shot-specific crowd edits.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

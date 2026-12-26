@@ -1723,6 +1723,14 @@ In the clean shot, mark the narrowest intentional gap, a join and a bright outer
 
 Compare a clean frame, a graded frame without film effects, and individual effect passes at the same output scale. Check where bloom bridges the gap, where halation adds a colored rim and where grain masks a thin edge during playback. Keep the exposure fixed through these comparisons and check the combined pass last. A more pleasing finish does not show that the missing connection was modeled.
 
+## Decide what remains for finishing
+
+Play the cut from the intended camera under its normal display transform, with optional finishing effects bypassed. Write down the first action you notice, the moment of contact and the clearest silhouette. If the ear disappears behind a post throughout the gesture, check blocking and framing in the scene. If it disappears only during a bright flare, inspect the flare. Use these observations in place of a target percentage of completion.
+
+Replay with sound. A distinct tap can make a visible landing feel heavier. If the tap precedes the paw reaching the floor, mark the contact frame and check the sync. If the image shows no contact anywhere in the shot, inspect the animation and cut before treating the problem as sound alone.
+
+List the inputs an adjustment needs. A global tonal correction can be tested on the combined image. To revise an individual light contribution or vary haze with depth, first inspect which passes and channels were delivered, their meaning and their usable range. A filename extension cannot establish the available passes. If an input is absent, flag the limitation and identify the source scene needed for another export. Keep the clean image as a reference when judging each optional effect.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

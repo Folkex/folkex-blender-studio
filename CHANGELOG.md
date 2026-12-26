@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a pre-grade screening procedure that separates visual defects, sound cues and requests requiring separate render passes.
+
 - Added a test for apparent connections between repeated shapes across focus, glow, halation and moving grain.
 
 - Added a scale test for repeated multipart props and a camera check for mirrored or cropped signs.

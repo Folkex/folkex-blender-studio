@@ -986,6 +986,14 @@ Compare actions at the same projected height. A squat with separated hands and a
 
 Check the closest frame with the intended focus and again with the rig visible. Distance may conceal an eye defect and leave a bright moving shoulder as the strongest feature. Limit approval to the tested framing. A close encounter with a companion also needs a stable gaze and a readable expression through the approach.
 
+## When a new location replaces a planned insert
+
+Keep the available screen time and neighbouring frames on the board. Describe the one difference a viewer should notice. If the edit already consists of close views, test a single detail that conveys the change of weather. A busy street seen for a few frames can demand a large set while leaving little time to find the action.
+
+For a line of moving fabric, draw the two attachment points, the lowest point in the span and the nearest moving corner over a camera sketch. Mark the depth at which one fold should read. Try the most oblique view. Look for near panels hiding the entire span or posts and braces cutting across the clear part. If the gesture is lost, change the view or review the span before scheduling a simulation.
+
+Use a known height on the walking surface to judge rail and roof clearance. Then inspect the closest support at its projected size. A good overall outline can hide stretched grain or a flat joint beside the moving cloth. Record which parts actually need close detail. A reference thumbnail establishes neither mesh scale nor permission to import, replace or redistribute an asset.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

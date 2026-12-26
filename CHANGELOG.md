@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a framing test for a changed insert, covering sight lines, support spacing, texture detail and visible attachment points.
+
 - Added a check for ambiguous joint placement under clothing and for gesture readability through foreground cover.
 
 - Added an instance seed test for stacked modifiers and a playback check for wind driven by randomized rotation curves.

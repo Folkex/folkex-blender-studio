@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a host and collection check for snow assets, with separate coverage and detail comparisons in the shot.
+
 - Add a two-landmark check for cloth wear, alpha input selection and shared material edits.
 
 - Add a camera test for repeated cloth, separating instance placement and transform keys from surface timing.

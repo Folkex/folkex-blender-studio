@@ -1067,6 +1067,14 @@ Translate and rotate only the mask branch. If a straight dark band crosses the s
 
 Inspect the result both close up and through the final lens. Opacity can make a convincing frayed outline while the underlying cloth still collides as a full rectangle. Escalate to an actual change of surface or simulation only when the shot needs a physical tear.
 
+## Diagnose a collection-driven snow modifier
+
+Identify the actual asset and read its sockets before applying it. Some tools expect an input collection and produce only the new surface on the object carrying the modifier. If a roof appears to move or vanish on drop, undo and check whether the output includes the incoming geometry before changing a building transform.
+
+For a collection-driven generator, keep its carrier outside the target collection. Isolate the intended roof pieces, assign the target and toggle the modifier. Check a ridge end against a fixed support with the generator both on and off. If the support moves too, resolve the selection or transform error first.
+
+Lock the camera. Test resolution while holding amount fixed, then compare amounts at one resolution. Inspect the gap under the eave and the nearest projecting tile. A convincing repeating ridge from above may look like blunt white teeth through a short lens. Record the pairing that preserves both the timber and the snow silhouette. Track falling particles as a separate effect.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

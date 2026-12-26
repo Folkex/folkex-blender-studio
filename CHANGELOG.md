@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a layer audit for black-backed particles, atmospheric depth and lens reflections.
+
 - Added a held-frame comparison to distinguish rendered sparks from tinted atmosphere and check black-backed plates.
 
 - Added a Foley recording review for picture loops, independent recording clocks, source labels and ringing across cuts.

@@ -1817,6 +1817,12 @@ For a layered shot with verified sources, hold the same frame, grade and display
 
 On an isolated branch, view the black-backed element in Normal at full opacity. Check the rectangular boundary, black level, crop and motion direction. Restore the intended composite and compare neutral haze with a version lit by the visible source. Watch for a grey patch in warm light or a lifted black rectangle. Screen and additive modes can behave differently near bright edges. Check highlights in the actual working space and watch the moving shot for sliding or incorrect overlap. Record the chosen mode and layer order.
 
+## Audit each plate in a layered composite
+
+Record the actual clip, time range, transform, opacity and blend mode again after leaving the inspection view. One shot can use several different modes. For normalized RGB values, Screen combines a base and a plate as 1 − (1 − base) × (1 − plate). Black leaves the base unchanged. A grey floor still lifts it. This operation does not generate an alpha matte. Check the brightest overlap separately with additive blending.
+
+Check a local wisp against its source, a rising column against its direction of travel and a broad drift against foreground contrast. Scrub the extreme positions of rotated cards for exposed edges. Snow that should pass behind an object needs depth or masking. A lens reflection needs a plausible light relative to the camera. Keep previews distinct from elements actually present in the edit.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -480,6 +480,14 @@ For a tassel made with legacy hair particles, finish the hard connector and keep
 
 Record display and render child counts separately. If the dense fringe develops a split or a scalloped hem, compare parents alone, interpolation and roughness in that order. Inspect the hard connector UVs separately from the strand color. A front projection that aligns the beads can still let the lower cap sample the fringe color.
 
+## Verify the assembled trim in context
+
+Fit projected hardware to a distinctive geometric landmark, then inspect both ends of the UV island. Watch for background pixels on the fittings. Create a separate hair surface and check the particle render material selector. Change only the fiber tint to confirm that the cap and the hanging strands now respond independently. Verify the material slot again after transferring the assembly.
+
+Measure the cost of a single drop before repeating it. Record parent count, viewport children, render children and strand thickness independently. A sparse viewport can still expand into a dense render for every copy. Time a controlled comparison before attributing a slow refresh to hair. Keep a pre-groom copy to return to if parent settings need to change.
+
+Once the rail sags, inspect each connection in side view. Rotate hanging pieces around their attachment and preserve the direction of gravity. Compare the dense arrangement, a sparser rhythm and the undecorated frame in separately approved variants. If the band dominates, test how much of its top edge needs to remain visible for the pattern to read.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added independent checks for particle material assignment, child cost and attention shifts after repeating dressed elements.
+
 - Added a thin trim and hair-root inspection for attached tassels, including checks for projection errors and child spread.
 
 - Added an in-frame budget check for scanned signage and repeated background decorations.

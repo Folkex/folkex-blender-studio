@@ -1183,6 +1183,14 @@ For a small discrepancy, move only the affected UVs with a limited falloff. Watc
 
 Inspect the image alpha and the final shader connection separately. Black RGB can be fully opaque. A ramp made from brightness can punch holes through dark surface markings. Check edge coverage against contrasting backgrounds and verify that the underside remains solid. An attractive central still establishes neither usable alpha nor coverage from another angle.
 
+## Find the source of streaks on a polished prop
+
+Keep the light, object and camera fixed. Save the current values and trace each texture output to its actual destination. A near-black scalar preview can mean a smooth surface in a roughness channel or a nonmetal in a metallic channel. Check the node being previewed and restore the surface shader before judging the finish.
+
+In a working copy, compare the suspect reflection at the authored tangent normal strength and at zero. If the fine lines disappear, raise the strength slowly while watching a reflected edge. If the lines keep the same direction and spacing but fade in intensity, inspect the map and UV stretch on that face. A weaker signal can hide stretched coordinates. Compare the cap, bevel and vertical band separately, especially after a projection changed the layout.
+
+For remaining streaks, inspect the roughness map and any connected displacement path independently. Watch a second camera angle as a highlight moves across the prop. Record which test changed the streaks and which only changed overall brightness. A test from one view cannot establish the final material response.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

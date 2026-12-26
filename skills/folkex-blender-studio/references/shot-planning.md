@@ -250,6 +250,14 @@ Turn the unresolved part into a narrow technical question. Identify the relevant
 
 Distinguish an intentionally excluded project from a damaged download. Check the archive inventory and any statement of scope. A reduced file may establish a camera transform while leaving reflections, occlusion or simulation inputs unresolved. Note which source is available, which dependency is absent and which comparison that blocks. A creator link is a lead. Keep permission to inspect, render and redistribute separate.
 
+## Check the rim before replacing a transparent material
+
+For a production shot derived from a 3D storyboard, preserve a copy of the approved camera, focus settings, timing and layout. Mark the prop's apparent height, contact point and clearances to its neighbors in the board. Compare those landmarks in the same frame after an approved import. Confirm that the wall, liquid and parent move together. Recheck any focus object that referred to the old layout.
+
+Inspect three regions separately. Look for a continuous rim above the liquid, a distinct fill line and a stable contact shadow. Compare sharpness with a nearby opaque edge at the same depth. A soft edge on both suggests a focus check. A missing rim alone calls for a closer look at the surface, lighting and background contrast.
+
+Read the actual material slot and trace its links to the active output. On a Principled shader, inspect Alpha and Base Color after disconnecting imported maps on an authorized working copy. Stored input values can become active when a link is removed. Full Transmission Weight alone does not establish full surface coverage. Keep an unchanged view for comparison and vary one cause at a time. A library menu proves neither that a preset was applied nor that its local version matches.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

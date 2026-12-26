@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera-matched review for a transparent prop moving from storyboard to production, including inherited material settings.
+
 - Added a method for turning a visual observation into a specific Blender question and documenting what a limited source package can establish.
 
 - Added a way to choose the next production shot and to separate visible failures from harmless detail and differences of taste.

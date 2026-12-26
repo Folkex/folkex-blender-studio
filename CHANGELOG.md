@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a controlled skin test for pale lines, strong reflections and lost volume.
+
 - Separate focal depth, bump scale and opacity for liquid seen through a small opening.
 
 - Check prop readability, shared shader users and skin hue separately under the chosen light.

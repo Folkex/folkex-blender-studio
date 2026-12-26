@@ -30,6 +30,12 @@ Pick the frame where the opening is most visible, plus one frame on either side 
 
 If the liquid breaks into tiny glints, inspect the texture driving the normal. Reduce bump strength, broaden the pattern and restore only enough strength to read a highlight across the opening. Check the transmission weight, shader alpha and color swatch alpha independently. Tune the perceived tint under the shot light and check that the nearby rim retains its own color.
 
+## Diagnose lines and glare on a hand or muzzle
+
+Mark the line against a crease or silhouette. Save a full view and a small render region at the same pose, sample quality and lighting. For a bright reflection, trace the roughness input back to its map or ramp and check the breadth of the highlight. For a persistent band, isolate the normal input, base color correction and subsurface weight in separate tests on a copy. Restore each control before the next test.
+
+If reducing subsurface weight suppresses the line but leaves the form flat, restore it in small increments at a fixed radius and scale. Compare the line and the softness of a neighboring thin edge together. Recheck in a second pose and at final size. Record which control changed the symptom. A response to scattering alone cannot identify the underlying mesh or texture fault.
+
 ## Fit a colored inset without repainting the donor
 
 1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.

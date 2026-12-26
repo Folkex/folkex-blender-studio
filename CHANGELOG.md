@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate the emission window, particle lifetime and shot cache, and require evidence on both sides of a collision.
+
 - Document how to vary a static snow pattern and isolate falling particles from cloth forces.
 
 - Add a host and collection check for snow assets, with separate coverage and detail comparisons in the shot.

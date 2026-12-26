@@ -1083,6 +1083,14 @@ When falling flakes seem absent, enlarge a few instances for diagnosis, zoom out
 
 Check the initial direction, the later trajectory and the cloth at matching times. If the path changes only when two weights are cleared together, that identifies a combined influence. Test one at a time before attributing the whole drift to a single field. Restore the approved size, then repeat after replacing or copying the emitter.
 
+## Inspect a late snowfall shot from birth to contact
+
+Read the emission start and end, particle lifetime and cached range independently. If the last birth plus maximum lifetime precedes the cut, raising the particle count cannot restore the missing tail. Extending emission while keeping the count fixed lowers the average birth rate. Check density at the head and tail before adjusting the projected size or shrinking the emitting area.
+
+For leakage through a roof, inspect both sides of the contact. A collision collection restricts which objects the system considers. Check that the intended surface belongs to that collection and has collision physics enabled. A particle death option determines a response to contact. It cannot create a collider.
+
+Keep the baseline cache safe. After changes in an approved test copy, recompute from the correct start. Follow one flake above a solid section and a second beyond the lip in a side view. The sheltered path should stop or deflect while the exposed path remains visible. Confirm in camera, where foreground particles can appear to pass through the building. Record playback cost separately from collision success.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

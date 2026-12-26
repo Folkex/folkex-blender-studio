@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an eye shading check that distinguishes missing reflections, excessive iris color and a bypassed adjustment.
+
 - Added contact and rebound checks for a short strike, including a safeguard against misleading rim occlusion.
 
 - Added a multi-view contact check for retargeting a prop held between two paws and a muzzle.

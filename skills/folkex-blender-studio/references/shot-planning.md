@@ -882,6 +882,14 @@ Work on a copy of the action. Identify the control that owns the drift. If the e
 
 Check the full moving silhouette for shoulder occlusion before locking a tight framing. Inspect contact in solid view and then at the chosen focus. A blurred background can support the shot, but blur can also hide a missed strike. If this is a single-camera fix, record that limit before reusing the action on a different creature or in a freely moving camera.
 
+## When a friendly gaze starts to look threatening
+
+Hold the pose, camera and light fixed. Identify the visible iris, any clear outer shell and the surrounding skin by material assignment. Trace each path back from the active surface. A wire running behind a Hue/Saturation/Value node can leave the image feeding Base Color directly. Check both sockets and the factor before comparing edits. Check the Metallic input on each material separately. A dark eye under an overhang gives little evidence about its roughness.
+
+Compare the image at delivery size and at a crop of the near eye. Check whether a highlight can reach the visible surface and whether the pupil separates from the iris. In an approved lighting test, move a single broad reflection across the eye before boosting the pigment. A saturated bright iris in a dark socket can change the perceived expression even with identical lids and gaze. Keep the original eye color as a control. If the change affects a shared eye material, inspect other variants before accepting it.
+
+For a shallow portrait, establish the focus plane on the near eye first. Inspect the head at both ends of its motion. Then compare apertures with the focus distance held constant. Judge the ear outline, near eye and projecting muzzle individually. A soft background does not guarantee the eye stays in focus.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

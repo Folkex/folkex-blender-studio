@@ -1559,6 +1559,14 @@ When the approved scene uses a scan, check which object, mesh and material data 
 
 Inspect the contact from the side and in the camera. Look for unintended intersections, flickering faces and a hard cut at the end of the joint. Follow the line through the shot. If strong local fill makes the wall look illuminated by a lamp at night, restore the intended time of day before refining material colour.
 
+## Distinguish a larger turn from faster playback
+
+A note that a hanging object barely moves may describe several different problems. Choose a recognisable feature and check its orientation at the cut in, the furthest visible turn and the cut out. If the feature barely changes orientation, shortening the clip may leave the gesture just as difficult to read. If the full turn happens outside the edit, check the available source frames before altering the animation.
+
+Compare separate trials for angular range, playback speed and the chosen interval. Hold the other two controls steady where possible. Inspect several successive frames on both sides of the last visible movement. If a hitch persists in the source, check the animation. If it appears only after retiming, check frame sampling and the transition. Confirm the applied speed in the edit before reporting a value.
+
+Play the adjacent shots too. An evenly focused facade between shallow-focus inserts can look unusually sharp. Check the scale and depth of the scene before choosing a treatment. Record any proposed finishing effects as pending until the finished sequence has been inspected.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

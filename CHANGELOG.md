@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check focus across adjoining edits and distinguish a larger motion from faster playback.
+
 - Check data ownership, base colour, occlusion and prominence when integrating scanned surface detail.
 
 - Add reversible checks for clutter removal, wall joins and directional shadows.

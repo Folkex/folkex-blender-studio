@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for mapping, mask range and light response on handled glass.
+
 - Compare viewport noise, local light blocking and world intensity at both detail and thumbnail scales.
 
 - Add checks for copied shot headings, action timing and the choice of a longer hold in a montage.

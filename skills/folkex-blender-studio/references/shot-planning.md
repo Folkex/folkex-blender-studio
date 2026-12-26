@@ -1479,6 +1479,14 @@ Check the off-camera set for light blockers. In a diagnostic copy, compare a bas
 
 Return to full size. Check the rim, the liquid line, the table highlights and the defocused background. Close only the brightness issue if the ungraded image now reads. Keep glass haze and plume behavior separate until each survives a clean preview.
 
+## Check a fingerprint mask separately from its material response
+
+Inspect a handled glass at the scale of a fingertip. Preview the map alone, then its remapped values. Record the coordinate socket, projection, offset, rotation, scale and texture color space together. If a broad print becomes a row of vertical lines, check the projection and seam before increasing contrast. A tight ramp can turn a dark map into a few flat white patches. Check for lost detail within each patch.
+
+Restore the full material with the camera and highlights locked. Compare a clean region with a marked one where the same reflection crosses both. Check the edge of the reflection, the outline of the glass and the liquid behind it. If the vessel disappears, trace the wire to its destination. Changes to transparency can erase the evidence needed to judge roughness.
+
+When the mask is clear but the surface change is hard to read, check a focused detail and the delivery frame separately. Treat blur as a hypothesis until a comparison isolates it. Preview each candidate shader on its own before judging a masked blend. A milky response across the entire vessel only establishes what one endpoint does.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

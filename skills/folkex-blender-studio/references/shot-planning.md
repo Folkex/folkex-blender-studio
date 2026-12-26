@@ -1423,6 +1423,14 @@ On replay, locate each first impression. A jarring size change might come from t
 
 For each accepted issue, record what the next viewer should be able to follow. Decide whether a trim, a local shot change or a new staging best preserves that intent. Compare the revised cut with its saved predecessor and include both neighboring shots. Keep unresolved items visible if time or dependencies rule out a revision.
 
+## Check what survives at both edges of a fast insert
+
+Watch the sequence once at speed and record the first cut that feels rushed. On replay, identify the last recognizable action before it and the first one after it. Step across the boundary at full viewer width. A narrow clip can leave a strip of a lower picture or title visible. A changing numeral beside an uninterrupted gesture is a useful clue.
+
+Compare the upper source alone with the composite in a review copy. Check the intended delivery crop, track order and the exact duration of any guide layers. If the strips disappear in isolation, verify the intended composite before altering camera framing. The viewer alone cannot identify the offending track.
+
+Test the rhythm again after isolating edge distractions. Keep the adjacent shots and soundtrack fixed for the comparison. If the hand enters on time but its contact disappears at the cut, try shifting the used source range inside the existing duration before changing the sequence length.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

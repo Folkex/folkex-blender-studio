@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a Surface Deform test for a suspended cord with checks for pinned ends, visibility and tension.
+
 - Added a rope profile and modifier checklist with seam, pitch and deformation checks.
 
 - Added a near-beam comparison to separate missing surface detail, joint placement and shared colour changes.

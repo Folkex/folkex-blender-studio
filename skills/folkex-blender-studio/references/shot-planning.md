@@ -1010,6 +1010,15 @@ Inspect one Screw turn before repeating it. A flat profile rotating around its n
 
 Save the editable stack before applying it to a working copy. Fit the result to its span and line up a separate narrow grid if cloth will drive the motion. Compare both ends, the midpoint and their longitudinal direction before binding. A long textured cable or a subdivided strip alone demonstrates no transfer of motion.
 
+## Does the cable follow the hanging strip?
+
+1. In the rest pose select the end vertices of a narrow segmented strip. Assign a vertex group, deselect and reselect it to verify membership on both sides. Choose that group under Cloth > Shape > Pin Group. Play the strip alone. Check that its ends stay attached and the middle can fall.
+2. Return to rest and align the detailed cord. On the cord add Surface Deform with the strip as target and bind. Inspect both objects on the first drop and the rebound. A moving strip beside a straight cord points to the binding, target or evaluation state. If both fall away together, check the pins first.
+3. Inspect the end from across the span as well as through the camera. Keep a copy with editable repeats until length and attachment depth are settled. Revisit the bind after changes to rest geometry or topology and restart the cloth cache before comparing.
+4. Separate excessive stretch from slack built into the span. Keep the distance between supports, rest length, grid and gravity fixed. Vary only tension stiffness and compare midpoint height at the same elapsed frames. Check the settled position and the first swing separately. Higher stretch resistance cannot remove spare rest length.
+
+Switching the strip to wire display can help inspect the surface. Check its actual camera visibility and confirm that the cord still moves when the helper is hidden. A clean viewport alone cannot prove both conditions.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

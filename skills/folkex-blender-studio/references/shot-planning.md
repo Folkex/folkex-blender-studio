@@ -1731,6 +1731,12 @@ Replay with sound. A distinct tap can make a visible landing feel heavier. If th
 
 List the inputs an adjustment needs. A global tonal correction can be tested on the combined image. To revise an individual light contribution or vary haze with depth, first inspect which passes and channels were delivered, their meaning and their usable range. A filename extension cannot establish the available passes. If an input is absent, flag the limitation and identify the source scene needed for another export. Keep the clean image as a reference when judging each optional effect.
 
+## Check which color adjustments reach the image
+
+Record the selected clip, active effect, section switches and numeric values together. An expanded panel can retain settings while its processing is off. On an approved working copy, hold one frame and toggle only the section in question with the same non-neutral value. If a color change appears on activation, restore the saved state before testing a new value. Check the clip selection and effect bypass if neither state changes the image.
+
+Keep a reset reference beside any trial preset. Compare a neutral surface, the subject's signature color and a bright edge. After adjusting color density, check perceived brightness and edge detail again before changing exposure or the white point. Record the direction of each numeric change separately from the visual result. A control called “white point” can move down while the operator is trying to brighten the image.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

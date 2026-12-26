@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a same-frame check for inactive grading sections, provisional presets and brightness shifts after color adjustments.
+
 - Added a pre-grade screening procedure that separates visual defects, sound cues and requests requiring separate render passes.
 
 - Added a test for apparent connections between repeated shapes across focus, glow, halation and moving grain.

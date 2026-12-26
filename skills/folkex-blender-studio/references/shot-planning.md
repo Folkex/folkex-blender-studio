@@ -1749,6 +1749,12 @@ Inspect a bright interior edge, a soft highlight and the boundary with any black
 
 For a missing glow, view each effect mask separately. Change the threshold first if intended highlights are absent. Check for unrelated bright faces and signs. Once coverage is right, judge the radius against a fine edge and adjust strength back in color. Recheck halos with diffusion, sharpening and grain active at delivery resolution. A mask showing where the effect can act cannot tell you how strong the tint will look.
 
+## Establish the EXR baseline at the effect input
+
+For a dark EXR, trace the actual route from the clip through project color management, serial nodes, output transform and viewer. Record the render view and look, exposure, display target and any custom transforms. A source selector in a film effect describes the signal it expects at that point. It cannot tell you how the file on disk was encoded. If the view configuration or a transform is unknown, keep a reference match pending.
+
+Compare the ungraded chain with the approved Blender display of the same frame. Preserve a shadow with texture, a diffuse midtone and an unclipped reflection as checkpoints. On a copy, isolate denoising, viewing corrections and the creative effect. Check the connections before counting new stages. Moving tiles apart can leave one continuous wire. Record a baseline before browsing profiles, then compare the finalists at equal viewing size and recheck each on a second shot.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

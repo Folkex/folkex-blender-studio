@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to separate EXR viewing transforms from an artistic profile and to verify serial node placement.
+
 - Added checks for edge fringing against padding and for diagnosing halation independently of bloom, diffusion and grain.
 
 - Added a spill check for selective color changes, plus a way to verify the direction of a printer-light control in the installed build.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for ring sections, UV joins, material coordinates and focus on small moving accessories.
+
 - Added cross-rig checks for finger distortion and a way to judge a small gesture through cloth occlusion and changing light.
 
 - Added a wrist transfer check that separates acting intent, parent motion, handedness and deformation.

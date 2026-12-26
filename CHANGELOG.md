@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving collar charm example covering attachment, projected edges, material channels, focus and how to estimate travel from stationary landmarks before adding camera shake.
+
 - Added storyboard checks for projected surfaces, shared mesh edits, lens changes, moving effects and selective grade transfers.
 
 - Added checks for framing a short action, budgeting preview frames, following focus and tracing color changes between a viewport and an edit.

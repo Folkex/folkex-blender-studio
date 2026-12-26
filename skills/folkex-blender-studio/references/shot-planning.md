@@ -142,6 +142,23 @@ In Blender, distinguish a reference image from an editable image mesh by checkin
 - **Motion.** A camera offset changes the portion of a shake pattern in the cut. Retiming the assembled clip also changes the pet's blink and any drifting haze. If only the haze misses the cue, inspect its source frames, offset, loop and opacity connection first. Check whether the movie's color or alpha output actually drives transparency.
 - **Edit.** When transferring a grade between compatible clips, verify the source and destination and select only Color Correction in Paste Attributes. Compare the same frame with the grade enabled and bypassed. Check the margins for exposed placeholders and compare the cut at normal speed. A bypass test shows the effect of the correction. It cannot establish the correct input transform.
 
+## Inspect a small moving detail in a close shot
+
+Suppose the viewer rides beside a pet in a bicycle basket. A charm swings on its collar. The viewer should be able to read the charm once and sense the bicycle moving.
+
+1. **Check the attachment.** In a working copy, place the 3D cursor on the intended anchor. Selection to Cursor brings a single object's origin there. If the origin is at the center of the pendant, the loop will miss the anchor. Inspect the contact from the side and below. When adjusting a loop with proportional editing, compare the affected region with Connected Only on and off. A nearby loose piece can move with the loop. A disconnected part that should follow may instead stay behind.
+2. **Protect the face.** For art you have permission to project, lay the face over its design. Inspect the rim and the returns around any inset at the most oblique frame. A line of pixels can stretch across a deep recess. Keep the front island fixed while unwrapping those faces separately. Check for repeated lettering and light baked into the image.
+3. **Isolate a bright streak.** Check which channel of a packed texture actually feeds Roughness and how it is remapped. Leave the color path alone for that test. Compare the result under the same light and view. Changing tint, bevel width and the normal connection together obscures the cause. Disconnecting displacement can leave the normal detail intact.
+4. **Check the focus during the swing.** Sampling a distance with the eyedropper records a value for the current pose. Move to the nearest and farthest poses and check it again. With a focus target, verify where the target sits relative to the lettering. A hinge can stay in focus while the face swings away. When comparing lenses, record any camera move needed to keep the charm the same size.
+
+### Measure the ride before adding shake
+
+Draw the parent chain. A camera parented to the swinging charm inherits the very motion the viewer should see. For a basket-mounted camera, let the camera and the pet share the basket's travel, then keep the pet's movement relative to the basket. Check the world pose immediately after parenting, and again after moving the parent. Keep Transform preserves the pose at the changeover. It cannot guarantee the intended motion afterward.
+
+Use evenly spaced stationary markers beside the path for a timing check in an original layout. Verify spacing in world units. An Array modifier's Relative Offset is a multiple of the object's extent on that axis. If two adjacent posts are 2 m apart and cross the same screen line 12 frames apart at 24 fps, a straight pass at constant heading and fixed lateral distance suggests 4 m/s. Count intervals between crossings. Three crossings give two intervals. Check several gaps for unintended easing. A turning camera invalidates this simple estimate.
+
+Play just the edited range with shake off. If no marker passes, check the cut length, marker position and camera crop before speeding up the rig. With shake restored, log influence, scale, speed and offset separately. Inspect the largest excursion for clipped lettering and confirm that the passing marker stays visible. A good full-length preview can lose both cues in a short cut.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

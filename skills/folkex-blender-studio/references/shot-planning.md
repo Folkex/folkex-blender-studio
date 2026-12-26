@@ -1245,6 +1245,14 @@ A slight turn can expose a wide bright triangle beside a dark worktop. Compare t
 
 If a floor prop belongs there, check where its color first enters the crop and whether the eye follows it away from the subject. Inspect the reflection even when the object itself is outside the frame. Review the actual edit at speed, then pause on the brightest reveal. Record the frame numbers, selected world and prop identity. A single still with a soft color at the edge cannot establish how long that color stays visible.
 
+## Check the support and the repeated grain separately
+
+Inspect the uncovered surface from rim height and from above. Look for steep creases, exposed gaps at the wall and peaks that already consume the intended clearance. Correct these at the scale of the mound. If a local edit changes the whole outline, check the selection, proportional radius and falloff before going on.
+
+For an original curved grain, a short chain of edges controls the bend. Add Skin, select the vertices in Edit Mode and use Skin Resize to reduce the cross section. Subdivision Surface after Skin can soften the ends. Check the width after smoothing at the intended screen size. Keep the editable chain. A few small differences in curvature can survive repetition better than a pronounced kink on every copy.
+
+Inspect the source origin. A chain drawn from the cursor may pivot at its tip. Rotate a single instance on the support and look for an end swinging beyond the rim or dipping through the bed. Decide where the contact point belongs before increasing density.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

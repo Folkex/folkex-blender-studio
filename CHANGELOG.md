@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for bed clearance, editable Skin radii and rotation around the tip of a small scatter source.
+
 - Added a moving crop check for floor brightness, defocused props and their reflections beyond a countertop.
 
 - Added separate label checks for sidewall compression, lid orientation and reflected graphics.

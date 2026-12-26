@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a plan and profile check for reusing a food surface in another vessel, with a separate test for woven borders.
+
 - Added a review of cloth inflation, repeated markings and separate color and bump branches.
 
 - Added checks for Drag Cloth on thin grids, the Dyntopo attribute warning and texture projection over overlapping layers.

@@ -1313,6 +1313,12 @@ When reusing a textured shape, look for the same dark spots and creases appearin
 
 If a photo also drives Bump Height, branch before the artistic color correction to keep saturation and value adjustments from changing that relief. Check the focused area with bump muted and restored on an authorized working copy. Reject an effect that makes every toasted mark a deep pit. Use geometry to establish the outer contour.
 
+## Fit a new surface inside an existing vessel
+
+Inspect the selected region in wireframe. Check which vertices the rim, interior and old fill share. Work on a copy and inspect the empty shell before installing the new surface. Preserve the spoon, including its hidden end. Use an overhead view to center the insert inside the opening. Use a low view to settle its height against the inner wall. In the shot, inspect the two places where the spoon crosses the surface. A bright arc can reveal a gap. A continuous spoon outline over an opaque filling can reveal a floating utensil.
+
+Compare the unlit image with the shaded insert. If the image already includes garnish, check that added leaves have a distinct contact shadow and do not trace the same marks twice. Isolate material edits from the donor vessel. For woven props nearby, follow one stripe over a fold and out to the edge. A photographed fringe printed across a solid strip will still have a rectangular silhouette. Inspect it against the floor at the final crop before relying on it.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

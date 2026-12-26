@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving fabric check for UV borders, bump scale and transparency under changing focus.
+
 - Added diagnostics for cloth following a moving line, axis limits on Copy Location and excessive force on the support.
 
 - Added a Surface Deform test for a suspended cord with checks for pinned ends, visibility and tension.

@@ -1027,6 +1027,14 @@ Check the top corners at rest, during the drop and under a sideways gust. View a
 
 Start with gravity, add a directional field, then vary turbulence separately. Compare the strip centre and the free lower edge of the fabric at the same frames. If both whip, inspect field settings and weights on each cloth object before stiffening the support. Record the field type, seed, scale and whether it was moved during playback. Distinguish tension, compression, bending and damping by the row actually edited. Sharp kinks during a high bending trial warrant a fresh cache and solver review before adopting the value.
 
+## When a printed fabric looks flat or disappears
+
+Check a recognizable asymmetrical mark and the top seam on the flat panel. For an approved atlas, keep the island inside the intended patch with margin for filtering. If the patch is photographed at an angle, inspect the grid after any proportional edits. A cropped thread in a print can help identify the upper edge. It cannot hold the fabric to its support.
+
+Evaluate the print first, then the weave. Feed a fine scalar pattern to Bump Height and its Normal output to the surface normal. Inspect the same moving fold close and at delivery size. Compare frequency separately from bump strength. A convincing still can shimmer as the panel turns edge on.
+
+Evaluate any remapped opacity on its own against bright and dark backgrounds. A ramp that opens holes across the whole sheet can erase the motif or leave only noise. Check the final Alpha socket and compare with an opaque control under the same lighting. Test sheen on a grazing fold before judging it on a frontal view.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -1797,6 +1797,12 @@ Mark where the wind should become perceptible and where the carried object actua
 
 On the response track, align the main flap by its audible peak. A softer earlier movement can prepare the eye for the motion. Remove a later repetition if it implies an extra swing. For something hanging in a close shot, try the quieter contact or decay within the cleared recording. Check whether the apparent source follows the object in focus or draws attention to the background. Recheck the cut on headphones and on the target speaker with the complete mix. Record any intentional difference between the screen position and the chosen sound position.
 
+## Check the listening position in a moving vehicle
+
+Name the seat or roadside position first. Listen separately for engine state, movement against the road and passing surroundings. A steady idle can supply a pulse while the ride still sounds stationary. Mark the bump or change of speed that makes travel legible. Verify that the selected portion actually contains it. Bring the road layer in only where the listener could hear it. Let the vehicle recede across a cut as far as the next location allows.
+
+Before a comparison, read every mute and solo indicator, including tracks outside the current scroll area. Restore the intended playback state and repeat the same interval. If a horn or alert seems to come from the listening room, pause and repeat at the identical time, then check the stem and the rendered mix separately. Keep uncertain noises out of the cue inventory until located. Separate competing events in time where sync allows. Modest panning can help on headphones. Recheck in mono to catch masking and make sure an incidental alert cannot be mistaken for a message to the viewer.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

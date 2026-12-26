@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a vehicle perspective check, a solo reset and a test for background sounds that leak into a review.
+
 - Added a method for choosing a usable gust, retaining a lead-in and checking the visual anchor of a ring.
 
 - Added a channel mapping check and a listening test for competing attacks and tails.

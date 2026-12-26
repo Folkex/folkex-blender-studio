@@ -597,6 +597,15 @@ A recessed strip across a circular cap can still leave a raised rim blocking eac
 
 Inspect the path from height data to Material Output displacement and the surface normal path separately. For a layered surface, trace Normal Map into Bump Normal, scalar height into Bump Height and Bump Normal output to the shader. When a height signal also drives geometric displacement, compare each branch independently for exaggerated pits. Check the material displacement mode and available subdivision before attributing a change to geometry. Hold roughness constant for this comparison. Then judge reflections separately. Recheck contact under a paw or a resting toy at close range and at delivery size.
 
+## Decide how worn a toy should look
+
+A ball carried against a pet's cheek needs to read as a used toy even when the cheek fur overlaps it. Mark the worn patch, the seam and a clean section of contour in the camera view. Lock the light, pose, focus and rotation. Save the material revision with each preview. An earlier pair of frames with different props in view cannot isolate a later shader edit.
+
+1. Inspect the projected color image first. Check the visible edge of its UV coverage and any baked shadows that cross a painted marking. Keep the untouched color branch.
+2. If the approved workflow uses DeepBump, confirm the add-on version and its dependencies before using Color to Normals on the selected image. Record tile overlap. Inspect the generated texture as Non-Color data and decode it with a tangent Normal Map node. The colored direction preview from a node output and the encoded image are distinct inspection points.
+3. Compare the plain material, height alone and the inferred normal alone. For a combined trial, feed the decoded vector into Bump's Normal input and the scalar detail into Height. Connect Bump's Normal output to the shader. Lower the contributions independently if a seam appears twice or ink looks carved. Both branches can reproduce the same error from a single photograph.
+4. Check the outline against a contrasting background. Shading changes leave the geometric outline intact. Test a short coat on a separate revision only if the outline needs fibers. Inspect the same patch and seam at delivery size, including the moment they touch the cheek. Keep the bare version when a uniform fringe erases the cues of use. Confirm the emitter and active particle or curve system in the saved version. An open hair material alone tells you little about what renders.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

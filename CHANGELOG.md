@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a controlled surface comparison for worn toys, including inferred normals, height, seam visibility and a removable coat.
+
 - Added checks for open grooves and double-counted relief around foreground contacts.
 
 - Added Blender Action Editor checks for source retention, rig compatibility, individual motion selection, timing and costume colors.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Distinguish local occlusion, environment selection and rotation in highlight tests.
+
 - Add a check for layered dirt, nested translucency and incidental edits inside shared materials.
 
 - Document how to verify Mix Shader polarity and recover a clipped second mask.

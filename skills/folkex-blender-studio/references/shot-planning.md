@@ -1503,6 +1503,14 @@ A hard highlight that remains on a clean patch calls for a separate check. Trace
 
 If testing a translucent contribution to soften the clean surface, label its blend factor separately from the wear mask. Compare zero against a small contribution with the tint fixed. Watch the brightness of the contents, the background visible through the glass and the prominence of individual marks. Reject a softer highlight if the drink disappears in the wider composition.
 
+## Trace a bright strip without losing the rest of the lighting
+
+Keep a rendered crop on the offending reflection and a second solid view showing the subject, camera and off-camera geometry. Record a settled full frame before testing. Hold the surface fixed while moving one existing blocker. If the bright strip stays put, record which positions were tested. A plane missing the reflected direction says little about the material.
+
+Check the exact environment filename as well as its rotation. Switching to a neighbouring panorama and rotating the original are separate experiments. Restore the original between them. Compare the shape, tint and position of the reflection at the same crop. A response to world lighting alone does not identify the responsible layer in a complex shader.
+
+Review the entire composition again. A smaller highlight can cost the background separation or darken the contents of the glass. Keep the established world settings when the local gain harms the frame. Preserve a record of any off-camera geometry used in the comparison, even if the camera never sees it directly.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

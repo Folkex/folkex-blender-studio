@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add an editing check for lens motifs across foreground glints, distant lights and floor falloff.
+
 - Add a test for whether a shallow groove survives textured shading and a separate check for the visible return of a swing.
 
 - Check focus across adjoining edits and distinguish a larger motion from faster playback.

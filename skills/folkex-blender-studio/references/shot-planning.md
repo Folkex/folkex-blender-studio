@@ -1577,6 +1577,12 @@ Compare the untouched surface and the proposed recess in the same camera crop. K
 
 Track a point near the free end against a fixed landmark. Mark the extreme and the first frame with visible movement back toward rest. If the cut hides the return, inspect the controller and trial a trim before changing the motion. Compare a change in angular range with timing held fixed. Check the selected clip's actual speed and any source key changes separately. A larger excursion over the same frame span can already look faster.
 
+## Test a recurring lens effect across cuts
+
+Choose two shots with different depth layouts. In each, mark a reflection near the subject, a distant point of light and an area of textured foreground. Review the original and the lens treatment at unchanged exposure. Then match a stable subject midtone in separate review copies. Play adjacent cuts in both sets. If matching brightness removes the apparent improvement, the exposure change deserves its own decision.
+
+Check where the viewer looks first. A rim that helps a distant light can also make a glint in front of the subject compete with an eye or a hand. Watch the edge of the ground during movement. A fixed vignette can affect that edge without reproducing the shapes of individual defocused reflections. Keep a shot free of the treatment when the rings pull attention away from the action.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

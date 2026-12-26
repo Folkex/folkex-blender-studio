@@ -12,6 +12,12 @@ Look along the ground plane when a wet surface vanishes. A generator can output 
 
 Check gravity against a fixed upright edge. If the receiving object's transforms change, recheck direction, size and coverage before tuning speed. Keep the seed fixed and move the animation input by hand. Compare the tip of one streak to a nearby ridge at two frames. If manual motion works but playback stalls, compare the evaluated input values and inspect the exact expression, including letter case. A colored field alone cannot establish that the value advances. Leave untrusted scripts disabled.
 
+## Direct a few readable rivulets
+
+Test the animation input with two explicit keys. Confirm the keyed value at both ends and watch one drop through the middle in a viewport preview. With eased interpolation a short test near the endpoint can hide most of the motion. Establish travel first, then judge speed over the actual cut.
+
+Paint small connected regions on exposed forms. Include a nearby sheltered area as a control. Inspect the opposite limb and base for stray weight, then inspect the distribution from the camera. If a bright streak steals attention from the face, remove that patch and replay the same frame range. Verify that the remaining streaks read under final lighting without selection outlines.
+
 ## Fit a colored inset without repainting the donor
 
 1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.

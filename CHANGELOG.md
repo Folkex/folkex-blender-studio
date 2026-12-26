@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a camera test for the speed and placement of runoff on a sculpted subject.
+
 - Separate the distribution budget, surface orientation and evaluated motion when diagnosing runoff.
 
 - Add checks for accidentally replacing a scan with a library material and for confirming a droplet layer.

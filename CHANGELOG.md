@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for counter height, partial gestures and light sources in moving close-ups.
+
 - Added a paint target check and a moving review of small effects.
 
 - Added a two-scale bubble review covering the animation driver, blend factor, lighting and the timing of visible garnishes.

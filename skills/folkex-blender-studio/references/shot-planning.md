@@ -1399,6 +1399,14 @@ Read the active paint image immediately before the stroke. Check the material sl
 
 Play the intended edit at delivery size. Track one small event against a nearby stationary feature. If camera rotation overwhelms the change, report the overall texture and leave the individual event unverified. Record proposed atmosphere separately until the composite is visible.
 
+## Make a background exchange legible through a moving gap
+
+Check counter height against a standing person in a side view before adjusting how much of the stall appears behind the subject. Look through the camera at both ends and at the closest pass. If a blurred panel wipes out the subject half way through, correct the camera path or set placement before adding background action.
+
+Find the gap that opens next to the foreground silhouette. From above, place a customer within reach of the counter. Check at delivery size whether an arm entering that gap suggests a handoff, merges into the foreground wrist or pulls attention away from the main gesture. Check the reverse angle again if the supporting hand changes sides. A readable pose does not establish an animated exchange.
+
+Inspect visible bulbs, emissive surfaces and actual lights separately when an imported stall changes the exposure. A bulb visible in wireframe proves only the shape. Record the chosen world separately from any local key. Recheck the rim and the small details inside it before changing the subject's color map or scattering.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

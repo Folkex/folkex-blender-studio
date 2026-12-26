@@ -345,6 +345,26 @@ A low doorway behind a companion can have a plaster surround, a recessed opening
 - **Keep the recesses readable.** Check a row of panels under the intended side light. When all the centers turn black, compare a shallow version under the same light before changing exposure. A raised rail can cast enough shadow to suggest structure on its own. Check whether the centers regain their local color and whether the shadow points the same way as the one under the lintel.
 - **Check the limits.** A distance along a face normal followed by a move on a world axis does not give an absolute recess depth. Measure between the final surfaces in a side view. Inspect the returns from the most oblique frame for streaking, missing coverage or a stretched patch of paint. A successful frontal shot leaves the unseen sides unverified.
 
+## Inspect a small fitting on a textured prop
+
+A hanging ring can read as attached from the front even when it floats clear of its mount. Start with the mounting point, then check the gap between the moving loop and the fixed eye from a side view. Follow the contact through the intended turn. Inspect the ring's shadow on the surface as a second cue. A convincing still gives no evidence that the pieces can pivot or that the weight is supported in motion.
+
+### Keep the selected parts separate
+
+An object can contain disconnected pieces. A box through a wireframe may catch both a ring and the top of its support. When cutting a short arch from a torus, start with a narrow selection on the unwanted arc and grow along connected geometry. Check where the selection stops on both sides and confirm the support remains unselected. This assumes separate topology. A welded joint or an accidental bridge can carry the selection into the body. Check each cut end against its seat before treating the shape as finished.
+
+### Diagnose a fitting that stays pale after projection
+
+| Observation | Next check |
+| --- | --- |
+| The backing changes color but the ring stays pale. | Check which faces are assigned to the active material slot. Inspect the image and UV map that feed the surface. Displaying the photo in a UV editor does not assign it to faces. |
+| A tiny copy of the entire scene appears on a plate. | Check the selected island's extent against the intended patch. Preserve the surrounding mesh UVs. Compare a straight projection with the most oblique view in the shot. |
+| The shadow falls correctly but the painted edges miss the geometry. | Keep the geometry fixed and examine the island placement. If the silhouette also misses, correct size and depth first, then realign the image. |
+| A thin part shows the same strong highlight in every orientation. | Compare a moving reflection with the fixed bright patch in the original image. Inspect the sides of a curved fitting for collapsed UVs. |
+| A hanging chain looks right in the camera and straight in Edit Mode. | Compare the source link, path and evaluated result. Trace both endpoints to the supports. Check spacing through the bend before drawing conclusions about deformation. |
+
+Before repeating the part, inspect one instance at delivery size. Check for identical rust marks on every copy and for a second, photographed copy exposed under the raised detail as the view changes.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

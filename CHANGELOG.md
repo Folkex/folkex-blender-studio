@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for overlapping mesh selections, visible gaps in assembled hardware and photo mapping on new geometry.
+
 - Added a way to separate photographed shadow, physical relief and texture distortion when building a shallow set from a single view.
 
 - Added a check for prop texture projection, the origin and timing of a moving plume, and a reversible edit test before final grading.

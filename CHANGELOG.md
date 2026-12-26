@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separated companion resource recommendations from verified dependencies, including the difference between a FLIP setting and an extension.
+
 - Added a same-frame shutter comparison with a screen-space estimate for detail loss and a focus check.
 
 - Added Cell Fracture checks for missing input sites, the retained source, per-piece clearance and unusual launches.

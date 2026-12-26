@@ -39,6 +39,12 @@ When a brush menu closes within one frame, compare the toolbar beside the open m
 
 When a close view goes gray, check whether the interface and reference are still present. Look for the last unobstructed frame, the first visible edge of the returning subject and the first clear frame. A foreground surface passing across the view can hide a paw for less than a second. A navigation event and an intact silhouette afterward support occlusion. Treat missing decoded media separately.
 
+## Read companion resource lists
+
+Check the heading for each table and the destination of each link without opening it. Wrapped links can create duplicate annotations. A marketplace link may identify only a provider. Record recommendations, tools visible during authoring, and dependencies required to reopen a scene separately. A missing recommendation alone should never block a scene.
+
+For instance, a liquid domain with a FLIP ratio does not by itself require the FLIP Fluids extension. Check the actual domain type, modifiers and saved attributes. If the file needs a particular extension, verify its identifier and build against the recorded host version. A general list of favorites cannot settle that question. Verify access and redistribution rights for the individual asset before including it in a deliverable.
+
 ## Reconcile the library
 
 ```sh

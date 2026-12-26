@@ -1091,6 +1091,14 @@ For leakage through a roof, inspect both sides of the contact. A collision colle
 
 Keep the baseline cache safe. After changes in an approved test copy, recompute from the correct start. Follow one flake above a solid section and a second beyond the lip in a side view. The sheltered path should stop or deflect while the exposed path remains visible. Confirm in camera, where foreground particles can appear to pass through the building. Record playback cost separately from collision success.
 
+## Judge winter lighting on a moving subject
+
+Choose a frame where the subject overlaps the eave and another where the wind exposes the background. Hold camera, motion, exposure and display transform fixed. Record the environment, rotation and strength for each candidate. A bright roof can look cold while the shaded subject loses its color separation. Compare the small moving shapes first, then the snow highlight, timber detail and flake visibility.
+
+Verify the camera contribution against a fixed corner in both frames. A selected shake preset with an influence rounded to zero cannot prove movement. Compare a bypassed take or inspect evaluated transforms before crediting that motion. Lock selection of broad emitter planes if they obstruct camera picking and preserve their render and simulation settings.
+
+Review the actual trim at intended speed. Check whether doubled motion, flakes crossing the focal plane or a clipped gesture become apparent on either side of the favorite frame. Recheck these events after a retime. Preserve the chosen world settings with the shot so an attractive still from an earlier trial cannot be mistaken for the final lighting.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

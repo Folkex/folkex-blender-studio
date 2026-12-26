@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a final lighting and motion review for weather shots with a partially sheltered subject.
+
 - Separate the emission window, particle lifetime and shot cache, and require evidence on both sides of a collision.
 
 - Document how to vary a static snow pattern and isolate falling particles from cloth forces.

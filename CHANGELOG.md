@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Documented how to inspect generated pins, stale point counts and the moving end of a thin strand.
+
 - Added a way to catch dangling Hook references, changed modifier order and reversed fabric motion.
 
 - Added tests for a stretched thread, whole-rig translation and a bright defocused wheel.

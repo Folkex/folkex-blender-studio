@@ -780,6 +780,14 @@ Applying Skin or Subdivision changes the available vertices. Inspect the new und
 
 If a fabric motif travels against the hand, follow three landmarks in the same camera view. Use a stationary machine part, a geometric cloth edge and one recognizable feature of the print. Inspect animated mapping inputs as well as object transforms. With a simple unrotated mapping, increasing the position used to sample an image can make the visible pattern travel in the opposite direction. Check the actual UV orientation before reversing a key. Confirm that color and surface detail travel together.
 
+## Inspect pins created by a cloth tool
+
+Check what the pin action created in the actual scene. In Bystedts Cloth Builder 1.0.1 the add-pin routine assigns the selected vertices to a shared group named `pinned`, creates a separate Empty at the selection, adds a Hook and moves the Hooks to the top of the stack. When a Cloth modifier is already present, the routine uses that group on the first one it finds. Inspect each Hook target separately. A shared group can contain several attachment regions driven by different objects.
+
+Compare the add-on panel, the native Cloth cache and the timeline. Their ranges can differ. A point-count warning after a stack change means the saved simulation is unsuitable for judging that geometry. Protect the original cache. On a separate authorized test copy, record which geometry reaches Cloth and use a new cache after changing topology. A lightweight edge path followed by Skin deserves its own check for bends and stretching. The visible strand can kink even if the underlying point count stays fixed.
+
+If one end looks stuck, follow that end against the needle through several adjacent frames. Record both Hook strengths and the actual target transforms. Reducing one strength can leave a tip short of its intended position. Evaluate the full stroke at the intended focus and shutter, then compare delivery size. A weakly visible strand can still leave a conspicuous fixed highlight.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

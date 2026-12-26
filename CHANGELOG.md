@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added diagnostics for cloth following a moving line, axis limits on Copy Location and excessive force on the support.
+
 - Added a Surface Deform test for a suspended cord with checks for pinned ends, visibility and tension.
 
 - Added a rope profile and modifier checklist with seam, pitch and deformation checks.

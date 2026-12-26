@@ -1019,6 +1019,14 @@ Save the editable stack before applying it to a working copy. Fit the result to 
 
 Switching the strip to wire display can help inspect the surface. Check its actual camera visibility and confirm that the cord still moves when the helper is hidden. A clean viewport alone cannot prove both conditions.
 
+## Follow two fabric corners on a moving support
+
+Draw the direction of motion transfer first. A Hook can make an Empty drive vertices. To move an attached corner with a simulated support, the control needs to follow a place on that support. Give each attachment a separate compact vertex group on the support strip. On each flag control, inspect the Copy Location target, group, spaces, axis switches, offset and influence. A jump towards the middle can mean that the target is the whole object. Two controls pointing to the same group can collapse the top edge.
+
+Check the top corners at rest, during the drop and under a sideways gust. View along the line as well as across it. If copying only two world axes, displacement along the excluded axis can pull a corner away even when the front view looks correct. Verify the groups and Hooks after changing topology. Keep the support independent of its followers to avoid circular dependencies. This setup alone does not establish that the fabric loads the rope.
+
+Start with gravity, add a directional field, then vary turbulence separately. Compare the strip centre and the free lower edge of the fabric at the same frames. If both whip, inspect field settings and weights on each cloth object before stiffening the support. Record the field type, seed, scale and whether it was moved during playback. Distinguish tension, compression, bending and damping by the row actually edited. Sharp kinks during a high bending trial warrant a fresh cache and solver review before adopting the value.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

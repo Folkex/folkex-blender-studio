@@ -1543,6 +1543,14 @@ Decide how much freedom the shot has before trying other skies. A particular hou
 
 Line up both versions in the edit at the same source moment and toggle the upper layer. Check the subject, background and visible edges, then play across the cut. Keep an inactive copy of the earlier version for recovery. When a review item closes because it looks acceptable in context, record that decision separately from any edits made to its underlying effect.
 
+## Check what set dressing was hiding
+
+Save a working version and capture the camera framing before clearing a busy foreground. Hide one identified cluster at a time in the working version. Match viewport and render visibility deliberately. Inspect the newly exposed wall base, step corners, seams and contact shadows. A clump of weeds can conceal a gap or an abrupt material boundary. Moving existing ground detail into that gap can reveal a repeated stain or a reversed edge.
+
+Compare the original framing with a tighter candidate. Note which environmental cue is lost when the corner drops out. Keep context that explains the threshold or the depth of the entrance. Check the full camera move for the return of the seam.
+
+For a dark doorway in pale plaster, inspect the door texture and the shadow under the lintel separately. A diffuse sky can help a contrasty surface while removing the projected shadow that shows depth. Compare light directions under one view transform before testing a display adjustment. A gamma change alters the appearance of both the door and the surrounding wall.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

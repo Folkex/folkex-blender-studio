@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add reversible checks for clutter removal, wall joins and directional shadows.
+
 - Check liquid brightness against its saturation and compare reversible versions in the edit.
 
 - Add checks for tiled bokeh images, aperture alignment and exposure changes.

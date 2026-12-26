@@ -284,6 +284,22 @@ For a prop sitting inside a container, look just below the rim. If a patch stick
 
 Trace the packed map to each socket and verify its channel convention. Record the original ramps. Hold the view and light still, vary only roughness and watch the width of a recognizable reflection. Restore that baseline before changing the metallic mask. A sharper reflection of a blue sky can make a neutral surface look blue. Check what is reflected before correcting the paint. Finally compare foreground and background placements at viewing size. Keep the position where the contour reads without covering the subject.
 
+## Keep a distinctive texture mark from repeating around a rim
+
+Check the top, lip and tapered wall separately. In the UV editor, select only the faces carrying the unwanted mark. Look for side islands sharing a patch of image and a rim reaching into the image background. Move the rim inside the usable outline. Keep its placement when correcting the wall.
+
+Save the first projection. If a second method collapses the wall into a thin band, check the projection axis and view. If an unwrap runs into blank pixels, inspect seam placement, scale and packing. For a fixed view, try moving the wall island into a quieter area of the same verified texture. Turn the object and check repeated marks and texel density before accepting the result for other views.
+
+A color photograph used for bump can emboss a stain or a baked shadow. Inspect the relief in grazing light with a neutral color. Keep the height branch upstream of any color adjustment intended only for the paint. Fix regularity in the outline with small, constrained shape edits. Normal changes alone leave the outline intact.
+
+## Decide what to keep behind a shallow focus subject
+
+At the end of a session, name one unresolved part of the image, its screen position and the test that will close it. On return, hold the lens, foreground and lighting still. Check a background piece against a scale reference, then compare the same camera with and without the piece at delivery size.
+
+- A stocked shelf may read as one dark area. Check whether it separates an ear or a glass rim from the sky before adding lights to expose the shelf.
+- A small patch of saturated roof or reflected sky can pull attention off a face. Check its position along the full move.
+- With repeated scenery, compare the largest bright and dark shapes on either side of the join. Mirroring makes paired highlights particularly visible. Check for reversed lettering and preserve room for passing figures. Remove extra detail from the proposed layout if it hides the only useful gap.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

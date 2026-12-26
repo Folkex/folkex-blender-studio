@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added UV checks for tapered props and a way to compare out-of-focus set pieces before adding more detail.
+
 - Added a two-view check for removing scan backings and separating touching props. Included a reflection test for packed material maps.
 
 - Added an imported scan lighting diagnosis, a support and contact check for slats, and a way to judge morning cues independently of glass highlights.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an edit review for crossing foreground objects, projected print and a roughness link that changes between views.
+
 - Added a plan and profile check for reusing a food surface in another vessel, with a separate test for woven borders.
 
 - Added a review of cloth inflation, repeated markings and separate color and bump branches.

@@ -1319,6 +1319,14 @@ Inspect the selected region in wireframe. Check which vertices the rim, interior
 
 Compare the unlit image with the shaded insert. If the image already includes garnish, check that added leaves have a distinct contact shadow and do not trace the same marks twice. Isolate material edits from the donor vessel. For woven props nearby, follow one stripe over a fold and out to the edge. A photographed fringe printed across a solid strip will still have a rectangular silhouette. Inspect it against the floor at the final crop before relying on it.
 
+## Review foreground obstructions at playback speed
+
+Find the first frame where the subject is recognizable, the frame with the largest obstruction and the last clear frame. Note the uninterrupted time a viewer gets to identify the subject between cuts. A rail can sit safely beside the subject in a still and cover the main action during the move. Judge the shot in sequence with adjacent shots. Keep cut timing provisional while shots are missing.
+
+Check incidental print where it is largest and sharpest. Inspect the prop from the intended projection direction, select only the print surface and check the new UVs against the authorized image. A page that is legible in the overhead view can be reversed on the visible fold. Check the crop a viewer will actually see, including the reading direction and language. Retain a record of image rights.
+
+When a foreground metal surface changes, compare the input socket and its incoming wire on both sides of the change. A value displayed after a roughness map has been disconnected cannot describe the earlier mapped result. Record the connection, the scalar and the frame separately. Use the width of the moving reflection to assess the final appearance.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -576,6 +576,12 @@ If a fixed contact mesh is needed, preserve the editable original and test a dup
 3. Check each origin before reducing gaps or opening them with Individual Origins. Adjust the smallest amount that keeps the silhouette convincing. Check the camera view before impact. The cut margin, the visible space after scaling and the rigid body collision margin are separate controls. Copy from Active can give differently sized fragments the same mass. Verify the smallest and largest pieces and the passive support separately.
 4. For one outlier, identify the object and step back to its first unusual velocity change. Inspect its collision shape and neighbors at release and at first impact. A floor selected in Properties tells you little about that shard. Replay the same drop with only one change per test, starting with clearance, then margin, then mass distribution. Keep the previous bake and object IDs intact until the cause is isolated.
 
+### Fast pieces merge into a ribbon
+
+- Read the frame number inside each Render Result. Reopening a slot can recall a different frame from the one on the timeline. For a fair comparison use separate slots at one frame with the same cache, camera, focus, resolution, sample budget, denoising and display scale.
+- Pick a moving corner against a stationary landmark. Compare motion blur off with a short centered shutter, then lengthen it only if the shot benefits. For nearly constant screen velocity, estimate trail length in pixels as displacement per frame times shutter duration in frames. If a 6-pixel detail travels 16 pixels per frame, a half-frame exposure already sweeps across about 8 pixels. Treat this as a warning to inspect the result, especially on curves and occlusions.
+- Check the same depth with blur disabled. If front and rear arcs stay soft while the crossing becomes sharp, inspect focus and aperture separately. Check the low-sample preview against final output quality. Preserve the silhouette needed to read a collision, a glance or a paw plant. A continuous streak can be intentional when the flow itself is the subject.
+
 ## Interpret the evidence
 
 A saved constraint graph proves configuration. A clip shows a particular result under the instructor's conditions. Without the matching bake, compatible software and controlled playback, a repeatable result remains unverified. Report which conditions are absent. For a game, keep authored timing and contact requirements independent of any proposed runtime solver.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a same-frame shutter comparison with a screen-space estimate for detail loss and a focus check.
+
 - Added Cell Fracture checks for missing input sites, the retained source, per-piece clearance and unusual launches.
 
 - Added checks for temporary fluid directories, shared paths between revisions and an empty domain after switching caches.

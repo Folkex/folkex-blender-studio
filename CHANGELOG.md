@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a held-frame comparison to distinguish rendered sparks from tinted atmosphere and check black-backed plates.
+
 - Added a Foley recording review for picture loops, independent recording clocks, source labels and ringing across cuts.
 
 - Added a vehicle perspective check, a solo reset and a test for background sounds that leak into a review.

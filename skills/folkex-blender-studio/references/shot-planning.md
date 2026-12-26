@@ -1811,6 +1811,12 @@ Set the picture range around one complete gesture. Play through two returns and 
 
 Align the first meaningful contact, then check a later one for drift. Match timing and level against the neighboring cuts before processing the sound. Listen to the weakest decay and any room noise. If the ring extends into a new action, adjust the exit independently of the first strike. Verify the isolated sound and the mix before deciding whether cleanup is needed.
 
+## Test what an atmosphere layer contributes
+
+For a layered shot with verified sources, hold the same frame, grade and display transform. In a diagnostic copy compare the base, one overlay and the assembled image. Identify which sparks, reflections or particles already exist underneath. If the subject or the primary light is hard to read in the base, correct that pass first.
+
+On an isolated branch, view the black-backed element in Normal at full opacity. Check the rectangular boundary, black level, crop and motion direction. Restore the intended composite and compare neutral haze with a version lit by the visible source. Watch for a grey patch in warm light or a lifted black rectangle. Screen and additive modes can behave differently near bright edges. Check highlights in the actual working space and watch the moving shot for sliding or incorrect overlap. Record the chosen mode and layer order.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

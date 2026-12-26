@@ -28,6 +28,14 @@ Save a version before changing preview mode. Read the viewport status. A first k
 
 Check the particle Render material even after connecting a dedicated hair shader to Surface in a new slot. Until that slot is selected for the particles, they can still shade with the emitter material. Compare a slot change and a change in child counts independently before drawing conclusions about performance.
 
+## Inspect the endpoint when the right hair material appears empty
+
+Open the material selected for particle rendering. If Material Properties shows **Surface — None**, zoom in on the active Material Output. A wire can appear to reach Surface while actually ending one row below at Volume. Follow the output of the Principled Hair BSDF all the way to its destination. In an authorized edit, connect that BSDF to Surface on the strand material and verify the emitter's own surface separately.
+
+Compare the same region before and after fixing the link. Lock diameter and child counts. If fibers return, inspect their width against the lit skin and the background before adding more. A thick root can read as a dark band even when the color is appropriate.
+
+Keep device startup and strand visibility as two observations. A CPU preview that completes while a GPU preview displays a kernel-loading message is evidence of different behavior on that attempt. A simultaneous shader change cannot isolate a hardware fault. Record device, exact error if present, initial load time and a repeat with the same scene and region.
+
 ## Read the stack in evaluation order
 
 Record the rest surface, its UV map, region masks, guide count, point count, modifier order, material inputs and final deformation. Distinguish guides, evaluated strands and visible fibers. Counting editable curves cannot tell you the rendered density. Dividing points by curves gives a mean sampling rate, which says nothing about how many children are generated.

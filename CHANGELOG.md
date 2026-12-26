@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a socket-level diagnostic for missing strands when the selected material still reports an empty surface.
+
 - Distinguish crossed particle guides, slow kernel startup and a hair shader linked to an unused material slot.
 
 - Add checks for limb hair around a grip, including paint group isolation, weight transitions and silhouette thickness.

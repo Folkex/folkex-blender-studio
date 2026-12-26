@@ -589,6 +589,14 @@ Suppose a distant player delivers a ball while another swings. There are three s
 
 A far figure can read through a few colored regions and an arm gesture. If the shot uses a different scale for each performer, record the camera limits. Check another angle for broken ground contact, inconsistent strides and misleading distances before reusing the group. Keep shared pet behaviors and individual rig bindings separate from shot-specific crowd edits.
 
+## Check a narrow groove from the side
+
+A recessed strip across a circular cap can still leave a raised rim blocking each end. Inspect both exits at grazing height. Before editing the sides, identify the nearest horizontal loop. A long uninterrupted side face can carry a local edit down the entire shaft. Limit the change near the cap, check the channel floor in profile and look for unintended holes. For a pointed opposite end, verify the cursor position before merging vertices to it.
+
+## Separate ground relief from the shine around a contact
+
+Inspect the path from height data to Material Output displacement and the surface normal path separately. For a layered surface, trace Normal Map into Bump Normal, scalar height into Bump Height and Bump Normal output to the shader. When a height signal also drives geometric displacement, compare each branch independently for exaggerated pits. Check the material displacement mode and available subdivision before attributing a change to geometry. Hold roughness constant for this comparison. Then judge reflections separately. Recheck contact under a paw or a resting toy at close range and at delivery size.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

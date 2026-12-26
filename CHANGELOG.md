@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for open grooves and double-counted relief around foreground contacts.
+
 - Added Blender Action Editor checks for source retention, rig compatibility, individual motion selection, timing and costume colors.
 
 - Added a comparison of source footage, joint detection, solved motion and target grip, with checks for changing export and pose settings.

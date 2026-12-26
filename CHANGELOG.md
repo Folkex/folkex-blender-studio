@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for seated reach, thin strands and the transform that actually drives a moving point.
+
 - Added a moving prop composition check for sightlines, repeated prints, local lighting and crop limits.
 
 - Added a check for shared frame materials, image sequence settings and shelf placement behind an actor.

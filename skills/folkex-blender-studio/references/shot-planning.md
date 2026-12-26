@@ -756,6 +756,14 @@ A lattice against a bright wall can turn into a row of bright disks. Watch their
 
 Leave room at the bottom of the picture for the low point of the swing. Check the proposed crop against the moving prop before approving a push in. Pause on the fast crossing and compare it at playback speed. Blur can join the fingers and rim. A glow can merge a tiny flame with a bright reflection. Evaluate each finishing pass alone and then together over the intended cut.
 
+## Check contact between a hand, fabric and a moving needle
+
+Read the edit duration and the scene range separately. A brief cut may still include a complete needle stroke. Locate the lowest needle position, the fabric feed direction and the presser foot. Check whether the thread has a modeled eye to pass through. From the side, set the seated height and knee clearance before adjusting the elbows. From above, check the distance from each fingertip to the needle path. In the shot, inspect the silhouette again with bone overlays hidden. A clear gap in depth may disappear in projection.
+
+For a thin strand built from edges, inspect the rounded bend on the source mesh before assessing thickness. Applying object scale and changing the Skin radii in Edit Mode are separate operations. Check the modifier order, especially whether subdivision upstream changes the geometry reaching Cloth. Record both viewport and render levels. On a very thin strand, compare the apparent width at the intended delivery size.
+
+When a hand-placed control moves a vertex but the animated needle leaves it behind, watch the needle, the suspected driver and the hooked point over the same stroke. Identify which transform actually changes. Check the selected vertices and weights of the Cloth pin group separately from the Hook assignment. A weight field alone does not identify which vertices received it. Preserving the initial world transform while parenting does not establish that the parent follows the stroke.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

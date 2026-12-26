@@ -1535,6 +1535,14 @@ Keep an isolated side view of camera and plane alongside the rendered view. Adju
 
 Preview the mask while moving the ramp stops to see how much of the interior remains visible. Then return to the actual shot at delivery size. Broken spots that look like camera noise need a second look in motion. Keep the unmasked baseline for comparison before accepting a lens treatment across shots.
 
+## Review the drink, the light and the edit in separate passes
+
+Choose two reference areas, one in the liquid and one on an unchanged part of the set. When the drink needs to be darker, record the original swatch and verify which colour control actually moved. If saturation changed by accident, restore the swatch before judging brightness. Watch the liquid line and the glass rim together.
+
+Decide how much freedom the shot has before trying other skies. A particular hour or season may carry story information across the cut. If it does, check the adjacent shots. Otherwise compare the visibility of the drink and its contrast with the background. Keep camera, colour management and world controls fixed during the first comparison. Confirm the environment actually used in the finished image separately from the last thumbnail in a browser.
+
+Line up both versions in the edit at the same source moment and toggle the upper layer. Check the subject, background and visible edges, then play across the cut. Keep an inactive copy of the earlier version for recovery. When a review item closes because it looks acceptable in context, record that decision separately from any edits made to its underlying effect.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check liquid brightness against its saturation and compare reversible versions in the edit.
+
 - Add checks for tiled bokeh images, aperture alignment and exposure changes.
 
 - Add alignment and near clipping checks for a camera-mounted bokeh plane.

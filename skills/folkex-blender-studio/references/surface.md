@@ -18,6 +18,14 @@ Check whether the weight input holds a number or reads a named group on the rece
 
 Choose a patch between two fixed landmarks inside the wet area. Hold the seed, frame, mask and transforms fixed. Count bead centers there as you vary density. Restore density, then compare bead width against a surface feature as you vary scale. If overlapping beads make the count ambiguous, inspect centers in the geometry view. Check the dry side of the mask again after enlarging the beads. A center inside the boundary can still produce a silhouette that extends outside it.
 
+## Separate the reasons a small insert looks dark
+
+Choose a patch on the hand, a bright lip at the opening and an unlit part of the background. Record the camera frame and the last settled values of the local light and world. A value glimpsed during a drag may disappear when the control is released. Check the same fields again after switching panels.
+
+On a working copy compare three changes independently. Raise local power and check the lip for a lost highlight or a harder transition into shadow. Restore power and raise the world contribution. Check whether the background catches up with the subject or the rim picks up a different reflection. Restore the world and test a viewing exposure adjustment through the neighboring cut. Exposure can reveal existing detail. It cannot change the direction of an objectionable reflection.
+
+If the complaint concerns a patch of skin, compare light saturation separately while watching the rest of the subject. A warmer patch and a harsh highlight can have different causes. Record which symptom changed and restore the baseline before revising roughness or scattering.
+
 ## Direct a few readable rivulets
 
 Test the animation input with two explicit keys. Confirm the keyed value at both ends and watch one drop through the middle in a viewport preview. With eased interpolation a short test near the endpoint can hide most of the motion. Establish travel first, then judge speed over the actual cut.

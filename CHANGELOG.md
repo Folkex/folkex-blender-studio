@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a seated motion check for seat contact, hand targets and occlusion from a foreground figure.
+
 - Add a controlled check for oversized skin detail and distracting light on a supporting hand.
 
 - Document checks for asset identity, opposing thumb contact and inactive color inputs on a rigged hand.

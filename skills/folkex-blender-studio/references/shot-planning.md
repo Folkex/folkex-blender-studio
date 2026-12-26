@@ -1599,6 +1599,14 @@ Keep the light and pose fixed while comparing the size of the marks to a knuckle
 
 Finally compare the hand and the main subject at viewing size. A forearm can lead toward the subject through its angle yet take over the image through brightness. Inspect the sunlit patch and the nearby shadow on the same limb before changing the skin tone again.
 
+## Verify an adapted seated action against the controls
+
+Search by posture when exploring a licensed motion library. A seated action with the elbows forward may give a useful starting pose. Record the actual clip, character, frame rate and key reduction. Determine whether the shot needs a single pose or a moving performance.
+
+Check the pelvis on the cushion, room for the knees, foot support and both hand targets in side and overhead views. Scrub the full used range. If a wrist floats or fingers continue working an absent keyboard, the action still needs posing for the new task. Moving the whole figure to fix one wrist can unseat the hips.
+
+Inspect the shot with the driver and a foreground passenger separately and together. A shoulder near the lens can darken a second hand, block a grip or disappear through the near plane. Check the camera distances and light path before attributing the change to skin shading. Keep the important contact readable without moving an arm beyond its plausible reach.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

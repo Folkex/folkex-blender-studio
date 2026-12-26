@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a channel mapping check and a listening test for competing attacks and tails.
+
 - Added checks for short ambience edits, misleading audition labels, fade boundaries and the limits of mono monitoring.
 
 - Added a cue review for character actions and off-screen geography that distinguishes an effects search from a verified recording.

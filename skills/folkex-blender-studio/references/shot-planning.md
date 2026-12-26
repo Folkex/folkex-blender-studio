@@ -1785,6 +1785,12 @@ Listen through the source for one incidental event that makes the place feel occ
 
 Fade the head and tail. Let the tail cross the picture cut only while the locations still make sense together. Two fades on one clip do not establish a crossfade between two recordings. Audition with the surrounding shots and music, then check whether the cue still reads at a lower level. Confirm the final filename in the timeline. Verify left and right placement on stereo playback and check the mono fold separately. A mono review can establish timing and the visible pan setting only.
 
+## Check a faint environmental accent before turning it up
+
+Solo the cue first. If one side is missing, inspect the source channel count and the input assigned to each playback channel. A stereo track can have an unassigned right side. For a verified single-channel recording, route a mono track to the intended position or assign that channel to both sides for a centered copy. Check the output meters and loudness again. Two copies carry the same signal. Preserve distinct channels when the source has them.
+
+Play from before the cut with the picture, other effects and score running. Listen separately for the onset and the decay. A competing hit can conceal the onset while the tail still distracts. Try moving the event a little if it has no visible sync requirement. Compare with the lane muted. If the action still reads and the extra hit suggests movement that never happens, remove it from the proposed cue list. For wind on a still prop, a quiet irregular rattle may convey the cause without implying a slam. Clear each source before use.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

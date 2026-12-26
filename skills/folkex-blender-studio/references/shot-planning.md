@@ -1357,6 +1357,14 @@ For a pile, give the featured item and every repeated source their own record. I
 
 Estimate mesh load at the intended count before committing to the repeated asset. Keep the visible surface and the collision shape distinct in the review. A convex collision volume can bridge an open base without repairing the visible hole. Check the actual pose at rest and the lowest planned camera angle separately.
 
+## Check the playback interval before changing gravity
+
+When an active object does not fall, read the current frame, scene start and end, preview range and rigid body cache range separately. A scene that starts and ends at zero cannot show elapsed time. Confirm that playback crosses the cache start and advances several frames. Follow one drop in profile into the intended open mesh container before adding more bodies. Confirm that a hull has not sealed the opening and that the object stays inside.
+
+If copies scatter immediately, inspect the initial hulls for intersections. Record the seed and every location component in the operator panel. A height adjustment can be accompanied by lateral changes. Random offsets can create fresh overlaps. Check the first few frames for sideways launches, count escaped objects and inspect the settled layer. A full cache count proves that frames are present. Inspect the motion separately.
+
+When too few objects fit the camera, compare changing each object's size about its own origin with tightening the entire cluster. The first preserves center positions and changes clearances. On an approved working copy, return to the initial state, release the old bake, verify pivots and scales, rebuild the cache and compare from the same camera. Keep manually positioned filler pieces separate from simulated bodies. Check for floating or intersecting fillers in profile and review the color of the support only after the contacts hold.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a timeline and cache diagnostic for rigid bodies, with camera checks after per-object rescaling and manual gap filling.
+
 - Added a montage comparison by pose and a separate geometry and rights review for the main item and repeated support meshes.
 
 - Added a moving focus check for repeated offers and a provenance check for unlabelled imports across editorial cuts.

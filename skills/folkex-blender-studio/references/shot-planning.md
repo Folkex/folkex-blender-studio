@@ -1099,6 +1099,14 @@ Verify the camera contribution against a fixed corner in both frames. A selected
 
 Review the actual trim at intended speed. Check whether doubled motion, flakes crossing the focal plane or a clipped gesture become apparent on either side of the favorite frame. Recheck these events after a retime. Preserve the chosen world settings with the shot so an attractive still from an earlier trial cannot be mistaken for the final lighting.
 
+## Center a changing subject during a camera orbit
+
+Before replacing any subjects, decide what should remain fixed on the screen. For a dish, the base contact point and the visual center of the food may lie at different heights. Group the pieces under a placement control with their offsets preserved. Move that control to the common anchor. Check for a collapsed stack or displaced garnish before copying the setup.
+
+Separate camera location from aim. A circle and Follow Path can provide travel. For inward aim, inspect a subsequent Track To constraint, its actual target and the camera's local negative Z viewing axis and Y up axis. Keep the orientation owner explicit. A forward-axis choice alone says little if Follow Curve is off. Look for inherited location offsets when the camera travels on a larger circle than the guide.
+
+Compare the image at four points around the orbit and both sides of a planned cut. Verify subject center, horizon, apparent scale and direction of background movement. If centering fails only on one replacement, inspect the placement control and aim height before editing a path shared by every shot.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

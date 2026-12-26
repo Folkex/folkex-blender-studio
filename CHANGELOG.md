@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document how to preserve subject offsets and test travel, aiming and continuity across subject changes.
+
 - Add a final lighting and motion review for weather shots with a partially sheltered subject.
 
 - Separate the emission window, particle lifetime and shot cache, and require evidence on both sides of a collision.

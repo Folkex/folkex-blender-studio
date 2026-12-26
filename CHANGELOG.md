@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added Cell Fracture checks for missing input sites, the retained source, per-piece clearance and unusual launches.
+
 - Added checks for temporary fluid directories, shared paths between revisions and an empty domain after switching caches.
 
 - Added a timing check for early particle attraction, per-system influence and motion beyond the last field key.

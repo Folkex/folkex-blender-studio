@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera test for instrument readability and a UV workflow for fitting a printed plate before beveling its rim.
+
 - Added checks for directional dust, surface relief and an animated attachment across the actual edit range.
 
 - Added independent checks for particle material assignment, child cost and attention shifts after repeating dressed elements.

@@ -496,6 +496,17 @@ For independent surface wear, trace the scalar image into Bump Height and check 
 
 For a suspended detail, list the fixed support separately from every moving piece. Check the parent pivot against the actual contact from two angles. Play the object motion alone against the fixed edge, then add the camera move. Review keys just beyond the output range since they can influence the last visible interval. Read start and end as frames and check the project rate before quoting seconds. Inspect the first finished frame, the isolated clip and the cut between its neighbors. A convincing still can conceal a mechanical first swing or distracting surface sparkle.
 
+## Test the instrument from the viewer's seat
+
+Decide what the viewer must read in the shot. Check a generated prop in plain shading from the front and at the most oblique camera angle. Inspect the lip, recess, side depth and contact with its mount. Then turn on the finish and read the words, units and indicator state. Plausible wear can conceal a label for an entirely different device. Check a lit frame and a shadowed one with the same framing. A hood that catches a beautiful highlight can hide the only number that matters.
+
+For an original prop, separate the working display from any static nameplate. Give a recessed mechanism enough depth to show parallax and check the cut from below for broken walls. When a dense triangulated casing makes a clean face selection difficult, inspect the selection from behind and inspect the UV islands. If the lettering spans scattered fragments, a separate plate can keep future artwork changes local. Preserve the original geometry and dependencies for reference comparisons.
+
+1. Start with a thin block at the correct aspect ratio. Apply its scale and look squarely at the front face in orthographic view.
+2. Select the simple front face and use **UV → Project from View**. Align its four corners to the licensed artwork. For an oblique source, check the baseline and spacing across the middle as well as the corners. A good outline can still hide warped print.
+3. Check the face in the shot before adding inset and bevel loops. Recheck the UVs after shaping the rim. Keep the letters off the sidewalls, allow a small separation from the housing and look for flicker during camera movement.
+4. Check that highlights follow the modeled rim. If a highlight painted into the source stays fixed while the light moves, flag it separately from a UV error.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

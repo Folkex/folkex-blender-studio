@@ -24,6 +24,12 @@ Check whether the attachment is visible in the shot. Inspect the contact area fr
 
 Keep a copy of the original light setup. Compare sky direction and field color before grading individual materials. Pin the chosen environment, then confirm the active object, material slot, user count and base color connection before each adjustment. Watch the lightest lining as well as the darkest weave. An increase that reveals the outer surface can wash out the cloth. Check skin against a neutral hue setting with small changes on either side. Record the final visible settings per material after leaving the input field.
 
+## Read a liquid through a narrow opening
+
+Pick the frame where the opening is most visible, plus one frame on either side of the camera move. Enlarge the area and identify the near rim, a patch of the liquid and the far edge separately. Nudge the focal plane at fixed aperture before changing the shader. Restore the delivery crop and check that the surrounding surfaces still fall away.
+
+If the liquid breaks into tiny glints, inspect the texture driving the normal. Reduce bump strength, broaden the pattern and restore only enough strength to read a highlight across the opening. Check the transmission weight, shader alpha and color swatch alpha independently. Tune the perceived tint under the shot light and check that the nearby rim retains its own color.
+
 ## Fit a colored inset without repainting the donor
 
 1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.

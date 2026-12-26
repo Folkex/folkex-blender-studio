@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate focal depth, bump scale and opacity for liquid seen through a small opening.
+
 - Check prop readability, shared shader users and skin hue separately under the chosen light.
 
 - Add a test for action timing, wind amplitude and background clutter in a shallow-focus shot.

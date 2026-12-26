@@ -772,6 +772,14 @@ A tight crop can conceal a shortcut in hand motion. Read the key owner in the he
 
 For a defocused metal wheel and a dark hand, check the wheel, fingertip and upper housing separately. Move a blocker across the suspected reflection path while checking the camera for direct occlusion. Hold the world fixed while comparing a local light with and without its contribution. A small improvement on the fingertip can leave the housing as a featureless silhouette. Check the cut at its actual size before relying on an exposure change.
 
+## Recheck a Hook after topology changes
+
+Record the modifier label, its Object field, its position relative to Cloth and the actual selection recalled in Edit Mode. A modifier can retain the name of a deleted Empty. Selecting a different object in the target field may leave that name intact. Before removing any control, check which modifier still targets it, which control owns keyframes and which constraint drives its transform.
+
+Applying Skin or Subdivision changes the available vertices. Inspect the new underside of the bend in wireframe. Check the pin group and Hook selection independently, including the far side of a thickened strand. Assigning an additional patch can leave earlier members in a group. A Hook below Cloth can pull a small part of an already simulated result into a spike. For an animated pin, verify that the expected positions reach the simulation input. Compare a fresh short run through both reversals with the control path. Check the cache interval and pin name again after reopening a file.
+
+If a fabric motif travels against the hand, follow three landmarks in the same camera view. Use a stationary machine part, a geometric cloth edge and one recognizable feature of the print. Inspect animated mapping inputs as well as object transforms. With a simple unrotated mapping, increasing the position used to sample an image can make the visible pattern travel in the opposite direction. Check the actual UV orientation before reversing a key. Confirm that color and surface detail travel together.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

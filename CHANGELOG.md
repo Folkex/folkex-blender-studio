@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to catch dangling Hook references, changed modifier order and reversed fabric motion.
+
 - Added tests for a stretched thread, whole-rig translation and a bright defocused wheel.
 
 - Added a check for seated reach, thin strands and the transform that actually drives a moving point.

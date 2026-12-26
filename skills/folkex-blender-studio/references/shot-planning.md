@@ -425,6 +425,14 @@ Decide what requires depth. A line visible only in pigment can remain in the ima
 
 For foreground haze, inspect the card in perspective and the camera at both ends of the move. Check subject contrast at the densest instant and look for exposed card edges. Record the chosen focus distance or target, aperture, active shake preset and output percentage with the review frame. A preset menu or a proposed grade is insufficient evidence of the rendered state.
 
+## Check a hanging cluster at two scales
+
+Compare the reference with a silhouette at delivery size. Count recognizable shapes, trace the support and mark the gaps that distinguish individual pieces. Check the Outliner and a wide view before importing anything. A large off-camera object can be present even if it is missing from the preview.
+
+On an authorized working copy, inspect mesh connectivity before separating a piece. Confirm that the stem follows its body and that shared ties stay in place. Check origins and parent transforms before copying transforms. Stagger attachments around the support, then orbit to catch floating ends and intersections hidden by the camera.
+
+Keep the light fixed while checking pigment. For translucent pieces compare a thin tip and a thick center. Trace the scattering Radius input separately from Base Color. Compare Scale against actual thickness, then adjust Weight while watching for lost texture and glowing tips. Review the chosen material again under the intended environment and focal blur. Preserve the original map and record the exact lighting variant.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

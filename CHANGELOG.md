@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a close-up check for clustered props, separating silhouette, pigment and scattering from lighting.
+
 - Added a selective UV repair procedure for chipped edges, including camera checks for foreground haze and provisional output settings.
 
 - Added checks for decal contact, unwanted shadow cards and the readability of intentional off-camera shadows.

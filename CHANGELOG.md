@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a timed reward reveal with checks for nonuniform scale, support contact and the distinction between three frames and three elapsed intervals.
+
 - Added a pet offering a cup to explain grip checks, live pose recording, quaternion channel limits and camera-facing steam. Added a way to distinguish wind strength from speed when grass obscures an action.
 
 - Added an orbit timing example with checks for projection limits, ground continuity, joint motion and exposed layers at the edges of an edit.

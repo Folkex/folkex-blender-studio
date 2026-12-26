@@ -194,6 +194,16 @@ At the intended display size, follow one leaf tip against a fixed landmark and o
 
 If the pet vanishes, pause at its highest and lowest poses. Check whether the silhouette clears the grass, whether the focus plane reaches the pet and whether the cut allows time to read the gesture. A foliage preview alone cannot establish the final visibility of the leaves or the animal.
 
+## Time a sequence of small reveals
+
+When a pet finds three treats, describe the new information in each entrance. From the intended camera, can a viewer count them as they arrive? Inspect the last arrangement first. Near objects, a raised rim or a paw can hide the later arrivals. Check the edit for the first visible change, the moment each treat reaches full size and the time left to recognize the complete set.
+
+For a storyboard using scale, start at the intended full-size frame. Key the object's existing X, Y and Z scale together. A scanned prop might have unequal or negative components. Go back by the desired interval and key the starting size there. For example, full size at frame 42 and the small pose at 39 give three elapsed intervals, or 0.1 seconds at 30 fps. Check frames 40 and 41 as well. The onset and the full-size pose are different choices for a sound cue.
+
+- If an object refuses to grow, inspect its keyed scale values. Multiplying zero by a large factor still gives zero. Recover the exact vector from a known good frame or a preserved original. A uniform reset can change the calibrated proportions.
+- If an item sinks through the surface, track the base relative to its origin as scale changes. Check the parent transform before moving the geometry. A visual pop does not require a physical collision.
+- If a scale of zero would invalidate a constraint, parent inverse or downstream calculation, keep a small valid transform and handle visibility explicitly in the approved design. Check both sides of the cut for a stray speck, shadow or reflection. Keep shared rig scale intact.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a reversible title wear check and two viewing distances for verifying fine marks and production credits.
+
 - Added a type hierarchy and color check for a main title and a short supporting line in each locale.
 
 - Added a two-anchor spin diagnostic, an angular damping correction and a title contrast comparison at small size.

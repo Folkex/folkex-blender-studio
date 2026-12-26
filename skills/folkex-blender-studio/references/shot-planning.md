@@ -1895,6 +1895,16 @@ Compare the body of the main letters, the spaces cut into them and any dots at t
 
 Try a color already present in the scene. Check each line against its own patch of background. A muted hue can work on the large word and disappear on a thin line above it. Review the lightest and darkest frames and remove competing highlights from behind essential text. Compare each supported language independently. Allow joined letters, dots and marks their own space and preserve the intended order of reading.
 
+## Keep title detail legible on a moving shot
+
+Lock a clean, editable title over the shot. Test a row of original marks in the space between headline and credits. Toggle it off at phone size. If the eye finds the name faster without the row, reduce its contrast or simplify its spacing. At full size, check each credit, quote, logo, date and production claim against an approved source. A placeholder can look convincing long before it is accurate.
+
+In Photoshop, treat damage to the silhouette and marks inside the letters as separate decisions.
+
+1. Keep editable type and work on a duplicate as a Smart Object. Apply **Filter > Distort > Displace** with a verified PSD map. Reopen the filter and reduce both axes until small openings, joins and dots survive. Keep the map with the working document so the filter can be edited again.
+2. For surface wear, clip a separate texture to the main word. Rotate the texture to avoid prominent repeating scratches. Compare Screen and Difference over the actual colors. Difference can also change hue. Add a layer mask, invert the white mask to black and paint white only where wear helps.
+3. Check the clean and treated versions at delivery size over the brightest and darkest frames. If the edge breaks even with the texture hidden, reduce displacement. If legibility returns with the texture hidden, adjust its mask or opacity. Check each locale separately, including small distinguishing dots. Keep the secondary line clean if necessary.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

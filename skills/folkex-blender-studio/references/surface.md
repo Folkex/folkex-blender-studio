@@ -32,6 +32,16 @@ Check the transform readout as well as the proportional editing icon. Record the
 
 Separate two inspections. Check thickness across the bend after Shrink/Fatten. Then follow the lower edge along the support, marking several neighboring vertices and the closest point on the far layer. After a proportional move, compare their heights on a side view. Confirm that a gap has closed without putting an adjacent vertex under the support or pulling the top layer down. Recheck both ends from the camera. A dark reflection that follows the surface can obscure a small remaining gap.
 
+## Check which copy is responding
+
+When some leaves stay bright after a correction, select a bright and a dim leaf in turn. Record the object, assigned faces, material name including any numeric suffix, and user count for each. Two leaves can share an image and use different color adjustments. A change to a shared material can also darken leaves outside the crop. Trace color to Base Color and verify the separate alpha connection after each edit. Check one isolated leaf and a cluster against the same background.
+
+## Separate tinted reflections from worn reflections
+
+On a metallic surface, follow the scratch ramp cable all the way to its socket. A white stop moving on a roughness ramp changes the response to the mask. A gray swatch opened above Metallic can be the shader's Base Color, which affects reflected light on a metal. Identify the picker by its owning socket before attributing the darker result to the ramp.
+
+Hold the light, angle and texture mapping still. Compare a bright reflected edge and a broad area away from the scratches. Change only the ramp, restore it, then test the base color separately. Look for a change in edge spread versus a general shift in brightness or tint. Repeat from the delivery angle and check a second object using the material.
+
 ## Direct a few readable rivulets
 
 Test the animation input with two explicit keys. Confirm the keyed value at both ends and watch one drop through the middle in a viewport preview. With eased interpolation a short test near the endpoint can hide most of the motion. Establish travel first, then judge speed over the actual cut.

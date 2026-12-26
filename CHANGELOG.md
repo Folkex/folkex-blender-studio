@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Document checks for asset identity, opposing thumb contact and inactive color inputs on a rigged hand.
+
 - Add an editing check for lens motifs across foreground glints, distant lights and floor falloff.
 
 - Add a test for whether a shallow groove survives textured shading and a separate check for the visible return of a swing.

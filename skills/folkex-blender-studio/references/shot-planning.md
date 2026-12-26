@@ -1583,6 +1583,14 @@ Choose two shots with different depth layouts. In each, mark a reflection near t
 
 Check where the viewer looks first. A rim that helps a distant light can also make a glint in front of the subject compete with an eye or a hand. Watch the edge of the ground during movement. A fixed vignette can affect that edge without reproducing the shapes of individual defocused reflections. Keep a shot free of the treatment when the rings pull attention away from the action.
 
+## Check a grip from both sides of the rail
+
+Verify the source and usage terms of the working asset. A listing for a similar sculpt cannot establish the identity, rig or commercial rights of a previously saved copy. Record any restrictions before considering reuse.
+
+Frame the hand with the prop and nearby hardware visible. Place the wrist and palm with the rig. In a view along the bar, close the fingers according to its radius. From the reverse side check the fingertip gaps, then place the thumb in opposition. Inspect in solid view for an intersecting palm or a knuckle cutting into a bracket. Return to camera view and check that the hand leaves the important action readable.
+
+If the lit result looks uniformly waxy, follow the active surface input back to its source. An unconnected color attribute supplies no variation to that input. Verify the mesh data and the expected shader links before changing the material.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

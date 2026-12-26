@@ -1511,6 +1511,14 @@ Check the exact environment filename as well as its rotation. Switching to a nei
 
 Review the entire composition again. A smaller highlight can cost the background separation or darken the contents of the glass. Keep the established world settings when the local gain harms the frame. Preserve a record of any off-camera geometry used in the comparison, even if the camera never sees it directly.
 
+## Close a material review under the intended camera settings
+
+Save a recoverable candidate before opening nested shader groups again. Record the complete node path of any index of refraction control. A value on an internal glass branch can differ from one on the outer wear layer. Preserve the verified optical setting for the reference and label any art-directed deviation. When several controls have changed together, keep the result as a visual candidate and leave the cause open.
+
+Restore focus, aperture and the full camera frame. Inspect the image alone first. Can the viewer read the drink, distinguish the rim and see that the glass has been handled without being distracted by surface marks? Then compare with the previous edit at matching size and display settings. An improvement over a particularly dark draft can still miss the brief.
+
+Track brightness, surface haze and moving steam independently. A still can address the first two. Reserve the steam decision for playback. Treat proposed grading and grain as untested until the processed shot has actually been viewed.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

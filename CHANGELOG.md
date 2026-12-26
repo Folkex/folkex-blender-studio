@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate optical experiments, comparison evidence and final shot acceptance.
+
 - Distinguish local occlusion, environment selection and rotation in highlight tests.
 
 - Add a check for layered dirt, nested translucency and incidental edits inside shared materials.

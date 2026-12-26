@@ -1877,6 +1877,18 @@ Keep a second viewport for the actual spacing behind the subject. Check focus on
 
 Compare lighting candidates from that same view. Ask whether the blurred world still suggests the intended location. A pleasing highlight can make an indoor object look outdoors. Check the actual title in each supported language separately at delivery size, including the moment the subject first stops.
 
+## Diagnose spin before baking a rotating prop
+
+For a freely turning rigid prop, identify two distinct points on the intended axis. In the working scene inspect each Point constraint separately. One links the active body to the fixed support above, the other links it to the fixed support below. Verify both object pairs, both world anchor locations and the separation of collision shapes. Each point allows rotation, while the line through the two fixed points defines the intended axis.
+
+Inspect the rest state first. If a still object starts moving before contact, check scale, starting overlaps, anchor placement and cached simulation state. For a driven collider check its Animated setting and follow the contact point. An off-center push can impart spin. A strike directed through the axis supplies little torque about it. Check for drift at both ends of the shaft while a surface landmark moves.
+
+To shorten the coast after the collider leaves, inspect Rotation damping on the spinning body. Translation damping addresses linear motion. Keep contact and simulation settings fixed when comparing stopping times. Verify the actual body's fields before copying numbers from a cutaway. Retain the unbaked setup and check the intended final orientation and visible hold before accepting a bake.
+
+## Test the lettering on the lighting finalists
+
+Overlay identical text at the same position and size on each candidate. Reduce the complete composition to a small preview. Check which letters disappear into the blurred background and whether a highlight crosses their strokes. Compare again at the delivery size with the actual motion. Preserve the lighting decision and type treatment together.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

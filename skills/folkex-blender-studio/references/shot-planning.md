@@ -966,6 +966,18 @@ Check which UV layer drives the distribution mask before unwrapping the ground. 
 
 For a lighting comparison keep the crop, shader and exposure fixed. Rotate the same environment first, then try each approved alternative with its orientation logged. Check the lit heads, the shaded bases and the figure together. Backlighting that hides a bright patch is a lighting solution for that view. Verify physical cover separately. Record the raw angle for animation. Angles a full turn apart can give the same still and very different intervening motion.
 
+## Find the modifier that owns a distracting stalk
+
+Freeze the camera on the frame where a foreground stem crosses the subject. Record each scatter modifier on the emitter in stack order. For each, note its viewport and render switches, collection, mask, density, surface offset, distribution seed and instance seed. Identical truncated names can hide a second layer using the same collection. Inspect one panel at a time. An active breadcrumb can remain on a different entry.
+
+In a working copy, keep the point distribution fixed and change the instance seed of one layer with Pick Instance enabled. Compare the shape at the offending point and at two nearby points. Restore the trial before checking the next layer. A new variant may clear the obstruction but change the whole layer. Recheck the entire focus pull, the pose extremes and the frame edges. If the layout must stay identical elsewhere, document that a seed change fails that requirement.
+
+## Evaluate noise on a scatter rotation range
+
+Confirm the F-Curve path before calling the effect wind. Noise on a randomization range changes the amount of angular variation across the instances. It can move neighboring tips in opposite directions. It does not define a traveling gust. Inspect roots and tips at opposite sides of the shot and check for movement in unison or rigid pivots.
+
+Key the intended controls and inspect one curve at a time. In the Graph Editor compare Noise Strength for excursion and Scale for time variation. Check playback at delivery speed with one axis, then with both. Excessive amplitude can uncover the ground or cause a tip to strike the subject. Rapid changes can read as vibration. Keep point and instance seeds fixed during the test and distinguish camera shake from motion relative to the soil.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

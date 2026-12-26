@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an instance seed test for stacked modifiers and a playback check for wind driven by randomized rotation curves.
+
 - Added separate checks for gaps in ground cover, shared UV edits and a lighting change that hides exposed soil.
 
 - Added a low-density scatter diagnostic, a painted aisle check and a test for inverted or buried plants.

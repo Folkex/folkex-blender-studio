@@ -1905,6 +1905,18 @@ In Photoshop, treat damage to the silhouette and marks inside the letters as sep
 2. For surface wear, clip a separate texture to the main word. Rotate the texture to avoid prominent repeating scratches. Compare Screen and Difference over the actual colors. Difference can also change hue. Add a layer mask, invert the white mask to black and paint white only where wear helps.
 3. Check the clean and treated versions at delivery size over the brightest and darkest frames. If the edge breaks even with the texture hidden, reduce displacement. If legibility returns with the texture hidden, adjust its mask or opacity. Check each locale separately, including small distinguishing dots. Keep the secondary line clean if necessary.
 
+## Decide when a short sequence is finished
+
+Write a single sentence about what a viewer should notice and how it should feel. Pick a review time and define the smallest complete cut that can carry that thought. For a pet greeting, the pet notices someone, approaches and settles. When time is short, drop a second angle or a decorative insert first. Preserve the setup, change of intent and visible outcome. A short running time alone does not make an action complete.
+
+Review the actual export once through at normal speed with the sound on. Can you see the change of intent before the approach? Does the last pose have time to register? Record any failed delivery checks or missed story beats against the exact cut. Once these pass, archive that version and carry optional refinements into the next project. Keep a private handoff private until sharing is approved.
+
+After a screening, record three distinct observations.
+
+- **Story.** What did viewers say happened, and where did their reading first differ from yours? Compare that moment with the original intent.
+- **Reach.** If figures are available, record the reporting period and audience. A lifetime count and a recent activity window answer different questions. Silence gives little evidence about a specific shot.
+- **Craft.** After a break, name one moment worth keeping and one small change to test next time. For example, hold the listening pose a little longer and ask when viewers first noticed the pet had heard something.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

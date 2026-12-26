@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a private cut handoff, a way to reduce scope around one readable action and a review that separates creative results from audience reach.
+
 - Added a reversible title wear check and two viewing distances for verifying fine marks and production credits.
 
 - Added a type hierarchy and color check for a main title and a short supporting line in each locale.

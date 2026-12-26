@@ -740,6 +740,14 @@ Before another expensive bake, compare the same cached frame with the volume col
 
 Check the dark smoke against both the intended environment and the plain preview. Hold the camera, exposure and simulation frame fixed while changing environment rotation. Watch the metal highlight, the near hand and the edge of the smoke together. If the subject still seems suspended, check whether the background supplies an identifiable surface, distance and scale before spending more time adjusting the flame.
 
+## Dress a shelf behind a moving hand
+
+Check the shelf from three views. From above, compare the support footprint with the furniture. In profile, check every foot for gaps. In the shot, inspect the near hand at both extremes of travel. A table edge can supply useful depth even when its legs never enter the frame. Save the camera and prop transforms before judging light. A newly added cabinet can block a significant part of the world light.
+
+For a framed print, keep the center face and rim on distinct material slots. Giving the plane depth and growing its side faces along their normals can preserve the picture area. Inspect the corner joins, the recess and the image crop obliquely. On a duplicate, check which mesh, material and image are shared. A different print must leave the other centers intact. A change to shared trim should propagate where intended. If a numbered still appears as an image sequence, check its source, offset and duration at both ends of the shot.
+
+After copying location and rotation, separate coincident frames along the shelf before judging flicker. Check how image aspect and scale affect each gap. Review the same pose through the final depth of field. Look for the silhouettes and colored reflections that survive the blur. A bright fleck touching a moving fingertip can distract even when its source is too small to recognize.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

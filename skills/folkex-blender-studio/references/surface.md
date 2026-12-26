@@ -18,6 +18,12 @@ Test the animation input with two explicit keys. Confirm the keyed value at both
 
 Paint small connected regions on exposed forms. Include a nearby sheltered area as a control. Inspect the opposite limb and base for stray weight, then inspect the distribution from the camera. If a bright streak steals attention from the face, remove that patch and replay the same frame range. Verify that the remaining streaks read under final lighting without selection outlines.
 
+## Separate a dark prop from a cast on the figure
+
+Check whether the attachment is visible in the shot. Inspect the contact area from the side at the deepest bend, then check the result through the actual lens. A convincing close-up of the weave can still collapse into a single dark shape at delivery size.
+
+Keep a copy of the original light setup. Compare sky direction and field color before grading individual materials. Pin the chosen environment, then confirm the active object, material slot, user count and base color connection before each adjustment. Watch the lightest lining as well as the darkest weave. An increase that reveals the outer surface can wash out the cloth. Check skin against a neutral hue setting with small changes on either side. Record the final visible settings per material after leaving the input field.
+
 ## Fit a colored inset without repainting the donor
 
 1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.

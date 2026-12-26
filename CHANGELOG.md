@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check prop readability, shared shader users and skin hue separately under the chosen light.
+
 - Add a test for action timing, wind amplitude and background clutter in a shallow-focus shot.
 
 - Add an edit check for short inserts and a fixed focus test for moving subjects.

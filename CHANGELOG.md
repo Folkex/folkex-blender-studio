@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnosis for a spiked rim and a separate check on relief inherited from a previous filling.
+
 - Added a moving contact test that distinguishes a distracting reflection from a floating subject during a fast cut.
 
 - Added a rim contamination check for projected inserts and a separate contact check for shared vessel materials.

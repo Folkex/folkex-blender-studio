@@ -6,6 +6,12 @@ Before testing moisture on a scan, record the face assignments and a distinctive
 
 Trace the surface and displacement outputs. A material preview showing beads can include its own base color. A separate geometry generator can create objects that need their own placement, shading and visibility checks. Verify the required original for the selected method. Inspect the dry feature between drops, the edge of a bead against the background and the surface during motion. A still image of wet stone cannot confirm that any drop moves.
 
+## Recover a missing receiver and verify runoff
+
+Look along the ground plane when a wet surface vanishes. A generator can output a warning as geometry, which reads as a thin line from a grazing angle. Read it from above. For a count limit, record the mask and lower density on a working copy until the receiver returns. Then set the bead diameter against a recognizable cut in the surface. Small beads can still exceed a count limit.
+
+Check gravity against a fixed upright edge. If the receiving object's transforms change, recheck direction, size and coverage before tuning speed. Keep the seed fixed and move the animation input by hand. Compare the tip of one streak to a nearby ridge at two frames. If manual motion works but playback stalls, compare the evaluated input values and inspect the exact expression, including letter case. A colored field alone cannot establish that the value advances. Leave untrusted scripts disabled.
+
 ## Fit a colored inset without repainting the donor
 
 1. Check which slots will be replaced before linking a material. Inspect the recipient geometry after linking. Link Object Data can change the mesh itself. If the cut should be unique, make the material single user on the recipient and verify the two material names before editing. Record the original mapping and confirm that the donor still looks the same.

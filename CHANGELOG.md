@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Separate the distribution budget, surface orientation and evaluated motion when diagnosing runoff.
+
 - Add checks for accidentally replacing a scan with a library material and for confirming a droplet layer.
 
 - Add an audit of hidden selections and original scan slots before adjusting a local highlight.

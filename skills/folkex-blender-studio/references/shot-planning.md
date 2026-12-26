@@ -874,6 +874,14 @@ If the support changes hands, identify the frame of the handoff and check both s
 
 When the contacts remain impossible, describe the failing view and the frames affected. Preserve the source and propose a new staging or performance for approval. Keep any comparison to the original asset separate.
 
+## Repair a short strike without flattening the gesture
+
+Choose the visible interval and mark the approach, first touch, greatest compression and first clear frame after release for each paw. Use the working surface for depth and the rim as a visual reference. A pad disappearing behind a rim can be a valid occlusion. Inspect it from a second angle before raising the paw. Check each digit and the wrist, including the trailing digits after the main pad lifts.
+
+Work on a copy of the action. Identify the control that owns the drift. If the entire reach is wrong, confirm seat or root alignment and prop scale first. If one pad penetrates for a few frames, protect good poses on both sides and correct only the affected interval. With Auto Keying enabled, inspect the channels and turn it off when finished. Scrub the intervening frames for a second dip or an abrupt stop, then play both paws together to check their relative timing.
+
+Check the full moving silhouette for shoulder occlusion before locking a tight framing. Inspect contact in solid view and then at the chosen focus. A blurred background can support the shot, but blur can also hide a missed strike. If this is a single-camera fix, record that limit before reusing the action on a different creature or in a freely moving camera.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

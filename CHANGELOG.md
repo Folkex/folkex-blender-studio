@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added contact and rebound checks for a short strike, including a safeguard against misleading rim occlusion.
+
 - Added a multi-view contact check for retargeting a prop held between two paws and a muzzle.
 
 - Added a way to separate shadow duration, spacing and edge softness during a short moving shot.

@@ -1779,6 +1779,12 @@ Mark the information already clear from the silent picture, then listen with the
 
 For each candidate, record the exact source, variant, use permission and location in the edit separately from search terms. A catalog preview and an account tier cannot identify a file on the timeline. In a reference comparison, keep an unidentified cue unresolved. In an original brief, check the same passage with music off to see whether the effects carry location and cause when the score falls silent.
 
+## Fit a brief ambience to a fast cut
+
+Listen through the source for one incidental event that makes the place feel occupied. Mark it on the waveform. After trimming, play the actual excerpt to check whether the event survived. An isolated syllable or a clipped attack can make the audience search for an unseen speaker. Try another source interval if that happens. For a quiet subject, the room or street beyond the frame may say more than an exaggerated sound attached to a motionless prop.
+
+Fade the head and tail. Let the tail cross the picture cut only while the locations still make sense together. Two fades on one clip do not establish a crossfade between two recordings. Audition with the surrounding shots and music, then check whether the cue still reads at a lower level. Confirm the final filename in the timeline. Verify left and right placement on stereo playback and check the mono fold separately. A mono review can establish timing and the visible pan setting only.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

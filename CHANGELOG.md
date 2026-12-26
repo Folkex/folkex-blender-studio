@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for short ambience edits, misleading audition labels, fade boundaries and the limits of mono monitoring.
+
 - Added a cue review for character actions and off-screen geography that distinguishes an effects search from a verified recording.
 
 - Added a staged before-and-after review that separates master bypass, the corrected baseline, creative color and optical effects.

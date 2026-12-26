@@ -706,6 +706,14 @@ If the wrist buzzes, separate the keyed swing, the rotation modifier and the cam
 
 Before changing a handled prop, count its independent fire sources and check which fingers are visible around the new profile. A narrow loop and a thick wooden cylinder call for different contact poses. When separating an imported handle, include the full shaft and end cap through the depth of the mesh. Inspect the reverse side for missed islands. Mark the attachment point and watch the origin. **Origin to Geometry** moves the pivot to the mesh. **Geometry to Origin** shifts the mesh to the pivot and can put the handle inside the bowl. Verify the joint in a second view before turning or binding it.
 
+## Diagnose a broken rim and a metallic wood grip
+
+For a thin border around a concave vessel, look from above and from the side before cutting. A closed annular cutter can straddle the irregular edge while leaving the center open. Check the height against the underside, the grip and its mounting tab. A ring that looks accurate from above can remove much of the wall. After a failed operation, inspect the modifier stack and the cutter display before any retry. A bounding box and a changed silhouette can survive an exception. Save the error and return to an untouched copy for verification.
+
+If the exception reports that a solver value is outside an enumeration, record the rejected value, the offered identifiers, the host version and the add-on path. A recorded call passing `FAST` where only `FLOAT`, `EXACT` and `MANIFOLD` are listed stops at the property assignment. Resizing the cutter cannot correct that input. Verify the original extension revision before drawing conclusions about the cut.
+
+When a wood grip turns reflective with the bowl, inspect which faces use each material slot and which slots reference the same material. A single color atlas can serve several materials. Selecting faces, creating an independent material and assigning it to the intended faces are separate steps. Check the metal shaft, the wood end grain and the joint from the far side. Verify that a change to the wood response leaves the bowl unchanged. If dimples disappear under a duller metal, compare the silhouette, solid shading and the normal, roughness and color paths separately. A broad reflection can hide surface errors.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

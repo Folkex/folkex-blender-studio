@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a way to distinguish a Boolean solver failure from a bad cut and trace unintended metal across a joined prop.
+
 - Added checks for a repeated hand action, a changing prop grip and the displaced pivot of a separated handle.
 
 - Added a camera and side view check for splash contact, a sequence audit and a comparison of rendered drops and surface spray.

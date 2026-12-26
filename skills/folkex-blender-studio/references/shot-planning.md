@@ -1349,6 +1349,14 @@ Compare near and far copies at delivery size. Vary the rotation of the whole ass
 
 A fast cut from a marketplace listing to a populated scene establishes a candidate. Require a matching asset record and permitted use before attributing the visible geometry or reusing the file. Track restrictions on the model separately from those on its printed packaging.
 
+## Check the support pose before building a pile
+
+Compare the silhouette of the proposed support with completed shots and the remaining storyboard. Different objects can still repeat the same hand, camera angle and empty space. If the editorial plan allows the support to change, record the reason for the change and which other shot keeps the original pose.
+
+For a pile, give the featured item and every repeated source their own record. Inspect the underside, even for an upright subject. A random turn can expose an unscanned base. Check the terms on the selected listing again after switching tabs. A visible download control, a low triangle count and permission for the intended use are independent findings. Hold any unresolved item and report what it controls in the frame.
+
+Estimate mesh load at the intended count before committing to the repeated asset. Keep the visible surface and the collision shape distinct in the review. A convex collision volume can bridge an open base without repairing the visible hole. Check the actual pose at rest and the lowest planned camera angle separately.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -413,6 +413,18 @@ A stain should follow its surface. A cast shadow can travel across several surfa
 
 When reconstructing a recorded decision, check the Outliner after the cut. An empty collection can survive removal of its contents. A visible entry can persist after a verbal rejection. Verify render visibility and the actual image.
 
+## Protect a registered texture when cutting an edge
+
+Decide what requires depth. A line visible only in pigment can remain in the image. Missing material at the silhouette, an opening with a moving shadow or a visible break in profile may justify geometry. Compare against a clean camera crop with the existing mapping.
+
+1. Save a version with the editable Boolean and original UVs. In a working copy inspect one intersection from above and from the side. Aim for a small bite into the lip. Keep proportional editing off when moving independent pieces unless a broader deformation is intended.
+2. Check the previous cuts after adding each piece. If a recess disappears or the top develops a triangular streak, isolate the last intersection. Inspect overlapping cutters, nearly tangent faces and normals before modifying the texture. Inspect in solid shading and again under the shot lighting.
+3. Before committing a modifier in the copy, record the operation, solver, operand and stack position. After committing it, inspect the new faces and their UV connectivity. Use linked selection only where the islands really are separate. Confirm the selection in both editors, including the underside. Protect the established crease, border and hardware.
+4. Compare projection from the shot angle with a projection that covers side faces. Keep the test confined to the new surfaces. Inspect their image footprints for unrelated painted objects, sampled shadows, changes in texel density or accidental tiling past the image boundary. A convincing front view can still stretch badly in profile.
+5. Recheck the same crop without wire overlays. Compare profile and contact shadow, then watch the cut at delivery size. Record any overlarge fracture or unresolved artifact.
+
+For foreground haze, inspect the card in perspective and the camera at both ends of the move. Check subject contrast at the densest instant and look for exposed card edges. Record the chosen focus distance or target, aperture, active shake preset and output percentage with the review frame. A preset menu or a proposed grade is insufficient evidence of the rendered state.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

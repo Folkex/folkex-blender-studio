@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a selective UV repair procedure for chipped edges, including camera checks for foreground haze and provisional output settings.
+
 - Added checks for decal contact, unwanted shadow cards and the readability of intentional off-camera shadows.
 
 - Documented how to trace an edge treatment across graph revisions and tell a tonal overlay from a material change.

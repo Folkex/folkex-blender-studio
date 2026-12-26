@@ -89,6 +89,27 @@ Record the target duration, actual search bounds, sort order, full source durati
 - A screen recording may contain microphone speech, a separate transition and one finished excerpt while omitting the audition feed. Mark comparisons you cannot hear as unresolved. A progress bar and a presenter's reaction do not recover the missing sound.
 - Keep source access, permission for this use and a proposed budget separate. If a picture track is empty, mark the audio as a timing reference. Wait for the first assembled cut to evaluate the response and its pause.
 
+## Read a rough cut before moving it into 3D
+
+Start with the timing layer. In Resolve, **Show Music Beats** on the audio clip can expose possible transition points. Check which guides come from analysis, which markers belong to the clip, which sit on the timeline ruler and where an actual edit occurs. Compare the sound with the moment the image becomes readable. A number on black needs less recognition time than a small ear moving against a patterned wall.
+
+Watch the outgoing and incoming frames in the trim viewer, then check the single program image on each side of the cut. An adjacent number during a trim may belong to a different frame. For a rapid opening, check intermediate frames as well. A regular sampling interval can miss an entire shot.
+
+| Evidence in the edit | Question for the storyboard |
+| --- | --- |
+| One picture under a series of short titles | Are these new views or successive phases of one gesture? Record which contacts each phase needs. |
+| Two pictures held together over one title | Does one action require both elements? Check whether the character can reach both without hiding its face. |
+| Staggered title starts with one shared end | Which elements accumulate in the same composition? Check the last overlap for space and count the assets still missing. |
+| Black during continuous sound | Inspect all enabled layers and the output range. Confirm whether the gap is an intended pause, an uncovered interval or the end of the picture. |
+
+Track the timing slot and the subject separately. A close-up of a tag can move to a later slot while the earlier slot acquires a view of the door. Record both new neighbors. A discussed change belongs in the alternatives until it appears in playback. Check for unused stills parked beyond the intended end.
+
+### Use rough motion to identify the next question
+
+For a pet riding in a basket, a vibrating buckle can suggest a rough path. In a rough cut, identify whether the motion comes from a transform on a still or an effect such as Camera Shake. If both speed and amount changed between previews, neither change can be evaluated alone. When inspecting pasted attributes, check the source, destination, selected effect group and keyframe timing. Recheck the destination crop and whether the buckle stays readable.
+
+For the 3D pass, decide which motion the observer shares with the basket, where the strap flexes and when the pet compensates. A shake over the whole image cannot answer those questions. Carry over the useful timing and leave the physical explanation open until the moving view supports it.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

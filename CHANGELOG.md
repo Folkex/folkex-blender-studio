@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a method for reading layered timing cards, tracing subject changes and separating temporary shake from motion that needs staging in 3D.
+
 - Added a way to check catalog duration filters, missing audition audio and the time actually available for the picture edit.
 
 - Added shot-specific inspection of scan edges, hosted model identity, independent motion and changes in a prop's purpose.

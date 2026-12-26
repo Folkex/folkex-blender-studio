@@ -1527,6 +1527,14 @@ Inspect the plane edge-on. Match camera rotation and location, then give it a sm
 
 Trace coordinates through mapping and the image to the transparent surface. Confirm that the image resolves before assessing highlight shape. Compare the corners, subject brightness and background highlights with the baseline. Leave unrelated steam or haze changes for a separate playback check.
 
+## Check the aperture pattern and brightness together
+
+Verify the selected image in the texture node when a spoken shape name disagrees with the browser. Inspect the plane face-on. With object coordinates, repeated copies or a cut-off corner can indicate a mapping error. Check image extension and both offsets. Verify that one centred aperture survives at the working scale.
+
+Keep an isolated side view of camera and plane alongside the rendered view. Adjust axial distance and size separately. Check a small defocused highlight, a quiet midtone and the frame corners after each change. If the ring sharpens while the subject dims, record the brightness loss before changing any ramp values. A brighter ramp endpoint is an artistic adjustment whose effect depends on the shader.
+
+Preview the mask while moving the ramp stops to see how much of the interior remains visible. Then return to the actual shot at delivery size. Broken spots that look like camera noise need a second look in motion. Keep the unmasked baseline for comparison before accepting a lens treatment across shots.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

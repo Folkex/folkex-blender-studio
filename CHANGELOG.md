@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for tiled bokeh images, aperture alignment and exposure changes.
+
 - Add alignment and near clipping checks for a camera-mounted bokeh plane.
 
 - Separate optical experiments, comparison evidence and final shot acceptance.

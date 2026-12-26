@@ -920,6 +920,14 @@ Check the approved scan in an oblique view. A projecting ledge can support a for
 
 Keep the original view alongside the trial. A successful crop establishes only the visible fragment. Record the creator, rights, source model and texture set separately before reuse.
 
+## Can the camera use a small part of a dense ornament?
+
+Mark the two supports, the lowest point of each loop and the writing or face that must stay clear. Compare the whole ornament against a tighter crop with just a few flowers visible at the edge. Check in profile as well. A loop pushed through a ledge can look like a strip of petals in camera while leaving unsupported cut ends or a hanging section that points up. Scrub the focus pull and camera movement to see what the crop exposes.
+
+Before simplifying an approved copy, record the selected mesh, scale, range of gaps and object counts. Clearing a parent can move an object. Joining meshes can change their material slots. Welding within a distance can also join nearby petals or the two sides of a thin leaf. Inspect a gap and a stem junction after each operation. With Collapse decimation, record the input and output on the same modifier and inspect the resulting outline before applying it. A scene total includes other objects.
+
+For a color accent that competes with the subject, compare the saturation and brightness changes at fixed exposure. Check how many users share the shader and whether a second visible cluster should change with it. Test subsurface weight separately at the actual object scale. A less vivid accent does not by itself identify the setting that helped.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

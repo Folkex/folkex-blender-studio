@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a review of count changes, thin joints, shared materials and the support of a cropped hanging ornament.
+
 - Added a camera test for the legibility of a cropped scan and for fused details on a proposed foreground prop.
 
 - Added a blink review for rigged faces that checks the eyelid in the active pose and its timing alongside ear motion.

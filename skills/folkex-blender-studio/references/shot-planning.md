@@ -1567,6 +1567,16 @@ Compare separate trials for angular range, playback speed and the chosen interva
 
 Play the adjacent shots too. An evenly focused facade between shallow-focus inserts can look unusually sharp. Check the scale and depth of the scene before choosing a treatment. Record any proposed finishing effects as pending until the finished sequence has been inspected.
 
+## Check whether a groove survives the lighting
+
+First inspect the profile in solid view. On an imported mesh, check whether the proposed loop closes around the intended cross section. Watch for seams and triangles that divert the selection. Restrict any topology changes to a verified edit copy. A global weld can close genuine gaps.
+
+Compare the untouched surface and the proposed recess in the same camera crop. Keep the texture, exposure and focus fixed. Look for light on one lip and falloff into the groove. If solid view shows a step but the lit image only shows grain, test the edge radius and inspect again at delivery size. Stop adding loops when only the magnified work view improves.
+
+## Check the return of a small swing
+
+Track a point near the free end against a fixed landmark. Mark the extreme and the first frame with visible movement back toward rest. If the cut hides the return, inspect the controller and trial a trim before changing the motion. Compare a change in angular range with timing held fixed. Check the selected clip's actual speed and any source key changes separately. A larger excursion over the same frame span can already look faster.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a test for whether a shallow groove survives textured shading and a separate check for the visible return of a swing.
+
 - Check focus across adjoining edits and distinguish a larger motion from faster playback.
 
 - Check data ownership, base colour, occlusion and prominence when integrating scanned surface detail.

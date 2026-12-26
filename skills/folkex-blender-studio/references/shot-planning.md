@@ -928,6 +928,14 @@ Before simplifying an approved copy, record the selected mesh, scale, range of g
 
 For a color accent that competes with the subject, compare the saturation and brightness changes at fixed exposure. Check how many users share the shader and whether a second visible cluster should change with it. Test subsurface weight separately at the actual object scale. A less vivid accent does not by itself identify the setting that helped.
 
+## Is the bright strip on the ledge a reflection?
+
+Pick the ledge and the painted surface above it in turn. Record the active object, slot and connected shader for each. A roughness adjustment on a simple image shader and an IOR Level change on a graph with bump may be edits to different surfaces. Trace the graph again after each selection. Record the last settled value separately from the extremes seen while dragging.
+
+With light, exposure, view transform and camera fixed, compare the highlight on the ledge with a neighboring patch of paint. On a copy, test roughness first for the spread of the highlight and Specular IOR Level separately for its strength. Restore the original settings between trials. A bright patch can already be in the photograph. If the color image also drives bump, check whether its painted lines acquire false ridges. Flattening the specular response can conceal that defect and discard useful glints elsewhere.
+
+For a faint passing shadow, compare matched frames with the caster present and absent. Use the same focus distance, sampling and light in both. Follow one patch underneath the moving shadow and a second one outside it. A rack focus, noisy preview or a change in the light itself can mimic a soft transition. Check the animated caster from the light side as well as the camera. Its body can stay outside the frame while its shadow crosses a readable mark.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

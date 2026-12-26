@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for changing material contexts on scanned trim and for a shadow crossing a focus pull.
+
 - Added a review of count changes, thin joints, shared materials and the support of a cropped hanging ornament.
 
 - Added a camera test for the legibility of a cropped scan and for fused details on a proposed foreground prop.

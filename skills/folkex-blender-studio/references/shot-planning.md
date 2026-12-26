@@ -1035,6 +1035,14 @@ Evaluate the print first, then the weave. Feed a fine scalar pattern to Bump Hei
 
 Evaluate any remapped opacity on its own against bright and dark backgrounds. A ramp that opens holes across the whole sheet can erase the motif or leave only noise. Check the final Alpha socket and compare with an opaque control under the same lighting. Test sheen on a grazing fold before judging it on a frontal view.
 
+## When a row of cloth copies stops moving
+
+Compare the working panel with the first, middle and last copies. Count Hooks and inspect which vertices and targets each one owns. Two visible attachment points can coexist with extra Hooks left by earlier trials. Verify the actual pin group on each Cloth modifier. A Subdivision Surface after Cloth smooths the solved result. It cannot supply new simulation vertices upstream.
+
+If the fabric crumples immediately, record the first bad frame. Inspect the rest overlaps, object scale and collision distance against edge spacing on one copy. Establish a stable single panel before testing the row. Distinguish self contact within one mesh from contact with a neighbouring object.
+
+Before recording a moving force, compare the scene range with the support cache and every cloth cache. Mark the first frame at which keys continue and deformation stops. Verify the end value individually after a multi-object edit. Replay from the cache start and check a frame beyond the former stop before choosing a take.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

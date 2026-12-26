@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for duplicate Hooks, post-simulation smoothing and cloth stopping before the end of a take.
+
 - Added a moving fabric check for UV borders, bump scale and transparency under changing focus.
 
 - Added diagnostics for cloth following a moving line, axis limits on Copy Location and excessive force on the support.

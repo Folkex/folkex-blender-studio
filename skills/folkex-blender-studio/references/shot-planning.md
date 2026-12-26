@@ -978,6 +978,14 @@ Confirm the F-Curve path before calling the effect wind. Noise on a randomizatio
 
 Key the intended controls and inspect one curve at a time. In the Graph Editor compare Noise Strength for excursion and Scale for time variation. Check playback at delivery speed with one axis, then with both. Excessive amplitude can uncover the ground or cause a tip to strike the subject. Rapid changes can read as vibration. Keep point and instance seeds fixed during the test and distinguish camera shake from motion relative to the soil.
 
+## Check a clothed figure at full extension and deepest bend
+
+A draped garment can bridge two legs and conceal the hip landmarks. A convincing standing pose gives little evidence about the bind at a deep bend. Inspect the actual mesh and skeleton from the front and side. Track each knee, the cloth bridge and the planted foot or shin through descent, contact and release. Look for a fold pulled through the opposite leg, a floating knee or a hip moving below the support plane.
+
+Compare actions at the same projected height. A squat with separated hands and a kneel with both hands reaching together can have nearly identical head paths. Hide the lower half in a camera preview and ask which task the upper body still suggests. If changing arm spacing clears the torso, check that the hands can still meet their target. Preserve the action version, frame rate, trim, root movement, skin and key reduction settings with the review.
+
+Check the closest frame with the intended focus and again with the rig visible. Distance may conceal an eye defect and leave a bright moving shoulder as the strongest feature. Limit approval to the tested framing. A close encounter with a companion also needs a stable gaze and a readable expression through the approach.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

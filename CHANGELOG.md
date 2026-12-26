@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a check for ambiguous joint placement under clothing and for gesture readability through foreground cover.
+
 - Added an instance seed test for stacked modifiers and a playback check for wind driven by randomized rotation curves.
 
 - Added separate checks for gaps in ground cover, shared UV edits and a lighting change that hides exposed soil.

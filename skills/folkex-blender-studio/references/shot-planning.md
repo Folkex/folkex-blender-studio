@@ -1617,6 +1617,12 @@ Compare three review views with the camera locked. Try the full gesture, a clear
 
 Scrub the complete move, including handles for the edit. Check mirrors, cast shadows, blur and the widest intended crop for the end of a partial model. If extra surface marks only register in a magnified view, spend the remaining effort on placement and highlight control.
 
+## Match moving background events before comparing versions
+
+A fixed foreground landmark can make two clips look synchronized even when the background is several frames apart. Locate a second cue such as a passing figure crossing a post or a band of color reaching the subject. Compare the same source event at the same magnification before judging how a new material or optical effect changed the frame.
+
+Then play both versions at their intended edit points. Note whether a bright patch competes with the focal subject during the cut and whether an edge figure enters at the right time. If the timings differ, keep the editorial preference separate from any conclusion about the shader. When the event cannot be aligned, report the combined result and leave the individual cause open.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

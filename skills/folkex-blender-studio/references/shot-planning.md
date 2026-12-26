@@ -1851,6 +1851,16 @@ Inventory what carries over. Separate the existing look and grade, assets alread
 
 Budget the changes, integration, sound and review separately. A late revision can inherit months of previous decisions. Record that advantage before using its duration to estimate work on a new project. Keep the original if the new version cannot demonstrate the intended improvement in context.
 
+## Check the cut before neutralizing a color
+
+On a first pass mark the exact cut where an unintended hue pulls the eye. Compare a familiar surface such as snow at the same instant in both versions. Keep motion, viewing transform and sound fixed. Then play the preceding and following shots. Preserve a deliberate warm or cool change when it tells the intended story. If the only objection is that a quieter shot feels less spectacular in isolation, check its contribution to rhythm before asking for a rebuild. End the pass when the named distraction is resolved.
+
+## Record what a generated prop can actually support
+
+For an approved asset record the input reference and rights, service and node, model revision, geometry and texture options, separate seeds where available, and the exact delivered file. A local node graph can call a remote paid service. Inspect the saved asset offline. A node thumbnail supplies no proof of a successful export or permission to repeat a request. Record costs as dated observations and keep the billing units of separate services apart.
+
+Inspect decorative relief in profile and under changing light using approved views. Verify that a boundary which will need separate shading, recoloring or movement has usable geometry and material assignments. A plausible photograph of an ornate object cannot establish those properties. A close shot of a moving face or independently colored coat markings needs its own deformation and material review. Flag missing originals before any recreation.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

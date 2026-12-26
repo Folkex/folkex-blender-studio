@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added cut-level color checks and a source record for distinguishing visible ornament from editable surface boundaries.
+
 - Added a targeted shot replacement workflow that separates reusable decisions from new work and checks focus, light and prop continuity.
 
 - Added a camera check for repeated objects, cut surfaces and fine scatter seen together in a divided container.

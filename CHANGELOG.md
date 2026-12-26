@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-view test for changed wording, stray repetitions and unintended edits to neighboring panels.
+
 - Added a check for mounting holes, recessed faces and projected fastener details after an aspect ratio change.
 
 - Explained how to diagnose a drifting hinge, separate rotational noise from camera motion and verify what Camera Shakify Scale controls.

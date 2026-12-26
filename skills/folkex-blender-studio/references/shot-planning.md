@@ -850,6 +850,14 @@ Measure the attachment centers before changing a panel from stacked to single-li
 
 Inspect the faces selected by Select Similar → Coplanar before insetting a region. Adjacent trim on the same plane can also qualify. Check clearance from the side and at maximum tilt. For small projected fasteners, compare the UV island against the intended patch. A sphere can inherit an entire printed label, or the label can already contain a painted screw. Inspect a grazing view for a doubled head and for highlights that stay painted in place. Recheck both ends after duplicating.
 
+## Proof both the artwork and its projection
+
+Compare the approved original with the flat texture before assigning it. Read every line, including words outside the requested edit. Check symbols, spacing and the order of asymmetric ornaments. Enlarging a crop will not recover lost letters. If the source or permission is missing, stop that comparison and request the original.
+
+Now check the mapped result from the shot and from a wider angle. A support can hide a repeated word until the camera moves. For an emblem beside a line of text, inspect the UV boundary at their junction. Give them independent UVs when they need different offsets. Only split geometry when the existing topology cannot provide the required boundary. Check for any new edges through adjoining parts.
+
+If an unrelated panel suddenly carries a fragment of the graphic, trace the face to its assigned slot and the shader to its actual image and UV input. Compare other users of the same material. An image displayed in the UV editor alone cannot establish which texture is shading the face. Restore the last known assignment before changing coordinates.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

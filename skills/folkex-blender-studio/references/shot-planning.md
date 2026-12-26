@@ -1385,6 +1385,14 @@ Read the mask alone first. For Voronoi Distance, note the distance metric, scale
 
 Check the material displacement mode, the available mesh detail and the rendered view together. Inspect the result at a grazing angle with the relevant area in focus. Confirm any real profile change before reporting geometry displacement. Compare absorption separately and establish whether the mesh encloses a volume. A darkening observed on an open sheet is insufficient evidence of a physically meaningful liquid depth.
 
+## Separate the speed of a pattern from the size of its marks
+
+Compare the same patch of a 4D distance pattern at the start, middle and end of the move. A W driver of `frame / d` changes by one unit in d frames. Increasing the divisor slows the change. At a different frame rate, preserve elapsed time by multiplying the desired seconds per unit by the new frame rate. Check playback outside the camera as well as the delivered crop. An evolving pattern alone cannot establish a rising path or a physical contact event.
+
+Review each scale in isolation. A lower texture scale can give broader marks. A narrow bright portion of the ramp limits their coverage. Check how the two branches combine, including the blend factor and any clamping, before increasing the displacement. Inspect a bright reflection crossing the surface. Losing that reflection can hide the same pattern under a different environment.
+
+Check the chronology of small details on generated meshes. Toppings that identify a plated dish can be distracting or implausible during preparation. Inspect whether they are pixels, separate parts or fused geometry. Verify the actual imported mesh count before judging production cost.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

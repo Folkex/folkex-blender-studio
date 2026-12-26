@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a two-scale bubble review covering the animation driver, blend factor, lighting and the timing of visible garnishes.
+
 - Added checks for Surface, Displacement and Volume after switching away from a monochrome mask.
 
 - Added a check for two visually similar scan listings, open liquid surfaces and ambiguous thin film changes.

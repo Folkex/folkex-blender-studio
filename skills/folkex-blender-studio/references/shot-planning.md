@@ -1683,6 +1683,18 @@ After isolating a patch, identify two comparison points. Choose one inside the p
 
 Check the material and nested group users separately. If the design calls for local control, use an exposed input on the local group instance or an independent adjustment in its parent material on an approved copy. Verify that the parent itself is local to the patch. Preserve the source mapping and bump branch. Compare both points at a fixed frame, then restore the baseline. A response outside the patch calls for another assignment and sharing check. A dark control point without a visible reflection makes the test inconclusive.
 
+## Swap two unequal shots without leaving an old frame visible
+
+In a copy of the sequence, mark the four slot boundaries and the neighboring actions. Record the first and last usable source frames for each replacement. Check both durations at the timeline rate. If a strip overlays an old version, step across each edge with the lower layer visible, then inspect that strip in isolation. Watch for a flash of the old image or a gap during a transition. Recheck any clip-specific crop, timing or effect.
+
+Listen to the same audio through both arrangements. Compare the approach, the exchanged shots and the exit at speed. Note whether the eye has time to find the next action. If a join depends on an unfinished sound cue, leave that join open for another review when the cue exists.
+
+## Start a gesture earlier when the source already reaches its edge
+
+Record the gesture at the first visible frame, the release and the recovery. Try a time shift with spacing intact. If this runs out of motion, locate the usable keys on both sides of the cut. In a copy, stretch the selected keys around a known pivot, then slide the release to its intended frame. Scaling changes the time between poses. Moving the block preserves those new intervals. Check the contact, release and recovery at speed, including any dependent prop or effects.
+
+When removing a focus pull, keep depth of field enabled for a separate comparison. Check the evaluated focus target or distance at the beginning, middle and end. A fixed distance follows the camera as it travels. Track the same hand against a nearby stem in all three frames before deciding whether the gesture itself needs another timing change.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

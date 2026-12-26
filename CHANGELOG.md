@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for a swap over existing edit layers, a fixed focus plane and a motion that already reaches the clip boundary.
+
 - Added a comparison for droplet controls when the modifier switches from constant weight to a named group.
 
 - Add a check for shared node groups and test the scope of roughness edits against a second region.

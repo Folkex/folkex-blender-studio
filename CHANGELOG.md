@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a view-dependent decision for modeling the foot, lid flange and pull tab on a small sealed container.
+
 - Added identification and lighting checks for small plant assets, including packaged dependencies and shared leaf materials.
 
 - Added a parallax check for garnish cards and overhead mapping of still surfaces.

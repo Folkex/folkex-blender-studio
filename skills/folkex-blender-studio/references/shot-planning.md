@@ -1225,6 +1225,14 @@ Search the package index for the primary model. Another variant may mention that
 
 At shot size, check whether individual lobes survive against the light surface. Compare a front-lit angle with a backlit angle before increasing saturation. If the front is acceptable and only the back is dark, inspect the leaf transmission or translucency controls, their maps and the light direction. Check material users before changing a shared group. A bright tint cannot recover a missing silhouette.
 
+## Keep a small sealed container readable
+
+Establish the taper with upper and lower rings. Check the radial count on the nearest arc before building narrow details. Form a shallow foot at the base and a wider overhang at the lid. In profile, look for a narrow change in reflection at each lip and inspect the actual contact height. A dark band on a shiny support can be a reflection or an air gap.
+
+From above, extend a short contiguous part of the flange into a tab. Keep its root attached and round only its outside corners. If the ends round unevenly, check nonuniform object scale and the direction of the selected edges before changing the segment count. Inspect the lowest planned view for disappearing thickness or an exposed underside.
+
+Check the shape at the intended frame size with flat shading. If the only identifying feature is a label that will be out of focus, adjust the placement so the overhang and tab break the silhouette. Verify that any movement of the package carries all parts together.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

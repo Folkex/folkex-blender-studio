@@ -1139,6 +1139,12 @@ After projecting from that view, check the start, middle and end of the intended
 
 Inspect color alone first. If a color image also drives bump, reduce the relief and compare the edge in motion. Color contrast can describe pigment or illumination as easily as height. Record the accepted range and failures outside it. Require independent coverage checks for a longer turn or a reusable asset.
 
+## Inspect blurred gestures at the cut
+
+In a crowded shot, compare the intended trim with a few frames on either side. Check the outline of the foreground subject against the background hand or passing figure at normal playback speed. A blurred gesture can add movement to a held pose, then appear attached to the subject one frame later. Check the join with the neighboring shots before approving it.
+
+When a shot still feels artificial, identify the affected area in the ungraded frames. Compare contact, silhouette and view-dependent texture first. A planned grade can change contrast and color separation. Record any remaining penetration, projected seam or implausible reach separately and check it again in the final edit.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

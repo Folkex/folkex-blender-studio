@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added an imported scan lighting diagnosis, a support and contact check for slats, and a way to judge morning cues independently of glass highlights.
+
 - Added a camera-matched review for a transparent prop moving from storyboard to production, including inherited material settings.
 
 - Added a method for turning a visual observation into a specific Blender question and documenting what a limited source package can establish.

@@ -258,6 +258,20 @@ Inspect three regions separately. Look for a continuous rim above the liquid, a 
 
 Read the actual material slot and trace its links to the active output. On a Principled shader, inspect Alpha and Base Color after disconnecting imported maps on an authorized working copy. Stored input values can become active when a link is removed. Full Transmission Weight alone does not establish full surface coverage. Keep an unchanged view for comparison and vary one cause at a time. A library menu proves neither that a preset was applied nor that its local version matches.
 
+## Why a scan loses its printed color in the set
+
+If an imported surface looks clear until it receives scene lighting, start at Material Output. Follow the active Surface connection backward. Check whether Is Camera Ray selects an Emission branch for the viewer and a Transparent branch for other rays. With the camera signal feeding the mix factor directly, a value of one selects the second input. Check the socket order and any intervening math. This can explain a bright label and weak interaction with nearby objects.
+
+A color map used as emission can carry photographed shadow and highlights. The same map driving a lit base color may pick up a second shadow from the set. Compare one face at the same angle under the approved lighting. Identify a dark patch that follows the print and one that tracks the light. Check texture links, face orientation and normals if a side stays black. Raising the entire image value can bleach the top while leaving the dark side unreadable. A brighter side alone cannot prove a texture went missing.
+
+When the support changes, use the board to recover the intended top plane. Check contact from a low side view, then look straight down for gaps between boards under small feet or props. Verify which local axis runs along the grain before changing scale. Inspect the shadow and silhouette in the shot camera. Shrink the displayed frame without changing its lens. If a bright edge on the nearest slat dominates at that size, record where it draws attention away from the subject.
+
+## Check the hour after the sky disappears
+
+For a cool morning interior, compare three cues in the same framing. Can the viewer read a transparent rim, see a pale plume against a stable backing, and still infer the hour from light on the set? Covering a bright sky with a wall can improve steam contrast yet remove the only warm horizon cue. A hard, bright diagonal may outline a cup beautifully while suggesting midday.
+
+Record the panorama identifier, rotation, world strengths, tint and exposure independently. Compare the direction of the brightest reflection on glass with the shadow on the support. Distinguish the time suggested by the image from a word in the panorama filename. Save an attractive alternate as a separate lighting idea only when permitted. Keep the reference unchanged.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

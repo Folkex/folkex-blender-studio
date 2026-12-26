@@ -866,6 +866,14 @@ For a series of upright blockers, measure the width and pitch of their **project
 
 Preview the plain and shadowed versions between the surrounding cuts at playback speed. Check the first frame where the subject becomes readable and the number of useful frames left. If a reveal consumes the only clear view, retain the clean pass. Keep the test setup separate so the decision is reversible.
 
+## Can one rigid prop satisfy all contacts?
+
+For a creature holding a tube, mark the mouth point, the supporting grip and the reach of the other paw. In the target rig, place a rigid proxy in the support grip and check the distance from each remaining contact to its intended spot through the approach, hold and release. Inspect a profile for a gap at the muzzle and sight down the prop for a floating pad or a claw crossing the surface. A screen overlap can hide either failure.
+
+If the support changes hands, identify the frame of the handoff and check both sides of it. Keep the prop in the same world pose across the switch. Do not constrain it independently to two competing drivers. Test a few of the most difficult frames on the actual proportions before committing to a full retarget. A long snout or short forearm can invalidate a human source pose. Never mark hidden feet or fingers as verified from an upper-body recording.
+
+When the contacts remain impossible, describe the failing view and the frames affected. Preserve the source and propose a new staging or performance for approval. Keep any comparison to the original asset separate.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a multi-view contact check for retargeting a prop held between two paws and a muzzle.
+
 - Added a way to separate shadow duration, spacing and edge softness during a short moving shot.
 
 - Added a two-view test for changed wording, stray repetitions and unintended edits to neighboring panels.

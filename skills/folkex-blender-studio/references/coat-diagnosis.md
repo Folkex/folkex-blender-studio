@@ -12,6 +12,14 @@ Verify the particle Render material and follow its Surface link. Read the comple
 
 Compare a broad light and a grazing light at the same exposure and head pose. Check both the size of the individual fibers and the expression at delivery size. A backlit ear can glow while the eye sinks into shadow. Return to the friendly expression as the deciding criterion. Check ear and forehead scattering independently at the actual scene scale.
 
+## Keep sparse limb hair clear of a grip
+
+In the particle workflow, identify the emitter object and its mesh data. On a rigged limb, make a dedicated density group and verify the name before each paint pass. Keep deformation groups intact. Use a pose with the fingers closed and the supporting object visible.
+
+Block a low or medium weight band along the intended growth region. Orbit to check the far side, taper the ends, then add local variation. Look for stray paint on the palm, the inside of the grip and the cut end of a partial model. Use the character reference to set the boundary. A personal reference is only one possible distribution.
+
+Compare the weight overlay with the roots after binding the group to particle Density. Match the displayed and rendered child amounts for the first small comparison. If the intended strip still reads as a solid sleeve in profile, assess length, angle and strand diameter separately. Recheck the bare contact area after closing the grip and inspect the final camera crop before adding detail.
+
 ## Read the stack in evaluation order
 
 Record the rest surface, its UV map, region masks, guide count, point count, modifier order, material inputs and final deformation. Distinguish guides, evaluated strands and visible fibers. Counting editable curves cannot tell you the rendered density. Dividing points by curves gives a mean sampling rate, which says nothing about how many children are generated.

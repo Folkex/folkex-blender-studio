@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for limb hair around a grip, including paint group isolation, weight transitions and silhouette thickness.
+
 - Check gloss map polarity independently of a tint and test the smallest useful foreground silhouette throughout a move.
 
 - Add a seated motion check for seat contact, hand targets and occlusion from a foreground figure.

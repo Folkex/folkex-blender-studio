@@ -748,6 +748,14 @@ For a framed print, keep the center face and rim on distinct material slots. Giv
 
 After copying location and rotation, separate coincident frames along the shelf before judging flicker. Check how image aspect and scale affect each gap. Review the same pose through the final depth of field. Look for the silhouettes and colored reflections that survive the blur. A bright fleck touching a moving fingertip can distract even when its source is too small to recognize.
 
+## Follow the action before filling an empty corner
+
+Trace the path of the brightest moving point over the full action. Compare its resting place, its widest turn, its closest approach to the other hand and its lowest visible position. From behind the actor, check where the gesture points. Moving the background target a small distance can make the action seem directed at an empty part of the set. Inspect through the lens again after moving a prop to fill that gap.
+
+A lattice against a bright wall can turn into a row of bright disks. Watch their separation from fingers and from the moving point of light. Check a clear view of repeated panels as well. If two prints match unexpectedly in the assembled shot, inspect both material slots and image references there, even if they differed in the source file. For a new side light, compare the wall, metal and shoulder with the camera and world unchanged. A localized highlight alone cannot establish which objects are linked to a light.
+
+Leave room at the bottom of the picture for the low point of the swing. Check the proposed crop against the moving prop before approving a push in. Pause on the fast crossing and compare it at playback speed. Blur can join the fingers and rim. A glow can merge a tiny flame with a bright reflection. Evaluate each finishing pass alone and then together over the intended cut.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

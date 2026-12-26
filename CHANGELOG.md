@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a moving prop composition check for sightlines, repeated prints, local lighting and crop limits.
+
 - Added a check for shared frame materials, image sequence settings and shelf placement behind an actor.
 
 - Added separate flow and collision checks, a wick visibility test and a background comparison for dark smoke.

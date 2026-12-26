@@ -507,6 +507,12 @@ For an original prop, separate the working display from any static nameplate. Gi
 3. Check the face in the shot before adding inset and bevel loops. Recheck the UVs after shaping the rim. Keep the letters off the sidewalls, allow a small separation from the housing and look for flicker during camera movement.
 4. Check that highlights follow the modeled rim. If a highlight painted into the source stays fixed while the light moves, flag it separately from a UV error.
 
+## Keep lettering off the edges of a plate
+
+When the face reads correctly but a bevel stretches the print, save the current UV layout. Select just the offending side faces and inspect the selection around the entire perimeter. On a boxy plate try **Cube Projection** on those faces. Move the resulting narrow islands to unlettered material that matches the rim. Check the ends of each strip and leave filtering space beside the type. Compare the front with the saved layout to catch accidental edits. If adjusting a corner with proportional editing, keep the influence circle clear of the next line of type.
+
+Before adding modeled screw heads, inspect the source for painted screws. Register their centers from the front and check the seating depth in profile. Review the closest frame for a doubled shadow, exposed painted crescent or faceted silhouette. Choose the lowest resolution that preserves the outline in that view.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

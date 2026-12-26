@@ -1551,6 +1551,14 @@ Compare the original framing with a tighter candidate. Note which environmental 
 
 For a dark doorway in pale plaster, inspect the door texture and the shadow under the lintel separately. A diffuse sky can help a contrasty surface while removing the projected shadow that shows depth. Compare light directions under one view transform before testing a display adjustment. A gamma change alters the appearance of both the door and the surrounding wall.
 
+## Keep a weathered joint subordinate to the doorway
+
+Start with the whole composition. A blank stretch of plaster may need one irregular edge. Decide where it would meet a real change in construction. Check whether the mark competes with a handle or the door panels when the frame is small. A rectangular patch with four legible borders can look like a separate object.
+
+When the approved scene uses a scan, check which object, mesh and material data are shared. In a working copy, isolate only the data that must vary and verify another user remains unchanged. Match the base colour to the neighbouring wall under the same light. Keep roughness and normal connections intact during that comparison.
+
+Inspect the contact from the side and in the camera. Look for unintended intersections, flickering faces and a hard cut at the end of the joint. Follow the line through the shot. If strong local fill makes the wall look illuminated by a lamp at night, restore the intended time of day before refining material colour.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

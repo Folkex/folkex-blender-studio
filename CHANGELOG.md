@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check data ownership, base colour, occlusion and prominence when integrating scanned surface detail.
+
 - Add reversible checks for clutter removal, wall joins and directional shadows.
 
 - Check liquid brightness against its saturation and compare reversible versions in the edit.

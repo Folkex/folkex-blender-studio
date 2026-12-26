@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a controlled way to diagnose a bright moving highlight when roughness and relief both change.
+
 - Add checks for a repeated food layout, motion and finishing effects across an edit.
 
 - Check the light that places a subject in its surroundings and the physical action implied by a reference.

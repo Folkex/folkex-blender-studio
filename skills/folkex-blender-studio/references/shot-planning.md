@@ -1665,6 +1665,12 @@ Compare the overhead arrangement with the camera. Trace a run of neighboring pie
 
 For a fair review, compare the ungraded moving shot with the same frames after finishing. Inspect the size and movement of bubbles at the food boundary as well as the texture across the whole frame. Grain and bloom can affect apparent activity. Record a proposed prop or action separately if the finished shot never shows it.
 
+## Separate highlight width from surface breakup
+
+Track one highlight on the same knuckle through a short turn. Save the view, pose, emitter size and occluder positions. At a fixed frame, inspect both the width of the bright band and the fine ridges breaking up its edge. Confirm which shader receives the group controls. A label on the outside of a node group does not establish its internal mapping.
+
+On an approved copy, hold the normal path fixed for a roughness comparison. With a conventional Principled specular response, lowering roughness can concentrate the highlight and make its peak more distracting. Restore the baseline and isolate bump strength for a second comparison. If the small ridges subside while the broad bright patch persists, examine the source and its blockers before smoothing away more skin detail. Check the result during motion and at delivery size. A change in the shadow cast by a nearby character makes the two frames unsuitable for isolating the shader.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

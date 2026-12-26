@@ -1123,6 +1123,14 @@ Use a common start frame and place full alternatives in sync. At a replacement, 
 
 Audit the active material slot and actual face assignment before importing another copy of a tabletop material. Test grain size separately from normal strength or physical displacement. Confirm the numbered file range, missing frames, color channels and codec for each take. A folder view of thumbnails and an output preset cannot verify a completed sequence.
 
+## Replace the test surface with a believable support
+
+An edit preview may prove that a series of replacements reads clearly. It leaves contact, material detail and the final setting unresolved. Keep the timing version separate. Before enlarging a small scan for the final shot, inspect seams and stretched texels at the largest projected size. Compare the vessel to the supporting palm for scale.
+
+For an open-hand carry, keep the serving at its chosen anchor and fit the body to it. Check whether the shoulder can reach without a locked elbow, whether the wrist supports the base, and where the thumb and fingers resist tipping. Inspect the underside edge-on, then the reverse view. Follow the full camera arc. A wrist concealed by the rim at the start can cross the food or expose a gap at the end.
+
+Distinguish the catalog character, download filename and imported hierarchy. If the labels disagree, verify the original armature, mesh and rest pose before claiming a match. A fast cut from an arms-out pose to a finished hold provides no evidence of the constraints, finger adjustments or parenting used in between.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

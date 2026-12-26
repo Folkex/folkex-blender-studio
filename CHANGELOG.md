@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add guidance on moving from a timing test to a hand-supported shot and reconciling conflicting rig names.
+
 - Add checks for common orbit phase, render cost, material slot assignment and actual sequence inventory.
 
 - Explain how to check a partial turn against edit duration, framing and a persistent aim target.

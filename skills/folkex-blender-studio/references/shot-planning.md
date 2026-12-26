@@ -1259,6 +1259,14 @@ In Scatter on Surface, isolate a sparse patch and inspect one point. When the en
 
 With a fixed seed and fixed source size, compare the visible gaps, crossed tips and rim spill as minimum distance changes. Poisson Disk separates points. Long bent shapes can still overlap, especially on slopes. If increasing spacing exposes a different color, inspect the material on the retained surface as well as the instances. Check the widest source against the tightest curve at the lip. Record base scale separately from the amount of random scale variation.
 
+## Vary the pattern while sharing a material
+
+For small repeated pieces, connect Texture Coordinate Object through Mapping to the Vector of a 4D Noise Texture. Feed Object Info Random to W. Send the noise Factor through a Color Ramp to Base Color. Inspect a single piece at its real scale. Adjust the footprint of each mark before choosing the range of colors. A ramp with a very dark endpoint can turn a soft tint into a burned spot.
+
+Select the intended single-material sources with the shaded one active and use Link Materials. Check that a small ramp edit affects the whole selection. Compare a duplicate with the original under matching light. Then check several occurrences of one shape in the evaluated scatter using the intended renderer. If the marks repeat, inspect the values reaching W on those instances. An object duplication test alone establishes very little about the instance path or an exported material.
+
+Evaluate subsurface weight after setting the scale of the pieces. Compare a thin edge and a thicker center. Check the aggregate again at delivery size before making a stronger ramp to compensate for a washed-out preview.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

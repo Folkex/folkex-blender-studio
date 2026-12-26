@@ -380,6 +380,17 @@ For an approved original extension, keep the detailed front and a plain wall ima
 
 Check the framing again with the ground plane and steps visible from the side. A higher threshold can require another tread. If the cut omits the ground, check the shadow it casts or receives before changing it. A prop that masks a seam from a locked camera can expose the same seam when the view shifts. Record the range of usable views and keep any change to an exact reference separate and subject to approval.
 
+## Read the set dressing as evidence
+
+Save a clean camera view before adding debris to a junction. Ask what the surface should imply about the last person to use it. A bare path through dirt can suggest regular use. A mound across the opening can suggest abandonment. Compare both the defect and the implication with the dressing toggled in a working copy.
+
+- In profile, lower an approved ground patch until only a few high points break the straight contact line. Inspect each end for a floating rim. Leave the walking line readable. At delivery size check that the lock or other story detail still separates from the ground.
+- If a color edit only reaches a few stones, inspect which faces use the active slot. If it reaches distant props, check the data-block user count. Record the intended scope before changing a shared shader. Trace color, roughness and normal paths separately.
+- Check whether a small repeat of an existing accent color leads the eye back to the subject. Cover the prop for one comparison. A bright echo or a dry stem crossing the silhouette can turn into a competing focal point.
+- Compare the candidate and the unaltered frame with the adjacent shot at the same viewing transform. Reject a dramatic stripe of light if it changes the apparent hour or hides the point of contact.
+
+Preserve the source setup for reference checks. Trial placements belong in a separate approved variation. A similar plant name or preview is insufficient evidence of an asset match.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

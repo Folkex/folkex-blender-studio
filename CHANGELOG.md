@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a camera check for how seam dressing changes the story, with contact height and shared material checks.
+
 - Added a procedure to diagnose wall extensions that look transparent, streaked or obviously repeated, and to check seams after reframing.
 
 - Added checks for overlapping mesh selections, visible gaps in assembled hardware and photo mapping on new geometry.

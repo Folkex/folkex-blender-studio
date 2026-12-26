@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Check gloss map polarity independently of a tint and test the smallest useful foreground silhouette throughout a move.
+
 - Add a seated motion check for seat contact, hand targets and occlusion from a foreground figure.
 
 - Add a controlled check for oversized skin detail and distracting light on a supporting hand.

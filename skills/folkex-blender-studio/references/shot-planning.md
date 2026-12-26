@@ -1607,6 +1607,16 @@ Check the pelvis on the cushion, room for the knees, foot support and both hand 
 
 Inspect the shot with the driver and a foreground passenger separately and together. A shoulder near the lens can darken a second hand, block a grip or disappear through the near plane. Check the camera distances and light path before attributing the change to skin shading. Keep the important contact readable without moving an arm beyond its plausible reach.
 
+## Trace gloss and tint through separate sockets
+
+When a wardrobe tint seems to change the finish, trace the node output into Base Color and follow Roughness upstream independently. Verify alpha still reaches the intended input. For a map labeled glossiness, inspect its actual encoding, data color space and any existing inversion. A confirmed linear smoothness map with white at the smooth end needs the complementary value for a white-is-rough input. Check one known dull area and a shiny area before applying any conversion on an approved working copy. Preserve the source graph for comparison.
+
+## Find the smallest readable foreground cue
+
+Compare three review views with the camera locked. Try the full gesture, a clear view of the background action and a small edge crop of the gesture. Look for the knuckle contour and a credible point of contact. If turning the arm directly toward the lens merges those features, try the edge crop with its original angle.
+
+Scrub the complete move, including handles for the edit. Check mirrors, cast shadows, blur and the widest intended crop for the end of a partial model. If extra surface marks only register in a magnified view, spend the remaining effort on placement and highlight control.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added checks for an environmental trigger, particle scale and the effect of small details on the subject.
+
 - Added a layer audit for black-backed particles, atmospheric depth and lens reflections.
 
 - Added a held-frame comparison to distinguish rendered sparks from tinted atmosphere and check black-backed plates.

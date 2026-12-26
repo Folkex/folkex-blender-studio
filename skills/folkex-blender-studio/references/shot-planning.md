@@ -1823,6 +1823,12 @@ Record the actual clip, time range, transform, opacity and blend mode again afte
 
 Check a local wisp against its source, a rising column against its direction of travel and a broad drift against foreground contrast. Scrub the extreme positions of rotated cards for exposed edges. Snow that should pass behind an object needs depth or masking. A lens reflection needs a plausible light relative to the camera. Keep previews distinct from elements actually present in the edit.
 
+## Give a small environmental movement a reason
+
+Play the interaction at delivery size. If a passing insect is meant to explain an ear flick, check whether it enters the animal's vicinity before the reaction, remains legible against the fur and leaves room for the face. For a field, scattered pollen can be a detail discovered on a second look. Check that a similar particle over a meal would not imply contamination. Judge each shot on its own.
+
+For a spatial effect, record the exact preset and version, domain shape and dimensions, bounding scale switch, size limits, count, seed and loop range. Check the camera view and orbit the domain to find intersections. Compare the projected size and number of visible particles before copying settings to a different animal. Preserve a clean view for checking the underlying pose and lighting.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

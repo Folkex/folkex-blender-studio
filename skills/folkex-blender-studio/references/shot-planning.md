@@ -123,6 +123,25 @@ Suppose a pet's ear turns toward the sound of a latch. The cut gives the turn 18
 
 Match one frame by content in the viewport, exported sequence and edit. Record whether Material Preview used scene lights and the scene world. A named environment in a side panel alone cannot establish the lighting in that view. Check the source color space, any baked display transform, the editor's input interpretation and its output view. Verify whether the intended viewing transform is missing or applied twice. An EXR extension and a darker image alone cannot identify the cause. Leave the lighting decision open until the same frame agrees under equivalent viewing conditions.
 
+## Choose storyboard detail by the decision it supports
+
+For an original shot, spend detail where it could change the decision. For a reference match, keep the agreed assets and versions. A missing source blocks that comparison.
+
+| Question | Useful evidence | What could invalidate it |
+| --- | --- | --- |
+| Will the pet fit through the opening? | A figure of known height at the threshold and simple solids for the opening and step. Check foot contact in a side view. | A figure nearer the lens can make the opening seem too small. |
+| Will a photographed surface hold up? | A mesh plane with a shallow recess and a separate raised sill. Inspect the UVs of each part from the intended camera. | Side faces can stretch, edges can repeat and shadows in the photograph may conflict with the scene light. |
+| Will the pet's tag clear the frame as it swings? | The approved tag model at the measured attachment point, with a simple frame around it. Check both extremes. | A generic block omits the loop that catches on the edge. A front view can hide an intersection. |
+
+In Blender, distinguish a reference image from an editable image mesh by checking the selected object's type. A momentary menu highlight can be misleading. For a surface using **Project from View**, record the view and selected faces. Inspect the resulting UV island over the source image. If a recognizable feature appears twice, check which patch the new geometry samples. A small clean patch can serve a temporary layout. Recheck seams and stretched pixels throughout any camera move.
+
+### Check what changes together
+
+- **Set layout.** If modifying one awning changes its neighbors, inspect the mesh data users. Alt+D creates linked duplicates. Object transforms can differ while mesh edits propagate. For independent geometry, check that a Shift+D duplicate has separate mesh data. Materials may still be shared.
+- **Camera.** A shorter focal length at a fixed camera position and sensor size admits more of the set. It leaves the perspective relationships of existing points unchanged. Moving closer to recover the pet's original screen height changes those relationships. Count the newly visible surfaces before budgeting detail.
+- **Motion.** A camera offset changes the portion of a shake pattern in the cut. Retiming the assembled clip also changes the pet's blink and any drifting haze. If only the haze misses the cue, inspect its source frames, offset, loop and opacity connection first. Check whether the movie's color or alpha output actually drives transparency.
+- **Edit.** When transferring a grade between compatible clips, verify the source and destination and select only Color Correction in Paste Attributes. Compare the same frame with the grade enabled and bypassed. Check the margins for exposed placeholders and compare the cut at normal speed. A bypass test shows the effect of the correction. It cannot establish the correct input transform.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

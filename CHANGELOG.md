@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added storyboard checks for projected surfaces, shared mesh edits, lens changes, moving effects and selective grade transfers.
+
 - Added checks for framing a short action, budgeting preview frames, following focus and tracing color changes between a viewport and an edit.
 
 - Added a method for reading layered timing cards, tracing subject changes and separating temporary shake from motion that needs staging in 3D.

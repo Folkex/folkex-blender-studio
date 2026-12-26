@@ -1639,6 +1639,14 @@ When comparing lights, align both renders to the same hand pose and timecode. Wa
 
 For a distracting focus pull, note the original keyed distance, focus target, lens and aperture. Test one fixed distance through the moving subject's path with depth of field enabled. Check the gesture at entry, contact and exit before shifting the action in time.
 
+## Make a small gesture legible in a moving landscape
+
+Locate the first readable pose, release and recovery relative to the actual cut. When the last usable key already touches the end, simply shifting the action can expose a hold. On a separate action copy, adjust key spacing around a known frame and then slide the block to place the release. Check both cut boundaries and any prop contacts.
+
+With the camera fixed, watch a few identifiable tips of grass. Hold the noise time scale constant and compare a barely visible breeze with a deliberate overstatement. Step back from the setting where the whole patch seems to move mechanically. Check the chosen strength against the actor at playback speed.
+
+Compare a clean background with one addition at a time. A blurred canopy can still create the strongest dark shape in the frame. Follow the edge of the moving silhouette through the cut and keep a record of the clean option.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

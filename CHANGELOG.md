@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add a test for action timing, wind amplitude and background clutter in a shallow-focus shot.
+
 - Add an edit check for short inserts and a fixed focus test for moving subjects.
 
 - Add a camera test for the speed and placement of runoff on a sculpted subject.

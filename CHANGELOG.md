@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Add checks for copied shot headings, action timing and the choice of a longer hold in a montage.
+
 - Add a controlled montage comparison for timing, action and lighting feedback.
 
 - Resolve roughness reversals by region and keep lens experiments distinct from material repairs.

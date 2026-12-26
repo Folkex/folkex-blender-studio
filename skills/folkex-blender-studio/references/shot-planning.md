@@ -1463,6 +1463,14 @@ For a hand striking a surface, locate approach, contact and release. Check wheth
 
 Keep a reported single-frame fault open until located. A viewer jumping between inserts during scrubbing is insufficient evidence of a damaged frame. Step through the used frames and repeat the uninterrupted cut before requesting a new simulation.
 
+## Reconcile the checklist with a second screening
+
+Map every note to a thumbnail, an edit time and a stable shot identifier. Flag a repeated heading when its verbs describe a different subject. A request for more wind among stalks belongs with the field action even if a copied heading still names an entrance. Verify that link against the cut before assigning work.
+
+Ask which image needs time for the audience to discover something. A face emerging through leaves may deserve a longer hold than a simple insert. Compare the proposed exchange at equal total duration. Check the original insert still has enough time for its own job, especially if it contains text. Record the choice against the intended reading, independent of hours spent making either image.
+
+Split focus, framing and performance into separate trials. If action starts too late, first check an earlier source range at the existing crop. Removing a rack focus changes where detail is sharp. Stopping a zoom changes the scale progression. Test these independently and keep the surrounding action visible when evaluating each.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

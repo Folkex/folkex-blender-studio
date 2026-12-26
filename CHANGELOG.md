@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a parallax check for garnish cards and overhead mapping of still surfaces.
+
 - Added a diagnosis for a spiked rim and a separate check on relief inherited from a previous filling.
 
 - Added a moving contact test that distinguishes a distracting reflection from a floating subject during a fast cut.

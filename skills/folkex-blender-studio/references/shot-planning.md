@@ -1211,6 +1211,12 @@ After roughening a surface with Random proportional falloff, check the active fa
 
 Check the insert from just above the rim in solid shading. Reusing a thick filling for a still drink can leave a mound even with a convincing new texture. Reduce only the vertical relief around the intended waterline and check contact all the way around. A new texture cannot flatten an uneven profile. For a moving drink, also verify whether a modeled surface meets the motion requirements.
 
+## Test whether an accent should follow the camera
+
+A camera-facing card can work for a distant accent. A garnish touching a surface has a second reference frame. Mark a recognizable fleck on the surface beside the base of the garnish. Compare the separation at the first, middle and last views and check a low angle. If the garnish pivots across that fleck while the container stays still, inspect its tracking constraint and origin. Adding thickness leaves the tracking motion in place.
+
+For a still, level surface, test a top orthographic projection of the insert with a plan-view texture. Keep the rim out of the island and use an image free of any detail also represented by raised geometry. If a separate accent is required, anchor its base and verify contact and occlusion from the moving camera. Check that any temporary transparency used while tracing has been restored. Judge the unadorned surface at delivery scale before spending time on an accent too small to read.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

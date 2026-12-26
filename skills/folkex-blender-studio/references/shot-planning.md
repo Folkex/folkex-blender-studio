@@ -1267,6 +1267,14 @@ Select the intended single-material sources with the shaded one active and use L
 
 Evaluate subsurface weight after setting the scale of the pieces. Compare a thin edge and a thicker center. Check the aggregate again at delivery size before making a stronger ramp to compensate for a washed-out preview.
 
+## Diagnose a full bowl that suddenly looks empty
+
+If a change intended to rotate the scatter reveals the entire support, check the units first. An angle entered as an offset moves the pieces away. Restore the last placement, verify zero unwanted translation and change one rotation axis at a time. Check both the top and a low view. Tilting a long piece can reveal a blunt end or lift it out of the pile. Treat flipping as a separate decision, especially for one-sided pieces.
+
+Check what fills the gaps. For an original setup using an authorized overhead texture on the bed, keep the projected area away from the photographed rim, garnish and cast shadows. A printed edge appearing through the pieces creates a second contour. Recheck the boundary after any change of density or width.
+
+Use a separate noise for fine surface detail. Inspect its vector input, preview the Bump normal, then reconnect the shaded output and judge a piece inside the focal plane. Record Strength, Distance and Filter Width by their field names. When a described filter change appears to have altered distance, preserve both observations and isolate each control before recommending a setting.
+
 ## Distinguish camera selection from the shot
 
 Read both lines in the viewport overlay. A view labelled **Right Orthographic** or **User Perspective** can still show **Camera** underneath as the active object. Look for the camera view label and frame border, then compare the subject against that border. A larger head on the monitor can be a change in viewport magnification while the framing inside the border stays identical. Before attributing the change to camera motion, check the active scene camera, transforms, lens or orthographic scale, and whether navigation is locked to the camera.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a diagnostic for disappearing scatter, exposed support textures and bump adjustments under shallow focus.
+
 - Added a shared 4D Noise recipe with separate duplicate and evaluated instance checks.
 
 - Added a sparse instance check and separated point spacing from clearance between bent meshes.

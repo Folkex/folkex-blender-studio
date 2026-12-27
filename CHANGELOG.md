@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0 · North Passage in Cycles · 27 December 2026
+
+- Rebuild the registered low flight in an editable Cycles scene. Transfer the aircraft, shaken camera, terrain, wind and sky into the same metric space.
+- Drive three Geo-Scatter systems from coastal planting surfaces and turn a deterministic droplet cache into points and volumetric spray. Require the licensed source rig and its linked libraries.
+- Accept an external Cycles plate in the valley compositor. Integrate 144 steps of low mist with water slope offsets and preserve the original web renderer's sampling path.
+- Add cache timing, coordinate, overwrite and malformed input tests. Document native and finished comparisons, separate processing stages and local-only inputs.
+
 ## 0.14.0 · Traced light and spray · 27 December 2026
 
 - Add a GPU path tracer for diffuse valley illumination, finite sun visibility and indirect surface transport. Preserve the earlier light bake.

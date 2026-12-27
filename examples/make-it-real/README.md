@@ -12,7 +12,7 @@ Activate Folkex Studio in Claude Code or Codex. Describe the desired improvement
 | Architectural viewer | Make the windows reflect in the lake. Keep the camera controls. | Reversible visual changes with quality levels |
 | Live footage with a new object | Place this model on the moving desk and match the sunset. | Camera tracking, occlusion and compositing in the appropriate editor. Verify the insert through motion. |
 
-The left image is the baseline in every pair. Every frame here comes from original Folkex scenes. No lesson files, third-party footage or purchased assets are required.
+The left image is the baseline in every pair. Every frame here comes from original Folkex scenes. The public gallery uses original assets. The optional Cycles study below has separate local requirements.
 
 ## North Passage
 
@@ -27,6 +27,47 @@ node examples/make-it-real/flight.cjs build/flight
 ```
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
+
+### Cycles and Geo-Scatter
+
+> Rebuild the same flight in Blender. Let me compare coastal rock, conifers, wet sand and the volume of the spray at matching times. Keep the aircraft and camera paths and the weather fields unchanged.
+
+This optional scene bridge lives in the repository. The download includes the mist and wave compositor. Start with [Light over water](#light-over-water) and [Traced light and spray](#traced-light-and-spray) through their field, path, sky and spray exports. Keep the C film as the baseline. Use the same Node.js, Three.js, Playwright, Chrome, FFmpeg, NumPy and local GPU tools.
+
+The study also requires Blender 5.2.6 LTS, an OptiX device, Geo-Scatter 5.6.4, two licensed botanical libraries and a specific editable scatter rig. The rig, paid assets, terrain, case data and renders are **external inputs**. The code checks this project layout.
+
+| Relative to the licensed project folder | Content |
+| --- | --- |
+| `comparison/Winter.blend` | Source emitter `03 / Alpine snow / Ground` with the three original Geo-Scatter systems |
+| `scatter_pro_library.blend` | Linked `Sc conifer 01.001`, `Sc conifer 03.001`, `Sc Rockplain rocks 03` and `Sc Rockplain rocks 01` |
+| `gardener.blend` | Original library for the winter rig and its ground cover |
+
+The emitter must have **Pines**, **Snow and rocks** and **Frozen ground cover** with two, two and four object entries respectively. Preserve its generated objects, instancing lists, single-surface inputs, original paths and field units. A fresh add-on installation alone will not supply the rig. Stop on a missing library or changed socket layout. Never point the scene builder at an unrelated working file.
+
+From the repository root, set `$blender` to the Blender executable and `$env:FOLKEX_BOT` to the licensed project folder. Use an isolated profile with the verified extension enabled. Run the following in new output folders. Check each command before continuing.
+
+```powershell
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+$dest = "build/Cinema"
+New-Item -ItemType Directory -Path $dest
+node "$e/cinema.mjs" build/low-fields $dest
+python "$e/cinema_spray.py" $dest build/paths/spray.f32
+node "$e/flight.cjs" "$dest/Atmosphere" --valley build/low-fields --skim --radiance build/paths/light.rgba --trace build/low-surface.f32 --spray build/paths/spray.f32
+node "$e/cinema_sky.cjs"
+& $blender -b --disable-autoexec --offline-mode "$env:FOLKEX_BOT/comparison/Winter.blend" --python-exit-code 2 -P "$e/cinema_build.py"
+& $blender -b --disable-autoexec --offline-mode "$dest/North-Passage.blend" --python-exit-code 2 -P "$e/cinema_render.py" -- Frames 5 100 1 480
+node "$e/cinema_clouds.cjs"
+python "$s/cfd_view.py" build/jet-low "$dest/Clouds" "$dest/Optics"
+ffmpeg -v error -n -framerate 24 -i "$dest/Optics/flow-%03d.png" -frames:v 480 -an -c:v libx264 -crf 13 -preset fast -pix_fmt yuv420p -movflags +faststart "$dest/Native.mp4"
+python "$s/atmosphere.py" "$dest/Native.mp4" "$dest/Finish" --size 322 --fog .12 --rays .95 --focus .09 --aperture 2.8 --sun .275 .134 --horizon .39 --dust 1.55 --flare 1.45 --auto-exposure --ev-bias .12 --track-camera --shadows .50 --grade .78 --optics .68
+```
+
+The five render arguments select the output folder, maximum Cycles samples, resolution percentage, first frame and last frame. Start with `-- Proof 32 100 1 1` for one frame. The full pass uses five denoised samples per frame for a motion preview. Increase samples for final production. Keep the 1280 × 720 registration for the downstream programs. Blender frame 1 maps to optical frame 000. Retain `SkyMaps` and `Spray.mdd` alongside the saved scene, with access to the licensed libraries.
+
+Check the near shore at 0 s, the stand against the light at 5.5 s, the two spray trails at 10 s and the water at 13 s. Compare native clips before inspecting finished clips. Cycles uses a 140° shutter with focus on the aircraft. The original web renderer used 195°. The finishing aperture drops from 6 to 2.8 because Cycles already models depth of field. This is a whole-shot comparison. For an isolated material test, hold the renderer, lens and all other treatments fixed.
+
+**Check stone contact.** A cluster resting on a steep slope can overhang its contact point. Inspect from a low side camera as well as the flight camera. For a separate local detail study we enabled normal alignment for **Snow and rocks**, reduced random tilt to 0.032 radians and lowered only its scatter surface by 0.46 m. Review these distances at your scene scale. This variation stays outside the matched flight.
 
 ### Traced light and spray
 

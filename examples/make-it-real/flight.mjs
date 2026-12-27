@@ -389,4 +389,34 @@ window.distancePlate=()=>{
   try { renderer.render(scene,camera); }
   finally { scene.overrideMaterial=null; scene.background=background; }
 };
+import {skyBake} from "./sky-bake.mjs";
 mode("airflow",{samples:3});draw(2.8);
+if(traced){
+  let emit;
+  // Reuse the camera, opaque depth proxy, measured surface slopes and mist for a Cycles plate.
+  if(skim&&lighting&&weather){
+    let finishCloud;
+    window.fjordPlate=async({t,image,slope,pose})=>{
+      if(!finishCloud){
+        mode('airflow',{heat:false,vapor:false});
+        finishCloud=cloudPass(T,renderer,scene,camera,weather.mist,true,true,weather.water);
+      }
+      weather.update(slope);
+      place(t);
+      for(const [obj,i] of [[ship,0],[camera,2]]){
+        obj.matrix.fromArray(pose[i]).decompose(obj.position,obj.quaternion,obj.scale);
+        obj.updateMatrixWorld(true);
+      }
+      const im=new Image();
+      im.src='data:image/png;base64,'+image;
+      await im.decode();
+      if(im.naturalWidth!==1280||im.naturalHeight!==720)throw Error("Expected a clean 720p plate");
+      const tex=new T.Texture(im);tex.needsUpdate=true;
+      try{
+        finishCloud(t,[outside.sky,outside.lake,climate.sky,climate.lake,...translucent],plain,true,tex);
+        return [renderer.domElement.toDataURL('image/png').split(',')[1],window.flightState()];
+      }finally{tex.dispose()}
+    };
+  }
+  window.environmentAt=t=>(emit??=skyBake(renderer,climate))(t,path(t));
+}

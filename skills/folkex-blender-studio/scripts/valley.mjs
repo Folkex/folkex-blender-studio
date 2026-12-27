@@ -52,12 +52,12 @@ export function valley(T,packet,low=false){
     m.needsUpdate=s.needsUpdate=true;
   }
   function update(str){water.image.data.set(unpack(str,192*576*4));water.needsUpdate=true}
-  return {terrain,couple,update,mist};
+  return {terrain,couple,update,mist,water};
 }
 
 // Ray-integrate a separate low cloud layer up to opaque scene depth.
 // The wake changes only condensate inside its moving volume.
-export function cloudPass(T,renderer,scene,camera,field,low=false,lighting=false){
+export function cloudPass(T,renderer,scene,camera,field,low=false,lighting=false,external=null){
   const size=renderer.getDrawingBufferSize(new T.Vector2());
   const depth=new T.DepthTexture(size.x,size.y),rt=new T.WebGLRenderTarget(size.x,size.y,{depthTexture:depth});
   const plate=new T.FramebufferTexture(size.x,size.y);
@@ -70,7 +70,7 @@ export function cloudPass(T,renderer,scene,camera,field,low=false,lighting=false
   const vol=new T.Data3DTexture(bytes,64,64,64);
   vol.format=T.RedFormat;vol.wrapS=vol.wrapT=vol.wrapR=T.RepeatWrapping;
   vol.magFilter=vol.minFilter=T.LinearFilter;vol.needsUpdate=true;
-  const un={uDepth:{value:depth},uPlate:{value:plate},uNoise:{value:vol},uWind:{value:field},
+  const un={uSlope:{value:external},uDepth:{value:depth},uPlate:{value:plate},uNoise:{value:vol},uWind:{value:field},
     uClock:{value:0},uWake:{value:1},uCam:{value:camera.matrixWorld},uProj:{value:camera.projectionMatrixInverse}};
   const material=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:un,
     vertexShader:`varying vec2 screen;
@@ -79,7 +79,7 @@ export function cloudPass(T,renderer,scene,camera,field,low=false,lighting=false
     precision highp sampler3D;
     ${lighting?scattering:''}
     uniform sampler3D uNoise;
-    uniform sampler2D uWind,uDepth,uPlate;
+    uniform sampler2D uWind,uDepth,uPlate,uSlope;
     uniform mat4 uCam,uProj;
     uniform float uClock,uWake;
     varying vec2 screen;
@@ -96,11 +96,23 @@ export function cloudPass(T,renderer,scene,camera,field,low=false,lighting=false
       float end=min(length(ray),1040.);
       vec3 dir=normalize(ray),eye=uCam[3].xyz;
       vec3 src=texture2D(uPlate,screen).rgb;
+      ${external?`
+      // The tracked low-flight slope packet shifts water reflections inside the depth mask.
+      vec3 hit=eye+ray;
+      vec2 uv=(hit.xz+vec2(193.,577.-2.*floor((-80.-102.*uClock)*.5+.5)))/vec2(384.,1152.);
+      if(abs(hit.y)<.16&&dir.y<-.012&&all(greaterThanEqual(uv,vec2(0.)))&&all(lessThanEqual(uv,vec2(1.)))){
+        vec2 slope=(texture2D(uSlope,uv).rg*255.-128.)/5.e4;
+        vec2 offset=2.*vec2(dot(slope,uCam[0].xz),dot(slope,dir.xz));
+        offset*=smoothstep(.012,.04,-dir.y);
+        src=texture2D(uPlate,clamp(screen+offset,vec2(.0007),vec2(.9993))).rgb;
+      }`:""}
       float jitter=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+      ${external?'jitter=mix(.5,jitter,.27);':''}
       float trans=1.;vec3 glow=vec3(0.);
       float phase=pow(max(dot(dir,normalize(vec3(-.27,.155,-1.))),0.),12.);
-      for(int i=0;i<36;i++){
-        float a=float(i)/36.,b=(float(i)+1.)/36.;
+      const int count=${external?144:36};
+      for(int i=0;i<count;i++){
+        float a=float(i)/float(count),b=(float(i)+1.)/float(count);
         float start=1040.*a*a,stop=min(end,1040.*b*b);
         if(start>=end||trans<.06)break;
         vec3 p=eye+dir*mix(start,stop,jitter);
@@ -161,9 +173,11 @@ export function cloudPass(T,renderer,scene,camera,field,low=false,lighting=false
     }`});
   const overlay=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
   overlay.add(new T.Mesh(new T.PlaneGeometry(2,2),material));
-  return function(time,skip,sea,interaction=true){
+  return function(time,skip,sea,interaction=true,source=null){
     un.uClock.value=time;un.uWake.value=interaction?1:0;
-    renderer.copyFramebufferToTexture(plate);
+    if(external&&!source)throw new Error("Supply the matched external plate");
+    un.uPlate.value=source??plate;
+    if(!source)renderer.copyFramebufferToTexture(plate);
     const flags=skip.map(x=>x.visible),was=sea.visible;
     try{
       skip.forEach(x=>x.visible=false);sea.visible=true;

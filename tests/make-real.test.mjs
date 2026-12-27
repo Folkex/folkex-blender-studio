@@ -10,9 +10,40 @@ import {flightEffects,shutterTimes,cameraRipple} from "../skills/folkex-blender-
 import {airSettings,saturation,plumeState,vortexState,windAt,traceWake} from "../skills/folkex-blender-studio/scripts/airflow.mjs";
 import {makeReal, frameStats} from "../skills/folkex-blender-studio/scripts/make-real.mjs";
 
-import {valley} from "../skills/folkex-blender-studio/scripts/valley.mjs";
+import {valley,cloudPass} from "../skills/folkex-blender-studio/scripts/valley.mjs";
 import {radiance} from "../skills/folkex-blender-studio/scripts/radiance.mjs";
 import {skimPosition,skimCamera} from "../examples/make-it-real/skim.mjs";
+
+test("The Cycles compositor keeps its plate, depth and slope maps separate",()=>{
+  const packet=Buffer.alloc(96*108*4,128).toString("base64");
+  const w=valley(T,{mist:packet,surface:packet,high:packet,
+                    relief:Buffer.alloc(1024**2).toString("base64")},true);
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(),sea=new T.Mesh(),sky=new T.Mesh();
+  sea.visible=false;
+  const calls=[];
+  const renderer={
+    getDrawingBufferSize:size=>size.set(1280,720),
+    copyFramebufferToTexture:()=>calls.push("capture"),
+    setRenderTarget:()=>{},
+    render:object=>calls.push(object===scene?"depth":object.children[0].material)
+  };
+  const external=cloudPass(T,renderer,scene,camera,w.mist,true,true,w.water);
+  assert.throws(()=>external(1,[sky],sea),/external plate/);
+  const image=new T.Texture();
+  external(1,[sky],sea,true,image);
+  assert.equal(calls[0],"depth");
+  assert.equal(calls[1].uniforms.uPlate.value,image);
+  assert.equal(calls[1].uniforms.uSlope.value,w.water);
+  assert.match(calls[1].fragmentShader,/count=144/);
+  assert.equal(sky.visible,true);
+  assert.equal(sea.visible,false);
+  assert.equal(scene.overrideMaterial,null);
+  const regular=cloudPass(T,renderer,scene,camera,w.mist,true,true);
+  regular(1,[sky],sea);
+  assert.equal(calls[2],"capture");
+  assert.match(calls[4].fragmentShader,/count=36/);
+  assert.doesNotMatch(calls[4].fragmentShader,/texture2D\(uSlope/);
+});
 
 test("Low pass keeps the clock, registered wind and separate light controls",()=>{
   const data=Buffer.alloc(96*108*4,128).toString("base64");

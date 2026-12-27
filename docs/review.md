@@ -1,16 +1,24 @@
-# Folkex Studio · candidate 0.14.0
+# Folkex Studio · candidate 0.15.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.14.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.15.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
 | [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 54 |
 | [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 59 |
 | [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 59 |
+
+## North Passage in Cycles · 0.15.0
+
+The local Blender 5.2.6 LTS study used the registered aircraft with 162 mesh parts, 317,295 terrain vertices, 21 HDR probes and a cache of 16,000 point slots for each of 480 frames. A second build reproduced the geometry, terrain and particle bytes. The reopened scene resolved all dependencies. Geo-Scatter 5.6.4 evaluated 32,095 conifers, 8,893 rock groups and 1,051 ground-cover instances.
+
+The comparison preserves the trajectory of the aircraft and camera at 24 fps. The render uses a five-sample OptiX-denoised preview, a 140° shutter, lens focus and an animated volume grid. The subsequent mist, slope, exhaust and lens stages run outside Blender. See the [example and limits](../examples/make-it-real/README.md#cycles-and-geo-scatter) for the settings. The source rig, libraries, cache, terrain and film remain local.
+
+The Windows checks passed 54 Python tests, 19 Node tests and local Claude plugin validation. Nine video streams retained 480 timestamps at 24 fps. The previous film matched its recorded digest. All 479 intervals tracked without a hold in the finished Cycles clip. The offline comparison passed split, four inspection points, playback, seeking and 390 px layout checks. A separate 2560 × 1440 still used 40 Cycles samples. A low shore camera exposed some overhanging rock clusters. A separate study aligned the rock groups to the local normals and lowered the emitter by 0.46 m. That change is confined to the alternate detail scene.
 
 ## Traced light and spray · 0.14.0
 

@@ -1,0 +1,137 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Check the reopened scene before starting a local OptiX sequence."""
+
+import collections
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Matrix
+
+home = Path(__file__).resolve().parents[2]
+base = Path(bpy.data.filepath).parent
+s = bpy.context.scene
+
+
+def log(*a):
+    print("REPORT", *a, flush=True)
+
+
+sys.path.insert(0, str(home / "skills/folkex-blender-studio/scripts"))
+import scene
+
+status = scene.dependency_audit(bpy.data)
+log("Dependencies", status)
+assert (
+    not status["blocked"]
+    and not bpy.app.online_access
+    and not bpy.context.preferences.filepaths.use_scripts_auto_execute
+)
+assert all(
+    not a.is_missing
+    for coll in (bpy.data.meshes, bpy.data.materials, bpy.data.node_groups, bpy.data.objects)
+    for a in coll
+)
+assert hasattr(s, "scatter5") and all(
+    (base / "SkyMaps" / f"Sky-{i:03d}.hdr").exists() for i in range(1, 22)
+)
+if not bpy.context.preferences.addons.get("bl_ext.user_default.geo_scatter"):
+    raise RuntimeError("Load the verified Geo-Scatter extension")
+cache = s.objects["Wake | gas-driven sea spray"].modifiers[0]
+if Path(bpy.path.abspath(cache.filepath)).resolve() != (base / "Spray.mdd").resolve():
+    raise ValueError("Use the spray cache from this shot")
+if (base / "Spray.mdd").stat().st_size != 8 + 4 * 480 + 480 * 16000 * 3 * 4:
+    raise ValueError("Incomplete spray cache")
+p = bpy.context.preferences.addons["cycles"].preferences
+p.compute_device_type = "OPTIX"
+p.get_devices()
+for item in p.devices:
+    item.use = item.type == "OPTIX"
+log("GPU", [(x.type, x.name) for x in p.devices if x.use])
+assert any(x.use for x in p.devices)
+s.cycles.device = "GPU"
+s.cycles.denoiser = "OPTIX"
+s.cycles.use_denoising = True
+s.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+s.cycles.use_denoising = True
+s.render.use_persistent_data = True
+s.render.use_compositing = False
+s.render.use_sequencer = False
+s.cycles.use_adaptive_sampling = True
+s.render.use_file_extension = True
+s.render.use_overwrite = False
+s.render.use_placeholder = False
+s.render.image_settings.file_format = "PNG"
+s.render.image_settings.compression = 10
+s.render.fps = 24
+spec = sys.argv[sys.argv.index("--") + 1 :]
+if len(spec) != 5 or not spec[0].isalnum():
+    raise ValueError("Pass folder, samples, percentage, first frame and last frame")
+target = base / spec[0]
+target.mkdir(exist_ok=True)
+s.cycles.samples = int(spec[1])
+s.render.resolution_percentage = int(spec[2])
+s.render.filepath = str(target / "clean-")
+start = int(spec[3])
+stop = int(spec[4])
+if not (1 <= start <= stop <= 480):
+    raise ValueError("Choose frames 1 to 480")
+if any((target / f"clean-{i:04d}.png").exists() for i in range(start, stop + 1)):
+    raise FileExistsError("Use a clean output range")
+s.frame_set(start)
+counts = collections.Counter()
+heights = collections.defaultdict(list)
+for i in bpy.context.evaluated_depsgraph_get().object_instances:
+    if i.is_instance and i.parent.name.startswith("scatter_obj"):
+        counts[i.parent.name] += 1
+        heights[i.parent.name].append(i.matrix_world.translation.z)
+log("Geo-Scatter", counts)
+log("Elevations", [(k, round(min(v), 2), round(max(v), 2)) for k, v in heights.items()])
+assert (
+    len(counts) == 3
+    and counts["scatter_obj : Pines"] > 1000
+    and 500 < counts["scatter_obj : Snow and rocks"] < 24000
+)
+poses = json.load(open(home / "build/low-path.json"))
+M = Matrix.Rotation(math.pi / 2, 4, "X")
+
+
+def check(sc, dg=None):
+    i = sc.frame_current - 1
+    for ob, k in ((s.camera, 2), (s.objects["N-24 | aircraft trajectory"], 0)):
+        if dg:
+            ob = ob.evaluated_get(dg)
+        goal = M @ Matrix(np.reshape(poses[i][k], (4, 4)).T.tolist())
+        diff = max(abs(a - b) for aa, bb in zip(goal, ob.matrix_world) for a, b in zip(aa, bb))
+        if diff > 0.001:
+            raise ValueError((i, ob.name, diff))
+    log("Frame", i + 1, "time", round(time.time() - t, 2))
+
+
+t = time.time()
+wake = s.objects["Wake | gas-driven sea spray"]
+geometry = wake.evaluated_get(bpy.context.evaluated_depsgraph_get()).evaluated_geometry()
+log("Wake", geometry)
+assert len(geometry.pointcloud.points) > 100 and len(geometry.volume.grids) == 1
+check(s)
+s.frame_start = start
+s.frame_end = stop
+checked = set()
+
+
+def posecheck(scene, dg):
+    if abs(scene.frame_subframe) < 1.0e-5 and dg.mode == "RENDER":
+        check(scene, dg)
+        checked.add(scene.frame_current)
+
+
+bpy.app.handlers.frame_change_post.append(posecheck)
+bpy.ops.render.render(animation=True)
+if checked != set(range(start, stop + 1)):
+    raise RuntimeError("Failed camera or aircraft checks")
+log("Done", time.time() - t)

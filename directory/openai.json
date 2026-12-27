@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Trace diffuse light over the valley and reflect the aircraft in moving water. Add seekable spray driven by the original gas and wave fields. Requires local tools and scene data.",
+    "release_notes": "Add a workflow for matching a Cycles flight to the original camera, mist and wake. The repository example requires local tools, a Geo-Scatter rig and licensed assets.",
     "countries": []
   }
 }

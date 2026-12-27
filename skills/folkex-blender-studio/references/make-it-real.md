@@ -278,6 +278,16 @@ flight.render(seconds, placeSceneAt, {
 - **Wind.** Gusts vary with position and time. The same field at water level can modulate the detail grid's small ripples. Update `weather.lake.material.uniforms.uBreeze.value.set(airflow.crosswind, airflow.headwind, airflow.turbulence)` when using that grid. Reset to zero on bypass. The model leaves the flight trajectory untouched.
 - **Checks.** Seek to a banked frame. Compare dry and moist air, opposite crosswinds, calm and turbulent flow, and exhaust at ambient temperature. Confirm that only the intended local effects disappear. Keep any estimated video depth and final grading downstream of the 3D pass. Avoid claiming measured temperatures, aerodynamic accuracy or full computational fluid dynamics.
 
+### Cycles and Geo-Scatter
+
+When a matched flight needs an editable Cycles scene, use the [repository study](https://github.com/Folkex/folkex-blender-studio/tree/main/examples/make-it-real#cycles-and-geo-scatter). It requires a specific local Geo-Scatter source rig and licensed linked assets. Confirm the source, Blender build, extension version, system names, instancing layout and asset IDs first. Ask for missing originals. Keep restricted projects and their output local.
+
+- **Register the shot.** Convert the original camera and vehicle matrices together into Z-up coordinates. Keep the 44° vertical lens, timing, bank and shake. Compare evaluated transforms to the original on every frame. Validate the reopened scene with scripts disabled.
+- **Separate the banks.** Use elevation, slope and stand density on the same sampled surface to drive distinct live Geo-Scatter systems for trees, rock and ground cover. Check the evaluated instance counts and inspect for detached or submerged objects. Preserve the originals and store the new scene separately.
+- **Set the light.** Sample the existing sky in linear HDR once per second and interpolate the environment. Keep the solar direction, water wave spectrum, terrain footprint and aircraft geometry registered. Check for missing probes, clipped highlights and silent black captures.
+- **Review the wake.** Cache positions from the local gas and surface response with wind, gravity and drag. In Blender, filter inactive droplets and build a volume grid plus suspended points. The model estimates one-way spray. It does not solve two-phase feedback or conserve the water displaced by each droplet.
+- **Finish the film.** Render the sun, water, reflections, spray, motion blur and focus in Cycles. Reapply wind-driven low clouds and water slope offsets using the original scene depth proxy, then heat and condensation from the local flow field. The proxy can disagree with individual new trees, rocks or waves. Estimate depth again for the lens and color pass. Inspect the native and finished pairs for shimmer and double blur. Record any shutter or aperture change.
+
 ### Traced light and spray
 
 Use the [source example](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#traced-light-and-spray) with the verified low flight, local CUDA runtime and matching wind and wave data. Start with [Light over water](#light-over-water) to establish a reproducible control. Preserve the plate, poses and field data. Rebuild the bake if the terrain or sun changes.

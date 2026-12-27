@@ -1,0 +1,17 @@
+# Folkex Studio for Blender
+
+Direct the moment a creature recognizes its caretaker. Test whether the ears, eyes and weight shift tell that story at phone size. One skill covers character anatomy, expression, animation, fur, materials, miniature landscapes and shot design.
+
+## Try these requests
+
+- Plan one second of a shy creature hearing a familiar voice. Give me a silent playback test.
+- A linked fur library is missing. In study mode, explain what I can still verify and where the missing file would change the image.
+- Build three expression poses in a fresh folder. Reopen the editable scene and check the camera and preview.
+
+## What runs
+
+Planning needs only your description. When requested, the supplied Python scripts can inventory selected files, compare archive entries, inspect Blender scenes and generate original examples. The local host needs Blender for these scenes. Archive and media work can invoke bsdtar and FFmpeg to read archives or produce image and audio samples. Outputs stay in the chosen working environment until you remove them. Check for identifying details before sharing reports.
+
+The scripts include no telemetry, network client, package installer, background service or automatic hook. Your assistant may process instructions, attachments and results. Any request to retrieve missing originals requires separate authorization and an authorized source. The download includes no third-party plant assets or lesson recordings.
+
+See LICENSE for the terms of each component. Folkex is an independent project.

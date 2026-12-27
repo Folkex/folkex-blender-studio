@@ -1,0 +1,19 @@
+{
+  "name": "folkex-studio",
+  "version": "0.1.2",
+  "displayName": "Folkex Studio for Blender",
+  "description": "Plan a creature performance, inspect a scene for missing assets, or build editable character and environment studies in Blender.",
+  "author": {
+    "name": "Folkex"
+  },
+  "license": "MIT AND GPL-3.0-or-later",
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://folkex.com/contact",
+  "keywords": [
+    "blender",
+    "animation",
+    "fur",
+    "3d",
+    "environments"
+  ]
+}

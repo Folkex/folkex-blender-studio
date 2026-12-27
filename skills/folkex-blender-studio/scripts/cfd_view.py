@@ -4,6 +4,7 @@
 import argparse
 import json
 import math
+import time
 from pathlib import Path
 
 import importlib.util
@@ -28,7 +29,7 @@ def local_camera(row):
     return np.array(result,np.float32)
 
 
-def integrate(grid,plate,out,first=0,frames=480,humidity=.964,gain=14.,extinction=450.):
+def integrate(grid,plate,out,first=0,frames=480,humidity=.964,gain=14.,extinction=450.,stream_poses=None):
     import cv2
     import torch
     if not 0<=humidity<=1 or not 0<=gain<=30 or not 0<=extinction<=10000:
@@ -38,7 +39,7 @@ def integrate(grid,plate,out,first=0,frames=480,humidity=.964,gain=14.,extinctio
     n=nx*ny*nz
     if (nx,ny,nz) not in [(20*k,10*k,30*k) for k in (3,4,5,6,8)]:
         raise ValueError("Unknown domain")
-    poses=json.loads((plate/"verified.json").read_text())
+    poses=json.loads((stream_poses or plate/"verified.json").read_text())
     if first<0 or frames<1 or first+frames>min(meta["frames"],len(poses)):
         raise ValueError("Check the requested frames against both inputs")
     out.mkdir(parents=True,exist_ok=False)
@@ -63,6 +64,15 @@ def integrate(grid,plate,out,first=0,frames=480,humidity=.964,gain=14.,extinctio
     stats=[]
     start=max(0,first-6)
     for i in range(start,first+frames):
+        if stream_poses:
+            # Only read a frame once both producers have advanced beyond it.
+            next_field=grid/(f"field-{i+1:04d}.npy" if i+1<meta["frames"] else "report.json")
+            next_plate=plate/(f"clean-{i+1:03d}.png" if i+1<len(poses) else "verified.json")
+            limit=time.monotonic()+180
+            while not (next_field.exists() and next_plate.exists()):
+                if time.monotonic()>limit:
+                    raise TimeoutError("Check the solver and plate capture")
+                time.sleep(.35)
         flow=np.load(grid/f"field-{i:04d}.npy",allow_pickle=False)
         if flow.shape!=tuple(a.shape) or flow.dtype!=np.float16:
             raise ValueError("Unexpected field")
@@ -97,6 +107,10 @@ def integrate(grid,plate,out,first=0,frames=480,humidity=.964,gain=14.,extinctio
         if (i-first)%48==0:
             print(stats[-1],flush=True)
     program.close()
+    if stream_poses:
+        observed=json.loads((plate/"verified.json").read_text())
+        if any(observed[i][j]!=poses[i][j] for i in range(first,first+frames) for j in (0,2)):
+            raise ValueError("Mismatched camera or aircraft motion")
     (out/"optical.json").write_text(json.dumps(dict(humidity=humidity,gain=gain,extinction=extinction,
          columns=["frame","max_alpha","mean_alpha","max_horizontal_pixels"],frames=stats),indent=2)+"\n")
 
@@ -107,4 +121,5 @@ if __name__=="__main__":
         cli.add_argument(name,type=Path)
     for name,value in dict(first=0,frames=480,humidity=.964,gain=14.,extinction=450.).items():
         cli.add_argument("--"+name,type=type(value),default=value)
+    cli.add_argument("--stream-poses",type=Path,help="Reference transforms for simultaneous full-length capture")
     integrate(**vars(cli.parse_args()))

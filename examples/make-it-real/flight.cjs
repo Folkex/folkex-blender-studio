@@ -10,6 +10,18 @@ if(process.argv.includes("--sky")){
     throw new Error("Use a local .hdr up to 16 MB");
   define.FOLKEX_SKY=JSON.stringify(fs.readFileSync(file).toString("base64"));
 }
+const valleyArg=process.argv.indexOf("--valley");
+let fieldFolder=null;
+if(valleyArg!==-1){
+  fieldFolder=path.resolve(process.argv[valleyArg+1]);
+  const packet={};
+  for(const key of ["relief","surface","mist","high"]){
+    const data=fs.readFileSync(path.join(fieldFolder,key+(key==="relief"?".u8":".rgba")));
+    if(data.length!==(key==="relief"?1024**2:96*108*4))throw new Error("Check wind textures");
+    packet[key]=data.toString("base64");
+  }
+  define.FOLKEX_VALLEY=JSON.stringify(packet);
+}
 const bundle=require("esbuild").buildSync({entryPoints:[path.join(__dirname,"flight.mjs")],
   write:false,bundle:true,define,legalComments:"inline"}).outputFiles[0].text;
 fs.mkdirSync(path.dirname(out),{recursive:true});
@@ -125,6 +137,10 @@ async function capture(){
       const tour=clean||process.argv.includes("--tour");
       const views=clean?["clean"]:airflow?["airflow"]:flight?["flight"]:studio?["studio"]:tour?["high"]:["before","high"];
       for(const q of views) for(let i=0;i<(tour?480:96);i++){
+        if(clean&&fieldFolder){
+          const wave=fs.readFileSync(path.join(fieldFolder,"waves","wave-"+String(i).padStart(3,"0")+".rgba"));
+          await page.evaluate(w=>window.applyWave(w),wave.toString("base64"));
+        }
         const data=await snap(i===0?q:null,(tour?0:1)+i/24);
         const suffix="-"+String(i).padStart(3,"0")+".png";
         fs.writeFileSync(path.join(out,q+suffix),data);

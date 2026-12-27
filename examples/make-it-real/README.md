@@ -28,6 +28,33 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Terrain wind, clouds and water
+
+> Keep the last CFD flight. Run OpenFOAM over the same inlet after Gaea erosion. Compare the low cloud with and without wake mixing. Show the estimated water displacement in micrometres.
+
+**Local tools.** Use the same environment as the [aircraft CFD study](#local-3d-flow-study), plus [Gaea](https://www.quadspinner.com/FAQ), [OpenFOAM MinGW](https://www.openfoam.com/openfoam-mingw-cross-compilation) v2512 with its matching Microsoft MPI x64 runtime, and [ParaView](https://www.paraview.org/download/) 6.0.1 with pvpython. Verify the installed versions, free space and output rights first. Allow at least 20 GB for the two field sequences, plates and films. Solver packages, proprietary graphs and third-party terrain outputs are excluded from these downloads.
+
+1. Run `node examples/make-it-real/export-channel.mjs build/Channel.png` in an existing build folder. This exports the original 1,024-square height field. The sample centre at column i, row j has scene coordinates x = 5i − 2,560 m and z = 5j − 3,800 m. Decode height as the normalized gray value × 1,536 m − 24 m.
+2. Create a separate 5,120 × 5,120 m Gaea project with a height range of 1,536 m. Import as height, connect Erosion2 and use duration 9, scale 135, seed 352 and downcutting 0.25. Mark Out for export and build a single 1,024-square grayscale PNG. Verify the water channel, orientation and actual bit depth. The local cached export used eight-bit equal RGB channels. The adapter accepts eight- or sixteen-bit gray and packs an eight-bit display texture. Keep the original bathymetry at the coast. Review the [publisher's usage terms](https://www.quadspinner.com/FAQ) before sharing.
+3. Set `$root` to the OpenFOAM project directory containing etc and platforms, `$mpi` to the directory with the supported 64-bit msmpi.dll and `$pv` to the absolute path of pvpython.exe. Use trusted local executables. Run in PowerShell with fresh folders.
+
+```powershell
+$s = "skills/folkex-blender-studio/scripts"
+python "$s/terrain_wind.py" build/NorthPassage_Out.png build/wind $root $mpi --pvpython $pv --weather build/weather
+& $pv --force-offscreen-rendering examples/make-it-real/wind_view.py build/wind build/wind-view
+python "$s/water_response.py" build/plate/verified.json build/weather/waves
+node examples/make-it-real/flight.cjs build/valley --capture --movie --cfd --valley build/weather
+python "$s/cfd.py" build/plate/aircraft.json build/valley/verified.json build/valley-grid --scale 6 --warm 10 --frames 480 --route build/weather/track.json
+python "$s/cfd_view.py" build/valley-grid build/valley build/valley-image
+python examples/make-it-real/valley_fields.py build/wind build/weather build/weather/waves build/Channel.png build/plots-valley fonts/Regular.ttf fonts/Bold.ttf
+```
+
+Use the [previous plate and mesh](#local-3d-flow-study) for the initial flight poses. Encode the new sequence and finish it with the previous command settings. For the isolated cloud control, load the same wave frame and call `window.interaction(false)` followed by `window.draw(105/24)`. Repeat with interaction enabled. This toggle affects the low cloud only. The still preview uses neutral water response until a packet has been applied. Use the full capture to see the moving pressure load.
+
+**What changes.** The solver uses a 96 × 108 × 22 terrain-following grid, 40 m horizontal spacing, a graded vertical axis and 1,740 m top. Gaea heights are filtered for this coarser mesh. A steady 9 m/s west-to-east inlet feeds a neutral k-epsilon model with slip sides and roof, no-slip ground and a pressure outlet. The velocity components in east, north, up convert to scene x, y, z as east, up, negative north. Sampled wind drives the jet inlet, surface ripples and cloud advection. The shot keeps the previous synthetic gusts. View the editable ParaView state beside its original case or reopen NorthPassage.foam. State files can contain absolute paths. Keep them private.
+
+**Limits.** A low, patchy cloud layer near the route uses depth-clipped volume integration and a prescribed vortex pair. The upper deck stays near 920 m. The aircraft flies at 86–122 m. The water calculation advances linear gravity waves with a prescribed 98 kN pressure footprint, 16 m depth, a periodic domain and five seconds of pre-roll. It omits breaking waves, reflected shoreline waves and two-way feedback. The sea shader receives the small forced slope in physical units. Existing wind-driven waves dominate the beauty pass. Use the separate map for the much smaller pressure response. This is a visualization exercise for the sample geometry.
+
 ### Local 3D flow study
 
 > Use the same flight and camera. Show how the hot exhaust distorts the water behind the jet. Explain which results come from the solver and which are artistic choices.

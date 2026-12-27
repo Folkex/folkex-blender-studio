@@ -9,6 +9,13 @@ import {surfacePass} from "../../skills/folkex-blender-studio/scripts/physical.m
 import {flightEffects} from "../../skills/folkex-blender-studio/scripts/flight-effects.mjs";
 import {aircraft} from "./plane.mjs";
 
+import {valley,cloudPass} from "../../skills/folkex-blender-studio/scripts/valley.mjs";
+const weather=typeof FOLKEX_VALLEY!=="undefined"?valley(T,FOLKEX_VALLEY):null;
+let lowCloud=null,interaction=true;
+if(weather){
+  window.applyWave=weather.update;
+  window.interaction=enabled=>{interaction=!!enabled;};
+}
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(44,16/9,.5,15400);
 renderer.setSize(1280,720);
@@ -48,39 +55,10 @@ plain.rotation.x=-Math.PI/2;
 const fill=new T.HemisphereLight(0xffffff,0xbfd4e0,2.3);
 scene.add(plain,fill,outside.sky,outside.lake);
 
-const rnd=new Float32Array(65536);
-let seed=352;
-for(let i=0;i<rnd.length;i++){
-  seed=(Math.imul(1664525,seed)+1013904223)>>>0;
-  rnd[i]=seed/4294967296;
-}
-function sample(x,y) {return rnd[(x&255)+((y&255)<<8)];}
-function noise(x,y){
-  const u=Math.floor(x),v=Math.floor(y);
-  let a=x-u,b=y-v;
-  a=a*a*(3-2*a); b=b*b*(3-2*b);
-  return (1-b)*((1-a)*sample(u,v)+a*sample(u+1,v))+b*((1-a)*sample(u,v+1)+a*sample(u+1,v+1));
-}
-function channel(z){return 112*Math.sin(z*.006)+73*Math.sin(z*.013);}
+import {baseHeight,channel,noise,rnd} from "./inlet.mjs";
 function terrain(x,z){
-  const edge=Math.abs(x-channel(z));
-  const coast=180+135*noise(x*.003,z*.005);
-  const a=Math.max(0,edge-coast+54*(noise(x*.022,z*.013)-.5)+16*(noise(x*.074,z*.056)-.5));
-  let u=x*.00151+15,v=z*.00151+22;
-  u+=noise(u*1.9,v)*.34;
-  v+=noise(u,v*1.9)*.31;
-  let h=0,w=1,amp=.54;
-  for(let i=0;i<9;i++){
-    let ridge=1-Math.abs(2*noise(u,v)-1);
-    ridge=ridge*ridge*w;
-    w=Math.min(1,ridge*1.8+.23);
-    h+=amp*ridge;
-    amp*=.508;
-    const t=u; u=1.59*t-1.275*v; v=1.275*t+1.59*v;
-  }
-  const barrier=.19*Math.min(1,Math.max(0,(-z-3400)/1600));
-  const folds=(noise(x*.024,z*.027)-.5)*19+(noise(x*.094,z*.09)-.5)*7;
-  return -16+Math.min(1,a/125)*18+Math.min(1,a/55)*folds+(1-Math.exp(-a/1240)+barrier)*(.26+h*1.37)*655;
+  const original=baseHeight(x,z);
+  return weather?weather.terrain(x,z,original):original;
 }
 // The existing height function is the only bathymetry source. Do not infer water from color.
 function channelDepth(){
@@ -99,6 +77,10 @@ function studioSky(){
     climate=outdoorLayers(T,{direction,cover:.49,altitude:920,Reflector,panorama,cloudSteps:64,
       water:{span:22200,resolution:1024,chop:.94,segments:512,focus:[0,-1120],
         color:0x093646,bed:channelDepth()}});
+    if(weather){
+      weather.couple(climate);
+      lowCloud=cloudPass(T,renderer,scene,camera,weather.mist);
+    }
     scene.add(climate.sky,climate.lake);
   }
   return climate;
@@ -247,7 +229,8 @@ trees.userData.folkexSkip=true;
 scene.add(trees);
 const probe=new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType});
 const sensor=new T.CubeCamera(2,16000,probe);
-const ship=aircraft();
+const ship=aircraft(),translucent=[];
+ship.traverse(o=>{if(o.isMesh&&o.material?.transparent)translucent.push(o)});
 scene.add(ship);
 function path(t){
   const z=-80-t*102;
@@ -327,7 +310,11 @@ function place(t){
   return Math.abs(bank)/.397;
 }
 function draw(t){
-  if(air){motionPass().render(t,place,air);return;}
+  if(air){
+    motionPass().render(t,place,air);
+    if(lowCloud)lowCloud(t,[outside.sky,outside.lake,climate.sky,climate.lake,...translucent],plain,interaction);
+    return;
+  }
   place(t);
   renderer.render(scene,camera);
 }

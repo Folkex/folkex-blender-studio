@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 · Valley wind and wake · 27 December 2026
+
+- Export the original inlet height field for Gaea. Run the local OpenFOAM terrain case, check mesh quality and use ParaView to sample wind along the matching flight.
+- Couple the airframe inlet to the route, advect cloud layers and surface ripples, and estimate small water disturbances from a moving load. Keep the original mode available.
+- Add matched wake controls, a ParaView view, field plots and registration tests. Keep third-party software and restricted scene outputs local.
+
 ## 0.11.0 · North Passage flow study · 27 December 2026
 
 - Add an optional local GPU finite-volume solver for a moving aircraft, matched clean capture and one-way optical integration. Keep the real-time Airflow mode available independently.

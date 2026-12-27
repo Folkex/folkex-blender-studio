@@ -1,16 +1,22 @@
-# Folkex Studio · candidate 0.11.0
+# Folkex Studio · candidate 0.12.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.11.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.12.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 43 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 48 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 48 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 47 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 52 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 52 |
+
+## Valley verification · 0.12.0
+
+The Windows run used Gaea 3.0 build 3000, OpenFOAM v2512 and ParaView 6.0.1. checkMesh accepted 228,096 cells with maximum non-orthogonality 65.61 degrees and skewness 1.70. After 220 SIMPLE iterations the global continuity error was approximately −2.65 × 10⁻⁹. This is a solver diagnostic, not a validation of the assumed weather. ParaView read the final internal field and wrote a VTU. A separate four-iteration run tested the automatic handoff only.
+
+The wind speed sampled along the path ranged from 0.14 to 6.63 m/s. The lateral component changed sign. The local jet solve completed 480 snapshots. The clean camera and aircraft matrices matched all 480 previous frame centres. The wake-only cloud control changed 13,418 pixels by more than two code values at frame 105. For the declared 98 kN pressure footprint the peak calculated displacement was about 41 micrometres. No terrain images, proprietary project files, local paths or runtime binaries are included in the release.
 
 ## North Passage CFD verification · 0.11.0
 

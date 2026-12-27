@@ -66,7 +66,7 @@ def load_solid(source, nx, ny, nz, dx):
     return tag
 
 
-def forces(rows, nstep, warm, frames, wind, jets):
+def forces(rows, nstep, warm, frames, wind, jets, route=None):
     """Interpolate image-centre body-frame inflow from the original animated path."""
     matrices=np.array([row[0] for row in rows]).reshape(-1,4,4).transpose(0,2,1)
     origin=matrices[:,:3,3]
@@ -79,6 +79,11 @@ def forces(rows, nstep, warm, frames, wind, jets):
         wind+3.2*np.sin(.048*z+.031*y+.74*t)+1.28*np.cos(.51*z+.37*y-2.85*t)+.58*np.sin(.89*x-.48*y+3.7*t),
         2.32*np.sin(.152*z-.084*x+1.62*t)+1.22*np.sin(.24*x+.32*z-.9*t)+1.0754*np.sin(.89*x-.48*y+3.7*t),
         1.4+1.45*np.cos(.08*x+1.57*t)-.68*np.cos(.51*y-2.25*t)))
+    if route is not None:
+        mean=np.asarray(json.loads(Path(route).read_text()),dtype=float)
+        if mean.shape!=gust.shape or not np.isfinite(mean).all() or abs(mean).max()>40:
+            raise ValueError("Supply one bounded world velocity per pose")
+        gust+=mean-[wind,0,1.4]
     inlet=np.einsum('ti,tij->tj',gust-vel,matrices[:,:3,:3])
     at=(np.arange((warm+frames-1)*nstep)+.5)/nstep-warm
     phase=at/24*math.tau
@@ -156,7 +161,7 @@ class Program:
         self.check(self.driver.cuModuleUnload(self.module))
 
 
-def solve(mesh,poses,out,scale=4,frames=480,warm=9,wind=9.,jets=315.,exhaust=780.,control=False):
+def solve(mesh,poses,out,scale=4,frames=480,warm=9,wind=9.,jets=315.,exhaust=780.,control=False,route=None):
     import torch
     if scale not in (3,4,5,6,8) or not 1<=frames<=480 or not 1<=warm<=48:
         raise ValueError("Check resolution and duration")
@@ -169,7 +174,7 @@ def solve(mesh,poses,out,scale=4,frames=480,warm=9,wind=9.,jets=315.,exhaust=780
     rows=json.loads(Path(poses).read_text())
     if len(rows)<max(2,frames):
         raise ValueError("Not enough camera poses")
-    bc=forces(rows,nstep,warm,frames,wind,jets)
+    bc=forces(rows,nstep,warm,frames,wind,jets,route)
     tag=load_solid(mesh,nx,ny,nz,dx)
     if control:
         tag.fill(0)
@@ -194,7 +199,7 @@ def solve(mesh,poses,out,scale=4,frames=480,warm=9,wind=9.,jets=315.,exhaust=780
     dispatch=[(program.kernel("stress",tag.size,a,s),program.kernel("advance",tag.size,a,b,s,labels,flows,errors,timed=True)) for a,b in ((state,tmp),(tmp,state))]
     np.save(out/"solid.npy",tag)
     meta=dict(shape=[nz,ny,nx],spacing=dx,step=dt,substeps=nstep,frames=frames,pre_roll=warm,
-              wind=wind,jet_speed=jets,exhaust_C=exhaust,ambient_K=AMBIENT,pressure_Pa=P,
+              wind=wind,terrain_inflow=route is not None,jet_speed=jets,exhaust_C=exhaust,ambient_K=AMBIENT,pressure_Pa=P,
               fields=["density","u","v","w","pressure_minus_ambient"],units=["kg/m3","m/s","m/s","m/s","Pa"])
     (out/"grid.json").write_text(json.dumps(meta,indent=2)+"\n")
     start=time.perf_counter()
@@ -236,5 +241,6 @@ if __name__=="__main__":
         parser.add_argument(name,type=Path)
     for name,value in dict(scale=4,frames=480,warm=9,wind=9.,jets=315.,exhaust=780.).items():
         parser.add_argument("--"+name,type=type(value),default=value)
+    parser.add_argument("--route",type=Path,help="Optional sampled mean wind in scene axes")
     parser.add_argument("--control",action="store_true")
     solve(**vars(parser.parse_args()))

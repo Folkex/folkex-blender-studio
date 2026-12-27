@@ -83,6 +83,24 @@ python skills/folkex-blender-studio/scripts/finish.py input/road.mp4 build/road 
 
 Inspect the grayscale movie next to the original and the finished picture. Check dark foreground objects, pale hills and any sudden change at a cut. [Local test results](../../docs/review.md#automatic-video-depth-verification--040) cover road footage and a fast-moving coaster. The recordings are outside the repository.
 
+## Fog, sun shafts and depth of field
+
+![North Passage before and after atmospheric scattering and a foreground focus setting](../../docs/preview/atmosphere.png)
+
+The left frame comes from the High capture above. The right frame uses a new estimate from the same movie. To reproduce it, [configure the local model](../../skills/folkex-blender-studio/references/make-it-real.md#local-video-depth-setup) and run the following command. Read the [controls and limits](../../skills/folkex-blender-studio/references/make-it-real.md#fog-sun-shafts-and-focus).
+
+```sh
+python skills/folkex-blender-studio/scripts/atmosphere.py build/flight-high.mp4 build/light --size 322 --fog .12 --rays .95 --focus .09 --aperture 6 --sun .302 -.035 --horizon .39
+```
+
+For a road shot with a registered depth movie, skip estimation and keep the focus farther away. In our test the horizon sat just below the center and the virtual sun sat above the upper left. Adapt both to your camera.
+
+```sh
+python skills/folkex-blender-studio/scripts/atmosphere.py input/road.mp4 build/drive --depth input/Depth.mp4 --fog .18 --rays 1.55 --sun .105 -.055 --horizon .52 --focus .8 --aperture 8 --breakdown
+```
+
+Compare the individual movies against the original before approving the combined picture. Scrub past fast-moving roadside vegetation. Look for light leaking across a foreground silhouette or far blur creeping onto the subject. The source footage remains local.
+
 ## Product film
 
 ![Same camera with simple color swatches and with material response under a three-light setup](../../docs/preview/real-product.png)

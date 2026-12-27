@@ -1,6 +1,6 @@
 ---
 name: folkex-blender-studio
-description: Use Make It Real to improve visual realism in pictures, illustrations, products, architecture, video, animation, VFX, Blender, Three.js and games. Use Video Depth Anything for automatic video depth extraction and atmospheric perspective. Also review Blender lessons, check missing assets, diagnose anatomy, fur, motion and physics or build editable studies.
+description: Use Make It Real to improve visual realism in pictures, illustrations, products, architecture, video, animation, VFX, Blender, Three.js and games. Use Video Depth Anything for automatic video depth extraction, volumetric fog, sun shafts and depth of field. Also review Blender lessons, check missing assets, diagnose anatomy, fur, motion and physics or build editable studies.
 ---
 
 # Folkex Studio for Blender
@@ -36,6 +36,8 @@ For requests to make visual work feel more real, improve rendering, add believab
 Prefer the richest authorized source. For a suitable editable Cycles scene use [realize.py](scripts/realize.py). For a Three.js project integrate [make-real.mjs](scripts/make-real.mjs) in the visual layer. For outdoor scenes use [outdoor.mjs](scripts/outdoor.mjs) to match sky, sun, water and reflections to the camera and time. For a flattened SDR still or single shot needing tonal work, detail or haze from a registered depth plate, use [finish.py](scripts/finish.py). For creative reconstruction, compositing or other formats, follow the guide in the source editor. Confirm what was actually rendered and what still needs source layers or an authorized tool.
 
 For a request to extract a video depth map, run [depth.py](scripts/depth.py) locally and deliver the synchronized plate and estimate report. When the requested effect depends on distance, use an existing aligned pass first. For footage without one, automatically use [the local video depth workflow](references/make-it-real.md#automatic-video-depth) and `finish.py --auto-depth` for SDR haze. Never replace a missing required original or infer a new pass for a reference comparison. Keep a depth-only request free of grading. Report any missing local runtime and never send footage to a hosted estimator without permission.
+
+For volumetric fog, sun shafts or depth of field on SDR video, use [atmosphere.py](scripts/atmosphere.py) and the [shot controls](references/make-it-real.md#fog-sun-shafts-and-focus). Pass an existing registered movie with `--depth`. When estimating depth from original footage is appropriate, omit that flag. Set unrequested effects to zero. Select the sun position and focal plane from the shot. Deliver matched frames and use `--breakdown` when comparing effects. Identify the screen-space approximation.
 
 ## Matching studio examples
 

@@ -3,6 +3,8 @@
 """Exercise the local FFmpeg pipeline on synthetic inputs only."""
 from pathlib import Path
 from fractions import Fraction
+import json
+import os
 import shutil
 from unittest.mock import patch
 import sys
@@ -13,10 +15,21 @@ SCRIPTS = Path(__file__).resolve().parents[1]/"skills"/"folkex-blender-studio"/"
 sys.path.insert(0, str(SCRIPTS))
 import finish
 import depth
+import atmosphere
 sys.path.pop(0)
 
 
 class Curves(unittest.TestCase):
+    def test_atmosphere_parameters_and_projection(self):
+        self.assertEqual(atmosphere.distance(0), 0)
+        self.assertEqual(atmosphere.distance(1), 1)
+        z = [atmosphere.distance(i/100) for i in range(101)]
+        self.assertTrue(all(x < y for x, y in zip(z, z[1:])))
+        for bad in [(0, 0, (.3, 0), .4, .7, 0), (1, 2, (0, float("nan")), .5, .1, 2),
+                    (.2, .3, (0, 0), .5, -1, 5), (1, .4, (0, .1), .5, 1, 100)]:
+            with self.assertRaises(ValueError):
+                atmosphere.validate(*bad)
+
     def test_relative_depth_worker_contract(self):
         times = [(Fraction(0), Fraction(1,24)), (Fraction(1,24),Fraction(1,30))]
         self.assertEqual(depth.clock(times), (120, [(0,5),(5,4)]))
@@ -147,6 +160,43 @@ class Media(unittest.TestCase):
         self.assertEqual(len(stamps),42)
         self.assertEqual(stamps[24],(Fraction(24,30),Fraction(2,30)))
         self.assertEqual(stamps[-1][0],Fraction(58,30))
+
+    def test_atmosphere_blocks_mismatched_plate(self):
+        shot = self.work/"shot.mp4"
+        plate = self.work/"plate.mp4"
+        for name, rate in [(shot, 24), (plate, 25)]:
+            self.call("-f", "lavfi", "-i", f"testsrc2=size=128x72:rate={rate}",
+                      "-frames:v", "6", "-c:v", "libx264", name)
+        dest = self.work/"output"
+        with patch.object(depth, "locate", return_value=(self.work, Path(sys.executable))):
+            with self.assertRaisesRegex(ValueError, "timing"):
+                atmosphere.apply(shot, dest, depth=plate)
+            with self.assertRaisesRegex(ValueError, "automatic"):
+                atmosphere.apply(shot, dest, near_white=True)
+        self.assertFalse(dest.exists())
+
+    @unittest.skipUnless(os.getenv("FOLKEX_VDA_TEST_HOME"), "Optional local VDA interpreter")
+    def test_atmosphere_real_renderer(self):
+        src, plate, out = self.work/"test.mp4", self.work/"mask.mp4", self.work/"layers"
+        patterns = [(src, "nullsrc=size=320x180:rate=25,geq=lum='55+65*mod(floor(X/3),2)':cb=128:cr=128"),
+                    (plate, "color=black:size=320x180:rate=25,drawbox=x=160:y=0:w=160:h=180:color=white:t=fill")]
+        for file, pattern in patterns:
+            self.call("-f", "lavfi", "-i", pattern, "-vf", "select='lt(n,3)+gte(n,3)*not(mod(n,2))'",
+                      "-fps_mode", "vfr", "-frames:v", "8", "-c:v", "libx264", "-crf", "0", file)
+        report = atmosphere.apply(src, out, depth=plate, home=os.environ["FOLKEX_VDA_TEST_HOME"],
+                                  focus=1, aperture=22, breakdown=True)
+        self.assertEqual(report["matched_frames"], 8)
+        self.assertEqual(set(report["outputs"]), {"Fog", "Rays", "Focus", "After"})
+        self.assertNotIn(str(self.work), json.dumps(report))
+        def sample(name, x):
+            frame = self.call("-i", out/(name+".mp4"), "-frames:v", "1", "-pix_fmt", "gray",
+                              "-f", "rawvideo", "-")
+            row = frame[90*320+x:90*320+x+90]
+            return sum(row)/len(row), max(row)-min(row)
+        for name in ("Fog", "Rays"):
+            self.assertGreater(sample(name, 190)[0], sample(name, 20)[0]+2)
+        self.assertLess(sample("Focus", 20)[1], sample("Focus", 190)[1]*.5)
+        self.assertTrue((out/"Compare.png").is_file())
 
     def test_time_and_audio(self):
         src = self.work/"scene.mp4"

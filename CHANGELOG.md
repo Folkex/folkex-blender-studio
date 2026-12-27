@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 · Fog, sun shafts and depth of field · 27 December 2026
+
+- March through a moving density field up to a registered or inferred depth surface. Estimate directional light visibility and gather lens blur separately on either side of the focus plane.
+- Export a combined SDR movie and optional individual effects. Keep the original audio streams, verify every picture timestamp and publish the set only after validation.
+- Add a North Passage comparison, control examples, an optional renderer test on variable-rate footage and a local road-shot review. Keep camera footage and the separate model runtime outside distributed files.
+
 ## 0.4.0 · Automatic video depth · 27 December 2026
 
 - Estimate relative depth from local footage with a separate, verified Video Depth Anything Small installation. Export a synchronized grayscale movie or use the estimate for atmospheric perspective in one step.

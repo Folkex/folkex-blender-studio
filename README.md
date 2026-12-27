@@ -59,6 +59,14 @@ Here the input is an encoded, deliberately flattened clip. One curve and detail 
 
 The left frame comes from the North Passage movie. The model saw only the encoded video. On the right, dark pixels mark the nearby jet and light pixels mark the distant mountains. The estimate preserves relative order where the model can distinguish surfaces. Use a rendered distance pass when available. The optional model runs locally and is installed separately.
 
+<a href="docs/preview/atmosphere.png"><img src="docs/preview/atmosphere.png" width="100%" alt="Original North Passage on the left. Light filters through mist over softer ridges behind the focused aircraft on the right."></a>
+
+**Fog, sun shafts and depth of field** &nbsp; [Recreate this comparison](examples/make-it-real/README.md#fog-sun-shafts-and-depth-of-field)
+
+> Keep the aircraft in focus, soften the far mountains and let sunlight through the mist. Show each effect separately.
+
+The right frame uses a depth estimate from the movie. The shot controls place the light above the mountain pass and keep focus on the foreground. Preview each change separately or combine all three in one local export.
+
 [Choose a workflow for photos, illustration, film, VFX, animation and games](skills/folkex-blender-studio/references/make-it-real.md) · [Run the examples locally](examples/make-it-real/README.md)
 
 The skill uses the tools available in your host. Advanced reconstruction and tracked effects need suitable source files and an editor. All comparison scenes above are original Folkex work.
@@ -168,6 +176,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.4.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.5.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

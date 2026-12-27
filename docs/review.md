@@ -1,16 +1,22 @@
-# Folkex Studio · candidate 0.4.0
+# Folkex Studio · candidate 0.5.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.4.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.5.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 35 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 40 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 40 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 36 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 41 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 41 |
+
+## Fog and focus verification · 0.5.0
+
+The Windows GPU run reused a 960 × 540 road depth plate. All 681 presentation times and durations matched in the composite, three isolated effects and two local review movies. Audio packet hashes matched the input across all six. Review included roadside occlusion, signage and lane edges. The test uses an artistic offscreen sun and a fixed relative focus plane. The public North Passage example ran automatic estimation and compositing across 96 frames at 1280 × 720.
+
+Set `FOLKEX_VDA_TEST_HOME` to the trusted installation root to include the optional rendering test. It checks near and far bands, lens contrast, separate passes and an eight-frame variable-rate timeline. Standard package checks do not install PyTorch or fetch a model.
 
 ## Automatic video depth verification · 0.4.0
 

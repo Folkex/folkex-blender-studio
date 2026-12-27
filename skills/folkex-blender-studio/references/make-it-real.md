@@ -63,6 +63,20 @@ Use a trusted local directory outside the repository. Obtain the following separ
 
 Allow scratch space for one 32-bit float per working pixel per frame plus the output. Verify the reported device, working dimensions, boundaries and frame count. If the runtime is missing, provide the setup steps. Never invent a depth map from the image brightness.
 
+### Fog, sun shafts and focus
+
+For a single progressive 8-bit SDR clip, use the [local video depth runtime](#local-video-depth-setup) for both estimation and compositing. Supply a matching plate if available. Omitting `--depth` estimates one from the source and retains it in the result. Never replace a missing required pass in a reference job. The existing FFmpeg haze pass below remains available independently.
+
+```sh
+python scripts/atmosphere.py input/road.mp4 output/day --depth input/Depth.mp4 --fog .18 --rays 1.55 --sun .105 -.055 --horizon .52 --focus .8 --aperture 8 --breakdown
+python scripts/atmosphere.py input/shot.mp4 output/focus --fog 0 --rays 0 --focus .24 --aperture 6
+```
+
+1. Match the horizon to its fraction of frame height. Set `--sun X Y` in frame fractions from the top left. Values outside 0 to 1 place the light offscreen. Use the direction of visible light and shadows, and identify a creative guess. The light stays fixed in frame. Split shots or use a tracked composite for substantial camera turns.
+2. `--fog` and `--rays` range from 0 to 3. Use zero for any effect outside scope. The compositor integrates 16 samples through a moving, height-dependent medium in approximate linear light. Five projected visibility checks per sample estimate occlusion. The shaft pattern simulates openings outside the shot. It cannot reconstruct unseen blockers or physically measured weather.
+3. Read the depth at the subject. Set `--focus` from 0 near to 1 far. For a reversed external plate use `--near-white`. Focus stays fixed. `--aperture` sets the maximum disk radius at 1080p, from 0 to 24 pixels, scaled with image height and capped at 22 working pixels. Zero disables defocus. Separate near and far filters reduce bleeding. Check foliage, glass and subject boundaries. This is an artistic blur control rather than an f-number.
+4. Inspect `After.mp4`, `Compare.png` and `Report.json`. The optional `--breakdown` exports each active pass on the original picture as `Fog.mp4`, `Rays.mp4` and `Focus.mp4`. Compare the same frames while moving, especially at occlusions. Every movie must match the input clock. Audio is stream copied when present and compatible with MP4.
+
 ### Atmospheric depth in finished footage
 
 When distance separation is the problem and a registered depth plate is available, use the distance pass. Read the plate convention first. Black near and white far is the default. With a white-near matte add `--near-white`. Prefer a rendered distance pass for editable scenes. Use automatic video depth for original footage without a plate. For a missing required original, request the matching export. Review hair, glass, reflections, cuts and fast occlusions manually.

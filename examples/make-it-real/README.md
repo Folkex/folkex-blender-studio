@@ -20,13 +20,46 @@ The left image is the baseline in every pair. Every frame here comes from origin
 
 The aircraft, ridges, camera path and flight speed are the same on both sides. The right view uses the packaged daylight and reflection layers, plus example-specific terrain shading, instanced vegetation, an environment probe and engine glow. The procedural example needs no paid assets. It illustrates a working real-time treatment. It does not simulate atmospheric physics or estimate depth from an arbitrary recording.
 
-Use Node.js 22 and the dependencies listed under [Lake house](#lake-house). The local page opens at 2.8 seconds. Switch between Before and High, drag the time slider and play the same 20-second route. The helper checks daylight direction, water parameters and the required Reflector.
+Use Node.js 22 and the dependencies listed under [Lake house](#lake-house). The local page opens in Studio at 2.8 seconds. Switch between Original, High and Studio, drag the time slider and play the same 20-second route. The helper checks daylight direction, water parameters and the required Reflector.
 
 ```sh
 node examples/make-it-real/flight.cjs build/flight
 ```
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
+
+### Physical materials, clouds and water
+
+![High and Studio at the same instant. The sun breaks into glints on the water and the aircraft reflects a thicker sky.](../../docs/preview/physical-flight.png)
+
+> Show the previous flight and a version with physical paint, moving clouds and waves. Keep the same path, camera and time. Let me review each change in isolation.
+
+Open the local page above. Pause at 2.80 s and choose **High · previous**, then **Studio · physical**. Disable all three boxes to recover High. Enable one at a time. Try 8, 14 and 19 seconds to see the reflection move as the jet banks.
+
+| Control | What to inspect |
+| --- | --- |
+| Materials | Painted panels, seams, metal rims and the canopy react differently as the aircraft rotates. Wet rock and snow also have different highlights. |
+| Cloud volume | A moving 3D density field attenuates sunlight within the layer. Check overlap against the ridges and the reflection on the inlet. |
+| Waves | Five long waves move the mesh. Shorter waves change surface normals. Depth sampled from this terrain controls shallow color and a narrow foam band. |
+
+The Studio preset uses 64 cloud steps and a 512 × 512 water grid. These settings require WebGL 2. The demo does not require an external terrain generator. The weather model and deep-water wave approximation are designed for this view. They do not solve fluid collisions, wakes or coastal currents. The cloud lighting models internal shade. A moving shadow in the finished film is a separate screen-space effect.
+
+To export the Studio frames for the same excerpt as the High sequence below, run these commands from the repository root with unused output paths. The last step needs the separately installed [video depth runtime](#automatic-video-depth). Generate a fresh estimate for the changed water and sky. Use the same finishing values for both films.
+
+```sh
+node examples/make-it-real/flight.cjs build/studio --capture --studio --movie
+ffmpeg -n -framerate 24 -i build/studio/studio-%03d.png -frames:v 96 -c:v libx264 -crf 13 -pix_fmt yuv420p -movflags +faststart build/studio.mp4
+python skills/folkex-blender-studio/scripts/atmosphere.py build/studio.mp4 build/studio-film --size 322 --fog .12 --rays .95 --focus .09 --aperture 6 --sun .302 -.035 --horizon .39 --dust 1.55 --flare 1.45 --auto-exposure --ev-bias .12 --track-camera --shadows .50 --grade .78 --optics .68 --finish-layers
+```
+
+Compare the two native movies first. In the finished versions, lens blur softens reflections in the distance. The interactive page shows the native layers. The tracking, depth estimates and camera treatment run offline.
+
+For the full 20-second comparison, capture both views in fresh folders. Allow 2 GB for the PNGs. The first command writes High frames only, the second writes Studio frames. Use 480 frames per movie instead of 96 in the encoding command above. Finish each file separately so the depth estimate follows its own surface.
+
+```sh
+node examples/make-it-real/flight.cjs build/previous-tour --capture --movie --tour
+node examples/make-it-real/flight.cjs build/studio-tour --capture --movie --tour --studio
+```
 
 ### Capture a moving pair
 

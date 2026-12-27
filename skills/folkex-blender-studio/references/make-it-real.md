@@ -199,6 +199,33 @@ Pick a positive cloud altitude above the camera. The moving cloud deck and water
 
 For a specifically selected equirectangular HDR sky, pass `panorama: {texture, rotation, brightness}` instead of using generated clouds. Use a loaded linear texture, yaw in radians and a positive linear brightness. The module samples a static panorama and leaves the caller's texture intact on disposal. Match the key direction to the sun and check the horizon at the shot's opening and closing frames. Keep the camera and exposure fixed when comparing skies. A field-level panorama containing nearby trees can break the scale of an aerial shot. A sky-only panorama avoids that issue. Do not replace an unavailable selected file.
 
+### Physical materials, cloud volume and water motion
+
+For editable outdoor WebGL 2 scenes, inspect material names, world scale, UVs and water level first. Prefer existing authored maps. Confirm one scene unit represents one metre for the supplied wave spectrum. Select only named, untextured standard materials. Use the following additions with the outdoor example above. Replace the weather declaration and keep its layer registration, shared clock and restoration calls.
+
+```js
+import {surfacePass} from "./scripts/physical.mjs";
+
+const weather = outdoorLayers(THREE, {
+  direction, cover: 0.49, altitude: 920, cloudSteps: 32, Reflector,
+  water: {span: 6000, height: 0, resolution: 512, chop: 0.9,
+          segments: 256, focus: [0, 0]}
+});
+// Apply after makeReal and restore before outdoorPass.restore().
+const surfaces = surfacePass(THREE, modelRoot, {
+  "Panel paint": "enamel", "Accent": "signal", "Rim": "alloy",
+  "Housing": "graphite", "Cockpit": "canopy"
+});
+// Check surfaces.count against the intended meshes.
+// surfaces.restore();
+```
+
+- The names on the left must match the supplied model. Enamel uses panel lines, height and roughness on UV-mapped meshes. Check tiling, seams and highlights at glancing angles. The canopy is a coated, opaque finish. Leave real transmission, transparency, custom shaders and textured materials under the artist's control. Exclude a mesh using `mesh.userData.folkexSkip = true`.
+- Use 18, 32, 48, 64 or 80 steps for the moving density volume. Zero keeps the earlier sky. The volume samples sunlight through the cloud at four distances. Evaluate sunlight, silhouette and reflections together. Check a known HDR for baked clouds before adding a second layer. A ground shadow needs its own pass.
+- Set water grid segments to 128, 256, 384 or 512. Zero keeps the planar surface. Place the high-density part of the grid near the camera path with `focus: [worldX, worldZ]`, within 10% of span on each axis. Choose a grid fine enough to resolve the longer waves. Use a single horizontal reflector. Keep this visual surface separate from gameplay collision.
+- Optional `water.bed` takes `{texture, bounds: [minX, minZ, width, length], range}`. The linear red channel stores still-water depth divided by range with V increasing along world Z. Use the actual terrain. The caller owns the texture. Without a bed, there is no shoreline foam. Review water level and coverage for the entire route.
+- Compare the existing view, one layer at a time and all layers together. Match pose, time and seed. Measure frame time on the target device after warm-up. For a finished movie, estimate depth from the upgraded shot or export matching geometry depth. A flattened video alone cannot recover the original surface materials or water geometry.
+
 ### Examples of selecting a treatment
 
 | Shot | First intervention | Add only if the shot supports it | Failure to check |

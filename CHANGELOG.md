@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 · Physical materials, volumetric clouds and waves · 27 December 2026
+
+- Add reversible, named finishes for simple Three.js materials, including panel detail, clearcoat, metal and coated canopies. Keep authored textures intact.
+- Add a seeded cloud volume with internal sunlight attenuation and a water grid with dispersive waves, reflected light and optional depth-based shore foam. Keep the previous outdoor defaults.
+- Add independent controls to North Passage, a matched capture mode, a new comparison and an offline finishing recipe. Include the physical module in all three archives.
+
 ## 0.7.0 · Relative camera tracking and finishing · 27 December 2026
 
 - Register light and particles to local camera movement with forward and backward optical flow, a robust depth-weighted motion fit and a per-frame tracking record. Hold the pose when evidence is weak.

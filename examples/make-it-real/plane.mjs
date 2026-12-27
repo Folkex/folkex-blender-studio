@@ -34,6 +34,11 @@ export function aircraft(){
     }
     const g=new T.BufferGeometry();
     g.setAttribute("position",new T.Float32BufferAttribute(verts,3));
+    // Shared panel coordinates for both wings and vertical stabilizers.
+    const uv=[];
+    for(let i=0;i<verts.length;i+=3)
+      uv.push((Math.abs(verts[i])+verts[i+1]*.68)/5.8,verts[i+2]/4.6);
+    g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
     g.setIndex(ix); g.computeVertexNormals();
     const o=add(g.toNonIndexed(),m); o.geometry.computeVertexNormals(); m.side=T.DoubleSide;
     return o;

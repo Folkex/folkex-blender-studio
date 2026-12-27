@@ -174,7 +174,7 @@ class Distribution(unittest.TestCase):
         for path in (sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "tools").glob("*.py"))
                      + sorted((ROOT / "examples").rglob("*.py"))):
             files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
-        for path in ("scripts/make-real.mjs", "scripts/outdoor.mjs"):
+        for path in ("scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs"):
             self.assertIn(b"SPDX-License-Identifier: MIT", files[path])
         for name, content in files.items():
             if not name.endswith(".py"):

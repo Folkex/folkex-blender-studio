@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: MIT
 // Optional outdoor layers for Three.js WebGL. Clock, controls and scene belong to the caller.
 
+import {cloudField,volumeFragment,bands,waterMesh,oceanVertex,oceanFragment} from "./physical.mjs";
+
 const varying = /* glsl */ `
 varying vec3 vWorld;
 uniform vec3 uSun;
@@ -99,7 +101,7 @@ void main(){
 `+output;
 
 export function outdoorLayers(T,{direction=[-.28,.13,-1],cover=.53,altitude=2400,water=null,panorama=null,
-                                  seed=7321,Reflector=null}={}) {
+                                  seed=7321,Reflector=null,cloudSteps=0}={}) {
   if (!Array.isArray(direction)||direction.length!==3||!direction.every(Number.isFinite)||
       !Math.hypot(...direction)||direction[1]<=0||!Number.isFinite(cover)||cover<0||cover>1||
       !Number.isFinite(altitude)||altitude<=0||!Number.isInteger(seed))
@@ -112,6 +114,15 @@ export function outdoorLayers(T,{direction=[-.28,.13,-1],cover=.53,altitude=2400
   if(panorama && (!panorama.texture?.isTexture || !Number.isFinite(panorama.rotation) ||
       !Number.isFinite(panorama.brightness)||panorama.brightness<=0))
     throw new Error("Expected a loaded panorama, radian rotation and positive brightness");
+  if(![0,18,32,48,64,80].includes(cloudSteps))throw new Error("Cloud integration needs 0, 18, 32, 48, 64 or 80 steps");
+  const detail=water?.segments??0, focus=water?.focus??[0,0], bed=water?.bed;
+  if(![0,128,256,384,512].includes(detail)||!Array.isArray(focus)||focus.length!==2||
+     !focus.every(v=>Number.isFinite(v)&&Math.abs(v)<=(water?.span??1)*.1))
+    throw new Error("Review wave grid subdivision and focus");
+  if(bed&&(!detail||!bed.texture?.isTexture||!Array.isArray(bed.bounds)||bed.bounds.length!==4||
+      !bed.bounds.every(Number.isFinite)||bed.bounds[2]<=0||bed.bounds[3]<=0||
+      !Number.isFinite(bed.range)||bed.range<=0))throw new Error("Review depth texture and lake bounds");
+  const volume=cloudSteps?cloudField(T,seed):null;
   const field=noiseField(T,seed), uSun={value:new T.Vector3().fromArray(direction).normalize()};
   const uTime={value:0}, uField={value:field};
   const sky=new T.Mesh(new T.SphereGeometry(1,32,16),new T.ShaderMaterial({
@@ -122,8 +133,12 @@ export function outdoorLayers(T,{direction=[-.28,.13,-1],cover=.53,altitude=2400
         vWorld=cameraPosition+position*1000.;
         vec4 clip=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);
         gl_Position=clip.xyww;
-      }`,fragmentShader:panorama?photoFragment:skyFragment
+      }`,fragmentShader:volume?volumeFragment:panorama?photoFragment:skyFragment
   }));
+  if(volume){
+    sky.material.defines={CLOUD_STEPS:cloudSteps,...(panorama?{FOLKEX_HDR:1}:{})};
+    sky.material.uniforms.uVolume={value:volume};
+  }
   if(panorama) Object.assign(sky.material.uniforms,{
     uSky:{value:panorama.texture},uRotation:{value:panorama.rotation},uBrightness:{value:panorama.brightness}
   });
@@ -133,10 +148,10 @@ export function outdoorLayers(T,{direction=[-.28,.13,-1],cover=.53,altitude=2400
   let lake=null;
   if(water){
     const size=water.resolution??512;
-    lake=new Reflector(new T.PlaneGeometry(water.span,water.span),{
+    lake=new Reflector(detail?waterMesh(T,water.span,detail,focus):new T.PlaneGeometry(water.span,water.span),{
       color:water.color??0x103443,clipBias:.0002,textureWidth:size,textureHeight:size,multisample:0,
       shader:{name:"Folkex water",uniforms:{color:{value:null},textureMatrix:{value:null},tDiffuse:{value:null}},
-        vertexShader:`
+        vertexShader:detail?oceanVertex:`
           varying vec4 projected;
           varying vec3 vWorld;
           uniform mat4 textureMatrix;
@@ -144,9 +159,18 @@ export function outdoorLayers(T,{direction=[-.28,.13,-1],cover=.53,altitude=2400
             projected=textureMatrix*vec4(position,1.);
             vWorld=(modelMatrix*vec4(position,1.)).xyz;
             gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
-          }`,fragmentShader:waterFragment}
+          }`,fragmentShader:detail?oceanFragment:waterFragment}
     });
     Object.assign(lake.material.uniforms,{uSun,uTime,uField,uChop:{value:water.chop??1}});
+    if(detail){
+      lake.material.uniforms.uLevel={value:water.height??0};
+      lake.material.uniforms.uWaves={value:bands.map(b=>new T.Vector4(...b))};
+      if(bed){
+        lake.material.defines.FOLKEX_BED=1;
+        Object.assign(lake.material.uniforms,{uBed:{value:bed.texture},
+          uRange:{value:bed.range},uBounds:{value:new T.Vector4(...bed.bounds)}});
+      }
+    }
     lake.rotation.x=-Math.PI/2;
     lake.position.y=water.height??0;
     lake.visible=false;
@@ -161,7 +185,7 @@ export function outdoorLayers(T,{direction=[-.28,.13,-1],cover=.53,altitude=2400
     closed=true;
     sky.removeFromParent(); sky.material.dispose(); sky.geometry.dispose();
     if(lake){ lake.removeFromParent(); lake.geometry.dispose(); lake.dispose(); }
-    field.dispose();
+    field.dispose(); volume?.dispose();
   }
   return {sky,lake,update,dispose};
 }

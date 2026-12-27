@@ -1,16 +1,24 @@
-# Folkex Studio · candidate 0.7.0
+# Folkex Studio · candidate 0.8.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.7.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.8.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 37 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 42 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 42 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 38 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 43 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 43 |
+
+## Physical flight verification · 0.8.0
+
+The local suite passed 40 Python tests and 9 Three.js tests. The Claude Code package passed strict local validation. The 20-second Studio export and its estimated depth matched the native render at all 480 presentation times. Motion tracking returned 479 of 479 intervals. The public gallery uses an original frame from the shorter native comparison.
+
+On North Passage the 96 aircraft and camera transforms matched between High and Studio at 24 fps. The physical pass bound 111 meshes. Stock Chrome loaded the offline example and restored the original image byte for byte after visiting four flight positions. Separate checks covered each switch, all three off, playback, seeking and the controls at a 375-pixel viewport. The new depth estimate and the previous film settings produced 95 tracked intervals without a hold.
+
+On one RTX 2080 Super in headless Chrome at 1280 × 720, 24 warmed draws with a one-pixel readback gave a median of 4.1 ms for High and 11.6 ms for Studio. The 95th percentile for Studio was 12.2 ms. These are local samples. They exclude presentation, video encoding and offline finishing. Test sustained frame rates and memory on the intended device.
 
 ## Camera tracking and finishing verification · 0.7.0
 

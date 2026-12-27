@@ -5,12 +5,13 @@ import {Reflector} from "three/addons/objects/Reflector.js";
 import {HDRLoader} from "three/addons/loaders/HDRLoader.js";
 import {makeReal} from "../../skills/folkex-blender-studio/scripts/make-real.mjs";
 import {outdoorLayers,noiseField} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
+import {surfacePass} from "../../skills/folkex-blender-studio/scripts/physical.mjs";
 import {aircraft} from "./plane.mjs";
 
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(44,16/9,.5,15400);
 renderer.setSize(1280,720);
-document.body.prepend(renderer.domElement);
+document.querySelector("#view").append(renderer.domElement);
 scene.background=new T.Color(0xaccde4);
 const direction=[-.27,.155,-1];
 // Optional local-only, sun-bearing Radiance HDR. Preserve the true solar elevation.
@@ -80,6 +81,27 @@ function terrain(x,z){
   const folds=(noise(x*.024,z*.027)-.5)*19+(noise(x*.094,z*.09)-.5)*7;
   return -16+Math.min(1,a/125)*18+Math.min(1,a/55)*folds+(1-Math.exp(-a/1240)+barrier)*(.26+h*1.37)*655;
 }
+// The existing height function is the only bathymetry source. Do not infer water from color.
+function channelDepth(){
+  const w=512,h=1024,bounds=[-640,-4120,1280,4550],bytes=new Uint8Array(w*h);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const x=bounds[0]+(i+.5)/w*bounds[2],z=bounds[1]+(j+.5)/h*bounds[3];
+    bytes[i+j*w]=Math.round(255*Math.max(0,Math.min(1,-terrain(x,z)/16)));
+  }
+  const texture=new T.DataTexture(bytes,w,h,T.RedFormat);
+  texture.magFilter=texture.minFilter=T.LinearFilter;texture.needsUpdate=true;
+  return {texture,bounds,range:16};
+}
+let climate=null;
+function studioSky(){
+  if(!climate){
+    climate=outdoorLayers(T,{direction,cover:.49,altitude:920,Reflector,panorama,cloudSteps:64,
+      water:{span:22200,resolution:1024,chop:.94,segments:512,focus:[0,-1120],
+        color:0x093646,bed:channelDepth()}});
+    scene.add(climate.sky,climate.lake);
+  }
+  return climate;
+}
 function ridgeMesh(){
   const cols=494,rows=640;
   const geo=new T.PlaneGeometry(1,1,cols,rows);
@@ -104,7 +126,7 @@ function ridgeMesh(){
 const geometry=ridgeMesh();
 const ridge=new T.Mesh(geometry,new T.MeshStandardMaterial({color:0x899199}));
 const detailed=new T.Mesh(geometry,new T.ShaderMaterial({
-  uniforms:{field:{value:noiseField(T,132)},sun:{value:new T.Vector3().fromArray(direction).normalize()}},
+  uniforms:{physical:{value:false},field:{value:noiseField(T,132)},sun:{value:new T.Vector3().fromArray(direction).normalize()}},
   vertexShader:`
     attribute float occlusion;
     varying float ao;
@@ -116,6 +138,7 @@ const detailed=new T.Mesh(geometry,new T.ShaderMaterial({
   fragmentShader:`
     varying float ao;
     varying vec3 wp,norm;
+    uniform bool physical;
     uniform sampler2D field;
     uniform vec3 sun;
     vec3 grain(vec2 p){return texture2D(field,p/256.).rgb;}
@@ -148,6 +171,24 @@ const detailed=new T.Mesh(geometry,new T.ShaderMaterial({
       albedo*=mix(.32,1.,gully)*(.905+.095*strip);
       float light=pow(max(.01,slope*.5+.5),1.6);
       vec3 col=albedo*(ao*light*vec3(.44,.65,1.)+diffuse*vec3(2.83,1.6,.85)*smoothstep(.22,.6,b.g+.1));
+      if(physical){
+        // A rough dielectric lobe on rock and snow, with a smoother wet band at the shore.
+        float wet=(1.-smoothstep(.8,8.,height))*(1.-snow);
+        float rough=mix(mix(.67+.19*a.g,.86,snow),.21,wet);
+        vec3 V=-v, H=normalize(V+sun);
+        float nv=max(.001,dot(n,V)), nh=max(.0,dot(n,H)), vh=max(.0,dot(V,H));
+        float alpha2=pow(rough,4.);
+        float D=alpha2/(3.14159*pow(nh*nh*(alpha2-1.)+1.,2.));
+        float k=(rough+1.)*(rough+1.)/8.;
+        float G=nv/(nv*(1.-k)+k)*diffuse/(diffuse*(1.-k)+k);
+        float f0=mix(.043,.020,wet);
+        float F=f0+(1.-f0)*pow(1.-vh,5.);
+        float spec=D*G*F/max(.005,4.*nv*diffuse);
+        vec3 direct=vec3(3.05,1.85,.96)*smoothstep(.23,.60,b.g+.115);
+        vec3 ambient=light*ao*vec3(.38,.59,.91);
+        float frost=pow(max(0.,dot(V,-sun)),5.)*snow*.067;
+        col=albedo*ambient+direct*(albedo*(1.-F)*diffuse+spec*diffuse+frost);
+      }
       float horizon=pow(max(0.,dot(v,sun)),9.);
       vec3 air=vec3(.214,.32,.485)+vec3(.445,.152,.054)*horizon;
       float fog=1.-exp(-dist*(.000194+.00016*exp(-max(0.,height)/72.)));
@@ -211,22 +252,32 @@ function path(t){
   const z=-80-t*102;
   return new T.Vector3(72*Math.sin(t*.425),104+18*Math.sin(t*.49),z);
 }
-let pass;
+let pass,finish;
 function mode(quality="high",effects={}){
+  finish?.restore(); finish=null;
   pass?.restore(); pass=null;
+  detailed.material.uniforms.physical.value=false;
   scene.environment=null;
   if(quality!=="before"){
-    pass=makeReal(T,{scene,renderer,quality,lighting:"add",direction,radius:15,center:[0,0,0],
-      layers:{sky:{after:outside.sky,before:fill,min:"low"},relief:{after:detailed,before:ridge,min:"low"},
-        forest:{after:trees,min:"medium"},water:{after:outside.lake,before:plain,min:"high"}},effects});
+    const physical=quality==="studio", next=physical?studioSky():outside;
+    const sky=physical&&effects.clouds!==false?next.sky:outside.sky;
+    const lake=physical&&effects.waves!==false?next.lake:outside.lake;
+    pass=makeReal(T,{scene,renderer,quality:physical?"high":quality,lighting:"add",direction,radius:15,center:[0,0,0],
+      layers:{sky:{after:sky,before:fill,min:"low"},relief:{after:detailed,before:ridge,min:"low"},
+        forest:{after:trees,min:"medium"},water:{after:lake,before:plain,min:"high"}},effects});
+    if(physical&&effects.pbr!==false){
+      detailed.material.uniforms.physical.value=true;
+      finish=surfacePass(T,ship,{"Enamel white":"enamel","Enamel signal":"signal",
+        "Glass":"canopy","Aluminum rim":"alloy","Metal charcoal":"graphite"});
+    }
     ship.visible=false;
-    outside.update(0);
-    const visible=outside.lake.visible;
-    outside.lake.visible=false; plain.visible=true;
+    outside.update(0);climate?.update(0);
+    const visible=lake.visible;
+    lake.visible=false; plain.visible=true;
     sensor.position.copy(path(2.8));
     sensor.update(renderer,scene);
     scene.environment=probe.texture;
-    outside.lake.visible=visible; plain.visible=!visible;
+    lake.visible=visible; plain.visible=!visible;
     ship.visible=true;
   }
 }
@@ -247,11 +298,14 @@ function draw(t){
   camera.lookAt(here.clone().addScaledVector(head,9).add(new T.Vector3(0,3.15+1.2*Math.sin(t*1.2),0)));
   camera.rotateZ(bank*.18);
   ship.userData.exhaust(t,!!pass);
-  outside.update(t);
+  outside.update(t);climate?.update(t);
   renderer.render(scene,camera);
 }
 window.shot=(q,t=2.8,e={})=>{mode(q,e);draw(t);};
 window.draw=draw;
+window.flightState=()=>({camera:camera.matrixWorld.toArray(),ship:ship.matrixWorld.toArray(),
+  materials:finish?.count??0,clouds:!!climate?.sky.visible,waves:!!climate?.lake.visible,
+  trees:trees.count,triangles:renderer.info.render.triangles});
 // A linear camera-space distance plate for testing the separate video compositor.
 const depth=new T.ShaderMaterial({
   side:T.DoubleSide,
@@ -278,4 +332,4 @@ window.distancePlate=()=>{
   try { renderer.render(scene,camera); }
   finally { scene.overrideMaterial=null; scene.background=background; }
 };
-mode();draw(2.8);
+mode("studio");draw(2.8);

@@ -4,6 +4,7 @@ Direct the moment a creature recognizes its caretaker. Test whether the ears, ey
 
 ## Try these requests
 
+- Compare paint, volumetric clouds and moving water on the same Three.js flight path. Give me a switch for each change.
 - Make this product shot feel more real. Preserve the label and camera. Compare the same frame before and after.
 - Plan one second of a shy creature hearing a familiar voice. Give me a silent playback test.
 - A linked fur library is missing. In study mode, explain what I can still verify and where the missing file would change the image.

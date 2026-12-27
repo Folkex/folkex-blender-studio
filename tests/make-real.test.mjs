@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import * as T from "three";
 import {Reflector} from "three/addons/objects/Reflector.js";
 import {outdoorLayers,noiseField} from "../skills/folkex-blender-studio/scripts/outdoor.mjs";
+import {surfacePass,cloudField} from "../skills/folkex-blender-studio/scripts/physical.mjs";
 import {makeReal, frameStats} from "../skills/folkex-blender-studio/scripts/make-real.mjs";
 
 function fixture() {
@@ -94,4 +95,70 @@ test("reject missing Reflector, invalid scale and mismatched sky parameters",()=
   const a=noiseField(T,101), b=noiseField(T,101);
   assert.deepEqual(a.image.data,b.image.data);
   a.dispose(); b.dispose();
+});
+
+test("surface pass shares finishes, protects authored maps and restores exact identities",()=>{
+  const root=new T.Group(), g=new T.BoxGeometry();
+  const paint=new T.MeshStandardMaterial({name:"paint"});
+  const add=m=>{const o=new T.Mesh(g,m);root.add(o);return o;};
+  const a=add(paint),b=add(paint),skip=add(paint);
+  skip.userData.folkexSkip=true;
+  const protectedMeshes=[
+    add(new T.MeshStandardMaterial({name:"paint",normalMap:new T.Texture()})),
+    add(new T.MeshStandardMaterial({name:"paint",transparent:true})),
+    add(new T.MeshPhysicalMaterial({name:"paint"})),add([paint]),skip
+  ];
+  const sources=protectedMeshes.map(o=>o.material);
+  assert.throws(()=>surfacePass(T,root,{paint:"unknown"}));
+  const p=surfacePass(T,root,{paint:"enamel"});
+  assert.equal(p.count,2);
+  assert.equal(a.material,b.material);
+  assert.ok(a.material.isMeshPhysicalMaterial&&a.material.clearcoat>0);
+  assert.equal(a.material.roughnessMap,a.material.bumpMap);
+  assert.equal(a.material.roughnessMap.colorSpace,T.NoColorSpace);
+  protectedMeshes.forEach((o,i)=>assert.equal(o.material,sources[i]));
+  const changed=new T.MeshStandardMaterial();
+  b.material=changed;
+  let releases=0;
+  a.material.addEventListener("dispose",()=>releases++);
+  p.restore();p.restore();
+  assert.equal(a.material,paint);
+  assert.equal(b.material,changed);
+  assert.equal(releases,1);
+});
+
+test("seeded volume and wave field use the same time and leave external textures intact",()=>{
+  const texture=new T.Texture(),bed={texture,range:60,bounds:[-200,-200,400,400]};
+  const model=outdoorLayers(T,{seed:45,cloudSteps:32,Reflector,
+    water:{span:1000,segments:128,focus:[5,-75],bed}});
+  const {lake,sky}=model,volume=sky.material.uniforms.uVolume.value;
+  assert.equal(sky.material.defines.CLOUD_STEPS,32);
+  const other=cloudField(T,45);
+  assert.equal(volume.image.data.length,96**3);
+  assert.deepEqual(volume.image.data,other.image.data);
+  other.dispose();
+  assert.equal(lake.material.uniforms.uWaves.value.length,9);
+  assert.equal(lake.material.uniforms.uBed.value,texture);
+  assert.equal(lake.material.uniforms.uTime,sky.material.uniforms.uTime);
+  model.update(11.75);
+  assert.equal(sky.material.uniforms.uTime.value,11.75);
+  const pos=lake.geometry.attributes.position;
+  assert.equal(pos.count,129**2);
+  assert.equal(pos.getX(0),-500);
+  assert.equal(pos.getX(128),500);
+  assert.equal(pos.getX(64*129+64),5);
+  assert.equal(pos.getY(64*129+64),75);
+  for(let i=1;i<=128;i++)assert.ok(pos.getX(i)>pos.getX(i-1));
+  let freed=0;
+  volume.addEventListener("dispose",()=>freed++);
+  texture.addEventListener("dispose",()=>assert.fail("Disposed an authored texture"));
+  model.dispose();model.dispose();
+  assert.equal(freed,1);
+});
+
+test("invalid volume, bed and wave grid settings fail before allocating layers",()=>{
+  assert.throws(()=>outdoorLayers(T,{cloudSteps:10000}));
+  for(const params of [{segments:100},{focus:[NaN,5]},{focus:[15,0]},
+    {bed:{texture:new T.Texture(),range:1,bounds:[0,0,0,1]}},{bed:{texture:null}}])
+    assert.throws(()=>outdoorLayers(T,{Reflector,water:{span:100,segments:128,...params}}));
 });

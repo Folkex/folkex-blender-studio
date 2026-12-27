@@ -19,6 +19,14 @@ Tell the assistant what feels wrong. With Folkex Studio active, a request for re
 
 <p align="center"><strong>Original on the left &nbsp; · &nbsp; Make It Real on the right</strong></p>
 
+<a href="docs/preview/physical-flight.png"><img src="docs/preview/physical-flight.png" width="100%" alt="The previous flight at left and the Studio version at right. Clouds catch sunlight and break into reflections on the inlet."></a>
+
+**North Passage · Surfaces and weather** &nbsp; [Try each layer or export a film](examples/make-it-real/README.md#physical-materials-clouds-and-water)
+
+> Let the sun catch the paint as the jet banks. Show the cloud cover reflected on moving water.
+
+Pause the 20-second flight. Switch between High and Studio at the same instant. Toggle materials, cloud volume and waves separately. The right side shows the 3D result before the optional camera treatment.
+
 <a href="docs/preview/real-flight.png"><img src="docs/preview/real-flight.png" width="100%" alt="A plane over a mountain inlet. The same view gains a moving sky, reflective water, layered ridges and snow."></a>
 
 **North Passage · Three.js** &nbsp; [Run the flight or render the comparison](examples/make-it-real/README.md#north-passage)
@@ -184,6 +192,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.7.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.8.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

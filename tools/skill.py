@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: MIT
+
 """Build, check or install the same offline skill in Claude Code and Codex."""
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -5,6 +8,7 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+import json
 import os
 import stat
 
@@ -12,12 +16,17 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = "folkex-blender-studio"
 SKILL = ROOT / "skills" / NAME
 PACKAGE = ROOT / "downloads" / (NAME + ".zip")
+PLUGIN = "folkex-studio"
+PLUGIN_ZIP = ROOT / "downloads" / (PLUGIN + "-plugin.zip")
+BREAKS = {"procedural-sets": "Test a moving cloud shadow on the ground",
+          "shot-planning": "A moving shadow can lead into a focus pull"}
 HOSTS = {"claude": ".claude", "codex": ".agents"}
 GUIDES = """anatomy character coat-diagnosis edge-flow environment eyes head-blockout
 limb-blockout movement physics procedural-sets reference-analysis rigging sculpting
 shot-planning study surface""".split()
 SCRIPTS = "catalog coat_test meadow sample scene studio studio_stage".split()
 FILES = ("SKILL.md", "agents/openai.yaml",
+         "LICENSES/MIT.txt", "LICENSES/GPL-3.0-or-later.txt",
          *(f"references/{name}.md" for name in GUIDES),
          *(f"scripts/{name}.py" for name in SCRIPTS))
 
@@ -40,20 +49,54 @@ def payload():
     return result
 
 
-def build(files):
+def plugin_files(files):
+    """Stage the same sources for directory review, separately from personal installs."""
+    prefix = f"skills/{NAME}/"
+    result = {prefix + key: value for key, value in files.items() if key != "LICENSE"}
+    result["LICENSE"] = files["LICENSE"]
+    for filename in ("plugin.json", "icon.png", "README.md"):
+        path = ROOT / "directory" / filename
+        check_entry(path)
+        if path.resolve() != path or not path.is_file():
+            raise ValueError(f"Unexpected metadata source for {filename}")
+        target = filename if filename == "README.md" else ".claude-plugin/" + filename
+        result[target] = (path.read_bytes() if filename == "icon.png"
+                          else path.read_text(encoding="utf-8").encode("utf-8"))
+    manifest = json.loads(result[".claude-plugin/plugin.json"])
+    if manifest["name"] != PLUGIN or not manifest["description"].strip():
+        raise ValueError("Unexpected plugin metadata")
+    # Keep the original section headings and all content in this two-part edition.
+    for stem, heading in BREAKS.items():
+        name = prefix + "references/" + stem + ".md"
+        link = stem + "-continued.md"
+        marker = ("## " + heading + "\n").encode()
+        if result[name].count(marker) != 1:
+            raise ValueError(f"Review the section boundary in {name}")
+        first, rest = result[name].split(marker)
+        result[name] = first + f"[Continue this guide]({link})\n".encode()
+        result[prefix + "references/" + link] = marker + rest
+        entry = prefix + "SKILL.md"
+        result[entry] += f"\nSee also [{stem}, part two](references/{link}).\n".encode()
+    if len(result) > 512 or any(len(data) >= (2_000_000 if name == ".claude-plugin/icon.png"
+                                             else 256 * 1024) for name, data in result.items()):
+        raise ValueError("Review the directory file size and count limits")
+    return result
+
+
+def build(files, folder=NAME):
     data = BytesIO()
     with ZipFile(data, "w") as z:
         for name, body in sorted(files.items()):
-            item = ZipInfo(f"{NAME}/{name}", (1980, 1, 1, 0, 0, 0))
+            item = ZipInfo(f"{folder}/{name}", (1980, 1, 1, 0, 0, 0))
             item.create_system = 3
             item.external_attr = 0o100644 << 16
             z.writestr(item, body, compress_type=ZIP_DEFLATED, compresslevel=9)
     return data.getvalue()
 
 
-def verify(data, files):
+def verify(data, files, folder=NAME):
     with ZipFile(BytesIO(data)) as z:
-        expected = {f"{NAME}/{name}": body for name, body in files.items()}
+        expected = {f"{folder}/{name}": body for name, body in files.items()}
         if sorted(z.namelist()) != sorted(expected):
             raise ValueError("Unexpected or duplicate archive members")
         for name, body in expected.items():
@@ -102,26 +145,29 @@ def install(home, hosts, files):
 def main():
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("pack", help="Rebuild the reviewed ZIP in downloads/")
-    commands.add_parser("check", help="Compare the ZIP with all source files")
+    commands.add_parser("pack", help="Build the skill and directory ZIPs in downloads/")
+    commands.add_parser("check", help="Compare both ZIPs with their source files")
     add = commands.add_parser("install", help="Install from source for the current user")
     add.add_argument("host", choices=(*HOSTS, "both"))
     args = parser.parse_args()
     files = payload()
     if args.command == "install":
         install(Path.home(), list(HOSTS) if args.host == "both" else [args.host], files)
-    elif args.command == "pack":
-        data = build(files)
-        verify(data, files)
-        PACKAGE.parent.mkdir(exist_ok=True)
-        check_entry(PACKAGE.parent)
-        with TemporaryDirectory(dir=PACKAGE.parent) as temp:
-            new = Path(temp) / PACKAGE.name
+        return
+    packages = [(PACKAGE, files, NAME), (PLUGIN_ZIP, plugin_files(files), PLUGIN)]
+    for path, source, folder in packages:
+        if args.command == "check":
+            verify(path.read_bytes(), source, folder)
+            continue
+        data = build(source, folder)
+        verify(data, source, folder)
+        path.parent.mkdir(exist_ok=True)
+        check_entry(path.parent)
+        with TemporaryDirectory(dir=path.parent) as temp:
+            new = Path(temp) / path.name
             new.write_bytes(data)
-            new.replace(PACKAGE)
-        print(f"Saved {PACKAGE}")
-    else:
-        verify(PACKAGE.read_bytes(), files)
+            new.replace(path)
+        print(f"Saved {path}")
 
 
 if __name__ == "__main__":

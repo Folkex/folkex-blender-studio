@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Check the generated scene in a separate background Blender process."""
 from pathlib import Path
 import bpy

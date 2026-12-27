@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Use the coat study's camera, light positions and neutral floor for every specimen."""
 import bpy
 from mathutils import Vector

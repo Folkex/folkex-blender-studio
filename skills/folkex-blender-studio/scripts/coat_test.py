@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Build three original material samples in a new Blender background session. No course assets."""
 from array import array
 from math import cos, sin, sqrt, pi

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: MIT
+
 """Seek to selected times in a local lesson and prepare frames or short audio excerpts."""
 import argparse
 import math

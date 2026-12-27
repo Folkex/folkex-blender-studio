@@ -1,7 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: MIT
+
 """Check the exact distributable and personal installations without touching real profiles."""
 import importlib.util
 from pathlib import Path
 import re
+import struct
 import tempfile
 import unittest
 
@@ -12,6 +16,51 @@ SPEC.loader.exec_module(skill)
 
 
 class Distribution(unittest.TestCase):
+    def test_directory_package(self):
+        files = skill.payload()
+        plugin = skill.plugin_files(files)
+        skill.verify(skill.PLUGIN_ZIP.read_bytes(), plugin, skill.PLUGIN)
+        prefix = f"skills/{skill.NAME}/"
+        self.assertEqual(plugin["LICENSE"], files["LICENSE"])
+        self.assertEqual({n for n in plugin if n.endswith("/SKILL.md")}, {prefix + "SKILL.md"})
+        icon = plugin[".claude-plugin/icon.png"]
+        self.assertEqual(icon[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", icon[16:24]), (768, 768))
+        for name, original in files.items():
+            if name == "LICENSE":
+                continue
+            body = plugin[prefix + name]
+            if name == "SKILL.md":
+                self.assertTrue(body.startswith(original))
+                continue
+            if Path(name).stem in skill.BREAKS:
+                first, link = body.rsplit(b"[Continue this guide]", 1)
+                second = link.decode().strip()[1:-1]
+                self.assertIn(second.encode(), plugin[prefix + "SKILL.md"])
+                body = first + plugin[prefix + "references/" + second]
+            self.assertEqual(body, original, name)
+
+    def test_license_map_and_sources(self):
+        files = skill.payload()
+        self.assertIn(b"Copyright (c) 2026 Folkex", files["LICENSES/MIT.txt"])
+        self.assertEqual(skill.sha256(files["LICENSES/GPL-3.0-or-later.txt"]).hexdigest(),
+                         "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986")
+        expected = {"scripts/coat_test.py", "scripts/meadow.py", "scripts/scene.py",
+                    "scripts/studio.py", "scripts/studio_stage.py", "tests/check_dependencies.py",
+                    "tests/check_scene.py", "tests/check_studio.py"}
+        listed = {line.strip() for line in files["LICENSE"].decode().splitlines()
+                  if line.strip().endswith(".py")}
+        self.assertEqual(listed, expected)
+        for path in sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "tools").glob("*.py")):
+            files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
+        for name, content in files.items():
+            if not name.endswith(".py"):
+                continue
+            license_id = b"GPL-3.0-or-later" if name in expected else b"MIT"
+            self.assertEqual(content.splitlines()[1], b"# SPDX-License-Identifier: " + license_id)
+            if re.search(rb"^(from|import) (bpy|mathutils)\b", content, re.M):
+                self.assertIn(name, expected)
+
     def test_upload_is_current(self):
         files = skill.payload()
         skill.verify(skill.PACKAGE.read_bytes(), files)

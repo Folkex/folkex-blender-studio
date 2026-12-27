@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Exercise the real Blender loader on synthetic files and a broken link."""
 from pathlib import Path
 import runpy

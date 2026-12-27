@@ -7,6 +7,7 @@ Create a focused branch, explain the visual problem and describe how another per
 3. Use a new output folder. Render, reopen and inspect generated scenes. Check image metadata for local paths. Keep the preview allowlist in `.gitignore` limited to reviewed original renders and the short studio loop. Keep editable scenes and individual animation frames local.
 4. Run the [checks](docs/workflows.md#verification). State which tests were run, which were skipped and any version-specific warnings. Update [the changelog](CHANGELOG.md) in each change commit.
 5. Keep the package self-contained under `skills/folkex-blender-studio`. Keep repository documentation and test infrastructure outside that directory.
-6. When a skill file changes, rebuild the [single-skill ZIP](downloads/folkex-blender-studio.zip) with `python tools/skill.py pack` and run `python tools/skill.py check` before testing. Review new files explicitly in the manifest. Keep unrelated archives out of Git.
+6. Rebuild both reviewed archives with `python tools/skill.py pack` and run `python tools/skill.py check` before testing. Review new files explicitly in the manifest. Follow the [review procedure](docs/review.md#rebuild-for-review) before cutting a directory snapshot. Keep unrelated archives out of Git.
+7. Read the [license map](LICENSE) and add the appropriate SPDX identifier to Python sources. Keep Blender-dependent code under GPL-3.0-or-later. Preserve the MIT notices for independent tools.
 
 Contribute only material you have the right to license. Read the [release review](docs/publishing.md) before changing license terms. Keep the repository private until Folkex approves a public release. Follow [security reporting](SECURITY.md) for sensitive findings.

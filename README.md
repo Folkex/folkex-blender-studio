@@ -64,7 +64,7 @@ All six studies share a camera, three lights and a linen floor. The bundled scri
 
 <p align="center"><strong>Geo-Scatter</strong> &nbsp; · &nbsp; 36 models across nine systems &nbsp; · &nbsp; <a href="docs/workflows.md#botanical-environment">How we placed the trees</a></p>
 
-When 21 pines crowded the ridge, we went back to 17 and placed each one by hand. The tallest tree anchors the skyline just left of centre. This guest study includes the finished render only. The Geo-Scatter setup and licensed Scatter Pro and Gardener Pro assets stay outside the download.
+When 21 pines crowded the ridge, we went back to 17 and placed each one by hand. The tallest tree anchors the skyline just left of centre. This gallery image uses 30 models from Scatter Pro and six from Gardener Pro. The finished artwork, Geo-Scatter setup and plant assets stay outside the downloads. [Artwork rights](docs/publishing.md#botanical-render-rights)
 
 ## Install
 
@@ -115,6 +115,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Private preview · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Private preview · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
-Independent project. The [current license](LICENSE) covers Folkex material. Third-party asset rights remain with their owners. See the [Blender script licensing review](docs/publishing.md#blender-python) before redistribution.
+Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

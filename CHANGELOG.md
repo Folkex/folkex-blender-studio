@@ -2,6 +2,9 @@
 
 ## Unreleased · Private preview
 
+- Applied GPL-3.0-or-later to five Blender programs and three Blender tests. Retained MIT for guides and independent tools. Added both license texts to the skill and documented rights for the seasonal artwork.
+- Verified three local Claude Code requests including a render and independent Blender reopen. Added a separately validated directory candidate, an original Pip icon and tests for licensing, guide integrity and package contents.
+
 - Added a shared installer and verified skill ZIP for Claude and Codex. Updated the gallery with a new Pip cover, an inline hop and a guide to the six editable studies. Documented privacy, security reporting, distribution limits and the open Blender API licensing decision. Kept the existing skill ID.
 
 - Added a private cut handoff, a way to reduce scope around one readable action and a review that separates creative results from audience reach.

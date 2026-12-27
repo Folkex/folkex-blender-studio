@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: MIT
+
 """Inventory local classes and stream 7z, ZIP and RAR payloads to check for missing project files."""
 import argparse, collections, hashlib, json, os, re, shutil, subprocess
 from pathlib import Path, PurePosixPath

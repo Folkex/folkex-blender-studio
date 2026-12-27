@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Read Blender project structure in a factory background session with autoexec off."""
 import argparse
 from collections import Counter

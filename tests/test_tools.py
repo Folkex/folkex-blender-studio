@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Folkex
+# SPDX-License-Identifier: MIT
+
 """Offline tests. All fixtures are synthetic and confined to temporary directories."""
 import json
 from pathlib import Path

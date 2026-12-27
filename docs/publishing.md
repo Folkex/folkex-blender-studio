@@ -1,44 +1,35 @@
-# Publication review
+# Release review · 27 December 2026
 
-**Decision on 27 December 2026 · Keep this preview private.** The local skill and the single-folder ZIP are ready for testing. The owner still needs to resolve the Blender script license and the rights to show the two plant libraries in public renders. A public GitHub repository, a user-installed skill and a directory listing are separate decisions.
+**Private candidate 0.1.0.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The personal skill and the directory package have distinct layouts. Neither has been submitted to a directory. Public visibility requires a separate owner decision.
+
+[Installation](install.md) · [Test results and listing draft](review.md) · [Release checklist](roadmap.md) · [Privacy](../PRIVACY.md) · [Security](../SECURITY.md)
 
 ## Blender Python
 
-The current [MIT license](../LICENSE) is unchanged. The [Blender Foundation FAQ](https://www.blender.org/support/faq/) says that shared scripts using its Python API should also be available under the GNU GPL. The [Blender developer article](https://code.blender.org/2019/06/blender-is-free-software/) discusses GPL compatibility. Treat this distinction as a licensing question for the rights holder before external distribution.
+The [license map](../LICENSE) assigns each component one license. Every Python file identifies its terms. The source history reviewed for the change lists Folkex as the author. Earlier grants remain valid for those revisions.
 
-**Proposed scope for approval.** Offer the following Blender-dependent files under GPL-3.0-or-later, with the appropriate notices and complete license text, and retain MIT for independently authored guides and standalone tooling. Verify authorship, contributions and the exact license choice first. Then update the repository notices, package manifest and ZIP together. No relicensing has been performed.
+- The five Blender programs `coat_test.py`, `meadow.py`, `scene.py`, `studio.py` and `studio_stage.py`, plus the repository checks `check_dependencies.py`, `check_scene.py` and `check_studio.py`, are distributed under [GPL-3.0-or-later](../skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Provide the corresponding source, license and notices when redistributing these programs. See the [Blender Foundation FAQ](https://www.blender.org/support/faq/) and [GNU guidance](https://www.gnu.org/licenses/gpl-howto.html).
+- The guides, instructions, independent archive and media tools, installer and standalone tests use [MIT](../skills/folkex-blender-studio/LICENSES/MIT.txt). Keep the required copyright and permission notice. Both archives include all five Blender source files, the license map and the two full license texts.
+- Blender and other external programs are separate prerequisites. The [Blender Extensions terms](https://extensions.blender.org/terms-of-service/) would require a separate review if Folkex submitted a Blender add-on.
 
-- In [scripts](../skills/folkex-blender-studio/scripts), review `coat_test.py`, `meadow.py`, `scene.py`, `studio.py` and `studio_stage.py`.
-- In [tests](../tests), review `check_dependencies.py`, `check_scene.py` and `check_studio.py`. These checks are outside the skill ZIP.
-- The installer, archive checker and media sampler run separately from Blender. No Blender executable is bundled.
+## Botanical render rights
 
-The [Blender Extensions terms](https://extensions.blender.org/terms-of-service/) govern an add-on submission there. This project currently distributes an agent skill with scripts. A new submission route needs a separate review.
+**Use reviewed** — show the finished, flattened seasonal gallery image on the project page. Keep the image separate from the open-source grant. Keep the plant assets, textures, scene, engine, presets and biome data out of the downloads. Do not use the plant products for an icon, watermark or trademark. The plugin icon uses the original Pip character.
 
-## Artwork and identity
+| Source verified against the local archive | Contribution to the seasonal composition | Evidence |
+| --- | --- | --- |
+| Geo-Scatter 5.6.4 | Nine scattering systems | The [engine terms](https://www.geoscatter.com/legal.html) permit commercial use for valid licensees. Separate partner rights still apply. |
+| `default library.scatpack` → `scatter_pro_library.blend` | 30 distinct source models including ground cover, leaf litter and pines | The [publisher history](https://www.geoscatter.com/docs-changelogs.html) distinguishes the legacy library from [The Plant Library](https://superhivemarket.com/products/the-plant-library). The owner confirmed coverage of the legacy edition used here. |
+| `GardenerPro_v1.scatpack` → `gardener.blend` | Six models from Hydrangea, Lavender and Nerium | [Gardener Pro](https://superhivemarket.com/products/gardener/faq) links the [Superhive Royalty Free license](https://superhivemarket.com/page/royalty-free-license). The owner confirmed coverage of this edition. |
 
-- **Seasonal preview.** [Geo-Scatter's legal terms](https://www.geoscatter.com/legal.html) distinguish the engine, scripts, biome data and partner assets. The commercial engine license alone cannot settle every partner's terms. The archive listings for `default library.scatpack` and `GardenerPro_v1.scatpack` identify Scatter Pro and Gardener assets. Neither listing supplied a separate license file. Confirm the terms attached to the purchase for public rendered artwork, required credits and use in a downloadable project page. Retain evidence privately.
-- The botanical scene, asset libraries, models, textures and presets are excluded from the skill ZIP. Only finished botanical artwork is shown on GitHub. Review older versions of the seasonal PNG in history too. If permission cannot be confirmed, keep the affected material private. Removing a link alone leaves files in history.
-- **Brand.** Use Folkex Studio as the identity and “for Blender” to explain compatibility. Keep product references descriptive and avoid third-party logos or implied endorsement. See the [Blender trademark guidance](https://www.blender.org/news/reinforcing-the-blender-trademark-guidelines/). The existing directory name remains stable for installed users.
-- Check that each guide is independently worded and every example can be distributed. Exclude private lesson images, narration, exercise files, client work and paid asset sources. [GitHub's terms on user content](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content) place responsibility for those rights on the uploader.
+SHA-256 comparison matched both working libraries to their archived originals. Each of the 36 source names in the composition matched exactly one library. The current and earlier seasonal PNGs in Git history are finished renders. The store allows personal, educational and commercial use by the purchaser while restricting redistribution of the products and use in brand marks. This supports the gallery use above under the licenses confirmed by the owner. Neither possession of an archive nor the current product page alone proves a prior purchase. No invoice or individual written clearance from the vendors was reviewed. Retain proof of entitlement privately and recheck any different use or purchase-specific restriction.
 
-## Privacy and repository visibility
+Use Folkex Studio as the brand and “for Blender” to describe compatibility. Keep third-party names descriptive and avoid their logos or an implication of endorsement. See the [Blender trademark guidance](https://www.blender.org/news/reinforcing-the-blender-trademark-guidelines/) and [Geo-Scatter terms](https://www.geoscatter.com/legal.html).
 
-GitHub's [visibility instructions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility) do not list a standalone privacy policy as a condition for opening a repository. [Licensing the work](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) determines what others can reuse. Public forks and outside copies can survive a later change to private.
+## Privacy and visibility
 
-The [privacy notice](../PRIVACY.md) covers the local scripts, assistant providers and support reports. Revisit the scope if Folkex collects user information or connects an external service. Applicable obligations depend on who processes data and where users are located. For example, see the [EU guidance on personal data](https://europa.eu/youreurope/business/governance-and-sustainability/digital-and-data-compliance/data-protection-gdpr/index_en.htm). This technical review is not a legal opinion.
+The [privacy notice](../PRIVACY.md) describes the local scripts, host assistants, user-controlled outputs and support reports. Reassess it before collecting user information or adding a service. Obligations depend on data use and jurisdiction. See the [EU guidance on personal data](https://europa.eu/youreurope/business/governance-and-sustainability/digital-and-data-compliance/data-protection-gdpr/index_en.htm). This is a technical release review, not legal advice.
 
-### Checks completed on the private preview
+Before changing visibility, review all branches, history, contributor information, issue attachments, workflow logs and releases. The targeted checks on the original private branch found no exposed credentials or personal paths in the patterns examined. The check cannot exclude all sensitive content. Keep lessons, recordings, proprietary exercises, client files, receipts and raw test conversations private.
 
-- Reviewed tracked paths and history for common credential patterns, local paths, contact addresses and unintended material. Checked preview metadata and author emails. This targeted check cannot rule out every secret or ownership issue.
-- At review time the remote had one branch, no releases, no workflow runs or artifacts, no issues or pull requests returned, and Pages and the wiki disabled. Recheck all surfaces immediately before any visibility change. Actions logs can become public.
-- Verified the 27-file archive against the sources, ran nine offline tests, checked Codex discovery and opened the six gallery studies and portrait garden in Blender 5.3 on Windows. Tested the missing-dependency guard on synthetic files. Local copies were installed for both hosts. Claude Code discovery and hosted execution remain unverified.
-- Before public launch, retest the package on another workstation, review [safe reporting](../SECURITY.md), arrange a monitored private contact and obtain the owner's explicit approval. See the [roadmap](roadmap.md).
-
-## Optional directory submissions
-
-| Route | What is still needed |
-| --- | --- |
-| [Claude directory](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) | Verify developer and support contacts, supply three working examples and review access as applicable, and confirm how its restrictions on user files and external resources apply to inspection tools. Data collection or a remote service requires an accessible privacy link. Review the [submission portal](https://claude.com/changelog/claude-directory-submission-portal) before building a listing. |
-| [ChatGPT and Codex directory](https://developers.openai.com/plugins/plugin-guidelines) | Provide a published privacy policy covering data, purpose, recipients, retention and controls, plus support details and developer verification. Prepare the separate plugin manifest, approved assets and review cases. Check desktop execution eligibility in the [submission guide](https://developers.openai.com/plugins/deploy/submission). |
-
-No directory submission, hosted upload, account connection or public release has been made. The downloadable folder is a skill package. It does not represent approval by Anthropic, OpenAI or the Blender Foundation.
+GitHub's [visibility instructions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility) describe the effects on logs and forks. Copies can survive later visibility changes. Review [GitHub's content terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content) before opening the repository. Directory listings have [additional requirements](review.md#directory-submissions).

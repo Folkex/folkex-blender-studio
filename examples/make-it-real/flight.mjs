@@ -1,0 +1,281 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+import * as T from "three";
+import {Reflector} from "three/addons/objects/Reflector.js";
+import {HDRLoader} from "three/addons/loaders/HDRLoader.js";
+import {makeReal} from "../../skills/folkex-blender-studio/scripts/make-real.mjs";
+import {outdoorLayers,noiseField} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
+import {aircraft} from "./plane.mjs";
+
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(44,16/9,.5,15400);
+renderer.setSize(1280,720);
+document.body.prepend(renderer.domElement);
+scene.background=new T.Color(0xaccde4);
+const direction=[-.27,.155,-1];
+// Optional local-only, sun-bearing Radiance HDR. Preserve the true solar elevation.
+function usePanorama(base64) {
+  const bytes=Uint8Array.from(atob(base64),ch=>ch.charCodeAt(0));
+  const {data,width,height}=new HDRLoader().setDataType(T.FloatType).parse(bytes.buffer);
+  if(width!==2*height) throw new Error("Use a 2:1 equirectangular Radiance sky");
+  let bright=-1,idx=0;
+  const sky=[];
+  for(let j=0;j<width*height*2;j+=4){
+    const y=data[j]*.2126+data[j+1]*.7152+data[j+2]*.0722;
+    if(y>bright){idx=j/4; bright=y;}
+    if(j%64===0)sky.push(y);
+  }
+  sky.sort((a,b)=>a-b);
+  const mid=sky[sky.length>>1];
+  if(!mid || bright<mid*16) throw new Error("Check sky orientation. A distinct sun is required.");
+  const elevation=Math.PI*(.5-(Math.floor(idx/width)+.5)/height);
+  const azimuth=Math.PI*2*((idx%width+.5)/width-.5);
+  direction[1]=Math.tan(elevation)*Math.hypot(direction[0],direction[2]);
+  const texture=new T.DataTexture(data,width,height,T.RGBAFormat,T.FloatType);
+  texture.flipY=true;
+  texture.wrapS=T.RepeatWrapping;
+  texture.minFilter=texture.magFilter=T.LinearFilter;
+  texture.needsUpdate=true;
+  return {texture,rotation:azimuth-Math.atan2(direction[2],direction[0]),brightness:.112/mid};
+}
+const panorama=typeof FOLKEX_SKY!=="undefined" ? usePanorama(FOLKEX_SKY) : null;
+const outside=outdoorLayers(T,{direction,cover:.47,altitude:2580,Reflector,panorama,
+  water:{span:22200,resolution:1024,chop:.94}});
+const plain=new T.Mesh(new T.PlaneGeometry(22200,22200),new T.MeshStandardMaterial({color:0x346578}));
+plain.rotation.x=-Math.PI/2;
+const fill=new T.HemisphereLight(0xffffff,0xbfd4e0,2.3);
+scene.add(plain,fill,outside.sky,outside.lake);
+
+const rnd=new Float32Array(65536);
+let seed=352;
+for(let i=0;i<rnd.length;i++){
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+  rnd[i]=seed/4294967296;
+}
+function sample(x,y) {return rnd[(x&255)+((y&255)<<8)];}
+function noise(x,y){
+  const u=Math.floor(x),v=Math.floor(y);
+  let a=x-u,b=y-v;
+  a=a*a*(3-2*a); b=b*b*(3-2*b);
+  return (1-b)*((1-a)*sample(u,v)+a*sample(u+1,v))+b*((1-a)*sample(u,v+1)+a*sample(u+1,v+1));
+}
+function channel(z){return 112*Math.sin(z*.006)+73*Math.sin(z*.013);}
+function terrain(x,z){
+  const edge=Math.abs(x-channel(z));
+  const coast=180+135*noise(x*.003,z*.005);
+  const a=Math.max(0,edge-coast+54*(noise(x*.022,z*.013)-.5)+16*(noise(x*.074,z*.056)-.5));
+  let u=x*.00151+15,v=z*.00151+22;
+  u+=noise(u*1.9,v)*.34;
+  v+=noise(u,v*1.9)*.31;
+  let h=0,w=1,amp=.54;
+  for(let i=0;i<9;i++){
+    let ridge=1-Math.abs(2*noise(u,v)-1);
+    ridge=ridge*ridge*w;
+    w=Math.min(1,ridge*1.8+.23);
+    h+=amp*ridge;
+    amp*=.508;
+    const t=u; u=1.59*t-1.275*v; v=1.275*t+1.59*v;
+  }
+  const barrier=.19*Math.min(1,Math.max(0,(-z-3400)/1600));
+  const folds=(noise(x*.024,z*.027)-.5)*19+(noise(x*.094,z*.09)-.5)*7;
+  return -16+Math.min(1,a/125)*18+Math.min(1,a/55)*folds+(1-Math.exp(-a/1240)+barrier)*(.26+h*1.37)*655;
+}
+function ridgeMesh(){
+  const cols=494,rows=640;
+  const geo=new T.PlaneGeometry(1,1,cols,rows);
+  const pos=geo.attributes.position, light=[];
+  for(let r=0;r<=rows;r++) {
+    const f=r/rows,z=760-2700*f-6100*f**3;
+    for(let c=0;c<=cols;c++) {
+      const k=c/cols*2-1,x=k*(675+4350*k*k);
+      const y=terrain(x,z);
+      const distance=Math.min(1,Math.abs(x-channel(z))/390);
+      light.push(.47+.53*noise(x*.003-1.5,z*.003)*distance);
+      pos.setXYZ(c+(cols+1)*r,x,y,z);
+    }
+  }
+  const index=geo.index.array;
+  // PlaneGeometry normally lies in XY. Reverse the winding for an upward surface.
+  for(let i=0;i<index.length;i+=3) [index[i+1],index[i+2]]=[index[i+2],index[i+1]];
+  geo.setAttribute("occlusion",new T.Float32BufferAttribute(light,1));
+  geo.computeVertexNormals();
+  return geo;
+}
+const geometry=ridgeMesh();
+const ridge=new T.Mesh(geometry,new T.MeshStandardMaterial({color:0x899199}));
+const detailed=new T.Mesh(geometry,new T.ShaderMaterial({
+  uniforms:{field:{value:noiseField(T,132)},sun:{value:new T.Vector3().fromArray(direction).normalize()}},
+  vertexShader:`
+    attribute float occlusion;
+    varying float ao;
+    varying vec3 wp,norm;
+    void main(){
+      wp=position; norm=normal; ao=occlusion;
+      gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
+    }`,
+  fragmentShader:`
+    varying float ao;
+    varying vec3 wp,norm;
+    uniform sampler2D field;
+    uniform vec3 sun;
+    vec3 grain(vec2 p){return texture2D(field,p/256.).rgb;}
+    vec3 detail(vec2 p) {
+      vec3 h=vec3(0.); float a=.48;
+      for(int i=0;i<6;i++){
+        h+=grain(p)*a; a*=.53;
+        p=mat2(1.77,.92,-.92,1.77)*p;
+      }
+      return h;
+    }
+    void main(){
+      vec3 d=wp-cameraPosition;
+      float dist=length(d),height=wp.y;
+      vec3 v=d/dist;
+      vec3 a=detail((wp.xz+vec2(.35,.9)*height)*.153);
+      vec3 b=detail(vec2(wp.x+wp.z*.57,wp.y*.78)*.042);
+      vec3 n=normalize(norm+vec3(a.x-.5,.65*(b.r-.5),a.y-.5)*.97);
+      float slope=n.y;
+      float snow=smoothstep(0.,.16,slope+height*.0028+.55*b.y+.28*a.z-1.46);
+      float forest=(1.-smoothstep(32.,265.,height+120.*(a.y-.5)))*smoothstep(.31,.79,slope);
+      vec3 stone=mix(vec3(.018,.028,.043),vec3(.35,.332,.315),smoothstep(.25,.73,a.b))*(.42+b.x);
+      vec3 albedo=mix(stone,vec3(.025,.08,.059)*(.24+a.g*1.2),forest);
+      albedo=mix(albedo,vec3(.85,.91,.98),snow);
+      float diffuse=max(0.,dot(n,sun));
+      float gully=smoothstep(.245,.67,detail(wp.xz*.011+wp.y*.003).r-.03+.18*(a.r-.5));
+      float strip=sin(wp.y*.28+7.*b.x+6.*a.y);
+      float shore=exp(-height*.33);
+      albedo*=1.-.54*shore;
+      albedo*=mix(.32,1.,gully)*(.905+.095*strip);
+      float light=pow(max(.01,slope*.5+.5),1.6);
+      vec3 col=albedo*(ao*light*vec3(.44,.65,1.)+diffuse*vec3(2.83,1.6,.85)*smoothstep(.22,.6,b.g+.1));
+      float horizon=pow(max(0.,dot(v,sun)),9.);
+      vec3 air=vec3(.214,.32,.485)+vec3(.445,.152,.054)*horizon;
+      float fog=1.-exp(-dist*(.000194+.00016*exp(-max(0.,height)/72.)));
+      col=mix(col,air,fog);
+      gl_FragColor=vec4(col,1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`
+}));
+detailed.visible=false;
+scene.add(ridge,detailed);
+// Vary branch density at the silhouette. Apply the same distance law as the shore.
+const trees=new T.InstancedMesh(new T.ConeGeometry(1,1,6,1,true),new T.ShaderMaterial({
+  uniforms:{sun:{value:new T.Vector3().fromArray(direction).normalize()}},
+  vertexShader:`
+    varying vec3 q,wp;
+    void main(){
+      q=position;
+      wp=(instanceMatrix*vec4(position,1.)).xyz;
+      gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
+    }`,
+  fragmentShader:`
+    varying vec3 q,wp;
+    uniform vec3 sun;
+    void main(){
+      vec3 d=wp-cameraPosition;
+      float dist=length(d);
+      float tip=q.y+.5;
+      float twig=sin(51.*q.y+6.*q.x-2.*q.z);
+      if(tip<.2 || (twig<-.55 && abs(q.x)>.38*(1.-tip))) discard;
+      vec3 leaf=vec3(.028,.073,.064)*(.41+tip*tip*.56+.15*twig);
+      float horizon=pow(max(0.,dot(d/dist,sun)),9.);
+      vec3 air=vec3(.214,.32,.485)+vec3(.445,.152,.054)*horizon;
+      float fog=1.-exp(-dist*(.000194+.00016*exp(-max(0.,wp.y)/72.)));
+      gl_FragColor=vec4(mix(leaf,air,fog),1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`
+}),48000);
+const matrix=new T.Object3D();
+let cursor=0;
+for(let i=0;i<65000 && cursor<48000;i++){
+  const z=350-4400*rnd[i], x=channel(z)+(i%2?1:-1)*(183+590*rnd[(i+333)&65535]);
+  const y=terrain(x,z);
+  if(y<4||y>202||noise(x*.014,z*.012)<.32||Math.abs(terrain(x+4,z)-y)>5)continue;
+  const scale=5+8*rnd[(i+853)&65535];
+  matrix.position.set(x,y+scale*.15,z);
+  matrix.scale.set(scale*.231,scale,scale*.231);
+  matrix.updateMatrix();
+  trees.setMatrixAt(cursor++,matrix.matrix);
+}
+trees.count=cursor;
+trees.visible=false;
+trees.userData.folkexSkip=true;
+scene.add(trees);
+const probe=new T.WebGLCubeRenderTarget(128,{type:T.HalfFloatType});
+const sensor=new T.CubeCamera(2,16000,probe);
+const ship=aircraft();
+scene.add(ship);
+function path(t){
+  const z=-80-t*102;
+  return new T.Vector3(72*Math.sin(t*.425),104+18*Math.sin(t*.49),z);
+}
+let pass;
+function mode(quality="high",effects={}){
+  pass?.restore(); pass=null;
+  scene.environment=null;
+  if(quality!=="before"){
+    pass=makeReal(T,{scene,renderer,quality,lighting:"add",direction,radius:15,center:[0,0,0],
+      layers:{sky:{after:outside.sky,before:fill,min:"low"},relief:{after:detailed,before:ridge,min:"low"},
+        forest:{after:trees,min:"medium"},water:{after:outside.lake,before:plain,min:"high"}},effects});
+    ship.visible=false;
+    outside.update(0);
+    const visible=outside.lake.visible;
+    outside.lake.visible=false; plain.visible=true;
+    sensor.position.copy(path(2.8));
+    sensor.update(renderer,scene);
+    scene.environment=probe.texture;
+    outside.lake.visible=visible; plain.visible=!visible;
+    ship.visible=true;
+  }
+}
+function draw(t){
+  const here=path(t),head=path(t+.01).sub(here).normalize();
+  const bank=.397*Math.sin(.68*t+.23);
+  ship.position.copy(here);
+  ship.rotation.set(.03,-Math.atan2(head.x,-head.z),bank,"YXZ");
+  if(pass){
+    const key=scene.children.find(o=>o.isDirectionalLight);
+    if(key){
+      key.target.position.copy(here);
+      key.position.copy(here).addScaledVector(new T.Vector3().fromArray(direction),32);
+    }
+  }
+  camera.position.copy(here).addScaledVector(head,-21);
+  camera.position.y+=5.2+1.4*Math.sin(t*1.2); camera.position.x+=5.7*Math.cos(t*.46-.66);
+  camera.lookAt(here.clone().addScaledVector(head,9).add(new T.Vector3(0,3.15+1.2*Math.sin(t*1.2),0)));
+  camera.rotateZ(bank*.18);
+  ship.userData.exhaust(t,!!pass);
+  outside.update(t);
+  renderer.render(scene,camera);
+}
+window.shot=(q,t=2.8,e={})=>{mode(q,e);draw(t);};
+window.draw=draw;
+// A linear camera-space distance plate for testing the separate video compositor.
+const depth=new T.ShaderMaterial({
+  side:T.DoubleSide,
+  vertexShader:`
+    varying float distanceZ;
+    void main(){
+      vec4 p=vec4(position,1.);
+      #ifdef USE_INSTANCING
+        p=instanceMatrix*p;
+      #endif
+      vec4 eye=modelViewMatrix*p;
+      distanceZ=-eye.z;
+      gl_Position=projectionMatrix*eye;
+    }`,
+  fragmentShader:`
+    varying float distanceZ;
+    void main(){gl_FragColor=vec4(vec3(clamp((distanceZ-35.)/3400.,0.,1.)),1.);}`
+});
+window.distancePlate=()=>{
+  if(pass) throw new Error("Depth plate belongs to the original geometry");
+  const background=scene.background;
+  scene.background=new T.Color(0xffffff);
+  scene.overrideMaterial=depth;
+  try { renderer.render(scene,camera); }
+  finally { scene.overrideMaterial=null; scene.background=background; }
+};
+mode();draw(2.8);

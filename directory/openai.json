@@ -2,7 +2,7 @@
   "interface": {
     "displayName": "Folkex Studio for Blender",
     "shortDescription": "Make images, video and 3D real",
-    "longDescription": "Make It Real helps you refine lighting and materials in Cycles, finish an SDR still or single shot with FFmpeg, and compare reversible Three.js effects. Tracked composites require a suitable editor.\n\nDirect a shy greeting, compare fur under studio lighting or plan a path through a miniature garden. Folkex Studio for Blender helps artists and animators review a shot, break down a performance and identify missing scene dependencies.\n\nWork from a description or files you choose to share. With Blender and a writable folder, the included scripts build seven editable studies with matching previews. Archive checks use bsdtar and media sampling uses FFmpeg. Hosted chats can plan and critique even when those tools are unavailable.\n\nThe skill is free and requires no Folkex account. Third-party plant libraries and add-ons are separate.",
+    "longDescription": "Make It Real helps you refine lighting and materials in Cycles, finish an SDR shot with an optional depth plate, and compare daylight, haze and water reflections in Three.js. Tracked composites require a suitable editor.\n\nDirect a shy greeting, compare fur under studio lighting or plan a path through a miniature garden. Folkex Studio for Blender helps artists and animators review a shot, break down a performance and identify missing scene dependencies.\n\nWork from a description or files you choose to share. With Blender and a writable folder, the included scripts build seven editable studies with matching previews. Archive checks use bsdtar and media sampling uses FFmpeg. Hosted chats can plan and critique even when those tools are unavailable.\n\nThe skill is free and requires no Folkex account. Third-party plant libraries and add-ons are separate.",
     "category": "Creativity",
     "logo": "./assets/pip.png",
     "composerIcon": "./assets/pip.png",
@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Make It Real adds source-aware workflows for stills, video, 3D and interactive scenes with matched comparisons.",
+    "release_notes": "Make It Real adds matched depth compositing for video and stills, plus sky, HDR panorama and water controls for Three.js.",
     "countries": []
   }
 }

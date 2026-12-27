@@ -34,6 +34,18 @@ The helper measures the 1st, 50th and 99th luma percentiles from one still or at
 
 Route alpha, HDR, log, high bit depth, ICC-managed work, odd-sized video, multiple views, chapters, subtitles and multi-shot edits through a color-managed editor. Sampling cannot certify an entire file or identify every transfer function. Never strip creative layers to make the command run. Check the full export for sensitive audio, data and metadata before sharing.
 
+### Atmospheric depth in finished footage
+
+When distance separation is the problem and a registered depth plate is available, use the distance pass. Read the plate convention first. Black near and white far is the default. With a white-near matte add `--near-white`. Request a matching depth export if none exists. For a rendered scene, prefer an actual distance pass. For photographed material a measured or estimated depth matte needs manual review around hair, glass, reflections, cuts and fast occlusions. Never use ordinary picture brightness as depth.
+
+```sh
+python scripts/finish.py input/shot.mp4 output/haze --depth input/distance.mp4 --density 1.1 --air B6CEE3 --no-tone --no-detail
+```
+
+Use a registered, opaque grayscale plate in an accepted SDR format. Supply a still for a still or a video for a video. Bake rotation and square pixels, use a consistent distance range and keep the same start, time base and frame count. Prefer a lossless matte for edges. The helper checks displayed dimensions and compares all decoded frame times and durations up to 36,000 frames. It rechecks encoded timing and maps audio only from the source picture. Review content alignment separately. A wrong camera can still have the right timestamps.
+
+The pass blends toward the six-digit RGB air color by `1 - exp(-density * distance)` in approximate linear light using a fixed gamma of 2.2. Distance ranges from zero to one. At density 1, the farthest pixels receive about 63 percent of the air color. Start near 0.3 when haze already exists and check near blacks before increasing it. Compare a measured frame, an occlusion and the end of the shot. The two disabled switches isolate depth. Enable detail or tone separately if needed. This approximation does not solve volumetric lighting, cast shadows, or recover an unseen background.
+
 ## Film, animation and visual effects
 
 For a new reflection, falling snow, practical light or CG insert in existing footage, use the timeline, compositor or tracked scene. The finishing command alone cannot produce that edit.
@@ -84,6 +96,38 @@ In an app keep the pass alive while rendering the enhanced view. Restore before 
 | ultra | 2048 | If requested | All eligible layers |
 
 Lighting defaults to `auto`, adding sun and sky only when no light or environment exists. Use `keep` or explicit `add` as appropriate. Independent keys under `effects` include `surfaces`, `lighting`, `shadows`, `haze`, `tone` and registered layer names. Supply existing alternatives as `layers: {reflections: {before: flatWater, after: reflectiveWater, min: "high"}}`. The application owns those objects and their resources. Haze and tone respect existing fog and tone mapping. Other engines should implement equivalent native passes.
+
+### Outdoor daylight and water
+
+If an editable outdoor shot needs a new sky or a large horizontal reflective surface, check the active environment, scale, clipping planes and existing water first. Protect authored maps and keep any requested physical reference in its own comparison. When appropriate, add [outdoor layers](../scripts/outdoor.mjs) to the application's scene. The caller provides its own matching Three.js Reflector. Keep lighting and visibility changes scoped to the visual view.
+
+```js
+import {Reflector} from "three/addons/objects/Reflector.js";
+import {outdoorLayers} from "./scripts/outdoor.mjs";
+
+const direction = [-0.27, 0.155, -1];
+const weather = outdoorLayers(THREE, {
+  direction, cover: 0.47, altitude: 2580, Reflector,
+  water: {height: 0, span: 6000, resolution: 512, chop: 0.9}
+});
+scene.add(weather.sky, weather.lake);
+const outdoorPass = makeReal(THREE, {
+  scene, renderer, quality: "high", direction,
+  layers: {
+    sky: {after: weather.sky, min: "low"},
+    water: {before: existingWater, after: weather.lake, min: "high"}
+  }
+});
+// In the render loop, immediately before rendering the existing scene
+// weather.update(shotSeconds);
+// On exit or before changing the quality setting
+// outdoorPass.restore();
+// weather.dispose();
+```
+
+Pick a positive cloud altitude above the camera. The moving cloud deck and water share the timeline, sun direction and seed. Supply elapsed seconds from the existing clock. The reflection renders another camera view. Reduce resolution from 1024 to 512 or disable the water pass on a constrained device. Check shoreline intersections, glints under occlusion, transparent receivers and mirror recursion. Use one reflective plane in a view. Omit water and Reflector for a sky-only shot, add only the sky object and leave the water layer out.
+
+For a specifically selected equirectangular HDR sky, pass `panorama: {texture, rotation, brightness}` instead of using generated clouds. Use a loaded linear texture, yaw in radians and a positive linear brightness. The module samples a static panorama and leaves the caller's texture intact on disposal. Match the key direction to the sun and check the horizon at the shot's opening and closing frames. Keep the camera and exposure fixed when comparing skies. A field-level panorama containing nearby trees can break the scale of an aerial shot. A sky-only panorama avoids that issue. Do not replace an unavailable selected file.
 
 ### Examples of selecting a treatment
 

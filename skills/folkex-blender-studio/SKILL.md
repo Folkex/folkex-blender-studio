@@ -33,7 +33,7 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 For requests to make visual work feel more real, improve rendering, add believable details or integrate something into footage, automatically follow [Make It Real](references/make-it-real.md). The request can be in any language and need not name the feature. Respect critique and study mode. Preserve an intentional style. Apply the change on a copy and compare matching frames before delivery.
 
-Prefer the richest authorized source. For a suitable editable Cycles scene use [realize.py](scripts/realize.py). For a Three.js project integrate [make-real.mjs](scripts/make-real.mjs) in the visual layer. For a flattened SDR still or single shot needing tonal or detail work, use [finish.py](scripts/finish.py). For creative reconstruction, compositing or other formats, follow the guide in the source editor. Confirm what was actually rendered and what still needs source layers or an authorized tool.
+Prefer the richest authorized source. For a suitable editable Cycles scene use [realize.py](scripts/realize.py). For a Three.js project integrate [make-real.mjs](scripts/make-real.mjs) in the visual layer. For outdoor scenes use [outdoor.mjs](scripts/outdoor.mjs) to match sky, sun, water and reflections to the camera and time. For a flattened SDR still or single shot needing tonal work, detail or haze from a registered depth plate, use [finish.py](scripts/finish.py). For creative reconstruction, compositing or other formats, follow the guide in the source editor. Confirm what was actually rendered and what still needs source layers or an authorized tool.
 
 ## Matching studio examples
 

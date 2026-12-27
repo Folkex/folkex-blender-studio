@@ -3,6 +3,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
+import {Reflector} from "three/addons/objects/Reflector.js";
+import {outdoorLayers,noiseField} from "../skills/folkex-blender-studio/scripts/outdoor.mjs";
 import {makeReal, frameStats} from "../skills/folkex-blender-studio/scripts/make-real.mjs";
 
 function fixture() {
@@ -63,4 +65,33 @@ test("protect authored lighting, maps and subsequent artist changes",()=>{
 });
 test("frame intervals use nearest-rank p95",()=>{
   assert.deepEqual(frameStats([20,10,0,NaN,18,15]), {frames:4,medianMs:16.5,p95Ms:20});
+});
+
+test("outdoor layers are opt-in, synchronized and disposable",()=>{
+  const f=fixture(), skyOnly=outdoorLayers(T);
+  assert.equal(skyOnly.lake,null);
+  skyOnly.dispose();
+  const setup=outdoorLayers(T,{Reflector,water:{span:1000,height:6}});
+  const {lake,sky}=setup;
+  f.scene.add(sky,lake);
+  const active=makeReal(T,{...f,layers:{sky:{after:sky},water:{after:lake}}});
+  assert.ok(lake.visible && sky.visible);
+  assert.equal(lake.position.y,6);
+  setup.update(3.4);
+  assert.equal(lake.material.uniforms.uTime.value,3.4);
+  assert.equal(sky.material.uniforms.uTime.value,3.4);
+  active.restore();
+  assert.ok(!lake.visible && !sky.visible);
+  setup.dispose();
+  setup.dispose();
+  assert.equal(f.scene.children.length,4);
+  assert.throws(()=>setup.update(0));
+});
+
+test("reject missing Reflector, invalid scale and mismatched sky parameters",()=>{
+  for(const config of [{water:{span:2}},{Reflector,water:{span:0}},{direction:[0,-1,0]},{cover:2}])
+    assert.throws(()=>outdoorLayers(T,config));
+  const a=noiseField(T,101), b=noiseField(T,101);
+  assert.deepEqual(a.image.data,b.image.data);
+  a.dispose(); b.dispose();
 });

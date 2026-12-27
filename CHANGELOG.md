@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 · Daylight, water and depth · 27 December 2026
+
+- Add reversible outdoor layers for Three.js. Synchronize moving clouds, planar reflections, wave normals and specular highlights. Support an explicitly selected HDR panorama.
+- Composite haze from a matching SDR depth plate using a fixed distance response. Reject mismatched dimensions, frame counts and timing. Verify output timestamps.
+- Publish North Passage with an original model, a repeatable camera route, matched stills and instructions for generating a four-second comparison. Keep third-party skies and local movies out of the packages.
+
 ## 0.2.0 · Make It Real · 27 December 2026
 
 - Route realism requests by source, from illustrations, photos and film to editable scenes, architectural views and games. Keep critique and study workflows read-only.

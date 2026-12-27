@@ -19,6 +19,14 @@ Tell the assistant what feels wrong. With Folkex Studio active, a request for re
 
 <p align="center"><strong>Original on the left &nbsp; · &nbsp; Make It Real on the right</strong></p>
 
+<a href="docs/preview/real-flight.png"><img src="docs/preview/real-flight.png" width="100%" alt="A plane over a mountain inlet. The same view gains a moving sky, reflective water, layered ridges and snow."></a>
+
+**North Passage · Three.js** &nbsp; [Run the flight or render the comparison](examples/make-it-real/README.md#north-passage)
+
+> Give the mountains depth and let the water reflect the sky. Keep the aircraft, route, clock and camera fixed.
+
+Scrub a 20-second flight through a fictional inlet. The sky, sun and water use one direction and time. Near trees stay distinct as distant ridges lose contrast. The example also produces a distance image for each frame. [See how a distance plate changes the exported footage](examples/make-it-real/README.md#depth-in-a-finished-shot).
+
 <a href="docs/preview/real-motion.gif"><img src="docs/preview/real-motion.gif" width="100%" alt="Two synchronized views of a rotating rangefinder. Broad reflections travel across the improved aluminum, lens and brass trim on the right."></a>
 
 **Product film · Blender** &nbsp; [Full-resolution still](docs/preview/real-product.png) · [Rebuild the camera](examples/make-it-real/README.md#product-film)
@@ -152,6 +160,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.2.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.3.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

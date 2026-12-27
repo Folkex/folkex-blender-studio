@@ -1,8 +1,8 @@
-# Make It Real · three controlled comparisons
+# Make It Real · controlled comparisons
 
 [How to use the skill](../../skills/folkex-blender-studio/references/make-it-real.md) · [Download](../../downloads/folkex-blender-studio.zip?raw=1) · [Studio gallery](../../README.md#studio-gallery)
 
-Activate Folkex Studio in Claude Code or Codex. Describe the desired improvement in your own language and provide the source. The assistant selects the workflow. You can also run these examples from the repository root in fresh output folders. The example sources live in this repository. The three processing tools ship in the skill ZIP.
+Activate Folkex Studio in Claude Code or Codex. Describe the desired improvement in your own language and provide the source. The assistant selects the workflow. You can also run these examples from the repository root in fresh output folders. The example sources live in this repository. The processing tools ship in the skill ZIP.
 
 | Available source | Example request | Expected result |
 | --- | --- | --- |
@@ -13,6 +13,53 @@ Activate Folkex Studio in Claude Code or Codex. Describe the desired improvement
 | Live footage with a new object | Place this model on the moving desk and match the sunset. | Camera tracking, occlusion and compositing in the appropriate editor. Verify the insert through motion. |
 
 The left image is the baseline in every pair. Every frame here comes from original Folkex scenes. No lesson files, third-party footage or purchased assets are required.
+
+## North Passage
+
+![The same jet and inlet before and after additional surface, light, reflection and distance layers](../../docs/preview/real-flight.png)
+
+The aircraft, ridges, camera path and flight speed are the same on both sides. The right view uses the packaged daylight and reflection layers, plus example-specific terrain shading, instanced vegetation, an environment probe and engine glow. The procedural example needs no paid assets. It illustrates a working real-time treatment. It does not simulate atmospheric physics or estimate depth from an arbitrary recording.
+
+Use Node.js 22 and the dependencies listed under [Lake house](#lake-house). The local page opens at 2.8 seconds. Switch between Before and High, drag the time slider and play the same 20-second route. The helper checks daylight direction, water parameters and the required Reflector.
+
+```sh
+node examples/make-it-real/flight.cjs build/flight
+```
+
+Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
+
+### Capture a moving pair
+
+With Playwright and Chrome installed, the command below first verifies that returning to Before restores the exact starting image. It then saves a four-second excerpt from 1 second onward at 24 fps. The output contains 96 frames each for Before, High and the original distance plate. Use a fresh folder and allow room for the PNG sequences.
+
+```sh
+node examples/make-it-real/flight.cjs build/capture --capture --movie
+ffmpeg -n -framerate 24 -i build/capture/before-%03d.png -framerate 24 -i build/capture/high-%03d.png -filter_complex "[0:v][1:v]hstack" -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart build/flight-pair.mp4
+```
+
+### Compare an optional photographic sky
+
+Use an authorized 2:1 Radiance HDR panorama with one clear sun above the horizon. The example finds the brightest upper-hemisphere pixel, sets the key elevation, rotates the sun to the shot's azimuth and estimates exposure from the median sky brightness. This heuristic needs visual confirmation. A lamp, cloud or lens flare can be the brightest pixel.
+
+```sh
+node examples/make-it-real/flight.cjs build/sunset --sky input/sky.hdr
+```
+
+For this route, [Qwantani Sunset Pure Sky](https://polyhaven.com/a/qwantani_sunset_puresky) gave a clear horizon. With [Snowy Field](https://polyhaven.com/a/snowy_field), nearby photographed trees appeared above distant ridges. Both are optional [CC0 assets](https://polyhaven.com/license) and stay outside this repository. A supplied HDR is embedded in the generated HTML. Use a local file up to 16 MB and keep the build private unless you have distribution rights.
+
+## Depth in a finished shot
+
+![From left to right, original frame, view-space distance, and the finished frame with distance-dependent haze](../../docs/preview/real-depth.png)
+
+Here only the exported picture and registered depth enter the compositor. Dark pixels in the middle plate are near the camera. The aircraft retains its contrast while the ridges separate. This example defines near as 35 scene units and far as 3435. The pictured still uses density 1.1 and the default color. The movie below uses a stronger setting to test the moving silhouette.
+
+```sh
+ffmpeg -n -framerate 24 -i build/capture/before-%03d.png -c:v libx264 -crf 13 -pix_fmt yuv420p build/shot-base.mp4
+ffmpeg -n -framerate 24 -i build/capture/depth-%03d.png -c:v libx264 -crf 13 -pix_fmt yuv420p build/distance.mp4
+python skills/folkex-blender-studio/scripts/finish.py build/shot-base.mp4 build/air --depth build/distance.mp4 --no-tone --no-detail --density 1.65 --air C0D2E0
+```
+
+Inspect `build/air/After.mp4` and `Report.json`. The local reference run matched all 96 frame times before and after compositing. A depth plate exported with white near requires `--near-white`. Use the [shot checklist](../../skills/folkex-blender-studio/references/make-it-real.md#atmospheric-depth-in-finished-footage) when working with another source.
 
 ## Product film
 

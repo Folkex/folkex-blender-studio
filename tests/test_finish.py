@@ -69,6 +69,37 @@ class Media(unittest.TestCase):
                 finish.finish(file, self.work/"unsupported")
             self.assertFalse((self.work/"unsupported").exists())
 
+    def test_depth_direction_and_airlight(self):
+        plate = self.work/"depth.png"
+        source = self.work/"base.png"
+        for target, pattern in [(plate, "color=black:size=120x72,drawbox=x=60:y=0:w=60:h=72:color=white:t=fill"),
+                                (source, "color=black:size=120x72")]:
+            self.call("-f", "lavfi", "-i", pattern, "-frames:v", "1", "-pix_fmt", "rgb24", "-update", "1", target)
+        for invert in [True, False]:
+            dst = self.work/str(invert)
+            finish.finish(source, dst, False, False, depth=plate, near_white=invert, air="FFFFFF", density=1)
+            raw = self.call("-i", dst/"After.png", "-pix_fmt", "rgb24", "-f", "rawvideo", "-")
+            near, far = (raw[30],raw[300]) if not invert else (raw[300],raw[30])
+            self.assertLessEqual(near, 2)
+            self.assertAlmostEqual(far, 255*(1-2.71828**-1)**(1/2.2), delta=3)
+
+    def test_mismatched_plates(self):
+        def video(name, rate, frames, size):
+            f = self.work/name
+            self.call("-f", "lavfi", "-i", f"testsrc2=size={size}:rate={rate}",
+                      "-frames:v", frames, "-c:v", "libx264", f)
+            return f
+        shot = video("src.mp4", 24, 12, "120x72")
+        for i, settings in enumerate([(30,12,"120x72"), (24,11,"120x72"), (24,12,"122x72")]):
+            plate = video(f"mist{i}.mp4", *settings)
+            with self.assertRaisesRegex(ValueError, "Depth"):
+                finish.finish(shot, self.work/"reject", False, False, depth=plate)
+            self.assertFalse((self.work/"reject").exists())
+        with self.assertRaises(ValueError):
+            finish.air_graph("format=gbrp", float("nan"), "FFFFFF", False)
+        with self.assertRaises(ValueError):
+            finish.air_graph("format=gbrp", 1, "ABCD,1", False)
+
     def test_time_and_audio(self):
         src = self.work/"scene.mp4"
         self.call("-f", "lavfi", "-i", "testsrc2=size=120x72:rate=24000/1001",
@@ -84,3 +115,8 @@ class Media(unittest.TestCase):
         before, after = inspect(src), inspect(dest/"After.mp4")
         self.assertEqual(before, after)
         self.assertEqual(len(after[1]), 36)
+        plate = self.work/"plate.mp4"
+        self.call("-i", src, "-an", "-vf", "hue=s=0", "-c:v", "libx264", plate)
+        result = finish.finish(src, self.work/"air", depth=plate)
+        self.assertEqual(result["matched_frames"], 36)
+        self.assertEqual(before, inspect(self.work/"air"/"After.mp4"))

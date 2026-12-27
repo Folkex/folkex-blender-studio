@@ -65,7 +65,7 @@ The left frame comes from the North Passage movie. The model saw only the encode
 
 > Keep the aircraft in focus, soften the far mountains and let sunlight through the mist. Show each effect separately.
 
-The right frame uses a depth estimate from the movie. The shot controls place the light above the mountain pass and keep focus on the foreground. Preview each change separately or combine all three in one local export.
+The right frame uses a depth estimate from the movie. The shot controls place the light above the mountain pass and keep focus on the foreground. Preview each change separately or combine all three in one local export. [Compare the same shot with floating dust, lens flare and adaptive exposure](examples/make-it-real/README.md#dust-lens-flare-and-adaptive-exposure).
 
 [Choose a workflow for photos, illustration, film, VFX, animation and games](skills/folkex-blender-studio/references/make-it-real.md) · [Run the examples locally](examples/make-it-real/README.md)
 
@@ -176,6 +176,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.5.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.6.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

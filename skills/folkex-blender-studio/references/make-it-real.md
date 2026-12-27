@@ -77,6 +77,19 @@ python scripts/atmosphere.py input/shot.mp4 output/focus --fog 0 --rays 0 --focu
 3. Read the depth at the subject. Set `--focus` from 0 near to 1 far. For a reversed external plate use `--near-white`. Focus stays fixed. `--aperture` sets the maximum disk radius at 1080p, from 0 to 24 pixels, scaled with image height and capped at 22 working pixels. Zero disables defocus. Separate near and far filters reduce bleeding. Check foliage, glass and subject boundaries. This is an artistic blur control rather than an f-number.
 4. Inspect `After.mp4`, `Compare.png` and `Report.json`. The optional `--breakdown` exports each active pass on the original picture as `Fog.mp4`, `Rays.mp4` and `Focus.mp4`. Compare the same frames while moving, especially at occlusions. Every movie must match the input clock. Audio is stream copied when present and compatible with MP4.
 
+### Dust, lens flare and automatic exposure
+
+Use the same original movie and registered depth plate as the previous pass. Reuse the previous fog, sun, horizon, focus and aperture settings from its report. Applying those again to an already graded movie would double the effects. Use `--fog 0 --rays 0 --aperture 0` when only camera effects are requested. The three new effects start disabled.
+
+```sh
+python scripts/atmosphere.py input/road.mp4 output/camera --depth input/Depth.mp4 --fog .18 --rays 1.55 --sun .105 -.055 --horizon .52 --focus .8 --aperture 8 --dust 1.95 --travel .14 --flare 1.85 --auto-exposure --camera-layers
+```
+
+- Start with low `--dust` (0 to 4). A persistent cloud moves through gaps in the light, with occlusion checked against the visible surface. `--travel` adds forward motion from 0 to 1 relative units per second. Use zero for a locked camera. Check the brightest particles at playback speed and again after compression. A moving subject or a camera turn may require a tracked 3D pass.
+- Set `--flare` (0 to 3) to taste. Source highlights contribute bloom. The chosen sun position sets the axis of the simulated lens reflections. An offscreen source uses visibility at the nearest frame edge. Keep glare off text and important detail. These are artistic optics for an SDR picture.
+- `--auto-exposure` meters the atmospheric composite before particle glints and flare. Log-average luminance favors the center. Adaptation darkens faster than it brightens and uses actual frame intervals. `--ev-bias` offsets the target by up to one stop in either direction. Total gain is limited to ±1.5 stops. Check `Exposure.csv` for time, luminance and target versus applied stops. Treat each cut separately.
+- `--camera-layers` saves each active camera effect on the same atmospheric base. Compare `Dust.mp4`, `Flare.mp4` and `Exposure.mp4` against that base. `After.mp4` combines everything. Use `--breakdown` to include the individual atmosphere passes too.
+
 ### Atmospheric depth in finished footage
 
 When distance separation is the problem and a registered depth plate is available, use the distance pass. Read the plate convention first. Black near and white far is the default. With a white-near matte add `--near-white`. Prefer a rendered distance pass for editable scenes. Use automatic video depth for original footage without a plate. For a missing required original, request the matching export. Review hair, glass, reflections, cuts and fast occlusions manually.

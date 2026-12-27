@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Exercise the local FFmpeg pipeline on synthetic inputs only."""
 from pathlib import Path
+import csv
 from fractions import Fraction
 import json
 import os
@@ -20,6 +21,29 @@ sys.path.pop(0)
 
 
 class Curves(unittest.TestCase):
+    def test_exposure_time_steps_and_limits(self):
+        self.assertEqual(atmosphere.meter_step(None, .19, 0), (0, 0))
+        self.assertEqual(atmosphere.meter_step(None, .001, 0), (1.5, 1.5))
+        self.assertEqual(atmosphere.meter_step(None, 1, 0), (-1.5, -1.5))
+        for luma in (.095, .38):
+            target, once = atmosphere.meter_step(0, luma, .8)
+            ev = 0
+            for dt in (.06, .14, .2, .4):
+                _, ev = atmosphere.meter_step(ev, luma, dt)
+            self.assertAlmostEqual(once, ev)
+            self.assertLess(abs(ev), abs(target))
+        self.assertGreater(abs(atmosphere.meter_step(0, .38, .1)[1]),
+                           abs(atmosphere.meter_step(0, .095, .1)[1]))
+
+    def test_camera_options(self):
+        base = (0, 0, (.2, .12), .46, .7, 0)
+        for option in ({"auto_exposure": True}, {"dust": .8}, {"flare": 1.2}):
+            atmosphere.validate(*base, **option)
+        for bad in ({"travel": 1.1, "dust": 1}, {"dust": -1}, {"flare": float("nan")},
+                    {"auto_exposure": True, "ev_bias": 2}, {"dust": 1, "ev_bias": .2}):
+            with self.assertRaises(ValueError):
+                atmosphere.validate(*base, **bad)
+
     def test_atmosphere_parameters_and_projection(self):
         self.assertEqual(atmosphere.distance(0), 0)
         self.assertEqual(atmosphere.distance(1), 1)
@@ -197,6 +221,33 @@ class Media(unittest.TestCase):
             self.assertGreater(sample(name, 190)[0], sample(name, 20)[0]+2)
         self.assertLess(sample("Focus", 20)[1], sample("Focus", 190)[1]*.5)
         self.assertTrue((out/"Compare.png").is_file())
+
+    @unittest.skipUnless(os.getenv("FOLKEX_VDA_TEST_HOME"), "Optional local VDA interpreter")
+    def test_camera_layers_and_surface_occlusion(self):
+        src, plate, out = self.work/"light.mp4", self.work/"depth.mp4", self.work/"camera"
+        patterns = [(src, "nullsrc=s=480x270:r=25,geq=lum='80+60*gte(N,6)':cb=128:cr=128"),
+                    (plate, "color=black:s=480x270:r=25,drawbox=x=240:y=0:w=240:h=270:color=white:t=fill")]
+        for path, pattern in patterns:
+            self.call("-f", "lavfi", "-i", pattern, "-vf", "select='lt(n,6)+gte(n,6)*not(mod(n,2))'",
+                      "-fps_mode", "vfr", "-frames:v", "12", "-c:v", "libx264", "-crf", "0", path)
+        report = atmosphere.apply(src, out, depth=plate, home=os.environ["FOLKEX_VDA_TEST_HOME"],
+                                  fog=0, rays=0, aperture=0, sun=(.87, .05), dust=2., travel=.1,
+                                  flare=1., auto_exposure=True, camera_layers=True)
+        self.assertEqual(set(report["outputs"]), {"Dust", "Exposure", "Flare", "After"})
+        with (out/"Exposure.csv").open(encoding="utf-8", newline="") as handle:
+            records = list(csv.DictReader(handle))
+        self.assertEqual(len(records), 12)
+        stamps = finish.timeline(self.binary, finish.local_input(src)[0])
+        for record, (pts, _) in zip(records, stamps):
+            self.assertAlmostEqual(float(record["seconds"]), float(pts))
+        self.assertGreater(float(records[6]["applied_ev"]), float(records[6]["target_ev"]))
+        self.assertLess(float(records[-1]["applied_ev"]), float(records[6]["applied_ev"]))
+        for effect in ("Dust", "Flare"):
+            gray = self.call("-i", out/(effect+".mp4"), "-frames:v", "1", "-pix_fmt", "gray",
+                             "-f", "rawvideo", "-")
+            left = max(max(gray[i*480:i*480+216]) for i in range(270))
+            right = max(max(gray[i*480+264:(i+1)*480]) for i in range(270))
+            self.assertGreater(right, left+10)
 
     def test_time_and_audio(self):
         src = self.work/"scene.mp4"

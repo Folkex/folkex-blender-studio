@@ -1,16 +1,22 @@
-# Folkex Studio · candidate 0.5.0
+# Folkex Studio · candidate 0.6.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.5.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.6.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
 | [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 36 |
 | [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 41 |
 | [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 41 |
+
+## Camera effects verification · 0.6.0
+
+The road exercise reused the previous input, depth, fog, light and focus settings. Seven local movies matched the original audio packet hash, all 681 presentation times and the displayed frame durations. Applied exposure ranged from −0.6274 to −0.3868 stops. The largest step was 0.0149 stops. These observations apply to this shot. The measured response is a postproduction simulation. Camera travel and light direction are artistic inputs.
+
+The local renderer tests use a variable-rate sequence with an abrupt brightness change and a split near/far mask. They check the adaptation record against the input clock, particle occlusion, lens direction and output layers. The repository example uses an original 96-frame flight. No road footage is distributed.
 
 ## Fog and focus verification · 0.5.0
 

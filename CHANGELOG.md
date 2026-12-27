@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 · Dust, lens flare and adaptive exposure · 27 December 2026
+
+- Project seeded particles through the light field with depth occlusion, forward motion, a short shutter and focus-dependent softness. Use source time for wind and camera motion.
+- Add directional veiling glare, lens reflections, highlight bloom and a center-weighted exposure meter. Keep the new effects opt-in. Record the measured and applied exposure at each frame.
+- Reuse the previous atmospheric settings for matched camera comparisons. Add a North Passage example and tests for metering, timing, occlusion and isolated outputs.
+
 ## 0.5.0 · Fog, sun shafts and depth of field · 27 December 2026
 
 - March through a moving density field up to a registered or inferred depth surface. Estimate directional light visibility and gather lens blur separately on either side of the focus plane.

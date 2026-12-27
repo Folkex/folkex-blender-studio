@@ -101,6 +101,18 @@ python skills/folkex-blender-studio/scripts/atmosphere.py input/road.mp4 build/d
 
 Compare the individual movies against the original before approving the combined picture. Scrub past fast-moving roadside vegetation. Look for light leaking across a foreground silhouette or far blur creeping onto the subject. The source footage remains local.
 
+## Dust, lens flare and adaptive exposure
+
+![North Passage with the previous atmosphere on the left and the additional camera effects on the right](../../docs/preview/camera-light.png)
+
+Use the High capture and the depth movie from the previous example. Keep the light and focus unchanged. The second render uses the original input and applies the full stack once.
+
+```sh
+python skills/folkex-blender-studio/scripts/atmosphere.py build/flight-high.mp4 build/camera --depth build/light/Depth.mp4 --fog .12 --rays .95 --focus .09 --aperture 6 --sun .302 -.035 --horizon .39 --dust 1.55 --travel .1 --flare 1.45 --auto-exposure --ev-bias .12
+```
+
+Inspect `build/camera/After.mp4` next to `build/light/After.mp4`. Watch the jet silhouette and the bright sky. Open `Exposure.csv` to see adaptation over time. For isolated camera layers and a road-shot example see the [camera controls](../../skills/folkex-blender-studio/references/make-it-real.md#dust-lens-flare-and-automatic-exposure).
+
 ## Product film
 
 ![Same camera with simple color swatches and with material response under a three-light setup](../../docs/preview/real-product.png)

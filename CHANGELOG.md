@@ -3,5 +3,5 @@
 ## 0.1.2 · Directory review candidate · 27 December 2026
 
 - Kept all seven Python programs. Archive and media reader processes now receive only their locale and, on Windows, the system root.
-- Preserved the Pip artwork and color profile while removing Blender render metadata from the PNG.
-- Exported [the plugin](plugins/folkex-studio/README.md) from source revision `12b4da7eef40f11ce0106c4065c575722d80064b`. The Claude ZIP has SHA-256 `95d11c06e49771f385c260585fc09a982789f403020280b4b3d80b1c65b0d6c3`.
+- Rendered the original Pip pose in Blender at 256 × 256 for this listing and removed render metadata.
+- Exported [the plugin](plugins/folkex-studio/README.md) from source revision `78b69f92e010b70956438050c13f6ae38824cd77`. The Claude ZIP has SHA-256 `cdfb8ce375ab4b7949687bc04bc2c9a1634fff9cf8c25309899572e9cf4fde58`.

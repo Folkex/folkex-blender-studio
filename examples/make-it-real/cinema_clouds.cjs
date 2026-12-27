@@ -4,8 +4,9 @@
 const {chromium}=require("playwright"),{pathToFileURL}=require("node:url");
 const fs=require("node:fs"),path=require("node:path");
 const {setTimeout:sleep}=require("node:timers/promises");
-const coupled=process.argv.includes("--estuary");
-const base=coupled?"build/Estuary":"build/Cinema",output=base+"/Clouds";
+const breakers=process.argv.includes("--breakers");
+const coupled=breakers||process.argv.includes("--estuary");
+const base=breakers?"build/Breakers":coupled?"build/Estuary":"build/Cinema",output=base+"/Clouds";
 const fields=coupled?base+"/Coupled":"build/low-fields";
 const poses=JSON.parse(fs.readFileSync("build/low-path.json","utf8"));
 const frame=(i,n)=>String(i).padStart(n,'0');

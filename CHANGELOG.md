@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.0 · Breakers, branches and light · 27 December 2026
+
+- Bake spilling crests and transport foam around the registered coastline and transformed rocks. Preserve the original deep-water swell, local air reaction and airframe timing.
+- Apply the valley wind to conifers about their roots. Flex the branch tips of all ten models without editing the linked library.
+- Shade spray and droplets with incident light. Trace volume scattering, extinction and shadows in Cycles. Keep external fog, gas optics and the existing lens treatment.
+- Check foam retention, saturation, transport, geometry registration, rock projection and cache layout using synthetic data.
+
 ## 0.16.0 · Air and water at the inlet · 27 December 2026
 
 - Couple a local air layer, moving water surface and spray particles through impulse exchange. Include an open-loop control and track parcel mass across impacts, active slots and lifetime exits.

@@ -1,16 +1,28 @@
-# Folkex Studio · candidate 0.16.0
+# Folkex Studio · candidate 0.17.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.16.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.17.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 55 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 60 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 60 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 56 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 61 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 61 |
+
+## Breakers, branches and light · 0.17.0
+
+The 0.16.0 source and the new Blender file both reopened offline with automatic execution disabled. Checks at frames 1, 26, 132, 241 and 480 matched the stored foam fractions at each vertex. All 38,864 root translations stayed fixed. All ten conifer sources showed moving branches with pinned collars. The new surf cache uses 18,228 active points and a deep-water sentinel. Original terrain and bank masks, sky probes, interface packets and parcel trajectories are unchanged.
+
+A second bake reproduced every cached sample and both vertex arrays. The matched films retained 480 timestamps and the same camera and aircraft transforms. All 479 tracked intervals passed without a held frame. The film viewer passed playback, seeking, four detail jumps, divider and narrow viewport checks. The original gas optics report matched byte for byte.
+
+A separate Cycles pair at frame 1 switches the direct sun contribution to volume scattering while retaining surface illumination. Mean absolute differences in the 8-bit output were 12.18 levels in one wake crop and 0.024 in the mountain reference. The two values are image comparisons in this view. They do not measure physical energy.
+
+All 65 Python and 19 JavaScript tests passed locally, including the optional video integration tests. Claude Code strict local validation passed. Both personal skill installations matched the same 56-file payload. The portal approval status remains separate.
+
+See [the reproduction procedure](../examples/make-it-real/README.md#breakers-branches-and-light) and [limits of the optical and mechanical models](../skills/folkex-blender-studio/references/make-it-real.md#breakers-branches-and-light).
 
 ## Air and water at the inlet · 0.16.0
 

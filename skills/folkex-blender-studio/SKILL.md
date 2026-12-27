@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For [breaking waves, wind in branches or light through spray](references/make-it-real.md#breakers-branches-and-light), verify the original rig and retain the shot timing. Test persistent foam, fixed roots and non-emitting spray in close-ups. Use [surf.py](scripts/surf.py) on the registered inlet grid.
+
 For [air and water feedback](references/make-it-real.md#air-and-water-at-the-inlet), run the local two-way model with a matched control. Separate the effect of returned impulses from changes to vegetation and shoreline. State where the upstream flow remains prescribed.
 
 For an editable [Cycles flight with Geo-Scatter](references/make-it-real.md#cycles-and-geo-scatter), check the licensed source rig before building. Reopen the separate scene and verify the live scatter systems, camera, spray cache and linked assets. Report which effects run outside Blender.

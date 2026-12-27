@@ -28,6 +28,36 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Breakers, branches and light
+
+> Keep the same flight and its effects. Make the water break beside the rocks, let foam linger and move the branches in gusts. Show how the spray catches light.
+
+Use the [reciprocal wake build](#air-and-water-at-the-inlet) with its existing camera path, licensed assets and the registered OpenFOAM grid and sampled weather. Preserve the original film and scene. This is a rig-specific recipe. Only the code is distributed. Stop on missing resources or an incomplete frame sequence. For another location, register its original terrain, coast, transforms, time base and wind axes first.
+
+Run from the repository root. Keep the checked Blender 5.2.6 profile, Geo-Scatter 5.6.4, FFmpeg, Playwright and the dedicated GPU Python environment used above. Use a fresh destination.
+
+```powershell
+$dest = "build/Breakers"
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+if (Test-Path $dest) { throw "Choose a clean project copy" }
+New-Item -Type Directory $dest
+foreach ($name in "SkyMaps","Spray.mdd","Coupled") {
+    Copy-Item "build/Estuary/$name" "$dest/$name" -Recurse
+}
+& $blender -b --disable-autoexec --offline-mode build/Estuary/Tide.blend --python-exit-code 2 -P "$e/breakers.py"
+if ($LASTEXITCODE) { throw "Inspect the dependency and bake reports" }
+& $blender -b --disable-autoexec --offline-mode "$dest/Breakers.blend" --python-exit-code 2 -P "$e/cinema_render.py" -- Frames 5 100 1 480
+if ($LASTEXITCODE) { throw "Check the registered flight" }
+node "$e/cinema_clouds.cjs" --breakers
+if ($LASTEXITCODE) { throw "Review the plate and camera logs" }
+python "$s/cfd_view.py" build/jet-low "$dest/Clouds" "$dest/Optics"
+```
+
+Finish with the original encoding and lens commands under [Cycles and Geo-Scatter](#cycles-and-geo-scatter), retaining the new destination. Use the old 0.16.0 film as the left half. Match all 480 times at 24 fps. For the native still, use the same render command with `-- Poster 40 200 132 132`. Keep the matching low shore camera at frame 26 for the foam comparison. Inspect a fixed treetop view without a moving camera. Use [the production checks](../../skills/folkex-blender-studio/references/make-it-real.md#breakers-branches-and-light) to separate the local wave model, shared branch flex, instanced wind response and traced spray lighting.
+
+Keep `Breakers.blend`, `Surf.mdd`, `Spray.mdd`, `SkyMaps`, `Coupled/Interface` and the source libraries together. The shot is linked locally. `Surf.json` reports the extra heave, coverage above 40 percent and stored fraction in each frame. `Beach.npz` preserves the water vertex map and the horizontal shore normals. None of these files is needed to run the numerical unit tests.
+
 ### Air and water at the inlet
 
 > Match the previous Cycles flight. Add more tree forms, seat the rocks on the bank and show how the air and water change each other.

@@ -24,6 +24,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     examples/make-it-real/cinema_build.py
     examples/make-it-real/cinema_render.py
     examples/make-it-real/estuary.py
+    examples/make-it-real/breakers.py
     tests/check_dependencies.py
     tests/check_scene.py
     tests/check_studio.py
@@ -41,6 +42,7 @@ SPDX-License-Identifier: MIT
   scripts/water_response.py, scripts/valley.mjs, scripts/valley_light.py,
   scripts/radiance.mjs, scripts/path_light.cu, scripts/path_light.py,
   scripts/ray_water.mjs, scripts/spray.mjs, scripts/spray_driver.py, scripts/coupled_spray.py,
+  scripts/surf.py,
   examples/make-it-real/skim_fields.py, examples/make-it-real/cinema_spray.py,
   examples/make-it-real/flow_fields.py,
   examples/make-it-real/valley_fields.py, examples/make-it-real/wind_view.py,

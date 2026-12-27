@@ -13,6 +13,8 @@ The supplied Python scripts run on the machine or environment where you invoke t
 | Sample a recording | Selected video and requested times | Still images or short audio excerpts that can include faces, voices and on-screen information |
 | Generate a study | Bundled code, chosen settings and output folder | Editable scenes, renders and any frames you request |
 
+The supplied archive and media scripts pass only the locale setting and, on Windows, the system directory to their reader subprocesses. The host process and other tools can have their own settings.
+
 There is no automatic expiry for these local files. You choose where to store them and when to remove them. Review backups, sync folders, Blender temporary files and shell history separately. Keep reports and excerpts outside shared repositories.
 
 ## What other services may receive

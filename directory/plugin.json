@@ -1,6 +1,6 @@
 {
   "name": "folkex-studio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "displayName": "Folkex Studio for Blender",
   "description": "Plan a creature performance, inspect a scene for missing assets, or build editable character and environment studies in Blender.",
   "author": {

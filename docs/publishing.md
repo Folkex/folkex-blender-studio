@@ -1,6 +1,6 @@
 # Release review · 27 December 2026
 
-**Private candidate 0.1.1.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Public visibility requires a separate owner decision.
+**Public source preview 0.1.2.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Folkex authorized public GitHub access separately from listing or submitting to either directory.
 
 [Installation](install.md) · [Test results and listing draft](review.md) · [Release checklist](roadmap.md) · [Privacy](../PRIVACY.md) · [Security](../SECURITY.md)
 
@@ -30,6 +30,6 @@ Use Folkex Studio as the brand and “for Blender” to describe compatibility. 
 
 The [privacy notice](../PRIVACY.md) describes the local scripts, host assistants, user-controlled outputs and support reports. Reassess it before collecting user information or adding a service. Obligations depend on data use and jurisdiction. See the [EU guidance on personal data](https://europa.eu/youreurope/business/governance-and-sustainability/digital-and-data-compliance/data-protection-gdpr/index_en.htm). This is a technical release review, not legal advice.
 
-Before changing visibility, review all branches, history, contributor information, issue attachments, workflow logs and releases. The targeted checks on the original private branch found no exposed credentials or personal paths in the patterns examined. The check cannot exclude all sensitive content. Keep lessons, recordings, proprietary exercises, client files, receipts and raw test conversations private.
+Before the repository became public, the review covered four remote branches, 959 commits, 2,085 distinct file objects, six ZIPs and one workflow run. The test RAR contains synthetic inputs. A text pattern inside the animated preview was entirely within compressed pixels. There were no issues, releases or workflow artifacts. Pattern checks have limits. Review new contributions and logs before sharing. Keep lessons, recordings, proprietary exercises, client files, receipts and raw test conversations private.
 
 GitHub's [visibility instructions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility) describe the effects on logs and forks. Copies can survive later visibility changes. Review [GitHub's content terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content) before opening the repository. Directory listings have [additional requirements](review.md#directory-submissions).

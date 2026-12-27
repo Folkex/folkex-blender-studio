@@ -45,6 +45,38 @@ class StudyTests(unittest.TestCase):
         report = json.loads((self.dest / "catalog.json").read_text(encoding="utf8"))
         self.assertEqual(report, dict(videos=[], projects=[], archives=[]))
 
+    def test_reader_environment(self):
+        with patch.dict(os.environ, {"FOLKEX_MARKER": "synthetic", "FFREPORT": "file=test.log",
+                                     "LC_ALL": "other", "HTTPS_PROXY": "example.invalid"}):
+            expected = {"LC_ALL": "C"}
+            if os.name == "nt":
+                expected["SystemRoot"] = os.environ["SystemRoot"]
+            self.assertEqual(catalog.reader_environment(), expected)
+            self.assertEqual(os.environ["LC_ALL"], "other")
+            self.assertEqual(os.environ["FOLKEX_MARKER"], "synthetic")
+
+    def test_reader_calls_use_the_minimal_environment(self):
+        import sample
+        from io import BytesIO
+        with patch.dict(os.environ, {"FOLKEX_MARKER": "synthetic"}), \
+                patch.object(catalog.shutil, "which", return_value="reader"), \
+                patch.object(subprocess, "check_output", side_effect=[b"bsdtar", b""]) as listing, \
+                patch.object(subprocess, "Popen") as stream, patch.object(subprocess, "run") as run:
+            proc = stream.return_value.__enter__.return_value
+            proc.stdout = BytesIO()
+            proc.wait.return_value = 0
+            self.assertEqual(catalog.audit(self.library / "empty.zip", self.library), [])
+            run.return_value.stderr = b""
+            video = self.library / "sample.mp4"
+            catalog.metadata(video, self.library, "reader")
+            def output(args, **kwargs):
+                Path(args[-1]).write_bytes(b"sample")
+            run.side_effect = output
+            sample.excerpt(video, self.dest, [1], 100, 0)
+            self.assertEqual([listing.call_count, stream.call_count, run.call_count], [2, 1, 2])
+            for call in listing.call_args_list + stream.call_args_list + run.call_args_list:
+                self.assertEqual(call.kwargs["env"], catalog.reader_environment())
+
     def test_separate_output(self):
         self.scan(1, self.library / "nested")
         self.assertFalse((self.library / "nested").exists())

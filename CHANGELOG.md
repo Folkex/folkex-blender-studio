@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased · Private preview
+## 0.1.2 · Public source preview · 27 December 2026
+
+- Opened the GitHub repository with publisher approval after checking its history and workflow logs. Verified public access to the personal installer. Directory publication remains pending.
+- Limited the process environment for archive and media readers. Added regression coverage for all five calls.
+- Removed Blender render metadata from the listing icon and repacked it losslessly. Preserved every pixel and its color profile in both packages.
+- Documented the Verified organization requirement for a Claude directory plugin containing the Python tools.
+
+## Earlier private previews
 
 - Prepared 0.1.1 directory metadata for Claude and OpenAI. Preserved the 0.1.0 skill payload, declared the Claude display name, Pip icon and support channel, and clarified the OpenAI listing.
 - Added anonymous page checks and a shared mapping for the two directories' URL fields. Tested missing pages and incomplete link sets. Documented five rehearsal prompts and the separate publisher steps.

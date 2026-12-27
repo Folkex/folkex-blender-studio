@@ -1,6 +1,6 @@
-# Folkex Studio · candidate 0.1.1
+# Folkex Studio · candidate 0.1.2
 
-See the [directory handoff](directory.md) for the current source, reviewer exercises, data handling notes and URL checks. The 0.1.1 update changes only the directory manifests inside the two plugin archives. All 30 installed skill files matched the OpenAI package. The new local suite passed 20 tests, including five additional directory checks. The Claude CLI accepted the unpacked bundle in strict mode, and the OpenAI manifest passed the Agent Plugins 1.0 schema.
+See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. This version also strips Blender render metadata from the shared PNG. All 589,824 pixels and the color profile match the source artwork.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
@@ -14,7 +14,7 @@ See the [directory handoff](directory.md) for the current source, reviewer exerc
 
 ## Acceptance results
 
-Recorded on 27 December 2026 using the 0.1.0 packages. No personal projects, course files or licensed plant assets were part of these tests. The 0.1.1 listing changes were checked separately on Windows.
+Recorded on 27 December 2026 using the 0.1.0 packages. No personal projects, course files or licensed plant assets were part of these tests. The 0.1.1 listing changes and 0.1.2 local reader changes were checked separately on Windows. Hosted rehearsal results refer to the earlier private installations.
 
 | Environment | Evidence | Limit |
 | --- | --- | --- |
@@ -60,14 +60,14 @@ The [OpenAI listing](../directory/openai.json) supplies three starters and five 
 
 ## Directory submissions
 
-- **Claude.** The [submission guide](https://claude.com/docs/plugins/submit) calls for a GitHub source. Use repository `Folkex/folkex-blender-studio`, branch `review/folkex-studio-0.1.1`, plugin path `plugins/folkex-studio`. Verify the snapshot against the approved ZIP before use. The plugin command is `/folkex-studio:folkex-blender-studio`. The personal install uses `/folkex-blender-studio`. Never submit the repository root as this plugin. Review the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy). The portal checks permissions, naming, policy and safety beyond the local validator.
+- **Claude.** The [submission guide](https://claude.com/docs/plugins/submit) calls for a GitHub source. Use repository `Folkex/folkex-blender-studio`, branch `review/folkex-studio-0.1.2`, plugin path `plugins/folkex-studio`. Verify the snapshot against the approved ZIP before use. The plugin command is `/folkex-studio:folkex-blender-studio`. The personal install uses `/folkex-blender-studio`. Never submit the repository root as this plugin. Review the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy). The portal checks permissions, naming, policy and safety beyond the local validator.
 - **OpenAI.** Use the dedicated OpenAI draft above. The [upload reference](https://developers.openai.com/plugins/deploy/submission-errors) allows a skills-only ZIP without listing URLs. The [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines) still require a published privacy notice and monitored support. Confirm the verified Folkex identity and submission permissions in the [submission portal](https://developers.openai.com/plugins/deploy/submission). Verify the imported name, country coverage, commerce setting, icon, prompts and scan results before signing attestations.
 
 ### Remaining approvals
 
-1. Obtain owner approval before opening the repository or publishing pages. The [product page](../README.md), [privacy notice](../PRIVACY.md) and [terms](../TERMS.md) can be hosted on the public repository or separately by Folkex. The current website terms cover the site. They do not describe the plugin. Support has been confirmed by the owner and its [page](https://folkex.com/contact) was reachable. No test enquiry was sent.
-2. Verify the three new URLs while signed out. Add `websiteURL`, `privacyPolicyURL` and `termsOfServiceURL` to the interface in [openai.json](../directory/openai.json). Rebuild and retest. Check visibility of source, history and workflow logs before opening GitHub.
-3. For Claude, confirm the submitting GitHub identity can push. Obtain approval before linking accounts or granting access to private source. A private repository may be submitted for review and must be public before the listing goes live. For both platforms, the publisher must review policy attestations and authorize submission. Publication is a separate decision.
+1. GitHub source and the personal installer are publicly accessible. Verify the [product page](../README.md), [privacy notice](../PRIVACY.md), [terms](../TERMS.md) and [support page](https://folkex.com/contact) before submitting. No test enquiry was sent.
+2. Verify the three new URLs while signed out. Add `websiteURL`, `privacyPolicyURL` and `termsOfServiceURL` to the interface in [openai.json](../directory/openai.json). Rebuild and retest. Confirm that the new snapshot matches the rebuilt ZIP and validate that commit.
+3. For Claude, use a Verified organization with a connected GitHub identity that can push. Resolve all blocking or refusal findings for the exact revision. Both platforms require the publisher to review attestations and authorize submission. Publication is a separate decision.
 
 ## Rebuild for review
 

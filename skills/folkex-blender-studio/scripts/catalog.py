@@ -6,6 +6,14 @@ import argparse, collections, hashlib, json, os, re, shutil, subprocess
 from pathlib import Path, PurePosixPath
 from concurrent.futures import ThreadPoolExecutor
 
+def reader_environment():
+    """Keep unrelated account, proxy and logging settings out of local readers."""
+    env = {"LC_ALL": "C"}
+    if os.name == "nt":
+        # Windows needs the system directory for side-by-side assemblies.
+        env["SystemRoot"] = os.environ["SystemRoot"]
+    return env
+
 def ffmpeg():
     if binary := shutil.which("ffmpeg"):
         return binary
@@ -14,7 +22,8 @@ def ffmpeg():
 
 def metadata(video, root, binary):
     proc = subprocess.run([binary, "-nostdin", "-hide_banner", "-protocol_whitelist", "file",
-                           "-i", str(video)], capture_output=True, timeout=40)
+                           "-i", str(video)], capture_output=True, timeout=40,
+                          env=reader_environment())
     info = proc.stderr.decode(errors="replace")
     m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", info)
     size = re.search(r"Video: .+? (\d{2,5}x\d{2,5})[,\s]", info)
@@ -29,9 +38,10 @@ def file_hash(path):
 def audit(archive, root):
     # bsdtar reads each solid archive once, sending regular files only to stdout.
     tar = shutil.which("bsdtar") or shutil.which("tar")
-    if not tar or "bsdtar" not in subprocess.check_output([tar,"--version"]).decode(errors="replace").lower():
+    env = reader_environment()
+    if not tar or b"bsdtar" not in subprocess.check_output(
+            [tar, "--version"], env=env, stdin=subprocess.DEVNULL, timeout=15).lower():
         raise RuntimeError("Install bsdtar with archive format support")
-    env = dict(os.environ, LC_ALL="C")
     rows = subprocess.check_output([tar, "-tvf", str(archive)], env=env, stdin=subprocess.DEVNULL)
     entries = []
     for line in rows.decode("utf-8").splitlines():

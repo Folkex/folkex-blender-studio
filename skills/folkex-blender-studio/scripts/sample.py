@@ -6,7 +6,7 @@ import argparse
 import math
 import subprocess
 from pathlib import Path
-from catalog import ffmpeg
+from catalog import ffmpeg, reader_environment
 
 def excerpt(video, dest, times, width, seconds):
     binary = ffmpeg()
@@ -21,7 +21,8 @@ def excerpt(video, dest, times, width, seconds):
             cmds.extend(["-map","0:a:0","-vn","-t",str(seconds),"-ac","1","-ar","16000"])
         else:
             cmds.extend(["-map","0:v:0","-frames:v","1","-vf",f"scale={width}:-2","-q:v","2"])
-        subprocess.run([*cmds, "-n", str(path)],check=True,timeout=40)
+        subprocess.run([*cmds, "-n", str(path)], check=True, timeout=40,
+                       env=reader_environment())
         if not path.is_file() or not path.stat().st_size:
             raise ValueError("No media at requested time")
         print(path)

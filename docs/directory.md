@@ -1,8 +1,8 @@
 # Directory handoff · Folkex Studio for Blender
 
-Candidate 0.1.1 · 27 December 2026 · [Evidence](review.md) · [Licensing](publishing.md)
+Candidate 0.1.2 · 27 December 2026 · [Evidence](review.md) · [Licensing](publishing.md)
 
-**Staged for private validation.** The two manifests changed from 0.1.0. The instructions, references, source scripts, license files, README and icon remain byte-identical. The [personal installer](install.md) also remains unchanged. A successful local check does not establish portal acceptance.
+**Public source, directory submissions pending.** Version 0.1.2 includes all seven Python programs and the full guides. The archive and media readers receive a minimal process environment. The Pip PNG retains the same pixels and color profile with Blender render metadata removed. See the [installation options](install.md) for direct use.
 
 ## What to put where
 
@@ -11,14 +11,14 @@ Candidate 0.1.1 · 27 December 2026 · [Evidence](review.md) · [Licensing](publ
 | Portal | [Developer submissions](https://claude.ai/directory/manage) | [Plugins](https://platform.openai.com/plugins) |
 | Source | GitHub repository `Folkex/folkex-blender-studio` | [Dedicated OpenAI ZIP](../downloads/folkex-studio-openai.zip?raw=1) |
 | Directory | `plugins/folkex-studio` | Single folder `folkex-studio` in the ZIP |
-| Tracked branch | `review/folkex-studio-0.1.1` | New ZIP required for listing updates |
+| Tracked branch | `review/folkex-studio-0.1.2` | New ZIP required for listing updates |
 | Identity | Folkex Studio for Blender by Folkex | Select verified Folkex before upload |
 | Components | Plugin bundle, one skill | Skills-only, one skill, Creativity |
 | Audience and price | General creative use, free | All available countries, no purchases |
 | Credentials | No Folkex account or connected service | No remote MCP, OAuth, demo account or MCP cases |
 | Support | [Folkex contact](https://folkex.com/contact) | [Folkex contact](https://folkex.com/contact) |
 
-The Claude branch contains slashes. Enter repository, path and branch in their separate fields. Check the current commit before validating. Private source validation requires the publisher's consent and the appropriate Claude GitHub App access. Use scheduled checks and leave automatic publication off for owner-controlled releases. Do not install a webhook for this workflow. Public visibility is required before the Claude listing can go live.
+Enter repository, path and branch separately. The branch name contains slashes. Verify the commit before validating. The directory requires **Verified** organization status for the Python scripts in this edition. The [developer portal](https://claude.ai/directory/manage/help) handles domain proof and organization review. Publishing the repository alone does not confer that status. Use scheduled checks and keep automatic publication off for owner-controlled releases. A release never needs private DNS values in the repository. [Organization requirements](https://claude.com/docs/directory/publish)
 
 For OpenAI, confirm the organization and project, the exact verified publisher in the portal, and submission rights. A personal cloud installation is separate from the submission. Upload the source-built ZIP only. Check the package name, identity, version, icon, starter prompts, review prompts, release notes, support and policy URLs, country coverage, commerce setting and skill scan results. Resolve blockers on that exact draft. The authorized publisher reviews and completes attestations. Wait for separate instructions before submitting for review or publishing on either platform.
 

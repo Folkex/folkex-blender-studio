@@ -68,7 +68,7 @@ When 21 pines crowded the ridge, we went back to 17 and placed each one by hand.
 
 ## Install
 
-**[Get the skill ZIP](downloads/folkex-blender-studio.zip?raw=1)** or [inspect the source](skills/folkex-blender-studio/SKILL.md). The same ZIP works for all three options. Use the folder inside it for local installs.
+**[Get the skill ZIP](downloads/folkex-blender-studio.zip?raw=1)** or [inspect the source](skills/folkex-blender-studio/SKILL.md). Use the skill ZIP for the three options below. Extract the folder inside it for local installs. Public directory listings for Claude and ChatGPT are pending.
 
 | Host | Setup and first use |
 | --- | --- |
@@ -117,6 +117,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Private preview · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.1.2 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

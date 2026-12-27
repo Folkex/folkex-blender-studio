@@ -10,4 +10,4 @@ Create a focused branch, explain the visual problem and describe how another per
 6. Rebuild both reviewed archives with `python tools/skill.py pack` and run `python tools/skill.py check` before testing. Review new files explicitly in the manifest. Follow the [review procedure](docs/review.md#rebuild-for-review) before cutting a directory snapshot. Keep unrelated archives out of Git.
 7. Read the [license map](LICENSE) and add the appropriate SPDX identifier to Python sources. Keep Blender-dependent code under GPL-3.0-or-later. Preserve the MIT notices for independent tools.
 
-Contribute only material you have the right to license. Read the [release review](docs/publishing.md) before changing license terms. Keep the repository private until Folkex approves a public release. Follow [security reporting](SECURITY.md) for sensitive findings.
+Contribute only material you have the right to license. Read the [release review](docs/publishing.md) before changing license terms. Keep private material out of issues, commits, fixtures and workflow logs. Follow [security reporting](SECURITY.md) for sensitive findings.

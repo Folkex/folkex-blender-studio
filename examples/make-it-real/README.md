@@ -61,6 +61,28 @@ python skills/folkex-blender-studio/scripts/finish.py build/shot-base.mp4 build/
 
 Inspect `build/air/After.mp4` and `Report.json`. The local reference run matched all 96 frame times before and after compositing. A depth plate exported with white near requires `--near-white`. Use the [shot checklist](../../skills/folkex-blender-studio/references/make-it-real.md#atmospheric-depth-in-finished-footage) when working with another source.
 
+## Automatic video depth
+
+![The North Passage movie and the depth inferred from its RGB pixels](../../docs/preview/estimated-depth.png)
+
+The model sees the encoded flight only. Compare the jet, shoreline and far ridges in frame 44. The bright sky and distant terrain nearly merge. Preserve a real render pass when the source scene is available.
+
+After [local setup](../../skills/folkex-blender-studio/references/make-it-real.md#local-video-depth-setup), run from the repository root with the movie from the capture exercise or a video you own. Use fresh folders.
+
+```sh
+ffmpeg -n -framerate 24 -i build/capture/high-%03d.png -c:v libx264 -crf 13 -pix_fmt yuv420p build/flight-high.mp4
+python skills/folkex-blender-studio/scripts/depth.py build/flight-high.mp4 build/inferred --size 322
+python skills/folkex-blender-studio/scripts/finish.py build/flight-high.mp4 build/mist --depth build/inferred/Depth.mp4 --density 0.30 --air A9C8E2 --no-tone --no-detail
+```
+
+For a road shot, ask the assistant to extract a synchronized plate and give the distant hills a little haze. The one-step command below keeps the plate for reuse.
+
+```sh
+python skills/folkex-blender-studio/scripts/finish.py input/road.mp4 build/road --auto-depth --size 350 --density 0.30 --air A9C8E2
+```
+
+Inspect the grayscale movie next to the original and the finished picture. Check dark foreground objects, pale hills and any sudden change at a cut. [Local test results](../../docs/review.md#automatic-video-depth-verification--040) cover road footage and a fast-moving coaster. The recordings are outside the repository.
+
 ## Product film
 
 ![Same camera with simple color swatches and with material response under a three-light setup](../../docs/preview/real-product.png)

@@ -51,6 +51,14 @@ High quality enables shadows, atmospheric depth and two authored layers for wate
 
 Here the input is an encoded, deliberately flattened clip. One curve and detail setting hold across the entire shot. No 3D source is used in this step.
 
+<a href="docs/preview/estimated-depth.png"><img src="docs/preview/estimated-depth.png" width="100%" alt="Left, a jet over a mountain inlet. Right, the jet is dark against pale distant ridges in the inferred depth frame."></a>
+
+**Automatic video depth · Video Depth Anything Small** &nbsp; [Run this example](examples/make-it-real/README.md#automatic-video-depth) · [Set up local inference](skills/folkex-blender-studio/references/make-it-real.md#local-video-depth-setup)
+
+> Extract a depth map from this video and keep every frame in sync. Show me how subtle haze would look in the distance.
+
+The left frame comes from the North Passage movie. The model saw only the encoded video. On the right, dark pixels mark the nearby jet and light pixels mark the distant mountains. The estimate preserves relative order where the model can distinguish surfaces. Use a rendered distance pass when available. The optional model runs locally and is installed separately.
+
 [Choose a workflow for photos, illustration, film, VFX, animation and games](skills/folkex-blender-studio/references/make-it-real.md) · [Run the examples locally](examples/make-it-real/README.md)
 
 The skill uses the tools available in your host. Advanced reconstruction and tracked effects need suitable source files and an editor. All comparison scenes above are original Folkex work.
@@ -160,6 +168,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.3.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.4.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

@@ -1,6 +1,6 @@
 # Release review · 27 December 2026
 
-**Public source preview 0.3.0.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Folkex authorized public GitHub access separately from listing or submitting to either directory.
+**Public source preview 0.4.0.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Folkex authorized public GitHub access separately from listing or submitting to either directory.
 
 [Installation](install.md) · [Test results and listing draft](review.md) · [Release checklist](roadmap.md) · [Privacy](../PRIVACY.md) · [Security](../SECURITY.md)
 
@@ -25,6 +25,8 @@ The [license map](../LICENSE) assigns each component one license. Every Python f
 SHA-256 comparison matched both working libraries to their archived originals. Each of the 36 source names in the composition matched exactly one library. The current and earlier seasonal PNGs in Git history are finished renders. The store allows personal, educational and commercial use by the purchaser while restricting redistribution of the products and use in brand marks. This supports the gallery use above under the licenses confirmed by the owner. Neither possession of an archive nor the current product page alone proves a prior purchase. No invoice or individual written clearance from the vendors was reviewed. Retain proof of entitlement privately and recheck any different use or purchase-specific restriction.
 
 Use Folkex Studio as the brand and “for Blender” to describe compatibility. Keep third-party names descriptive and avoid their logos or an implication of endorsement. See the [Blender trademark guidance](https://www.blender.org/news/reinforcing-the-blender-trademark-guidelines/) and [Geo-Scatter terms](https://www.geoscatter.com/legal.html).
+
+The optional [Video Depth Anything implementation](https://github.com/DepthAnything/Video-Depth-Anything#license) and [Small checkpoint](https://huggingface.co/depth-anything/Video-Depth-Anything-Small) are separately obtained under Apache-2.0. Only the Folkex integration and an original North Passage comparison are in this repository. Revisit the upstream licenses and dependency notices before bundling a runtime or changing the checkpoint.
 
 ## Privacy and visibility
 

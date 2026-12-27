@@ -34,9 +34,38 @@ The helper measures the 1st, 50th and 99th luma percentiles from one still or at
 
 Route alpha, HDR, log, high bit depth, ICC-managed work, odd-sized video, multiple views, chapters, subtitles and multi-shot edits through a color-managed editor. Sampling cannot certify an entire file or identify every transfer function. Never strip creative layers to make the command run. Check the full export for sensitive audio, data and metadata before sharing.
 
+### Automatic video depth
+
+When asked for depth from a video, use the registered local installation. Begin with a trusted source and a fresh output directory. Run one of these commands from the skill folder.
+
+```sh
+python scripts/depth.py input/shot.mov output/plate
+python scripts/finish.py input/shot.mov output/air --auto-depth --density 0.30 --air A9C8E2
+```
+
+The first command produces a silent grayscale `Depth.mp4` and `Estimate.json`. The second also delivers `After.mp4`, a matched first frame in `Compare.png` and a finishing report. Add `--no-tone --no-detail` to isolate atmospheric perspective. Use `--depth output/plate/Depth.mp4` for later adjustments without re-running inference. Preserve original audio when supported and verify it after encoding.
+
+- Dark means near. Light means far. The map is an 8-bit relative estimate for compositing. It cannot measure metres or recover hidden surfaces. Use the same convention throughout the composite.
+- Check an early, middle and late frame. Inspect fine edges, wheels, hair, glass, motion blur and occlusion at playback speed. Review each reported cut and any flash. Prefer separate shots. The detector can miss cuts or mistake a flash for one.
+- The worker aligns overlapping batches against ten shared pictures and uses one percentile range per detected shot. The output has the displayed source dimensions. Inference uses a smaller image. Try `--size 322` for more detail or `--size 196` for less GPU memory. Valid sizes are multiples of 14 from 140 through 518. Default 266.
+- Choose one progressive, opaque, fixed-size video with a supported zero-based clock, up to 36,000 frames. Use square pixels. Split long or edited media first. The reader accepts local MP4, MOV, M4V, MKV, WebM, AVI, TS, MTS, M2TS, MPEG, MPG, FLV and WMV containers when the installed decoder supports the stream. It compares all output times and durations, including variable frame rates. A matching clock alone cannot verify registration.
+- Depth-only inference accepts certain high-bit-depth sources. Tagged BT.2020 PQ and HLG need FFmpeg with zscale and tonemap to prepare a temporary inference view. Keep the original color-managed master. For delivery use the native editor for HDR, log, alpha, interlacing, embedded captions or complex audio. Automatic finishing requires even-sized 8-bit SDR footage.
+
+### Local video depth setup
+
+Use a trusted local directory outside the repository. Obtain the following separately with the owner's authorization. The integration does not download weights or send frames over the network.
+
+1. Use Python 3.11+ for the host with a recent FFmpeg on PATH or via imageio-ffmpeg. FFmpeg must support `framecrc`, `-enc_time_base demux` and the filters above. Use the host for all commands in this guide.
+2. In the installation root put the official [Video Depth Anything source](https://github.com/DepthAnything/Video-Depth-Anything/tree/4f5ae23172ba60fd7bc11ef671cca678842c7072) at `source/`. Check out revision `4f5ae23172ba60fd7bc11ef671cca678842c7072`. Keep the Python sources intact.
+3. Place [the official Small checkpoint](https://huggingface.co/depth-anything/Video-Depth-Anything-Small/blob/256875362cff76724b920335dfb4b29dd611f66e/video_depth_anything_vits.pth) at `weights/video_depth_anything_vits.pth`. SHA-256 must be `13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609`. The worker checks the source modules and weights before inference. Trust the interpreter and packages independently. [Upstream licensing](https://github.com/DepthAnything/Video-Depth-Anything#license) covers code and Small under Apache-2.0. Other checkpoints have separate terms and are unsupported here.
+4. Create a separate Python 3.11 environment at `python/` under the root. Use its own pip for `source/requirements.txt` and `av==14.2.0` with libx264. Choose matching trusted PyTorch wheels for your platform. The tested Windows runtime uses torch 2.1.1+cu121, torchvision 0.16.1+cu121, xformers 0.0.23 and NumPy 1.24.0. Run that interpreter's `-m pip check`. Keep the model environment separate from Blender and the host FFmpeg.
+5. From the skill folder run `python scripts/depth.py input/shot.mp4 output/check --home "/absolute/path/to/installation" --remember`. This saves the root after a successful run. Omit `--remember` for one-time use. Lookup order is `--home`, `FOLKEX_VDA_HOME`, then `~/.config/folkex/video-depth.json`. Both desktop hosts can read the same user setting.
+
+Allow scratch space for one 32-bit float per working pixel per frame plus the output. Verify the reported device, working dimensions, boundaries and frame count. If the runtime is missing, provide the setup steps. Never invent a depth map from the image brightness.
+
 ### Atmospheric depth in finished footage
 
-When distance separation is the problem and a registered depth plate is available, use the distance pass. Read the plate convention first. Black near and white far is the default. With a white-near matte add `--near-white`. Request a matching depth export if none exists. For a rendered scene, prefer an actual distance pass. For photographed material a measured or estimated depth matte needs manual review around hair, glass, reflections, cuts and fast occlusions. Never use ordinary picture brightness as depth.
+When distance separation is the problem and a registered depth plate is available, use the distance pass. Read the plate convention first. Black near and white far is the default. With a white-near matte add `--near-white`. Prefer a rendered distance pass for editable scenes. Use automatic video depth for original footage without a plate. For a missing required original, request the matching export. Review hair, glass, reflections, cuts and fast occlusions manually.
 
 ```sh
 python scripts/finish.py input/shot.mp4 output/haze --depth input/distance.mp4 --density 1.1 --air B6CEE3 --no-tone --no-detail

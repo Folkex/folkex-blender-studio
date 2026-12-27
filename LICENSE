@@ -32,7 +32,7 @@ MIT License
 SPDX-License-Identifier: MIT
 
   The independently written guides, instructions, metadata, documentation,
-  scripts/catalog.py, scripts/sample.py, scripts/finish.py, the installer,
+  scripts/catalog.py, scripts/sample.py, scripts/finish.py, scripts/depth.py, the installer,
   scripts/make-real.mjs, scripts/outdoor.mjs and the JavaScript examples,
   standalone tests and original Folkex artwork are available under MIT,
   subject to the exclusions below. Keep the copyright and permission notice.

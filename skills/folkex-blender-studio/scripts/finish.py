@@ -20,7 +20,7 @@ def run(binary, args, timeout):
     return proc.stdout, log
 
 
-def measure(binary, source, video):
+def measure(binary, source, video, depth_only=False):
     # Sampling follows timestamps. The grade remains fixed across the full shot.
     vf = "showinfo,scale=96:54:flags=area,format=gray"
     if video:
@@ -31,23 +31,26 @@ def measure(binary, source, video):
     fmt = set(re.findall(r"\bfmt:(\w+)", info))
     sizes = set(re.findall(r"\bs:(\d+)x(\d+)", info))
     trc = set(re.findall(r"color_trc:([\w-]+)", info))
-    if not raw or not fmt or not fmt <= {"rgb24", "yuv420p", "yuvj420p", "yuv422p", "yuvj422p",
-                                       "yuv444p", "yuvj444p", "gbrp", "gray"}:
+    base_formats = {"rgb24", "yuv420p", "yuvj420p", "yuv422p", "yuvj422p", "yuv444p", "yuvj444p", "gbrp", "gray"}
+    high_precision = depth_only and all(re.fullmatch(
+        r"(?:yuv(?:420|422|444)p|gbrp|gray)(?:10|12|16)(?:le|be)", name) for name in fmt)
+    if not raw or not fmt or not (fmt <= base_formats or high_precision):
         raise ValueError("Use an opaque 8-bit still or video. Review alpha and deep color manually.")
-    if (not trc <= {"unknown", "bt709", "iec61966-2-1", "smpte170m", "bt470bg"}
-            or re.search(r"bt2020|smpte2084|arib-std-b67|dovi|icc profile|\bi:[TB]\b", info, re.I)):
+    hdr = depth_only and len(trc)==1 and trc <= {"smpte2084","arib-std-b67"} and "bt2020" in info
+    if (re.search(r"dovi|dolby vision|icc profile|\bi:[TB]\b", info, re.I)
+            or (not hdr and ("bt2020" in info or not trc <= {"unknown", "bt709", "iec61966-2-1", "smpte170m", "bt470bg"}))):
         raise ValueError("Review color-managed, HDR or interlaced sources in their native editor")
     if len(sizes) != 1:
         raise ValueError("Expected one fixed frame size")
     w, h = map(int, sizes.pop())
-    if video and (w % 2 or h % 2):
+    if video and not depth_only and (w % 2 or h % 2):
         raise ValueError("Use an even-sized source for 4:2:0 delivery. No automatic crop.")
-    if video:
+    if video and not depth_only:
         streams = [s for s in info.split("Stream mapping:")[0].splitlines() if "Stream #" in s]
         if any("Audio:" not in s and "Video:" not in s for s in streams) or sum("Video:" in s for s in streams) != 1:
             raise ValueError("Review captions, embedded data and multiple pictures in an editor")
     values = sorted(raw)
-    return dict(width=w, height=h, samples=len(raw)//(96*54),
+    return dict(width=w, height=h, samples=len(raw)//(96*54), hdr_proxy=bool(hdr),
                 luma=[values[round((len(raw)-1)*p)] for p in (.01, .5, .99)])
 
 
@@ -74,10 +77,13 @@ def local_input(source):
     if not src.is_file():
         raise ValueError("Expected a regular input file")
     ext = src.suffix.lower()
-    video = ext in {".mp4", ".mov", ".mkv", ".webm"}
+    formats = {".mp4":"mov", ".mov":"mov", ".m4v":"mov", ".mkv":"matroska", ".webm":"matroska",
+               ".avi":"avi", ".ts":"mpegts", ".mts":"mpegts", ".m2ts":"mpegts",
+               ".mpg":"mpeg", ".mpeg":"mpeg", ".flv":"flv", ".wmv":"asf"}
+    video = ext in formats
     if not video and ext not in {".png", ".jpg", ".jpeg"}:
-        raise ValueError("Supported inputs are PNG, JPEG, MOV, MP4, MKV and WebM")
-    demux = ["-f", "mov" if ext in {".mp4", ".mov"} else "matroska"] if video else [
+        raise ValueError("Use PNG, JPEG or a supported local video container")
+    demux = ["-f", formats[ext]] if video else [
         "-f", "image2", "-pattern_type", "none", "-c:v", "png" if ext == ".png" else "mjpeg"]
     inputs = ["-protocol_whitelist", "file", *demux, "-i", str(src)]
     return inputs, video
@@ -93,7 +99,11 @@ def timeline(binary, inputs):
     frames = [row.split(",") for row in rows if row.startswith("0,")]
     if not frames or len(frames) > 36000:
         raise ValueError("Use a single shot with 1 to 36000 frames")
-    return [(int(f[2])*unit, int(f[3])*unit) for f in frames]
+    # Presentation order determines how long an image stays on screen. With B-frames
+    # a packet duration can refer to decode order rather than the display interval.
+    pts = [int(f[2])*unit for f in frames]
+    durations = [b-a for a,b in zip(pts,pts[1:])] + [int(frames[-1][3])*unit]
+    return list(zip(pts, durations))
 
 
 def air_graph(vf, density, color, near_white):
@@ -159,16 +169,49 @@ def finish(source, dest, tone=True, detail=True, *, depth=None, density=1.1,
     return report
 
 
+def with_auto_depth(source, dest, tone=True, detail=True, *, home=None, size=266,
+                    density=.38, air="B6CEE3"):
+    """Only publish a matched set after both the depth and finish checks."""
+    import tempfile
+    from depth import create
+    if dest.exists() or dest.is_symlink():
+        raise FileExistsError("Choose an unused folder")
+    dest.parent.mkdir(exist_ok=True, parents=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        out = Path(tmp)/"finish"
+        plate = create(source, Path(tmp)/"inference", home=home, size=size)
+        result = finish(source, out, tone, detail, depth=plate, density=density, air=air)
+        for name in ("Depth.mp4", "Estimate.json"):
+            (plate.parent/name).rename(out/name)
+        if dest.exists() or dest.is_symlink():
+            raise FileExistsError("Choose an unused folder")
+        out.rename(dest)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--no-tone", action="store_true")
     parser.add_argument("--no-detail", action="store_true")
-    parser.add_argument("--depth", type=Path, help="Aligned grayscale distance plate, black near by default")
+    plates = parser.add_mutually_exclusive_group()
+    plates.add_argument("--depth", type=Path, help="Aligned grayscale distance plate, black near by default")
+    plates.add_argument("--auto-depth", action="store_true", help="Infer relative depth with local VDA Small")
+    parser.add_argument("--home", type=Path, help="Trusted Video Depth Anything installation")
+    parser.add_argument("--size", type=int, default=266)
     parser.add_argument("--near-white", action="store_true", help="Invert a white-near plate")
-    parser.add_argument("--density", type=float, default=1.1)
+    parser.add_argument("--density", type=float)
     parser.add_argument("--air", default="B6CEE3", help="Airlight color in RRGGBB")
     args = parser.parse_args()
-    print(json.dumps(finish(args.source, args.destination, not args.no_tone, not args.no_detail,
-                            depth=args.depth, density=args.density, air=args.air, near_white=args.near_white)))
+    if args.auto_depth:
+        if args.near_white:
+            parser.error("Automatic depth already uses black near and white far")
+        report = with_auto_depth(args.source, args.destination, not args.no_tone, not args.no_detail,
+                                 home=args.home, size=args.size, air=args.air,
+                                 density=.38 if args.density is None else args.density)
+    else:
+        report = finish(args.source, args.destination, not args.no_tone, not args.no_detail,
+                        depth=args.depth, density=1.1 if args.density is None else args.density,
+                        air=args.air, near_white=args.near_white)
+    print(json.dumps(report))

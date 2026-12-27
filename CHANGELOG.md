@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 · Automatic video depth · 27 December 2026
+
+- Estimate relative depth from local footage with a separate, verified Video Depth Anything Small installation. Export a synchronized grayscale movie or use the estimate for atmospheric perspective in one step.
+- Align overlapping batches, reset at detected cuts and compare every output frame against the source clock. Use presentation intervals for variable frame rate footage.
+- Add an original North Passage example, local setup instructions and checks for missing models and incomplete outputs. Keep external recordings, model weights, runtime dependencies and private settings outside the archives.
+
 ## 0.3.0 · Daylight, water and depth · 27 December 2026
 
 - Add reversible outdoor layers for Three.js. Synchronize moving clouds, planar reflections, wave normals and specular highlights. Support an explicitly selected HDR panorama.

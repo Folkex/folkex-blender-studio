@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: MIT
 """Exercise the local FFmpeg pipeline on synthetic inputs only."""
 from pathlib import Path
+from fractions import Fraction
+import shutil
+from unittest.mock import patch
 import sys
 import tempfile
 import unittest
@@ -9,10 +12,26 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1]/"skills"/"folkex-blender-studio"/"scripts"
 sys.path.insert(0, str(SCRIPTS))
 import finish
+import depth
 sys.path.pop(0)
 
 
 class Curves(unittest.TestCase):
+    def test_relative_depth_worker_contract(self):
+        times = [(Fraction(0), Fraction(1,24)), (Fraction(1,24),Fraction(1,30))]
+        self.assertEqual(depth.clock(times), (120, [(0,5),(5,4)]))
+        for bad in [[],times[::-1],times+times,[(0,0)]]:
+            with self.assertRaises(ValueError):
+                depth.clock(bad)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"weights").mkdir()
+            (root/"weights"/depth.MODEL).write_bytes(b"bad checkpoint")
+            with self.assertRaisesRegex(ValueError, "weights"):
+                depth.verify(root)
+            with self.assertRaisesRegex(ValueError, "trusted"):
+                depth.locate("relative_path")
+
     def test_independent_passes(self):
         a = {"luma": [45, 120, 186]}
         self.assertNotIn("curves", finish.grade(a, tone=False))
@@ -99,6 +118,35 @@ class Media(unittest.TestCase):
             finish.air_graph("format=gbrp", float("nan"), "FFFFFF", False)
         with self.assertRaises(ValueError):
             finish.air_graph("format=gbrp", 1, "ABCD,1", False)
+
+    def test_auto_depth_is_atomic_and_does_not_invent_a_missing_model(self):
+        src = self.work/"video.mp4"
+        self.call("-f","lavfi","-i","testsrc2=size=120x72:rate=24","-frames:v","10",
+                  "-c:v","libx264",src)
+        output = self.work/"result"
+        with patch.object(depth, "create", side_effect=ValueError("Missing model")):
+            with self.assertRaisesRegex(ValueError, "Missing model"):
+                finish.with_auto_depth(src,output)
+        self.assertFalse(output.exists())
+        def synthetic_plate(source,dest,**kwargs):
+            dest.mkdir()
+            shutil.copyfile(source,dest/"Depth.mp4")
+            (dest/"Estimate.json").write_text("{}",encoding="utf-8")
+            return dest/"Depth.mp4"
+        with patch.object(depth, "create", side_effect=synthetic_plate):
+            result = finish.with_auto_depth(src,output)
+        self.assertEqual(result["matched_frames"],10)
+        self.assertEqual({p.name for p in output.iterdir()},
+                         {"Depth.mp4","After.mp4","Compare.png","Report.json","Estimate.json"})
+
+    def test_variable_clock_uses_display_intervals(self):
+        clip = self.work/"variable.mp4"
+        self.call("-f","lavfi","-i","testsrc2=size=120x72:rate=30:duration=2",
+                  "-vf","select='lt(n,25)+gte(n,25)*not(mod(n,2))'","-fps_mode","vfr","-c:v","libx264",clip)
+        stamps = finish.timeline(self.binary, finish.local_input(clip)[0])
+        self.assertEqual(len(stamps),42)
+        self.assertEqual(stamps[24],(Fraction(24,30),Fraction(2,30)))
+        self.assertEqual(stamps[-1][0],Fraction(58,30))
 
     def test_time_and_audio(self):
         src = self.work/"scene.mp4"

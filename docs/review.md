@@ -1,16 +1,26 @@
-# Folkex Studio · candidate 0.3.0
+# Folkex Studio · candidate 0.4.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.3.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.4.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 34 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 39 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 39 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 35 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 40 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 40 |
+
+## Automatic video depth verification · 0.4.0
+
+The Windows test run passed 32 Python tests, six JavaScript tests and local Claude Code strict validation. The suite uses synthetic inputs. The additional model runs below used a separate local installation.
+
+Video Depth Anything Small ran on a Windows NVIDIA GPU. The local checks matched every time and duration for 70 coaster frames and 681 road frames across input, estimate and composite. The road audio packet hash matched the input. A separate 42-frame variable-rate fixture checked display intervals. A tagged 10-bit PQ portrait fixture produced 24 depth frames using a tonemapped proxy. These timing checks do not measure geometric accuracy. The public comparison uses an original 96-frame render. Third-party recordings and model files stay outside the distribution.
+
+The installed Codex scripts processed the base North Passage render at size 322. We compared the result to the matching original camera pass, separate from the High render shown in the gallery. After area scaling both grayscale videos to 320 × 180, we sampled 10,000 pairs of pixel positions with replacement in each of 96 frames (NumPy default_rng, seed 20261227, index array shape 2 × 96 × 10000). Of 863,332 pairs with unequal reference values, 827,258 agreed in depth order (95.82%). Ties in the estimate count as misses. This is a single-scene ordering check. Distant ridges lose separation, and the result gives no absolute distances or accuracy guarantee for camera footage.
+
+The installed Claude scripts produced a byte-identical coaster depth video and a 70-frame haze-only composite. These runs exercised local files from the two installations. They do not establish automatic invocation in a hosted chat.
 
 ## Make It Real verification · 0.3.0
 

@@ -1,16 +1,24 @@
-# Folkex Studio · candidate 0.12.0
+# Folkex Studio · candidate 0.13.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.12.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.13.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 47 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 52 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 52 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 49 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 54 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 54 |
+
+## Light over water · 0.13.0
+
+The local North Passage exercise reuses the registered Gaea relief, weather grid and all 158 components of the aircraft. The low track ranges from 4.68 to 6.12 m above mean water. The check evaluated 16,950 vertices at 2,400 shutter instants. The lowest sampled point was 2.21 m above mean water. The summed wave amplitude bound was 1.10 m. These are checks on the animation geometry.
+
+The low flight uses a first-layer wind estimate and a new local gas solve. The forced linear wave model gave a peak displacement of 6.56 mm and peak slope of 0.00144 on the cropped grids. The render uses the slope at its computed scale. Each take shares this solution. Consult [Light over water](../examples/make-it-real/README.md#light-over-water) for controls, assumptions and reproduction. Terrain and comparison frames remain local.
+
+All 49 Python tests and 16 JavaScript tests passed locally. The 49-file personal installation and both 54-file plugin packages passed archive verification. Claude Code strict local validation passed with a non-blocking suggestion to add a marketplace install command. The two 480-frame captures checked aircraft and camera transform components against the shared path at a tolerance of 1e-10.
 
 ## Valley verification · 0.12.0
 

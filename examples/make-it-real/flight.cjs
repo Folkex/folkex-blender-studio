@@ -22,6 +22,17 @@ if(valleyArg!==-1){
   }
   define.FOLKEX_VALLEY=JSON.stringify(packet);
 }
+if(process.argv.includes("--skim")){
+  if(!fieldFolder)throw new Error("Low flight requires registered valley fields");
+  define.FOLKEX_SKIM="true";
+}
+const radianceArg=process.argv.indexOf("--radiance");
+if(radianceArg!==-1){
+  if(!define.FOLKEX_SKIM||define.FOLKEX_SKY)throw new Error("Use the matched low path and baked sun");
+  const file=fs.readFileSync(process.argv[radianceArg+1]);
+  if(file.length!==512**2*4)throw new Error("Invalid valley irradiance");
+  define.FOLKEX_LIGHT=JSON.stringify(file.toString("base64"));
+}
 const bundle=require("esbuild").buildSync({entryPoints:[path.join(__dirname,"flight.mjs")],
   write:false,bundle:true,define,legalComments:"inline"}).outputFiles[0].text;
 fs.mkdirSync(path.dirname(out),{recursive:true});

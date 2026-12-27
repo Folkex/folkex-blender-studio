@@ -10,7 +10,12 @@ import {flightEffects} from "../../skills/folkex-blender-studio/scripts/flight-e
 import {aircraft} from "./plane.mjs";
 
 import {valley,cloudPass} from "../../skills/folkex-blender-studio/scripts/valley.mjs";
-const weather=typeof FOLKEX_VALLEY!=="undefined"?valley(T,FOLKEX_VALLEY):null;
+import {skimPosition,skimCamera} from "./skim.mjs";
+import {radiance} from "../../skills/folkex-blender-studio/scripts/radiance.mjs";
+const lighting=typeof FOLKEX_LIGHT!=="undefined";
+let illuminate=null;
+const skim=typeof FOLKEX_SKIM!=="undefined"&&FOLKEX_SKIM;
+const weather=typeof FOLKEX_VALLEY!=="undefined"?valley(T,FOLKEX_VALLEY,skim):null;
 let lowCloud=null,interaction=true;
 if(weather){
   window.applyWave=weather.update;
@@ -79,7 +84,8 @@ function studioSky(){
         color:0x093646,bed:channelDepth()}});
     if(weather){
       weather.couple(climate);
-      lowCloud=cloudPass(T,renderer,scene,camera,weather.mist);
+      if(lighting)illuminate=radiance(T,climate,detailed,FOLKEX_LIGHT);
+      lowCloud=cloudPass(T,renderer,scene,camera,weather.mist,skim,lighting);
     }
     scene.add(climate.sky,climate.lake);
   }
@@ -233,6 +239,7 @@ const ship=aircraft(),translucent=[];
 ship.traverse(o=>{if(o.isMesh&&o.material?.transparent)translucent.push(o)});
 scene.add(ship);
 function path(t){
+  if(skim)return skimPosition(T,t);
   const z=-80-t*102;
   return new T.Vector3(72*Math.sin(t*.425),104+18*Math.sin(t*.49),z);
 }
@@ -301,16 +308,31 @@ function place(t){
       key.position.copy(here).addScaledVector(new T.Vector3().fromArray(direction),32);
     }
   }
+  if(skim)skimCamera(T,camera,here,head,bank,t);
+  else{
   camera.position.copy(here).addScaledVector(head,-21);
   camera.position.y+=5.2+1.4*Math.sin(t*1.2); camera.position.x+=5.7*Math.cos(t*.46-.66);
   camera.lookAt(here.clone().addScaledVector(head,9).add(new T.Vector3(0,3.15+1.2*Math.sin(t*1.2),0)));
   camera.rotateZ(bank*.18);
+  }
   ship.userData.exhaust(t,!!pass);
   outside.update(t);climate?.update(t);
   return Math.abs(bank)/.397;
 }
 function draw(t){
   if(air){
+    if(illuminate&&climate.lake.visible){
+      const here=path(t);
+      illuminate(here,scene.children.find(o=>o.isDirectionalLight),
+        scene.children.find(o=>o.isHemisphereLight&&o.visible));
+      climate.update(t);
+      // Capture the moving environment without recursive water reflections or aircraft self-images.
+      const items=[ship,climate.lake,plain],flags=items.map(o=>o.visible);
+      try{
+        ship.visible=climate.lake.visible=false;plain.visible=true;
+        sensor.position.copy(here);sensor.update(renderer,scene);
+      }finally{items.forEach((o,i)=>o.visible=flags[i])}
+    }
     motionPass().render(t,place,air);
     if(lowCloud)lowCloud(t,[outside.sky,outside.lake,climate.sky,climate.lake,...translucent],plain,interaction);
     return;

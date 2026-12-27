@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
 // Local field textures share a metric coordinate frame with the North Passage demo.
-export function valley(T,packet){
+import {scattering} from "./radiance.mjs";
+export function valley(T,packet,low=false){
   function unpack(str,n){
     const raw=atob(str);
     if(raw.length!==n)throw new Error("Unexpected weather packet size");
@@ -38,6 +39,9 @@ export function valley(T,packet){
       vec2 forced=(texture2D(uImpulse,waveUV).rg*255.-128.)/1.e7;
       slope+=forced*smoothstep(.0,4.,depth);
       slope+=.067*flow2`);
+    if(low)m.fragmentShader=m.fragmentShader.replace("(p+vec2(772.,3332.))/vec2(1536.,4608.)",
+      "(p+vec2(193.,577.-2.*floor((-80.-102.*uTime)*.5+.5)))/vec2(384.,1152.)")
+      .replace("/1.e7;","/5.e4; if(any(lessThan(waveUV,vec2(0.)))||any(greaterThan(waveUV,vec2(1.))))forced=vec2(0.);");
     s.uniforms.uHighWind={value:high};
     s.fragmentShader=`uniform sampler2D uHighWind;\n`+uv+s.fragmentShader.replace(
       "origin.xz+=uTime*vec2(-.0028,.00063);",`
@@ -53,7 +57,7 @@ export function valley(T,packet){
 
 // Ray-integrate a separate low cloud layer up to opaque scene depth.
 // The wake changes only condensate inside its moving volume.
-export function cloudPass(T,renderer,scene,camera,field){
+export function cloudPass(T,renderer,scene,camera,field,low=false,lighting=false){
   const size=renderer.getDrawingBufferSize(new T.Vector2());
   const depth=new T.DepthTexture(size.x,size.y),rt=new T.WebGLRenderTarget(size.x,size.y,{depthTexture:depth});
   const plate=new T.FramebufferTexture(size.x,size.y);
@@ -73,6 +77,7 @@ export function cloudPass(T,renderer,scene,camera,field){
       void main(){screen=uv;gl_Position=vec4(position.xy,0.,1.);}`,
     fragmentShader:`
     precision highp sampler3D;
+    ${lighting?scattering:''}
     uniform sampler3D uNoise;
     uniform sampler2D uWind,uDepth,uPlate;
     uniform mat4 uCam,uProj;
@@ -99,7 +104,7 @@ export function cloudPass(T,renderer,scene,camera,field){
         float start=1040.*a*a,stop=min(end,1040.*b*b);
         if(start>=end||trans<.06)break;
         vec3 p=eye+dir*mix(start,stop,jitter);
-        if(p.y>220.||p.y<34.)continue;
+        if(p.y>220.||p.y<${low?'.3':'34.'})continue;
         vec3 w=wind(p);
         vec3 body=p-w*uClock;
         float flight=(-p.z-80.)/102.,age=uClock-flight;
@@ -107,7 +112,7 @@ export function cloudPass(T,renderer,scene,camera,field){
         if(age>0.&&age<4.){
           float bank=.397*sin(.68*flight+.23);
           vec2 axis=vec2(cos(bank),sin(bank)),up=vec2(-axis.y,axis.x);
-          vec2 d=p.xy-vec2(72.*sin(.425*flight),104.+18.*sin(.49*flight))-w.xy*age;
+          vec2 d=p.xy-vec2(72.*sin(.425*flight),${low?"5.4+.72":"104.+18."}*sin(.49*flight))-w.xy*age;
           float core=1.12+1.14*sqrt(age);
           float spread=5.8+age*2.;
           float weight=uWake*smoothstep(0.,.035,age)*exp(-.85*age);
@@ -126,12 +131,30 @@ export function cloudPass(T,renderer,scene,camera,field){
         float shape=exp(-sq((body.y-center)/(18.+19.*flank)));
         float patches=smoothstep(.25,.78,n(body*.0053)+.12*n(body*.011));
         float envelope=shape*(.012+band*(.48+.54*patches)+.66*flank*patches);
+        ${low?`
+        float spray=exp(-sq((body.y-7.-2.*sin(body.x*.037+body.z*.073))/6.4));
+        envelope+=spray*band*(.23+.52*patches)*smoothstep(.25,2.,p.y);
+        `:""}
         if(envelope<.014)continue;
         vec3 st=body*vec3(.019,.041,.018);
         float fb=.55*n(st)+.265*n(2.31*st)+.135*n(5.01*st)+.05*n(12.*st);
         float den=smoothstep(.41,.755,fb+.126*envelope)*envelope;
         float opacity=1.-exp(-den*(stop-start)*.0064*(1.-.94*clear));
         vec3 light=mix(vec3(.42,.54,.68),vec3(1.,.91,.8),clamp(.46+.3*phase+.24*(body.y-center)/27.+.26*(.6-fb),0.,1.));
+        ${lighting?`
+        vec3 sun=normalize(vec3(-.27,.155,-1.));
+        float depthSun=0.;
+        for(int j=0;j<4;j++){
+          float ds=exp2(float(j))*8.;
+          vec3 target=body+sun*(1.5*ds-8.);
+          float layer=exp(-sq((target.y-center)/(18.+19.*flank)));
+          layer+=.61*band*exp(-sq((target.y-7.)/6.4));
+          vec3 u=target*vec3(.019,.041,.018);
+          depthSun+=ds*.0064*layer*smoothstep(.32,.70,.7*n(u)+.3*n(u*2.31));
+        }
+        light=vec3(.145,.204,.311)+orders(dot(dir,sun),depthSun)*.44;
+        light=light/(1.+light*.73);
+        `:""}
         glow+=trans*opacity*light;trans*=1.-opacity;
       }
       gl_FragColor=vec4(sqrt(src*src*trans+glow),1.);

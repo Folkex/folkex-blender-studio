@@ -47,10 +47,65 @@ def solve(poses, out, load=98000., depth=16., preroll=120):
       columns=["frame","peak_pressure_Pa","peak_abs_displacement_mm","peak_slope"],values=history),indent=2))
 
 
+def solve_low(poses, out, load=98000., depth=16., preroll=60):
+    """Band-limited moving point load. Only the output window moves with the aircraft."""
+    if not 0 <= load <= 500000 or not 1 <= depth <= 200 or not 0 <= preroll <= 72:
+        raise ValueError("Check load, constant depth and pre-roll")
+    pos = np.asarray(json.loads(poses.read_text()), float)[:, 0, 12:15]
+    if (pos.shape != (480,3) or not np.isfinite(pos).all() or np.min(pos[:,1]) < 4
+            or np.max(pos[:,1]) > 8 or np.max(abs(pos[:,0])) > 100
+            or not np.allclose(pos[:,2], -80-102*np.arange(480)/24)):
+        raise ValueError("Expected the checked 20-second low pass")
+    out.mkdir(parents=True, exist_ok=False)
+    nx, nz, dx, sub = 384, 1536, 2., 4
+    kx = 2*np.pi*np.fft.rfftfreq(nx,dx)
+    kz = 2*np.pi*np.fft.fftfreq(nz,dx)
+    k = np.hypot(kx[None,:],kz[:,None])
+    w2 = 9.81*k*np.tanh(k*depth)
+    dt = 1/(24*sub)
+    angle = np.sqrt(w2)*dt
+    c, s = np.cos(angle), dt*np.sinc(angle/np.pi)
+    acc, relax = w2*s, 1-c
+    eta = np.zeros_like(k,dtype=complex)
+    velocity = np.zeros_like(eta)
+    history = []
+
+    def at(i):
+        return pos[i] if i >= 0 else pos[0]+i*(pos[1]-pos[0])
+
+    for i in range(-preroll,len(pos)):
+        for m in range(sub):
+            x0,h,z0 = at(i-1)+(at(i)-at(i-1))*((m+.5)/sub)
+            # Analytic Fourier transform of F*h/(2*pi*(r^2+h^2)^1.5).
+            force = load*min(1.,(i+preroll)/48) if i < 0 else load
+            phase = np.exp(-1j*kz*(z0+2624))[:,None]*np.exp(-1j*kx*(x0+384))[None,:]
+            eq = (-force/(dx*dx*1025*9.81))*np.exp(-k*h)*phase
+            eq[0,0] = 0
+            eta, velocity = c*eta+s*velocity+relax*eq, c*velocity-acc*(eta-eq)
+        if i < 0:
+            continue
+        x0,h,z0 = at(i)
+        centre = int(np.floor(z0/dx+.5))
+        rows = np.arange(-288,288)
+        water = np.fft.irfft2(eta)[(rows+centre+1312)%nz,96:288]
+        dz, ds = np.gradient(water,dx)
+        r2 = (dx*np.arange(-96,96)-x0)**2 + (dx*(rows+centre)-z0)[:,None]**2
+        pressure = load*h/(2*np.pi*(r2+h*h)**1.5)
+        history.append([i,float(load/(2*np.pi*h*h)),float(1000*abs(water).max()),float(np.hypot(ds,dz).max())])
+        buffer = np.stack((ds*5e4,dz*5e4,water*1e4,pressure*.1),axis=-1)
+        np.rint(buffer+128).clip(0,255).astype("u1").tofile(out/f"wave-{i:03d}.rgba")
+    (out/"response.json").write_text(json.dumps(dict(load_N=load, depth_m=depth, pre_roll=preroll,
+        step_m=dx, substeps=sub, columns=["frame","peak_pressure_Pa","peak_abs_displacement_mm","peak_slope"],
+        values=history),indent=2))
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("poses",type=Path)
     cli.add_argument("out",type=Path)
     cli.add_argument("--load",type=float,default=98000.)
     cli.add_argument("--depth",type=float,default=16.)
-    solve(**vars(cli.parse_args()))
+    cli.add_argument("--low",action="store_true",help="Use the finer North Passage low-pass grid")
+    args=vars(cli.parse_args())
+    solver=solve_low if args.pop("low") else solve
+    solver(**args)

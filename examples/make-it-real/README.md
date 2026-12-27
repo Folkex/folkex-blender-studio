@@ -28,6 +28,40 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Light over water
+
+> Bring the aircraft down near the surface. Show the same 20 seconds twice so I can judge reflected light, ripples and cloud depth.
+
+Use the [terrain wind setup](#terrain-wind-clouds-and-water) below through the ParaView extraction. Keep the matching `build/plate/aircraft.json` from the [local flow study](#local-3d-flow-study). Run from the repository root in new output folders with the verified local GPU Python environment for the two CFD programs. Use one registered valley throughout. Terrain, solver software and rendered plates are separate local inputs.
+
+```powershell
+$s = "skills/folkex-blender-studio/scripts"
+$e = "examples/make-it-real"
+node "$e/check-skim.mjs" build/plate/aircraft.json build/low-path.json
+python "$e/skim_fields.py" build/wind build/weather build/low-path.json build/low-fields
+node "$e/surface.mjs" build/low-fields build/low-surface.f32
+python "$s/valley_light.py" build/low-surface.f32 build/low-light.rgba
+python "$s/water_response.py" build/low-path.json build/low-fields/waves --low
+python "$s/cfd.py" build/plate/aircraft.json build/low-path.json build/jet-low --scale 6 --warm 10 --frames 480 --route build/low-fields/track.json
+node "$e/flight.cjs" build/lake-a --capture --movie --cfd --valley build/low-fields --skim
+node "$e/flight.cjs" build/lake-b --capture --movie --cfd --valley build/low-fields --skim --radiance build/low-light.rgba
+python "$s/cfd_view.py" build/jet-low build/lake-a build/view-a
+python "$s/cfd_view.py" build/jet-low build/lake-b build/view-b
+```
+
+Encode the two `flow-%03d.png` sequences at 24 fps. The optional final pass needs the [video depth setup](#automatic-video-depth). Use a separate output per take.
+
+```powershell
+foreach ($v in "a","b") {
+  ffmpeg -v error -n -framerate 24 -i "build/view-$v/flow-%03d.png" -frames:v 480 -an -c:v libx264 -crf 13 -preset fast -pix_fmt yuv420p -movflags +faststart "build/lake-$v.mp4"
+  python "$s/atmosphere.py" "build/lake-$v.mp4" "build/finish-$v" --size 322 --fog .12 --rays .95 --focus .09 --aperture 6 --sun .275 .134 --horizon .39 --dust 1.55 --flare 1.45 --auto-exposure --ev-bias .12 --track-camera --shadows .50 --grade .78 --optics .68
+}
+```
+
+Compare both `After.mp4` files at the same times. At 2 seconds follow the engine reflections. Around 13 seconds look across the shaded bank at the bright cloud edges. Inspect the untreated plates too. Adaptive exposure, optical tracking and estimated depth may respond differently to the lighting change.
+
+Both takes include the low weather and wake. Only B enables terrain irradiance, moving environment capture, revised water optics and directional cloud scattering. The three-order cloud model and diffuse terrain transfers are approximations. The 10 m lighting grid uses the sampled surface and the example's fixed sun. Rebuild it for changed terrain and recalculate visibility for changed sunlight. Keep the model limits in the [production notes](../../skills/folkex-blender-studio/references/make-it-real.md#light-over-water) with the comparison.
+
 ### Terrain wind, clouds and water
 
 > Keep the last CFD flight. Run OpenFOAM over the same inlet after Gaea erosion. Compare the low cloud with and without wake mixing. Show the estimated water displacement in micrometres.

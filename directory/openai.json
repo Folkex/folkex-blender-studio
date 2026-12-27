@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Model mountain wind in OpenFOAM, sample it with ParaView and compare a low cloud and water response along the same flight path. Bring your own terrain export.",
+    "release_notes": "Fly low over the inlet. Compare three diffuse terrain bounces, changing water reflections and light scattering through two cloud layers. Bring your own registered valley data.",
     "countries": []
   }
 }

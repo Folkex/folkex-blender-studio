@@ -1,6 +1,6 @@
 ---
 name: folkex-blender-studio
-description: Use Make It Real to improve visual realism in pictures, illustrations, products, architecture, video, animation, VFX, Blender, Three.js and games. Add physical materials, volumetric clouds and animated water to editable Three.js scenes. Direct motion blur, camera shake, jet heat shimmer, wind, turbulence and condensation trails. Inspect CFD fields around a sample aircraft. Use Gaea height maps, OpenFOAM and ParaView for valley wind and wake studies. Use Video Depth Anything for automatic video depth extraction, volumetric fog, sun shafts, depth of field, floating dust, lens flare, automatic exposure, camera tracking, moving shadows, cinematic color grading and lens distortion. Also review Blender lessons, check missing assets, diagnose anatomy, fur, motion and physics or build editable studies.
+description: Use Make It Real to improve visual realism in pictures, illustrations, products, architecture, video, animation, VFX, Blender, Three.js and games. Add physical materials, volumetric clouds and animated water to editable Three.js scenes. Direct motion blur, camera shake, jet heat shimmer, wind, turbulence and condensation trails. Inspect CFD fields around a sample aircraft. Use Gaea height maps, OpenFOAM and ParaView for valley wind, global illumination, water reflections and cloud scattering studies. Use Video Depth Anything for automatic video depth extraction, volumetric fog, sun shafts, depth of field, floating dust, lens flare, automatic exposure, camera tracking, moving shadows, cinematic color grading and lens distortion. Also review Blender lessons, check missing assets, diagnose anatomy, fur, motion and physics or build editable studies.
 ---
 
 # Folkex Studio for Blender
@@ -30,6 +30,8 @@ Identify the deliverable, the camera framing and the specific visual question. C
 Commands are relative to this skill folder and were exercised in Blender 5.3. Substitute the full Blender executable path if needed. The original studies use Blender alone.
 
 ## Make It Real
+
+For the low North Passage shot, follow [Light over water](references/make-it-real.md#light-over-water). Pair [valley_light.py](scripts/valley_light.py) with [radiance.mjs](scripts/radiance.mjs) on registered terrain. Compare at equal height. Keep the existing weather fields and rerun near-airframe flow and water response for the new route.
 
 For terrain wind in the North Passage example, follow the [valley workflow](references/make-it-real.md#valley-wind-and-wake). Connect the verified Gaea map to [terrain_wind.py](scripts/terrain_wind.py) and [terrain_fields.py](scripts/terrain_fields.py). Use [water_response.py](scripts/water_response.py) and [valley.mjs](scripts/valley.mjs) for the separate water and cloud treatments.
 

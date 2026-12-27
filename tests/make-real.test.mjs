@@ -10,6 +10,38 @@ import {flightEffects,shutterTimes,cameraRipple} from "../skills/folkex-blender-
 import {airSettings,saturation,plumeState,vortexState,windAt,traceWake} from "../skills/folkex-blender-studio/scripts/airflow.mjs";
 import {makeReal, frameStats} from "../skills/folkex-blender-studio/scripts/make-real.mjs";
 
+import {valley} from "../skills/folkex-blender-studio/scripts/valley.mjs";
+import {radiance} from "../skills/folkex-blender-studio/scripts/radiance.mjs";
+import {skimPosition,skimCamera} from "../examples/make-it-real/skim.mjs";
+
+test("Low pass keeps the clock, registered wind and separate light controls",()=>{
+  const data=Buffer.alloc(96*108*4,128).toString("base64");
+  const packet={mist:data,surface:data,high:data,relief:Buffer.alloc(1024**2).toString("base64")};
+  const weather=valley(T,packet,true);
+  const layer=outdoorLayers(T,{direction:[-.27,.155,-1],Reflector,cloudSteps:64,
+    water:{span:22200,resolution:256,chop:.94,segments:128}});
+  const ground={material:{uniforms:{},fragmentShader:"vec3 ambient=light*ao;float frost=0.;"}};
+  const grid=Buffer.alloc(512*512*4,128).toString("base64");
+  assert.throws(()=>radiance(T,layer,ground,grid),/wind/);
+  weather.couple(layer);
+  assert.match(layer.lake.material.fragmentShader,/577\.-2\./);
+  assert.throws(()=>radiance(T,layer,ground,data),/irradiance/);
+  const apply=radiance(T,layer,ground,grid);
+  assert.match(ground.material.fragmentShader,/direct\*=bounce.a/);
+  assert.match(layer.sky.material.fragmentShader,/orders\(clamp/);
+  assert.match(layer.lake.material.fragmentShader,/waterF\(facing/);
+  const key=new T.DirectionalLight(),fill=new T.HemisphereLight(),camera=new T.PerspectiveCamera();
+  for(const t of [0,3.5,9.5,19.96]){
+    const pos=skimPosition(T,t);
+    assert.ok(pos.y>=4.68&&pos.y<=6.12);
+    assert.equal(pos.z,-80-t*102);
+    skimCamera(T,camera,pos,skimPosition(T,t+.01).sub(pos).normalize(),.2,t);
+    assert.ok(camera.position.y>pos.y);
+    apply(pos,key,fill);
+    assert.ok(Math.abs(key.intensity-3.35*128/255)<1e-6);
+  }
+});
+
 function fixture() {
   const scene=new T.Scene(), renderer={isWebGLRenderer:true,shadowMap:{enabled:false},toneMapping:T.NoToneMapping};
   const metal=new T.MeshStandardMaterial({name:"steel"});

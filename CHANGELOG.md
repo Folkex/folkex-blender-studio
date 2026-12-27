@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0 · Light over water · 27 December 2026
+
+- Add an optional low chase path and a clearance check across five shutter samples. Reuse the registered inlet and solve the local wind and water response at the new height.
+- Integrate irradiance over the terrain horizon with three diffuse transfers. Move the aircraft environment probe through the valley and account for solar occlusion.
+- Filter the planar reflection by roughness and viewing angle. Add water Fresnel, microfacet masking, absorption and directional cloud scattering with approximate higher orders.
+- Keep earlier modes available and document the matched local comparison, grid limits and required inputs.
+
 ## 0.12.0 · Valley wind and wake · 27 December 2026
 
 - Export the original inlet height field for Gaea. Run the local OpenFOAM terrain case, check mesh quality and use ParaView to sample wind along the matching flight.

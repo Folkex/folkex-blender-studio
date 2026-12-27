@@ -1,16 +1,22 @@
-# Folkex Studio · candidate 0.6.0
+# Folkex Studio · candidate 0.7.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.6.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.7.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 36 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 41 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 41 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 37 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 42 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 42 |
+
+## Camera tracking and finishing verification · 0.7.0
+
+A seeded, constant-depth test translated an image by 28 pixels across 14 intervals. The local tracker recovered the total displacement within one pixel. On the separate highway exercise, all 680 intervals produced estimates. The median of the per-frame median feature residuals was 0.725 source pixels. The 95th percentile was 1.298 pixels. This measures agreement with the fitted flow model. The true 3D path is unknown. Local re-anchoring limits accumulation during forward travel.
+
+The seven road review movies matched all 681 displayed times and durations and the input audio packet hash. Review included roadside occlusions, moving shadows, the pre-lens view, the final grade and frame matching between two comparison sources. The original North Passage demo yielded 95 tracked intervals across 96 frames. The road movies stay local. These are offline video checks. This run does not establish game performance, live controls or frame times on mobile devices.
 
 ## Camera effects verification · 0.6.0
 

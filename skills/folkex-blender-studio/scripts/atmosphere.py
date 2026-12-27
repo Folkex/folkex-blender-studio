@@ -15,8 +15,9 @@ import tempfile
 
 
 def validate(fog, rays, sun, horizon, focus, aperture, dust=0., travel=0., flare=0.,
-             auto_exposure=False, ev_bias=0.):
-    for value, low, high, key in ((fog, 0, 3, "fog"), (rays, 0, 3, "rays"),
+             auto_exposure=False, ev_bias=0., track_camera=False, shadows=0., grade=0., optics=0.):
+    for value, low, high, key in ((shadows, 0, 1, "shadows"), (grade, 0, 1, "grade"),
+                                  (optics, 0, 1, "optics"), (fog, 0, 3, "fog"), (rays, 0, 3, "rays"),
                                   (dust, 0, 4, "dust"), (travel, 0, 1, "travel"),
                                   (flare, 0, 3, "flare"), (ev_bias, -1, 1, "ev bias"),
                                   (sun[0], -2, 3, "sun x"), (sun[1], -2, 2, "sun y"),
@@ -26,7 +27,7 @@ def validate(fog, rays, sun, horizon, focus, aperture, dust=0., travel=0., flare
             raise ValueError(f"Expected {key} between {low} and {high}")
     if ev_bias and not auto_exposure:
         raise ValueError("Specify auto exposure to use an EV bias")
-    if not (fog or rays or aperture or dust or flare or auto_exposure):
+    if not (fog or rays or aperture or dust or flare or auto_exposure or track_camera or shadows or grade or optics):
         raise ValueError("Enable at least one effect")
 
 
@@ -57,15 +58,9 @@ class Volume:
                               (torch.arange(w, device=self.device)+.5)/w, indexing="ij")
         self.rx, self.ry = (x-.5)*aspect, horizon-y
         self.length = torch.sqrt(1+self.rx**2+self.ry**2)
-        dx, dy = (x-sun[0])*aspect, y-sun[1]
-        radius = torch.sqrt(dx**2+dy**2)
-        self.angle = torch.atan2(dy, dx if sun[0] <= .5 else -dx)
-        self.radius = radius
-        self.glare = .024/(.022+radius**2)+.63*torch.exp(-radius**2/.079)
-        self.light = []
-        for q in (.035, .092, .20, .41, .72):
-            uv = torch.stack((2*(x+(sun[0]-x)*q)-1, 2*(y+(sun[1]-y)*q)-1), dim=-1)
-            self.light.append((uv[None], 1/(1-q)))
+        self.initial_sun, self.initial_horizon = sun, horizon
+        self.motion = self.warp = None
+        self.project_light(x, y, sun)
         self.steps = ((torch.arange(16, device=self.device)+.5)/16)[:, None, None]
         self.warm = torch.tensor([1., .598, .227], device=self.device)[:, None, None]
         self.air = torch.tensor([.57, .675, .778], device=self.device)[:, None, None]
@@ -78,6 +73,93 @@ class Volume:
         self.optics = None
         self.cloud = None
         self.screen = (x, y)
+
+    def project_light(self, x, y, sun):
+        aspect = self.size[1]/self.size[0]
+        dx, dy = (x-sun[0])*aspect, y-sun[1]
+        radius = torch.sqrt(dx**2+dy**2)
+        self.angle = torch.atan2(dy, dx if sun[0] <= .5 else -dx)
+        self.radius = radius
+        self.glare = .024/(.022+radius**2)+.63*torch.exp(-radius**2/.079)
+        self.light = []
+        for q in (.035, .092, .20, .41, .72):
+            uv = torch.stack((2*(x+(sun[0]-x)*q)-1, 2*(y+(sun[1]-y)*q)-1), dim=-1)
+            self.light.append((uv[None], 1/(1-q)))
+        self.shadow_steps = []
+        for q in (.012, .026, .047, .078, .12, .17, .23, .30):
+            uv = torch.stack((2*(x+(sun[0]-x)*q)-1, 2*(y+(sun[1]-y)*q)-1), dim=-1)
+            self.shadow_steps.append((uv[None], 1/(1-q)))
+
+    def follow(self, motion):
+        # Register virtual layers to the picture, leaving the original camera path untouched.
+        ox, oy, roll, distance_along, speed = motion
+        sx, sy = self.initial_sun
+        ax = (sx-.5)*self.aspect
+        ay = sy-.5
+        self.sun = (sx+ox-roll*ay/self.aspect, sy+oy+roll*ax)
+        self.horizon = self.initial_horizon+oy
+        self.motion = motion
+        self.optics = None
+        x, y = self.screen
+        self.rx = (x-.5-ox)*self.aspect
+        self.ry = self.horizon-y+roll*self.rx
+        self.project_light(x, y, self.sun)
+
+    def shadow(self, linear, z, seconds, strength):
+        # March toward the key for near occlusion. Treat out-of-frame light paths as open.
+        small = F.interpolate(z[None, None], size=self.grid, mode="area")[0, 0]
+        stop = distance(small)
+        shade = torch.zeros_like(stop)
+        for uv, ratio in self.shadow_steps:
+            blocker = 1-F.grid_sample((1-stop)[None,None], uv, align_corners=False)[0, 0]
+            hit = ((stop*ratio-blocker-.016)/(.03+.11*stop)).clamp(0, 1)
+            hit *= ((stop-blocker+.012)*22).clamp(0, 1)
+            shade = torch.maximum(shade, hit)
+        # A low-frequency cloud shadow moves across the surface in relative scene coordinates.
+        along = self.motion[3] if self.motion else 0.
+        x = self.rx*stop+.037*seconds
+        y = self.ry*stop
+        v = stop+along
+        a = 4.7*x+3.4*v+.39*torch.sin(13*x+6*v)
+        patch = torch.sin(a)+.47*torch.sin(7.3*x-6.7*v+4*y)+.15*torch.cos(18*x+13*v)
+        cloud = torch.sigmoid(3.4*(patch-.27))
+        mask = F.avg_pool2d((.47*shade+.68*cloud)[None, None], 7, stride=1, padding=3,
+                            count_include_pad=False)[0, 0]
+        sky_guard = ((.998-z)/.055).clamp(0, 1)
+        # Preserve detail in existing dark shade and leave the sky clear.
+        mask = self.expand(mask)*sky_guard*(linear.mean(0)/.07).clamp(0, 1)
+        tint = torch.tensor([.66, .58, .47], device=self.device)[:, None, None]
+        return linear*(1-(mask*strength).clamp(0, .92)*tint)
+
+    def grade(self, scene, amount):
+        # Mild film curve in perceptual space, with split toning and protected highlights.
+        rgb = scene.clamp(0, 1)**(1/2.2)
+        luma = .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]
+        curve = luma+.96*luma*(1-luma)*(luma-.55)
+        curve = .026+.966*curve
+        saturation = 1.08-.25*luma**4
+        color = curve+(rgb-luma)*saturation
+        cold = torch.tensor([-.064, .020, .05], device=self.device)[:, None, None]
+        warm = torch.tensor([.10, .019, -.082], device=self.device)[:, None, None]
+        color += 3.9*luma*(1-luma)*(cold*(1-luma)**2+warm*luma**2)
+        return (rgb+amount*(color-rgb)).clamp(0, 1)**2.2
+
+    def lens_warp(self, scene, amount):
+        # Inverse sampling with edge-constrained barrel distortion and subpixel RGB separation.
+        h, w = self.size
+        if self.warp is None or self.warp[0] != amount:
+            y, x = torch.meshgrid(torch.linspace(-1, 1, h, device=self.device),
+                                  torch.linspace(-1, 1, w, device=self.device), indexing="ij")
+            radius = ((x*self.aspect)**2+y*y)/(self.aspect**2+1)
+            distortion = 1-amount*(.009*radius+.002*radius**2)
+            split = torch.tensor([-.00095, 0., .00095], device=self.device)[:, None, None]
+            scale = distortion+amount*split*radius
+            self.warp = (amount, torch.stack((x*scale, y*scale), dim=-1),
+                         1-.155*amount*radius**1.55)
+        _, grid, vignette = self.warp
+        image = F.grid_sample(scene[:, None], grid, mode="bilinear", padding_mode="border",
+                              align_corners=True)[:, 0]
+        return image*vignette
 
     def expand(self, x):
         return F.interpolate(x[None, None], size=self.size, mode="bilinear", align_corners=False)[0, 0]
@@ -201,7 +283,10 @@ class Volume:
             self.cloud = torch.rand((7, 1730), generator=generator).to(self.device)
         px, py, pz, phase, power, size, wobble = self.cloud
         # Recycle particles at new lateral positions during the invisible part of the depth wrap.
-        advance = pz-speed*seconds/.57
+        along = speed*seconds
+        if self.motion:
+            ox, _, roll, along, speed = self.motion
+        advance = pz-along/.57
         cycle = torch.floor(advance)
         px = torch.remainder(px+cycle*.381966, 1.)
         py = torch.remainder(py+cycle*.754878, 1.)
@@ -212,6 +297,8 @@ class Volume:
         dy = (py-.5)*.57+.018*torch.cos(drift*.78)
         x = w*.5+h*dx/t
         y = h*self.horizon+h*dy/t
+        if self.motion:
+            x, y = x+w*ox-roll*h*dy/t, y+roll*h*dx/t
         # A short shutter spreads bright energy along the projected velocity.
         length = h*shutter/t
         vx = (speed*dx/t+.017*(.46+.45*wobble)*torch.cos(drift))*length
@@ -292,12 +379,17 @@ class Volume:
             scene = 1-(1-scene)*torch.exp(-extra)
         return self.response(scene, gain)
 
-    def render(self, rgb, z, seconds, settings, breakdown=False, shutter=.02, camera_layers=False):
+    def render(self, rgb, z, seconds, settings, breakdown=False, shutter=.02, camera_layers=False, finish_layers=False):
         fog, rays = settings["fog"], settings["rays"]
         linear = (torch.as_tensor(rgb, device=self.device).permute(2, 0, 1)/255)**2.2
         z = torch.as_tensor(z, device=self.device)
         focus, aperture = settings["focus"], settings["aperture"]
         result = {}
+        isolated = finish_layers or breakdown
+        if settings.get("shadows"):
+            linear = self.shadow(linear, z, seconds, settings["shadows"])
+            if isolated:
+                result["Shadows"] = self.encode(linear)
         lit = linear
         if fog or rays:
             tau, direct = self.integrate(z, seconds, rays)
@@ -317,6 +409,12 @@ class Volume:
         scene = self.defocus(lit, z, focus, aperture)
         if settings.get("dust") or settings.get("flare") or settings.get("auto_exposure"):
             scene = self.camera(scene, z, seconds, shutter, settings, result, breakdown or camera_layers)
+        if settings.get("grade"):
+            scene = self.grade(scene, settings["grade"])
+            if isolated:
+                result["Grade"] = self.encode(scene)
+        if settings.get("optics"):
+            scene = self.lens_warp(scene, settings["optics"])
         result["After"] = self.encode(scene)
         return result
 
@@ -340,6 +438,12 @@ def worker(job):
     rate = Fraction(1, job["unit"])
     fps = Fraction(len(clock)*job["unit"], sum(d for _, d in clock)).limit_denominator(100000)
     volume = Volume(w, h, cfg["sun"], cfg["horizon"])
+    tracker = None
+    if cfg["track_camera"]:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from tracking import Track, cv2
+        cv2.setNumThreads(3)
+        tracker = Track(w, h, cfg["horizon"])
     print(f"Rendering {len(clock)} frames on {volume.device}", flush=True)
 
     with ExitStack() as stack, torch.inference_mode():
@@ -382,8 +486,12 @@ def worker(job):
             z = np.frombuffer(mask, np.uint8).reshape(h, w).astype(np.float32)/255
             if cfg["near_white"]:
                 z = 1-z
+            if tracker:
+                volume.follow(tracker.step(rgb, z, float(pts*rate)))
+                if job["finish_layers"] or job["breakdown"]:
+                    write("Tracking", tracker.overlay(rgb), pts)
             frames = volume.render(rgb, z, float(pts*rate), cfg, job["breakdown"],
-                                   min(.04, .5*float(duration*rate)), job["camera_layers"])
+                                   min(.04, .5*float(duration*rate)), job["camera_layers"], job["finish_layers"])
             for name, data in frames.items():
                 write(name, data, pts)
             if (i+1) % 100 == 0:
@@ -398,17 +506,27 @@ def worker(job):
             writer = csv.writer(out)
             writer.writerow(("seconds", "weighted_luminance", "target_ev", "applied_ev"))
             writer.writerows(volume.exposure_log)
-    return {"device": str(volume.device), "outputs": list(streams)}
+    report = {"device": str(volume.device), "outputs": list(streams)}
+    if tracker:
+        with Path("Tracking.csv").open("x", encoding="utf-8", newline="") as out:
+            writer = csv.writer(out)
+            writer.writerow(("seconds", "status", "features", "inliers", "median_residual_px",
+                             "local_offset_x", "local_offset_y", "local_roll_rad", "travel", "speed"))
+            writer.writerows(tracker.log)
+        report["tracked_intervals"] = sum(row[1] == "tracked" for row in tracker.log)
+        report["held_intervals"] = sum(row[1] == "hold" for row in tracker.log)
+    return report
 
 
 def apply(source, dest, *, depth=None, home=None, size=266, fog=.18, rays=1.4,
           sun=(.105, -.055), horizon=.52, focus=.8, aperture=8., near_white=False,
           breakdown=False, dust=0., travel=0., flare=0., auto_exposure=False, ev_bias=0.,
-          camera_layers=False):
+          camera_layers=False, track_camera=False, shadows=0., grade=0., optics=0., finish_layers=False):
     from catalog import reader_environment
     from depth import clock, create, locate
     from finish import ffmpeg, local_input, measure, run, timeline
-    validate(fog, rays, sun, horizon, focus, aperture, dust, travel, flare, auto_exposure, ev_bias)
+    validate(fog, rays, sun, horizon, focus, aperture, dust, travel, flare, auto_exposure, ev_bias,
+             track_camera, shadows, grade, optics)
     if near_white and depth is None:
         raise ValueError("The automatic estimate already uses black near and white far")
     if dest.exists() or dest.is_symlink():
@@ -423,7 +541,8 @@ def apply(source, dest, *, depth=None, home=None, size=266, fog=.18, rays=1.4,
     root, python = locate(home)
     settings = dict(fog=fog, rays=rays, sun=sun, horizon=horizon, focus=focus,
                     aperture=aperture, near_white=near_white, dust=dust, travel=travel,
-                    flare=flare, auto_exposure=auto_exposure, ev_bias=ev_bias)
+                    flare=flare, auto_exposure=auto_exposure, ev_bias=ev_bias, track_camera=track_camera,
+                    shadows=shadows, grade=grade, optics=optics)
     dest = dest.absolute()
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
@@ -443,7 +562,8 @@ def apply(source, dest, *, depth=None, home=None, size=266, fog=.18, rays=1.4,
             raise ValueError("Depth timing differs from the picture")
         job = dict(inputs=inputs, depth=plate, binary=binary, reader_env=reader_environment(),
                    width=info["width"], height=info["height"], unit=unit, clock=timings,
-                   settings=settings, breakdown=breakdown, camera_layers=camera_layers)
+                   settings=settings, breakdown=breakdown, camera_layers=camera_layers,
+                   finish_layers=finish_layers)
         (work/"job.json").write_text(json.dumps(job), encoding="utf-8")
         env = {k:os.environ[k] for k in ("SystemRoot", "TMP", "TEMP", "LOCALAPPDATA", "HOME",
                                          "USERPROFILE", "CUDA_VISIBLE_DEVICES", "LANG", "LC_ALL")
@@ -455,7 +575,7 @@ def apply(source, dest, *, depth=None, home=None, size=266, fog=.18, rays=1.4,
                         str(Path(__file__).resolve()), "--worker"], cwd=tmp, env=env, check=True)
         report = json.loads((work/"run.json").read_text(encoding="utf-8"))
         for name in report["outputs"]:
-            if name not in ("After", "Fog", "Rays", "Focus", "Dust", "Flare", "Exposure"):
+            if name not in ("After", "Fog", "Rays", "Focus", "Dust", "Flare", "Exposure", "Tracking", "Shadows", "Grade"):
                 raise ValueError("Unexpected render output")
             path = output/(name+".mp4")
             run(binary, ["-v", "error", "-xerror", *local_input(work/path.name)[0], *inputs,
@@ -472,6 +592,8 @@ def apply(source, dest, *, depth=None, home=None, size=266, fog=.18, rays=1.4,
                 (depth.parent/filename).rename(output/filename)
         if auto_exposure:
             (work/"Exposure.csv").rename(output/"Exposure.csv")
+        if track_camera:
+            (work/"Tracking.csv").rename(output/"Tracking.csv")
         report.update(settings=settings, matched_frames=len(stamps), automatic=automatic,
                       width=info["width"], height=info["height"], audio="source stream copy if present",
                       method="16 relative depth samples, screen-space shadows, approximate lens blur")
@@ -509,5 +631,10 @@ if __name__ == "__main__":
         parser.add_argument("--auto-exposure", action="store_true", help="Use a time-adaptive exposure meter")
         parser.add_argument("--ev-bias", type=float, default=0., help="Automatic exposure bias in stops, -1 to 1")
         parser.add_argument("--camera-layers", action="store_true", help="Isolate each new camera effect on the atmosphere composite")
+        parser.add_argument("--track-camera", action="store_true", help="Estimate relative travel and local pose from the input. Overrides --travel")
+        parser.add_argument("--shadows", type=float, default=0., help="Moving soft surface shadows, 0 to 1")
+        parser.add_argument("--grade", type=float, default=0., help="Warm sunlight, cool shade and a film curve, 0 to 1")
+        parser.add_argument("--optics", type=float, default=0., help="Subtle radial barrel distortion, color separation and edge falloff, 0 to 1")
+        parser.add_argument("--finish-layers", action="store_true", help="Export tracking overlay, shadow preview and graded pre-lens stage")
         parser.add_argument("--breakdown", action="store_true", help="Export each enabled effect separately")
         print(json.dumps(apply(**vars(parser.parse_args()))))

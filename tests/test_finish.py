@@ -6,6 +6,7 @@ import csv
 from fractions import Fraction
 import json
 import os
+import random
 import shutil
 from unittest.mock import patch
 import sys
@@ -21,6 +22,15 @@ sys.path.pop(0)
 
 
 class Curves(unittest.TestCase):
+    def test_tracking_and_grade_options(self):
+        base = (0, 0, (.5, -.1), .5, .4, 0)
+        atmosphere.validate(*base, track_camera=True)
+        for option in ("shadows", "grade", "optics"):
+            atmosphere.validate(*base, **{option: .5})
+            for bad in (float("nan"), -.1, 1.1):
+                with self.assertRaises(ValueError):
+                    atmosphere.validate(*base, **{option: bad})
+
     def test_exposure_time_steps_and_limits(self):
         self.assertEqual(atmosphere.meter_step(None, .19, 0), (0, 0))
         self.assertEqual(atmosphere.meter_step(None, .001, 0), (1.5, 1.5))
@@ -248,6 +258,37 @@ class Media(unittest.TestCase):
             left = max(max(gray[i*480:i*480+216]) for i in range(270))
             right = max(max(gray[i*480+264:(i+1)*480]) for i in range(270))
             self.assertGreater(right, left+10)
+
+    @unittest.skipUnless(os.getenv("FOLKEX_VDA_TEST_HOME"), "Optional local VDA interpreter")
+    def test_known_pan_and_finish(self):
+        # Translate one seeded texture without relying on footage or external downloads.
+        src, plate, out = self.work/"pan.mp4", self.work/"mask.mp4", self.work/"shot"
+        texture = self.work/"field.pgm"
+        texture.write_bytes(b"P5\n544 270\n255\n"+random.Random(71).randbytes(544*270))
+        self.call("-loop", "1", "-framerate", "25", "-i", texture,
+                  "-vf", "crop=480:270:x=2*n:y=0", "-frames:v", "15", "-pix_fmt", "yuv420p",
+                  "-c:v", "libx264", "-crf", "8", src)
+        self.call("-f", "lavfi", "-i", "color=gray:s=480x270:r=25", "-frames:v", "15",
+                  "-c:v", "libx264", plate)
+        report = atmosphere.apply(src, out, depth=plate, home=os.environ["FOLKEX_VDA_TEST_HOME"],
+                                  track_camera=True, shadows=.75, grade=.85, optics=.66,
+                                  finish_layers=True, fog=0, rays=0, aperture=0)
+        self.assertEqual(report["tracked_intervals"], 14)
+        self.assertEqual(report["held_intervals"], 0)
+        self.assertEqual(set(report["outputs"]), {"After", "Tracking", "Grade", "Shadows"})
+        with (out/"Tracking.csv").open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 15)
+        self.assertAlmostEqual(float(rows[-1]["local_offset_x"])*480, -28, delta=1)
+        self.assertLess(abs(float(rows[-1]["local_offset_y"])*270), 1)
+        self.assertLess(abs(float(rows[-1]["local_roll_rad"])), .005)
+        def picture(name):
+            return self.call("-i", out/(name+".mp4"), "-frames:v", "1",
+                             "-pix_fmt", "gray", "-f", "rawvideo", "-")
+        shadows, grade, final = map(picture, ("Shadows", "Grade", "After"))
+        self.assertNotEqual(grade, shadows)
+        self.assertNotEqual(grade, final)
+        self.assertEqual(len(final), 480*270)
 
     def test_time_and_audio(self):
         src = self.work/"scene.mp4"

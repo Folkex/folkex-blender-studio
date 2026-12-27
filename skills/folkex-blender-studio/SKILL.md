@@ -1,6 +1,6 @@
 ---
 name: folkex-blender-studio
-description: Use Make It Real to improve visual realism in pictures, illustrations, products, architecture, video, animation, VFX, Blender, Three.js and games. Use Video Depth Anything for automatic video depth extraction, volumetric fog, sun shafts, depth of field, floating dust, lens flare and automatic exposure. Also review Blender lessons, check missing assets, diagnose anatomy, fur, motion and physics or build editable studies.
+description: Use Make It Real to improve visual realism in pictures, illustrations, products, architecture, video, animation, VFX, Blender, Three.js and games. Use Video Depth Anything for automatic video depth extraction, volumetric fog, sun shafts, depth of field, floating dust, lens flare, automatic exposure, camera tracking, moving shadows, cinematic color grading and lens distortion. Also review Blender lessons, check missing assets, diagnose anatomy, fur, motion and physics or build editable studies.
 ---
 
 # Folkex Studio for Blender
@@ -40,6 +40,8 @@ For a request to extract a video depth map, run [depth.py](scripts/depth.py) loc
 For volumetric fog, sun shafts or depth of field on SDR video, use [atmosphere.py](scripts/atmosphere.py) and the [shot controls](references/make-it-real.md#fog-sun-shafts-and-focus). Pass an existing registered movie with `--depth`. When estimating depth from original footage is appropriate, omit that flag. Set unrequested effects to zero. Select the sun position and focal plane from the shot. Deliver matched frames and use `--breakdown` when comparing effects. Identify the screen-space approximation.
 
 For dust motes, cinematic lens flare or automatic exposure, follow the [camera controls](references/make-it-real.md#dust-lens-flare-and-automatic-exposure). To extend a previous shot use the original source, saved depth and previous settings once. Use `--camera-layers` to show each new effect on that base. Review the exposure trace, light direction and motion in the encoded result.
+
+For camera motion, soft moving shadows, cinematic grading or subtle optical distortion on a video shot, follow [tracking and finishing](references/make-it-real.md#tracking-and-finishing). Check the tracking record and inspect occlusions. Keep the input camera path intact. Distinguish a relative motion estimate from calibrated camera reconstruction. Keep tracked video work separate from native scene rendering and gameplay checks.
 
 ## Matching studio examples
 

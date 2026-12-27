@@ -113,6 +113,18 @@ python skills/folkex-blender-studio/scripts/atmosphere.py build/flight-high.mp4 
 
 Inspect `build/camera/After.mp4` next to `build/light/After.mp4`. Watch the jet silhouette and the bright sky. Open `Exposure.csv` to see adaptation over time. For isolated camera layers and a road-shot example see the [camera controls](../../skills/folkex-blender-studio/references/make-it-real.md#dust-lens-flare-and-automatic-exposure).
 
+## Tracked light, shadows and color
+
+![North Passage before and after relative tracking, shadows, grading and optical distortion](../../docs/preview/tracked-grade.png)
+
+Use the same source movie and registered distance estimate as in the previous example. Let measured motion drive forward travel. The original camera path remains intact.
+
+```sh
+python skills/folkex-blender-studio/scripts/atmosphere.py build/flight-high.mp4 build/track --depth build/light/Depth.mp4 --fog .12 --rays .95 --focus .09 --aperture 6 --sun .302 -.035 --horizon .39 --dust 1.55 --flare 1.45 --auto-exposure --ev-bias .12 --track-camera --shadows .50 --grade .78 --optics .68 --finish-layers
+```
+
+Compare `build/camera/After.mp4` with `build/track/After.mp4`. Check highlights, the aircraft silhouette and the horizon. Look at the feature overlay and any held intervals in `Tracking.csv`. For camera footage, see the [road-shot settings and limitations](../../skills/folkex-blender-studio/references/make-it-real.md#tracking-and-finishing).
+
 ## Product film
 
 ![Same camera with simple color swatches and with material response under a three-light setup](../../docs/preview/real-product.png)

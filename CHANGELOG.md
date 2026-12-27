@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 · Relative camera tracking and finishing · 27 December 2026
+
+- Register light and particles to local camera movement with forward and backward optical flow, a robust depth-weighted motion fit and a per-frame tracking record. Hold the pose when evidence is weak.
+- Add optional soft moving shadows, a warm and cool film curve, gentle barrel distortion, edge color separation and lens falloff. Keep existing shots unchanged when the new controls are off.
+- Export a motion overlay, a surface shadow preview and a pre-lens movie for comparison. Include a controlled pan test and a North Passage example.
+
 ## 0.6.0 · Dust, lens flare and adaptive exposure · 27 December 2026
 
 - Project seeded particles through the light field with depth occlusion, forward motion, a short shutter and focus-dependent softness. Use source time for wind and camera motion.

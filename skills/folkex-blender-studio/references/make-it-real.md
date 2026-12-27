@@ -90,6 +90,20 @@ python scripts/atmosphere.py input/road.mp4 output/camera --depth input/Depth.mp
 - `--auto-exposure` meters the atmospheric composite before particle glints and flare. Log-average luminance favors the center. Adaptation darkens faster than it brightens and uses actual frame intervals. `--ev-bias` offsets the target by up to one stop in either direction. Total gain is limited to ±1.5 stops. Check `Exposure.csv` for time, luminance and target versus applied stops. Treat each cut separately.
 - `--camera-layers` saves each active camera effect on the same atmospheric base. Compare `Dust.mp4`, `Flare.mp4` and `Exposure.mp4` against that base. `After.mp4` combines everything. Use `--breakdown` to include the individual atmosphere passes too.
 
+### Tracking and finishing
+
+Use the original SDR shot, its own registered depth movie and the [local video depth environment](#local-video-depth-setup) including OpenCV. Split edits first. Use separate source renders for editable 3D scenes. The following command extends the preceding road settings. Remove any unwanted effects and explicitly zero the earlier default fog, rays and aperture for a finishing-only request.
+
+```sh
+python scripts/atmosphere.py input/road.mp4 output/track --depth input/Depth.mp4 --fog .18 --rays 1.55 --sun .105 -.055 --horizon .52 --focus .8 --aperture 8 --dust 1.95 --flare 1.85 --auto-exposure --track-camera --shadows .73 --grade .94 --optics .86 --finish-layers
+```
+
+- `--track-camera` replaces manual travel with an estimate. Forward and backward flow reject inconsistent points. A robust fit uses relative disparity to separate radial expansion from lateral movement and roll. Orientation offsets re-anchor during forward travel to contain drift. Light, flare and particle placement follow these local estimates. This does not stabilize the source or recover metric speed, focal length or a global 3D camera path.
+- Inspect `Tracking.csv`. The first observation initializes the tracker. Later rows show tracked or held intervals, accepted feature counts, median model residual in source pixels, normalized local offsets, roll in radians and relative travel. Low support holds pose and stops forward advance. Review these intervals and flag drift, independently moving objects and scene cuts. Use a dedicated matchmove for camera reconstruction.
+- `--shadows` combines soft occlusion from depth samples toward the light with a simulated moving cloud shadow. It protects the far sky and existing dark regions. Check passing foliage, moving vehicles and the horizon. Hidden geometry and actual cloud cover are unknown.
+- `--grade` adds contrast, cooler shadows and warm highlights. `--optics` applies gentle barrel distortion, RGB separation and falloff near the edges. All three sliders run from 0 to 1 and default to zero. Keep optics off for pixel registration or composite protected titles and instruments afterward.
+- `--finish-layers` saves `Tracking.mp4` with fourfold flow vectors, `Shadows.mp4` on the ungraded source and `Grade.mp4` immediately before lens distortion when those effects are active. Compare the last file with `After.mp4` at the same timestamp. The overlay is diagnostic only. Use a matching before-and-after view, inspect motion at speed and report what remains untested. Offline processing time is independent of game frame rate.
+
 ### Atmospheric depth in finished footage
 
 When distance separation is the problem and a registered depth plate is available, use the distance pass. Read the plate convention first. Black near and white far is the default. With a white-near matte add `--near-white`. Prefer a rendered distance pass for editable scenes. Use automatic video depth for original footage without a plate. For a missing required original, request the matching export. Review hair, glass, reflections, cuts and fast occlusions manually.

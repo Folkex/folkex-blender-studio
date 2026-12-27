@@ -1,5 +1,9 @@
 # Changelog
 
+## Directory snapshot 0.1.0
+
+- Staged the verified plugin tree at plugins/folkex-studio for private directory review. The personal installation remains separate.
+
 ## Unreleased · Private preview
 
 - Applied GPL-3.0-or-later to five Blender programs and three Blender tests. Retained MIT for guides and independent tools. Added both license texts to the skill and documented rights for the seasonal artwork.

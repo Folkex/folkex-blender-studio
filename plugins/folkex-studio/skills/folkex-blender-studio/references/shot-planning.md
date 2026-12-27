@@ -1,0 +1,939 @@
+# Reading camera, edit and sound
+
+Start with the attention change. Describe what a viewer should notice first, what makes their gaze move and where it should settle. Treat camera choices, performance, lighting, sound and editing as independent evidence. Use a recording and existing project data for study. Reserve new shots for a production request.
+
+## Fit the story to available production time
+
+Before committing to a shot list, describe the moment the audience needs to understand. Record three constraints separately. Count hands-on hours after other commitments, usable machine time on the available hardware, and funds actually approved for this film. Leave unknowns open. A person's occupation says little about any of these.
+
+For each candidate shot, list new assets, animation, simulation, rendering and revision work. Count a shared asset once and include shot-specific adjustments wherever it appears. Use existing measurements from comparable shots to estimate machine time. Check whether a long render would occupy the same workstation needed for animation. Leave room for another pass on the most uncertain shot.
+
+If the plan falls short, compare two descriptions of the same beat. A character can recognize an arrival through a familiar sound, a turn and a change of expression in an existing room. A reverse angle showing the visitor may require another rig and a new set. Keep the reverse if the visitor's identity is essential and the audience cannot infer it. Confirm any change to an approved reference or required asset with the owner.
+
+## Decide which part of a shot can teach a new skill
+
+Count current skills as a fourth constraint. Separate three machine costs as well. Can the artist navigate the set, can a representative frame start rendering within memory, and can the full sequence finish in time? A hardware label or a smooth view of an empty room answers none of these on its own. For a new design, include time to learn, fit and revise any approved asset. Keep required source assets fixed.
+
+Take a small pet crossing under a bench. From floor height, one leg of the bench gives scale. A stripe of light and the moving shadow can lead the eye toward the gap. Mark the instant the pet turns. Does the leg hide the eyes at recognition, or does it hide only the approach? Keep the head clear for the moment that carries the story. A locked view may already have enough motion.
+
+Separate motion caused by contact or gravity from a choice the viewer should recognize. A swinging tag can trail a stop. It cannot establish whom the pet noticed. Identify the gaze target, the delay before the head follows and the hold that lets the viewer read intent. If this performance is the unfamiliar part, keep the camera and set familiar. In a later shot, a single camera move can be the new skill. Give it a specific success condition, such as revealing the face without losing the planted paw.
+
+## Find a premise in a familiar sound or gesture
+
+Record the observation first. A pet lifts one ear when a key turns and keeps looking at the door after the sound stops. Leave the feeling open. What if two people use the same door, and the pet can tell them apart from their steps? The question gives the viewer something to discover.
+
+| Moment | What the viewer can notice | What the next shot must add |
+| --- | --- | --- |
+| An ordinary arrival | The ear turns toward a key. | Establish the direction of the sound. |
+| A wrong guess | The pet stays curled up as the steps pass. | Give the audience time to notice the lack of a greeting. |
+| A familiar rhythm | The ear leads again, then the whole body uncurls. | Let the difference in response carry the recognition. |
+
+Keep several possible orders before choosing. Mark where each image, lighting change or sound first came to mind. If a cut adds only another attractive view, specify what new evidence it offers. When the sound is essential, consider what a silent viewer could infer from a moving shadow or a pause at the threshold. Check the selected version against the available assets and time. Record audience response separately from any estimate of how the story will travel.
+
+## Keep a short brief honest as estimates change
+
+Write one sentence with a point of view, an intended audience and a change the audience can notice. For a homecoming, a pet waiting under the kitchen table might recognize someone before a visitor at the door does. The owner should be able to spot what gave the arrival away. A claim about repeat visits or sharing needs its own evidence.
+
+- **Running time.** Keep the current target beside earlier ranges and the reason for the change. At 24 fps, twelve seconds allow 288 frames. Reserve time for the look and the last hold before dividing the balance across the approach. An extra cut may cost preparation even if the edit stays the same length.
+- **Hardware.** Name the creation machine, the machine used to capture a demonstration and the intended playback device. Note which ones were actually tested. A recording that runs well on a desktop gives no frame-time or memory measurement for a phone.
+- **Time and money.** For each option list the hours it might save, integration and revision hours it adds, the approved cost and the source of each estimate. Record a range if uncertain. An allowance alone establishes neither availability nor a purchase.
+- **Scope.** Label a proposed experiment separately. For example, a moving camera and a simulated curtain each require different review passes. Which one reveals the arrival? Account for the extra occlusion checks or a cache rebuild before committing to both. Preserve agreed requirements and record any unresolved dependency.
+
+## Turn reference images into decisions for the edit
+
+Start with a subject, then narrow it to visible questions. For a pet emerging from a blanket, a wide view may explain how the cloth rests on a cushion. A closer view may show where the nap changes direction under pressure. A sequence can answer when the fabric falls away from the ear. A single attractive still cannot resolve all three.
+
+Keep the origin, intended use and limitations with each reference. Group examples by the question they answer. Separate private study material from assets cleared for delivery. For original design, describe the useful relationship in your own words and choose a silhouette and staging suited to the new character. For an exact comparison, retain the specified sources and flag any missing original.
+
+For each timed panel, record the incoming cue, the first readable action, the outgoing cue and any open choice. Keep spoken words, action notes and alternatives in separate fields. A note about wind suggests intended motion. Look for scene evidence before attributing that motion to a force field.
+
+Compare a draft and a finished sequence by a shared event, such as the second knock. Count frames from the knock to the first ear movement in each version. A draft still may become a turn, a pause and a step across three cuts. Check whether the viewer still sees the ear before the face, whether the pause survives and whether the gaze lands on the door. Report each change separately. If two treatments remain on the board, mark which one the final shot actually uses.
+
+## Know when to narrow a reference search
+
+Keep three observations beside a promising image. A photo shows a metal tag hanging below a collar. It suggests a pet stopping at a familiar door. The photo leaves open how far the tag swings, how it sounds and which way the pet looks. Use a moving reference for the swing and a separate observation for the response. Verify the species, place or activity from reliable context before treating a search result as representative.
+
+When new results keep repeating the same ideas, choose the missing detail that would change the shot. Search for the joint where the tag hangs, the lighting on worn metal or the delay after a sudden stop. For an original sequence, a close shot of the tag coming to rest can save a wide view only if the surrounding shots already tell us who stopped and where. Keep the face visible if recognition is the point.
+
+Inspect how the board stores each image. A local note can display an external address through a cached preview. Distinguish a remote link, an embedded image and a separate local file. Check the actual target, creator, permitted use and source quality. Keep model availability separate from image access. A catalog thumbnail cannot confirm the back of the tag, a working pivot, the scale of the attachment or permission to distribute it.
+
+## Compare the timed edit with the moving storyboard
+
+Use the same shot IDs, frame rate, cut points and sound cues for the first comparison. In an existing edit, align the viewport sequence above the still panels. Toggle between versions at the same frames. Check the start, the moment of greatest overlap, the last readable pose and the first frame of the next shot. If the cue is already late in both versions, revisit the timing. If the moving view alone hides the action, check the path, foreground and framing first. Preserve both versions when revising the cut.
+
+Name the observer. Where are their eyes, what can they see and what prompts them to move? A pet looking up at a returning owner can be framed from above with a downward tilt. The pet's gaze points up. Write those directions separately. A low camera can also look straight ahead at the pet's eye level. Check the ears, posture, distance and pause before attributing a feeling to the angle.
+
+Consider a pet stepping around a chair as a latch clicks. In a still panel both ears clear the seat. In motion the near leg briefly covers the first ear turn. Record the obscured frames against the click and the next cut. A later camera move might preserve the reaction. If the viewer is meant to discover the pet only after the sound, the obstruction may already serve the shot.
+
+### Keep a shot list that helps the next session
+
+For each shot record the current edit version, inclusion, reference, technique, estimated effort, actual effort and next decision. Track work status, frames delivered and review outcome separately. An old render can cover every frame while a revised shot awaits review. A blank delivery field means unknown until verified. Keep removed shots identifiable so their work remains in the cost history without counting toward current coverage. A useful revision note names the moment and what obscures it, such as the chair leg crossing the ear on the click.
+
+## Inspect a model along the planned view
+
+Give each candidate a purpose in the edit. For a new design, separate a useful reference, a possible production asset and an approved dependency. Save the exact creator, asset ID, revision if available and use restrictions with the proposed shot. Two results with the same subject can have different geometry, maps and permissions. A collection groups listings. A hosted player inside a note still points to an external service. Keep the reference record readable without the player.
+
+Consider a pet nudging a dish. A high view of a scan might show a crisp pattern and an intact rim. Follow the intended move down to eye level. Inspect the outer edge, the underside near the floor, the far side as the bowl turns and any piece of the photographed surface attached to the base. A hole first exposed halfway through the move matters even when both end views look clean. Record the affected views and leave the cause open until the mesh and material can be inspected.
+
+- Check geometry and surface evidence separately. A low triangle count can coexist with convincing worn paint. Look for an actual normal map, a silhouette change and a moving highlight before explaining how the wear was made.
+- Check the action. A spoon and dish appearing together may be joined in one scan. A stream of liquid may be static geometry. Verify independent transforms or animation data before relying on separation or motion.
+- Check the reason to keep the prop. An object remembered from childhood can motivate a personal film. If the audience changes, identify the gesture that makes that memory readable to someone seeing it for the first time. Keep unresolved items off the approved list and preserve the original for any exact comparison.
+
+## Separate a sound search from the length of the edit
+
+Start with what a sound must leave room for. A pet hears a soft latch, raises one ear and waits. Identify the interval where the latch must be clear and the pause the viewer needs to see. In an existing edit, check those intervals with the picture and each available sound layer. A description of excitement tells us little about whether the latch survives the mix.
+
+Record the target duration, actual search bounds, sort order, full source duration and region used in the cut. Sorting the shortest items first still respects the minimum in a duration filter. An alternate mix, a selection from a longer file and a separate short version can share a title. Check the source identifier and version, timeline in and out, frame rate and any fade. A playhead timecode may include a program start offset. Read the duration field separately.
+
+- A catalog tag can suggest a direction. Ask whether the choice supports this particular action and setting and which assumptions about the audience it makes. A place name alone cannot establish that fit.
+- A screen recording may contain microphone speech, a separate transition and one finished excerpt while omitting the audition feed. Mark comparisons you cannot hear as unresolved. A progress bar and a presenter's reaction do not recover the missing sound.
+- Keep source access, permission for this use and a proposed budget separate. If a picture track is empty, mark the audio as a timing reference. Wait for the first assembled cut to evaluate the response and its pause.
+
+## Read a rough cut before moving it into 3D
+
+Start with the timing layer. In Resolve, **Show Music Beats** on the audio clip can expose possible transition points. Check which guides come from analysis, which markers belong to the clip, which sit on the timeline ruler and where an actual edit occurs. Compare the sound with the moment the image becomes readable. A number on black needs less recognition time than a small ear moving against a patterned wall.
+
+Watch the outgoing and incoming frames in the trim viewer, then check the single program image on each side of the cut. An adjacent number during a trim may belong to a different frame. For a rapid opening, check intermediate frames as well. A regular sampling interval can miss an entire shot.
+
+| Evidence in the edit | Question for the storyboard |
+| --- | --- |
+| One picture under a series of short titles | Are these new views or successive phases of one gesture? Record which contacts each phase needs. |
+| Two pictures held together over one title | Does one action require both elements? Check whether the character can reach both without hiding its face. |
+| Staggered title starts with one shared end | Which elements accumulate in the same composition? Check the last overlap for space and count the assets still missing. |
+| Black during continuous sound | Inspect all enabled layers and the output range. Confirm whether the gap is an intended pause, an uncovered interval or the end of the picture. |
+
+Track the timing slot and the subject separately. A close-up of a tag can move to a later slot while the earlier slot acquires a view of the door. Record both new neighbors. A discussed change belongs in the alternatives until it appears in playback. Check for unused stills parked beyond the intended end.
+
+### Use rough motion to identify the next question
+
+For a pet riding in a basket, a vibrating buckle can suggest a rough path. In a rough cut, identify whether the motion comes from a transform on a still or an effect such as Camera Shake. If both speed and amount changed between previews, neither change can be evaluated alone. When inspecting pasted attributes, check the source, destination, selected effect group and keyframe timing. Recheck the destination crop and whether the buckle stays readable.
+
+For the 3D pass, decide which motion the observer shares with the basket, where the strap flexes and when the pet compensates. A shake over the whole image cannot answer those questions. Carry over the useful timing and leave the physical explanation open until the moving view supports it.
+
+## Check a brief insert in the moving storyboard
+
+Suppose a pet's ear turns toward the sound of a latch. The cut gives the turn 18 frames at 30 fps. With six extra frames at each end for editing, the preview needs 30 frames. For an inclusive range starting at frame 81, end at 110. Check the clip rate and the timeline rate before judging the speed of the response.
+
+1. **Check the crop at delivery size.** For square pixels, 800 by 600 at 200% produces 1600 by 1200. At 400% it produces 3200 by 2400. Both remain 4:3. A portrait cut needs a separate framing check. Use a known body dimension to judge scale and view the ear at both ends of its turn.
+2. **Check the outline before blur.** A distant rail can appear to grow from the ear. Inspect the camera view and a side view to distinguish an overlap in projection from physical contact. In an original layout, try moving the rail sideways. Recheck the whole turn. A gap in the first frame can close at the peak of the action.
+3. **Identify what holds focus.** If a focus object is assigned, locate its origin or the selected bone. A grayed distance value cannot tell you whether the near eye stays sharp. Check the actual focal plane as the head moves. Log the aperture after any undo.
+4. **Watch the insert at speed.** Start with the ear movement alone. If an existing camera preset sweeps the ear off screen, check the largest excursion inside the cut. Inspect any flat effects card from the side too. A change of angle can expose an edge or detach the effect from its source.
+
+### Trace a darker preview back through the handoff
+
+Match one frame by content in the viewport, exported sequence and edit. Record whether Material Preview used scene lights and the scene world. A named environment in a side panel alone cannot establish the lighting in that view. Check the source color space, any baked display transform, the editor's input interpretation and its output view. Verify whether the intended viewing transform is missing or applied twice. An EXR extension and a darker image alone cannot identify the cause. Leave the lighting decision open until the same frame agrees under equivalent viewing conditions.
+
+## Choose storyboard detail by the decision it supports
+
+For an original shot, spend detail where it could change the decision. For a reference match, keep the agreed assets and versions. A missing source blocks that comparison.
+
+| Question | Useful evidence | What could invalidate it |
+| --- | --- | --- |
+| Will the pet fit through the opening? | A figure of known height at the threshold and simple solids for the opening and step. Check foot contact in a side view. | A figure nearer the lens can make the opening seem too small. |
+| Will a photographed surface hold up? | A mesh plane with a shallow recess and a separate raised sill. Inspect the UVs of each part from the intended camera. | Side faces can stretch, edges can repeat and shadows in the photograph may conflict with the scene light. |
+| Will the pet's tag clear the frame as it swings? | The approved tag model at the measured attachment point, with a simple frame around it. Check both extremes. | A generic block omits the loop that catches on the edge. A front view can hide an intersection. |
+
+In Blender, distinguish a reference image from an editable image mesh by checking the selected object's type. A momentary menu highlight can be misleading. For a surface using **Project from View**, record the view and selected faces. Inspect the resulting UV island over the source image. If a recognizable feature appears twice, check which patch the new geometry samples. A small clean patch can serve a temporary layout. Recheck seams and stretched pixels throughout any camera move.
+
+### Check what changes together
+
+- **Set layout.** If modifying one awning changes its neighbors, inspect the mesh data users. Alt+D creates linked duplicates. Object transforms can differ while mesh edits propagate. For independent geometry, check that a Shift+D duplicate has separate mesh data. Materials may still be shared.
+- **Camera.** A shorter focal length at a fixed camera position and sensor size admits more of the set. It leaves the perspective relationships of existing points unchanged. Moving closer to recover the pet's original screen height changes those relationships. Count the newly visible surfaces before budgeting detail.
+- **Motion.** A camera offset changes the portion of a shake pattern in the cut. Retiming the assembled clip also changes the pet's blink and any drifting haze. If only the haze misses the cue, inspect its source frames, offset, loop and opacity connection first. Check whether the movie's color or alpha output actually drives transparency.
+- **Edit.** When transferring a grade between compatible clips, verify the source and destination and select only Color Correction in Paste Attributes. Compare the same frame with the grade enabled and bypassed. Check the margins for exposed placeholders and compare the cut at normal speed. A bypass test shows the effect of the correction. It cannot establish the correct input transform.
+
+## Inspect a small moving detail in a close shot
+
+Suppose the viewer rides beside a pet in a bicycle basket. A charm swings on its collar. The viewer should be able to read the charm once and sense the bicycle moving.
+
+1. **Check the attachment.** In a working copy, place the 3D cursor on the intended anchor. Selection to Cursor brings a single object's origin there. If the origin is at the center of the pendant, the loop will miss the anchor. Inspect the contact from the side and below. When adjusting a loop with proportional editing, compare the affected region with Connected Only on and off. A nearby loose piece can move with the loop. A disconnected part that should follow may instead stay behind.
+2. **Protect the face.** For art you have permission to project, lay the face over its design. Inspect the rim and the returns around any inset at the most oblique frame. A line of pixels can stretch across a deep recess. Keep the front island fixed while unwrapping those faces separately. Check for repeated lettering and light baked into the image.
+3. **Isolate a bright streak.** Check which channel of a packed texture actually feeds Roughness and how it is remapped. Leave the color path alone for that test. Compare the result under the same light and view. Changing tint, bevel width and the normal connection together obscures the cause. Disconnecting displacement can leave the normal detail intact.
+4. **Check the focus during the swing.** Sampling a distance with the eyedropper records a value for the current pose. Move to the nearest and farthest poses and check it again. With a focus target, verify where the target sits relative to the lettering. A hinge can stay in focus while the face swings away. When comparing lenses, record any camera move needed to keep the charm the same size.
+
+### Measure the ride before adding shake
+
+Draw the parent chain. A camera parented to the swinging charm inherits the very motion the viewer should see. For a basket-mounted camera, let the camera and the pet share the basket's travel, then keep the pet's movement relative to the basket. Check the world pose immediately after parenting, and again after moving the parent. Keep Transform preserves the pose at the changeover. It cannot guarantee the intended motion afterward.
+
+Use evenly spaced stationary markers beside the path for a timing check in an original layout. Verify spacing in world units. An Array modifier's Relative Offset is a multiple of the object's extent on that axis. If two adjacent posts are 2 m apart and cross the same screen line 12 frames apart at 24 fps, a straight pass at constant heading and fixed lateral distance suggests 4 m/s. Count intervals between crossings. Three crossings give two intervals. Check several gaps for unintended easing. A turning camera invalidates this simple estimate.
+
+Play just the edited range with shake off. If no marker passes, check the cut length, marker position and camera crop before speeding up the rig. With shake restored, log influence, scale, speed and offset separately. Inspect the largest excursion for clipped lettering and confirm that the passing marker stays visible. A good full-length preview can lose both cues in a short cut.
+
+## Check what a short orbit proves
+
+For a pet watching a painted ball, decide whether to hold the near eye or the design on the ball. A camera orbit can keep one feature in place while revealing the back of the other.
+
+- **Set the pivot.** In a working layout, put a Plain Axes Empty at the chosen point. Check its depth in a second view. Parent the camera to it while preserving the starting pose, then rotate the Empty. Look for apparent drift at the first, middle and last used frames. Orbiting a fixed point will not track a moving eye.
+- **Read the timing.** In the timeline, select the relevant keys and inspect interpolation. Keyframe Type changes how a key is marked. Linear interpolation on one rotation axis gives a constant rate on that channel. At 30 fps a turn from 0 to 60 degrees over frames 1 through 181 spans 180 intervals, or six seconds. The cut from frame 46 to frame 76 spans one second of motion and ten degrees. Check the actual on-screen path separately. A drifting pivot or a shake layer can change it.
+- **Check the hidden surface.** A front photograph projected from the camera can preserve the design in that one view. On a closed sphere, near and far surfaces can land on the same pixels. Look for mirrored markings, white edges and photographic shadows at the side of the turn. Mark the range over which the projection is usable. An approved wrap for a rotating object needs its own check around the seam.
+- **Check the ground.** Follow World Output back to the connected environment image and its vector input, including any ground projection. A thumbnail in a browser can refer to a different image. Look across the join with the mesh floor as the camera moves. Matching color can conceal a shift in grain size, a height discontinuity or a missing contact shadow.
+- **Check the performance.** Follow two landmarks such as a toe and its paw pad relative to the wrist. If they stay frozen while the whole image shifts, review the joint animation with the camera held still. A glint on a tag can come from a change in view alone.
+
+### Locate a defect in the edit
+
+When an earlier board peeks out beside the new image, inspect one matching source frame and the composite at the same timeline position. Toggle the still and title layers separately. Fill, crop or preserve intentional margins according to the agreed format, then check both transitions. A visible number might belong to a different layer than the old picture. For softness inside the image, compare the same frame at the same scale with focus blur, shutter blur and viewport sampling changed one at a time. Record which comparison resolved the defect. Leave the cause open if the settings changed together.
+
+## Keep a paw, a prop and a moving effect together
+
+Suppose a pet offers a warm cup to its owner. Check the grip, the offer and the rising steam separately. Start with the camera still and the entire reach visible. Keep the source action intact. For a new layout, work on an independent action and preserve the evaluated pose across all contributing controls. Record the source and scene frame rates, active constraints and any additional animation layers.
+
+1. Inspect the grip from above and from the side. A rigid cup can follow a paw bone. Check the parent type, active bone and offset, then rotate the wrist and upper limb independently. A sliding handle suggests a binding or pose problem. A bending handle warrants a check for unintended deformation.
+2. Trace a point on the rim. A small turn near the shoulder travels farther at the rim than the same turn close to the grip. For a live blocking pass with standard Blender shortcuts, press R twice for trackball rotation and hold Shift for fine movement. Check the channels Auto Keying actually recorded. Restore its previous state and the intended shot range. Inspect real playback speed and the spacing between samples before retiming the take.
+3. Check the return motion with the second paw visible. Verify clearance at the closest approach and between keys. An F-curve named Y Quaternion Rotation holds one component of a four-component rotation. Noise on this curve can change several apparent axes. For a deliberate repeated action, mark the extremes, pauses and contact times. A smooth-looking repeat still needs a check of position and velocity across the loop boundary.
+4. Recheck from beside the shoulder. Watch the handle against the cheek at both extremes. If the prop disappears, compare the silhouette with and without camera movement before changing the gesture.
+
+### Separate the steam anchor from its orientation
+
+For an approved movie plane, place an Empty at the cup opening and make it follow the cup. Align the plane's origin with the visible base of the steam. A Child Of constraint can carry the plane with the Empty. Check its inverse at the binding frame. A subsequent Copy Rotation from the camera in world space can keep a compatible plane parallel to the image. Verify its local normal and up axis. Copying rotation also copies camera roll, which may tilt a plume that should rise vertically.
+
+Scrub the first and last used source frames with the movie offset and refresh settings visible. Check opacity against light and dark backgrounds before adjusting emission. If a second rectangle appears only in camera view, inspect camera background images separately from scene geometry. A plane visible from the front can still slide at its base or turn edge-on in a reflection.
+
+### Read motion behind grass
+
+At the intended display size, follow one leaf tip against a fixed landmark and one point on the distant pet. Count how far the leaf travels and how often it reverses direction over the same interval. In Geo-Scatter, record the affected system, wind mode, Strength and Speed separately. A smaller excursion can look calmer at unchanged speed. Check each contributing system before describing a change as global.
+
+If the pet vanishes, pause at its highest and lowest poses. Check whether the silhouette clears the grass, whether the focus plane reaches the pet and whether the cut allows time to read the gesture. A foliage preview alone cannot establish the final visibility of the leaves or the animal.
+
+## Time a sequence of small reveals
+
+When a pet finds three treats, describe the new information in each entrance. From the intended camera, can a viewer count them as they arrive? Inspect the last arrangement first. Near objects, a raised rim or a paw can hide the later arrivals. Check the edit for the first visible change, the moment each treat reaches full size and the time left to recognize the complete set.
+
+For a storyboard using scale, start at the intended full-size frame. Key the object's existing X, Y and Z scale together. A scanned prop might have unequal or negative components. Go back by the desired interval and key the starting size there. For example, full size at frame 42 and the small pose at 39 give three elapsed intervals, or 0.1 seconds at 30 fps. Check frames 40 and 41 as well. The onset and the full-size pose are different choices for a sound cue.
+
+- If an object refuses to grow, inspect its keyed scale values. Multiplying zero by a large factor still gives zero. Recover the exact vector from a known good frame or a preserved original. A uniform reset can change the calibrated proportions.
+- If an item sinks through the surface, track the base relative to its origin as scale changes. Check the parent transform before moving the geometry. A visual pop does not require a physical collision.
+- If a scale of zero would invalidate a constraint, parent inverse or downstream calculation, keep a small valid transform and handle visibility explicitly in the approved design. Check both sides of the cut for a stray speck, shadow or reflection. Keep shared rig scale intact.
+
+## Give each moving part a test the camera can see
+
+Imagine a pet watching a wind-up bird cross a desk. A wheel turns, a beak taps and paper creeps under the toy. Identify the frame where the pet notices the tap. Check the intended shot length before refining the mechanism. Two images a second apart can miss an entire insert or show the same point in a cycle.
+
+Check scale against a known dimension on the same resting plane. Match the landmarks used for the measurement. When comparing focus, record the sensor, lens, distance to the subject, focus target and aperture. Orbit the camera around a separate pivot with Keep Transform for framing trials. If the camera follows a rig, check whether the object or a bone actually carries the motion. Scrub past the thickest part of a blurred foreground rim to see if the eye and contact point stay readable.
+
+| Part | Curve to inspect | Check in the cut |
+| --- | --- | --- |
+| Beak | Use a high, low, high sequence, for example frames 1, 5 and 9. Make only the intended channels cyclic. Match value and tangent across the join. | Inspect 8, 9 and 10. Repeating just the downstroke can produce a snap back. A separate loop export of 1 through 8 avoids storing the identical end pose twice. |
+| Axle | Read the unwrapped angle about the local axle. Linear interpolation sets the rate between keys. Linear extrapolation continues it outside them. Check for competing modifiers and constraints. | A change of 60 degrees over six frame intervals gives 300 degrees per second at 30 fps. For rolling without slip, a wheel of radius r should travel pi times r divided by three over those six intervals. Check a rim mark against the floor and the opposite wheel. |
+| Paper | For a constant feed, keep the total displacement and move the second key from frame 31 to 121 with the first at 1. | At frame 31 the paper has traveled a quarter of its original distance. For stepwise feed, check whether movement stops during contact. |
+
+Evaluate translation noise and camera shake separately, after the clean pass. Confirm the active axis in the graph. Do not let a displaced axle detach the wheel. For a prop held in a paw, inspect the far side of the grip as well as the outline. A camera projection or cropped atlas can establish color and scale on an approved layout. Check every visible edge, lettering direction and the use rights before accepting that surface for a moving shot.
+
+## Find why a bright particle cue disappears
+
+For a small burst of luminous dust, compare the same frame at three stages.
+
+1. **Flight.** In a build with an emitter particle system, distinguish the source mesh from the object drawn at each sample. Verify the render mode, instance scale and emitter orientation. With a fixed seed and fresh playback from the simulation start, compare height and width before contact. Object-aligned velocity supplies direction. Surface normals add spread on a curved emitter. Damping and the integration timestep can change both reach and timing.
+2. **Contact.** Check that the floor has collision physics and belongs to the emitter's collision collection if one is set. Inspect the last approach, first rebound and next landing. Permeability allows some particles through. Inspect collision damping for lost rebound and friction for sideways travel. Keep airborne damping separate. A mass change alone is weak evidence for a bounce adjustment.
+3. **Visibility.** Inspect the shaded instances against the actual background with blur and glare bypassed for diagnosis on an approved working copy. Check emission on the instanced material. Compare the same camera with its intended shutter and then with the compositor active. In a build with Glare set to Bloom, verify that the processed image reaches the output as well as the viewer. Watch for a bright background merging with the cue or hiding the expression.
+
+Allow simulation lead-in before the usable range. Frames 60 through 90 inclusive supply 31 images. Mark the exact frames retained by the edit and check the adjacent shots at delivery speed.
+
+## Choose which shot to make next and when to move on
+
+Keep the viewing order on the board. Choose the production order for a reason. When all inputs are ready, story order avoids repeated ranking. A difficult shot can go first if it decides whether a shared rig will work. An easy shot can establish a reusable lighting setup. A personal favorite may help start an independent sequence. Name the decision that finishing this shot will unlock.
+
+Before judging the result, write what a new viewer should understand without hearing how the image was made. For a startled pet, this might be “the ear turns toward the door before the head lifts.” Watch the cut once at delivery speed and size. Mark the first frame where the meaning changes or gets lost. Check a small image for silhouette and contrast, then inspect motion, eye direction and contact at full size.
+
+- If a highlight on the handle draws attention away from the ear, identify which department can correct that specific conflict. Compare the next version at the same point in the cut. Hours spent detailing the handle tell you little about whether the glance reads.
+- If viewers understand the beat and disagree about how warm the room should feel, record the art direction and compare it with the brief. Disagreement alone does not prove a defect.
+- If a minor flaw appears only while examining a paused close crop, record where it matters. A distant shot can move on while a later close-up still needs work. Required references, accessibility, technical checks and owner approvals remain in force.
+
+Before another pass, state the visible improvement expected and how to recognize it. If successive versions leave the same failure, revisit the cause and preserve earlier work. Flag any change of scope or required asset for approval. A personal satisfaction estimate cannot certify a deliverable.
+
+## Index references by the question they answer
+
+Give a reference one primary reason for saving it. A forest scene can answer a question about the value behind an ear, camera height, or the spacing of trunks. Store a source locator, frame or region, viewing scale and the useful relationship. Keep interpretation separate. A subject can be outlined by a lighter background, by a bright edge on the subject, or by both. Calling all three cases rim lighting can send a search in the wrong direction.
+
+For a pale tuft against a dark doorway, inspect the interior of the tuft, its tips and the adjacent wall. Follow the edge during a head turn. Does the bright strip move with the outline, stay on the same strands or remain fixed on the wall? Record the observation before suggesting a cause. A moving highlight and a fixed marking can produce similar still images. Use a second angle or the supplied material and light data to distinguish them. Leave the cause open if evidence runs out.
+
+Turn the unresolved part into a narrow technical question. Identify the relevant Blender build, renderer, active editor, known inputs, expected appearance and observed difference. Verify proposed controls against the actual interface or matching documentation. A search result can suggest a test. Only record a result when the evidence supports it.
+
+Distinguish an intentionally excluded project from a damaged download. Check the archive inventory and any statement of scope. A reduced file may establish a camera transform while leaving reflections, occlusion or simulation inputs unresolved. Note which source is available, which dependency is absent and which comparison that blocks. A creator link is a lead. Keep permission to inspect, render and redistribute separate.
+
+## Check the rim before replacing a transparent material
+
+For a production shot derived from a 3D storyboard, preserve a copy of the approved camera, focus settings, timing and layout. Mark the prop's apparent height, contact point and clearances to its neighbors in the board. Compare those landmarks in the same frame after an approved import. Confirm that the wall, liquid and parent move together. Recheck any focus object that referred to the old layout.
+
+Inspect three regions separately. Look for a continuous rim above the liquid, a distinct fill line and a stable contact shadow. Compare sharpness with a nearby opaque edge at the same depth. A soft edge on both suggests a focus check. A missing rim alone calls for a closer look at the surface, lighting and background contrast.
+
+Read the actual material slot and trace its links to the active output. On a Principled shader, inspect Alpha and Base Color after disconnecting imported maps on an authorized working copy. Stored input values can become active when a link is removed. Full Transmission Weight alone does not establish full surface coverage. Keep an unchanged view for comparison and vary one cause at a time. A library menu proves neither that a preset was applied nor that its local version matches.
+
+## Why a scan loses its printed color in the set
+
+If an imported surface looks clear until it receives scene lighting, start at Material Output. Follow the active Surface connection backward. Check whether Is Camera Ray selects an Emission branch for the viewer and a Transparent branch for other rays. With the camera signal feeding the mix factor directly, a value of one selects the second input. Check the socket order and any intervening math. This can explain a bright label and weak interaction with nearby objects.
+
+A color map used as emission can carry photographed shadow and highlights. The same map driving a lit base color may pick up a second shadow from the set. Compare one face at the same angle under the approved lighting. Identify a dark patch that follows the print and one that tracks the light. Check texture links, face orientation and normals if a side stays black. Raising the entire image value can bleach the top while leaving the dark side unreadable. A brighter side alone cannot prove a texture went missing.
+
+When the support changes, use the board to recover the intended top plane. Check contact from a low side view, then look straight down for gaps between boards under small feet or props. Verify which local axis runs along the grain before changing scale. Inspect the shadow and silhouette in the shot camera. Shrink the displayed frame without changing its lens. If a bright edge on the nearest slat dominates at that size, record where it draws attention away from the subject.
+
+## Check the hour after the sky disappears
+
+For a cool morning interior, compare three cues in the same framing. Can the viewer read a transparent rim, see a pale plume against a stable backing, and still infer the hour from light on the set? Covering a bright sky with a wall can improve steam contrast yet remove the only warm horizon cue. A hard, bright diagonal may outline a cup beautifully while suggesting midday.
+
+Record the panorama identifier, rotation, world strengths, tint and exposure independently. Compare the direction of the brightest reflection on glass with the shadow on the support. Distinguish the time suggested by the image from a word in the panorama filename. Save an attractive alternate as a separate lighting idea only when permitted. Keep the reference unchanged.
+
+## Separate a scan without losing its contact edge
+
+On a working copy, look straight down at the textured surface to trace the join to its backing. Check the inside corners in face selection. Switch to wire view and tip the view sideways. A solid patch of selection color can hide unselected islands or an entire second layer. Confirm the underside before deleting any faces.
+
+If two parts share a bridge of triangles, keep the joined source. Try a visible cutter on each of two copies, retaining opposite parts. Check for open cuts, scraps of the backing and lost contact shadows before applying. A sphere that just clears one tip from above can remove the far side. Check each result separately from a low angle.
+
+For a prop sitting inside a container, look just below the rim. If a patch sticks out through the wall, shrink the proportional edit radius until the lip, top profile and neighboring piece stay still. Compare the full shot again. For a reusable asset, also inspect the base and the back. A convincing single view leaves the other angles untested.
+
+## Why a metal prop turns the color of the sky
+
+Trace the packed map to each socket and verify its channel convention. Record the original ramps. Hold the view and light still, vary only roughness and watch the width of a recognizable reflection. Restore that baseline before changing the metallic mask. A sharper reflection of a blue sky can make a neutral surface look blue. Check what is reflected before correcting the paint. Finally compare foreground and background placements at viewing size. Keep the position where the contour reads without covering the subject.
+
+## Keep a distinctive texture mark from repeating around a rim
+
+Check the top, lip and tapered wall separately. In the UV editor, select only the faces carrying the unwanted mark. Look for side islands sharing a patch of image and a rim reaching into the image background. Move the rim inside the usable outline. Keep its placement when correcting the wall.
+
+Save the first projection. If a second method collapses the wall into a thin band, check the projection axis and view. If an unwrap runs into blank pixels, inspect seam placement, scale and packing. For a fixed view, try moving the wall island into a quieter area of the same verified texture. Turn the object and check repeated marks and texel density before accepting the result for other views.
+
+A color photograph used for bump can emboss a stain or a baked shadow. Inspect the relief in grazing light with a neutral color. Keep the height branch upstream of any color adjustment intended only for the paint. Fix regularity in the outline with small, constrained shape edits. Normal changes alone leave the outline intact.
+
+## Decide what to keep behind a shallow focus subject
+
+At the end of a session, name one unresolved part of the image, its screen position and the test that will close it. On return, hold the lens, foreground and lighting still. Check a background piece against a scale reference, then compare the same camera with and without the piece at delivery size.
+
+- A stocked shelf may read as one dark area. Check whether it separates an ear or a glass rim from the sky before adding lights to expose the shelf.
+- A small patch of saturated roof or reflected sky can pull attention off a face. Check its position along the full move.
+- With repeated scenery, compare the largest bright and dark shapes on either side of the join. Mirroring makes paired highlights particularly visible. Check for reversed lettering and preserve room for passing figures. Remove extra detail from the proposed layout if it hides the only useful gap.
+
+## Keep a background action readable without stealing the shot
+
+Give the figure a reason to be there and identify what has to read. A conversation needs room for a gesture and a partner. A resting animal needs a clear patch of ground below the moving legs. A running action can travel beyond the set even when the starting pose fits.
+
+1. Check the imported collection, motion root and scale before moving a body mesh. Look at the ground contact and the full path. Inspect the nearest approach to the lens before deciding how much geometry or shading detail is warranted.
+2. In camera, look for a bright sleeve or pale shorts crossing the subject. Try placing the figure behind an appropriate counter. It can hide the competing patch while preserving visible upper body action. Recheck the extremes of the gesture for intersections.
+3. Compare the frame with and without the background figure at playback size. If only someone who knows where to look can see the animal, treat it as incidental. A required action needs a clearer outline or a different time to play.
+
+## Diagnose a black fleck on a scan
+
+Find the same location in the camera, solid mesh and texture atlas. A continuous face patch over dark pixels points to a mapping problem. A boundary visible through the mesh still needs geometric investigation. Both faults can exist together.
+
+Keep an untouched UV map. On a copy, isolate the smallest patch that includes the mark. Check where its coordinates land before moving anything. If remapping is appropriate, match the stripe direction, color and scale at the boundary. Recheck the patch under the intended lighting and along the move. A local color fix does not close a hole. Save the earlier composition before trying an extra prop to cover the area.
+
+## Test three reasons a glass edge disappears
+
+Record the initial framing, exposure, world, focus and material users. Revisit this check once the background is dressed. A bright coat behind glass or a new patch of sky can change which edge disappears.
+
+1. **Transmission.** Trace the group color to the shaders it controls. On an isolated material and node group copy, compare a nearly neutral input with a deliberately obvious tint. Inspect the empty rim, the liquid and the thick base separately. If the drink changes color before the base reads, inspect the shared paths and glass thickness before increasing saturation.
+2. **Reflected light.** For an original lighting study, rotate a matte black flag beside the set. Compare the front edge of the support and the reflected strip in the glass with the flag in and out. Check for direct occlusion across the camera move. A darkened frame alone does not establish improved separation.
+3. **Haze.** Hold the flag still. Compare the clear image with a bounded volume, controlling density first and anisotropy separately. Inspect the rear silhouette, the liquid line and any steam against the sky. Record scene scale and distance through the volume. Density is meaningful in relation to that distance. Check the light direction again after changing anisotropy.
+
+Compare plausible skies against a specific time cue. A pale mist and a blue predawn sky can both suggest morning while implying different hours. Keep the variant that preserves the intended hour and the local color of the subject. Save the alternative with its sky name, rotation, strength and tint.
+
+## Find why a short effect works only on pause
+
+Consider a pet sniffing a warm bowl. The steam looks plausible in a still, but the viewer misses it between the pet noticing the bowl and drawing back. Keep the edit duration, framing, viewing transform and neighboring shots fixed while separating three questions.
+
+1. **Where does it start?** Inspect a side or overhead view at the first and last visible frames. A card beyond the far rim can line up with the food from one angle. In the camera, check where the plume crosses the lip and whether the approaching nose should occlude it. Follow any change in bowl scale through to the effect.
+2. **When does it read?** Watch the available source alone at playback speed. Mark the first readable rise, the clearest curl and the point of dispersal. A long startup or sudden puff can consume most of a brief insert. Record which part is visible in the cut. A library preview alone cannot establish the source used in the edit.
+3. **What else moves then?** In a copy of the cut, slip the selected take a few frames within its available handles. A slip changes the source range and keeps both cuts in place. Keep the adjacent sound cue fixed. Does the ear turn now coincide with the only visible curl? Check that the pet can still appear to notice the steam before responding. Recheck both joins at normal speed.
+
+If the effect reads alone but disappears over the dish, inspect the material behind it. For a model inferred from one photo, compare the original view with the opposite rim and the underside. A front projection can stretch into stripes on the side, and the generated texture may have different seams. Compare the same view and focus with each documented material state. Keep the source and permissions for the model and each texture separate. A convincing angle gives no assurance about the unseen surfaces.
+
+Record the selected source range, the cue that now reads and any unresolved lighting or color work. Keep the working view consistent across versions. Schedule the final grade after the timing and visibility decisions, with the editable scene and earlier cut still available.
+
+## Which edges in a photograph need depth?
+
+A low doorway behind a companion can have a plaster surround, a recessed opening, raised rails and painted wear. Each edge needs a different decision. Start with the view the audience will see. Record the photo's usable extent, the extreme camera positions, the subject's height at the threshold and the expected direction of light. A scale figure should stand on the same tread as the subject. A single view gives an estimate of depth.
+
+- **Keep the image registered.** Check that the source is on an editable textured mesh if the design calls for physical relief. Mark two details near opposite corners. After the first cut, compare their positions from the original view. If an inset moves the paint relative to the frame, inspect the UVs and undo the drift before tracing the actual contour. An irregular surround can need a different outline on each side.
+- **Separate pigment from a shadow.** Follow the edge where wood meets plaster and locate the outer plaster break independently. A dark band between them can already contain the photographer's shadow. Compare the plain mesh with the textured view. When the light changes, a second shadow moving away from a fixed dark band exposes a lighting conflict. Record it before changing any reference material.
+- **Keep the recesses readable.** Check a row of panels under the intended side light. When all the centers turn black, compare a shallow version under the same light before changing exposure. A raised rail can cast enough shadow to suggest structure on its own. Check whether the centers regain their local color and whether the shadow points the same way as the one under the lintel.
+- **Check the limits.** A distance along a face normal followed by a move on a world axis does not give an absolute recess depth. Measure between the final surfaces in a side view. Inspect the returns from the most oblique frame for streaking, missing coverage or a stretched patch of paint. A successful frontal shot leaves the unseen sides unverified.
+
+## Inspect a small fitting on a textured prop
+
+A hanging ring can read as attached from the front even when it floats clear of its mount. Start with the mounting point, then check the gap between the moving loop and the fixed eye from a side view. Follow the contact through the intended turn. Inspect the ring's shadow on the surface as a second cue. A convincing still gives no evidence that the pieces can pivot or that the weight is supported in motion.
+
+### Keep the selected parts separate
+
+An object can contain disconnected pieces. A box through a wireframe may catch both a ring and the top of its support. When cutting a short arch from a torus, start with a narrow selection on the unwanted arc and grow along connected geometry. Check where the selection stops on both sides and confirm the support remains unselected. This assumes separate topology. A welded joint or an accidental bridge can carry the selection into the body. Check each cut end against its seat before treating the shape as finished.
+
+### Diagnose a fitting that stays pale after projection
+
+| Observation | Next check |
+| --- | --- |
+| The backing changes color but the ring stays pale. | Check which faces are assigned to the active material slot. Inspect the image and UV map that feed the surface. Displaying the photo in a UV editor does not assign it to faces. |
+| A tiny copy of the entire scene appears on a plate. | Check the selected island's extent against the intended patch. Preserve the surrounding mesh UVs. Compare a straight projection with the most oblique view in the shot. |
+| The shadow falls correctly but the painted edges miss the geometry. | Keep the geometry fixed and examine the island placement. If the silhouette also misses, correct size and depth first, then realign the image. |
+| A thin part shows the same strong highlight in every orientation. | Compare a moving reflection with the fixed bright patch in the original image. Inspect the sides of a curved fitting for collapsed UVs. |
+| A hanging chain looks right in the camera and straight in Edit Mode. | Compare the source link, path and evaluated result. Trace both endpoints to the supports. Check spacing through the bend before drawing conclusions about deformation. |
+
+Before repeating the part, inspect one instance at delivery size. Check for identical rust marks on every copy and for a second, photographed copy exposed under the raised detail as the view changes.
+
+## Why the edges of a projected set break
+
+Use one fixed view to compare the plain mesh, the UV layout over the source and the shaded surface. Mark the last pixel of usable coverage. A foreground projection can cover the subject perfectly and still leave an extension with no suitable texture.
+
+| What appears | How to check it |
+| --- | --- |
+| Background visible in a vertical strip | Look for a gap in solid view first. If a face spans the gap, inspect UVs beyond the image, the image extension mode and any connection from Alpha to surface opacity. Clip can return transparent pixels outside the image. Preserve any intended cutout. |
+| Horizontal streaks beyond a vertical edge | Check whether the new face has a collapsed UV island or samples a single border column through Extend. Changing the extension mode cannot give a collapsed island area. |
+| A second entrance or symmetrical damage | Inspect the outer faces from above and from both ends of the intended move. Mirror reverses alternate tiles. Repeat can reintroduce an entire motif. Neither setting removes a distinctive mark from the source. |
+| The join shows only at the bottom | Compare the height and scale of the weathering line across the join. Check whether the two faces receive different light. Inspect the floor and stair contact separately. |
+
+For an approved original extension, keep the detailed front and a plain wall image in separate material slots. Inspect the plain image for remnants of openings, invented hollows and shadows from the removed structure. Match the base course first and then check the top and side boundaries. Record which faces use the extension. An edited patch needs its own provenance.
+
+Check the framing again with the ground plane and steps visible from the side. A higher threshold can require another tread. If the cut omits the ground, check the shadow it casts or receives before changing it. A prop that masks a seam from a locked camera can expose the same seam when the view shifts. Record the range of usable views and keep any change to an exact reference separate and subject to approval.
+
+## Read the set dressing as evidence
+
+Save a clean camera view before adding debris to a junction. Ask what the surface should imply about the last person to use it. A bare path through dirt can suggest regular use. A mound across the opening can suggest abandonment. Compare both the defect and the implication with the dressing toggled in a working copy.
+
+- In profile, lower an approved ground patch until only a few high points break the straight contact line. Inspect each end for a floating rim. Leave the walking line readable. At delivery size check that the lock or other story detail still separates from the ground.
+- If a color edit only reaches a few stones, inspect which faces use the active slot. If it reaches distant props, check the data-block user count. Record the intended scope before changing a shared shader. Trace color, roughness and normal paths separately.
+- Check whether a small repeat of an existing accent color leads the eye back to the subject. Cover the prop for one comparison. A bright echo or a dry stem crossing the silhouette can turn into a competing focal point.
+- Compare the candidate and the unaltered frame with the adjacent shot at the same viewing transform. Reject a dramatic stripe of light if it changes the apparent hour or hides the point of contact.
+
+Preserve the source setup for reference checks. Trial placements belong in a separate approved variation. A similar plant name or preview is insufficient evidence of an asset match.
+
+## Prove what the wear mask changes
+
+On reopening a shot, put one visible defect, the evidence for it and the next reversible check next to the camera reference. Record the view transform, look, exposure and gamma before judging an old render from memory. A display adjustment can change the perceived extent of wear.
+
+1. Mark a worn lip and a nearby intact area in the reference. Inspect the mask alone at both points. Check rounded hardware, relief inside panels and any neighboring object sharing the material. White around every feature can create accidental outlines.
+2. Trace the actual output socket to its destination. A group's first socket may carry ambient occlusion. Record whether the cable starts there or at Color. Check whether a continuous mask or a binary one drives Factor. Confirm A and B after any swap.
+3. Read the operation too. With a clamped factor, a Color Mix at full weight gives B. A Multiply at full weight gives A times B. With a neutral white B, Multiply preserves the photograph. Remapping a pattern toward white can restrain the effect without shrinking the worn region.
+4. Adjust the width and breakup in the mask, then the tonal range in the inserted layer. Check at delivery scale for a continuous bright rim or damage that vanishes. If the result only feeds Base Color, describe it as a color treatment. Check the other shader inputs independently before claiming changes to relief or reflections.
+
+Log the first trial and the last legible graph separately. A jump in the recording can hide an output change or a new operation. Keep unexplained steps open.
+
+## Separate a painted mark from a projected shadow
+
+A stain should follow its surface. A cast shadow can travel across several surfaces. Diagnose these as two different alignment problems.
+
+- For a decal, check the card in profile and the mark in camera. Look for an edge that peels away, intersects an uneven return, eclipses hardware or casts a rectangular shadow. Inspect the alpha route and the selected object's shadow ray visibility. Record the source setting. In an authorized edit, limit any ray change to a card that represents a flat mark. Keep actual shadow casters intact.
+- Find the cause of the mark. A repair can follow a construction joint. A drip should have a believable origin and direction. Check that an exact mirrored copy does not create a conspicuous pair.
+- For an intentional shadow, compare the clean framing with two versions at the same exposure and light angle. Try a recognizable outline and a smaller fragment. Ask a viewer what they notice first and what they infer. A personal association with an object may require context the audience does not have.
+- Inspect the result in the intended camera move. Recheck it after any world rotation. If an experiment distracts, retain the clean version and note the rejected choice with a reason. Keep the original dependency list intact for comparisons.
+
+When reconstructing a recorded decision, check the Outliner after the cut. An empty collection can survive removal of its contents. A visible entry can persist after a verbal rejection. Verify render visibility and the actual image.
+
+## Protect a registered texture when cutting an edge
+
+Decide what requires depth. A line visible only in pigment can remain in the image. Missing material at the silhouette, an opening with a moving shadow or a visible break in profile may justify geometry. Compare against a clean camera crop with the existing mapping.
+
+1. Save a version with the editable Boolean and original UVs. In a working copy inspect one intersection from above and from the side. Aim for a small bite into the lip. Keep proportional editing off when moving independent pieces unless a broader deformation is intended.
+2. Check the previous cuts after adding each piece. If a recess disappears or the top develops a triangular streak, isolate the last intersection. Inspect overlapping cutters, nearly tangent faces and normals before modifying the texture. Inspect in solid shading and again under the shot lighting.
+3. Before committing a modifier in the copy, record the operation, solver, operand and stack position. After committing it, inspect the new faces and their UV connectivity. Use linked selection only where the islands really are separate. Confirm the selection in both editors, including the underside. Protect the established crease, border and hardware.
+4. Compare projection from the shot angle with a projection that covers side faces. Keep the test confined to the new surfaces. Inspect their image footprints for unrelated painted objects, sampled shadows, changes in texel density or accidental tiling past the image boundary. A convincing front view can still stretch badly in profile.
+5. Recheck the same crop without wire overlays. Compare profile and contact shadow, then watch the cut at delivery size. Record any overlarge fracture or unresolved artifact.
+
+For foreground haze, inspect the card in perspective and the camera at both ends of the move. Check subject contrast at the densest instant and look for exposed card edges. Record the chosen focus distance or target, aperture, active shake preset and output percentage with the review frame. A preset menu or a proposed grade is insufficient evidence of the rendered state.
+
+## Check a hanging cluster at two scales
+
+Compare the reference with a silhouette at delivery size. Count recognizable shapes, trace the support and mark the gaps that distinguish individual pieces. Check the Outliner and a wide view before importing anything. A large off-camera object can be present even if it is missing from the preview.
+
+On an authorized working copy, inspect mesh connectivity before separating a piece. Confirm that the stem follows its body and that shared ties stay in place. Check origins and parent transforms before copying transforms. Stagger attachments around the support, then orbit to catch floating ends and intersections hidden by the camera.
+
+Keep the light fixed while checking pigment. For translucent pieces compare a thin tip and a thick center. Trace the scattering Radius input separately from Base Color. Compare Scale against actual thickness, then adjust Weight while watching for lost texture and glowing tips. Review the chosen material again under the intended environment and focal blur. Preserve the original map and record the exact lighting variant.
+
+## Check focus before changing the material
+
+When a small object looks dull, compare the nearest contour, a patch of fine surface detail and the attachment point at the same magnification. If the detail comes back with a focus adjustment, hold the new focus while investigating the highlights. Record whether a target or a distance drives the camera. A bright reflection alone cannot establish focus.
+
+- Follow the cable backward from Roughness through the ramp to the actual source socket. A file with a specular name may feed a scalar from Alpha while the visible color channels carry unrelated information. Inspect a grayscale preview for variation before moving stops. Record the packing, color space and material user count. If Alpha is constant, changing the ramp cannot recover spatial detail.
+- Check highlight width under the same light and angle. Keep the response of the thin stem and the body separate. Treat extreme values in imported shaders as observations to investigate. Do not carry them into a physical preset on appearance alone.
+- Trace the suspension from the fixed pin, through the loop and weight to the terminal knot. Check at full size and in the actual crop. A tiny visible end may explain the support better than another decorative layer.
+- Inspect background contrast through the intended blur. A grille can remain a strong crossing shape and a bright bracket can appear to sprout from the subject. Check where each line terminates before accepting the set. Keep the source and any approved comparison separate.
+
+## Check an oblique close-up at its weakest joint
+
+Pick three landmarks in the actual crop. Mark the attachment point, the detail that should be sharp and the far edge of the backing. Inspect the joint from the side first. Look for a thread drawn onto the cursor plane that only appears to wrap the fastener. Inspect the other extreme of the move for exposed seams or thin patches of missing geometry. A convincing still can hide both failures.
+
+Use a rendered camera view alongside a solid view. Display an obstructing flag as wire in the working view and verify it still casts the intended shadow in the render. Hold the lens, exposure and focus fixed. Compare a baseline, flag only, extra lamp only and both together. Check whether the extra light makes the connection clearer or reveals baked shadows and rough triangles. Record the result for both the subject and its backing.
+
+Read the active focus target before copying the distance. When the object controls focus, note its origin and check where the sharp plane actually lands. Test the widest intended aperture for contact clarity and the smallest for exposed repairs. Return to the chosen aperture and record the accepted frame. Keep exploratory values out of the delivery settings.
+
+## Trace a thin hanging line through the frame
+
+If the line looks wrong, first name the symptom. Angular bends along its length call for a look at spline resolution. A faceted cross-section points to bevel resolution. Thickness depends on bevel depth, transforms and image scale. A stiff arc may need one extra control point to shape the sag. Check the sampled path in solid view, then remove the selection overlay and inspect the actual delivery size. A colored outline can make a nearly invisible cord appear continuous. Check the falloff at the far end and the gap at the fastening point independently.
+
+When a photograph suggests a new ornament, write down the visible evidence and the unknowns separately. A dark terminal shape can justify leaving space below a knot even when its material and purpose are unclear. Preserve the current camera. Test the angle suggested by the image with the existing props and compare silhouettes at thumbnail size. If the proposed ornament contains eyes or a face, decide whether it should become the first read before adding it to the production list.
+
+## Decide whether a sculpt works for this camera
+
+Before changing the material, name the most important visible patch and a few identity cues. Compare reference, unpainted shape and textured model from the intended angle. Include a side view to detect a flat back, a false opening or a painted detail masquerading as depth. At the closest approach, check whether eye outlines slide off raised lids and whether an attachment ring has clearance for the fastener. A good overall outline cannot rescue a broken patch that fills the crop.
+
+For an approved static import, keep the original in an isolated collection and evaluate a working copy beside a familiar surface under the existing key light. If only the new object looks too vivid, inspect its base color path and baked shading before rebalancing the whole set. Compare brightness and saturation separately. Keep the source texture intact and label trial corrections.
+
+For a pet face, add a deformation review. Compare a full blink, an asymmetric gaze and an open mouth in a three-quarter view. Watch for painted features that swim across the mesh, a lid cutting through the cornea or teeth joined to the lip. A rigid ornament passing the camera check establishes no evidence about these motions.
+
+## Audit a secondary prop across the focus range
+
+Save a matched pair with and without the candidate. Lock the crop, light and focal plane for the comparison. Note which detail you see first, then repeat at the nearest and farthest focus settings used in the shot. A face can redirect attention even when small. A patterned border can do the same through contrast repeated across the entire frame. Check for misleading seasonal cues or text that becomes readable during a focus change.
+
+For a dense rigid sign, isolate the import by collection. Preview a Collapse modifier on a copy. Record original and evaluated face counts, projected width and the closest, sharpest frame. Inspect mounting holes, warped lettering, glints, the silhouette against the wall and the line of contact. Stop reducing when those change visibly. A retained fraction alone says little about the remaining cost.
+
+For a repeated textile, count motifs, thin ties and open gaps on the reference. Inspect the join and both ends from an angle. Keep references, individually tested parts and the final strip distinct in the asset log. Check attribution and generation restrictions before any upload or processing.
+
+## Separate a thin border from its swinging fringe
+
+For an authorized image-based model, decide which shapes share a continuous sheet and which hang independently. Compare the end loops, inward corners, leaf tips and narrow necks against the front guide before cutting away the surrounding image on a copy. Preserve the front UVs. Inspect the cut edge from the side. Extrusion can stretch a single row of pixels across the entire thickness. Check which circles are reflective inserts and which actually need an opening. Keep a reference match and an artist-authored variant in separate files.
+
+For a tassel made with legacy hair particles, finish the hard connector and keep a copy before grooming. Show the density weights on the underside and confirm zero emission on the beads, rim and outside walls. Establish the parent length and segment count before entering Particle Edit. Check the parent fan from the front and side. Comb the outer guides toward the intended silhouette and inspect the underside before increasing children.
+
+Record display and render child counts separately. If the dense fringe develops a split or a scalloped hem, compare parents alone, interpolation and roughness in that order. Inspect the hard connector UVs separately from the strand color. A front projection that aligns the beads can still let the lower cap sample the fringe color.
+
+## Verify the assembled trim in context
+
+Fit projected hardware to a distinctive geometric landmark, then inspect both ends of the UV island. Watch for background pixels on the fittings. Create a separate hair surface and check the particle render material selector. Change only the fiber tint to confirm that the cap and the hanging strands now respond independently. Verify the material slot again after transferring the assembly.
+
+Measure the cost of a single drop before repeating it. Record parent count, viewport children, render children and strand thickness independently. A sparse viewport can still expand into a dense render for every copy. Time a controlled comparison before attributing a slow refresh to hair. Keep a pre-groom copy to return to if parent settings need to change.
+
+Once the rail sags, inspect each connection in side view. Rotate hanging pieces around their attachment and preserve the direction of gravity. Compare the dense arrangement, a sparser rhythm and the undecorated frame in separately approved variants. If the band dominates, test how much of its top edge needs to remain visible for the pattern to read.
+
+## Separate dust coverage, surface relief and motion
+
+Trace the asset from its author and library entry to the specific node group in the material that shades the object. Where an overlay accepts a shader, check the full path from the original surface through the group to Material Output. Compare a bypass with an exaggerated test on adjacent upward-facing ridges and vertical walls. A grazing sheen can lighten edges without placing any dust. Validate apparent grain size at the nearest view and again at delivery size. A group control called size can make the visible flecks finer as the number rises.
+
+For independent surface wear, trace the scalar image into Bump Height and check the resulting Normal link. Record any previous normal input before editing. Compare bump alone, dust alone and both with a fixed light. Use a temporary monochrome view to diagnose crushed shadows, then restore color and inspect the motion. Keep layer values specific to the verified group and scene scale.
+
+For a suspended detail, list the fixed support separately from every moving piece. Check the parent pivot against the actual contact from two angles. Play the object motion alone against the fixed edge, then add the camera move. Review keys just beyond the output range since they can influence the last visible interval. Read start and end as frames and check the project rate before quoting seconds. Inspect the first finished frame, the isolated clip and the cut between its neighbors. A convincing still can conceal a mechanical first swing or distracting surface sparkle.
+
+## Test the instrument from the viewer's seat
+
+Decide what the viewer must read in the shot. Check a generated prop in plain shading from the front and at the most oblique camera angle. Inspect the lip, recess, side depth and contact with its mount. Then turn on the finish and read the words, units and indicator state. Plausible wear can conceal a label for an entirely different device. Check a lit frame and a shadowed one with the same framing. A hood that catches a beautiful highlight can hide the only number that matters.
+
+For an original prop, separate the working display from any static nameplate. Give a recessed mechanism enough depth to show parallax and check the cut from below for broken walls. When a dense triangulated casing makes a clean face selection difficult, inspect the selection from behind and inspect the UV islands. If the lettering spans scattered fragments, a separate plate can keep future artwork changes local. Preserve the original geometry and dependencies for reference comparisons.
+
+1. Start with a thin block at the correct aspect ratio. Apply its scale and look squarely at the front face in orthographic view.
+2. Select the simple front face and use **UV → Project from View**. Align its four corners to the licensed artwork. For an oblique source, check the baseline and spacing across the middle as well as the corners. A good outline can still hide warped print.
+3. Check the face in the shot before adding inset and bevel loops. Recheck the UVs after shaping the rim. Keep the letters off the sidewalls, allow a small separation from the housing and look for flicker during camera movement.
+4. Check that highlights follow the modeled rim. If a highlight painted into the source stays fixed while the light moves, flag it separately from a UV error.
+
+## Keep lettering off the edges of a plate
+
+When the face reads correctly but a bevel stretches the print, save the current UV layout. Select just the offending side faces and inspect the selection around the entire perimeter. On a boxy plate try **Cube Projection** on those faces. Move the resulting narrow islands to unlettered material that matches the rim. Check the ends of each strip and leave filtering space beside the type. Compare the front with the saved layout to catch accidental edits. If adjusting a corner with proportional editing, keep the influence circle clear of the next line of type.
+
+Before adding modeled screw heads, inspect the source for painted screws. Register their centers from the front and check the seating depth in profile. Review the closest frame for a doubled shadow, exposed painted crescent or faceted silhouette. Choose the lowest resolution that preserves the outline in that view.
+
+## Align a curved insert behind a flat opening
+
+Use a straight-on reference to identify three independent surfaces where a dial has depth. The fascia carries the labels, a recessed mask shapes each aperture, and indicators sit behind it. An oblique view can establish how far the mask sits behind the frame. A frontal photo alone cannot establish a mechanism.
+
+- Register a rough projection **before** cutting if the aperture centers depend on the print. Compare each center with the reference. A row of positions can have unequal gaps. For separate screw heads, clear any unwanted proportional influence and select each connected head without the backing plate. Position the individual UV islands over the matching marks on the source.
+- For a shallow bowed mask, retain a strip of faces across a beveled profile. Fit the depth from above and the width from the front. If capsule cutters turn into ovals, check nonuniform scale on an editable copy before beveling again. Leave the cutters long enough to pass through the deepest part of the bow.
+- Isolate the mask and hide the cutter display. Look through each opening against a contrasting background from both camera extremes. With Difference followed by Solidify, check the new rim for pinches and verify the inward offset against the normals. A convincing shaded preview alone cannot establish clean topology. A missed cut hides a digit. An oversized cut leaves printed ghosts or reveals a neighboring indicator.
+
+## Check what moves behind a mask
+
+For a fixed display, a curved backing can carry one image per aperture. On a copy of the insert, remove the opening operation and retain the curvature. Fit one backing behind the first slot. Look down the gap from above. Step the camera sideways and watch both edges of the slot. If a sliver of background appears, check overlap and depth before moving the UVs. If the wrong symbol appears at every angle, check the crop on that backing. A photograph of one reading cannot animate a changing value.
+
+Group the assembled face under a common parent. A collection alone does not supply a shared pivot. Before copying transforms from an existing mount, inspect its parent space, origin and scale. After fitting, move the carrier in a review copy and check the cutters, sidewalls and backings together. If the openings slide across the symbols, inspect the cutter hierarchy first.
+
+## Diagnose surface relief under a moving highlight
+
+When a single photograph drives several inputs, preview each mask separately. Identify one patch of exposed metal, one of oxidation and one printed mark. Compare the same three points as a highlight crosses them. An embedded shadow or dark letter can accidentally become a polished metal patch or a groove. Use independent controls for the conductive area, highlight spread and height.
+
+Trace height into **Bump → Height** and its normal output into the shader normal. Compare zero strength with the intended value at the final object scale. If the printed mark seems engraved, exclude it from the height signal. If all relief vanishes, check strength and distance as well as the connection. Inspect the result with the normal shader output restored, then check the details in the intended depth of field.
+
+## Read motion through gaps in a moving shot
+
+When the camera rides with a vehicle, identify one attached edge, one nearby opening between roadside objects and one distant feature. At three or more times, compare where the near and far features pass the attached edge. The near gap should usually cross faster during lateral translation. Camera rotation, a very distant skyline and a ground projection can change that reading. Scrub without shake first, then restore the intended camera motion.
+
+Check an alternate curb or fence through the shot camera. Even spacing can appear stationary at certain frame rates. A recognizable gap can reveal travel. If that gap pops, inspect the end of the repeated geometry and the ground projection before adding motion blur. When a color dominates, trace the active object's Base Color and Roughness links separately. A ramp controlling reflections will not repaint a stripe.
+
+For constant travel, inspect the keyed interval and the outer portions of the position curve separately. Linear interpolation governs segments between keys. Linear extrapolation follows the end slope beyond the keys. Check the correct action and channel, then scrub just inside and outside each boundary. A flat end tangent can still give a hold. Confirm the road, contact shadows and reflected scenery cover the new positions through the final frame.
+
+## Keep passing pedestrians behind the main action
+
+With a moving camera, judge a walk against something fixed to the pavement. Compare a planted foot with a nearby post in successive frames. If the post and foot move together but cross the screen quickly, inspect the camera motion first. If the foot slips relative to the pavement, inspect the path speed and stride. Check the path from above for bends and from the side for changes in height. Check the figure's height against a familiar object at the same depth.
+
+For a Population Follow Curve setup, inspect one walk before raising Count. Record the source figures separately. Ten copies with different starting phases can still show the same coat and silhouette. Compare Random Start with the spline position seed and spread width. Watch the start of a stride, the spacing along the route and the clearance at each edge of the path separately. Record Reverse and Bidirectional Probability independently. Inspect the actual directions in the shot, especially with a small crowd.
+
+For a pet looking up as its owner passes, mark when each background head, sign and bright gap crosses an ear. If the face gets lost, compare that instant with the neighboring frames. A walker, a shadow and a pole call for different edits. Record the obstruction and its timing before proposing a change.
+
+## Decide when the light is ready for the next review
+
+Compare a short list of skies with framing, exposure and subject placement held constant. View the whole image at thumbnail size first. Name the first feature that catches the eye. Then check full size for the expression, surface detail and small bright reflections. Repeat in shadow, in the gap between shadows and during the actual story beat. A striking rim on the back of a head can coexist with unreadable eyes.
+
+Record the environment file, rotation, sky and sun strengths, ground projection settings and any edits inside the World group. A vertical Location offset in a Mapping node changes the sampled directions. Check the horizon and where highlights land before accepting it. Keep rejected trials distinct from the last visible settings. Record pending props or animation separately so a lighting choice can stand even while the shot is unfinished.
+
+## Check three edges in a ground-level close-up
+
+A pet has dropped a worn toy beside a low wall. The foreground can appear convincing while the far side of the yard feels enormous. Keep the lens, camera height, distance to the toy and focus fixed. Compare the extent of visible ground between the toy and the first wall, hedge or doorway. A familiar nearby boundary can establish the size of the yard even when out of focus.
+
+- **Edge of the floor.** Locate where the local mesh meets the projected ground. Check the grain size, shadow length, direction of reflections and level of the horizon from the first and last camera positions. Inspect the footprint of a cast shadow as well as the point of contact. If the shadow reaches the mesh boundary, the join can show in motion.
+- **Edge of the view.** Inspect a little beyond the planned crop for a pan, camera shake or changed aspect ratio. A small turn can reveal a different building or move a bright opening behind the pet. Record the environment orientation and the usable range of the view.
+- **Edge of the texture.** Trace the outermost UV vertices on a rounded prop, especially elongated triangles near the poles. If a vertex lands outside the photographed object, inspect the material there. Check the reverse angle and any proposed roll. Decide whether a single view covers the required movement before committing to animation.
+
+Compare the material with its relief branch isolated. Dark paint in a color photograph may become a pit when sent to Bump Height. Inspect under changing light, then check the silhouette for missing geometry. Normal strength cannot produce a projecting edge. Confirm permission to use the image and retain the original material for comparison.
+
+## Test the action that most depends on contact
+
+Write down the relationship that must survive the transfer. An overarm throw needs a plant, a release and a recovery. A two-handed swing needs both wrists to remain at distinct, nearly fixed points on the same handle while the torso turns. A good throw gives little evidence about the swing.
+
+1. Inspect the take at ready, plant, peak speed and recovery. Mark where hands overlap, a leg crosses the furniture or a prop leaves frame. Check whether a curved approach came from the actor avoiding an obstacle. Keep the performer's path separate from errors introduced by the solve.
+2. If detection is available, trace each elbow to its own wrist through the overlap. Check the adjacent frames for a swap. Establish whether the service can save an edit. Seeing markers says nothing about permission to save changes.
+3. Compare the solved figure to that same take in front and side views. Track the distance between grips and the angle of the line through the wrists. A body solve may supply no prop transform. For a rigid prop, compare the two hand contacts in the prop's local space. A drifting secondary hand needs investigation even if the grip looks plausible head-on.
+4. Record input cut, output frame rate, joint set, first pose, export skeleton, travel mode and any foot or collision options. To isolate an export problem, compare the same take with only that choice changed. If several choices and the performance changed together, keep the cause open.
+5. Inspect the target in its actual shot. Verify the action still reads at the intended distance and blur. Reserve a separate close view for feet and grips. Check that a static calibration frame does not flash at the start of playback.
+
+For a pet carrying a toy, the useful question is whether the same spot on the toy stays at the muzzle during a turn. Mark pickup and release explicitly. A human body solve supplies no direct evidence for jaw contact or paw placement. Use approved local references. Sending a performance to a service requires separate authorization.
+
+## Distinguish an action, its slots and a crowd of copies
+
+Suppose a distant player delivers a ball while another swings. There are three separate decisions. Which motion drives each rig? When does the delivery happen relative to the swing? Which colors let the audience distinguish them?
+
+1. **Preserve the takes.** Record the source action, armature, slot, frame rate, start pose and intended role. Give ambiguous numbered takes descriptive labels. Check bone names, hierarchy, rest axes and root scale. A matching silhouette alone is weak evidence for compatibility.
+2. **Read the active object.** In Blender's Action Editor, Merge Animation collects selected animation in the active object's action. Check which armature is active before using it. The original actions may lose all users. Keep the original file and protect any source actions needed in the working copy. Verify the retained actions and slots after reopening.
+3. **Audition the slot.** On one compatible rig, read the action field and the adjacent slot field separately. Pick a known idle, then a traveling movement. Check the root path, feet, hands and start pose. Slot selection is distinct from sequencing takes or retargeting different skeletons.
+4. **Verify each copy.** Select the hierarchy in the Outliner and check that it includes the bound mesh. After duplication inspect the armature modifier target, assigned slot and material users. Confirm the duplicate follows its own rig. The duplication shortcut alone cannot establish which data remain shared. Copy just the shirt material for a unique color and verify the first shirt stays unchanged. Check joints and waist for gaps between material regions.
+5. **Offset events deliberately.** Locate the release, expected arrival and reaction. Check which slot owns the keys before shifting any of them. If two performers use the same motion, use an independent playback offset for one and check the other on the same frames. Inspect the delivery at the final separation in the intended camera.
+
+A far figure can read through a few colored regions and an arm gesture. If the shot uses a different scale for each performer, record the camera limits. Check another angle for broken ground contact, inconsistent strides and misleading distances before reusing the group. Keep shared pet behaviors and individual rig bindings separate from shot-specific crowd edits.
+
+## Check a narrow groove from the side
+
+A recessed strip across a circular cap can still leave a raised rim blocking each end. Inspect both exits at grazing height. Before editing the sides, identify the nearest horizontal loop. A long uninterrupted side face can carry a local edit down the entire shaft. Limit the change near the cap, check the channel floor in profile and look for unintended holes. For a pointed opposite end, verify the cursor position before merging vertices to it.
+
+## Separate ground relief from the shine around a contact
+
+Inspect the path from height data to Material Output displacement and the surface normal path separately. For a layered surface, trace Normal Map into Bump Normal, scalar height into Bump Height and Bump Normal output to the shader. When a height signal also drives geometric displacement, compare each branch independently for exaggerated pits. Check the material displacement mode and available subdivision before attributing a change to geometry. Hold roughness constant for this comparison. Then judge reflections separately. Recheck contact under a paw or a resting toy at close range and at delivery size.
+
+## Decide how worn a toy should look
+
+A ball carried against a pet's cheek needs to read as a used toy even when the cheek fur overlaps it. Mark the worn patch, the seam and a clean section of contour in the camera view. Lock the light, pose, focus and rotation. Save the material revision with each preview. An earlier pair of frames with different props in view cannot isolate a later shader edit.
+
+1. Inspect the projected color image first. Check the visible edge of its UV coverage and any baked shadows that cross a painted marking. Keep the untouched color branch.
+2. If the approved workflow uses DeepBump, confirm the add-on version and its dependencies before using Color to Normals on the selected image. Record tile overlap. Inspect the generated texture as Non-Color data and decode it with a tangent Normal Map node. The colored direction preview from a node output and the encoded image are distinct inspection points.
+3. Compare the plain material, height alone and the inferred normal alone. For a combined trial, feed the decoded vector into Bump's Normal input and the scalar detail into Height. Connect Bump's Normal output to the shader. Lower the contributions independently if a seam appears twice or ink looks carved. Both branches can reproduce the same error from a single photograph.
+4. Check the outline against a contrasting background. Shading changes leave the geometric outline intact. Test a short coat on a separate revision only if the outline needs fibers. Inspect the same patch and seam at delivery size, including the moment they touch the cheek. Keep the bare version when a uniform fringe erases the cues of use. Confirm the emitter and active particle or curve system in the saved version. An open hair material alone tells you little about what renders.
+
+## Transfer a small gesture to a detailed paw
+
+A pet nudges a loose cuff and lets the paw drop. Identify the first contact, the short shake and the return to rest in the actual edit. The cuff gives the movement a cause. Watch the gesture in the shot crop, then check the full body for weight shifts that move the wrist. Keep the original body and action intact.
+
+- Compare the source and target in their rest poses with both palms facing the same way. Inspect the thumb or inner digit, the palm normal and the bend of each joint from the palm and edge views. A reversed thumb in one projection can also come from turning the hand over. Check reflection, object scale, local bone axes and roll before changing a rig.
+- Save the wrist position and orientation at the three beats in world space and relative to the forearm. On a separate working copy, compare them again after isolating the chain. A keyed wrist can lose the shoulder swing when ancestors disappear. Preserve the required parent contribution before pruning.
+- Verify the source action and target rig, then map the wrist and each intended digit by function. Equal bone counts and matching names cannot validate a pose. Check a relaxed open pose and one joint bend at a time. If the skeleton already collapses, inspect rest alignment and mapping. If only the mesh folds, check the bind, deform groups and weights.
+- Review contact with the actual cuff and garment in the shot. A proxy can answer whether the timing reads. Keep the detailed model until its transfer has been evaluated against the same beats. Use the approved rigging tool and record unresolved dependencies.
+
+## Diagnose a gesture that only works in one frame
+
+Check the same source instant on the original capture rig and each authorized target. Mark a relaxed hand, the most closed pose and the first frame clear of the clothing. Display the skin with overlays off, then the joint chains in wireframe. A bone tip drawn past a fingertip can coexist with intact skin. A folded thumb visible in the shaded surface is a deformation issue.
+
+- If the curl repeats, inspect the shared action and side mapping before looking for another mesh. Isolate one joint on a copy. A bend already present on the source, a bend introduced by a rest-axis mismatch and a crease caused by weights call for different corrections. Repeated failure alone does not identify the cause.
+- Preserve the full action. Record the exact playback range and frame rate for a candidate cut. Check the first readable shape, maximum overlap, first clear frame and recovery in order. Include the silhouette against the garment. A longer visible pause or a slight change in viewpoint may let a small movement read. Review the result at speed. Changing the scene range alone leaves keys outside it.
+- Inspect the socket before tuning a skin map. For a linear black-to-white ramp with black at zero and white at position p, a normalized input x gives min(x/p, 1) for positive p. Moving white from 1 to 0.55 takes an input of 0.33 to 0.60. Connected directly to Roughness, this raises roughness. Compare with the untouched graph under the same light. Change subsurface separately.
+- Keep the world image and rotation with a provisional lighting reference. Reassess the hand with the actual approved metal or glass accessory in place. Track the highlight through the motion and check that its passing flash leaves the contact readable.
+
+## Make a small band readable from more than one angle
+
+Start with the cross-section. A round hoop has a narrow moving highlight. A broad band has a wall that can carry a motif. Give the two pieces separate material and collision checks. For a broad ring made from a shallow cylinder, inset both caps and bridge the opposing inner faces. Inspect the opening and inner wall from below. Save the low-density editable mesh before increasing density for a final unwrap. Verify the actual inner clearance after subdivision.
+
+1. Use only an approved image with known provenance. Describe the motif, spacing and direction separately from the desired UV layout. An oblique photo of stacked bands contains gaps between objects, perspective taper and fixed reflections. Watch for those features even in a new flattened result. A repeated crop repeats its errors too.
+2. Inspect the outer quad rows and locate the cut that opens the circumference. A seam running around the ring can still leave a closed loop. Verify where the strip starts and ends before straightening it. With an approved UV Squares setup, check the result of To Grid By Shape for stepped rows, overlaps and a consistent scale along the band.
+3. Count the intended motifs around the full circumference. On a repeated strip, compare the motif phase, line width and border height at both ends. A join hidden in one still can cross the camera during a wrist turn. Test the inside and both edges as well as the front. Trace the actual projection operator in the last-operation panel when the cursor passed several entries.
+4. Trace the color and normal image coordinates separately. An identity Mapping node on one branch can conceal a mismatch until the first scale or rotation edit. Inspect extension mode and tangent orientation at the join. Reduce inferred relief if the moving highlights sparkle over an already shaded motif.
+5. Record the visible metal, roughness and transmission settings separately from the intended look. Review focus on the ornament through the entire wrist motion. Check how the nearby body and fabric change its reflection. A good highlight gives no evidence of contact or clearance.
+
+## Balance a reflective accessory against patterned fabric
+
+When a metal band looks bright in an asset preview and dull on a character, start with a matched camera view. A bare ring in a studio environment reflects different shapes from one surrounded by dark fur or a sleeve.
+
+1. Hold focus, exposure, pose and material constant. Record the world image and rotation. Inspect the reflection as the limb turns. A bright edge sweeping over a broad darker area describes the section. A constant white patch can hide the engraving. Keep a matched view before adjusting saturation or replacing any material.
+2. Identify the source of the base metal response, scratch roughness and ornament normal separately. A borrowed material can keep its own roughness mapping while a licensed relief map uses the ornament UVs. Check both scales. Compare the plain metal and the same metal with the normal contribution enabled. Inspect the narrowest strip at output size.
+3. Check a cross-section of any thickened hoop. Solidify on a closed mesh can add a second shell. Inspect inner clearance, self-intersections and extra refractive interfaces. Check object scale, offset and normals before treating the thickness field as a physical measurement. Review focus at both limits of travel if the distance is fixed.
+
+For a printed scarf, isolate the hanging panel that frames the paw. Check the border across its adjoining folds and through the full viewpoint range. A projection fitted to one angle may stretch sideways. Keep the printed image in its UV path. A separate fine scalar field can supply Bump Height and, through an independent ramp, Alpha for an intentionally open weave. Keep opaque cloth opaque. High bump and strong transparency together can produce sparkling edges over a moving background. Check relief alone, opacity alone, then sheen in a grazing light. Judge them at delivery size during playback before accepting a still.
+
+Finally, watch the edit without sound. If a bright border or a passing silhouette draws attention before the gesture, compare the same framing with the background orientation adjusted. Track the contrast on the accessory and the gap around the paw through the cut.
+
+## Does a loose accessory land when the paw stops?
+
+A paw turns, the metal band moves and a highlight crosses the rim. Track three different things in the available frames. Follow the paw, a specific point on the band such as a stamped mark, and the reflection. A highlight can travel across a rigid object that hardly moves. Check which side of the band approaches the paw and where a gap opens.
+
+- Identify the control that carries the limb motion and the local keys that allow the band to slip or tilt. Verify the actual bone parent, helper and inherited scale in the file if available. A parenting menu records a choice in progress. A short successful follow test cannot confirm the hierarchy.
+- If a rigid band seems to grow, compare the same cross section of the posed limb before and after the turn. Check the far side, apparent width in perspective, scale channels and deform weights before changing diameter. A single camera can conceal penetration and changing scale can masquerade as a slide.
+- Mark the start of a quick turn, the first contact after it, any rebound and the resting edge. A sudden return to the previous height needs a visible cause. Check spacing between keys around the reversal, particularly if the limb has already stopped. For several bands, track each pair of neighboring edges in depth. A projected overlap can be harmless. An unexplained exchange of order needs investigation.
+- Compare the full shaded motion, a first viewing of the cut with adjacent shots and a quiet replay. Changing clip speed changes the gesture and the accessory together. A shorter insert might retain the flick but exclude the landing. Record which portion survives, which defects remain and whether a proposed impact sound ever appears on the timeline.
+
+For a companion that can turn freely on screen, review the entire settle, reverse view and return to idle. Approval of a short film insert establishes only that edit. If a solver trial appears solely in a montage, leave the failure cause open. Keep any proposed change of animation method separate from the reference.
+
+## Can the camera distinguish rain from a wet surface?
+
+Read three effects independently in the available shot. Follow drops across the air, look for a response where they hit and compare the surface highlights before and after rain. A glossy coat alone cannot establish that a drop reached it.
+
+1. Mark the near and far limits of the emitter against the camera. Extending it toward the lens can introduce soft out-of-focus lights while thinning the shower over the subject. Compare particle count per unit area over the same emission interval. Verify the plane itself stays out of the sky while drops remain visible.
+2. Record emission start and end, lifetime, height, initial velocity and gravity weight. Reducing acceleration can delay the first visible drops past a short insert. Check the first used frame and the steady shower separately. For contacts, verify collision on the receiving surface. Removing a particle on impact provides no splash by itself.
+3. Compare a shaded frame with the recorded render. Distinguish an elongated source shape from the additional streak during the shutter interval. If marks become spikes, compare shutter length at the same frame before changing the drop geometry or speed. Check that foreground streaks leave the character's eyes readable.
+4. Trace the wetness mask to roughness and record its image color space. A near-black region can sharpen a reflection enough to change the perceived material. Compare the silhouette and recessed areas. When the head and body use different materials, check the group data and both outputs after a shared ramp change. Preserve separate base colors and inspect the seam under the same light.
+
+Keep a manual rain study and any generator comparison in separate records. Require the original scene, compatible tool version, matching lens, exposure and time range before attributing a difference to the generator.
+
+## Does the wet highlight hide a damaged silhouette?
+
+When a scanned ear appears swollen, compare the same pose in solid and shaded views. Trace the outer tip, the opening and the join below the ear. Then inspect the underside. A smooth bowl from the front can have a collapsed lip or a hook behind it. If the contour is stable but the apparent swelling follows the light, inspect the roughness response and reflected environment before changing geometry.
+
+Read the active brush and its displayed size and strength at each pass. With a screen-sized brush, zooming out can bring both sides of a narrow feature inside the brush. Check whether the ear still has a visible opening, a supported rim and an unbroken join after a broad smoothing pass. Surface bump changes shading. It cannot restore a missing edge. Compare the eye corners, collar seam and small raised ornaments for similar losses.
+
+For an asset with separate head and body shaders, trace base color, roughness and normal connections independently on each side. A shared roughness group may coexist with a bump branch on only one slot. A connected Bump node with zero strength contributes no relief. Where an image supplies both color and height, check whether painted marks become false ridges. Keep any proposed geometry repair separate from a reference review.
+
+## Will a background scan hold up through a camera move?
+
+Look around the character's outline in the opening, middle and end frames. Identify the visual cue that actually locates the scene, such as a row of arches against open sky. Check its value against the darkest parts of the character. A pale wall can separate two dark ears while a saturated roof can compete with them even through shallow focus.
+
+Inspect the scene from outside the camera to locate the boundaries of each scan. In the shot, follow the line where the scan ends as the camera moves. Foliage may break up that line at one angle and reveal a floating wall at another. Keep the sky shapes needed to convey the weather. Confirm the active tree's species, variant and season from its object and library entry. The visible browser thumbnail may already have changed.
+
+## Does a repeated flame stay on its wick?
+
+For a defocused lamp, first check the size and saturation of the vessel at delivery size. Even a tiny patch of brass can draw the eye away from a mostly gray character. Inspect the flame separately with its supporting geometry visible.
+
+- Trace the movie's color and alpha sockets to the actual shader inputs. Record which channel supplies opacity and check for dark borders. Confirm frame range, start, offset, refresh and wrapping before interpreting a motionless preview.
+- Follow the bottom of the card relative to the wick at both extremes of camera travel. Copying the camera's world rotation can keep a correctly aligned plane parallel to the image. It does not add volume. An offset origin can make the base of the flame sweep sideways. Check for this movement against the rim.
+- For several lamps, verify which material and texture settings each instance shares. Compare the moments when each flame bends or dims. Different offsets into the same loop can separate repeated gestures, but offsets a whole cycle apart can coincide. Inspect a wrap and the return to idle. Confirm any required light on nearby fur or stone separately from the visible flame.
+
+## Check rain contact on curved surfaces
+
+Find one strike near the shoulder outline. Scrub from the frame before contact to the first upward spray. The base of that spray should meet the wet contour, stay on the same surface as the camera moves, and disappear behind nearer forms. Inspect the location from the side. A card that rotates towards the camera can key cleanly while a whole row of strikes floats in front of the body. Check the original matte and the alpha input in the material separately. A brightness ramp can lose faint droplets or keep colored edges even when the source has a usable alpha channel. For intermittent magenta, match the first failing output frame to the actual file on disk, including offsets and loop boundaries. Resolve missing media before judging the effect.
+
+If the shot already has falling rain, record which system renders the streaks and which generates the spray. In Baga Rain Generator check **Render as Droplets** even when **Point** is selected. Read the splash render switch, radius and density separately from the viewport values. For an authorized test on a separate copy, compare the same frames with the original rain alone, the new impacts alone and both together. Keep the camera, shutter, cache range and exposure fixed. Compare streak counts in an empty corner before changing impact density. A second stream of falling drops can obscure a good contact pass.
+
+Use the height of individual arcs to judge rebound, the width of the footprint to judge dispersion and the number of visible contacts to judge density. For an outline that looks covered in foam, check droplet radius at delivery size first. Play the result at normal speed and check that the underlying contour survives. Preserve the original settings and state which differences were actually tested.
+
+## Check a repeated grip before adding camera motion
+
+Watch the hand against a stationary reference, then view it through the final camera. For a bell in one hand and a moving bowl in the other, track the low point of the bell, the gap between the hands and the visible rim at each reversal. Check one frame on either side of the repeat. A duplicated row of keys past the scene end can affect interpolation without appearing as a second cycle in the export. Record the rendered range, the last key inside it and the next key outside it.
+
+If the wrist buzzes, separate the keyed swing, the rotation modifier and the camera contribution. On quaternion curves the strength of noise on a component does not represent an angle in degrees. Inspect the resulting orientation and grip contact. Compare the same movement with a steady view before deciding how much handheld motion to retain. Shake that hides a sliding finger in one pose can reveal the slip on the next reversal.
+
+Before changing a handled prop, count its independent fire sources and check which fingers are visible around the new profile. A narrow loop and a thick wooden cylinder call for different contact poses. When separating an imported handle, include the full shaft and end cap through the depth of the mesh. Inspect the reverse side for missed islands. Mark the attachment point and watch the origin. **Origin to Geometry** moves the pivot to the mesh. **Geometry to Origin** shifts the mesh to the pivot and can put the handle inside the bowl. Verify the joint in a second view before turning or binding it.
+
+## Diagnose a broken rim and a metallic wood grip
+
+For a thin border around a concave vessel, look from above and from the side before cutting. A closed annular cutter can straddle the irregular edge while leaving the center open. Check the height against the underside, the grip and its mounting tab. A ring that looks accurate from above can remove much of the wall. After a failed operation, inspect the modifier stack and the cutter display before any retry. A bounding box and a changed silhouette can survive an exception. Save the error and return to an untouched copy for verification.
+
+If the exception reports that a solver value is outside an enumeration, record the rejected value, the offered identifiers, the host version and the add-on path. A recorded call passing `FAST` where only `FLOAT`, `EXACT` and `MANIFOLD` are listed stops at the property assignment. Resizing the cutter cannot correct that input. Verify the original extension revision before drawing conclusions about the cut.
+
+When a wood grip turns reflective with the bowl, inspect which faces use each material slot and which slots reference the same material. A single color atlas can serve several materials. Selecting faces, creating an independent material and assigning it to the intended faces are separate steps. Check the metal shaft, the wood end grain and the joint from the far side. Verify that a change to the wood response leaves the bowl unchanged. If dimples disappear under a duller metal, compare the silhouette, solid shading and the normal, roughness and color paths separately. A broad reflection can hide surface errors.
+
+## Track secondary motion through the camera crop
+
+For a gesture framed past a shoulder, watch the gap between the moving wrist and the near cheek. Mark the moment the hand first disappears and the first frame on which it returns. A shoulder curve changes the path of the whole arm. A head curve can change which part of that path the viewer sees. Inspect each in the camera and in a wider view. Check the actual bone and channel before interpreting a noise setting. Small, slow movements can preserve a clear gesture even where an energetic head movement would obscure it.
+
+## Follow a flame across a moving vessel
+
+Track the base of the flame against the inside of the vessel. Then track the top and trailing side of the plume against the gas domain. Inspect the fastest passage, the reversal and a few frames after the stop. A source that stays on the vessel can still leave its trail outside a small moving box. Check the source and domain parents independently. Record which transforms were preserved and whether the bounds move or remain in world space. A menu hover alone cannot establish the hierarchy.
+
+Compare the longest domain dimension with the source diameter at the recorded resolution. If the source spans only a few cells, record this before interpreting a thick, blocky flame as excess fuel. Adaptive domain and adaptive time steps answer different questions. Inspect the cache start, end, offset, type and folder against the delivery range. A path starting with `//` may point to simulation data beside the scene. Preserve the actual directories and test a reopened copy before accepting a handoff. A completed bake still needs a camera check with the volume shader active.
+
+## Diagnose a plume that travels like a rigid part
+
+Compare a fixed world landmark, the bowl center and the tip of the flame over the same few frames around a reversal. A plume that translates as a rigid column warrants a check of the domain parent. On an authorized copy, compare a fixed domain covering the entire motion with the original moving domain. Keep the emitter attached to the vessel. Match the cell size and leave clearance for the trail. Preserve the old cache and use a fresh path for the new bake. If old fire hangs in empty space immediately after a hierarchy change, check the cache and frame range before moving the emitter to meet it.
+
+For an intermittent trail, compare the distance traveled between frames with the source diameter. Flow sampling substeps add intermediate source samples. Domain noise changes small detail. Test timing at normal speed before adding breakup. For an oversized glowing ball, record both the source mesh diameter and **Surface Emission**, which is expressed in grid units. Shrink one at a time and verify continuous emission at the fastest point. A very small source can disappear on a coarse grid.
+
+When a trail seems to fall, compare its world height with the rising hand. Hold the emitter, cache range and shader fixed while testing buoyancy, then test smoke persistence separately. Check for clipping at the domain faces. Dissolve alone does not guarantee clearance. Inspect the shader as well. A ramp on the Flame output controls which parts emit visibly, while a separate Density path can obscure the tip. Compare both paths on the same cached frame before changing the simulation.
+
+## Check the wick and the collision surface
+
+A dark wick, a flow source and the bowl wall can occupy the same few pixels. Identify all three in solid view. Trace the camera visibility of the source separately from the physical inflow. Check which object owns each sampling field. Flow substeps concern the moving source. Effector substeps concern the moving wall. Inspect the underside at the fastest point to distinguish a reflection on polished metal from a luminous trail passing through the bowl. A saturated patch in one camera view is inconclusive.
+
+Before another expensive bake, compare the same cached frame with the volume color, density and flame ramp identified. If the wick vanishes inside a bright core, check the head of the wick against the emission threshold and the projected size of the source. Record the grid divisions and motion blur state for the successful preview as well as for any failed attempt. Verify the actual output settings after a cut.
+
+Check the dark smoke against both the intended environment and the plain preview. Hold the camera, exposure and simulation frame fixed while changing environment rotation. Watch the metal highlight, the near hand and the edge of the smoke together. If the subject still seems suspended, check whether the background supplies an identifiable surface, distance and scale before spending more time adjusting the flame.
+
+## Dress a shelf behind a moving hand
+
+Check the shelf from three views. From above, compare the support footprint with the furniture. In profile, check every foot for gaps. In the shot, inspect the near hand at both extremes of travel. A table edge can supply useful depth even when its legs never enter the frame. Save the camera and prop transforms before judging light. A newly added cabinet can block a significant part of the world light.
+
+For a framed print, keep the center face and rim on distinct material slots. Giving the plane depth and growing its side faces along their normals can preserve the picture area. Inspect the corner joins, the recess and the image crop obliquely. On a duplicate, check which mesh, material and image are shared. A different print must leave the other centers intact. A change to shared trim should propagate where intended. If a numbered still appears as an image sequence, check its source, offset and duration at both ends of the shot.
+
+After copying location and rotation, separate coincident frames along the shelf before judging flicker. Check how image aspect and scale affect each gap. Review the same pose through the final depth of field. Look for the silhouettes and colored reflections that survive the blur. A bright fleck touching a moving fingertip can distract even when its source is too small to recognize.
+
+## Follow the action before filling an empty corner
+
+Trace the path of the brightest moving point over the full action. Compare its resting place, its widest turn, its closest approach to the other hand and its lowest visible position. From behind the actor, check where the gesture points. Moving the background target a small distance can make the action seem directed at an empty part of the set. Inspect through the lens again after moving a prop to fill that gap.
+
+A lattice against a bright wall can turn into a row of bright disks. Watch their separation from fingers and from the moving point of light. Check a clear view of repeated panels as well. If two prints match unexpectedly in the assembled shot, inspect both material slots and image references there, even if they differed in the source file. For a new side light, compare the wall, metal and shoulder with the camera and world unchanged. A localized highlight alone cannot establish which objects are linked to a light.
+
+Leave room at the bottom of the picture for the low point of the swing. Check the proposed crop against the moving prop before approving a push in. Pause on the fast crossing and compare it at playback speed. Blur can join the fingers and rim. A glow can merge a tiny flame with a bright reflection. Evaluate each finishing pass alone and then together over the intended cut.
+
+## Check contact between a hand, fabric and a moving needle
+
+Read the edit duration and the scene range separately. A brief cut may still include a complete needle stroke. Locate the lowest needle position, the fabric feed direction and the presser foot. Check whether the thread has a modeled eye to pass through. From the side, set the seated height and knee clearance before adjusting the elbows. From above, check the distance from each fingertip to the needle path. In the shot, inspect the silhouette again with bone overlays hidden. A clear gap in depth may disappear in projection.
+
+For a thin strand built from edges, inspect the rounded bend on the source mesh before assessing thickness. Applying object scale and changing the Skin radii in Edit Mode are separate operations. Check the modifier order, especially whether subdivision upstream changes the geometry reaching Cloth. Record both viewport and render levels. On a very thin strand, compare the apparent width at the intended delivery size.
+
+When a hand-placed control moves a vertex but the animated needle leaves it behind, watch the needle, the suspected driver and the hooked point over the same stroke. Identify which transform actually changes. Check the selected vertices and weights of the Cloth pin group separately from the Hook assignment. A weight field alone does not identify which vertices received it. Preserving the initial world transform while parenting does not establish that the parent follows the stroke.
+
+## Diagnose a strand that stretches during a fast stroke
+
+Compare the same three times in the control motion, the cached shape and the camera. A helper that copies a position in world space may jump to an object's origin, leaving the intended attachment offset behind. Inspect the target, spaces and offset first. Track the hooked vertex relative to the tip through both reversals. A control following the motion does not prove that the simulated strand is following. Compare the deformed edge path and its generated surface before attributing an apparent sheet of geometry to simulation speed.
+
+A tight crop can conceal a shortcut in hand motion. Read the key owner in the header. Translating an armature object moves the seated figure with both arms. Compare the feet and elbows in a wide view, then follow the fingertip against a cloth marking in camera. Check the relative displacement at the first and last visible frames. A cloth key from an earlier pass can double the impression of travel or make the fingers slide.
+
+For a defocused metal wheel and a dark hand, check the wheel, fingertip and upper housing separately. Move a blocker across the suspected reflection path while checking the camera for direct occlusion. Hold the world fixed while comparing a local light with and without its contribution. A small improvement on the fingertip can leave the housing as a featureless silhouette. Check the cut at its actual size before relying on an exposure change.
+
+## Recheck a Hook after topology changes
+
+Record the modifier label, its Object field, its position relative to Cloth and the actual selection recalled in Edit Mode. A modifier can retain the name of a deleted Empty. Selecting a different object in the target field may leave that name intact. Before removing any control, check which modifier still targets it, which control owns keyframes and which constraint drives its transform.
+
+Applying Skin or Subdivision changes the available vertices. Inspect the new underside of the bend in wireframe. Check the pin group and Hook selection independently, including the far side of a thickened strand. Assigning an additional patch can leave earlier members in a group. A Hook below Cloth can pull a small part of an already simulated result into a spike. For an animated pin, verify that the expected positions reach the simulation input. Compare a fresh short run through both reversals with the control path. Check the cache interval and pin name again after reopening a file.
+
+If a fabric motif travels against the hand, follow three landmarks in the same camera view. Use a stationary machine part, a geometric cloth edge and one recognizable feature of the print. Inspect animated mapping inputs as well as object transforms. With a simple unrotated mapping, increasing the position used to sample an image can make the visible pattern travel in the opposite direction. Check the actual UV orientation before reversing a key. Confirm that color and surface detail travel together.
+
+## Inspect pins created by a cloth tool
+
+Check what the pin action created in the actual scene. In Bystedts Cloth Builder 1.0.1 the add-pin routine assigns the selected vertices to a shared group named `pinned`, creates a separate Empty at the selection, adds a Hook and moves the Hooks to the top of the stack. When a Cloth modifier is already present, the routine uses that group on the first one it finds. Inspect each Hook target separately. A shared group can contain several attachment regions driven by different objects.
+
+Compare the add-on panel, the native Cloth cache and the timeline. Their ranges can differ. A point-count warning after a stack change means the saved simulation is unsuitable for judging that geometry. Protect the original cache. On a separate authorized test copy, record which geometry reaches Cloth and use a new cache after changing topology. A lightweight edge path followed by Skin deserves its own check for bends and stretching. The visible strand can kink even if the underlying point count stays fixed.
+
+If one end looks stuck, follow that end against the needle through several adjacent frames. Record both Hook strengths and the actual target transforms. Reducing one strength can leave a tip short of its intended position. Evaluate the full stroke at the intended focus and shutter, then compare delivery size. A weakly visible strand can still leave a conspicuous fixed highlight.
+
+## Check the drive wheel and the contact surface separately
+
+Mark a spoke, a stationary screw, a fabric motif and the nearest fingertip. Follow them at the lowest needle position on successive strokes. If the spoke turns but the motif pulls ahead of the fingertip during a supposed hold, the drive and the contact tell different stories. Measure drift relative to the screw. Check the fabric transform and animated texture coordinates before retiming anything. Retiming a finished clip changes how fast the slip occurs and leaves the relative displacement in place.
+
+Inspect how the wheel stores orientation. Constraining a transform to local Z does not turn the Z component of a quaternion into an angle. Keep existing rig animation intact. On an independent single-axis control, an Euler angle can express a signed rate directly. Compare the angle one frame before and one frame after the final key. Linear interpolation sets the path between keys. Extrapolation controls continuation beyond them. Check for other keys, modifiers and drivers when the readings disagree.
+
+For a driver, measure two frames and compute the difference in radians per frame before matching the machine. A driver expression of `frame/5` gives 0.2 radians per frame. Frames 1 and 49 should read about 11.46 and 561.50 degrees on an unwrapped display. This verifies a rate. The number of strokes per turn and the starting phase still need independent reference. Check the return arm and the thread path in the final crop. Moving an unrigged linkage behind the housing can hide an inconsistency without solving the mechanism.
+
+## Distinguish short streaks from soft highlights
+
+Look at a fast particle near the edge, a slower one near the peak and a fixed detail on the subject. If only the fast point should stretch, compare two shutters at the same frame with focus, simulation and camera unchanged. At approximately constant speed, multiply image displacement per frame by the shutter interval in frames to estimate the travel during exposure. Wide or defocused particles can produce marks wider than that travel. A still viewport full of round highlights is poor evidence of final trail length.
+
+For a collection of instanced shapes, inspect the actual emitter separately from the visible subject, the floor and the source meshes. Check the collection, random selection, whole collection option, object scale, orientation and simulation range. A populated collection with no assigned instance collection in the render settings can give an empty result. Verify coverage at the last delivered frame even if the emission interval continues longer.
+
+Check each source mesh and its material slot after assigning an asset. Replacing one slot can leave several other instances on the old material even when their original material had multiple users. Distinguish a separate material using a shared node group from a separate copy of that group. A falloff driven by the surface normal can show facets on a coarse sphere. Compare the center and rim on several orientations before assuming the effect will be radial.
+
+## Inspect the source of a bright crescent
+
+After changing a model around a particle system, inspect the overlap again. A wider base does not guarantee the new tip covers the emitter. Compare the outer profile in solid view with the bright edge in the camera. Check whether the emitter itself is shown, whether its material emits light and whether a separate point source occupies the same area. A crisp half circle that follows the mesh deserves a geometry check before raising particle count or increasing glow.
+
+Keep the reference visible at subject scale. Review the source attachment, the brightest core and the falloff around it as separate observations. A satisfactory glow around a bad attachment can disguise it in one frame. Check the least populated frame of the burst as well.
+
+On a printed reflective surface, magnify the smallest recognizable marking before using a color image for bump. A height input can emboss the borders of every printed symbol and make a distorted logo more prominent. Compare the surface detail with real folds and check where highlights move across the printing. Record the material source and camera focus independently. Soft focus cannot establish texture fidelity.
+
+## Test a bright core separately from falling particles
+
+If a second system is meant to create a narrow core inside a broad shower, inspect both particle settings data blocks and their user counts. A duplicated emitter can still share settings. Check the instance object, its material and visibility, and the cache belonging to each system. An almost black frame can mean that the line instances lack emission. A featureless white wedge may come from many large overlapping instances. Inspect their silhouettes in solid view before changing exposure.
+
+Decide whether the art direction specifies age or position. For a brief core, measure the desired visible time and multiply by frame rate to obtain a starting lifetime in frames. Faster particles will travel farther. Check the apex and the return path on the fastest and slowest trajectories. Keep the surrounding shower independent if it should fall all the way to the ground.
+
+For termination at a surface, verify collision physics on the surface, membership in the emitter's collision collection, coverage of the trajectories and the particle system's Die on Hit setting. Look for particles crossing the boundary on adjacent frames with a fresh cache on an approved copy. Choosing a collection and ticking Die on Hit cannot establish that a passive plane was configured as a collider. A short lifetime can satisfy a visual brief while leaving the collision diagnosis open.
+
+## Check the result through the focus change
+
+Check a frame before focus reaches the source, the sharpest frame and a frame with fewer particles. A tiny cap can read as a floating ball for just a few frames. Compare its edge against the silhouette of the casing and the first visible sparks. Check the active particle render mode again after making a new source variation. When a system instances one named object, a second colored bar in the same collection does not automatically join the distribution.
+
+For an upright steam card, place the first visible wisp in relation to the source. Snapping the object origin to a cursor gives a starting point. The first nontransparent part of a texture can sit far from that origin. Confirm the placement from above and from the camera, then follow the wisp over the actual edit. A convincing cloud behind the object at one instant can detach or hide the subject as it drifts.
+
+Read the image before and after compositing. Record whether color fringes are introduced upstream of glare. Compare halo profiles on the same frame, then separate tint, the highlight threshold and strength. A red halo near a bright center can evoke halation. Treat that as an aesthetic observation. Confirm whether the halo hides the attachment, changes the apparent spark color or removes the faint steam at delivery size.
+
+## Inspect a hanging sign from a following camera
+
+Read the camera location and lens at both ends of the move. If the lens stays fixed while the camera closes the gap, compare the change in size of the sign with the change in spacing to the distant wheels. Inspect the attachment relative to a nearby bolt before attributing that motion to a swinging sign.
+
+Check an asymmetric letter and the entire border after projection. A mirrored island can look correct at thumbnail size. Inspect the face, narrow edge and inset separately. A chain shadow in a photograph will remain fixed in the print even after adding a real moving chain. Check texture rights and obtain the original clean artwork before committing to that treatment.
+
+Verify scale before making an even rim. Separate the printed face from the material on its surround. Check both rings obliquely against the holes in the sign and support. If a duplicate ring served as a cutter, compare it again after reshaping the visible ring with proportional editing. A plausible opening at rest gives no assurance of clearance at the extremes of a swing.
+
+## Check which object owns each movement
+
+A hanging sign can rotate convincingly in place and still get left behind. At two widely separated frames, track a fixed bolt, the control pivot between the rings and the lower edge of the sign. The pivot should travel with the bolt while the lower edge can move relative to it. For a manually animated assembly, the sign and any parts that swing with it can follow an Empty at the hinge. That Empty must follow the moving support. Use Keep Transform when the current alignment needs preserving and verify the new relationship away from the setup frame.
+
+Choose the local rotation axis by testing a small turn through the hinge before adding F-Curve Noise. Check the active channel name and the base key. Start with low Strength and inspect the extremes for penetration. Increase the noise Scale to space out changes over time. Check cross-axis movement separately. A visually plausible wiggle gives no guarantee of physical clearance.
+
+Camera shake has its own controls. In the inspected Camera Shakify 0.5.1 package, Bike On Gravel (2D) contains three rotation channels and no location channels. The Scale control multiplies the location contribution. It cannot amplify this preset's rotations. Inspect Influence for overall amplitude and Speed for timing. Check the installed revision and the preset's actual channels before drawing conclusions from a Scale change. Compare motion of a fixed feature on the vehicle with the swinging sign in the same frames.
+
+## Change the graphic without moving the mounts
+
+Measure the attachment centers before changing a panel from stacked to single-line text. Inspect the projected lettering and border first. If the physical face needs different proportions, keep the holes registered to the supports and alter the free margins where the design allows. Recheck cutters and fasteners after any scale change. A clean front view can hide a brace showing through the face when the panel swings back.
+
+Inspect the faces selected by Select Similar → Coplanar before insetting a region. Adjacent trim on the same plane can also qualify. Check clearance from the side and at maximum tilt. For small projected fasteners, compare the UV island against the intended patch. A sphere can inherit an entire printed label, or the label can already contain a painted screw. Inspect a grazing view for a doubled head and for highlights that stay painted in place. Recheck both ends after duplicating.
+
+## Proof both the artwork and its projection
+
+Compare the approved original with the flat texture before assigning it. Read every line, including words outside the requested edit. Check symbols, spacing and the order of asymmetric ornaments. Enlarging a crop will not recover lost letters. If the source or permission is missing, stop that comparison and request the original.
+
+Now check the mapped result from the shot and from a wider angle. A support can hide a repeated word until the camera moves. For an emblem beside a line of text, inspect the UV boundary at their junction. Give them independent UVs when they need different offsets. Only split geometry when the existing topology cannot provide the required boundary. Check for any new edges through adjoining parts.
+
+If an unrelated panel suddenly carries a fragment of the graphic, trace the face to its assigned slot and the shader to its actual image and UV input. Compare other users of the same material. An image displayed in the UV editor alone cannot establish which texture is shading the face. Restore the last known assignment before changing coordinates.
+
+## Time a moving shadow against the edit
+
+Keep a clean lighting pass for comparison. At delivery size, identify the feature that must read first. Check whether a wheel, rim or background highlight gets there first. If a foreground shadow appears to jump, step through the boundary and track the light on the same patch of the subject. Compare the shadow with the motion of a nearby rigid edge to separate subject motion from camera movement.
+
+For a series of upright blockers, measure the width and pitch of their **projected shadows** along the path. With nearly constant speed, dividing each distance by the crossing speed gives time in shade and time between entries, respectively. Multiply by the frame rate to estimate frame counts. For oblique light or changing speed, count the crossings directly. Narrowing a blocker shortens the interruption. It does not guarantee a softer edge. With centered origins and upright objects in Object Mode, Individual Origins and S then Shift+Z preserve height and center spacing while reducing the footprint.
+
+Preview the plain and shadowed versions between the surrounding cuts at playback speed. Check the first frame where the subject becomes readable and the number of useful frames left. If a reveal consumes the only clear view, retain the clean pass. Keep the test setup separate so the decision is reversible.
+
+## Can one rigid prop satisfy all contacts?
+
+For a creature holding a tube, mark the mouth point, the supporting grip and the reach of the other paw. In the target rig, place a rigid proxy in the support grip and check the distance from each remaining contact to its intended spot through the approach, hold and release. Inspect a profile for a gap at the muzzle and sight down the prop for a floating pad or a claw crossing the surface. A screen overlap can hide either failure.
+
+If the support changes hands, identify the frame of the handoff and check both sides of it. Keep the prop in the same world pose across the switch. Do not constrain it independently to two competing drivers. Test a few of the most difficult frames on the actual proportions before committing to a full retarget. A long snout or short forearm can invalidate a human source pose. Never mark hidden feet or fingers as verified from an upper-body recording.
+
+When the contacts remain impossible, describe the failing view and the frames affected. Preserve the source and propose a new staging or performance for approval. Keep any comparison to the original asset separate.
+
+## Repair a short strike without flattening the gesture
+
+Choose the visible interval and mark the approach, first touch, greatest compression and first clear frame after release for each paw. Use the working surface for depth and the rim as a visual reference. A pad disappearing behind a rim can be a valid occlusion. Inspect it from a second angle before raising the paw. Check each digit and the wrist, including the trailing digits after the main pad lifts.
+
+Work on a copy of the action. Identify the control that owns the drift. If the entire reach is wrong, confirm seat or root alignment and prop scale first. If one pad penetrates for a few frames, protect good poses on both sides and correct only the affected interval. With Auto Keying enabled, inspect the channels and turn it off when finished. Scrub the intervening frames for a second dip or an abrupt stop, then play both paws together to check their relative timing.
+
+Check the full moving silhouette for shoulder occlusion before locking a tight framing. Inspect contact in solid view and then at the chosen focus. A blurred background can support the shot, but blur can also hide a missed strike. If this is a single-camera fix, record that limit before reusing the action on a different creature or in a freely moving camera.
+
+## When a friendly gaze starts to look threatening
+
+Hold the pose, camera and light fixed. Identify the visible iris, any clear outer shell and the surrounding skin by material assignment. Trace each path back from the active surface. A wire running behind a Hue/Saturation/Value node can leave the image feeding Base Color directly. Check both sockets and the factor before comparing edits. Check the Metallic input on each material separately. A dark eye under an overhang gives little evidence about its roughness.
+
+Compare the image at delivery size and at a crop of the near eye. Check whether a highlight can reach the visible surface and whether the pupil separates from the iris. In an approved lighting test, move a single broad reflection across the eye before boosting the pigment. A saturated bright iris in a dark socket can change the perceived expression even with identical lids and gaze. Keep the original eye color as a control. If the change affects a shared eye material, inspect other variants before accepting it.
+
+For a shallow portrait, establish the focus plane on the near eye first. Inspect the head at both ends of its motion. Then compare apertures with the focus distance held constant. Judge the ear outline, near eye and projecting muzzle individually. A soft background does not guarantee the eye stays in focus.
+
+## Compare portrait lighting in context
+
+Keep one Render Result in a populated slot. Select a different slot before rendering the second option. Verify that it contains the intended image and pass before cycling. Record the frame, camera, resolution, color management, world source and rotation for each. To compare light direction, hold the source constant. If both source and rotation vary, label the results as alternative looks. Save approved images explicitly if the comparison must survive the session.
+
+Read the same eye and ear at equal zoom. At full size inspect the roots, highlight shape and skin detail. At delivery size decide whether the gaze and expression still read. Check the entrance and exit cuts. A warm rim can be beautiful in isolation while a cooler face gives clearer separation between two warm scenes. Name the reason for the choice. Keep wire-like strands or low-resolution maps on the repair list even if one lighting angle conceals them.
+
+## Keep a foreground leaf clear through the performance
+
+Record the exact plant variant and season. A full plant in a library can link to another variant for its materials and textures. Inspect the library records before declaring a leaf map missing. A suffix on an object in the shot may identify a duplicate. Confirm the source asset using its browser entry and links. Keep an intact pack with the relative directory structure.
+
+Inspect the nearest leaf against the eye at entry, closest approach and exit, then play the full interval. Use an external angle to check physical clearance. Use the camera with selection outlines hidden to check whether the blurred edge obscures the expression. Correct the leaf placement before changing the animation.
+
+If a close-up also prompts a texture revision, trace all branches of the image. A color map feeding a roughness ramp can change the highlight as well as the marking. A second shader may still sample the original through a different image node. Compare dimensions, alpha handling, UVs, material users and both branches on the approved working copy. Report any sharpening as a variation. More pixels alone do not establish restored detail.
+
+## Review a blink on a moving face
+
+Pause on a pose with the eye clearly visible. Save a neutral camera view. If a separate eyeball appears displaced in Edit Mode, compare the head and globe with the armature evaluated in Object Mode. Check their parents, constraints and modifier display before moving either object. On a working copy confirm the active relative shape key and its reference. Protect the neutral shape.
+
+Inspect the opening, midpoint and closure from the camera and a grazing angle. A flattened band of vertices can leave the globe visible or fold a corner under the lid. Follow the curvature of the eye with a small correction. Keep both corners stable and watch the lower rim highlight. Verify that returning the value to zero restores the original silhouette. Repeat at the other extreme of the head motion.
+
+Play the open, closed and open keys at delivery speed. If the blink looks abrupt, try lengthening just the return. Compare the two versions over the same ear flick or head turn. Check that the covered eye still reads through the moving foreground under final lighting. Inspect any repeated blink at its own pose and cut point. Approval from one shot covers only the visible eye and poses tested.
+
+## Does the visible fragment carry the story?
+
+A close shot may use only the bottom of a large decorative panel. Make a note of the smallest mark the viewer needs to read and look at it at delivery size for the actual duration. Can a viewer identify the event from that fragment without seeing the rest? Record the focus target and inspect the sharpest and softest frames. If the mark clears only at one instant, review focus timing before spending time on surface detail.
+
+Check the approved scan in an oblique view. A projecting ledge can support a foreground object even when the painting above it is almost flat. Test any proposed addition independently. Extra relief can turn fine strokes into broken lines. A flower that seems detailed from the front may reveal a solid lump when the camera sees its side. Turn it through the intended viewing range and look for separate outer petals and a believable attachment to the stem. Then check the planned blur. A soft silhouette may carry the color cue while failing to communicate the species.
+
+Keep the original view alongside the trial. A successful crop establishes only the visible fragment. Record the creator, rights, source model and texture set separately before reuse.
+
+## Can the camera use a small part of a dense ornament?
+
+Mark the two supports, the lowest point of each loop and the writing or face that must stay clear. Compare the whole ornament against a tighter crop with just a few flowers visible at the edge. Check in profile as well. A loop pushed through a ledge can look like a strip of petals in camera while leaving unsupported cut ends or a hanging section that points up. Scrub the focus pull and camera movement to see what the crop exposes.
+
+Before simplifying an approved copy, record the selected mesh, scale, range of gaps and object counts. Clearing a parent can move an object. Joining meshes can change their material slots. Welding within a distance can also join nearby petals or the two sides of a thin leaf. Inspect a gap and a stem junction after each operation. With Collapse decimation, record the input and output on the same modifier and inspect the resulting outline before applying it. A scene total includes other objects.
+
+For a color accent that competes with the subject, compare the saturation and brightness changes at fixed exposure. Check how many users share the shader and whether a second visible cluster should change with it. Test subsurface weight separately at the actual object scale. A less vivid accent does not by itself identify the setting that helped.
+
+## Is the bright strip on the ledge a reflection?
+
+Pick the ledge and the painted surface above it in turn. Record the active object, slot and connected shader for each. A roughness adjustment on a simple image shader and an IOR Level change on a graph with bump may be edits to different surfaces. Trace the graph again after each selection. Record the last settled value separately from the extremes seen while dragging.
+
+With light, exposure, view transform and camera fixed, compare the highlight on the ledge with a neighboring patch of paint. On a copy, test roughness first for the spread of the highlight and Specular IOR Level separately for its strength. Restore the original settings between trials. A bright patch can already be in the photograph. If the color image also drives bump, check whether its painted lines acquire false ridges. Flattening the specular response can conceal that defect and discard useful glints elsewhere.
+
+For a faint passing shadow, compare matched frames with the caster present and absent. Use the same focus distance, sampling and light in both. Follow one patch underneath the moving shadow and a second one outside it. A rack focus, noisy preview or a change in the light itself can mimic a soft transition. Check the animated caster from the light side as well as the camera. Its body can stay outside the frame while its shadow crosses a readable mark.
+
+[Continue this guide](shot-planning-continued.md)

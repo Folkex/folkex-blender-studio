@@ -9,14 +9,94 @@ import re
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("distribution", ROOT / "tools" / "skill.py")
 skill = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(skill)
+LINK_SPEC = importlib.util.spec_from_file_location("prepare_links", ROOT / "tools" / "prepare_links.py")
+links = importlib.util.module_from_spec(LINK_SPEC)
+LINK_SPEC.loader.exec_module(links)
 
 
 class Distribution(unittest.TestCase):
+    def test_both_directory_listings(self):
+        plugin = skill.plugin_files(skill.payload())
+        claude = json.loads(plugin[".claude-plugin/plugin.json"])
+        package = skill.openai_files(plugin)
+        openai = json.loads(package["plugin.json"])
+        ui = openai["extensions"]["com.openai"]["interface"]
+        for name in ("name", "version", "author", "description", "license"):
+            self.assertEqual(claude[name], openai[name])
+        self.assertEqual(claude["displayName"], ui["displayName"])
+        self.assertEqual(claude["supportUrl"], ui["supportURL"])
+        self.assertEqual(plugin[claude["icon"][2:]], package[ui["logo"][2:]])
+        self.assertTrue(set(claude).isdisjoint({"hooks", "mcpServers", "apps", "modules"}))
+        self.assertGreaterEqual(len(plugin["README.md"].split()), 40)
+        self.assertEqual(sum(name.endswith("SKILL.md") for name in package), 1)
+
+    def test_new_links_reach_only_the_matching_manifest_fields(self):
+        data = skill.listing()
+        ui = data["interface"]
+        for key in skill.LINKS:
+            ui.pop(key, None)
+        with patch.object(skill, "listing", return_value=data):
+            bare = skill.plugin_files(skill.payload())
+            original = skill.openai_files(bare)
+            for name, path in links.PAGES.items():
+                ui[name] = links.BASE + path
+            final = skill.plugin_files(skill.payload())
+            updated = skill.openai_files(final)
+        claude = json.loads(final[".claude-plugin/plugin.json"])
+        oai = json.loads(updated["plugin.json"])
+        for source, dest in skill.LINKS.items():
+            self.assertEqual(claude[dest], ui[source])
+            self.assertEqual(oai["extensions"]["com.openai"]["interface"][source], ui[source])
+            self.assertNotIn(dest, oai)
+        self.assertEqual([k for k in bare if bare[k] != final[k]], [".claude-plugin/plugin.json"])
+        self.assertEqual([k for k in original if original[k] != updated[k]], ["plugin.json"])
+
+    def test_partial_and_untrusted_links(self):
+        ui = {key: links.BASE + links.PAGES[key] for key in skill.LINKS}
+        for invalid in ({"websiteURL": ui["websiteURL"]},
+                        dict(ui, privacyPolicyURL=ui["termsOfServiceURL"]),
+                        dict(ui, websiteURL="https://folkex.com.example.org/"),
+                        dict(ui, websiteURL="https://folkex.com/page?key=value")):
+            with self.assertRaises(ValueError):
+                skill.listing_links(invalid)
+
+    def test_reject_missing_or_misleading_pages(self):
+        for html in ["<h1>404 Not found</h1>",
+                     "<h1>Home</h1><script>Folkex Studio for Blender Privacy files support delete host</script>",
+                     "<h1>Privacy policy</h1><footer>Folkex Studio for Blender</footer>"]:
+            with self.assertRaises(ValueError):
+                links.check_html("privacyPolicyURL", html)
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp).resolve() / "listing.json"
+            source.write_bytes(b"{}")
+            failures = links.prepare(source, apply=True, reader=lambda url: "<h1>Home</h1>")
+            self.assertEqual(len(failures), 4)
+            self.assertEqual(source.read_bytes(), b"{}")
+
+    def test_links_are_opt_in(self):
+        fixtures = {"websiteURL": "Pip and the seven studies",
+                    "privacyPolicyURL": "Privacy for files. Delete using host controls.",
+                    "termsOfServiceURL": "Terms, artwork, MIT and GPL licenses",
+                    "supportURL": "Contact our team"}
+        pages = {links.BASE + route: "<h1>Folkex Studio for Blender</h1>" + fixtures[k]
+                 + '<a href="/contact">Support</a><form></form>' for k, route in links.PAGES.items()}
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp).resolve() / "listing.json"
+            seed = b'{"interface": {}, "review": {"commerce": false}}'
+            source.write_bytes(seed)
+            self.assertFalse(links.prepare(source, reader=pages.__getitem__))
+            self.assertEqual(source.read_bytes(), seed)
+            self.assertFalse(links.prepare(source, apply=True, reader=pages.__getitem__))
+            updated = json.loads(source.read_bytes())
+            self.assertEqual(set(updated["interface"].values()), set(pages))
+            self.assertIs(updated["review"]["commerce"], False)
+
     def test_directory_package(self):
         files = skill.payload()
         plugin = skill.plugin_files(files)

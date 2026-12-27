@@ -2,7 +2,7 @@
   "interface": {
     "displayName": "Folkex Studio for Blender",
     "shortDescription": "Direct and build 3D characters",
-    "longDescription": "Plan expressive creature performances, review fur and movement, and design miniature environments in Blender. Check missing scene dependencies against supplied evidence. With a compatible local Blender installation and a writable folder, generate original editable studies and matching previews. Hosted sessions can work from descriptions or provided files. Desktop rendering depends on the tools available to the host.",
+    "longDescription": "Direct a shy greeting, compare fur under studio lighting or plan a path through a miniature garden. Folkex Studio for Blender helps artists and animators review a shot, break down a performance and identify missing scene dependencies.\n\nWork from a description or files you choose to share. With Blender and a writable folder, the included scripts build seven editable studies with matching previews. Archive checks use bsdtar and media sampling uses FFmpeg. Hosted chats can plan and critique even when those tools are unavailable.\n\nThe skill is free and requires no Folkex account. Third-party plant libraries and add-ons are separate.",
     "category": "Creativity",
     "logo": "./assets/pip.png",
     "composerIcon": "./assets/pip.png",

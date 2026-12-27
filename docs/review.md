@@ -1,4 +1,6 @@
-# Folkex Studio · candidate 0.1.0
+# Folkex Studio · candidate 0.1.1
+
+See the [directory handoff](directory.md) for the current source, reviewer exercises, data handling notes and URL checks. The 0.1.1 update changes only the directory manifests inside the two plugin archives. All 30 installed skill files matched the OpenAI package. The new local suite passed 20 tests, including five additional directory checks. The Claude CLI accepted the unpacked bundle in strict mode, and the OpenAI manifest passed the Agent Plugins 1.0 schema.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
@@ -12,7 +14,7 @@
 
 ## Acceptance results
 
-Recorded on 27 December 2026. No personal projects, course files or licensed plant assets were part of these tests.
+Recorded on 27 December 2026 using the 0.1.0 packages. No personal projects, course files or licensed plant assets were part of these tests. The 0.1.1 listing changes were checked separately on Windows.
 
 | Environment | Evidence | Limit |
 | --- | --- | --- |
@@ -58,7 +60,7 @@ The [OpenAI listing](../directory/openai.json) supplies three starters and five 
 
 ## Directory submissions
 
-- **Claude.** The [submission guide](https://claude.com/docs/plugins/submit) calls for a GitHub source. Use repository `Folkex/folkex-blender-studio`, branch `review/folkex-studio-0.1.0`, plugin path `plugins/folkex-studio`. Verify the snapshot against the approved ZIP before use. The plugin command is `/folkex-studio:folkex-blender-studio`. The personal install uses `/folkex-blender-studio`. Never submit the repository root as this plugin. Review the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy). The portal checks permissions, naming, policy and safety beyond the local validator.
+- **Claude.** The [submission guide](https://claude.com/docs/plugins/submit) calls for a GitHub source. Use repository `Folkex/folkex-blender-studio`, branch `review/folkex-studio-0.1.1`, plugin path `plugins/folkex-studio`. Verify the snapshot against the approved ZIP before use. The plugin command is `/folkex-studio:folkex-blender-studio`. The personal install uses `/folkex-blender-studio`. Never submit the repository root as this plugin. Review the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy). The portal checks permissions, naming, policy and safety beyond the local validator.
 - **OpenAI.** Use the dedicated OpenAI draft above. The [upload reference](https://developers.openai.com/plugins/deploy/submission-errors) allows a skills-only ZIP without listing URLs. The [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines) still require a published privacy notice and monitored support. Confirm the verified Folkex identity and submission permissions in the [submission portal](https://developers.openai.com/plugins/deploy/submission). Verify the imported name, country coverage, commerce setting, icon, prompts and scan results before signing attestations.
 
 ### Remaining approvals

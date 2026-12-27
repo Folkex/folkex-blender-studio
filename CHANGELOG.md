@@ -2,6 +2,9 @@
 
 ## Unreleased · Private preview
 
+- Prepared 0.1.1 directory metadata for Claude and OpenAI. Preserved the 0.1.0 skill payload, declared the Claude display name, Pip icon and support channel, and clarified the OpenAI listing.
+- Added anonymous page checks and a shared mapping for the two directories' URL fields. Tested missing pages and incomplete link sets. Documented five rehearsal prompts and the separate publisher steps.
+
 - Verified private Claude and ChatGPT workflows, documented the hosted execution limits and added a portrait check with three viewports. Rebuilt and reopened seven studies on Windows and a clean Ubuntu runner.
 - Added a separately generated OpenAI ZIP with Folkex attribution, light and dark icons, global free availability and five review prompts. Expanded the offline suite to 15 checks and tested archive handling on both systems.
 - Updated the privacy notice, terms, support route and publication checklist. Public listing links and submission approvals remain pending.

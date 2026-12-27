@@ -50,6 +50,33 @@ def payload():
     return result
 
 
+LINKS = {"websiteURL": "documentationUrl", "privacyPolicyURL": "privacyPolicyUrl",
+         "termsOfServiceURL": "termsOfServiceUrl"}
+
+
+def listing():
+    path = ROOT / "directory" / "openai.json"
+    check_entry(path)
+    if path.resolve() != path or not path.is_file():
+        raise ValueError("Unexpected listing source")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def listing_links(interface):
+    """Emit the three public pages together. A private preview can omit the set."""
+    provided = LINKS.keys() & interface.keys()
+    if not provided:
+        return {}
+    if provided != LINKS.keys():
+        raise ValueError("Complete the product, privacy and terms URLs together")
+    if any(not interface[k].startswith("https://folkex.com/") or len(interface[k]) > 1024
+           or any(c in interface[k] for c in " ?#\\") for k in LINKS):
+        raise ValueError("Expected public Folkex pages without query strings or fragments")
+    if len({interface[k] for k in LINKS}) != len(LINKS):
+        raise ValueError("Provide separate product, privacy and terms pages")
+    return {target: interface[key] for key, target in LINKS.items()}
+
+
 def plugin_files(files):
     """Stage the same sources for directory review, separately from personal installs."""
     prefix = f"skills/{NAME}/"
@@ -66,6 +93,12 @@ def plugin_files(files):
     manifest = json.loads(result[".claude-plugin/plugin.json"])
     if manifest["name"] != PLUGIN or not manifest["description"].strip():
         raise ValueError("Unexpected plugin metadata")
+    ui = listing()["interface"]
+    if (manifest["displayName"] != ui["displayName"] or manifest["supportUrl"] != ui["supportURL"]
+            or manifest["icon"] != "./.claude-plugin/icon.png"):
+        raise ValueError("Check directory names, support URL and icon")
+    manifest.update(listing_links(ui))
+    result[".claude-plugin/plugin.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
     # Keep the original section headings and all content in this two-part edition.
     for stem, heading in BREAKS.items():
         name = prefix + "references/" + stem + ".md"
@@ -86,23 +119,23 @@ def plugin_files(files):
 
 def openai_files(plugin):
     """Build a skills-only submission draft from reviewed sources, never account metadata."""
-    path = ROOT / "directory" / "openai.json"
-    check_entry(path)
-    if path.resolve() != path or not path.is_file():
-        raise ValueError("Unexpected OpenAI listing source")
-    listing = json.loads(path.read_text(encoding="utf-8"))
+    info = listing()
     result = plugin.copy()
     meta = json.loads(result.pop(".claude-plugin/plugin.json"))
     result["assets/pip.png"] = result.pop(".claude-plugin/icon.png")
-    # The Claude source URL is private. Add verified public links to the listing separately.
-    meta.pop("homepage", None)
+    # Each directory reads its own keys. The OpenAI schema forbids Claude-only fields.
+    ui = info["interface"]
+    for key, expected in {"displayName": ui["displayName"], "icon": "./.claude-plugin/icon.png",
+                          "supportUrl": ui["supportURL"], **listing_links(ui)}.items():
+        if meta.pop(key, None) != expected:
+            raise ValueError(f"Listing mismatch in {key}")
     if (set(meta) != {"name", "version", "author", "description", "keywords", "license"}
             or meta["author"] != {"name": "Folkex"}
-            or set(listing) != {"interface", "review", "publication"}
-            or listing["interface"]["developerName"] != "Folkex"):
+            or set(info) != {"interface", "review", "publication"}
+            or ui["developerName"] != "Folkex"):
         raise ValueError("Review publisher and skills-only metadata before packaging")
     spec = {"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-            **meta, "extensions": {"com.openai": listing}}
+            **meta, "extensions": {"com.openai": info}}
     result["plugin.json"] = (json.dumps(spec, indent=2) + "\n").encode()
     return result
 

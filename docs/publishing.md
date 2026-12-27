@@ -1,6 +1,6 @@
 # Release review · 27 December 2026
 
-**Private candidate 0.1.0.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Public visibility requires a separate owner decision.
+**Private candidate 0.1.1.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Public visibility requires a separate owner decision.
 
 [Installation](install.md) · [Test results and listing draft](review.md) · [Release checklist](roadmap.md) · [Privacy](../PRIVACY.md) · [Security](../SECURITY.md)
 

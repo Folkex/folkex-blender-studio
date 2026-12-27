@@ -25,6 +25,8 @@
 
 - [x] Test private uploads in Claude and ChatGPT. Record which host could run the installed script and which required an attachment.
 - [x] Build the OpenAI listing draft from source, verify the manifest schema and confirm publisher, support, pricing and availability with the owner.
+- [x] Rehearse five prompts on both private installations and verify the [directory metadata](directory.md) against the unchanged skill payload.
+- [ ] Confirm the intended verified business identity in the active portal before uploading under that name.
 - [ ] Publish and verify the product, privacy and terms URLs after owner approval. Rebuild the draft with these links.
 - [ ] Complete the appropriate developer and support checks and obtain owner approval for each submission.
 

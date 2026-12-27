@@ -226,6 +226,37 @@ const surfaces = surfacePass(THREE, modelRoot, {
 - Optional `water.bed` takes `{texture, bounds: [minX, minZ, width, length], range}`. The linear red channel stores still-water depth divided by range with V increasing along world Z. Use the actual terrain. The caller owns the texture. Without a bed, there is no shoreline foam. Review water level and coverage for the entire route.
 - Compare the existing view, one layer at a time and all layers together. Match pose, time and seed. Measure frame time on the target device after warm-up. For a finished movie, estimate depth from the upgraded shot or export matching geometry depth. A flattened video alone cannot recover the original surface materials or water geometry.
 
+### Aircraft motion and wake
+
+Use [flight-effects.mjs](../scripts/flight-effects.mjs) on a rigid twin-engine aircraft in an editable Three.js scene. This pass expects an unparented perspective camera, an identity scene root, a full-size sRGB WebGL 2 canvas and metres with local +Z pointing aft. Supply the actual exit centres and wingtips. Each flight needs its own anchor measurements. The numbers below describe North Passage.
+
+```js
+import {flightEffects} from "./scripts/flight-effects.mjs";
+
+const flight = flightEffects(THREE, {
+  renderer, scene, camera,
+  nozzles: [-1, 1].map(s => new THREE.Vector3(.96*s, 0, 4.974)),
+  tips: [-1, 1].map(s => new THREE.Vector3(6.81*s, .255, 3.39)),
+  poseAt: (t, matrix) => matrix.copy(aircraftWorldMatrixAt(t)),
+  trailSeconds: .16
+});
+flight.render(seconds, t => {
+  // Rebuild the unshaken camera and all moving layers from this absolute time.
+  const bankFraction = placeSceneAt(t);
+  return Math.min(1, Math.abs(bankFraction));
+}, {fps: 24, angle: 195, samples: 5, shake: 1, heat: 1.45, vapor: 1});
+// On teardown call flight.dispose().
+```
+
+The caller implements `aircraftWorldMatrixAt` and `placeSceneAt` from the same path, rig and clock. Support a short pre-roll before frame zero and shutter samples beyond the final frame. The centre sample runs last. A simulation or a live game needs cached visual poses. Never advance gameplay, sound, physics or input once per shutter sample.
+
+- **Motion blur.** Average 1, 3, 5 or 7 complete views over a symmetric shutter interval in display-linear light. Set the angle to zero for a single sharp exposure. Check the wings, silhouette and glints for repeated edges.
+- **Camera vibration.** Reset camera orientation on each call. Scale the bounded rotations with a normalized turn or load cue. Keep translation fixed. Compare after a seek and through a full turn. Set `shake: 0` for a stable camera.
+- **Engine heat.** Project the two local +Z axes and refract pixels downstream of the exits. Protect both rims when their projections overlap. This screen effect is designed for a rear chase camera. Check any foreground crossings. Use `heat: 0` if the exhaust is hidden.
+- **Condensation.** Evaluate four tapered ribbons from the last 49 sampled poses. A short wing vortex reads differently from a persistent high-altitude contrail. Choose the length and strength for the shot. This is an art-directed wake without a humidity, combustion or pressure model. Set `vapor: 0` to remove it.
+
+The three strength parameters accept 0 to 2. Compare against a clean frame at the same time. Re-estimate depth for finished footage and hold earlier finishing settings constant. A plate-only project requires separate tracking and masks for the moving sources.
+
 ### Examples of selecting a treatment
 
 | Shot | First intervention | Add only if the shot supports it | Failure to check |

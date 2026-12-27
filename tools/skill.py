@@ -29,7 +29,7 @@ SCRIPTS = "atmosphere catalog coat_test depth finish meadow realize sample scene
 FILES = ("SKILL.md", "agents/openai.yaml",
          "LICENSES/MIT.txt", "LICENSES/GPL-3.0-or-later.txt",
          *(f"references/{name}.md" for name in GUIDES),
-         "scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", *(f"scripts/{name}.py" for name in SCRIPTS))
+         "scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", *(f"scripts/{name}.py" for name in SCRIPTS))
 
 
 def check_entry(path):

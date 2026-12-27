@@ -6,6 +6,7 @@ import {HDRLoader} from "three/addons/loaders/HDRLoader.js";
 import {makeReal} from "../../skills/folkex-blender-studio/scripts/make-real.mjs";
 import {outdoorLayers,noiseField} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
 import {surfacePass} from "../../skills/folkex-blender-studio/scripts/physical.mjs";
+import {flightEffects} from "../../skills/folkex-blender-studio/scripts/flight-effects.mjs";
 import {aircraft} from "./plane.mjs";
 
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
@@ -252,14 +253,36 @@ function path(t){
   const z=-80-t*102;
   return new T.Vector3(72*Math.sin(t*.425),104+18*Math.sin(t*.49),z);
 }
-let pass,finish;
+let pass,finish,flight,air;
+const targetPose=new T.Object3D();
+function aircraftAt(t,target){
+  const here=path(t),head=path(t+.01).sub(here).normalize();
+  const bank=.397*Math.sin(.68*t+.23);
+  target.position.copy(here);
+  target.rotation.set(.03,-Math.atan2(head.x,-head.z),bank,"YXZ");
+  return {here,head,bank};
+}
+function samplePose(t,dest){
+  aircraftAt(t,targetPose);
+  targetPose.updateMatrix();
+  dest.copy(targetPose.matrix);
+}
+function motionPass(){
+  return flight??=flightEffects(T,{renderer,scene,camera,poseAt:samplePose,
+    nozzles:[-1,1].map(s=>new T.Vector3(s*.96,0,4.974)),
+    tips:[-1,1].map(s=>new T.Vector3(s*6.81,.255,3.39))});
+}
 function mode(quality="high",effects={}){
+  air=quality==="flight"?{
+    angle:effects.blur===false?0:195,samples:effects.samples??5,heat:effects.heat===false?0:1.45,
+    shake:effects.shake===false?0:1,vapor:effects.vapor===false?0:1
+  }:null;
   finish?.restore(); finish=null;
   pass?.restore(); pass=null;
   detailed.material.uniforms.physical.value=false;
   scene.environment=null;
   if(quality!=="before"){
-    const physical=quality==="studio", next=physical?studioSky():outside;
+    const physical=quality==="studio"||quality==="flight", next=physical?studioSky():outside;
     const sky=physical&&effects.clouds!==false?next.sky:outside.sky;
     const lake=physical&&effects.waves!==false?next.lake:outside.lake;
     pass=makeReal(T,{scene,renderer,quality:physical?"high":quality,lighting:"add",direction,radius:15,center:[0,0,0],
@@ -281,11 +304,8 @@ function mode(quality="high",effects={}){
     ship.visible=true;
   }
 }
-function draw(t){
-  const here=path(t),head=path(t+.01).sub(here).normalize();
-  const bank=.397*Math.sin(.68*t+.23);
-  ship.position.copy(here);
-  ship.rotation.set(.03,-Math.atan2(head.x,-head.z),bank,"YXZ");
+function place(t){
+  const {here,head,bank}=aircraftAt(t,ship);
   if(pass){
     const key=scene.children.find(o=>o.isDirectionalLight);
     if(key){
@@ -299,11 +319,16 @@ function draw(t){
   camera.rotateZ(bank*.18);
   ship.userData.exhaust(t,!!pass);
   outside.update(t);climate?.update(t);
+  return Math.abs(bank)/.397;
+}
+function draw(t){
+  if(air){motionPass().render(t,place,air);return;}
+  place(t);
   renderer.render(scene,camera);
 }
 window.shot=(q,t=2.8,e={})=>{mode(q,e);draw(t);};
 window.draw=draw;
-window.flightState=()=>({camera:camera.matrixWorld.toArray(),ship:ship.matrixWorld.toArray(),
+window.flightState=()=>({effects:air,camera:camera.matrixWorld.toArray(),ship:ship.matrixWorld.toArray(),
   materials:finish?.count??0,clouds:!!climate?.sky.visible,waves:!!climate?.lake.visible,
   trees:trees.count,triangles:renderer.info.render.triangles});
 // A linear camera-space distance plate for testing the separate video compositor.
@@ -332,4 +357,4 @@ window.distancePlate=()=>{
   try { renderer.render(scene,camera); }
   finally { scene.overrideMaterial=null; scene.background=background; }
 };
-mode("studio");draw(2.8);
+mode("flight",{samples:3});draw(2.8);

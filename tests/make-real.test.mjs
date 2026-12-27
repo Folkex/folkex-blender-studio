@@ -6,6 +6,7 @@ import * as T from "three";
 import {Reflector} from "three/addons/objects/Reflector.js";
 import {outdoorLayers,noiseField} from "../skills/folkex-blender-studio/scripts/outdoor.mjs";
 import {surfacePass,cloudField} from "../skills/folkex-blender-studio/scripts/physical.mjs";
+import {flightEffects,shutterTimes,cameraRipple} from "../skills/folkex-blender-studio/scripts/flight-effects.mjs";
 import {makeReal, frameStats} from "../skills/folkex-blender-studio/scripts/make-real.mjs";
 
 function fixture() {
@@ -161,4 +162,69 @@ test("invalid volume, bed and wave grid settings fail before allocating layers",
   for(const params of [{segments:100},{focus:[NaN,5]},{focus:[15,0]},
     {bed:{texture:new T.Texture(),range:1,bounds:[0,0,0,1]}},{bed:{texture:null}}])
     assert.throws(()=>outdoorLayers(T,{Reflector,water:{span:100,segments:128,...params}}));
+});
+
+test("shutter covers a symmetric exposure and ends on the requested centre pose",()=>{
+  const times=shutterTimes(4,{angle:180,samples:5,fps:20});
+  assert.equal(times.length,5);
+  assert.equal(times.at(-1),4);
+  assert.ok(Math.abs(Math.min(...times)-3.99)<1e-9);
+  assert.ok(Math.abs(Math.max(...times)-4.01)<1e-9);
+  assert.equal(times.reduce((s,t)=>s+t,0)/times.length,4);
+  assert.deepEqual(shutterTimes(0,{angle:0}),[0]);
+  for(const bad of [{angle:-1},{angle:361},{samples:4},{fps:0},{fps:Infinity}])
+    assert.throws(()=>shutterTimes(0,bad));
+});
+
+test("camera vibration is deterministic, bounded and responds to bank",()=>{
+  const idle=cameraRipple(.53,0), turn=cameraRipple(.53,1);
+  for(let i=0;i<3;i++){
+    assert.ok(Math.abs(idle[i]-.54*turn[i])<1e-12);
+    assert.equal(Math.abs(cameraRipple(2,1,0)[i]),0);
+  }
+  for(let frame=0;frame<480;frame++)
+    assert.ok(cameraRipple(frame/24,1).every(r=>Math.abs(r)<.005));
+  assert.deepEqual(cameraRipple(.53,1),turn);
+  assert.throws(()=>cameraRipple(0,1.1));
+});
+
+test("flight effects sample earlier world poses, release resources and allow clean bypass",()=>{
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(44,16/9,.5,2000);
+  const history=[],times=[],copies=[],buffers=[],positions=[];
+  const renderer={isWebGLRenderer:true,outputColorSpace:T.SRGBColorSpace,
+    getRenderTarget:()=>null,getDrawingBufferSize:d=>d.set(1280,720),
+    copyFramebufferToTexture:t=>copies.push(t),
+    render:s=>{
+      if(s!==scene||!s.children[0].visible)return;
+      const ribbon=s.children[0].children[0],p=ribbon.geometry.attributes.position;
+      const center=j=>(p.getZ(j)+p.getZ(j+1))/2;
+      positions.push([center(0),center(p.count-2)]);
+      buffers.push(Array.from(p.array));
+    }};
+  const config={renderer,scene,camera,nozzles:[-1,1].map(x=>new T.Vector3(x,0,5)),
+    tips:[-6,6].map(x=>new T.Vector3(x,0,3)),
+    poseAt:(t,m)=>{history.push(t);m.makeTranslation(0,0,-t*100);}};
+  assert.throws(()=>flightEffects(T,{...config,nozzles:[]}));
+  const flight=flightEffects(T,config);
+  const place=t=>{times.push(t);camera.position.set(0,6,21-t*100);camera.rotation.set(0,0,0);return .6;};
+  flight.render(1,place);
+  assert.equal(copies.length,5);
+  assert.equal(times.at(-1),1);
+  assert.ok(Math.abs(history.at(-1)-.84)<1e-12);
+  assert.deepEqual(positions.at(-1),[-95,-79]);
+  const initial=buffers.at(-1);
+  flight.render(3,place,{samples:3});
+  flight.render(1,place,{angle:0,shake:0,heat:0});
+  assert.deepEqual(buffers.at(-1),initial);
+  const count=history.length;
+  flight.render(1,place,{angle:0,heat:0,shake:0,vapor:0});
+  assert.equal(copies.length,8);
+  assert.equal(history.length,count);
+  assert.equal(scene.children[0].visible,false);
+  assert.throws(()=>flight.render(0,place,{vapor:-1}));
+  assert.throws(()=>flight.render(0,()=>{throw new Error("stop");}));
+  assert.equal(scene.children[0].visible,false);
+  flight.dispose();flight.dispose();
+  assert.equal(scene.children.length,0);
+  assert.throws(()=>flight.render(1,place));
 });

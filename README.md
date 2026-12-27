@@ -19,6 +19,14 @@ Tell the assistant what feels wrong. With Folkex Studio active, a request for re
 
 <p align="center"><strong>Original on the left &nbsp; · &nbsp; Make It Real on the right</strong></p>
 
+<a href="docs/preview/flight-motion.png"><img src="docs/preview/flight-motion.png" width="100%" alt="The same aircraft and inlet with shutter blur, exhaust shimmer and condensation curling off the wings on the right."></a>
+
+**North Passage · Motion and wake** &nbsp; [Try the controls and export a flight](examples/make-it-real/README.md#motion-and-wake)
+
+> Keep the chase camera on the same path. Let me see the air moving behind the engines.
+
+Watch the reflections under each engine and the wisps at the wing tips. Switch off vibration, motion blur, heat shimmer or condensation to inspect the same moment. The Film version samples the moving scene five times per frame.
+
 <a href="docs/preview/physical-flight.png"><img src="docs/preview/physical-flight.png" width="100%" alt="The previous flight at left and the Studio version at right. Clouds catch sunlight and break into reflections on the inlet."></a>
 
 **North Passage · Surfaces and weather** &nbsp; [Try each layer or export a film](examples/make-it-real/README.md#physical-materials-clouds-and-water)
@@ -192,6 +200,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.8.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.9.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

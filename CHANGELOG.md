@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 · Flight motion and wake · 27 December 2026
+
+- Add a seekable shutter pass, bounded bank-sensitive camera vibration, local exhaust refraction and short wingtip and engine trails to editable Three.js flight scenes.
+- Preserve Studio as a comparison. Expose four switches, a three-sample interactive view and a five-sample film export with the same path, aircraft and previous weather.
+- Guard both nozzle rims in a turn. Check exposure timing, wake history, bypass and resource cleanup. Include the new module in all three distributions.
+
 ## 0.8.0 · Physical materials, volumetric clouds and waves · 27 December 2026
 
 - Add reversible, named finishes for simple Three.js materials, including panel detail, clearcoat, metal and coated canopies. Keep authored textures intact.

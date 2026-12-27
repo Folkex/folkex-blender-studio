@@ -20,7 +20,7 @@ The left image is the baseline in every pair. Every frame here comes from origin
 
 The aircraft, ridges, camera path and flight speed are the same on both sides. The right view uses the packaged daylight and reflection layers, plus example-specific terrain shading, instanced vegetation, an environment probe and engine glow. The procedural example needs no paid assets. It illustrates a working real-time treatment. It does not simulate atmospheric physics or estimate depth from an arbitrary recording.
 
-Use Node.js 22 and the dependencies listed under [Lake house](#lake-house). The local page opens in Studio at 2.8 seconds. Switch between Original, High and Studio, drag the time slider and play the same 20-second route. The helper checks daylight direction, water parameters and the required Reflector.
+Use Node.js 22 and the dependencies listed under [Lake house](#lake-house). The local page opens in Flight at 2.8 seconds. Switch between Original, High, Studio and Flight, drag the time slider and play the same 20-second route. The helper checks daylight direction, water parameters and the required Reflector.
 
 ```sh
 node examples/make-it-real/flight.cjs build/flight
@@ -28,13 +28,34 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Motion and wake
+
+![The previous chase view and the flight with camera vibration, motion blur, exhaust shimmer and short condensation trails](../../docs/preview/flight-motion.png)
+
+> Keep the same jet, sky and flight path. Follow the wingtips around the turn and show me how the exhaust distorts the reflected light.
+
+Pause at 2.80 seconds, then at 14 seconds. Choose **Studio** for the previous scene and **Flight** for the new one. Leave the three physical layers on. Toggle **Motion blur**, **Camera shake**, **Heat shimmer** and **Condensation** separately. Watch the nozzle rims, the water immediately below them and both wing tips. The shake changes orientation only. The camera centre and aircraft path stay fixed.
+
+The interactive view uses three shutter samples. Export uses five at 195 degrees and 24 fps. The two engine plumes bend the image locally. The wing and exhaust trails use recent aircraft positions, so seeking rebuilds the wake without a warm-up. The low flight uses short stylized condensation. This is a visual treatment for the chase view. See the [reusable pass and limits](../../skills/folkex-blender-studio/references/make-it-real.md#aircraft-motion-and-wake).
+
+For a matched 20-second comparison, use fresh output paths. The physical settings, sky and trajectory are shared. The offline finish uses a new relative depth estimate for each film.
+
+```sh
+node examples/make-it-real/flight.cjs build/baseline --capture --movie --tour --studio
+node examples/make-it-real/flight.cjs build/motion --capture --movie --tour --flight
+ffmpeg -n -framerate 24 -i build/baseline/studio-%03d.png -frames:v 480 -c:v libx264 -crf 13 -pix_fmt yuv420p -movflags +faststart build/baseline.mp4
+ffmpeg -n -framerate 24 -i build/motion/flight-%03d.png -frames:v 480 -c:v libx264 -crf 13 -pix_fmt yuv420p -movflags +faststart build/motion.mp4
+```
+
+Use the camera finish below on each MP4 with a different output folder. For a shorter check, omit `--tour` and encode 96 frames. Run the motion pass only on a seekable visual timeline. Enabling blur draws the full view several times per frame.
+
 ### Physical materials, clouds and water
 
 ![High and Studio at the same instant. The sun breaks into glints on the water and the aircraft reflects a thicker sky.](../../docs/preview/physical-flight.png)
 
 > Show the previous flight and a version with physical paint, moving clouds and waves. Keep the same path, camera and time. Let me review each change in isolation.
 
-Open the local page above. Pause at 2.80 s and choose **High · previous**, then **Studio · physical**. Disable all three boxes to recover High. Enable one at a time. Try 8, 14 and 19 seconds to see the reflection move as the jet banks.
+Open the local page above. Pause at 2.80 s and choose **High**, then **Studio**. Disable all three physical layers to recover High. Enable one at a time. Try 8, 14 and 19 seconds to see the reflection move as the jet banks.
 
 | Control | What to inspect |
 | --- | --- |

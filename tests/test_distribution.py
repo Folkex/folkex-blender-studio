@@ -168,7 +168,8 @@ class Distribution(unittest.TestCase):
                     "scripts/studio.py", "scripts/studio_stage.py", "tests/check_dependencies.py",
                     "tests/check_scene.py", "tests/check_studio.py", "scripts/realize.py",
                     "examples/make-it-real/camera.py", "examples/make-it-real/turntable.py",
-                    "examples/make-it-real/cinema_build.py", "examples/make-it-real/cinema_render.py"}
+                    "examples/make-it-real/cinema_build.py", "examples/make-it-real/cinema_render.py",
+                    "examples/make-it-real/estuary.py"}
         listed = {line.strip() for line in files["LICENSE"].decode().splitlines()
                   if line.strip().endswith(".py")}
         self.assertEqual(listed, expected)

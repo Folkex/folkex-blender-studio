@@ -4,7 +4,9 @@
 const {chromium}=require("playwright"),{pathToFileURL}=require("node:url");
 const fs=require("node:fs"),path=require("node:path");
 const {setTimeout:sleep}=require("node:timers/promises");
-const base="build/Cinema",output=base+"/Clouds";
+const coupled=process.argv.includes("--estuary");
+const base=coupled?"build/Estuary":"build/Cinema",output=base+"/Clouds";
+const fields=coupled?base+"/Coupled":"build/low-fields";
 const poses=JSON.parse(fs.readFileSync("build/low-path.json","utf8"));
 const frame=(i,n)=>String(i).padStart(n,'0');
 const plate=i=>base+"/Frames/clean-"+frame(i+1,4)+".png";
@@ -18,7 +20,7 @@ async function run(){
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
-    await page.goto(pathToFileURL(path.resolve(base+"/Atmosphere/index.html")).href);
+    await page.goto(pathToFileURL(path.resolve("build/Cinema/Atmosphere/index.html")).href);
     for(let i=0;i<poses.length;i++){
       const limit=Date.now()+180000;
       let bytes;
@@ -30,7 +32,7 @@ async function run(){
         await sleep(550);
       }
       if(!bytes||bytes.subarray(-8).toString("hex")!=="49454e44ae426082")throw Error("Check Cycles frame "+(i+1));
-      const wave=fs.readFileSync("build/low-fields/waves/wave-"+frame(i,3)+".rgba");
+      const wave=fs.readFileSync(fields+"/waves/wave-"+frame(i,3)+".rgba");
       const [png,state]=await page.evaluate(args=>window.fjordPlate(args),{
         t:i/24,image:bytes.toString("base64"),slope:wave.toString("base64"),pose:poses[i]});
       if(errors.length)throw Error(errors.join("\n"));

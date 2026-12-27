@@ -28,6 +28,35 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Air and water at the inlet
+
+> Match the previous Cycles flight. Add more tree forms, seat the rocks on the bank and show how the air and water change each other.
+
+Start with the [Cycles scene](#cycles-and-geo-scatter) and registered low-pass inputs. Keep the previous finished and native clips as the visual baseline. The commands below use the same Blender profile, local library folder, NumPy, GPU tools, frame numbering and output sizes. The specific input rig, source terrain, libraries and footage remain local. The [production notes](../../skills/folkex-blender-studio/references/make-it-real.md#air-and-water-at-the-inlet) explain the model and its limits.
+
+1. In a separate copy of the registered North Passage terrain, export **Out**, **Flow** and **Wear** from the same erosion node at 2048 × 2048. Keep the original erosion seed, metric extent, axes and crop. Write three different PNGs in `build/Estuary/Relief` named `NorthPassage.png`, `Drainage.png` and `Wear.png`. Check that all three files actually exist. A successful graph evaluation can still produce zero exports.
+2. Keep the old 1024² registration in `build/low-fields/relief.u8`. The terrain geometry stays fixed. Erosion, drainage and elevation weight the planting triangles. Keep the original Scatter Pro objects and verify the additional conifer names in [estuary.py](estuary.py). The tree count refers to instances. A model variation need not represent a separate species.
+3. Set `$env:FOLKEX_BOT` and `$blender` as in the original scene. Run the following from the repository root and stop on errors. Keep the same trajectory, frame 1 at 0 s, 140° shutter and 44° vertical lens.
+
+```powershell
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+$dest = "build/Estuary"
+python "$s/coupled_spray.py" build/paths/spray.f32 build/Cinema/film.json build/low-fields/waves "$dest/Coupled"
+python "$s/coupled_spray.py" build/paths/spray.f32 build/Cinema/film.json build/low-fields/waves "$dest/Control" --open-loop
+node "$e/feedback.cjs" "$dest/Control" "$dest/Coupled" "$dest/Feedback.html"
+Copy-Item build/Cinema/SkyMaps "$dest/SkyMaps" -Recurse
+Copy-Item "$dest/Coupled/Spray.mdd" "$dest/Spray.mdd"
+& $blender -b --disable-autoexec --offline-mode build/Cinema/North-Passage.blend --python-exit-code 2 -P "$e/estuary.py"
+& $blender -b --disable-autoexec --offline-mode "$dest/Tide.blend" --python-exit-code 2 -P "$e/cinema_render.py" -- Frames 5 100 1 480
+node "$e/cinema_clouds.cjs" --estuary
+python "$s/cfd_view.py" build/jet-low "$dest/Clouds" "$dest/Optics"
+```
+
+With `$dest` still set to `build/Estuary`, run the last two encoding and lens commands in the Cycles section. Inspect both scene pairs at 0, 5.5, 10 and 13 seconds. The two-way calculation feeds the particle cache, water color and roughness, plus screen-space reflected slope offsets. The height channel records an additional local deflection measured relative to the original swell. The bulk mesh retains the previous low-frequency motion. The wake packet has an 8-bit slope range. Compare the clipping count in the report with the 2,949,120 local slope components before using it on a different shot.
+
+To isolate feedback, open the standalone `Feedback.html` chart or compare the two `exchange.json` files. Inspect the individual frame values as well as the averages. A controlled comparison measures the effect of air reaction within this model. A comparison against the earlier film also includes the forest, stones and spray method changes.
+
 ### Cycles and Geo-Scatter
 
 > Rebuild the same flight in Blender. Let me compare coastal rock, conifers, wet sand and the volume of the spray at matching times. Keep the aircraft and camera paths and the weather fields unchanged.

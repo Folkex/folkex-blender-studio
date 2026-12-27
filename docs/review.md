@@ -1,16 +1,28 @@
-# Folkex Studio · candidate 0.15.0
+# Folkex Studio · candidate 0.16.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.15.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.16.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 54 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 59 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 59 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 55 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 60 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 60 |
+
+## Air and water at the inlet · 0.16.0
+
+Gaea Swarm 3.0.0.3000 exported three separate 2048² rasters with zero node failures. The registered height sample correlation was 0.998626. The terrain mesh stayed the same. The local Blender 5.2.6 and Geo-Scatter 5.6.4 build evaluated 38,864 conifers across ten models, 8,893 stone groups and 1,051 ground-cover instances. The main flight applies the normal alignment and 0.46 m contact offset from the prior detail study.
+
+Both simulation runs used 16,000 parcel slots and four updates per film frame. The mean of the peak downward air speeds was 23.40 m/s with air reaction withheld and 20.04 m/s with feedback. The mean of the per-frame maximum absolute additional water deflections was 17.61 mm and 14.28 mm respectively. An independent replay reproduced all 961 cache and field files byte for byte. These are model outputs. The [production notes](../skills/folkex-blender-studio/references/make-it-real.md#air-and-water-at-the-inlet) describe the forcing, mass exits and limited scope.
+
+The local suite passed 58 Python and 19 JavaScript tests. Claude's local plugin validator accepted the package. The interactive feedback report was checked across all four quantities, scrub and playback controls, a jump to frame 132 and a 390 px viewport.
+
+Both films retained all 480 timestamps at 24 fps. The air reaction comparison uses the same frame 132 at 2560 × 1440 and 40 Cycles samples. The control reopened with the same tree counts, rock surface and terrain geometry. The offline film viewer passed playback, seek, wipe, four detail jumps and a 390 px viewport check.
+
+The visible comparison against 0.15.0 includes the forest and stone changes. The open-loop control holds the model inputs constant and isolates air reaction. The full-precision layer calculation is separate from the packed slope effect, which clipped 26,673 of 2,949,120 local components during display conversion.
 
 ## North Passage in Cycles · 0.15.0
 

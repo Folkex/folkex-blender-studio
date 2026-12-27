@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.0 · Air and water at the inlet · 27 December 2026
+
+- Couple a local air layer, moving water surface and spray particles through impulse exchange. Include an open-loop control and track parcel mass across impacts, active slots and lifetime exits.
+- Use registered Gaea elevation, drainage and wear as planting inputs. Expand the live Geo-Scatter tree palette to ten models and reuse the rock contact correction in the main flight.
+- Drive water roughness and aeration from the simulated interface, update the reflected slope packet and preserve the original camera, mist, gas optics and lens settings.
+- Add a local interactive chart for the two sets of 480 frames, with linked time, peak air speed, surface displacement, visible spray height and particle counts.
+- Test the direction of both reactions, coincident droplets, deterministic replay, mass accounting, input checks and file layout. Keep paid inputs, Gaea project files and rendered results outside the distribution.
+
 ## 0.15.0 · North Passage in Cycles · 27 December 2026
 
 - Rebuild the registered low flight in an editable Cycles scene. Transfer the aircraft, shaken camera, terrain, wind and sky into the same metric space.

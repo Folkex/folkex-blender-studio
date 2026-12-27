@@ -1,16 +1,31 @@
-# Folkex Studio · candidate 0.10.0
+# Folkex Studio · candidate 0.11.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.10.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.11.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 40 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 45 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 45 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 43 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 48 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 48 |
+
+## North Passage CFD verification · 0.11.0
+
+The [local workflow](../examples/make-it-real/README.md#local-3d-flow-study) used the original 158 mesh components. Camera and aircraft transforms matched all 480 frame centres. The finish settings matched the preceding film and tracking accepted all 479 intervals. Timelines matched at 24 fps. The native plate was pixel-identical after bypassing liquid and refraction at frames 185 and 186. The volume export matched the source fields, with an absolute temperature discrepancy below 0.001 °C from floating-point arithmetic.
+
+A control with no aircraft and uniform 102 m/s flow showed maximum absolute state drift below 0.00001 in the stored SI variables. The 120 × 60 × 180 run advanced 352,080 steps with no rejected states. The maximum sampled acoustic Courant bound was 0.872. This check concerns numerical stability, not physical accuracy.
+
+| Cells per metre | Exit area per engine (m²) | Peak axial speed (m/s) | Peak temperature (K) | Integrated temperature excess (kg K/m) |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 0.750 | 249.44 | 883.97 | 1059.09 |
+| 6 | 0.611 | 276.40 | 964.93 | 815.67 |
+| 8 | 0.563 | 282.94 | 986.85 | 726.96 |
+
+These are averages over the first 12 snapshots after a ten-frame warm-up. Measure the peaks across the two slices bracketing body z = 16 m. Average the two area integrals of density times positive temperature excess above 277.15 K. The medium and fine grids differed by 2.3% in peak axial speed and 12.2% in the integrated measure. The represented outlet area itself changes with resolution. The solution is grid-sensitive. No wind-tunnel or flight data were available.
+
 
 ## Airflow verification · 0.10.0
 

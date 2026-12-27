@@ -97,7 +97,8 @@ async function capture(){
     await page.goto(pathToFileURL(html).href);
     const snap=async(q,t)=>{
       const url=await page.evaluate(([q,t])=>{
-        if(q)window.shot(q,t); else window.draw(t);
+        if(q==="clean")window.shot("airflow",t,{heat:false,vapor:false});
+        else if(q)window.shot(q,t); else window.draw(t);
         return document.querySelector("canvas").toDataURL();
       },[q,t]);
       if(errors.length)throw new Error(errors.join("\n"));
@@ -107,7 +108,8 @@ async function capture(){
       const url=await page.evaluate(()=>{window.distancePlate(); return document.querySelector("canvas").toDataURL();});
       return Buffer.from(url.split(",")[1],"base64");
     }
-    const airflow=process.argv.includes("--airflow"),flight=airflow||process.argv.includes("--flight"),studio=flight||process.argv.includes("--studio");
+    const clean=process.argv.includes("--cfd");
+    const airflow=clean||process.argv.includes("--airflow"),flight=airflow||process.argv.includes("--flight"),studio=flight||process.argv.includes("--studio");
     const first=await snap("before",2.8);
     fs.writeFileSync(path.join(out,"depth.png"),await depthPlate());
     fs.writeFileSync(path.join(out,"before.png"),first);
@@ -119,14 +121,20 @@ async function capture(){
     }
     assert.ok(first.equals(await snap("before",2.8)),"Restoration changed the original frame");
     if(process.argv.includes("--movie")){
-      const tour=process.argv.includes("--tour");
-      const views=airflow?["airflow"]:flight?["flight"]:studio?["studio"]:tour?["high"]:["before","high"];
+      const rows=[];
+      const tour=clean||process.argv.includes("--tour");
+      const views=clean?["clean"]:airflow?["airflow"]:flight?["flight"]:studio?["studio"]:tour?["high"]:["before","high"];
       for(const q of views) for(let i=0;i<(tour?480:96);i++){
         const data=await snap(i===0?q:null,(tour?0:1)+i/24);
         const suffix="-"+String(i).padStart(3,"0")+".png";
         fs.writeFileSync(path.join(out,q+suffix),data);
+        if(clean){
+          const state=await page.evaluate(()=>window.flightState());
+          rows.push([state.ship,null,state.camera]);
+        }
         if(q==="before") fs.writeFileSync(path.join(out,"depth"+suffix),await depthPlate());
       }
+      if(clean)fs.writeFileSync(path.join(out,"verified.json"),JSON.stringify(rows));
     }
     assert.deepEqual(errors,[]);
     console.log("Verified restoration and four locations");

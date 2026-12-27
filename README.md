@@ -17,7 +17,15 @@ Bring a character to life. Give a product convincing materials. Match light acro
 
 Tell the assistant what feels wrong. With Folkex Studio active, a request for realism starts a comparison on a copy. The source determines what can change. A scene gives access to lights and materials. A finished clip calls for a consistent grade. A new object in footage needs tracking and compositing.
 
-<p align="center"><strong>Original on the left &nbsp; · &nbsp; Make It Real on the right</strong></p>
+**North Passage · From airflow to image** &nbsp; [Run the local 3D study](examples/make-it-real/README.md#local-3d-flow-study) · [Read the grid comparison](docs/review.md#north-passage-cfd-verification--0110)
+
+<a href="docs/preview/flow-fields.png"><img src="docs/preview/flow-fields.png" width="100%" alt="Air speed around the aircraft, hot exhaust in cross-section and rotation in the wake, with fixed scales."></a>
+
+Where does mist form in a turn? In this optional GPU study, the same flight drives a three-dimensional flow calculation. The saved fields control the heat shimmer and a separate estimate of visible moisture. The grid is coarse and the results are intended for visual effects.
+
+<a href="docs/preview/flow-flight.png"><img src="docs/preview/flow-flight.png" width="100%" alt="The earlier wake on the left draws two distinct trails. On the right, the same turn shows softer moisture over the wing and a shorter wake."></a>
+
+<p align="center"><strong>Earlier treatment on the left &nbsp; · &nbsp; Updated treatment on the right</strong></p>
 
 <a href="docs/preview/flight-airflow.png"><img src="docs/preview/flight-airflow.png" width="100%" alt="The same banked view with the previous motion treatment at left and windblown liquid trails at the wing tips on the right."></a>
 
@@ -210,6 +218,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.10.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.11.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

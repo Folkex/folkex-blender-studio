@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 · North Passage flow study · 27 December 2026
+
+- Add an optional local GPU finite-volume solver for a moving aircraft, matched clean capture and one-way optical integration. Keep the real-time Airflow mode available independently.
+- Export metric geometry, fixed-scale field views and a cell-centred VTI snapshot. Document the assumptions and the coarse, medium and fine grid comparison.
+- Test body-frame motion, outlet seals and volume layout. Refresh the direct-install and platform packages.
+
+
 ## 0.10.0 · Airflow and condensation · 27 December 2026
 
 - Add an optional near-wake model for the North Passage chase camera. Estimate expansion cooling, humidity-dependent droplet formation, evaporation and opposite wingtip vortices.

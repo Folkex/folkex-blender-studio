@@ -174,7 +174,7 @@ class Distribution(unittest.TestCase):
         for path in (sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "tools").glob("*.py"))
                      + sorted((ROOT / "examples").rglob("*.py"))):
             files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
-        for path in ("scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", "scripts/airflow.mjs"):
+        for path in ("scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", "scripts/airflow.mjs", "scripts/cfd.cu"):
             self.assertIn(b"SPDX-License-Identifier: MIT", files[path])
         for name, content in files.items():
             if not name.endswith(".py"):
@@ -205,7 +205,7 @@ class Distribution(unittest.TestCase):
         self.assertTrue(links <= files.keys())
         self.assertEqual({k for k in links if k.startswith("references/")},
                          {k for k in files if k.startswith("references/")})
-        self.assertEqual({p.name for p in (skill.SKILL / "scripts").iterdir() if p.suffix in {".py", ".mjs"}},
+        self.assertEqual({p.name for p in (skill.SKILL / "scripts").iterdir() if p.suffix in {".py", ".mjs", ".cu"}},
                          {Path(k).name for k in files if k.startswith("scripts/")})
         self.assertIn(f"${skill.NAME}", files["agents/openai.yaml"].decode())
 

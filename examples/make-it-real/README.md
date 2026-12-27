@@ -28,6 +28,45 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Local 3D flow study
+
+> Use the same flight and camera. Show how the hot exhaust distorts the water behind the jet. Explain which results come from the solver and which are artistic choices.
+
+![Earlier film and the matched 3D flow pass during the same turn](../../docs/preview/flow-flight.png)
+
+Look at the reflection between the engines around 4.8 seconds and the wing roots during the turn near 7.7 seconds. The older model emits trails at the tips. Here, local pressure and temperature determine where moisture can appear. The sunlight, wave motion, camera vibration, shutter blur, clouds and original terrain are preserved. Both films receive the same finishing settings and separate depth estimates.
+
+![Air speed in the flight plane, exhaust temperature and streamwise vorticity](../../docs/preview/flow-fields.png)
+
+**Reproduce the take.** Use a local NVIDIA GPU, a compatible driver and CUDA Toolkit with NVRTC, Python with CUDA-enabled PyTorch, NumPy and OpenCV. The plots also use Pillow, imageio-ffmpeg and two local fonts. The tested Windows setup used a GeForce RTX 2080 SUPER, CUDA Toolkit 11.7 and PyTorch 2.1.1+cu121. Set `CUDA_PATH` to the trusted Toolkit directory on Windows. Only the adjacent, included CUDA source is compiled. No additional model weights are needed for the flow. The optional final grade uses the separate [video depth installation](#automatic-video-depth).
+
+Use the Three.js dependencies described above, Playwright, Chrome and FFmpeg. Start in the repository root, use new output folders and reserve 12 GB or more for the medium grid, image sequences and movies. The field snapshots alone occupy about 6.2 GB. Capture [Airflow](#airflow-condensation-and-exhaust) for the reference film.
+
+```sh
+node examples/make-it-real/flight.cjs build/plate --capture --movie --cfd
+node examples/make-it-real/export-airframe.mjs build/plate/aircraft.json
+python skills/folkex-blender-studio/scripts/cfd.py build/plate/aircraft.json build/plate/verified.json build/control --control --frames 2 --scale 4 --warm 1
+python skills/folkex-blender-studio/scripts/cfd.py build/plate/aircraft.json build/plate/verified.json build/grid --scale 6 --warm 10 --frames 480
+python skills/folkex-blender-studio/scripts/cfd_view.py build/grid build/plate build/optical --humidity 0.964 --gain 14 --extinction 450
+ffmpeg -n -framerate 24 -i build/optical/flow-%03d.png -frames:v 480 -c:v libx264 -crf 13 -pix_fmt yuv420p -movflags +faststart build/flow.mp4
+python skills/folkex-blender-studio/scripts/atmosphere.py build/flow.mp4 build/flow-film --size 322 --fog .12 --rays .95 --focus .09 --aperture 6 --sun .302 -.035 --horizon .39 --dust 1.55 --flare 1.45 --auto-exposure --ev-bias .12 --track-camera --shadows .50 --grade .78 --optics .68
+```
+
+The capture bypasses the earlier heat and vapor effects to avoid counting them twice. The flight and camera matrices are recorded at each frame centre. Inspect `control/report.json` for drift, then `grid/report.json` for pressure, temperature and stability bounds. Test a short dry bypass with `--first 185 --frames 2 --humidity 0 --gain 0` on the optical command in another folder. Compare these two frames with the matching clean plates. Starting mid-shot uses a short moisture history, so start at frame zero for a final take.
+
+**Inspect the flow.** Replace the font paths with your own regular and bold TrueType fonts. Open the optional VTI in ParaView, apply a slice and select a cell field. Region 0 is fluid, 1 marks the airframe and 2 and 3 identify prescribed exhaust cells. Exclude solids from measurements. Velocity is in aircraft axes, with positive z pointing aft. The saved temperature is reconstructed from pressure and density.
+
+```sh
+python examples/make-it-real/flow_fields.py build/grid build/plots fonts/Regular.ttf fonts/Bold.ttf
+python examples/make-it-real/export_volume.py build/grid 67 build/plots/frame-0067.vti
+```
+
+**Scope.** A cell-centred finite-volume solver advances compressible mass, three momentum components and total energy, with HLLC face fluxes, viscous stresses, thermal diffusion and a Smagorinsky eddy viscosity. The 20 × 10 × 30 m domain follows the aircraft. Inflow uses its animated velocity and orientation plus synthetic gusts. The far field damps waves. At six cells per metre, 720 steps separate displayed snapshots. Computation uses single precision and the snapshots store half-precision density, velocity and pressure relative to ambient.
+
+The demonstration assumes 100 kPa, 4 °C ambient air, 9 m/s mean crosswind and two 315 m/s, 780 °C jet exits with small speed fluctuations. The film estimates liquid in a separate transport pass, using a humidity assumption and finite formation and evaporation times. It amplifies the density-gradient deflection by 14 and applies a chosen optical extinction of 450 m²/kg. Those two controls affect the image only. They are not measured properties of this scene.
+
+This exercise is specific to the supplied twin-engine geometry and chase lens. The grid approximates solid boundaries with stair steps and slip walls. It omits rotating-frame inertia, engine internals, coupled water thermodynamics, terrain interaction and resolved near-wall turbulence. See the [grid sensitivity measurements](../../docs/review.md#north-passage-cfd-verification--0110) before interpreting any number. For general background, see [NASA's equations for viscous flow](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/navier-strokes-equation/).
+
 ### Airflow, condensation and exhaust
 
 ![The previous chase film at left and the same instant with wind, wingtip vortices and exhaust refraction at right](../../docs/preview/flight-airflow.png)

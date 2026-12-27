@@ -278,6 +278,15 @@ flight.render(seconds, placeSceneAt, {
 - **Wind.** Gusts vary with position and time. The same field at water level can modulate the detail grid's small ripples. Update `weather.lake.material.uniforms.uBreeze.value.set(airflow.crosswind, airflow.headwind, airflow.turbulence)` when using that grid. Reset to zero on bypass. The model leaves the flight trajectory untouched.
 - **Checks.** Seek to a banked frame. Compare dry and moist air, opposite crosswinds, calm and turbulent flow, and exhaust at ambient temperature. Confirm that only the intended local effects disappear. Keep any estimated video depth and final grading downstream of the 3D pass. Avoid claiming measured temperatures, aerodynamic accuracy or full computational fluid dynamics.
 
+### Local aircraft CFD study
+
+For a request to simulate flow around the editable North Passage aircraft, use [cfd.py](../scripts/cfd.py) with its adjacent [CUDA source](../scripts/cfd.cu), then [cfd_view.py](../scripts/cfd_view.py). Obtain the example from the matching source release. This workflow expects metres, two sealed rear outlets, a 44-degree vertical field of view, body and camera poses at 24 Hz and matching clean 1280 × 720 chase frames. A finished video, a height map or a depth pass alone cannot supply these inputs. For a different aircraft, first adapt and verify its solids, outlet shape, projection, motion and units. No automatic fallback to the analytic wake.
+
+1. Check the local NVIDIA driver, CUDA Toolkit with NVRTC, GPU-enabled PyTorch and NumPy. The plate pass also needs OpenCV. Review the packaged source before running. Use trusted local libraries. The solver compiles its adjacent kernel in memory. It needs no network or credentials. Allow at least 6.3 GB for the full medium grid alone, plus the plates and video.
+2. Capture the original route with the two analytical wake layers bypassed. Keep the camera vibration, shutter, surfacing and weather. Export the exact solid components. Start with a short control in a new directory. Verify uniform flow, outlet area, pressure, temperature, the Courant bound and a finer grid before a long run.
+3. Use the saved fields for refraction and transient liquid. Declare the assumed air, wind and jet conditions and the optical gain. Run dry air and zero gain together as a bypass. Verify poses against the reference and use identical finish settings on both films. Save a synchronized field view with fixed units and scales.
+4. Separate the calculated fluid fields from the display treatment. The model uses a coarse Cartesian grid, slip walls, prescribed exhaust, a changing body-frame inflow and one-way condensation. It omits resolved boundary layers, combustion, rotating-frame inertial forces, terrain coupling and water feedback. Report sensitivity and any clipping. Do not infer real performance, safety margins or validation from this artwork.
+
 ### Examples of selecting a treatment
 
 | Shot | First intervention | Add only if the shot supports it | Failure to check |

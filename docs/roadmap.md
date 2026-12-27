@@ -15,15 +15,17 @@
 
 ## Before a public release
 
-- [ ] Run a clean installation and repeat the examples outside the original workstation. Record tested Blender and operating system versions.
-- [ ] Verify archive handling across the advertised formats and platforms. Document any unsupported listing conventions.
-- [ ] Test portrait composition with an original animated proxy, control overlays and different phone aspect ratios.
+- [x] Build and reopen seven studies on Windows and an [independent Ubuntu runner](review.md#acceptance-results) using Blender 5.3.0.
+- [x] Check synthetic ZIP, 7z and RAR members on both systems and report unsupported or missing archive readers.
+- [x] Test [portrait composition](review.md#portrait-composition) across 96 frame and viewport combinations with mock controls.
 - [ ] Recheck Git history, support channels, public links and workflow visibility just before launch.
 - [ ] Obtain explicit approval from Folkex before changing repository visibility. No automated publication step is configured.
 
 ## Optional directory review
 
-- [ ] Test hosted upload and execution separately before claiming hosted support. Verify the correct distribution layout for each directory.
+- [x] Test private uploads in Claude and ChatGPT. Record which host could run the installed script and which required an attachment.
+- [x] Build the OpenAI listing draft from source, verify the manifest schema and confirm publisher, support, pricing and availability with the owner.
+- [ ] Publish and verify the product, privacy and terms URLs after owner approval. Rebuild the draft with these links.
 - [ ] Complete the appropriate developer and support checks and obtain owner approval for each submission.
 
 ## Candidate studies

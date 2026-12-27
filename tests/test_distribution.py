@@ -3,6 +3,7 @@
 
 """Check the exact distributable and personal installations without touching real profiles."""
 import importlib.util
+import json
 from pathlib import Path
 import re
 import struct
@@ -39,6 +40,40 @@ class Distribution(unittest.TestCase):
                 self.assertIn(second.encode(), plugin[prefix + "SKILL.md"])
                 body = first + plugin[prefix + "references/" + second]
             self.assertEqual(body, original, name)
+
+    def test_openai_package(self):
+        plugin = skill.plugin_files(skill.payload())
+        draft = skill.openai_files(plugin)
+        skill.verify(skill.OPENAI_ZIP.read_bytes(), draft, skill.PLUGIN)
+        shared = {k: v for k, v in plugin.items() if not k.startswith(".claude-plugin/")}
+        self.assertEqual(set(draft), set(shared) | {"plugin.json", "assets/pip.png"})
+        for key, value in shared.items():
+            self.assertEqual(draft[key], value, key)
+        meta = json.loads(draft["plugin.json"])
+        self.assertEqual(meta["author"], {"name": "Folkex"})
+        self.assertNotIn("apps", meta)
+        self.assertNotIn(b"@", draft["plugin.json"])
+        info = meta["extensions"]["com.openai"]
+        self.assertNotIn("apps", info)
+        ui = info["interface"]
+        self.assertEqual(ui["developerName"], "Folkex")
+        self.assertEqual(ui["category"], "Creativity")
+        self.assertEqual(ui["supportURL"], "https://folkex.com/contact")
+        for label in ("displayName", "shortDescription"):
+            self.assertTrue(0 < len(ui[label].strip()) <= 30)
+        self.assertTrue(0 < len(ui["longDescription"].strip()) <= 4000)
+        for field in ("composerIcon", "composerIconDark", "logo", "logoDark"):
+            self.assertEqual(draft[ui[field].removeprefix("./")], plugin[".claude-plugin/icon.png"])
+        prompts = ui["defaultPrompt"]
+        self.assertEqual(len(prompts), len(set(prompts)))
+        self.assertTrue(0 < len(prompts) <= 3)
+        self.assertTrue(all(0 < len(p) <= 128 and "\n" not in p for p in prompts))
+        self.assertIs(info["review"]["commerce"], False)
+        self.assertEqual(info["publication"]["countries"], [])
+        self.assertTrue(info["publication"]["release_notes"].strip())
+        cases = info["review"]["prompts"]
+        self.assertTrue(0 < len(cases) <= 20 and all(0 < len(p.strip()) <= 4000 for p in cases))
+        self.assertTrue(set(prompts).issubset(cases))
 
     def test_license_map_and_sources(self):
         files = skill.payload()

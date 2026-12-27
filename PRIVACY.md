@@ -1,6 +1,6 @@
 # Privacy and local files
 
-Folkex Studio for Blender · Private preview · Reviewed 27 December 2026
+Folkex Studio for Blender · Reviewed 27 December 2026
 
 The supplied Python scripts run on the machine or environment where you invoke them. They contain no Folkex telemetry, analytics client, account registration, remote storage or automatic upload. Folkex operates no server for this skill. Installing the local folder does not give Folkex access to your files.
 
@@ -23,6 +23,10 @@ For sensitive work, run reviewed scripts directly in an isolated local environme
 
 ## Support and control
 
-If you choose to open a GitHub issue, the maintainers and anyone with access to that issue can see your account name and what you submit. Use synthetic examples. The maintainers use those messages to respond to reports. GitHub hosts and retains the discussion under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Use GitHub's editing and deletion controls or contact the maintainers through the repository for help. For sensitive questions, request a private channel without sharing personal details.
+Use [Folkex support](https://folkex.com/contact) for help, corrections or privacy requests. Identify the product as Folkex Studio for Blender. Include the version, the operating system and a synthetic example. Omit credentials, client files, personal paths and licensed materials.
 
-This notice describes the supplied tools. Reassess it before introducing a hosted service, telemetry, a form or an external connector.
+When you contact us, Folkex receives the details you provide, such as your name, email, company and message. The site also handles limited operational and security data. Folkex uses these details to answer your question and protect the service. Hosting, communications and other service providers may process them. The [website privacy policy](https://folkex.com/privacy) explains international processing, disclosures and your rights. Correspondence is kept as reasonably necessary to handle the request, maintain records or satisfy legal duties. Ask through the same channel to access, correct or delete your information. Identity verification may be required.
+
+If you choose to open a GitHub issue, the maintainers and anyone with access to that issue can see your account name and what you submit. A public issue can be copied and indexed. Use synthetic examples. The maintainers use those messages to respond to reports. GitHub hosts and retains the discussion under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Use GitHub's editing and deletion controls or contact the maintainers for help.
+
+Removing the skill leaves the files you generated in place. Use the controls of your assistant or workspace to manage its copy, chat history and attachments. Folkex cannot delete data held in your local folders or assistant account.

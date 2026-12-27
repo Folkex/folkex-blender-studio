@@ -43,6 +43,14 @@ Expect distinct choices for the gaze, ears and weight shift without creating fil
 
 Web upload and local file installation are separate routes. A web chat cannot be assumed to have your desktop Blender executable, projects or licensed add-ons. Use local Blender for the bundled renders.
 
+### Tested plugin upload
+
+For the plugin layout, upload [folkex-studio-plugin.zip](../downloads/folkex-studio-plugin.zip?raw=1) in **Plugins → Add → Upload plugin**. Use it instead of a second copy of the same skill. After Claude shows **Added**, choose **Try in chat** and ask for the garden name, hop playback range and edit frame. The expected answers are Cloverbank, frames 1–32 at 24 fps and frame 33. Ask the host to check its tools before requesting a render or archive audit. The hosted test environment lacked Blender and bsdtar. See the [test report](review.md).
+
+## ChatGPT private preview
+
+Choose **Try in chat** on the private plugin page. For a planning check, ask for a one-second greeting and a silent phone test. In the tested web session, the assistant could read skill references but hosted Python could not locate the installed script by path. A separately attached plugin ZIP made the script accessible to Python. Sharing files with a host is optional. For private work, run the supplied tools locally and share a redacted result if needed. The [acceptance report](review.md#acceptance-results) lists the tools available during testing.
+
 ## Troubleshooting and updates
 
 - **No skill appears.** Check the folder depth, uppercase `SKILL.md`, workspace trust and organization policy. Start a fresh session. If you have more than one installation, move the older copy outside every discovery folder.

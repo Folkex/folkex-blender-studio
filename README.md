@@ -84,7 +84,9 @@ python tools/skill.py install both
 
 Use `claude` or `codex` in place of `both` for a single host. The installer leaves changed copies untouched. [Windows paths, updates and troubleshooting](docs/install.md)
 
-**For renders**, the host needs access to Blender and a writable output folder. A hosted chat can help plan a shot or critique an image without access to your desktop. [Privacy](PRIVACY.md) · [Safe scene inspection](SECURITY.md)
+**For renders**, the host needs access to Blender and a writable output folder. A hosted chat can help plan a shot or critique an image without access to your desktop.
+
+[Support](https://folkex.com/contact) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Safe scene inspection](SECURITY.md)
 
 ## Try it with your own work
 

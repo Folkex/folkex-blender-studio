@@ -2,7 +2,7 @@
 
 ## Report a concern
 
-For this preview, report concerns against the current `main` branch. Use **Security → Report a vulnerability** if the repository offers it. Otherwise request a private contact from the maintainer through the channel that granted access. If necessary, open an issue that asks only for a contact method. [GitHub's reporting instructions](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)
+Use **Security → Report a vulnerability** if the repository offers it. Otherwise use [Folkex support](https://folkex.com/contact) to request a private channel for a Folkex Studio security report. Send only a brief description until a suitable channel is arranged. [GitHub's reporting instructions](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)
 
 In private, include the revision, operating system, affected command, observed impact and minimal synthetic reproduction. Never post client work, lesson recordings, secrets, personal paths or a harmful attachment in a public issue.
 

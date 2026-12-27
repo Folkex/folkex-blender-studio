@@ -2,6 +2,10 @@
 
 ## Unreleased · Private preview
 
+- Verified private Claude and ChatGPT workflows, documented the hosted execution limits and added a portrait check with three viewports. Rebuilt and reopened seven studies on Windows and a clean Ubuntu runner.
+- Added a separately generated OpenAI ZIP with Folkex attribution, light and dark icons, global free availability and five review prompts. Expanded the offline suite to 15 checks and tested archive handling on both systems.
+- Updated the privacy notice, terms, support route and publication checklist. Public listing links and submission approvals remain pending.
+
 - Applied GPL-3.0-or-later to five Blender programs and three Blender tests. Retained MIT for guides and independent tools. Added both license texts to the skill and documented rights for the seasonal artwork.
 - Verified three local Claude Code requests including a render and independent Blender reopen. Added a separately validated directory candidate, an original Pip icon and tests for licensing, guide integrity and package contents.
 

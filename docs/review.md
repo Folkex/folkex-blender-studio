@@ -1,6 +1,36 @@
 # Folkex Studio · candidate 0.1.0
 
-[License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Security](../SECURITY.md) · [Skill ZIP](../downloads/folkex-blender-studio.zip?raw=1) · [Plugin ZIP](../downloads/folkex-studio-plugin.zip?raw=1)
+[License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
+
+**Private testing completed for the workflows below.** Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+
+| Package | Intended use | Files |
+| --- | --- | ---: |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 29 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 34 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 34 |
+
+## Acceptance results
+
+Recorded on 27 December 2026. No personal projects, course files or licensed plant assets were part of these tests.
+
+| Environment | Evidence | Limit |
+| --- | --- | --- |
+| Windows, Blender 5.3.0 | Clean profiles, two installs per host, 15 passing tests. Seven studies built and reopened. | A clean profile shares the workstation's dependencies. |
+| Ubuntu 24.04, Python 3.12.3, Blender 5.3.0 | [Independent run](https://github.com/Folkex/folkex-blender-studio/actions/runs/52100996173) on a new runner in 2 min 51 s. Three ZIPs verified, 15 tests passed with no skips. Seven PNGs and seven editable scenes built. Each scene reopened offline. Missing reference checks passed. | Separate QA branch, read-only checkout, no artifact uploads. Low-sample checks establish structure and execution. They do not measure gallery quality or device speed. |
+| Claude hosted chat | Private plugin 0.1.0 loaded. The skill identified Cloverbank and frames 1–32 at 24 fps, with the repeated pose at 33. It ran `catalog.py` on Ubuntu with Python 3.13.18. Empty input produced valid JSON and exit 0. Nested input contained one project and one ZIP. Missing bsdtar produced the expected exit 1 and a named error. | No Blender or bsdtar in this chat. The nested path contained a space. The ZIP payload remained unchecked. |
+| ChatGPT web, installed plugin | **Try in chat** produced a one-second plan, six poses and a silent 2D preview. A second request identified Cloverbank, seed 31, offsets 0, 13 and 23, and the correct frame ranges. | The chat could read the bundled source. Hosted Python could not locate the installed script by path. |
+| ChatGPT web, separately attached OpenAI ZIP | Hosted Python reported 34 files. The ZIP and script SHA-256 values matched the local candidate. Running the attached `catalog.py` produced exit 0 for empty input and exit 1 for the missing reader. Both JSON reports had the expected keys and counts. | The host reported a Python startup warning but generated both reports. Blender and bsdtar were unavailable. No hosted 3D render or physical phone playback was verified. |
+
+The ChatGPT private release matched all 32 non-manifest text files from its source ZIP, including the seven scripts. The private service supplied account-specific attribution and a compatibility manifest. For directory submission, build from source using [the Folkex listing](../directory/openai.json). Never export the private account's attribution into a public release. The separate OpenAI draft passed the [Agent Plugins manifest schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json). That schema leaves platform-specific extension details to the receiving client.
+
+The ZIP, 7z and RAR tests compare normal files, empty files, space-containing names, missing files and changed bytes. The Windows run generated a synthetic RAR with the installed writer. The isolated Linux branch used a 148-byte RAR fixture with the same three synthetic members and bsdtar 3.7.2. No RAR writer or archive fixture ships in the plugin. Encrypted archives, split volumes and nonstandard listing formats remain unverified. See [inspection limits](workflows.md).
+
+### Portrait composition
+
+![Pip approaches the camera, jumps and lands in three portrait viewports with mock controls. The header compares icon sizes on light and dark surfaces.](preview/portrait.png)
+
+The original Pip study moved from the far garden mark to the near mark. At 360 × 640, 360 × 780 and 360 × 800, all 32 frames per viewport passed the mesh bounds check. The test added 1.2% per edge and reserved 13% at the top, 16% at the bottom and 4% on either side. Nine frames were rendered across the three viewports, including the three pictured here. The 360 × 780 scene reopened offline. Hair tips and overlays were reviewed on stills. These mock controls demonstrate composition only.
 
 ## Recorded checks
 
@@ -14,22 +44,28 @@ On 27 December 2026 the personal skill ran in local Claude Code sessions through
 
 Codex reported one enabled personal skill. Both personal installations matched all 29 files. Blender reopened the six gallery studies and portrait garden. The synthetic dependency check stopped on missing originals and passed after their return. The automated suite covers archives, media, installation safety, license coverage and package fidelity.
 
-The 34-file directory bundle has a separate manifest, listing text and original 768 × 768 icon. It contains the same scripts and guide content. Two large guides split at section headings for review. Automated tests reconstruct each original from the parts. Claude Code 2.1.332 passed strict local validation with no directory findings. It suggested a marketplace install command, which would require a published marketplace. The skill validator passed on both layouts. The desktop run used the personal skill. Hosted chats, an independent workstation and installation through either public directory remain untested.
+The directory bundles have separate manifests and the same original 768 × 768 icon, scripts and guide content. Two large guides split at section headings for review. Automated tests reconstruct each original from the parts. Claude Code 2.1.332 passed strict local validation with no directory findings. The skill validator passed on personal and plugin layouts. Installation through either public directory remains untested.
 
 ## Listing draft
 
 **Folkex Studio for Blender** by **Folkex**
 
+Creativity · Free in every available country · No purchases · [Support](https://folkex.com/contact)
+
 Plan a creature performance, inspect a scene for missing assets, or build editable character and environment studies in Blender.
 
-Use the three prompts above for review. Planning requires only the user's description. File inspection needs user-authorized local inputs. Rendering requires a compatible Blender installation and a fresh writable folder. The plugin has no MCP service, automatic hook or background agent. It has no Folkex backend that receives prompts, files or results. Host processing and voluntary support reports are covered in the [privacy notice](../PRIVACY.md).
+The [OpenAI listing](../directory/openai.json) supplies three starters and five review prompts. Planning requires only the user's description. File inspection needs user-authorized local inputs. Rendering requires a compatible Blender installation and a fresh writable folder. The plugin has no MCP service, automatic hook or background agent. It has no Folkex backend that receives prompts, files or results. Host processing and voluntary support reports are covered in the [privacy notice](../PRIVACY.md).
 
 ## Directory submissions
 
 - **Claude.** The [submission guide](https://claude.com/docs/plugins/submit) calls for a GitHub source. Use repository `Folkex/folkex-blender-studio`, branch `review/folkex-studio-0.1.0`, plugin path `plugins/folkex-studio`. Verify the snapshot against the approved ZIP before use. The plugin command is `/folkex-studio:folkex-blender-studio`. The personal install uses `/folkex-blender-studio`. Never submit the repository root as this plugin. Review the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy). The portal checks permissions, naming, policy and safety beyond the local validator.
-- **OpenAI.** The [Claude plugin import guide](https://developers.openai.com/plugins/guides/submit-claude-plugin) describes the skills-only route for the plugin ZIP. Review the converted metadata and confirm the eligible execution surfaces under [submission guidance](https://developers.openai.com/plugins/deploy/submission). A hosted assistant may critique images without having access to the desktop. Publish an accessible [privacy notice](../PRIVACY.md), provide monitored support and complete developer verification under the [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines).
+- **OpenAI.** Use the dedicated OpenAI draft above. The [upload reference](https://developers.openai.com/plugins/deploy/submission-errors) allows a skills-only ZIP without listing URLs. The [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines) still require a published privacy notice and monitored support. Confirm the verified Folkex identity and submission permissions in the [submission portal](https://developers.openai.com/plugins/deploy/submission). Verify the imported name, country coverage, commerce setting, icon, prompts and scan results before signing attestations.
 
-Before either submission, confirm support details, ensure the published links are accessible, and approve any new account connection and data access. No submission, new connection or directory approval is implied.
+### Remaining approvals
+
+1. Obtain owner approval before opening the repository or publishing pages. The [product page](../README.md), [privacy notice](../PRIVACY.md) and [terms](../TERMS.md) can be hosted on the public repository or separately by Folkex. The current website terms cover the site. They do not describe the plugin. Support has been confirmed by the owner and its [page](https://folkex.com/contact) was reachable. No test enquiry was sent.
+2. Verify the three new URLs while signed out. Add `websiteURL`, `privacyPolicyURL` and `termsOfServiceURL` to the interface in [openai.json](../directory/openai.json). Rebuild and retest. Check visibility of source, history and workflow logs before opening GitHub.
+3. For Claude, confirm the submitting GitHub identity can push. Obtain approval before linking accounts or granting access to private source. A private repository may be submitted for review and must be public before the listing goes live. For both platforms, the publisher must review policy attestations and authorize submission. Publication is a separate decision.
 
 ## Rebuild for review
 

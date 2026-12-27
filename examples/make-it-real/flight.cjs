@@ -33,6 +33,20 @@ if(radianceArg!==-1){
   if(file.length!==512**2*4)throw new Error("Invalid valley irradiance");
   define.FOLKEX_LIGHT=JSON.stringify(file.toString("base64"));
 }
+const traceArg=process.argv.indexOf("--trace");
+if(traceArg!==-1){
+  if(!define.FOLKEX_LIGHT||!fieldFolder)throw new Error("Tracing requires matched radiance and valley data");
+  const file=fs.readFileSync(process.argv[traceArg+1]);
+  if(file.length!==512**2*4)throw new Error("Invalid tracing surface");
+  define.FOLKEX_TRACE=JSON.stringify(file.toString("base64"));
+}
+const sprayArg=process.argv.indexOf("--spray");
+if(sprayArg!==-1){
+  if(!define.FOLKEX_TRACE)throw new Error("Supply the ray water and low flow fields first");
+  const driver=fs.readFileSync(process.argv[sprayArg+1]);
+  if(driver.length!==480*8*4)throw new Error("Invalid spray driver");
+  define.FOLKEX_SPRAY=JSON.stringify(driver.toString("base64"));
+}
 const bundle=require("esbuild").buildSync({entryPoints:[path.join(__dirname,"flight.mjs")],
   write:false,bundle:true,define,legalComments:"inline"}).outputFiles[0].text;
 fs.mkdirSync(path.dirname(out),{recursive:true});

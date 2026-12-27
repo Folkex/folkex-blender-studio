@@ -1,16 +1,24 @@
-# Folkex Studio · candidate 0.13.0
+# Folkex Studio · candidate 0.14.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.13.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.14.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 49 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 54 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 54 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 54 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 59 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 59 |
+
+## Traced light and spray · 0.14.0
+
+The local CUDA bake launched 67,108,864 primary paths at 262,144 terrain samples, with 256 samples per point and at most four diffuse transfers. A synthetic plane and a ridge gave full and zero sun visibility at the expected test points. The actual valley also passed a zero-bounce versus four-bounce check with 32 samples per point.
+
+The reflection hierarchy contains 19,820 triangles from 158 rigid components and two luminous discs. The 36,000-particle spray system reads the original low-flight fields. All 480 flight poses matched within 1e-10 per matrix component. The isolated stages at frames 48, 240 and 310 each changed the expected image regions. Repeated plate captures at those points differed by at most two code values per channel. See [the workflow](../examples/make-it-real/README.md#traced-light-and-spray) for hybrid rendering and spray limits. The terrain and comparison films remain local.
+
+The local suite passed 52 Python and 18 JavaScript tests. All three archives passed content checks. Claude Code strict validation passed with a non-blocking suggestion about marketplace installation instructions.
 
 ## Light over water · 0.13.0
 

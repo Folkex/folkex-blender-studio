@@ -28,6 +28,32 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Traced light and spray
+
+> Hold the last low pass. Trace sunlight bouncing between the ridges, follow the jet's reflection through the waves, then add spray below each wing.
+
+Complete [Light over water](#light-over-water) first. Keep `build/lake-b` as the control. Use its registered surface, valley, flight and full 480-frame jet solution. The commands below assume the same local NVIDIA GPU environment and Three.js 0.180.0. They do not require new add-ons. Use fresh output directories.
+
+```powershell
+$s = "skills/folkex-blender-studio/scripts"
+$e = "examples/make-it-real"
+python "$s/path_light.py" build/low-surface.f32 build/paths --samples 256 --bounces 4
+python "$s/spray_driver.py" build/jet-low build/low-fields build/low-path.json build/paths/spray.f32
+node "$e/flight.cjs" build/spray-plate --capture --movie --cfd --valley build/low-fields --skim --radiance build/paths/light.rgba --trace build/low-surface.f32 --spray build/paths/spray.f32
+python "$s/cfd_view.py" build/jet-low build/spray-plate build/view-c
+```
+
+Use `$v = "c"` with the two encoding and finishing commands below. Compare the finished B and C films. For a closer look at reflections and spray, also compare their native films before depth of field and grading. Each film runs 20 seconds at 24 fps. Keep locally restricted terrain and media off public repositories.
+
+| Stage | Render options after the common low flight flags | What to inspect |
+| --- | --- | --- |
+| Original | Original `--radiance build/low-light.rgba` | Preserve the baseline and register the camera |
+| Diffuse paths | `--radiance build/paths/light.rgba` | Valley shadow detail and aircraft fill |
+| Reflections | Add `--trace build/low-surface.f32` | Engine discs breaking up across moving wave facets |
+| Spray | Also add `--spray build/paths/spray.f32` | Side-dependent mist and individual droplets during a bank |
+
+Use a distinct plate folder for each stage. Check frames 48, 240 and 310. The light bake uses a sampled terrain surface and analytic sky. The aircraft intersection is geometric. Distant reflected shading still uses a mirrored render. Spray is a visual estimate from the local fields. Read the [method and limits](../../skills/folkex-blender-studio/references/make-it-real.md#traced-light-and-spray) before reusing the example.
+
 ### Light over water
 
 > Bring the aircraft down near the surface. Show the same 20 seconds twice so I can judge reflected light, ripples and cloud depth.

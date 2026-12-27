@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0 · Traced light and spray · 27 December 2026
+
+- Add a GPU path tracer for diffuse valley illumination, finite sun visibility and indirect surface transport. Preserve the earlier light bake.
+- Trace reflected rays against the moving rigid aircraft, including the two exhaust discs. Use height-field intersections to reproject the valley reflection.
+- Drive two spray bands from the low-flight gas and water fields. Support deterministic seeking, drag, gravity, wind, shutter sampling and a separate no-spray control.
+- Document the four-stage comparison and restrictions on interpreting the results. Add transport, hierarchy and spray input tests.
+
 ## 0.13.0 · Light over water · 27 December 2026
 
 - Add an optional low chase path and a clearance check across five shutter samples. Reuse the registered inlet and solve the local wind and water response at the new height.

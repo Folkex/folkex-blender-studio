@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Fly low over the inlet. Compare three diffuse terrain bounces, changing water reflections and light scattering through two cloud layers. Bring your own registered valley data.",
+    "release_notes": "Trace diffuse light over the valley and reflect the aircraft in moving water. Add seekable spray driven by the original gas and wave fields. Requires local tools and scene data.",
     "countries": []
   }
 }

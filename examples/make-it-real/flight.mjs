@@ -12,6 +12,10 @@ import {aircraft} from "./plane.mjs";
 import {valley,cloudPass} from "../../skills/folkex-blender-studio/scripts/valley.mjs";
 import {skimPosition,skimCamera} from "./skim.mjs";
 import {radiance} from "../../skills/folkex-blender-studio/scripts/radiance.mjs";
+import {rayWater} from "../../skills/folkex-blender-studio/scripts/ray_water.mjs";
+import {wakeSpray} from "../../skills/folkex-blender-studio/scripts/spray.mjs";
+let spray=null;
+const traced=typeof FOLKEX_TRACE!=="undefined";
 const lighting=typeof FOLKEX_LIGHT!=="undefined";
 let illuminate=null;
 const skim=typeof FOLKEX_SKIM!=="undefined"&&FOLKEX_SKIM;
@@ -85,6 +89,11 @@ function studioSky(){
     if(weather){
       weather.couple(climate);
       if(lighting)illuminate=radiance(T,climate,detailed,FOLKEX_LIGHT);
+      if(traced)window.traceInfo=rayWater(T,climate.lake,ship,FOLKEX_TRACE);
+      if(typeof FOLKEX_SPRAY!=="undefined"){
+        spray=wakeSpray(T,FOLKEX_SPRAY,climate.lake.material.uniforms.uGather.value);
+        scene.add(spray.points);translucent.push(spray.points);
+      }
       lowCloud=cloudPass(T,renderer,scene,camera,weather.mist,skim,lighting);
     }
     scene.add(climate.sky,climate.lake);
@@ -272,6 +281,7 @@ function mode(quality="high",effects={}){
   }:null;
   finish?.restore(); finish=null;
   pass?.restore(); pass=null;
+  if(spray)spray.at(0,false);
   detailed.material.uniforms.physical.value=false;
   scene.environment=null;
   if(quality!=="before"){
@@ -315,6 +325,7 @@ function place(t){
   camera.lookAt(here.clone().addScaledVector(head,9).add(new T.Vector3(0,3.15+1.2*Math.sin(t*1.2),0)));
   camera.rotateZ(bank*.18);
   }
+  spray?.at(t,climate.lake.visible&&air&&interaction);
   ship.userData.exhaust(t,!!pass);
   outside.update(t);climate?.update(t);
   return Math.abs(bank)/.397;
@@ -327,6 +338,7 @@ function draw(t){
         scene.children.find(o=>o.isHemisphereLight&&o.visible));
       climate.update(t);
       // Capture the moving environment without recursive water reflections or aircraft self-images.
+      if(spray)spray.at(t,false);
       const items=[ship,climate.lake,plain],flags=items.map(o=>o.visible);
       try{
         ship.visible=climate.lake.visible=false;plain.visible=true;

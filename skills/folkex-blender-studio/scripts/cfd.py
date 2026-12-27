@@ -105,7 +105,7 @@ def library(paths):
 
 class Program:
     """Compile the packaged source only. Use the device context owned by PyTorch."""
-    def __init__(self, defines):
+    def __init__(self, defines, *, paths=False):
         import torch
         torch.cuda.init()
         self.stream=torch.cuda.current_stream()
@@ -118,11 +118,12 @@ class Program:
         else:
             compiler=library(["libnvrtc.so","libnvrtc.so.12","libnvrtc.so.11.2"])
         program=ct.c_void_p()
-        source=(defines+Path(__file__).with_suffix(".cu").read_text(encoding="utf-8")).encode()
+        kernel_file=Path(__file__).with_name("path_light.cu" if paths else "cfd.cu")
+        source=(defines+kernel_file.read_text(encoding="utf-8")).encode()
         def check(status):
             if status:
                 raise RuntimeError(f"NVRTC error {status}")
-        check(compiler.nvrtcCreateProgram(ct.byref(program),source,b"cfd.cu",0,None,None))
+        check(compiler.nvrtcCreateProgram(ct.byref(program),source,kernel_file.name.encode(),0,None,None))
         major,minor=torch.cuda.get_device_capability()
         options=(ct.c_char_p*3)(b"--std=c++14",b"--use_fast_math",f"--gpu-architecture=compute_{major}{minor}".encode())
         result=compiler.nvrtcCompileProgram(program,3,options)

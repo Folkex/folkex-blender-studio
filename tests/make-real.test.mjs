@@ -42,6 +42,45 @@ test("Low pass keeps the clock, registered wind and separate light controls",()=
   }
 });
 
+import {hierarchy} from "../skills/folkex-blender-studio/scripts/ray_water.mjs";
+import {wakeSpray} from "../skills/folkex-blender-studio/scripts/spray.mjs";
+import {aircraft} from "../examples/make-it-real/plane.mjs";
+
+test("The ray tree addresses every rigid triangle once",()=>{
+  const jet=aircraft();
+  const {tree,triangles,parts}=hierarchy(T,jet);
+  assert.equal(parts,158);
+  assert.equal(triangles,19820);
+  const a=tree.image.data;
+  let n=0;
+  function visit(p){
+    const end=a[4*p+3],count=a[4*p+7];
+    assert.ok(end>p&&end<=a.length/4&&count>=0&&count<=6);
+    if(count){
+      n+=count;
+      assert.equal(end,p+2+count*3);
+    }else assert.equal(visit(visit(p+2)),end);
+    return end;
+  }
+  visit(0);
+  assert.equal(n,triangles);
+  assert.throws(()=>hierarchy(T,new T.Group()),/Empty/);
+});
+
+test("Spray is seekable and rejects missing samples",()=>{
+  const raw=Buffer.alloc(480*8*4);
+  const light=new T.DataTexture();
+  assert.throws(()=>wakeSpray(T,"",light),/spray/);
+  const wake=wakeSpray(T,raw.toString("base64"),light);
+  assert.equal(wake.count,36000);
+  assert.equal(wake.points.material.depthWrite,false);
+  wake.at(3.5,true);wake.at(.625,false);
+  assert.equal(wake.points.material.uniforms.uClock.value,.625);
+  assert.equal(wake.points.visible,false);
+  raw.writeFloatLE(NaN,40);
+  assert.throws(()=>wakeSpray(T,raw.toString("base64"),light),/measurements/);
+});
+
 function fixture() {
   const scene=new T.Scene(), renderer={isWebGLRenderer:true,shadowMap:{enabled:false},toneMapping:T.NoToneMapping};
   const metal=new T.MeshStandardMaterial({name:"steel"});

@@ -1,8 +1,8 @@
 # Directory handoff · Folkex Studio for Blender
 
-Candidate 0.13.0 · 27 December 2026 · [Evidence](review.md) · [Licensing](publishing.md)
+Candidate 0.14.0 · 27 December 2026 · [Evidence](review.md) · [Licensing](publishing.md)
 
-**Public source, directory submissions pending.** Version 0.13.0 includes eighteen Python programs, seven Three.js modules, one CUDA source file and 18 guides. Prepare a new review branch from the approved release before any portal update. The archive and media readers receive a minimal process environment. The same Pip pose is rendered at 256 × 256 for Claude and 768 × 768 for OpenAI. Both PNGs omit Blender render metadata. See the [installation options](install.md) for direct use.
+**Public source, directory submissions pending.** Version 0.14.0 includes twenty Python programs, nine Three.js modules, two CUDA source files and 18 guides. Prepare a new review branch from the approved release before any portal update. The archive and media readers receive a minimal process environment. The same Pip pose is rendered at 256 × 256 for Claude and 768 × 768 for OpenAI. Both PNGs omit Blender render metadata. See the [installation options](install.md) for direct use.
 
 ## What to put where
 

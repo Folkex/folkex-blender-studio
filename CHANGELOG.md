@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Added a shared installer and verified skill ZIP for Claude and Codex. Updated the gallery with a new Pip cover, an inline hop and a guide to the six editable studies. Documented privacy, security reporting, distribution limits and the open Blender API licensing decision. Kept the existing skill ID.
+
 - Added a private cut handoff, a way to reduce scope around one readable action and a review that separates creative results from audience reach.
 
 - Added a reversible title wear check and two viewing distances for verifying fine marks and production credits.

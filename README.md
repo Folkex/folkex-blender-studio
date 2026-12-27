@@ -1,98 +1,120 @@
-<h1 align="center">Folkex Blender Studio</h1>
-
-<p align="center">A Codex skill for character acting, fur and environments in Blender.</p>
-
 <p align="center">
-  <a href="#studio-gallery">Gallery</a> &nbsp; · &nbsp;
-  <a href="#use-with-codex">Install</a> &nbsp; · &nbsp;
-  <a href="#render-a-study">Render</a> &nbsp; · &nbsp;
-  <a href="docs/workflows.md">Field guide</a>
+  <img src="docs/preview/cover.png" width="100%" alt="Folkex Studio for Blender. Pip, a violet creature with a flower behind one ear, reaches for a butterfly.">
 </p>
 
-<a href="docs/preview/expression.png"><img src="docs/preview/expression.png" width="100%" alt="Pip, a round violet creature with an apricot bib, tilts its head, grins with raised paws, then lowers its ears in worry."></a>
+<p align="center"><strong>A Blender skill for Claude and Codex</strong><br>
+Shape a character, give it a performance and build a world around it.</p>
 
-<p align="center"><strong>01 &nbsp; Expression</strong> &nbsp; / &nbsp; Curious, delighted, worried<br>
-Watch how Pip’s ears and paws change the mood before you look at the mouth.</p>
+<p align="center">
+  <strong><a href="downloads/folkex-blender-studio.zip?raw=1">Download the skill ZIP</a></strong>
+  &nbsp; · &nbsp; <a href="#install">Install</a>
+  &nbsp; · &nbsp; <a href="#studio-gallery">Gallery</a>
+  &nbsp; · &nbsp; <a href="docs/workflows.md#choose-a-guide">17 field guides</a>
+</p>
 
 ## Studio gallery
 
-One camera, three soft lights and a warm linen floor tie the gallery together. Six editable studies run in Blender 5.3 alone. The [seasonal landscapes](#seasonal-landscapes) bring Geo-Scatter and two licensed plant libraries to the same stage.
+Meet Pip. Can you spot the worried pose before you look at the mouth? Start with the ears, then watch the paws.
+
+<a href="docs/preview/expression.png"><img src="docs/preview/expression.png" width="100%" alt="Three still poses of Pip. A tilted head shows curiosity, raised paws show delight, and folded paws with lowered ears show worry."></a>
+
+<p align="center"><strong>01 &nbsp; Expression</strong> &nbsp; · &nbsp; Curious, delighted, worried<br>
+<a href="skills/folkex-blender-studio/references/eyes.md">Check the gaze</a> &nbsp; · &nbsp; <a href="skills/folkex-blender-studio/references/rigging.md">Plan facial controls</a></p>
+
+### Jump timing
+
+<a href="docs/preview/hop.gif"><img src="docs/preview/hop.gif" width="100%" alt="Animated loop. Three versions of Pip crouch, spring and land at different times."></a>
+
+<p align="center"><strong>02 &nbsp; Motion</strong> &nbsp; · &nbsp; 32 frames at 24 fps &nbsp; · &nbsp; <a href="docs/preview/motion.png">Still frame</a></p>
+
+Watch the ears after the feet touch down. The same bounce starts at three different times. Each face holds one expression, so you can judge the weight of the landing from the body alone. [Inspect the loop in Blender](docs/workflows.md#play-the-hop).
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="docs/preview/form.png"><img width="100%" src="docs/preview/form.png" alt="Three stages of Pip, from a clay silhouette through painted features to a finished plush coat."></a>
-<p><strong>02 &nbsp; Character form</strong><br>Follow Pip from a clay silhouette to painted features and a plush coat.</p>
+<a href="docs/preview/form.png"><img width="100%" src="docs/preview/form.png" alt="Pip as a clay silhouette, with facial features, and with a groomed coat."></a>
+<strong>03 &nbsp; Character form</strong><br>
+Check the tilt and ear spacing in clay. Add colour and fur once the silhouette reads.
 </td>
 <td width="50%" valign="top">
-<a href="docs/preview/coat.png"><img width="100%" src="docs/preview/coat.png" alt="Three violet and apricot spheres with bare pigment, short pile and longer swept fibers."></a>
-<p><strong>03 &nbsp; Fur</strong><br>Trace the same two colors through bare pigment, short pile and swept guard hairs.</p>
+<a href="docs/preview/coat.png"><img width="100%" src="docs/preview/coat.png" alt="Three spheres carry the same markings under bare pigment, short fur and swept guard hairs."></a>
+<strong>04 &nbsp; Fur</strong><br>
+Follow the colour boundary through the short pile. What changes when 23,000 guard hairs catch the light?
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="docs/preview/material.png"><img width="100%" src="docs/preview/material.png" alt="Speckled clay, glazed teal ceramic and hammered copper on three equal spheres."></a>
-<p><strong>04 &nbsp; Materials</strong><br>Compare reflections on speckled clay, teal glaze and hammered copper.</p>
+<a href="docs/preview/material.png"><img width="100%" src="docs/preview/material.png" alt="Three round swatches of speckled clay, glossy teal glaze and hammered copper."></a>
+<strong>05 &nbsp; Materials</strong><br>
+Keep the light fixed and compare the shape of its reflection on clay, glaze and hammered copper.
 </td>
 <td width="50%" valign="top">
-<a href="docs/preview/environment.png"><img width="100%" src="docs/preview/environment.png" alt="Three miniature islands show a stone path, layered pines and a cottage with a teal door and a flower border."></a>
-<p><strong>05A &nbsp; Stylized environment</strong><br>Build an island from simple shapes. The included script keeps the path visible as the garden fills in.</p>
+<a href="docs/preview/environment.png"><img width="100%" src="docs/preview/environment.png" alt="A stepping-stone path through three stages of a miniature island, ending at a red-roofed cottage."></a>
+<strong>06 &nbsp; Environment</strong><br>
+Trace the path to the teal door as trees, flowers and a cottage fill the little island.
 </td>
 </tr>
 </table>
 
+All six studies share a camera, three lights and a linen floor. The bundled scripts create editable scenes and matching previews in Blender 5.3. [Rebuild the six studies](docs/workflows.md#rebuild-the-gallery) · [Explore the portrait garden](docs/workflows.md#portrait-garden)
+
 ### Seasonal landscapes
 
-<a href="docs/preview/seasons.png"><img src="docs/preview/seasons.png" width="100%" alt="Three spheres on linen. Lavender, hydrangeas and poppies rise above a green meadow. Rust and amber leaves blanket the second sphere. Pines step down a snowy slope on the third."></a>
+<a href="docs/preview/seasons.png"><img src="docs/preview/seasons.png" width="100%" alt="Three botanical spheres on linen. A flowering meadow, a bank of autumn leaves and an alpine ridge with pines and snow."></a>
 
-<p align="center"><strong>05B &nbsp; Geo-Scatter</strong> &nbsp; / &nbsp; Meadow, autumn, snow<br>
-36 models &nbsp; · &nbsp; 9 systems &nbsp; · &nbsp; <a href="docs/workflows.md#botanical-environment">How it was made</a></p>
+<p align="center"><strong>Geo-Scatter</strong> &nbsp; · &nbsp; 36 models across nine systems &nbsp; · &nbsp; <a href="docs/workflows.md#botanical-environment">How we placed the trees</a></p>
 
-The meadow leaves room between flower clusters. Autumn closes those gaps with overlapping leaves. In winter, one tall pine anchors the ridge and smaller trees lead the eye down the slope. We used Geo-Scatter’s manual placement tools to preserve that silhouette across all 17 pines.
+When 21 pines crowded the ridge, we went back to 17 and placed each one by hand. The tallest tree anchors the skyline just left of centre. This guest study includes the finished render only. The Geo-Scatter setup and licensed Scatter Pro and Gardener Pro assets stay outside the download.
 
-This study is available as a render only. The linked scene and the licensed <strong>Scatter Pro</strong> and <strong>Gardener Pro</strong> libraries stay private.
+## Install
 
-### Jump timing
+**[Get the skill ZIP](downloads/folkex-blender-studio.zip?raw=1)** or [inspect the source](skills/folkex-blender-studio/SKILL.md). The same ZIP works for all three options. Use the folder inside it for local installs.
 
-<a href="docs/preview/hop.gif"><img src="docs/preview/motion.png" width="100%" alt="Three phases of a hop. Pip compresses, lifts clear of the floor, then lands with ears out to the sides. Open to watch the loop."></a>
+| Host | Setup and first use |
+| --- | --- |
+| Claude Code | Copy the folder into `~/.claude/skills/` and run `/folkex-blender-studio`. |
+| Codex | Copy the folder into `~/.agents/skills/` and use `$folkex-blender-studio`. |
+| Claude on the web | Upload the ZIP in the skills manager. Enable it and ask for a Blender critique. |
 
-<p align="center"><strong>06 &nbsp; Motion</strong> &nbsp; / &nbsp; Anticipation, flight, landing<br>
-<a href="docs/preview/hop.gif"><strong>Watch the 32-frame loop</strong></a> &nbsp; · &nbsp; 24 fps &nbsp; · &nbsp; 2.8 MB</p>
+From a trusted checkout with Python 3.11+, install both local copies in one step.
 
-The three performers jump at different times. In Blender, scrub the middle character through landing and watch the ears settle after the feet touch down. Each performer keeps its own facial pose.
+```sh
+python tools/skill.py install both
+```
 
-## Use with Codex
+Use `claude` or `codex` in place of `both` for a single host. The installer leaves changed copies untouched. [Windows paths, updates and troubleshooting](docs/install.md)
 
-Copy the entire [skill folder](skills/folkex-blender-studio) to `~/.codex/skills/folkex-blender-studio`. On Windows, use `%USERPROFILE%\.codex\skills\folkex-blender-studio`. Keep the scripts, references and agent metadata together. Start a new session and try one of these requests.
+**For renders**, the host needs access to Blender and a writable output folder. A hosted chat can help plan a shot or critique an image without access to your desktop. [Privacy](PRIVACY.md) · [Safe scene inspection](SECURITY.md)
 
-**Build a study**
+## Try it with your own work
 
-> Use $folkex-blender-studio to make the three expression poses. Save the Blender file and preview, then tell me which features make the worried pose readable at phone size.
+**Direct a performance**
 
-**Inspect a scene**
+> My creature has just heard a familiar voice. Plan the ear turn, eye movement and weight shift before it takes a step. How could I test the timing with the sound off?
 
-> Use $folkex-blender-studio in study-only mode. Compare my exercise archive with the extracted files. List missing plants and textures by name and explain which parts of the shot they affect.
+**Find a missing asset**
 
-For a reference match, unresolved dependencies block the affected render. The skill preserves the source and asks before making any substitution. [See the inspection workflow](docs/workflows.md#inspect-a-project).
+> Inspect this exercise archive and its extracted files in study-only mode. Tell me which textures are missing, where I would see the difference and what you could verify. Preserve the originals.
 
-## Render a study
+**Build a first scene**
 
-Run this from the repository root with Blender 5.3 on your path. You can also use the full path to the Blender executable. Choose a fresh output folder for each run.
+> Make the three expression poses in a new folder. Save the editable Blender scene and a PNG. Reopen the scene and check whether the worried pose reads at phone size.
+
+<details>
+<summary><strong>Run the expression study directly in Blender</strong></summary>
+
+Run from the repository root with Blender 5.3 on your path. Choose a fresh output folder.
 
 ```sh
 blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python skills/folkex-blender-studio/scripts/studio.py -- expression build/expressions
 ```
 
-Open `build/expressions/Expression.blend` to edit the poses. Compare your render with `Expression.png` in the same folder. Change `expression` to `form`, `environment`, `material` or `motion` for the other studies. The [coat generator](skills/folkex-blender-studio/scripts/coat_test.py) builds the original swatches.
+Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The command creates the three poses in the gallery. [Reopen and verify the studies](docs/workflows.md#verification)
 
-[All render commands](docs/workflows.md#rebuild-the-gallery) · [Full garden scene](docs/workflows.md#portrait-garden) · [Skill instructions](skills/folkex-blender-studio/SKILL.md)
-
-## Check the work
-
-Run the [reopening and dependency checks](docs/workflows.md#verification) to verify the saved scenes, hair counts, framing and loop boundary. The [field guide](docs/workflows.md#choose-a-guide) also covers anatomy, rigging, shot planning and physics.
+</details>
 
 ---
 
-**Folkex** &nbsp; · &nbsp; Private preview &nbsp; · &nbsp; [MIT license](LICENSE) &nbsp; · &nbsp; [Roadmap](docs/roadmap.md) &nbsp; · &nbsp; [Contributing](CONTRIBUTING.md) &nbsp; · &nbsp; [Changelog](CHANGELOG.md)
+**Folkex** · Private preview · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
-The MIT license covers the original code and documentation. The botanical preview illustrates a project made with separately licensed assets. Those assets remain subject to their owners’ terms.
+Independent project. The [current license](LICENSE) covers Folkex material. Third-party asset rights remain with their owners. See the [Blender script licensing review](docs/publishing.md#blender-python) before redistribution.

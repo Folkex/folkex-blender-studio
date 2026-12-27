@@ -1,6 +1,6 @@
 # Folkex Studio · candidate 0.1.2
 
-See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. This version also strips Blender render metadata from the shared PNG. All 589,824 pixels and the color profile match the source artwork.
+See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
@@ -46,7 +46,7 @@ On 27 December 2026 the personal skill ran in local Claude Code sessions through
 
 Codex reported one enabled personal skill. Both personal installations matched all 29 files. Blender reopened the six gallery studies and portrait garden. The synthetic dependency check stopped on missing originals and passed after their return. The automated suite covers archives, media, installation safety, license coverage and package fidelity.
 
-The directory bundles have separate manifests and the same original 768 × 768 icon, scripts and guide content. Two large guides split at section headings for review. Automated tests reconstruct each original from the parts. Claude Code 2.1.332 passed strict local validation with no directory findings. The skill validator passed on personal and plugin layouts. Installation through either public directory remains untested.
+The directory bundles have separate manifests and icon resolutions, with the same scripts and guide content. Both icons show the same Pip pose. Two large guides split at section headings for review. Automated tests reconstruct each original from the parts. Claude Code 2.1.332 passed strict local validation with no directory findings. The skill validator passed on personal and plugin layouts. Installation through either public directory remains untested.
 
 ## Listing draft
 

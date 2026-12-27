@@ -77,19 +77,22 @@ def listing_links(interface):
     return {target: interface[key] for key, target in LINKS.items()}
 
 
+def listing_asset(filename):
+    path = ROOT / "directory" / filename
+    check_entry(path)
+    if path.resolve() != path or not path.is_file():
+        raise ValueError(f"Unexpected metadata source for {filename}")
+    return path.read_bytes() if filename.endswith(".png") else path.read_text(encoding="utf-8").encode()
+
+
 def plugin_files(files):
     """Stage the same sources for directory review, separately from personal installs."""
     prefix = f"skills/{NAME}/"
     result = {prefix + key: value for key, value in files.items() if key != "LICENSE"}
     result["LICENSE"] = files["LICENSE"]
-    for filename in ("plugin.json", "icon.png", "README.md"):
-        path = ROOT / "directory" / filename
-        check_entry(path)
-        if path.resolve() != path or not path.is_file():
-            raise ValueError(f"Unexpected metadata source for {filename}")
-        target = filename if filename == "README.md" else ".claude-plugin/" + filename
-        result[target] = (path.read_bytes() if filename == "icon.png"
-                          else path.read_text(encoding="utf-8").encode("utf-8"))
+    result["README.md"] = listing_asset("README.md")
+    result[".claude-plugin/plugin.json"] = listing_asset("plugin.json")
+    result[".claude-plugin/icon.png"] = listing_asset("claude-icon.png")
     manifest = json.loads(result[".claude-plugin/plugin.json"])
     if manifest["name"] != PLUGIN or not manifest["description"].strip():
         raise ValueError("Unexpected plugin metadata")
@@ -122,7 +125,8 @@ def openai_files(plugin):
     info = listing()
     result = plugin.copy()
     meta = json.loads(result.pop(".claude-plugin/plugin.json"))
-    result["assets/pip.png"] = result.pop(".claude-plugin/icon.png")
+    del result[".claude-plugin/icon.png"]
+    result["assets/pip.png"] = listing_asset("icon.png")
     # Each directory reads its own keys. The OpenAI schema forbids Claude-only fields.
     ui = info["interface"]
     for key, expected in {"displayName": ui["displayName"], "icon": "./.claude-plugin/icon.png",

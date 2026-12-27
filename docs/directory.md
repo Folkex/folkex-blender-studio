@@ -2,7 +2,7 @@
 
 Candidate 0.1.2 · 27 December 2026 · [Evidence](review.md) · [Licensing](publishing.md)
 
-**Public source, directory submissions pending.** Version 0.1.2 includes all seven Python programs and the full guides. The archive and media readers receive a minimal process environment. The Pip PNG retains the same pixels and color profile with Blender render metadata removed. See the [installation options](install.md) for direct use.
+**Public source, directory submissions pending.** Version 0.1.2 includes all seven Python programs and the full guides. The archive and media readers receive a minimal process environment. The same Pip pose is rendered at 256 × 256 for Claude and 768 × 768 for OpenAI. Both PNGs omit Blender render metadata. See the [installation options](install.md) for direct use.
 
 ## What to put where
 

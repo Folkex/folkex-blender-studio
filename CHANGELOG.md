@@ -4,7 +4,7 @@
 
 - Opened the GitHub repository with publisher approval after checking its history and workflow logs. Verified public access to the personal installer. Directory publication remains pending.
 - Limited the process environment for archive and media readers. Added regression coverage for all five calls.
-- Removed Blender render metadata from the listing icon and repacked it losslessly. Preserved every pixel and its color profile in both packages.
+- Exported the same Pip pose at 256 × 256 for Claude and 768 × 768 for OpenAI. Removed Blender render metadata and preserved each export's pixels and color profile.
 - Documented the Verified organization requirement for a Claude directory plugin containing the Python tools.
 
 ## Earlier private previews

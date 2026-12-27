@@ -31,7 +31,8 @@ class Distribution(unittest.TestCase):
             self.assertEqual(claude[name], openai[name])
         self.assertEqual(claude["displayName"], ui["displayName"])
         self.assertEqual(claude["supportUrl"], ui["supportURL"])
-        self.assertEqual(plugin[claude["icon"][2:]], package[ui["logo"][2:]])
+        self.assertEqual(plugin[claude["icon"][2:]], skill.listing_asset("claude-icon.png"))
+        self.assertEqual(package[ui["logo"][2:]], skill.listing_asset("icon.png"))
         self.assertTrue(set(claude).isdisjoint({"hooks", "mcpServers", "apps", "modules"}))
         self.assertGreaterEqual(len(plugin["README.md"].split()), 40)
         self.assertEqual(sum(name.endswith("SKILL.md") for name in package), 1)
@@ -106,7 +107,8 @@ class Distribution(unittest.TestCase):
         self.assertEqual({n for n in plugin if n.endswith("/SKILL.md")}, {prefix + "SKILL.md"})
         icon = plugin[".claude-plugin/icon.png"]
         self.assertEqual(icon[:8], b"\x89PNG\r\n\x1a\n")
-        self.assertEqual(struct.unpack(">II", icon[16:24]), (768, 768))
+        self.assertEqual(struct.unpack(">II", icon[16:24]), (256, 256))
+        self.assertLess(len(icon), 100 * 1024)
         for name, original in files.items():
             if name == "LICENSE":
                 continue
@@ -143,7 +145,9 @@ class Distribution(unittest.TestCase):
             self.assertTrue(0 < len(ui[label].strip()) <= 30)
         self.assertTrue(0 < len(ui["longDescription"].strip()) <= 4000)
         for field in ("composerIcon", "composerIconDark", "logo", "logoDark"):
-            self.assertEqual(draft[ui[field].removeprefix("./")], plugin[".claude-plugin/icon.png"])
+            icon = draft[ui[field].removeprefix("./")]
+            self.assertEqual(icon, skill.listing_asset("icon.png"))
+            self.assertEqual(struct.unpack(">II", icon[16:24]), (768, 768))
         prompts = ui["defaultPrompt"]
         self.assertEqual(len(prompts), len(set(prompts)))
         self.assertTrue(0 < len(prompts) <= 3)

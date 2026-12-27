@@ -1,0 +1,4 @@
+interface:
+  display_name: "Folkex Studio for Blender"
+  short_description: "Study Blender rigs, fur, physics, sets and shots"
+  default_prompt: "Use $folkex-blender-studio to review a Blender lesson and its exercise assets, separate observations from assumptions and flag missing dependencies."

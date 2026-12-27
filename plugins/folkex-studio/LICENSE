@@ -1,0 +1,46 @@
+Folkex Studio for Blender
+Copyright (c) 2026 Folkex
+
+Each file is offered under the applicable terms below. The two licenses
+apply to different components. Choose the terms for the file you use.
+
+In the repository, the skill folder is skills/folkex-blender-studio.
+In the single-skill ZIP, it is the folder containing SKILL.md.
+
+GNU General Public License, version 3 or any later version
+SPDX-License-Identifier: GPL-3.0-or-later
+
+  Within the skill folder
+    scripts/coat_test.py
+    scripts/meadow.py
+    scripts/scene.py
+    scripts/studio.py
+    scripts/studio_stage.py
+
+  In the repository only
+    tests/check_dependencies.py
+    tests/check_scene.py
+    tests/check_studio.py
+
+  These programs are provided without warranty. Their complete Python
+  source is included. See LICENSES/GPL-3.0-or-later.txt in the skill folder.
+
+MIT License
+SPDX-License-Identifier: MIT
+
+  The independently written guides, instructions, metadata, documentation,
+  scripts/catalog.py and scripts/sample.py in the skill, the installer,
+  standalone tests and original Folkex artwork are available under MIT,
+  subject to the exclusions below. Keep the copyright and permission notice.
+  See LICENSES/MIT.txt in the skill folder.
+
+Exclusions
+
+  The license texts retain their own terms. The seasonal image at
+  docs/preview/seasons.png is displayed separately from the open-source
+  materials. No license to reuse that image, any third-party asset,
+  third-party trademark or brand identity is granted here. The skill ZIP
+  contains no third-party plant libraries, scene files or add-ons.
+
+These terms apply to this revision and do not revoke permissions already
+granted for prior revisions.

@@ -12,6 +12,7 @@ The supplied Python scripts run on the machine or environment where you invoke t
 | Inspect a library | Selected folder, archive entries, media headers and project data | Reports with names, paths, checksums, dimensions and dependency details |
 | Sample a recording | Selected video and requested times | Still images or short audio excerpts that can include faces, voices and on-screen information |
 | Generate a study | Bundled code, chosen settings and output folder | Editable scenes, renders and any frames you request |
+| Make It Real | A selected still, clip, Blender file or Three.js scene | Local previews, a working copy, material names or shot statistics. Encoded videos can carry original audio. The Three.js module works in the host scene's memory. |
 
 The supplied archive and media scripts pass only the locale setting and, on Windows, the system directory to their reader subprocesses. The host process and other tools can have their own settings.
 

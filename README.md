@@ -3,14 +3,49 @@
 </p>
 
 <p align="center"><strong>A Blender skill for Claude and Codex</strong><br>
-Shape a character, give it a performance and build a world around it.</p>
+Bring a character to life. Give a product convincing materials. Match light across a moving shot.</p>
 
 <p align="center">
   <strong><a href="downloads/folkex-blender-studio.zip?raw=1">Download the skill ZIP</a></strong>
   &nbsp; · &nbsp; <a href="#install">Install</a>
   &nbsp; · &nbsp; <a href="#studio-gallery">Gallery</a>
-  &nbsp; · &nbsp; <a href="docs/workflows.md#choose-a-guide">17 field guides</a>
+  &nbsp; · &nbsp; <a href="#make-it-real">Make It Real</a>
+  &nbsp; · &nbsp; <a href="docs/workflows.md#choose-a-guide">18 field guides</a>
 </p>
+
+## Make It Real
+
+Tell the assistant what feels wrong. With Folkex Studio active, a request for realism starts a comparison on a copy. The source determines what can change. A scene gives access to lights and materials. A finished clip calls for a consistent grade. A new object in footage needs tracking and compositing.
+
+<p align="center"><strong>Original on the left &nbsp; · &nbsp; Make It Real on the right</strong></p>
+
+<a href="docs/preview/real-motion.gif"><img src="docs/preview/real-motion.gif" width="100%" alt="Two synchronized views of a rotating rangefinder. Broad reflections travel across the improved aluminum, lens and brass trim on the right."></a>
+
+**Product film · Blender** &nbsp; [Full-resolution still](docs/preview/real-product.png) · [Rebuild the camera](examples/make-it-real/README.md#product-film)
+
+> Make the dials look machined and the grip feel like leather. Preserve the lettering, camera and turntable animation.
+
+Both views use the same model and keyframes. Watch the strip of light cross the lens. The right-hand scene adds three area lights and adjusts eight materials. The loop shows 36 paired frames.
+
+<a href="docs/preview/real-lake.png"><img src="docs/preview/real-lake.png" width="100%" alt="The same lakeside cabin at the same angle. Pines gain branches and reflected windows break up across rippled water."></a>
+
+**Architecture · Three.js** &nbsp; [Run the interactive example](examples/make-it-real/README.md#lake-house)
+
+> Keep the cabin and viewpoint. Make the windows reflect in the lake and separate the distant ridges from the trees.
+
+High quality enables shadows, atmospheric depth and two authored layers for water and foliage. The same seed places all 550 trees. Switch back to the original to check the scene.
+
+<a href="docs/preview/real-video.png"><img src="docs/preview/real-video.png" width="100%" alt="The same first frame from a deliberately low-contrast test clip and its measured grade."></a>
+
+**Finished footage · FFmpeg** &nbsp; [Recreate the video test](examples/make-it-real/README.md#finished-clip)
+
+> Give this clip a little more contrast without changing the cut, framing or audio. Show a matched frame.
+
+Here the input is an encoded, deliberately flattened clip. One curve and detail setting hold across the entire shot. No 3D source is used in this step.
+
+[Choose a workflow for photos, illustration, film, VFX, animation and games](skills/folkex-blender-studio/references/make-it-real.md) · [Run the examples locally](examples/make-it-real/README.md)
+
+The skill uses the tools available in your host. Advanced reconstruction and tracked effects need suitable source files and an editor. All comparison scenes above are original Folkex work.
 
 ## Studio gallery
 
@@ -117,6 +152,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.1.2 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.2.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

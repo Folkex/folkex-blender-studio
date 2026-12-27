@@ -166,12 +166,15 @@ class Distribution(unittest.TestCase):
                          "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986")
         expected = {"scripts/coat_test.py", "scripts/meadow.py", "scripts/scene.py",
                     "scripts/studio.py", "scripts/studio_stage.py", "tests/check_dependencies.py",
-                    "tests/check_scene.py", "tests/check_studio.py"}
+                    "tests/check_scene.py", "tests/check_studio.py", "scripts/realize.py",
+                    "examples/make-it-real/camera.py", "examples/make-it-real/turntable.py"}
         listed = {line.strip() for line in files["LICENSE"].decode().splitlines()
                   if line.strip().endswith(".py")}
         self.assertEqual(listed, expected)
-        for path in sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "tools").glob("*.py")):
+        for path in (sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "tools").glob("*.py"))
+                     + sorted((ROOT / "examples").rglob("*.py"))):
             files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
+        self.assertIn(b"SPDX-License-Identifier: MIT", files["scripts/make-real.mjs"])
         for name, content in files.items():
             if not name.endswith(".py"):
                 continue
@@ -201,7 +204,7 @@ class Distribution(unittest.TestCase):
         self.assertTrue(links <= files.keys())
         self.assertEqual({k for k in links if k.startswith("references/")},
                          {k for k in files if k.startswith("references/")})
-        self.assertEqual({p.name for p in (skill.SKILL / "scripts").glob("*.py")},
+        self.assertEqual({p.name for p in (skill.SKILL / "scripts").iterdir() if p.suffix in {".py", ".mjs"}},
                          {Path(k).name for k in files if k.startswith("scripts/")})
         self.assertIn(f"${skill.NAME}", files["agents/openai.yaml"].decode())
 

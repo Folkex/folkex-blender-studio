@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 · Make It Real · 27 December 2026
+
+- Route realism requests by source, from illustrations, photos and film to editable scenes, architectural views and games. Keep critique and study workflows read-only.
+- Add a copy-based Cycles pass, local SDR shot finishing and a reversible Three.js module with four quality levels and frame interval reporting.
+- Publish original rangefinder, lake house and encoded video comparisons with reproducible examples, protected-input tests and refreshed personal and directory packages. Hosted validation and directory review remain separate.
+
 ## 0.1.2 · Public source preview · 27 December 2026
 
 - Opened the GitHub repository with publisher approval after checking its history and workflow logs. Verified public access to the personal installer. Directory publication remains pending.

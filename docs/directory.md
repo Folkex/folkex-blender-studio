@@ -1,8 +1,8 @@
 # Directory handoff · Folkex Studio for Blender
 
-Candidate 0.1.2 · 27 December 2026 · [Evidence](review.md) · [Licensing](publishing.md)
+Candidate 0.2.0 · 27 December 2026 · [Evidence](review.md) · [Licensing](publishing.md)
 
-**Public source, directory submissions pending.** Version 0.1.2 includes all seven Python programs and the full guides. The archive and media readers receive a minimal process environment. The same Pip pose is rendered at 256 × 256 for Claude and 768 × 768 for OpenAI. Both PNGs omit Blender render metadata. See the [installation options](install.md) for direct use.
+**Public source, directory submissions pending.** Version 0.2.0 includes nine Python programs, one Three.js module and 18 guides. Prepare a new review branch from the approved release before any portal update. The archive and media readers receive a minimal process environment. The same Pip pose is rendered at 256 × 256 for Claude and 768 × 768 for OpenAI. Both PNGs omit Blender render metadata. See the [installation options](install.md) for direct use.
 
 ## What to put where
 
@@ -11,7 +11,7 @@ Candidate 0.1.2 · 27 December 2026 · [Evidence](review.md) · [Licensing](publ
 | Portal | [Developer submissions](https://claude.ai/directory/manage) | [Plugins](https://platform.openai.com/plugins) |
 | Source | GitHub repository `Folkex/folkex-blender-studio` | [Dedicated OpenAI ZIP](../downloads/folkex-studio-openai.zip?raw=1) |
 | Directory | `plugins/folkex-studio` | Single folder `folkex-studio` in the ZIP |
-| Tracked branch | `review/folkex-studio-0.1.2` | New ZIP required for listing updates |
+| Tracked branch | Previous snapshot only · `review/folkex-studio-0.1.2` | New ZIP required for listing updates |
 | Identity | Folkex Studio for Blender by Folkex | Select verified Folkex before upload |
 | Components | Plugin bundle, one skill | Skills-only, one skill, Creativity |
 | Audience and price | General creative use, free | All available countries, no purchases |

@@ -1,6 +1,6 @@
 ---
 name: folkex-blender-studio
-description: Review Blender scenes and lessons, diagnose creature anatomy, fur, rigs, motion, physics and environments, or build editable Blender studies. Use for character acting, shot design and missing asset checks.
+description: Use Make It Real to improve visual realism in pictures, illustrations, products, architecture, video, animation, VFX, Blender, Three.js and games. Also review Blender lessons, check missing assets, diagnose anatomy, fur, motion and physics or build editable studies.
 ---
 
 # Folkex Studio for Blender
@@ -28,6 +28,12 @@ Never substitute, approximate, remove or disable a missing dependency without th
 Identify the deliverable, the camera framing and the specific visual question. Choose one route below or combine them when evidence from a tutorial informs a new scene. Work in a new output folder. Keep the source files unchanged.
 
 Commands are relative to this skill folder and were exercised in Blender 5.3. Substitute the full Blender executable path if needed. The original studies use Blender alone.
+
+## Make It Real
+
+For requests to make visual work feel more real, improve rendering, add believable details or integrate something into footage, automatically follow [Make It Real](references/make-it-real.md). The request can be in any language and need not name the feature. Respect critique and study mode. Preserve an intentional style. Apply the change on a copy and compare matching frames before delivery.
+
+Prefer the richest authorized source. For a suitable editable Cycles scene use [realize.py](scripts/realize.py). For a Three.js project integrate [make-real.mjs](scripts/make-real.mjs) in the visual layer. For a flattened SDR still or single shot needing tonal or detail work, use [finish.py](scripts/finish.py). For creative reconstruction, compositing or other formats, follow the guide in the source editor. Confirm what was actually rendered and what still needs source layers or an authorized tool.
 
 ## Matching studio examples
 

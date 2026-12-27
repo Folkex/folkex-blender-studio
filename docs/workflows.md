@@ -80,6 +80,7 @@ Read `review/audit/catalog.json` first. Resolve any archive differences or unrea
 
 | Guide | What you can verify |
 | --- | --- |
+| [Make It Real](../skills/folkex-blender-studio/references/make-it-real.md) | Matched comparisons for stills, footage, composites, editable 3D and interactive graphics |
 | [Reference analysis](../skills/folkex-blender-studio/references/reference-analysis.md) | View selection, endpoint uncertainty, facial planes and negative space |
 | [Limb blockout and symmetry](../skills/folkex-blender-studio/references/limb-blockout.md) | Stance, missing paws, mirror planes, transform checks and sculpt isolation after Join |
 | [Head blockout](../skills/folkex-blender-studio/references/head-blockout.md) | Ear spacing, muzzle proportions and jaw masks |

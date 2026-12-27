@@ -2,7 +2,7 @@
 
 [Gallery](../README.md) · [Download the skill ZIP](../downloads/folkex-blender-studio.zip?raw=1) · [Inspect the instructions](../skills/folkex-blender-studio/SKILL.md) · [Data handling](../PRIVACY.md)
 
-Choose one installation method per host. The [Agent Skills format](https://agentskills.io/specification) keeps one instruction file, 17 reference guides, seven Python files, Codex interface metadata, the license map and two license texts together. Use the 29-file archive containing one folder named `folkex-blender-studio`. The [directory review package](review.md) and the repository ZIP have different layouts.
+Choose one installation method per host. The [Agent Skills format](https://agentskills.io/specification) keeps one instruction file, 18 reference guides, nine Python files, one JavaScript module, Codex interface metadata, the license map and two license texts together. Use the 33-file archive containing one folder named `folkex-blender-studio`. The [directory review package](review.md) and the repository ZIP have different layouts.
 
 ## Claude Code and Codex on your computer
 

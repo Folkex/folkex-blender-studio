@@ -1,16 +1,26 @@
-# Folkex Studio · candidate 0.1.2
+# Folkex Studio · candidate 0.2.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Private testing completed for the workflows below.** Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.2.0 adds [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 29 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 34 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 34 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 33 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 38 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 38 |
+
+## Make It Real verification · 0.2.0
+
+On Windows, 27 Python tests and four Three.js tests passed. All three archives matched the manifest. Claude Code strict plugin validation passed locally with a suggestion to document marketplace installation once the marketplace exists. This release has no hosted validation claim.
+
+| Comparison | Observed | Limit |
+| --- | --- | --- |
+| Rangefinder in Blender 5.3 | The reopened scene matched the original at all 72 timeline positions for 323 non-light object transforms, 24 text objects, camera lens and output dimensions. The preview pairs 36 rendered frames. | The materials and lighting were selected for this original model. |
+| FFmpeg | The three-second test clip and export both contained 36 pictures at 12 fps. The silent AAC packet hashes matched. The test suite also covers 24000/1001 fps. | Review color management, cuts and synchronization on each source. |
+| Three.js r180 | Captured a baseline and four distinct levels. Restoring the baseline reproduced identical canvas pixels. Both the baseline and High completed a 20-second camera replay. | Local browser checks do not establish target device performance. |
 
 ## Acceptance results
 
@@ -60,7 +70,7 @@ The [OpenAI listing](../directory/openai.json) supplies three starters and five 
 
 ## Directory submissions
 
-- **Claude.** The [submission guide](https://claude.com/docs/plugins/submit) calls for a GitHub source. Use repository `Folkex/folkex-blender-studio`, branch `review/folkex-studio-0.1.2`, plugin path `plugins/folkex-studio`. Verify the snapshot against the approved ZIP before use. The plugin command is `/folkex-studio:folkex-blender-studio`. The personal install uses `/folkex-blender-studio`. Never submit the repository root as this plugin. Review the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy). The portal checks permissions, naming, policy and safety beyond the local validator.
+- **Claude.** The [submission guide](https://claude.com/docs/plugins/submit) calls for a GitHub source. Use repository `Folkex/folkex-blender-studio` with a matching release branch and plugin path `plugins/folkex-studio`. The recorded 0.1.2 branch is historical. Verify the snapshot against the approved ZIP before use. The plugin command is `/folkex-studio:folkex-blender-studio`. The personal install uses `/folkex-blender-studio`. Never submit the repository root as this plugin. Review the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy). The portal checks permissions, naming, policy and safety beyond the local validator.
 - **OpenAI.** Use the dedicated OpenAI draft above. The [upload reference](https://developers.openai.com/plugins/deploy/submission-errors) allows a skills-only ZIP without listing URLs. The [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines) still require a published privacy notice and monitored support. Confirm the verified Folkex identity and submission permissions in the [submission portal](https://developers.openai.com/plugins/deploy/submission). Verify the imported name, country coverage, commerce setting, icon, prompts and scan results before signing attestations.
 
 ### Remaining approvals

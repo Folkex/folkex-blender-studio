@@ -13,11 +13,14 @@ SPDX-License-Identifier: GPL-3.0-or-later
   Within the skill folder
     scripts/coat_test.py
     scripts/meadow.py
+    scripts/realize.py
     scripts/scene.py
     scripts/studio.py
     scripts/studio_stage.py
 
   In the repository only
+    examples/make-it-real/camera.py
+    examples/make-it-real/turntable.py
     tests/check_dependencies.py
     tests/check_scene.py
     tests/check_studio.py
@@ -29,7 +32,8 @@ MIT License
 SPDX-License-Identifier: MIT
 
   The independently written guides, instructions, metadata, documentation,
-  scripts/catalog.py and scripts/sample.py in the skill, the installer,
+  scripts/catalog.py, scripts/sample.py, scripts/finish.py, the installer,
+  scripts/make-real.mjs and the original JavaScript examples,
   standalone tests and original Folkex artwork are available under MIT,
   subject to the exclusions below. Keep the copyright and permission notice.
   See LICENSES/MIT.txt in the skill folder.

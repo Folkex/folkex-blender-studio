@@ -1,15 +1,15 @@
 {
   "interface": {
     "displayName": "Folkex Studio for Blender",
-    "shortDescription": "Direct and build 3D characters",
-    "longDescription": "Direct a shy greeting, compare fur under studio lighting or plan a path through a miniature garden. Folkex Studio for Blender helps artists and animators review a shot, break down a performance and identify missing scene dependencies.\n\nWork from a description or files you choose to share. With Blender and a writable folder, the included scripts build seven editable studies with matching previews. Archive checks use bsdtar and media sampling uses FFmpeg. Hosted chats can plan and critique even when those tools are unavailable.\n\nThe skill is free and requires no Folkex account. Third-party plant libraries and add-ons are separate.",
+    "shortDescription": "Make images, video and 3D real",
+    "longDescription": "Make It Real helps you refine lighting and materials in Cycles, finish an SDR still or single shot with FFmpeg, and compare reversible Three.js effects. Tracked composites require a suitable editor.\n\nDirect a shy greeting, compare fur under studio lighting or plan a path through a miniature garden. Folkex Studio for Blender helps artists and animators review a shot, break down a performance and identify missing scene dependencies.\n\nWork from a description or files you choose to share. With Blender and a writable folder, the included scripts build seven editable studies with matching previews. Archive checks use bsdtar and media sampling uses FFmpeg. Hosted chats can plan and critique even when those tools are unavailable.\n\nThe skill is free and requires no Folkex account. Third-party plant libraries and add-ons are separate.",
     "category": "Creativity",
     "logo": "./assets/pip.png",
     "composerIcon": "./assets/pip.png",
     "defaultPrompt": [
       "Plan a shy creature greeting a familiar voice in 24 frames. Give me a silent phone test.",
       "A linked fur library is missing. What can I safely review without changing the original?",
-      "Walk me through the three expression poses and describe how to check them in Blender."
+      "Make this shot more believable. Preserve the original and compare the same view before and after."
     ],
     "developerName": "Folkex",
     "supportURL": "https://folkex.com/contact",
@@ -20,7 +20,7 @@
     "prompts": [
       "Plan a shy creature greeting a familiar voice in 24 frames. Give me a silent phone test.",
       "A linked fur library is missing. What can I safely review without changing the original?",
-      "Walk me through the three expression poses and describe how to check them in Blender.",
+      "Make this shot more believable. Preserve the original and compare the same view before and after.",
       "Which local files does the skill need to check an archive against loose project files?",
       "Without creating files, explain how to inspect the edit frame and playback range in the hop study."
     ],
@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Initial release with character acting, fur and environment guides, local dependency checks and seven editable Blender studies.",
+    "release_notes": "Make It Real adds source-aware workflows for stills, video, 3D and interactive scenes with matched comparisons.",
     "countries": []
   }
 }

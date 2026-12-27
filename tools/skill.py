@@ -24,12 +24,12 @@ BREAKS = {"procedural-sets": "Test a moving cloud shadow on the ground",
 HOSTS = {"claude": ".claude", "codex": ".agents"}
 GUIDES = """anatomy character coat-diagnosis edge-flow environment eyes head-blockout
 limb-blockout movement physics procedural-sets reference-analysis rigging sculpting
-shot-planning study surface""".split()
-SCRIPTS = "catalog coat_test meadow sample scene studio studio_stage".split()
+shot-planning study surface make-it-real""".split()
+SCRIPTS = "catalog coat_test finish meadow realize sample scene studio studio_stage".split()
 FILES = ("SKILL.md", "agents/openai.yaml",
          "LICENSES/MIT.txt", "LICENSES/GPL-3.0-or-later.txt",
          *(f"references/{name}.md" for name in GUIDES),
-         *(f"scripts/{name}.py" for name in SCRIPTS))
+         "scripts/make-real.mjs", *(f"scripts/{name}.py" for name in SCRIPTS))
 
 
 def check_entry(path):

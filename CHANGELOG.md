@@ -2,6 +2,8 @@
 
 ## Unreleased · Private preview
 
+- Test the three package layouts, installation, media, generated ZIP and 7z fixtures, and a 148-byte synthetic RAR fixture on a private Linux runner. Exercise Blender 5.3.0 builds and offline reopens. Limit this isolated QA branch to a single read-only job.
+
 - Applied GPL-3.0-or-later to five Blender programs and three Blender tests. Retained MIT for guides and independent tools. Added both license texts to the skill and documented rights for the seasonal artwork.
 - Verified three local Claude Code requests including a render and independent Blender reopen. Added a separately validated directory candidate, an original Pip icon and tests for licensing, guide integrity and package contents.
 

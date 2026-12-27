@@ -18,6 +18,7 @@ SKILL = ROOT / "skills" / NAME
 PACKAGE = ROOT / "downloads" / (NAME + ".zip")
 PLUGIN = "folkex-studio"
 PLUGIN_ZIP = ROOT / "downloads" / (PLUGIN + "-plugin.zip")
+OPENAI_ZIP = ROOT / "downloads" / (PLUGIN + "-openai.zip")
 BREAKS = {"procedural-sets": "Test a moving cloud shadow on the ground",
           "shot-planning": "A moving shadow can lead into a focus pull"}
 HOSTS = {"claude": ".claude", "codex": ".agents"}
@@ -83,6 +84,29 @@ def plugin_files(files):
     return result
 
 
+def openai_files(plugin):
+    """Build a skills-only submission draft from reviewed sources, never account metadata."""
+    path = ROOT / "directory" / "openai.json"
+    check_entry(path)
+    if path.resolve() != path or not path.is_file():
+        raise ValueError("Unexpected OpenAI listing source")
+    listing = json.loads(path.read_text(encoding="utf-8"))
+    result = plugin.copy()
+    meta = json.loads(result.pop(".claude-plugin/plugin.json"))
+    result["assets/pip.png"] = result.pop(".claude-plugin/icon.png")
+    # The Claude source URL is private. Add verified public links to the listing separately.
+    meta.pop("homepage", None)
+    if (set(meta) != {"name", "version", "author", "description", "keywords", "license"}
+            or meta["author"] != {"name": "Folkex"}
+            or set(listing) != {"interface", "review", "publication"}
+            or listing["interface"]["developerName"] != "Folkex"):
+        raise ValueError("Review publisher and skills-only metadata before packaging")
+    spec = {"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+            **meta, "extensions": {"com.openai": listing}}
+    result["plugin.json"] = (json.dumps(spec, indent=2) + "\n").encode()
+    return result
+
+
 def build(files, folder=NAME):
     data = BytesIO()
     with ZipFile(data, "w") as z:
@@ -145,8 +169,8 @@ def install(home, hosts, files):
 def main():
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("pack", help="Build the skill and directory ZIPs in downloads/")
-    commands.add_parser("check", help="Compare both ZIPs with their source files")
+    commands.add_parser("pack", help="Build personal, Claude and OpenAI ZIPs in downloads/")
+    commands.add_parser("check", help="Compare all three ZIPs with their source files")
     add = commands.add_parser("install", help="Install from source for the current user")
     add.add_argument("host", choices=(*HOSTS, "both"))
     args = parser.parse_args()
@@ -154,7 +178,9 @@ def main():
     if args.command == "install":
         install(Path.home(), list(HOSTS) if args.host == "both" else [args.host], files)
         return
-    packages = [(PACKAGE, files, NAME), (PLUGIN_ZIP, plugin_files(files), PLUGIN)]
+    plugin = plugin_files(files)
+    packages = [(PACKAGE, files, NAME), (PLUGIN_ZIP, plugin, PLUGIN),
+                (OPENAI_ZIP, openai_files(plugin), PLUGIN)]
     for path, source, folder in packages:
         if args.command == "check":
             verify(path.read_bytes(), source, folder)

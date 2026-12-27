@@ -3,12 +3,14 @@
 
 """Offline tests. All fixtures are synthetic and confined to temporary directories."""
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +66,59 @@ class StudyTests(unittest.TestCase):
                          ["identical", "different", "archive only", "archive only"])
         self.assertFalse((self.library / "subdir").exists())
         self.assertEqual((self.library / "b.txt").read_bytes(), b"ab")
+
+    def test_missing_archive_reader(self):
+        nested = self.library / "nested folder" / "inner"
+        nested.mkdir(parents=True)
+        (nested / "dummy.blend").write_bytes(b"test")
+        (nested / "ignore.txt").write_bytes(b"ignore")
+        with zipfile.ZipFile(nested / "test.zip", "w") as z:
+            z.writestr("notes.txt", b"test")
+        with patch.dict(os.environ, {"PATH": ""}):
+            self.scan(1)
+        data = json.loads((self.dest / "catalog.json").read_text(encoding="utf8"))
+        self.assertEqual(data["projects"], ["nested folder/inner/dummy.blend"])
+        self.assertEqual(len(data["archives"]), 1)
+        self.assertIn("bsdtar", data["archives"][0]["error"])
+        self.assertFalse(data["archives"][0].get("entries"))
+        self.assertFalse((nested / "notes.txt").exists())
+
+    def check_format(self, writer, filename):
+        names = ["source file.blend", "notes.txt", "empty.txt"]
+        for name, blob in zip(names, [b"proxy geometry", b"guide", b""]):
+            (self.library / name).write_bytes(blob)
+        if writer is None:
+            shutil.copyfile(ROOT / "tests" / "synthetic.rar", self.library / filename)
+        else:
+            subprocess.run([*writer, filename, *names], cwd=self.library, check=True, timeout=30)
+        for code in (0, 1):
+            if code:
+                (self.library / names[0]).write_bytes(b"proxy material")
+                (self.library / names[1]).unlink()
+            dest = self.root / f"result{code}"
+            self.scan(code, dest)
+            data = json.loads((dest / "catalog.json").read_text(encoding="utf8"))
+            self.assertEqual(len(data["archives"]), 1)
+            entries = data["archives"][0]["entries"]
+            self.assertEqual({e["name"]: e["comparison"] for e in entries},
+                             {names[0]: "different" if code else "identical",
+                              names[1]: "archive only" if code else "identical",
+                              names[2]: "identical"})
+            self.assertEqual((self.library / names[1]).exists(), not code)
+
+    @unittest.skipUnless(tar_supported(), "Requires bsdtar")
+    def test_7z_comparison(self):
+        tar = shutil.which("bsdtar") or shutil.which("tar")
+        self.check_format([tar, "--format", "7zip", "-cf"], "test.7z")
+
+    @unittest.skipUnless(tar_supported(), "Requires bsdtar")
+    def test_rar_comparison(self):
+        rar = shutil.which("rar")
+        if not rar and os.name == "nt" and "ProgramFiles" in os.environ:
+            candidate = Path(os.environ["ProgramFiles"]) / "WinRAR" / "Rar.exe"
+            if candidate.is_file():
+                rar = str(candidate)
+        self.check_format([rar, "a", "-idq", "-cfg-", "-ep"] if rar else None, "test.rar")
 
     @unittest.skipUnless(tar_supported(), "Requires bsdtar")
     def test_reject_parent_reference(self):

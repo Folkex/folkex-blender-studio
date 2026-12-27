@@ -1,0 +1,70 @@
+name: Private Linux acceptance
+on:
+  push:
+    branches: [qa/linux-0.1.0]
+    paths: [".github/workflows/linux-acceptance.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private && github.event.created && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify the official Linux build
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 2 --max-time 100 https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz -o blender.tar.xz
+          echo 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05  blender.tar.xz' | sha256sum -c -
+          mkdir blender
+          tar -xJf blender.tar.xz --strip-components=1 -C blender
+      - name: Install archive and media readers
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq --no-install-recommends libarchive-tools ffmpeg libxkbcommon-x11-0 libsm6 libxxf86vm1 libxfixes3 libxi6 libxrender1 libgl1 libegl1 libwayland-client0
+          bsdtar --version
+          ffmpeg -version | head -n 1
+          python3 --version
+          "$RUNNER_TEMP/blender/blender" --version
+      - name: Inspect packages and install into a clean profile
+        run: |
+          echo '793a169f9d397fa82557aa0885aa6fd6c8e9adac3a5f8b2cb52bf9dfa7ea62ff  tests/synthetic.rar' | sha256sum -c -
+          export HOME="$RUNNER_TEMP/fresh profile"
+          mkdir "$HOME"
+          python3 tools/skill.py check
+          python3 tools/skill.py install both
+          python3 tools/skill.py install both
+          python3 -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/unit.log"
+          grep -Fx 'OK' "$RUNNER_TEMP/unit.log"
+          python3 -m zipfile -e downloads/folkex-studio-openai.zip "$RUNNER_TEMP/plugin"
+      - name: Build seven studies and verify reopens offline
+        run: |
+          export HOME="$RUNNER_TEMP/fresh profile"
+          out="$RUNNER_TEMP/studies"
+          codex="$HOME/.agents/skills/folkex-blender-studio/scripts"
+          claude="$HOME/.claude/skills/folkex-blender-studio/scripts"
+          plugin="$RUNNER_TEMP/plugin/folkex-studio/skills/folkex-blender-studio/scripts"
+          blender=("$RUNNER_TEMP/blender/blender" --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1)
+          "${blender[@]}" --python tests/check_dependencies.py
+          for study in expression motion form material environment
+          do
+            src="$codex"
+            if [[ $study == form ]]; then src="$claude"; fi
+            if [[ $study == material || $study == environment ]]; then src="$plugin"; fi
+            "${blender[@]}" --python "$src/studio.py" -- "$study" "$out" --width 360 --samples 2 | tail -n 6
+          done
+          "${blender[@]}" --python tests/check_studio.py -- "$out"
+          "${blender[@]}" --python "$plugin/meadow.py" -- "$out" --width 270 --samples 2 | tail -n 6
+          "${blender[@]}" "$out/Meadow.blend" --python tests/check_scene.py
+          "${blender[@]}" --python "$claude/coat_test.py" -- "$out" | tail -n 6
+          "${blender[@]}" "$out/Coat-Study.blend" --python tests/check_scene.py
+          test "$(find "$out" -name '*.blend' -size +0c | wc -l)" -eq 7
+          test "$(find "$out" -name '*.png' -size +0c | wc -l)" -eq 7
+          echo 'Three packages, two installs, 15 tests and seven Blender 5.3.0 studies passed on Ubuntu 24.04.' >> "$GITHUB_STEP_SUMMARY"

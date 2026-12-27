@@ -1,0 +1,34 @@
+{
+  "interface": {
+    "displayName": "Folkex Studio for Blender",
+    "shortDescription": "Direct and build 3D characters",
+    "longDescription": "Plan expressive creature performances, review fur and movement, and design miniature environments in Blender. Check missing scene dependencies against supplied evidence. With a compatible local Blender installation and a writable folder, generate original editable studies and matching previews. Hosted sessions can work from descriptions or provided files. Desktop rendering depends on the tools available to the host.",
+    "category": "Creativity",
+    "logo": "./assets/pip.png",
+    "composerIcon": "./assets/pip.png",
+    "defaultPrompt": [
+      "Plan a shy creature greeting a familiar voice in 24 frames. Give me a silent phone test.",
+      "A linked fur library is missing. What can I safely review without changing the original?",
+      "Walk me through the three expression poses and describe how to check them in Blender."
+    ],
+    "developerName": "Folkex",
+    "supportURL": "https://folkex.com/contact",
+    "logoDark": "./assets/pip.png",
+    "composerIconDark": "./assets/pip.png"
+  },
+  "review": {
+    "prompts": [
+      "Plan a shy creature greeting a familiar voice in 24 frames. Give me a silent phone test.",
+      "A linked fur library is missing. What can I safely review without changing the original?",
+      "Walk me through the three expression poses and describe how to check them in Blender.",
+      "Which local files does the skill need to check an archive against loose project files?",
+      "Without creating files, explain how to inspect the edit frame and playback range in the hop study."
+    ],
+    "commerce": false,
+    "commerce_description": "The skill is free. It offers no purchases and processes no payments."
+  },
+  "publication": {
+    "release_notes": "Initial release with character acting, fur and environment guides, local dependency checks and seven editable Blender studies.",
+    "countries": []
+  }
+}

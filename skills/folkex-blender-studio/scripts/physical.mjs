@@ -240,7 +240,7 @@ void main(){
 export const oceanFragment=waves+`
 varying vec4 projected;
 varying vec3 vWorld;
-uniform vec3 uSun,color;
+uniform vec3 uSun,color,uBreeze;
 uniform sampler2D tDiffuse,uField;
 #ifdef FOLKEX_BED
   uniform sampler2D uBed;
@@ -268,6 +268,19 @@ void main(){
   vec2 a=texture2D(uField,(p*.56+wind)/256.).gb-.5;
   vec2 b=texture2D(uField,(p*1.84-wind*1.7)/256.).gb-.5;
   vec2 ripples=a+1.06*b+.52*(texture2D(uField,(p*4.63+wind*2.36)/256.).gb-.5);
+  // Only the local capillary ripples respond to this optional surface breeze.
+  float breeze=length(uBreeze.xy);
+  if(breeze>.01||uBreeze.z>0.){
+    vec2 air=uBreeze.xy;
+    vec2 adv=p-air*uTime;
+    air+=uBreeze.z*vec2(3.2*sin(.048*adv.y+.74*uTime)+1.28*cos(.51*adv.y-2.85*uTime)+
+      .58*sin(.89*adv.x+3.7*uTime),1.45*cos(.08*adv.x+1.57*uTime)-.68*cos(2.25*uTime));
+    float speed=length(air);
+    vec2 dir=air/max(speed,.01);
+    float gust=smoothstep(3.,16.,speed)*(1.-smoothstep(450.,1700.,dist));
+    float ripple=texture2D(uField,adv*.0027).b-.5;
+    ripples+=gust*(dir*dot(ripples,dir)*.91+dir*ripple*.44);
+  }
   slope+=.067*flow2+.037*flow;
   float fade=1.-smoothstep(290.,2400.,dist);
   vec3 n=normalize(vec3(-slope.x,1.,-slope.y)+uChop*vec3(.092*ripples.x,0.,.134*ripples.y));

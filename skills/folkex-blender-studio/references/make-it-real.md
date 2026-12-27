@@ -257,6 +257,27 @@ The caller implements `aircraftWorldMatrixAt` and `placeSceneAt` from the same p
 
 The three strength parameters accept 0 to 2. Compare against a clean frame at the same time. Re-estimate depth for finished footage and hold earlier finishing settings constant. A plate-only project requires separate tracking and masks for the moving sources.
 
+### Airflow and condensation
+
+When the shot calls for a weather-dependent near wake, use the anchors and absolute timeline above. Save the original take. Add the optional `airflow` object to the render settings. Omitting it preserves the earlier Flight pass. The following numbers are illustrative scene inputs. Ask for recorded weather and aircraft parameters if a specific event must be reproduced.
+
+```js
+const airflow = {
+  temperature: 4, humidity: .964, pressure: 100000,
+  crosswind: 9, headwind: 1.4, turbulence: 1,
+  exhaust: 780, exitSpeed: 315, mass: 8700, core: .192
+};
+flight.render(seconds, placeSceneAt, {
+  fps: 24, angle: 195, samples: 5, shake: 1, heat: 1.45, vapor: 1, airflow
+});
+```
+
+- **Coordinates and units.** Use metres and seconds. The example flies mainly toward −Z with Y up. Wind components point along world +X and +Z in m/s. Turbulence is a dimensionless gust multiplier from 0 to 2. Temperatures use °C, pressure Pa, relative humidity a fraction, mass kg and initial core radius m. Verify the frame and scale before adapting the example. The pose callback needs at least 0.225 s of prior motion plus half a shutter interval.
+- **Liquid wake.** The [airflow module](../scripts/airflow.mjs) samples 65 recent poses and estimates relative speed, lift, circulation and the pressure deficit of a widening vortex. The dry expansion step estimates cooling. A [liquid saturation fit](https://preview.weather.gov/media/epz/wxcalc/rhTdFromWetBulb.pdf) controls droplet onset. Five relaxation steps approximate condensation and evaporation. Three strips per tip follow rotating filaments and midpoint wind advection. This treatment targets [short liquid trails over the wings](https://prod.satcorps.smce.nasa.gov/site/doc-library/208-Minnis.CONTRAILS.Ed2.pdf#page=3). It does not model persistent high-altitude ice contrails.
+- **Heat.** Each nozzle contributes 18 widening, cooling slices. The view accumulates projected gradients of a density-dependent refractive index, motivated by [density-gradient imaging](https://ntrs.nasa.gov/citations/20190000775). A display gain and procedural small eddies keep the effect legible. This is a reduced optical model for an unobstructed rear view. Check the rims and foreground crossings.
+- **Wind.** Gusts vary with position and time. The same field at water level can modulate the detail grid's small ripples. Update `weather.lake.material.uniforms.uBreeze.value.set(airflow.crosswind, airflow.headwind, airflow.turbulence)` when using that grid. Reset to zero on bypass. The model leaves the flight trajectory untouched.
+- **Checks.** Seek to a banked frame. Compare dry and moist air, opposite crosswinds, calm and turbulent flow, and exhaust at ambient temperature. Confirm that only the intended local effects disappear. Keep any estimated video depth and final grading downstream of the 3D pass. Avoid claiming measured temperatures, aerodynamic accuracy or full computational fluid dynamics.
+
 ### Examples of selecting a treatment
 
 | Shot | First intervention | Add only if the shot supports it | Failure to check |

@@ -1,16 +1,20 @@
-# Folkex Studio · candidate 0.9.0
+# Folkex Studio · candidate 0.10.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.9.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.10.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 39 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 44 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 44 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 40 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 45 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 45 |
+
+## Airflow verification · 0.10.0
+
+The 480 five-sample frames used the previous Flight take as the reference. Both camera and aircraft world matrices matched at every frame centre, including vibration. The air, terrain and clock were deterministic inputs. In a banked view, reversing the crosswind displaced the trails and dry air suppressed condensation. Separate checks compared ambient-temperature exhaust with heat disabled. The unit suite covers saturation, plume cooling, invalid input rejection, delayed transport, opposite vortex rotation and repeatability after seeking. The controls describe fictional conditions for this shot.
 
 ## Flight motion verification · 0.9.0
 

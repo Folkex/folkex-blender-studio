@@ -19,7 +19,7 @@ fs.writeFileSync(html,`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Folkex · North Passage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;color:#edf4fe;background:#070f1c}
-main{max-width:min(1320px,calc((100svh - 205px)*16/9 + 40px));min-width:min(720px,100%);margin:auto;padding:0 20px}
+main{max-width:min(1320px,calc((100svh - 282px)*16/9 + 40px));min-width:min(720px,100%);margin:auto;padding:0 20px}
 header,footer,section,fieldset{display:flex;align-items:center;flex-wrap:wrap;gap:14px}header,footer{padding:15px 0}
 b{color:#accef6;letter-spacing:.17em;font-size:12px}h1{font-size:21px;font-weight:520;margin:0 auto 0 0}
 select,button{font:inherit;padding:8px 14px;border:1px solid #344764;background:#122338;color:inherit;border-radius:7px;cursor:pointer}
@@ -28,13 +28,15 @@ canvas{width:100%!important;height:auto!important;display:block;border-radius:9p
 input{accent-color:#fec083;vertical-align:middle;cursor:pointer}
 input[type=range]{flex:1;min-width:95px}output{font-variant-numeric:tabular-nums}
 fieldset{border:none;padding:0;margin:0 0 0 auto}fieldset:disabled{opacity:.5}label{cursor:pointer;white-space:nowrap}
-small{color:#91a5c2}#motion{margin:0 0 14px;justify-content:center;gap:12px 24px}section{padding-top:12px;border-top:1px solid #203049}
+small{color:#91a5c2}#motion{margin:0 0 14px;justify-content:center;gap:12px 24px}#windPanel{padding:12px 14px;background:#101f32;border:1px solid #21364d;border-radius:9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:12px}
+#windPanel label{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:13px;gap:4px}
+#windPanel output{color:#ffcb8d}#windPanel input{width:100%;grid-column:1/-1;margin:2px 0}section{padding-top:12px;border-top:1px solid #203049}
 @media(max-width:780px){main{padding:0 12px}header,footer,section,fieldset{gap:9px}fieldset{margin:auto}select{font-size:14px}h1{font-size:17px}}
 </style>
 <body><main><header><b>FOLKEX</b><h1>North Passage</h1>
 <select aria-label="Version"><option value="before">Original</option><option value="low">Low</option>
 <option value="medium">Medium</option><option value="high">High · daylight</option>
-<option value="ultra">Ultra</option><option value="studio">Studio · previous</option><option value="flight" selected>Flight · motion</option></select></header>
+<option value="ultra">Ultra</option><option value="studio">Studio · materials</option><option value="flight">Flight · previous</option><option value="airflow" selected>Airflow · weather</option></select></header>
 <div id="view"></div><footer>
 <button>Play</button><input id="clock" aria-label="Flight time" type="range" min="0" max="20" step=".01" value="2.8">
 <output for="clock">2.80 s</output>
@@ -46,11 +48,18 @@ small{color:#91a5c2}#motion{margin:0 0 14px;justify-content:center;gap:12px 24px
 <label><input id="shake" type="checkbox" checked> Camera shake</label>
 <label><input id="heat" type="checkbox" checked> Heat shimmer</label>
 <label><input id="vapor" type="checkbox" checked> Condensation</label></fieldset>
-<section><small>Live 3D · 20 s flight · Switch between Studio and Flight at any time. Camera finishing is in the separate film.</small></section></main>
+<fieldset id="windPanel" aria-label="Airflow">
+<label>Crosswind <output for="wind">+9 m/s</output><input type="range" id="wind" min="-18" max="18" value="9"></label>
+<label>Turbulence <output for="turbulence">100%</output><input type="range" id="turbulence" min="0" max="180" step="5" value="100"></label>
+<label>Relative humidity <output for="humidity">96.4%</output><input type="range" id="humidity" min="55" max="100" step=".1" value="96.4"></label>
+<label>Exhaust <output for="exhaust">780 °C</output><input type="range" id="exhaust" min="4" max="1200" value="780"></label>
+</fieldset>
+<section><small>Live 3D · Air at 4 °C · Compare Flight and Airflow at the same time. Try dry air, then reverse the wind. Camera finishing is in the separate film.</small></section></main>
 <script>`+bundle.replace(/<\/script/gi,"<\\/script")+ `</script>
 <script>
 const q=document.querySelector("select"),play=document.querySelector("button"),s=document.querySelector("#clock"),
   o=document.querySelector("output"),layers=document.querySelector("fieldset"),motion=document.querySelector("#motion");
+const panel=document.querySelector("#windPanel"),values=Array.from(panel.querySelectorAll("input"));
 let start=null,request=0,time=2.8;
 function show(t){time=t;s.value=t;o.textContent=t.toFixed(2)+" s";window.draw(t)}
 function frame(now){if(start==null)return;show((Math.max(0,now-start)/1000)%20);request=requestAnimationFrame(frame)}
@@ -59,13 +68,22 @@ play.onclick=()=>{
   else{start=performance.now()-time*1000;play.textContent="Pause";request=requestAnimationFrame(frame)}
 };
 q.onchange=layers.onchange=motion.onchange=()=>{
-  motion.disabled=q.value!=="flight";
+  panel.disabled=q.value!=="airflow";
+  motion.disabled=panel.disabled&&q.value!=="flight";
   layers.disabled=motion.disabled&&q.value!=="studio";
   const inputs=[...layers.elements,...motion.elements];
   const options=Object.fromEntries(inputs.map(e=>[e.id,e.checked]));
+  for(const e of values)options[e.id]=Number(e.value);
+  options.humidity/=100;
+  options.turbulence/=100;
   options.samples=3;
   window.shot(q.value,time,options);
   if(start!=null)start=performance.now()-time*1000;
+};
+panel.oninput=e=>{
+  const f=e.target,v=+f.value;
+  f.previousElementSibling.textContent=f.id==="wind"?(v>0?"+":"")+v+" m/s":f.id==="exhaust"?v+" °C":v+"%";
+  window.weather({wind:+values[0].value,turbulence:+values[1].value/100,humidity:+values[2].value/100,exhaust:+values[3].value},time);
 };
 s.oninput=()=>{if(start!=null)start=performance.now()-s.value*1000;show(+s.value)};
 </script></html>`);
@@ -89,7 +107,7 @@ async function capture(){
       const url=await page.evaluate(()=>{window.distancePlate(); return document.querySelector("canvas").toDataURL();});
       return Buffer.from(url.split(",")[1],"base64");
     }
-    const flight=process.argv.includes("--flight"),studio=flight||process.argv.includes("--studio");
+    const airflow=process.argv.includes("--airflow"),flight=airflow||process.argv.includes("--flight"),studio=flight||process.argv.includes("--studio");
     const first=await snap("before",2.8);
     fs.writeFileSync(path.join(out,"depth.png"),await depthPlate());
     fs.writeFileSync(path.join(out,"before.png"),first);
@@ -97,11 +115,12 @@ async function capture(){
       fs.writeFileSync(path.join(out,"high"+t+".png"),await snap("high",t));
       if(studio) fs.writeFileSync(path.join(out,"studio"+t+".png"),await snap("studio",t));
       if(flight) fs.writeFileSync(path.join(out,"flight"+t+".png"),await snap("flight",t));
+      if(airflow) fs.writeFileSync(path.join(out,"airflow"+t+".png"),await snap("airflow",t));
     }
     assert.ok(first.equals(await snap("before",2.8)),"Restoration changed the original frame");
     if(process.argv.includes("--movie")){
       const tour=process.argv.includes("--tour");
-      const views=flight?["flight"]:studio?["studio"]:tour?["high"]:["before","high"];
+      const views=airflow?["airflow"]:flight?["flight"]:studio?["studio"]:tour?["high"]:["before","high"];
       for(const q of views) for(let i=0;i<(tour?480:96);i++){
         const data=await snap(i===0?q:null,(tour?0:1)+i/24);
         const suffix="-"+String(i).padStart(3,"0")+".png";

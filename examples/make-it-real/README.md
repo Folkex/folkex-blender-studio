@@ -20,13 +20,43 @@ The left image is the baseline in every pair. Every frame here comes from origin
 
 The aircraft, ridges, camera path and flight speed are the same on both sides. The right view uses the packaged daylight and reflection layers, plus example-specific terrain shading, instanced vegetation, an environment probe and engine glow. The procedural example needs no paid assets. It illustrates a working real-time treatment. It does not simulate atmospheric physics or estimate depth from an arbitrary recording.
 
-Use Node.js 22 and the dependencies listed under [Lake house](#lake-house). The local page opens in Flight at 2.8 seconds. Switch between Original, High, Studio and Flight, drag the time slider and play the same 20-second route. The helper checks daylight direction, water parameters and the required Reflector.
+Use Node.js 22 and the dependencies listed under [Lake house](#lake-house). The local page opens in Airflow at 2.8 seconds. Switch between Original, High, Studio, Flight and Airflow, drag the time slider and play the same 20-second route. The helper checks daylight direction, water parameters and the required Reflector.
 
 ```sh
 node examples/make-it-real/flight.cjs build/flight
 ```
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
+
+### Airflow, condensation and exhaust
+
+![The previous chase film at left and the same instant with wind, wingtip vortices and exhaust refraction at right](../../docs/preview/flight-airflow.png)
+
+> Use the previous 20-second take. Keep the exact camera vibration and aircraft motion. Show me where moisture forms at the wing tips, then reverse the wind.
+
+Pause at 2.80 seconds. Switch between **Flight** and **Airflow**. Flight reproduces the previous wake. Airflow carries condensed water away from each wing tip and refracts the water and terrain behind the hot nozzles. Watch the turn again near 14 seconds. Surface ripples respond to the gust field. The camera path, aircraft animation, clouds and longer waves stay on the original clock.
+
+![A matched crop of the wing tip at 2.80 seconds in dry air, in moist air and with a reversed crosswind](../../docs/preview/flight-wind.png)
+
+The crops above use the same camera. The first two change humidity alone. The last two change the wind direction at fixed humidity.
+
+| Try this control | What to look for |
+| --- | --- |
+| Crosswind from +9 to −9 m/s | The older part of each trail drifts across the inlet. Each tip stays attached to the aircraft. |
+| Relative humidity from 96.4% to 55% | Short liquid trails dissipate in the dry example. Heat shimmer remains. |
+| Exhaust from 780 °C down to the ambient 4 °C | The local heat distortion vanishes. The previous glowing nozzle material stays visible. |
+| Turbulence down to 0% | The gusts subside. Mean flow and the two rotating cores remain. |
+
+These are chosen demonstration conditions for a fictional inlet. See [airflow inputs, assumptions and limits](../../skills/folkex-blender-studio/references/make-it-real.md#airflow-and-condensation). The interactive preview uses three shutter samples and the exported film uses five.
+
+```sh
+node examples/make-it-real/flight.cjs build/previous-flight --capture --movie --tour --flight
+node examples/make-it-real/flight.cjs build/airflow --capture --movie --tour --airflow
+ffmpeg -n -framerate 24 -i build/previous-flight/flight-%03d.png -frames:v 480 -c:v libx264 -crf 13 -pix_fmt yuv420p -movflags +faststart build/previous-flight.mp4
+ffmpeg -n -framerate 24 -i build/airflow/airflow-%03d.png -frames:v 480 -c:v libx264 -crf 13 -pix_fmt yuv420p -movflags +faststart build/airflow.mp4
+```
+
+Use fresh folders. Follow the [finishing recipe](#physical-materials-clouds-and-water) for each film with its own depth estimate and the same camera treatment.
 
 ### Motion and wake
 

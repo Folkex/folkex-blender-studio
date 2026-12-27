@@ -4,7 +4,7 @@ Direct the moment a creature recognizes its caretaker. Test whether the ears, ey
 
 ## Try these requests
 
-- Show how the jet banks with and without shutter blur, camera vibration, exhaust heat and condensation. Keep the clouds, route and waves the same.
+- Keep the same flight path and turn the crosswind around. Show me when the wingtip trails disappear in dry air and how heat changes the reflections behind the engines.
 - Make this product shot feel more real. Preserve the label and camera. Compare the same frame before and after.
 - Plan one second of a shy creature hearing a familiar voice. Give me a silent playback test.
 - A linked fur library is missing. In study mode, explain what I can still verify and where the missing file would change the image.

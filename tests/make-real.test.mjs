@@ -7,6 +7,7 @@ import {Reflector} from "three/addons/objects/Reflector.js";
 import {outdoorLayers,noiseField} from "../skills/folkex-blender-studio/scripts/outdoor.mjs";
 import {surfacePass,cloudField} from "../skills/folkex-blender-studio/scripts/physical.mjs";
 import {flightEffects,shutterTimes,cameraRipple} from "../skills/folkex-blender-studio/scripts/flight-effects.mjs";
+import {airSettings,saturation,plumeState,vortexState,windAt,traceWake} from "../skills/folkex-blender-studio/scripts/airflow.mjs";
 import {makeReal, frameStats} from "../skills/folkex-blender-studio/scripts/make-real.mjs";
 
 function fixture() {
@@ -227,4 +228,46 @@ test("flight effects sample earlier world poses, release resources and allow cle
   flight.dispose();flight.dispose();
   assert.equal(scene.children.length,0);
   assert.throws(()=>flight.render(1,place));
+});
+
+test("weather units, saturation and thermal mixing remain bounded",()=>{
+  assert.ok(Math.abs(saturation(0)-611.2)<1e-8);
+  for(const options of [{humidity:96},{crosswind:NaN},{exhaust:3},{core:0},{turbulence:-1},{humidityPct:93}])
+    assert.throws(()=>airSettings(options));
+  const a=airSettings(),near=plumeState(a,.1),far=plumeState(a,10);
+  assert.ok(near.temperature>far.temperature&&far.temperature>a.kelvin);
+  assert.ok(near.contrast>far.contrast&&far.contrast>0);
+  assert.ok(near.density<far.density&&far.density<a.density);
+  assert.ok(near.radius<far.radius&&near.age<far.age);
+  assert.ok(Math.abs(plumeState(airSettings({exhaust:4}),1).contrast)<1e-12);
+});
+
+test("vortex expansion and humid air govern visible liquid",()=>{
+  const wet=airSettings(),dry=airSettings({humidity:.55});
+  const early=vortexState(wet,105,13.62,.3,.01),late=vortexState(wet,105,13.62,.3,.18);
+  assert.ok(early.core<late.core&&early.drop>late.drop);
+  assert.ok(early.temperature<late.temperature&&late.temperature<wet.kelvin);
+  assert.ok(early.liquid>0&&late.liquid<early.liquid);
+  assert.equal(vortexState(dry,105,13.62,.3,.01).liquid,0);
+});
+
+test("wind transports old parcels while the emission points stay attached",()=>{
+  const poses=Array.from({length:65},(_,i)=>new T.Matrix4().makeTranslation(0,0,105*.225*i/64));
+  const tips=[-6.81,6.81].map(x=>new T.Vector3(x,0,3.39));
+  function trace(crosswind,turbulence=0,humidity=.964){
+    return traceWake(T,poses,tips,2,.225,airSettings({crosswind,turbulence,humidity}));
+  }
+  const east=trace(9),west=trace(-9),still=trace(0),dry=trace(9,0,.55),gusty=trace(9,1);
+  for(let k=0;k<2;k++){
+    assert.equal(east[k][0].x,tips[k].x);
+    assert.equal(east[k][0].water,0);
+    assert.ok(east[k].some(p=>p.water>0));
+    assert.ok(dry[k].every(p=>p.water===0));
+    assert.ok(Math.abs(east[k][32].x-west[k][32].x-18*.225*.5)<1e-8);
+    assert.ok(still[k].at(-1).y<0);
+    assert.ok(east[k].some((p,i)=>Math.abs(p.y-gusty[k][i].y)>.025));
+  }
+  assert.ok(east[0][32].spin*east[1][32].spin<0);
+  assert.deepEqual(gusty,trace(9,1));
+  assert.deepEqual(windAt(airSettings({turbulence:0}),21,30,5,4),{x:9,y:0,z:1.4});
 });

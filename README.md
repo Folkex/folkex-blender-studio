@@ -19,6 +19,16 @@ Tell the assistant what feels wrong. With Folkex Studio active, a request for re
 
 <p align="center"><strong>Original on the left &nbsp; · &nbsp; Make It Real on the right</strong></p>
 
+<a href="docs/preview/flight-airflow.png"><img src="docs/preview/flight-airflow.png" width="100%" alt="The same banked view with the previous motion treatment at left and windblown liquid trails at the wing tips on the right."></a>
+
+**North Passage · Airflow** &nbsp; [Adjust the wind, humidity and exhaust temperature](examples/make-it-real/README.md#airflow-condensation-and-exhaust)
+
+> Reverse the crosswind, then lower the humidity. Keep the flight and camera motion unchanged.
+
+Watch the trails move downwind from each wing tip. When the air dries out, the trails disappear and the hot air continues to bend the reflections behind the engines. The example includes a separate turbulence control and a matched film export.
+
+<a href="docs/preview/flight-wind.png"><img src="docs/preview/flight-wind.png" width="100%" alt="One wing tip in dry air and in moist air with the crosswind in opposite directions."></a>
+
 <a href="docs/preview/flight-motion.png"><img src="docs/preview/flight-motion.png" width="100%" alt="The same aircraft and inlet with shutter blur, exhaust shimmer and condensation curling off the wings on the right."></a>
 
 **North Passage · Motion and wake** &nbsp; [Try the controls and export a flight](examples/make-it-real/README.md#motion-and-wake)
@@ -200,6 +210,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.9.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.10.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

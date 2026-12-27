@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {airSettings,airflowField,opticalField} from "./airflow.mjs";
 // Optional, seekable WebGL 2 pass. Sample a rigid aircraft from the original animation clock.
 const tau=2*Math.PI;
 export function shutterTimes(time,{fps=24,angle=180,samples=5}={}){
@@ -103,10 +104,11 @@ function wake(T,wing,side){
 
 // Use the projected nozzle axis and apparent radius. Distort only the air behind each exit.
 const composite=noise+`
+uniform float clock,power;
+`+opticalField+`
 uniform sampler2D images[TAPS];
 uniform vec4 starts[2],ends[2];
 uniform vec2 resolution;
-uniform float clock,power;
 varying vec2 screen;
 vec2 refractJet(vec2 pixel,vec4 start,vec4 end,float seed){
   vec2 delta=end.xy-start.xy;
@@ -131,7 +133,7 @@ void main(){
   vec2 uv=screen;
   if(power>0.){
     vec2 p=screen*resolution;
-    vec2 w=refractJet(p,starts[0],ends[0],17.)+refractJet(p,starts[1],ends[1],57.);
+    vec2 w=useAir?thermalGradient(p):refractJet(p,starts[0],ends[0],17.)+refractJet(p,starts[1],ends[1],57.);
     // One expanding plume can overlap the opposite rim in a banked rear view. Guard both.
     for(int j=0;j<2;j++)if(starts[j].w>.5){
       float dist=length(p-starts[j].xy)/max(1.,starts[j].z);
@@ -176,10 +178,11 @@ export function flightEffects(T,{renderer,scene,camera,poseAt,nozzles,tips,trail
   const group=new T.Group();
   group.visible=false;group.userData.folkexSkip=true;
   group.add(...ribbons.map(r=>r.mesh));scene.add(group);
+  const field=airflowField(T,group,nozzles,tips,poseAt);
   const images=[],quad=new T.Scene(),view=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const size=new T.Vector2(),starts=nozzles.map(()=>new T.Vector4()),ends=nozzles.map(()=>new T.Vector4());
   let closed=false;
-  const uniforms={resolution:{value:size},starts:{value:starts},ends:{value:ends},
+  const uniforms={...field.uniforms,resolution:{value:size},starts:{value:starts},ends:{value:ends},
     clock:{value:0},power:{value:0},images:{value:images}};
   const mat=new T.ShaderMaterial({defines:{TAPS:1},uniforms,depthWrite:false,depthTest:false,toneMapped:false,
     vertexShader:`varying vec2 screen;void main(){screen=uv;gl_Position=vec4(position.xy,0.,1.);}`,
@@ -206,10 +209,11 @@ export function flightEffects(T,{renderer,scene,camera,poseAt,nozzles,tips,trail
     dest.set((.5+.5*v.x)*size.x,(.5+.5*v.y)*size.y,
       .5*size.y*camera.projectionMatrix.elements[5]*radius/Math.max(z,.1),z>camera.near?1:0);
   }
-  function render(time,place,{fps=24,angle=180,samples=5,shake=1,heat=1,vapor=1}={}){
+  function render(time,place,{fps=24,angle=180,samples=5,shake=1,heat=1,vapor=1,airflow=null}={}){
     if(closed||renderer.getRenderTarget()!==null||renderer.outputColorSpace!==T.SRGBColorSpace||
         ![shake,heat,vapor].every(x=>Number.isFinite(x)&&x>=0&&x<=2))
       throw new Error("Use a live sRGB canvas and effect weights from 0 to 2");
+    const air=airflow===null?null:airSettings(airflow);
     const times=shutterTimes(time,{fps,angle,samples}),post=times.length>1||heat>0;
     if(post)ensure(times.length);
     try{
@@ -218,7 +222,9 @@ export function flightEffects(T,{renderer,scene,camera,poseAt,nozzles,tips,trail
         camera.rotateX(pitch);camera.rotateY(yaw);camera.rotateZ(roll);
         camera.updateMatrixWorld();
         group.visible=vapor>0;
-        if(vapor>0){
+        field.update(air,t,camera,vapor);
+        for(const r of ribbons)r.mesh.visible=!air&&vapor>0;
+        if(vapor>0&&!air){
           for(let j=0;j<traces.length;j++)poseAt(t-trailSeconds*j/(traces.length-1),traces[j]);
           ribbons.forEach((r,k)=>r.update(t,camera,traces,anchors[k],load,vapor));
         }else if(heat>0)poseAt(t,traces[0]);
@@ -227,6 +233,7 @@ export function flightEffects(T,{renderer,scene,camera,poseAt,nozzles,tips,trail
       }
       if(post){
         uniforms.clock.value=time;uniforms.power.value=heat;
+        if(air&&heat>0)field.thermal(air,time,camera,size);
         if(heat>0)for(let k=0;k<2;k++){
           point(starts[k],nozzles[k],0,.72);
           point(ends[k],nozzles[k],8.5,1.27);
@@ -238,7 +245,7 @@ export function flightEffects(T,{renderer,scene,camera,poseAt,nozzles,tips,trail
   }
   return {render,dispose(){
     if(closed)return;
-    closed=true;group.removeFromParent();ribbons.forEach(r=>r.dispose());
+    closed=true;field.dispose();group.removeFromParent();ribbons.forEach(r=>r.dispose());
     images.forEach(t=>t.dispose());plane.dispose();mat.dispose();
   }};
 }

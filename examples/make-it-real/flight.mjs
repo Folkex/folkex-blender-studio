@@ -273,16 +273,21 @@ function motionPass(){
     tips:[-1,1].map(s=>new T.Vector3(s*6.81,.255,3.39))});
 }
 function mode(quality="high",effects={}){
-  air=quality==="flight"?{
+  const coupled=quality==="airflow";
+  air=coupled||quality==="flight"?{
     angle:effects.blur===false?0:195,samples:effects.samples??5,heat:effects.heat===false?0:1.45,
-    shake:effects.shake===false?0:1,vapor:effects.vapor===false?0:1
+    shake:effects.shake===false?0:1,vapor:effects.vapor===false?0:1,
+    airflow:coupled?{humidity:effects.humidity??.964,crosswind:effects.wind??9,headwind:1.4,
+      turbulence:effects.turbulence??1,exhaust:effects.exhaust??780}:null
   }:null;
   finish?.restore(); finish=null;
   pass?.restore(); pass=null;
   detailed.material.uniforms.physical.value=false;
   scene.environment=null;
   if(quality!=="before"){
-    const physical=quality==="studio"||quality==="flight", next=physical?studioSky():outside;
+    const physical=coupled||quality==="studio"||quality==="flight", next=physical?studioSky():outside;
+    const breeze=climate?.lake.material.uniforms.uBreeze.value;
+    if(breeze)breeze.set(air?.airflow?.crosswind??0,air?.airflow?.headwind??0,air?.airflow?.turbulence??0);
     const sky=physical&&effects.clouds!==false?next.sky:outside.sky;
     const lake=physical&&effects.waves!==false?next.lake:outside.lake;
     pass=makeReal(T,{scene,renderer,quality:physical?"high":quality,lighting:"add",direction,radius:15,center:[0,0,0],
@@ -327,6 +332,12 @@ function draw(t){
   renderer.render(scene,camera);
 }
 window.shot=(q,t=2.8,e={})=>{mode(q,e);draw(t);};
+window.weather=({wind,turbulence,humidity,exhaust},t)=>{
+  if(!air?.airflow)return;
+  Object.assign(air.airflow,{crosswind:wind,turbulence,humidity,exhaust});
+  climate.lake.material.uniforms.uBreeze.value.set(wind,air.airflow.headwind,turbulence);
+  draw(t);
+};
 window.draw=draw;
 window.flightState=()=>({effects:air,camera:camera.matrixWorld.toArray(),ship:ship.matrixWorld.toArray(),
   materials:finish?.count??0,clouds:!!climate?.sky.visible,waves:!!climate?.lake.visible,
@@ -357,4 +368,4 @@ window.distancePlate=()=>{
   try { renderer.render(scene,camera); }
   finally { scene.overrideMaterial=null; scene.background=background; }
 };
-mode("flight",{samples:3});draw(2.8);
+mode("airflow",{samples:3});draw(2.8);

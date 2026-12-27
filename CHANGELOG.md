@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 · Airflow and condensation · 27 December 2026
+
+- Add an optional near-wake model for the North Passage chase camera. Estimate expansion cooling, humidity-dependent droplet formation, evaporation and opposite wingtip vortices.
+- Carry the wake through a position-dependent gust field. Couple wind to small surface ripples. Accumulate projected refractive gradients from two cooling exhaust plumes.
+- Preserve the previous Flight mode. Add controls for crosswind, gust strength, humidity and exhaust temperature, a 20-second capture recipe and model checks.
+
 ## 0.9.0 · Flight motion and wake · 27 December 2026
 
 - Add a seekable shutter pass, bounded bank-sensitive camera vibration, local exhaust refraction and short wingtip and engine trails to editable Three.js flight scenes.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0 · FLIP around rocks · 28 December 2026
+
+- Survey the original bank and simulate a three-dimensional free surface with a local CUDA FLIP and PIC solver. Keep the registered swell and breakers outside the patch.
+- Emit wind-driven secondary spray at exposed rock contacts. Reconstruct the volume surface and drive foam, draining wetness, roughness and reflections in Cycles.
+- Document the fixed-camera comparison and material control. Test particle placement, boundary checks, wet retention, drainage and impact selection without licensed models.
+
 ## 0.17.0 · Breakers, branches and light · 27 December 2026
 
 - Bake spilling crests and transport foam around the registered coastline and transformed rocks. Preserve the original deep-water swell, local air reaction and airframe timing.

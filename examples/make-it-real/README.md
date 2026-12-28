@@ -28,6 +28,46 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### FLIP around rocks
+
+> Keep the flight and the existing shore. Resolve the first impact in three dimensions. Show the waterline before, during and after the crest. Compare wet reflections separately at the same instant.
+
+Use the [Breakers build](#breakers-branches-and-light), its licensed original rock groups, the exact sky, prior wave and wake caches, and the registered terrain and wind arrays. Work offline from the repository root. This local example uses Blender 5.2.6 with Geo-Scatter 5.6.4 and its original libraries. Set `$blender` to the checked executable, `$volumePython` to its bundled Python with NumPy and OpenVDB, and `$gpuPython` to the local NumPy, PyTorch CUDA and NVRTC environment used for the flight. No third-party liquid add-on is required. The survey and cache bridge live in this repository. The solver ships in both skill packages.
+
+```powershell
+$dest = "build/Surge"
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+$scene = "build/Breakers/Breakers.blend"
+if (Test-Path $dest) { throw "Use a clean destination" }
+& $blender -b --disable-autoexec --offline-mode $scene --python-exit-code 2 -P "$e/surge.py" -- export
+if ($LASTEXITCODE) { throw "Review the scene survey" }
+foreach ($name in "SkyMaps","Spray.mdd","Surf.mdd","Beach.npz","Coupled") {
+    Copy-Item "build/Breakers/$name" "$dest/$name" -Recurse -ErrorAction Stop
+}
+$env:FOLKEX_VDB_BIN = Split-Path $blender
+& $volumePython -I -B "$e/bank_sdf.py" $dest
+if ($LASTEXITCODE) { throw "Check rock bounds and the registered bed" }
+& $gpuPython -I -B "$s/shore_flip.py" "$dest/Bank.npz" "$dest/FLIP" --warm 152 --iterations 34
+if ($LASTEXITCODE) { throw "Inspect pressure and particle transfer" }
+& $volumePython -I -B "$e/bank_cache.py" $dest "$dest/Surface" 480
+if ($LASTEXITCODE) { throw "Inspect the liquid, film, foam and parcel sequences" }
+& $blender -b --disable-autoexec --offline-mode $scene --python-exit-code 2 -P "$e/surge.py" -- attach
+if ($LASTEXITCODE) { throw "Review the cache bindings and linked models" }
+```
+
+Reopen `Surge.blend` offline with automatic execution disabled. Verify the original dependencies. Check `Surface/Liquid`, `White`, `Film` and `Tide` at frames 1, 26, 88 and 480. Inspect `Surface/Impact.mdd` against the active counts in `Surface/Shore.json`. Keep the entire Surface directory beside the scene, along with the copied files and external libraries. Check the contact line across the density blend region. Keep the control scene intact.
+
+```powershell
+& $blender -b --disable-autoexec --offline-mode "$dest/Surge.blend" --python-exit-code 2 -P "$e/cinema_render.py" -- Frames 5 100 1 480
+if ($LASTEXITCODE) { throw "Check the render and missing data report" }
+node "$e/cinema_clouds.cjs" --surge
+if ($LASTEXITCODE) { throw "Review plate registration" }
+& $gpuPython -I -B "$s/cfd_view.py" build/jet-low "$dest/Clouds" "$dest/Optics"
+```
+
+Use the registered gas solution from the same low flight. The commands above follow the example's `build/jet-low` naming. Finish with the existing [encoding and lens pass](#cycles-and-geo-scatter). Compare to the 0.17.0 flight at 24 fps. For a clearer test, place a 41 mm lens on a 36 mm sensor at (56, 125, 6.25) m looking at (65, 136.5, 2.01) m. Render the first 120 frames in both scenes, with the camera fixed and shutter blur off. Inspect the contact spray at frame 26. At frame 88 use 55 mm and restore only the materials from each rock's `Linked original` mesh in a temporary shot to isolate the film. Review [scope and checks](../../skills/folkex-blender-studio/references/make-it-real.md#flip-around-rocks) before using the result.
+
 ### Breakers, branches and light
 
 > Keep the same flight and its effects. Make the water break beside the rocks, let foam linger and move the branches in gusts. Show how the spray catches light.

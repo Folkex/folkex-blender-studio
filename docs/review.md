@@ -1,16 +1,24 @@
-# Folkex Studio · candidate 0.17.0
+# Folkex Studio · candidate 0.18.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.17.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.18.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 56 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 61 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 61 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 58 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 63 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 63 |
+
+## FLIP around rocks · 0.18.0
+
+The local North Passage study retained the Breakers terrain, vegetation, wind, sky, wake and flight. A 160 × 192 × 40 MAC grid at 0.20 m spacing included 28 intersecting rock groups. A 152-frame warm-up preceded 480 frames with three substeps each and 34 red-black pressure iterations per substep. Each film frame records the divergence norm ratio at its last projection. The measured mean was 0.00445 and the maximum was 0.01511. The final containment check passed for 2,420,272 liquid particles. These are internal diagnostics for the chosen wave forcing.
+
+The limited pool launched 657,319 visual parcels over the shot. At frame 26 the reopened scene exposed 24,575 live parcels. Counts matched the baked records at seven sampled times, including both ends. The wet material follows density, impact deposition, drainage and drying in the bank volume. Outside that area it follows a decaying waterline. The liquid patch receives no reaction from secondary spray. The reconstructed mesh changes topology and Cycles omits its deformation blur.
+
+The local suite passed 71 Python tests and 19 JavaScript tests. A separate six-frame GPU smoke run used the registered bank. Claude Code strict validation passed locally. Each installed copy matched all 58 personal archive files after backup. Directory review remains separate.
 
 ## Breakers, branches and light · 0.17.0
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.0 · Readout · 28 December 2026
+
+- Estimate centred row timing from adjacent frames with forward and backward motion checks. Dampen motion at unsupported boundaries.
+- Propagate reflected paths through a four-element lens with moving illumination and a focus-dependent rear group. Preserve the prior optical treatment.
+- Sample a synthetic RGGB mosaic with photon statistics, gain, fixed response, read noise and a 14-bit converter. Keep a matched noiseless control.
+- Add a separate four-channel Blender edit, repeatable comparisons and numerical fixtures. Keep all shot data and licensed resources local.
+
 ## 0.24.0 · Dewpoint · 28 December 2026
 
 - Meter the registered aircraft and the refracting cover separately. Add a damped focus motor, acquisition and release thresholds, and a reversible 2.3% breathing profile.

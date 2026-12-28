@@ -1,16 +1,26 @@
-# Folkex Studio · candidate 0.24.0
+# Folkex Studio · candidate 0.25.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.24.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.25.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 72 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 77 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 77 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 75 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 80 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 80 |
+
+## Readout · 0.25.0
+
+North Passage uses the original encoded Dewpoint movie as the reference. The estimated scan spans 17.6 ms centred on each frame timestamp. Frame 131 exposed a streak at the lower border in the first version. The corrected map regularizes uncertain motion and tapers outward displacement. The film holds its unavailable half-intervals at the first and last frames. The motion model uses neighbouring finished images and cannot recover hidden surfaces or measure a real sensor.
+
+The optical model propagates 28 two-reflection and eight selected four-reflection paths through eight interfaces. Its coating values and light multipliers are shot assumptions. A control uses the same response without the new internal ghosts. The previous flare remains in both. A second control keeps the synthetic mosaic, quantization and colour and omits the noise. The virtual 14-bit readout starts with display-referred pixels. Its output has no additional captured dynamic range.
+
+The 480-frame run measured a clean-to-noisy residual standard deviation of 1.39–1.66 code values before compression. The sampled green residuals had a mean adjacent-frame correlation of 0.011. Sixteen movies passed frame counts and timestamp checks. Blender 5.2.6 reopened the new edit offline. All nine sampled image-strip renders matched the independent PNGs. The control movie at frame 22 differed by at most three code values per channel across decoders. The original camera and geometry samples matched. All five interactive views passed playback and frame selection checks at desktop and phone widths.
+
+The suite passed 129 Python and 19 JavaScript tests. Claude Code strict validation passed with the existing marketplace installation advisory. Both local installations matched the 75-file archive after backup. The release includes no private footage or licensed libraries.
 
 ## Dewpoint · 0.24.0
 

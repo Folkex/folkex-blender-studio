@@ -28,6 +28,29 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Sensor and internal reflections
+
+> Keep the complete wet flight. Let the camera read the water line by line, trace additional internal reflections and show how the sensor texture changes with exposure. Include isolated controls.
+
+Start with the [Dewpoint](#focus-and-condensation) master and its verified 1280 × 720 silent movie at 24 fps. Preserve the original 480-frame timing and full Blender dependency tree. Retain `build/prism-film/Report.json`, `Tracking.csv`, `Exposure.csv` and `build/Dewpoint/Focus.json`. These local flight records and licensed assets are excluded from the packages. Use NumPy, OpenCV and the original offline Blender 5.2.6 and Geo-Scatter 5.6.4 profile. Consult the [method guide](../../skills/folkex-blender-studio/references/make-it-real.md#sensor-and-internal-reflections) before transferring the effect.
+
+```powershell
+$s = "skills/folkex-blender-studio/scripts"
+$d = "build/Readout"
+if (Test-Path $d) { throw "Use a new destination" }
+New-Item -ItemType Directory "$d/Final" -Force
+Copy-Item "build/Dewpoint/Final/After.mp4" "$d/Final/Previous-After.mp4" -ErrorAction Stop
+python -I -B "$s/row_scan.py" build $d
+if ($LASTEXITCODE) { throw "Inspect the registered parent and motion" }
+python -I -B "$s/film_sensor.py" build $d
+if ($LASTEXITCODE) { throw "Inspect light, focus and sensor records" }
+blender -b --disable-autoexec --offline-mode "build/Dewpoint/Dewpoint.blend" --python-exit-code 2 -P examples/make-it-real/readout.py
+```
+
+After the scan, append specific frame numbers to the sensor command for a preview. When overlapping stages in separate terminals, start the scan first in a fresh folder and pass `--follow` to the sensor stage. It waits up to 150 seconds per missing plate marker. Keep one writer per sequence. The Blender edit expects a complete render and both JSON ledgers.
+
+In the Video Sequencer mute layers from the top down. Channel 4 is the final image, 3 retains the optics and camera response without noise, 2 shows the row scan alone and 1 contains the exact parent movie. Compare frame 131 at the reflected engines and frame 350 on the aircraft at 6×. The first 96 frames additionally include `Bare` for the same clean response without new ghosts. Compare this control with `Optics` at frame 22. The shot, optics and sensor calibration are illustrative.
+
 ### Focus and condensation
 
 > Keep the same wet flight. Pull focus to a passing drop and back to the aircraft. Show the slight breathing of the frame. Let moisture condense and clear across the cover.

@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For [rolling shutter, sensor noise or internal lens reflections](references/make-it-real.md#sensor-and-internal-reflections), retain the source timing, test fast edges and compare noise and reflection paths separately. Identify simulated camera settings.
+
 For [autofocus, breathing or condensation](references/make-it-real.md#focus-and-condensation), preserve the original plate. Meter the subject and glass separately. Test magnification alone and fork thermal controls from identical wet glass.
 
 For [spray on the lens](references/make-it-real.md#wet-camera-cover), check actual crossings first. Keep secondary mist explicit. Move water in camera space and refract the locked shot through the resulting film. Compare identical arrivals with airflow off.

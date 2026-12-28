@@ -278,6 +278,17 @@ flight.render(seconds, placeSceneAt, {
 - **Wind.** Gusts vary with position and time. The same field at water level can modulate the detail grid's small ripples. Update `weather.lake.material.uniforms.uBreeze.value.set(airflow.crosswind, airflow.headwind, airflow.turbulence)` when using that grid. Reset to zero on bypass. The model leaves the flight trajectory untouched.
 - **Checks.** Seek to a banked frame. Compare dry and moist air, opposite crosswinds, calm and turbulent flow, and exhaust at ambient temperature. Confirm that only the intended local effects disappear. Keep any estimated video depth and final grading downstream of the 3D pass. Avoid claiming measured temperatures, aerodynamic accuracy or full computational fluid dynamics.
 
+### Focus and condensation
+
+Separate acquisition, optical response and the thermal state. Keep the source camera, exposure, shot length, colour treatment and the [wet cover](#wet-camera-cover) cache registered. Recover the camera and subject transforms from the original scene. If only a flat movie exists, identify which subject and cover depths have to be estimated before proposing a focus pull.
+
+1. Meter projected bead area near the subject. Require a persistent candidate, allow brief occlusions and use separate release thresholds. Move the actuator in reciprocal metres. Record the commanded target and the actual actuator position independently. A rapid target switch must not cause a framing jump.
+2. Apply depth blur to the far scene in linear light. Resolve near refraction from the clean plate and the existing water height field. Decrease the effective cover blur as the lens approaches its near stop. Apply the same principal-point magnification to the entire stack. For a breathing check, freeze only magnification. Keep blur radius, focus path, timing and humidity identical.
+3. Estimate dew point from the local vapour pressure. Track the glass temperature, condensed water, ventilation and heater feedback in window coordinates. Deposit when vapour pressure exceeds saturation at the glass. Cap drying by the available mass. Let moving beads sweep away moisture. Keep nucleation sites fixed on the glass between frames and scale their scattering by the condensate field.
+4. Fork the same peak state into separate heater-off and ventilation-off runs. These switches affect the thermal model. All three take the same external wake, droplet positions, timing and optical controls. Compare remaining film mass and the same full-size crops. Check the dry start, acquisition, return to the far target, peak moisture and clearing at normal speed.
+
+The North Passage preset uses `focus_drive.py`, `window_dew.py` and `lens_climate.py`. It requires NumPy and OpenCV, the registered 480-frame flight, both Slipstream movies with their checksums, and the saved particle and force data. The first stage reads projected area from stored geometry. It does not infer depth from arbitrary footage. The effective 2.12 mm pupil, 2.3% maximum inward breathing, heat transfer rates and weather are adjustable shot assumptions. The rig models two optical planes and a thin surface. It cannot establish a real lens's minimum focus distance, measure humidity or recover missing background detail.
+
 ### Wet camera cover
 
 Establish which surface is exposed to water. Register the view transform, cover offset, field of view, timing and gravity. For a chase shot the airplane and camera can have different velocities. Keep the shot's existing grade and lens processing in both versions.

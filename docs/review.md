@@ -1,16 +1,26 @@
-# Folkex Studio · candidate 0.23.0
+# Folkex Studio · candidate 0.24.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.23.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.24.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 69 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 74 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 74 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 72 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 77 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 77 |
+
+## Dewpoint · 0.24.0
+
+The metering test acquired the wet cover at frames 208 and 380 and switched its target back to the aircraft at 257 and 395. The actuator eased between targets instead of stepping the optical result. The registered aircraft depth spans 36.34–37.74 m. The near stop is the 60 mm cover. Effective magnification reaches 1.023×. The framing-only control uses the same defocus, refraction, condensate and timing.
+
+The thermal preset uses assumed 11 °C air, 4.5 °C water and a dry-air relative humidity of 71%. At frame 280 the model reached 29.27 mg/m² of mean surface condensate. By frame 324 the normal run reached 7.27 mg/m². Disabling heating after the peak left 14.23 mg/m². Disabling forced ventilation instead left 23.07 mg/m². The three branches share the complete state through frame 280. Values describe the model, with no weather measurements or lens calibration implied.
+
+Blender 5.2.6 reopened the new three-channel edit and the two original scenes offline. Sampled geometry and camera records matched the parent. The refocused image sequence and the composed frames matched the PNG controls in the sampled renders. The underlying movie alone differed by at most three channel values on the muted-layer sample. The interactive wipe passed playback, seeking, speed and frame navigation checks at desktop and mobile widths.
+
+The suite passed 119 Python and 19 JavaScript tests. Claude Code strict validation passed with the existing marketplace install-line advisory. Both local profiles were backed up and matched all 72 files. No hosted listing or directory submission is included in this change.
 
 ## Wet camera cover · 0.23.0
 

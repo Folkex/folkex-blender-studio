@@ -28,6 +28,31 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Focus and condensation
+
+> Keep the same wet flight. Pull focus to a passing drop and back to the aircraft. Show the slight breathing of the frame. Let moisture condense and clear across the cover.
+
+Use the [method guide](../../skills/folkex-blender-studio/references/make-it-real.md#focus-and-condensation). Start from the verified [Slipstream scene](#wet-camera-cover) and keep all its dependencies. You need its final and dry movies, Checks.json with both SHA-256 digests, Wet.npz, Wet.json, Hits.json and the original registered path and flow data. Use Python with NumPy and OpenCV. The shot's inputs, licensed Blender assets and renders stay local.
+
+```powershell
+$s = "skills/folkex-blender-studio/scripts"
+$d = "build/Dewpoint"
+if (Test-Path $d) { throw "Use a fresh build directory" }
+New-Item -ItemType Directory "$d/Final" -Force
+Copy-Item "build/Slipstream/Final/After.mp4" "$d/Final/Previous-After.mp4" -ErrorAction Stop
+foreach ($script in "focus_drive","window_dew","lens_climate") {
+    python -I -B "$s/$script.py" build $d
+    if ($LASTEXITCODE) { throw "Inspect $script inputs" }
+}
+python -I -B "$s/lens_climate.py" build $d --framing-test
+if ($LASTEXITCODE) { throw "Inspect the fixed framing comparison" }
+blender -b --disable-autoexec --offline-mode "build/Slipstream/Slipstream.blend" --python-exit-code 2 -P examples/make-it-real/dewpoint.py
+```
+
+Use the original offline Blender 5.2.6 profile with Geo-Scatter 5.6.4. The added scene contains the registered control movie, focus image sequence and straight-alpha condensation. Mute channel 3 to isolate the optical pass. Mute both upper channels to recover the parent. The animated custom properties report measured frame values. Regenerate the image sequences to change the treatment.
+
+Compare `Output/Output-%04d.png` against the parent at 24 fps. The framing test in `Fixed` covers 201–272. The `NoHeat` and `NoFlow` sequences start on the shared peak and span 96 frames. Inspect the JSON ledgers to distinguish camera targets from the smoothed focus movement. The thermal experiment changes evaporation and condensation without moving the aircraft or altering the droplet cache.
+
 ### Wet camera cover
 
 > Keep the full Prism flight and its timing. Show water striking the camera, bending the horizon and draining under gravity and moving air. Compare a second run with only the airflow term removed.

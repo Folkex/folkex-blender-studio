@@ -99,7 +99,9 @@ def rays(x, y, gx, gy):
     return uu, vv, cosine, k, nx, ny
 
 
-def optics(img, h, field):
+def optics(img, h, field, near=0.0):
+    if not 0.0 <= near <= 1.0:
+        raise ValueError("Invalid lens pull")
     cv = opencv()
     layer = np.zeros((HEIGHT, WIDTH, 4), np.uint8)
     valid = h > 0.00075
@@ -117,7 +119,11 @@ def optics(img, h, field):
         return np.pad(t.astype("f4"), (0, (-len(t)) % 512)).reshape(-1, 512)
 
     radiance = cv.remap(
-        blur(img, 1.7), column(u), column(v), cv.INTER_LINEAR, borderMode=cv.BORDER_REFLECT_101
+        blur(img, 1.7 - near * 1.06),
+        column(u),
+        column(v),
+        cv.INTER_LINEAR,
+        borderMode=cv.BORDER_REFLECT_101,
     ).reshape(-1, 3)[:count] / np.float32(255)
     fresnel = 0.0204 + 0.9796 * (1 - np.clip(ci, 0, 1)) ** 5
     reflection = np.where(k <= 0, 1.0, fresnel)
@@ -154,8 +160,9 @@ def optics(img, h, field):
             )
             moved += pos.reshape(-1, 4)[: len(xx)]
         values[yy, xx] = moved * 0.2
-    spread = blur(values, 1.86)
-    mix = spread * 0.74 + blur(values, 5.0) * 0.26
+    spread = blur(values, 1.86 - near * 1.20)
+    halo = 0.26 - 0.18 * near
+    mix = spread * (1.0 - halo) + blur(values, 5.0 - 2.2 * near) * halo
     visible = mix[:, :, 3] > 0.002
     rgb = mix[visible, :3] / mix[visible, 3:4]
     layer[visible, :3] = np.rint(255 * np.minimum(1, rgb ** (1 / 2.2))).astype("u1")

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0 · Dewpoint · 28 December 2026
+
+- Meter the registered aircraft and the refracting cover separately. Add a damped focus motor, acquisition and release thresholds, and a reversible 2.3% breathing profile.
+- Model local glass cooling, vapour exchange, condensate growth, runoff clearing and feedback heating. Start independent heat and ventilation tests from the same peak state.
+- Retain the previous wet flight and rebuild the two optical planes during focus pulls. Add a separate Blender edit with a switchable focus pass, translucent veil and animated readouts.
+- Include the numerical fixtures and reconstruction guide. Keep production inputs, caches and outputs local.
+
 ## 0.23.0 · Slipstream · 28 December 2026
 
 - Check the existing spray against the travelling camera. Record secondary launch provenance, near misses and subframe cover impacts separately.

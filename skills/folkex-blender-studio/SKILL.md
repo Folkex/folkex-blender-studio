@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For [native 4K review](references/make-it-real.md#native-uhd-flight-review), isolate mesh changes at equal sampling and resolution. Preserve camera registration and recalibrate wet optics for pixel pitch.
+
 For [scene-linear effects or breaking water blur](references/make-it-real.md#scene-linear-effects-and-changing-water), keep colour floating through the lens and sensor. Sample remeshed surfaces with shutter velocities, compare a locked zero-velocity control and verify the HDR export.
 
 For [linear HDR, dual exposure or film response](references/make-it-real.md#linear-hdr-and-dual-exposure), verify the Blender working space and use scene-linear RGB EXR. Keep the simulated mosaic, floating capture, HDR delivery and any display overlays separate. Report clipping in both branches.

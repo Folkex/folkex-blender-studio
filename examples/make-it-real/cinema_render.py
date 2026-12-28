@@ -5,6 +5,7 @@
 import collections
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -74,7 +75,28 @@ if len(spec) != 5 or not spec[0].isalnum():
     raise ValueError("Pass folder, samples, percentage, first frame and last frame")
 bank = spec[0] in ("ShoreStill", "ShoreMotion")
 water = spec[0] in ("Water", "Still") or bank
-linear = spec[0] == "Latitude" or water
+uhd = spec[0] in ("Summit", "Survey", "SummitTail", "SurveyTail")
+if uhd:
+    water = not spec[0].endswith("Tail")
+    detail = spec[0].startswith("Summit")
+    if detail != (s.get("Summit detail") == 1):
+        raise ValueError("Choose the matching airframe and landscape revision")
+    if (
+        base.name != ("Prism" if water else "Surge")
+        or int(spec[2]) != 100
+        or int(spec[1]) < 8
+        or (water and int(spec[4]) > 36)
+        or (not water and int(spec[3]) < 37)
+    ):
+        raise ValueError("Verify UHD frame range, camera source, scale and sampling")
+    if (s.render.resolution_x, s.render.resolution_y) != ((3840, 2160) if detail else (1280, 720)):
+        raise ValueError("Unexpected input format")
+    s.render.resolution_x, s.render.resolution_y = 3840, 2160
+    s.cycles.use_adaptive_sampling = False
+    s.cycles.use_auto_tile = True
+    s.cycles.tile_size = 1024
+    log("UHD", s.render.resolution_x, s.render.resolution_y, int(spec[1]), detail)
+linear = spec[0] == "Latitude" or water or uhd
 if linear:
     s.render.image_settings.file_format = "OPEN_EXR"
     s.render.image_settings.color_mode = "RGB"
@@ -85,6 +107,9 @@ if linear:
 target = home / "build/Latitude/Linear" if linear else base / spec[0]
 if water:
     target = home / "build/Radiance" / spec[0]
+if uhd:
+    target = Path(os.environ.get("FOLKEX_CAPTURE", home / "build/Summit")).resolve(strict=True)
+    target = target / ("Linear" if detail else "Control")
 target.mkdir(exist_ok=True)
 s.cycles.samples = int(spec[1])
 s.render.resolution_percentage = int(spec[2])
@@ -147,7 +172,7 @@ def shutter_frames():
     from surface_motion import velocity
 
     if (
-        base.name != "Prism"
+        base.name != ("Surge" if uhd and not water else "Prism")
         or not s.render.use_motion_blur
         or s.render.motion_blur_position != "CENTER"
     ):
@@ -183,7 +208,11 @@ def shutter_frames():
         obj = original.evaluated_get(dg)
         data = bpy.data.meshes.new_from_object(obj, preserve_all_data_layers=True, depsgraph=dg)
         n = len(data.vertices)
-        if n < 100000 or not data.materials or not data.attributes.get("Water depth"):
+        if (
+            n < (100000 if water else 25000)
+            or not data.materials
+            or not data.attributes.get("Water depth")
+        ):
             raise ValueError("Incomplete FLIP mesh")
         p = np.empty((n, 3), "f4")
         data.vertices.foreach_get("co", p.ravel())
@@ -218,7 +247,7 @@ def shutter_frames():
             bpy.data.meshes.remove(data)
 
 
-if water:
+if water or uhd:
     shutter_frames()
 else:
     bpy.app.handlers.frame_change_post.append(posecheck)

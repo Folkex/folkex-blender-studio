@@ -28,6 +28,37 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Native UHD flight review
+
+> Use the original low flight. Compare the airframe and rock geometry at equal resolution, then show what survives the full camera pass.
+
+Use the exact registered [Radiance](#scene-linear-effects-and-changing-water) sources, its uncompressed control fields, the two original Blender scenes, the approved vegetation profile and the full camera ledger. The example targets the North Passage survey grid, N-24 mesh revision and 24 fps camera only. Keep source files intact. Open the two new Summit copies with automatic execution off to inspect the geometry. Use the capture script for shutter velocities.
+
+The geometry test compares two 3840 × 2160 captures at 16 fixed samples with the same shutter. Crop both at the same pixel coordinates. The viewing test compares the earlier 1280 × 720, five-sample finish against a native UHD print. A viewing comparison changes several variables. Use the equal-resolution plates to isolate the mesh revision.
+
+```powershell
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+$env:FOLKEX_CAPTURE = (New-Item -ItemType Directory -Path "build/Summit" -ErrorAction Stop).FullName
+$track = "$env:FOLKEX_CAPTURE/Camera.json"
+# Point $radianceCapture to the previous camera output if it used a separate disk.
+$radianceCapture = "build/Radiance"
+foreach ($layer in "Prism","Surge") {
+    foreach ($file in $layer,"Summit") {
+        & $blender -b --disable-autoexec --offline-mode "build/$layer/$file.blend" --python-exit-code 2 -P "$e/summit.py"
+        if ($LASTEXITCODE) { throw "Check scene and originals" }
+    }
+}
+& $blender -b --disable-autoexec --offline-mode build/Prism/Summit.blend --python-exit-code 2 -P "$e/cinema_render.py" -- Summit 16 100 1 36
+& $blender -b --disable-autoexec --offline-mode build/Surge/Surge.blend --python-exit-code 2 -P "$e/cinema_render.py" -- SurveyTail 16 100 350 350
+& $blender -b --disable-autoexec --offline-mode build/Surge/Summit.blend --python-exit-code 2 -P "$e/cinema_render.py" -- SummitTail 16 100 349 351
+& $gpuPython -B -I "$s/summit_camera.py" build/Radiance $track --recover $radianceCapture
+& $gpuPython -B -I "$s/summit_camera.py" build/Radiance $track --master $env:FOLKEX_CAPTURE --range 1 36
+& $gpuPython -B -I "$s/summit_camera.py" build/Radiance $track --master $env:FOLKEX_CAPTURE --range 349 351 --keep 350
+```
+
+Keep a motion handle on either side of isolated frames unless they are at a shot boundary. At the start or end, the scan holds the missing neighbour. Confirm 3840 × 2160 EXR inputs before evaluating lighting. Optical and Merged are linear EXR stages. Mosaic holds two simulated sensor readings. Print is SDR. PQ is 16-bit RGB for a BT.2020 ST 2084 encode. All examples use locally licensed inputs. The downloadable skill contains the workflow code only.
+
 ### Scene-linear effects and changing water
 
 > Keep the previous low flight, move all image effects before display encoding and solve deformation blur on the breaking waves. Compare a zero-velocity control and the finished HDR take.

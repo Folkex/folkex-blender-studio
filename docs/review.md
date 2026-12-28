@@ -1,16 +1,24 @@
-# Folkex Studio · candidate 0.28.0
+# Folkex Studio · candidate 0.29.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.28.0 adds [scene-linear effects and water motion](../examples/make-it-real/README.md#scene-linear-effects-and-changing-water) to [linear HDR capture](../examples/make-it-real/README.md#linear-hdr-and-dual-exposure) alongside [creature shot checks](../skills/folkex-blender-studio/references/creature-shots.md) and [corrective diagnostics](../skills/folkex-blender-studio/references/rigging.md#a-joint-bends-but-the-surface-correction-stays-still).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.29.0 adds [native UHD flight review](../examples/make-it-real/README.md#native-uhd-flight-review) alongside [scene-linear effects and water motion](../examples/make-it-real/README.md#scene-linear-effects-and-changing-water) to [linear HDR capture](../examples/make-it-real/README.md#linear-hdr-and-dual-exposure) alongside [creature shot checks](../skills/folkex-blender-studio/references/creature-shots.md) and [corrective diagnostics](../skills/folkex-blender-studio/references/rigging.md#a-joint-bends-but-the-surface-correction-stays-still).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 83 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 88 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 88 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 84 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 89 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 89 |
+
+## Summit · 0.29.0
+
+Compare the original 162-part aircraft with a revision adding 216 exterior parts. Both controls use 16 fixed samples and native 3840 × 2160 output. The refined terrain has 2,529,280 triangles, with 317,295 unchanged survey anchors. The planted areas and the waterline preserve the original planes. The registered camera uses lower-resolution optical controls to shape the UHD light.
+
+The [restart guide](make-it-real-handoff.md) records the limits of the archived work. Eleven opening UHD frames and isolated geometry controls were rendered. The owner stopped the sequence. A single UHD sensor test using existing frames reproduced the merged light and both prints exactly from the raw pair. A complete UHD movie was never delivered.
+
+The default suite ran 152 Python cases with four camera-runtime skips. The Latitude, Radiance and Summit camera suites passed all 19 cases in their dedicated environment, including those four. All 19 JavaScript tests passed. Strict Claude Code validation passed with its marketplace installation advisory.
 
 ## Radiance · 0.28.0
 

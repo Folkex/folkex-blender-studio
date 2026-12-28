@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.0 · Summit · 28 December 2026
+
+- Add a registered native 4K capture path, equal-sampling controls and editable N-24 airframe and mountain refinements.
+- Scale wet lens optics, sensor sampling and motion offsets with pixel pitch. Carry registered exposure and water history into isolated frames.
+- Add linear and display outputs for selected UHD intervals and tests for optical and grading invariance.
+- Record the study history, tested scope, local experiment retirement and reconstruction requirements in the [restart guide](docs/make-it-real-handoff.md).
+
 ## 0.28.0 · Radiance · 28 December 2026
 
 - Assign shutter velocities to changing FLIP surfaces using the fine current grid and an estimated normal speed at its margins. Add a matched zero-motion control and an independent bank camera.

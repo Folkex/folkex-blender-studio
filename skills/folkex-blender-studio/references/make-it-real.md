@@ -278,6 +278,15 @@ flight.render(seconds, placeSceneAt, {
 - **Wind.** Gusts vary with position and time. The same field at water level can modulate the detail grid's small ripples. Update `weather.lake.material.uniforms.uBreeze.value.set(airflow.crosswind, airflow.headwind, airflow.turbulence)` when using that grid. Reset to zero on bypass. The model leaves the flight trajectory untouched.
 - **Checks.** Seek to a banked frame. Compare dry and moist air, opposite crosswinds, calm and turbulent flow, and exhaust at ambient temperature. Confirm that only the intended local effects disappear. Keep any estimated video depth and final grading downstream of the 3D pass. Avoid claiming measured temperatures, aerodynamic accuracy or full computational fluid dynamics.
 
+### Native UHD flight review
+
+For a [registered UHD comparison](../../../examples/make-it-real/README.md#native-uhd-flight-review), separate geometric changes from sampling and grading. Render the original and revised mesh at the same native resolution and sample count, with the same camera pose, material settings and shutter. Inspect a crop at 1:1. Then compare the two delivered camera treatments. Use the original lower-resolution frame solely on the comparison side.
+
+- Preserve each survey vertex and the triangular interpolation in planted areas and at the waterline. Detail exposed faces. Verify the registered terrain, scatter distribution, trajectory and focus target after reopening.
+- Resolve light at the target resolution. Calibrate pixel pitch, focal distance in pixels, rolling-shutter offsets and droplet thickness filters. Unitless transmission stays unchanged. Multiply pixel offsets by the resolution ratio only once.
+- Retain the shot's registered atmospheric, wave, gas, depth and motion controls when testing the same path. They have their own spatial limits. Recompute fields if a new silhouette invalidates their registration. Never use a resized display frame to generate scene light.
+- Preserve exposure and wet histories across omitted frames. Use adjacent frames for rolling readout and ghosts. Verify the assembled clip's frame count, transfer metadata and time base. Identify retimed inspection copies separately.
+
 ### Scene-linear effects and changing water
 
 For a finished HDR shot, use floating RGB from the renderer for every colour sample. A timing ledger may drive an effect but a display plate cannot supply lighting. Keep the original working space, shutter, registered assets, frame rate and output dimensions. Check the source and inherited assets before running the [North Passage recipe](../../../examples/make-it-real/README.md#scene-linear-effects-and-changing-water).

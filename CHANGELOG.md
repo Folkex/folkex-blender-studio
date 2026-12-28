@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.0 · Capillary contact and refraction · 28 December 2026
+
+- Model bead pinning, relaxation, pairwise coalescence and trailing satellite release on the original triangles.
+- Record volume transfers, contact events and swept film geometry separately. Reject saturated surface pools when attaching the shot.
+- Add two scales of refracting foam cells and curved submerged pockets with three index bands. Retain the existing FLIP, spray, wake and air records.
+- Provide a local Blender recipe and numerical tests for deformation, static adhesion, volume balance and release.
+
 ## 0.19.0 · Bubbles and runoff · 28 December 2026
 
 - Add a 10 cm FLIP option for the registered inlet. Store projected water velocity near the rocks, retaining the original 20 cm recipe.

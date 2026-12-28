@@ -28,6 +28,33 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Capillary contact and refraction
+
+> Show how water beads merge and shed smaller drops, let them draw a thin receding trail, and compare refraction through foam and submerged bubbles. Keep the original flight.
+
+Begin with [Spindrift](#bubbles-and-runoff). Keep its complete 480-frame build, the same .blend, linked originals, camera path, Geo-Scatter 5.6.4 and Blender 5.2.6 profile. The [method](../../skills/folkex-blender-studio/references/make-it-real.md#capillary-contact-and-refraction) describes assumptions and scope. Use extra disk space for the new MDD streams, per-frame track samples and renders. This example uses the existing fine bank and remains dependent on the neighbouring Spindrift folder.
+
+```powershell
+$e = "examples/make-it-real"
+$src = "build/Spindrift"
+$dst = "build/Capillary"
+if (Test-Path $dst) { throw "Choose a clean build" }
+New-Item -ItemType Directory $dst
+foreach ($item in "SkyMaps","Spray.mdd") {
+    Copy-Item "$src/$item" $dst -Recurse -ErrorAction Stop
+}
+& $blender -b --disable-autoexec --offline-mode "$src/Spindrift.blend" --python-exit-code 2 -P "$e/meniscus.py"
+if ($LASTEXITCODE) { throw "Check the contact bake" }
+& $blender -b --disable-autoexec --offline-mode "$src/Spindrift.blend" --python-exit-code 2 -P "$e/capillary_shot.py"
+if ($LASTEXITCODE) { throw "Inspect the preset and original inputs" }
+```
+
+Reopen Capillary.blend offline with file scripts disabled. Inspect the Deposition directory. Drops.json records the mass ledger and pool counts. Events.json identifies the continuing bead and partner for each contact. Drops.mdd keeps centre, scale and normal in separate blocks. Trails.mdd uses six vertices per strip. Keep all of these paths and the earlier caches with the editable file. Reject pool overflow, unmatched frame counts or missing materials.
+
+For a macro check, use a 41 mm camera with a 36 mm sensor at (68.55231, 142.88630, 1.90396) m aimed at (68.803, 143.040, 1.781) m. Inspect frames 76 through 85. Follow a single event ID from approach to release and confirm two independent trajectories after separation. The underwater check uses a 65 mm lens near (60.943, 136.326, −0.920) m at frame 26. Underwater light rigs and extra fine rock grain belong only to paired inspection cameras.
+
+Use the [flight render recipe](#flip-around-rocks) with Capillary.blend and the Capillary destination, then pass `--capillary` to cinema_clouds.cjs. It reads the registered wave slopes from Spindrift. Reuse prior plates only if the patch is outside the camera and no reflection changes the shot. Rerun the optical and tracked finish on the whole sequence.
+
 ### Bubbles and runoff
 
 > Resolve finer waves around the same bank, entrain bubbles under a crest and let the returning spray roll down the rocks. Keep the original flight and show synchronized controls.

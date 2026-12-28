@@ -1,16 +1,26 @@
-# Folkex Studio · candidate 0.19.0
+# Folkex Studio · candidate 0.20.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.19.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.20.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 59 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 64 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 64 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 60 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 65 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 65 |
+
+## Capillary contact and refraction · 0.20.0
+
+The 480-frame contact bake used the original Spindrift landing records and rock triangles. The first 4,096-slot trial rejected 8,964 arrivals. After increasing capacity, an early render showed overly straight tracks. The final version adds unresolved surface relief, thinner traces and a slower drag response. It accepted 40,355 arrivals with no pool rejections. The previous Spindrift population accepted 36,888. The input impacts match, while the populations differ. The final bake recorded 8,431 merges and 16,141 releases. Up to 5,982 beads and 75,983 recent strip segments were active simultaneously.
+
+The largest relative volume residual per merge or split was below 1.5 × 10⁻¹⁵. The global residual of emitted minus retired, deposited and remaining bead water was below 7 × 10⁻¹⁴. The largest sampled projection error was under 0.018 mm. These checks refer to centreline contacts and numerical bookkeeping. They do not validate the visible cap shape or physical lifetimes against measured water. Parent liquid pressure is unchanged.
+
+An offline Blender reopen confirmed the new caches, matched the live and fading counts and verified all 38,864 tree instances at the sampled times. In the macro view, track 3534 joins another drop at frame 78, sheds a satellite at 81, joins a third drop at 82 and sheds another satellite at 85. The two-scale foam shader keeps the previous mask. The submerged shader uses three approximate relative indices. Finite path sampling can leave coloured speckles in extreme close-ups.
+
+All 86 Python tests and 19 JavaScript tests passed. Local Claude Code strict validation passed. Backup and hash checks matched all 60 files in both local installations. Distribution packages contain no licensed input scenes or rendered comparisons.
 
 ## Bubbles and runoff · 0.19.0
 

@@ -15,9 +15,10 @@ if os.name == "nt" and "FOLKEX_VDB_BIN" in os.environ:
     dll = os.add_dll_directory(os.environ["FOLKEX_VDB_BIN"])
 
 DT = 1 / 24
-DX = 0.20
+SCALE = 2 if __name__ == "__main__" and "--fine" in sys.argv[4:] else 1
+DX = 0.20 / SCALE
 O = np.array([48.0, 119.2, -3.2], dtype="f4")
-NZ, NY, NX = 40, 192, 160
+NZ, NY, NX = 40 * SCALE, 192 * SCALE, 160 * SCALE
 SLOTS = 24576
 
 
@@ -100,6 +101,7 @@ class Splash:
     def advance(self, impacts, mask, water, wind, hits):
         # The visual parcel layer receives momentum from the resolved contacts.
         # It never adds mass or momentum back to the grid.
+        self.landings = []
         rng = self.rng
         idx = np.flatnonzero(self.remaining > 0)
         dt = DT * 0.5
@@ -110,6 +112,8 @@ class Splash:
             p = self.xyz[idx] + dt * vel
             cells = nearest(p)
             land = mask[cells] > 0
+            if SCALE == 2:
+                self.landings.append(p[mask[cells] == 2].copy())
             np.add.at(hits, tuple(k[land] for k in cells), 0.72)
             drop = land | (water[cells] > 0.51) | (p[:, 2] < -0.8) | (p[:, 2] > 4.57)
             self.remaining[idx] -= dt
@@ -122,14 +126,15 @@ class Splash:
         positions = impacts[:, :3] * DX + O
         z = positions[:, 2]
         iy, ix = impacts[:, 1].astype(int), impacts[:, 0].astype(int)
-        reach = np.minimum((impacts[:, 2] + 2.6).astype(int), NZ - 1)
+        reach = np.minimum((impacts[:, 2] + 2.6 * SCALE).astype(int), NZ - 1)
         # Favor impacts with an escape path into air above the collision.
         speed = impacts[:, 3]
         eligible = (water[reach, iy, ix] < 0.37) & (z > -0.23) & (speed > 0.62)
-        eligible &= (ix >= 20) & (ix < NX - 20) & (iy >= 20) & (iy < NY - 20)
+        cut = 20 * SCALE
+        eligible &= (ix >= cut) & (ix < NX - cut) & (iy >= cut) & (iy < NY - cut)
         ids = np.flatnonzero(eligible)
         rate = np.minimum(8.0, 0.32 * (speed[ids] - 0.5) ** 1.7)
-        copies = np.floor(rate + rng.random(len(ids))).astype(int)
+        copies = np.floor(rate / (SCALE**3) + rng.random(len(ids))).astype(int)
         chosen = np.repeat(ids, copies)
         free = np.flatnonzero(self.remaining <= 0)
         if len(chosen) > len(free):
@@ -158,21 +163,15 @@ class Splash:
 def retain(wet, decay, pores, density, deposit, rock):
     """Deposit, drain down the surface band and dry with spatially variable retention."""
     source = clamp(density * 0.62 + clamp(deposit) * 0.86)
-    source = np.maximum.reduce(
-        [
-            source,
-            np.roll(source, -1, 0),
-            np.roll(source, 1, 0),
-            np.roll(source, -1, 1),
-            np.roll(source, 1, 1),
-            np.roll(source, -1, 2),
-            np.roll(source, 1, 2),
-        ]
-    )
+    spread = source.copy()
+    for axis in (0, 1, 2):
+        for direction in (-1, 1):
+            np.maximum(spread, np.roll(source, direction, axis), out=spread)
+    source = spread
     wet = wet * decay
     wet[:-1] = np.maximum(wet[:-1], wet[1:] * (0.91 + 0.058 * pores))
     wet += source * (1.0 - wet)
-    wet[rock > 0.65] = 0.0
+    wet[rock > 0.65 / SCALE] = 0.0
     return wet
 
 
@@ -205,6 +204,8 @@ def bake(home, root, out, frames=480):
     edge = smooth((border - 1.0) / 4.0)
     for name in ("Liquid", "White", "Film", "Tide"):
         (out / name).mkdir(parents=True, exist_ok=False)
+    if SCALE == 2:
+        (out / "Landings").mkdir()
     splash = Splash()
     wet = np.zeros(mask.shape, dtype="f4")
     tide = np.full(ids.shape, -1.45, dtype="f4")
@@ -237,9 +238,14 @@ def bake(home, root, out, frames=480):
             np.add.at(deposit, impact_cells, np.minimum(1.0, contacts[:, 3] * 0.38))
             selected, emitted, alive = splash.advance(contacts, mask, density, wind, deposit)
             mdd.write(splash.xyz.astype(">f4").tobytes())
+            if SCALE == 2:
+                np.save(out / "Landings" / f"Fall-{frame:04}.npy", np.concatenate(splash.landings))
             wet = retain(wet, decay, pores, density, deposit, rock)
+            # Retain the registered film atlas size and trilinear shader interface.
+            film = wet if SCALE == 1 else wet.reshape(40, 2, 192, 2, 160, 2).mean((1, 3, 5))
             mono(
-                out / "Film" / f"Film-{frame:04}.png", blur(wet, (0, 1, 2), 0.15).reshape(NZ * NY, NX)
+                out / "Film" / f"Film-{frame:04}.png",
+                blur(film, (0, 1, 2), 0.15).reshape(40 * 192, 160),
             )
             collision = clamp(deposit.sum(0))
             froth = clamp(
@@ -267,7 +273,9 @@ def bake(home, root, out, frames=480):
             # Count vertical columns containing two separated resolved layers.
             surfacing = (body > 0.45) & (mask == 0)
             starts = (~surfacing[:-1]) & surfacing[1:]
-            stacked = (starts.sum(axis=0) >= 2) & (blend > 0.99) & (~inside[17:-1].any(axis=0))
+            stacked = (
+                (starts.sum(axis=0) >= 2) & (blend > 0.99) & (~inside[17 * SCALE : -1].any(axis=0))
+            )
             wet_cells = (np.abs(rock) < 0.16) & (z > 0.11) & (wet > 0.45) & (edge > 0.99)
             row = [frame, int(selected), emitted, alive, int(wet_cells.sum()), int(stacked.sum())]
             stats.append(row)
@@ -287,6 +295,7 @@ def bake(home, root, out, frames=480):
                     "split_columns",
                 ],
                 values=stats,
+                dx=DX,
                 slots=SLOTS,
             )
         )

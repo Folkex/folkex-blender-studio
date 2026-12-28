@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.0 · Bubbles and runoff · 28 December 2026
+
+- Add a 10 cm FLIP option for the registered inlet. Store projected water velocity near the rocks, retaining the original 20 cm recipe.
+- Seed buoyant air parcels below breaking crests. Transport them with the local current and render refractive pockets inside the liquid density field.
+- Place runoff on the original triangles using recorded spray landings. Add gravity, pinning, thinning and submersion checks.
+- Document matched underwater and macro inspections and test the transport logic without distributing licensed data.
+
 ## 0.18.0 · FLIP around rocks · 28 December 2026
 
 - Survey the original bank and simulate a three-dimensional free surface with a local CUDA FLIP and PIC solver. Keep the registered swell and breakers outside the patch.

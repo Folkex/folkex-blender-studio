@@ -1,16 +1,26 @@
-# Folkex Studio · candidate 0.18.0
+# Folkex Studio · candidate 0.19.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.18.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.19.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 58 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 63 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 63 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 59 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 64 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 64 |
+
+## Bubbles and runoff · 0.19.0
+
+The registered 32 × 38.4 × 8 m bank used 320 × 384 × 80 cells and 20,187,040 liquid particles. Twenty-five transformed rock groups intersect the finer bank test. The three additional groups from the 20 cm broad phase were outside the box. The complete source geometry remains in the scene. A 152-frame warm-up preceded 480 frames at 24 fps, six substeps per frame and 60 pressure iterations per substep. The mean final divergence ratio was 0.00476 and the maximum was 0.01029. Five advection limits occurred at frame 15. Some particles approached the upper boundary from frame 330 onward. Increase the free space above the crest for a later close inspection. These numbers describe a visual effects setup.
+
+The shot seeded 548,301 bubble parcels and 36,888 attached drops from spray contact. The maximum simultaneous counts were 32,711 and 4,048. The longest measured path on a rock was 2.06 m. The largest sampled contact projection error against the source triangles was 0.019 mm rounded up. This measures numerical attachment, not physical accuracy. Neither secondary population feeds back into the liquid.
+
+The reopened file matched the sampled liquid depth, spray and secondary counts at frames 1, 11, 26, 78, 88, 132, 241 and 480. The count check separates live tracks from those still large enough to instance. The first 104 frames of all three motion streams used for early renders matched the full caches byte for byte. At frame 26 the liquid mesh grew from 81,130 to 358,220 vertices. Cycles omits deformation blur on that changing topology. The flight uses the registered 36-frame visibility window from Inlet. Cloud poses and projected gas diagnostics matched the previous run.
+
+All 77 Python and 19 JavaScript tests passed. Claude Code strict validation passed locally. Both local installations matched all 59 files after backup. Licensed scenes and all derived inspection media stay local.
 
 ## FLIP around rocks · 0.18.0
 

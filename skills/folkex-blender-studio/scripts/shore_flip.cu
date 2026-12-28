@@ -137,12 +137,12 @@ extern "C" __global__ void gather(float3* pos,float3* vel,const unsigned char* s
  }
  float x=p.x,y=p.y,z=p.z;
  int k=cell(x,y,z);
- if(solid[k]==0 && sdf[k]<.42f && z>13.6f && z<32.f){
+ if(solid[k]==0 && sdf[k]<2.1f*DX && z*DX>2.72f && z*DX<6.4f){
   float a=sdf[k+1]-sdf[k-1],b=sdf[k+NX]-sdf[k-NX],c=sdf[k+L]-sdf[k-L];
   float f=rsqrtf(.0001f+a*a+b*b+c*c);
   a*=f;b*=f;c*=f;
   float incoming=-(v.x*a+v.y*b+v.z*c);
-  if(incoming>.36f && (qty[3*N+k+2*L]<3.0f || z>17.5f) && c>-.54f){
+  if(incoming>.36f && (qty[3*N+k+2*L]<3.0f || z*DX>3.5f) && c>-.54f){
    int j=atomicAdd(count,1);
    if(j<MAXHIT){
     float* q=hits+8*j;

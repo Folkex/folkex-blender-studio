@@ -17,13 +17,16 @@ home = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(home / "skills/folkex-blender-studio/scripts"))
 from surf import floor_level
 
-shape = (160, 192, 40)
-dx = 0.20
+scale_factor = 2 if __name__ == "__main__" and "--fine" in sys.argv[2:] else 1
+shape = tuple(i * scale_factor for i in (160, 192, 40))
+dx = 0.20 / scale_factor
 origin = np.array([48.0, 119.2, -3.2])
 centre = origin + dx * 0.5
 
 
 def solids(root):
+    if (root / "Bank.npz").exists():
+        raise FileExistsError("Use a fresh bank folder")
     transforms = json.loads((root / "Stones.json").read_text())
     bed = np.load(root / "Bed.npy").reshape(641, 495, 3)
     x, y, z = [centre[i] + np.arange(count) * dx for i, count in enumerate(shape)]
@@ -55,7 +58,7 @@ def solids(root):
         level.copyToArray(box)
         np.minimum(acc, box, out=acc)
         hits += 1
-    rock = acc.T < 0.021
+    rock = acc.T < dx * 0.105
     mask = np.where(ground, 1, 0).astype("u1")
     mask[rock] = 2
     mask[0] = mask[-1] = 1

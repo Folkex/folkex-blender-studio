@@ -28,6 +28,41 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Bubbles and runoff
+
+> Resolve finer waves around the same bank, entrain bubbles under a crest and let the returning spray roll down the rocks. Keep the original flight and show synchronized controls.
+
+Start with the verified [Inlet build](#flip-around-rocks) and the same Blender profile, licensed libraries, volume Python, GPU Python and registered fields. The original camera, weather, momentum exchange in the wake, shore foam and maximum age of the water film stay registered. The detail solve uses 10 cm cells. A fresh folder needs space for the density, contacts, projected velocity crop, VDB frames, film maps, point streams and renders. The supplied scripts are specific to North Passage. Review the [method and limits](../../skills/folkex-blender-studio/references/make-it-real.md#bubbles-and-runoff) first.
+
+```powershell
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+$dest = "build/Spindrift"
+$source = "build/Surge/Inlet.blend"
+if (Test-Path $dest) { throw "Use a clean build folder" }
+New-Item -ItemType Directory $dest
+foreach ($name in "Stones.json","Stone01.npz","Stone03.npz","Bed.npy","Beach.npz","Surf.mdd","Spray.mdd","SkyMaps","Coupled") {
+    Copy-Item "build/Surge/$name" $dest -Recurse -ErrorAction Stop
+}
+$env:FOLKEX_VDB_BIN = Split-Path $blender
+& $volumePython -I -B "$e/bank_sdf.py" $dest --fine
+if ($LASTEXITCODE) { throw "Verify the fine bank" }
+& $gpuPython -I -B "$s/shore_flip.py" "$dest/Bank.npz" "$dest/FLIP" --fine --steps 6 --iterations 60 --warm 152 --blend .9695
+if ($LASTEXITCODE) { throw "Inspect the projection" }
+& $gpuPython -I -B "$s/entrainment.py" $dest
+if ($LASTEXITCODE) { throw "Inspect the current field" }
+& $volumePython -I -B "$e/bank_cache.py" $dest "$dest/Surface" 480 --fine
+if ($LASTEXITCODE) { throw "Inspect the impact records" }
+& $blender -b --disable-autoexec --offline-mode $source --python-exit-code 2 -P "$e/runoff.py" -- $dest
+if ($LASTEXITCODE) { throw "Inspect visible tracks" }
+& $blender -b --disable-autoexec --offline-mode $source --python-exit-code 2 -P "$e/spindrift.py"
+if ($LASTEXITCODE) { throw "Review dependencies and caches" }
+```
+
+Reopen `Spindrift.blend` offline with automatic execution off. Match the live counts in `Air.json` and `Drops.json` to the nonzero scale vectors in the corresponding MDD frame. The node graph discards fading instances at or below a scale-vector length of 0.000001 m. Compare the evaluated geometry count to the number above that threshold. Zero droplets are expected before spray first lands. Confirm the moving liquid, refractive instances, changing depth field, spray counts and the original ten tree models at both ends of the shot. The new point caches store positions, scale and, for the beads, normals in separate blocks per frame. Keep them beside the file. The surf and wet mask sequences remain under Surface.
+
+Render the full range using the same [Inlet camera recipe](#flip-around-rocks), with `Spindrift.blend`, the new destination and `--spindrift` on the cloud step. Keep the previous optical passes. Check the full flight, the low camera and a fixed bank camera. A submerged lens and a separate macro view are useful because millimetre-scale bubbles and beads are smaller than a pixel in the chase shot. Apply the same test lights and any inspection detail to both sides of a close comparison. Keep the original scene file and the two local libraries intact.
+
 ### FLIP around rocks
 
 > Keep the flight and the existing shore. Resolve the first impact in three dimensions. Show the waterline before, during and after the crest. Compare wet reflections separately at the same instant.

@@ -18,6 +18,8 @@ The local North Passage study retained the Breakers terrain, vegetation, wind, s
 
 The limited pool launched 657,319 visual parcels over the shot. At frame 26 the reopened scene exposed 24,575 live parcels. Counts matched the baked records at seven sampled times, including both ends. The wet material follows density, impact deposition, drainage and drying in the bank volume. Outside that area it follows a decaying waterline. The liquid patch receives no reaction from secondary spray. The reconstructed mesh changes topology and Cycles omits its deformation blur.
 
+A grazing view revealed a boundary highlight in the first attachment. Transferring the water depth attribute and matching height to the animated swell reduced the discontinuity. Seven frames in the reopened Inlet scene had a non-constant depth attribute and the original spray counts. The shot revision covers the first 36 frames. From frame 37 the entire solver box is more than 32 m behind the moving camera. The remaining native Surge plates can be retained for this particular edit. Recheck visibility for any other camera, especially in reflections.
+
 The local suite passed 71 Python tests and 19 JavaScript tests. A separate six-frame GPU smoke run used the registered bank. Claude Code strict validation passed locally. Each installed copy matched all 58 personal archive files after backup. Directory review remains separate.
 
 ## Breakers, branches and light · 0.17.0

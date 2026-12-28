@@ -372,13 +372,130 @@ def bake():
     print("Saved", target)
 
 
+def transition():
+    """Match the outer band to the evaluated swell while preserving the resolved impact."""
+    obj = s.objects["FLIP | overtopping water"]
+    sea = s.objects["Fjord | animated water"]
+    probe = sea.copy()
+    probe.name = "Reference | undisturbed crest heights"
+    s.collection.objects.link(probe)
+    probe.hide_set(True)
+    probe.hide_render = True
+    surf = probe.modifiers["Spilling crests and stored foam"]
+    g = surf.node_group.copy()
+    surf.node_group = g
+    output = next(n for n in g.nodes if n.type == "GROUP_OUTPUT")
+    last = output.inputs[0].links[0].from_node
+    assert last.bl_idname == "GeometryNodeSetPosition"
+    base = last.inputs["Geometry"].links[0].from_socket
+    g.nodes.remove(last)
+    center = node(g, "GeometryNodeInputPosition", 450, 830)
+    dist = node(g, "ShaderNodeVectorMath", 620, 830)
+    dist.operation = "DISTANCE"
+    assign(g, dist.inputs[0], center.outputs[0])
+    assign(g, dist.inputs[1], (64, 138.4, 0))
+    outer = math(g, "GREATER_THAN", dist.outputs["Value"], 38.0, 838, 830)
+    crop = node(g, "GeometryNodeDeleteGeometry", 1100, 520)
+    crop.domain = "POINT"
+    assign(g, crop.inputs["Geometry"], base)
+    assign(g, crop.inputs["Selection"], outer)
+    assign(g, output.inputs[0], crop.outputs[0])
+
+    g = bpy.data.node_groups.new("FLIP | meet the animated sea", "GeometryNodeTree")
+    for io in ("INPUT", "OUTPUT"):
+        g.interface.new_socket(name="Geometry", in_out=io, socket_type="NodeSocketGeometry")
+    src = node(g, "NodeGroupInput", 1010, 930)
+    out = node(g, "NodeGroupOutput", 1790, 830)
+    pos = node(g, "GeometryNodeInputPosition", -2090, 100)
+    x, y, z = split(g, pos.outputs[0], -1900, 115)
+    edges = []
+    for i, (coord, mid, r) in enumerate(((x, 64.0, 16.0), (y, 138.4, 19.2))):
+        level = 375 - 210 * i
+        d = math(g, "SUBTRACT", coord, mid, -1680, level)
+        d = math(g, "ABSOLUTE", d, 0.0, -1490, level)
+        edges.append(math(g, "SUBTRACT", r, d, -1300, level))
+    band = math(g, "MINIMUM", *edges, -1090, 280)
+
+    def ramp(inp, lo, hi, u, v):
+        n = node(g, "ShaderNodeMapRange", u, v)
+        n.interpolation_type = "SMOOTHERSTEP"
+        n.clamp = True
+        for i, t in enumerate((inp, lo, hi, 0.0, 1.0)):
+            assign(g, n.inputs[i], t)
+        return n.outputs[0]
+
+    # The reference keeps horizontal displacements and interpolated triangular faces.
+    info = node(g, "GeometryNodeObjectInfo", -1660, -530)
+    info.transform_space = "RELATIVE"
+    info.inputs["Object"].default_value = probe
+    cast = node(g, "GeometryNodeRaycast", -1220, -520)
+    assign(g, cast.inputs["Target Geometry"], info.outputs["Geometry"])
+    assign(g, cast.inputs["Source Position"], combine(g, x, y, 6.0, -1470, -715))
+    cast.inputs["Ray Direction"].default_value = (0.0, 0.0, -1.0)
+    cast.inputs["Ray Length"].default_value = 12.0
+    target = split(g, cast.outputs["Hit Position"], -952, -610)[2]
+    # Match the crest tangents across the join. Drop away below the wave outside the box.
+    noise = node(g, "ShaderNodeTexNoise", -1490, 765)
+    assign(g, noise.inputs[0], pos.outputs[0])
+    noise.inputs["Scale"].default_value = 0.38
+    noise.inputs["Detail"].default_value = 3.0
+    jitter = math(g, "SUBTRACT", noise.outputs[0], 0.5, -1240, 756)
+    jitter = math(g, "MULTIPLY", jitter, 2.0, -1030, 710)
+    margin = math(g, "ADD", band, jitter, -820, 510)
+    influence = ramp(margin, 9.8, 4.1, -615, 623)
+    inner = ramp(band, 0.38, 1.76, -616, 287)
+    alpha = math(g, "MULTIPLY", influence, inner, -387, 433)
+    top = ramp(z, -3.21, -2.57, -610, -180)
+    active = math(g, "MULTIPLY", top, cast.outputs["Is Hit"], -380, -195)
+    alpha = math(g, "MULTIPLY", alpha, active, -130, 380)
+    bias = math(g, "SUBTRACT", margin, 2.21, -615, -460)
+    bias = math(g, "MULTIPLY", bias, 0.004, -395, -456)
+    gap = math(g, "SUBTRACT", target, z, -383, -680)
+    rise = math(g, "ADD", gap, bias, -166, -505)
+    delta = math(g, "MULTIPLY", rise, alpha, 150, 270)
+    move = node(g, "GeometryNodeSetPosition", 1470, 826)
+    assign(g, move.inputs["Geometry"], src.outputs[0])
+    assign(g, move.inputs["Offset"], combine(g, 0.0, 0.0, delta, 750, 430))
+    # Carry bathymetry from the actual displaced triangles to the new liquid mesh.
+    depth = node(g, "GeometryNodeInputNamedAttribute", -1660, -990)
+    depth.data_type = "FLOAT"
+    depth.inputs["Name"].default_value = "Water depth"
+    cast.data_type = "FLOAT"
+    assign(g, cast.inputs["Attribute"], depth.outputs["Attribute"])
+    keep = node(g, "GeometryNodeStoreNamedAttribute", 1750, 560)
+    keep.data_type = "FLOAT"
+    keep.domain = "POINT"
+    keep.inputs["Name"].default_value = "Water depth"
+    assign(g, keep.inputs["Geometry"], move.outputs[0])
+    assign(g, keep.inputs["Value"], cast.outputs["Attribute"])
+    out.location.x = 2075
+    assign(g, out.inputs[0], keep.outputs["Geometry"])
+    obj.modifiers.new("Swell matched perimeter", "NODES").node_group = g
+
+
+def refine():
+    target = folder / "Inlet.blend"
+    if target.exists():
+        raise FileExistsError(target)
+    if s.get("Project") != "North Passage | Surge":
+        raise ValueError("Use the checked Surge scene")
+    transition()
+    s.frame_set(26)
+    s.render.filepath = "//Waterline/Film-"
+    check()
+    bpy.ops.wm.save_as_mainfile(filepath=str(target), relative_remap=True, compress=True)
+    print("Saved", target)
+
+
 check()
 images = {}
-if s.get("Project") != "North Passage | Breakers":
+if sys.argv[-1] == "refine":
+    refine()
+elif s.get("Project") != "North Passage | Breakers":
     raise ValueError("Load the original Breakers file")
-if sys.argv[-1] == "export":
+elif sys.argv[-1] == "export":
     export()
 elif sys.argv[-1] == "attach":
     bake()
 else:
-    raise ValueError("Choose export or attach")
+    raise ValueError("Choose export, attach or refine")

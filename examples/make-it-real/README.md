@@ -59,12 +59,16 @@ if ($LASTEXITCODE) { throw "Review the cache bindings and linked models" }
 Reopen `Surge.blend` offline with automatic execution disabled. Verify the original dependencies. Check `Surface/Liquid`, `White`, `Film` and `Tide` at frames 1, 26, 88 and 480. Inspect `Surface/Impact.mdd` against the active counts in `Surface/Shore.json`. Keep the entire Surface directory beside the scene, along with the copied files and external libraries. Check the contact line across the density blend region. Keep the control scene intact.
 
 ```powershell
-& $blender -b --disable-autoexec --offline-mode "$dest/Surge.blend" --python-exit-code 2 -P "$e/cinema_render.py" -- Frames 5 100 1 480
+& $blender -b --disable-autoexec --offline-mode "$dest/Surge.blend" --python-exit-code 2 -P "$e/surge.py" -- refine
+if ($LASTEXITCODE) { throw "Inspect the sea height and depth bindings" }
+& $blender -b --disable-autoexec --offline-mode "$dest/Inlet.blend" --python-exit-code 2 -P "$e/cinema_render.py" -- Frames 5 100 1 480
 if ($LASTEXITCODE) { throw "Check the render and missing data report" }
 node "$e/cinema_clouds.cjs" --surge
 if ($LASTEXITCODE) { throw "Review plate registration" }
 & $gpuPython -I -B "$s/cfd_view.py" build/jet-low "$dest/Clouds" "$dest/Optics"
 ```
+
+The refine step uses a hidden copy of the original swell with the local recess removed. Vertical rays sample the displaced triangles and transfer their Water depth field. A smooth band brings the reconstructed surface to the measured height before it sinks below the sea. Check that the output mesh has a nonconstant Water depth attribute, then inspect the reflection through the boundary at grazing incidence. A missing field makes the entire insert look shallow.
 
 Use the registered gas solution from the same low flight. The commands above follow the example's `build/jet-low` naming. Finish with the existing [encoding and lens pass](#cycles-and-geo-scatter). Compare to the 0.17.0 flight at 24 fps. For a clearer test, place a 41 mm lens on a 36 mm sensor at (56, 125, 6.25) m looking at (65, 136.5, 2.01) m. Render the first 120 frames in both scenes, with the camera fixed and shutter blur off. Inspect the contact spray at frame 26. At frame 88 use 55 mm and restore only the materials from each rock's `Linked original` mesh in a temporary shot to isolate the film. Review [scope and checks](../../skills/folkex-blender-studio/references/make-it-real.md#flip-around-rocks) before using the result.
 

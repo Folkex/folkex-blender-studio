@@ -175,7 +175,8 @@ class Distribution(unittest.TestCase):
                     "examples/make-it-real/capillary_shot.py", "examples/make-it-real/light_surface.py",
                     "examples/make-it-real/littoral.py", "examples/make-it-real/prism.py",
                     "examples/make-it-real/slipstream.py", "examples/make-it-real/dewpoint.py",
-                    "examples/make-it-real/readout.py"}
+                    "examples/make-it-real/readout.py",
+                    "examples/make-it-real/latitude.py"}
         listed = {line.strip() for line in files["LICENSE"].decode().splitlines()
                   if line.strip().endswith(".py")}
         self.assertEqual(listed, expected)

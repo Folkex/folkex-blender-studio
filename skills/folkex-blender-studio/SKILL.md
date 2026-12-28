@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For [linear HDR, dual exposure or film response](references/make-it-real.md#linear-hdr-and-dual-exposure), verify the Blender working space and use scene-linear RGB EXR. Keep the simulated mosaic, floating capture, HDR delivery and any display overlays separate. Report clipping in both branches.
+
 For [rolling shutter, sensor noise or internal lens reflections](references/make-it-real.md#sensor-and-internal-reflections), retain the source timing, test fast edges and compare noise and reflection paths separately. Identify simulated camera settings.
 
 For [autofocus, breathing or condensation](references/make-it-real.md#focus-and-condensation), preserve the original plate. Meter the subject and glass separately. Test magnification alone and fork thermal controls from identical wet glass.

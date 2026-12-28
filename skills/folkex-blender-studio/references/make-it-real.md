@@ -278,6 +278,26 @@ flight.render(seconds, placeSceneAt, {
 - **Wind.** Gusts vary with position and time. The same field at water level can modulate the detail grid's small ripples. Update `weather.lake.material.uniforms.uBreeze.value.set(airflow.crosswind, airflow.headwind, airflow.turbulence)` when using that grid. Reset to zero on bypass. The model leaves the flight trajectory untouched.
 - **Checks.** Seek to a banked frame. Compare dry and moist air, opposite crosswinds, calm and turbulent flow, and exhaust at ambient temperature. Confirm that only the intended local effects disappear. Keep any estimated video depth and final grading downstream of the 3D pass. Avoid claiming measured temperatures, aerodynamic accuracy or full computational fluid dynamics.
 
+### Linear HDR and dual exposure
+
+Start with a fresh RGB OpenEXR from the Cycles scene. In the default Blender working space use scene-linear Rec.709 primaries, 32-bit float and lossless ZIP. Keep the original exposure, motion blur and camera transform. Check the active view layer, linked assets, fluid caches, scan timing and original sampling settings. Disable the display transform on file export by selecting a scene-linear EXR output. Record any renderer clamp. A display PNG, camera movie or sky dome cannot supply the original scene radiance. Check project color management separately, since an EXR extension alone does not identify the primaries or transfer function.
+
+For a trusted local render use a Python environment with NumPy and OpenCV built with OpenEXR. Run from the installed skill folder.
+
+```sh
+python -I -B scripts/dual_exposure.py render.exr out --ev 0 --stops 6 --frame 1
+```
+
+Use a new destination and even dimensions. Supply only three floating colour channels. A co-timed pair shares one motion integration. The shorter path collects less light without inventing motion at another time. Set the effective long exposure in stops relative to the input. Set the gap between one and nine stops. Use the same frame ID to replay photon, read and row noise. Changing the ID creates another draw while the pixel and column pattern stays fixed.
+
+- Each RGGB branch has a 24,000 electron well, a 512 code black pedestal and a 14-bit digital ceiling. The capture model includes fixed response, Poisson noise, line and column offsets and read noise. Negative radiance contributes zero charge. The source is preserved.
+- The knee moves from the long reading to the normalized short reading between 71% and 95% of range. Merge before colour interpolation. Inspect `long_over`, `recovered` and `both_over` in Capture.json. They count nominal well overflows before noise. Actual ADC maxima are separate. Sites beyond both wells have no recoverable detail in the merged measurement.
+- Mosaic.npz contains unsigned integer planes, exposure metadata and the RGGB layout. Merged.exr is a floating estimate in source exposure units. This synthetic pair cannot stand in for a manufacturer's camera file. No camera-specific spectral calibration or second time sample is implied.
+- Long.png and Short.png use their own exposure levels. Film.png develops the merged exposure through three smooth log-exposure density curves with a toe, unequal layer slopes and a shoulder. This is an original print simulation. Compare against the same curve on the long exposure alone. Test clipped reflections with a common four-stop pull before printing.
+- PQ.png contains full-range 16-bit BT.2020 PQ code values for a dedicated encoder. It uses a separate hue-preserving display transform with 203 nit diffuse white and a 1,000 nit asymptote. Tag the converted video for BT.2020 non-constant luminance and ST 2084 and review on a suitable display. Keep an SDR comparison for ordinary players.
+
+The North Passage example keeps its atmospheric and wet camera overlays separate. It registers a filtered print difference to the original rolling scan, follows focus and breathing, attenuates the difference behind droplets and mist, then reapplies the internal reflections and prior noise texture. This is a display composite. Only the Cycles plates, mosaics and merged HDR supply linear capture measurements. Never describe the older effects as native HDR.
+
 ### Sensor and internal reflections
 
 Preserve the master and check the source frame times, colour encoding, existing flare, shutter blur, grain and exposure. Work from linear passes when supplied. If only the finished image is available, identify the estimated response explicitly. A display plate cannot restore clipped highlights, occluded geometry or the original raw photocharge.

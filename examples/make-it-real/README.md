@@ -28,6 +28,31 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Linear HDR and dual exposure
+
+> Use scene-linear Cycles values for two simultaneous exposures. Show the normalized highlight recovery, the film print and a comparison with the previous wet flight.
+
+Follow the [capture guide](../../skills/folkex-blender-studio/references/make-it-real.md#linear-hdr-and-dual-exposure). Preserve the entire [Readout](#sensor-and-internal-reflections) edit. Verify its master, libraries, plate hashes and all 480 camera samples. Use the approved offline Blender profile and OptiX settings. This local shot uses the original five samples per pixel and retains the indirect clamp of four. The direct clamp is disabled.
+
+```powershell
+$d = "build/Latitude"
+New-Item -ItemType Directory "$d/Final" -ErrorAction Stop
+Copy-Item build/Readout/Final/After.mp4 "$d/Final/Previous-After.mp4" -ErrorAction Stop
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+& $blender -b --disable-autoexec --offline-mode build/Prism/Prism.blend --python-exit-code 2 -P "$e/cinema_render.py" -- Latitude 5 100 1 36
+& $blender -b --disable-autoexec --offline-mode build/Surge/Surge.blend --python-exit-code 2 -P "$e/cinema_render.py" -- Latitude 5 100 37 480
+& $python -I -B "$s/flight_negative.py" $d
+& $python -I -B "$e/latitude_view.py" "$d/Mosaic/Mosaic-0001.npz" "$d/Final/Exposure.html"
+& $blender -b --disable-autoexec --offline-mode build/Readout/Readout.blend --python-exit-code 2 -P "$e/latitude.py"
+```
+
+The second command for Cycles applies only to this locked flight. All 444 source plates from frame 37 on matched the inherited Littoral tail byte for byte. Recheck against Prism/Plates.json before reuse. A changed scene needs its own matching capture and registered effects. Never reuse the old tail for new camera motion.
+
+Open Exposure.html locally. Each slider position develops both embedded RGGB arrays again in the browser. Keep the page private when the frame is restricted. Supply a different Mosaic.npz file to inspect another frame.
+
+Use `--first 1 --last 36` for the opening. Optional `--follow` waits for the next EXR during an ongoing render. For a single original render without the previous camera layers, use the standalone command in the capture guide. The five edit channels show the Readout reference, long exposure, short exposure, clean film and complete SDR composite. Mute from the top down. The final overlay uses screen-space registration. Use the clean Merged and PQ sequences for HDR inspection. The licensed study files and captures remain local.
+
 ### Sensor and internal reflections
 
 > Keep the complete wet flight. Let the camera read the water line by line, trace additional internal reflections and show how the sensor texture changes with exposure. Include isolated controls.

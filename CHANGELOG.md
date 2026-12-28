@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.27.0 · Latitude · 28 December 2026
+
+- Add 32-bit scene-linear Cycles capture, co-timed 14-bit RGGB exposures, a recoverable mosaic archive and floating HDR fusion.
+- Develop a three-layer film response and a separate BT.2020 PQ transform. Register the print to the existing Readout effects without using a movie as a RAW source.
+- Add a five-channel Blender review edit and numerical checks for clipping, shadow precision, transfer functions and lossless EXR replay.
+
 ## 0.26.0 · Creature shots and corrective motion · 28 December 2026
 
 - Compare raw rotation with the evaluated bend on a constrained joint. Check mirrored ranges, lid clearance, action compatibility and the middle of a pose switch.

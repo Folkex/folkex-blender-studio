@@ -72,7 +72,15 @@ s.render.fps = 24
 spec = sys.argv[sys.argv.index("--") + 1 :]
 if len(spec) != 5 or not spec[0].isalnum():
     raise ValueError("Pass folder, samples, percentage, first frame and last frame")
-target = base / spec[0]
+linear = spec[0] == "Latitude"
+if linear:
+    s.render.image_settings.file_format = "OPEN_EXR"
+    s.render.image_settings.color_mode = "RGB"
+    s.render.image_settings.color_depth = "32"
+    s.render.image_settings.exr_codec = "ZIP"
+    s.render.use_lock_interface = True
+    log("Capture", "Scene-linear, RGB float32, ZIP", s.cycles.sample_clamp_indirect)
+target = home / "build/Latitude/Linear" if linear else base / spec[0]
 target.mkdir(exist_ok=True)
 s.cycles.samples = int(spec[1])
 s.render.resolution_percentage = int(spec[2])
@@ -81,7 +89,8 @@ start = int(spec[3])
 stop = int(spec[4])
 if not (1 <= start <= stop <= 480):
     raise ValueError("Choose frames 1 to 480")
-if any((target / f"clean-{i:04d}.png").exists() for i in range(start, stop + 1)):
+extension = "exr" if linear else "png"
+if any((target / f"clean-{i:04d}.{extension}").exists() for i in range(start, stop + 1)):
     raise FileExistsError("Use a clean output range")
 s.frame_set(start)
 counts = collections.Counter()

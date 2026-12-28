@@ -1,16 +1,24 @@
-# Folkex Studio · candidate 0.26.0
+# Folkex Studio · candidate 0.27.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.26.0 adds [creature shot checks](../skills/folkex-blender-studio/references/creature-shots.md) and [corrective diagnostics](../skills/folkex-blender-studio/references/rigging.md#a-joint-bends-but-the-surface-correction-stays-still).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.27.0 adds [linear HDR capture](../examples/make-it-real/README.md#linear-hdr-and-dual-exposure) alongside [creature shot checks](../skills/folkex-blender-studio/references/creature-shots.md) and [corrective diagnostics](../skills/folkex-blender-studio/references/rigging.md#a-joint-bends-but-the-surface-correction-stays-still).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 77 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 82 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 82 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 80 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 85 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 85 |
+
+## Latitude · 0.27.0
+
+On the opening Cycles frame the peak channel value was 3,313.10. At the inherited exposure, 67,991 of 921,600 photosites exceeded the long well before noise. A second response six stops down retained 65,246 of them. The remaining 2,745 exceeded both. These figures measure the simulated sensor, independently of the SDR comparison with Readout. The default test suite covers fusion, clipping, sensitometry and PQ. Run the additional OpenCV round trip in the camera environment.
+
+All 480 frames were rendered from the original Cycles scenes with the inherited five samples and indirect clamp. The short branch retained 27,761,613 of 28,248,118 nominal long overflows (98.28%). In 212 frames it contained all of them. Blender reported changing topology on the overtopping FLIP surface and suppressed deformation blur on that mesh. The offline viewer reproduced the opening print to within 0.52 of an 8-bit step per channel at zero adjustment. The five-channel edit reopened with its source camera and passed 11 preview comparisons.
+
+The default suite ran 140 Python cases with one optional OpenCV skip. All seven new tests passed in the camera environment, including the skipped RAW round trip. All 19 JavaScript tests passed. Claude Code strict validation passed with the existing marketplace install advisory. Both personal installations matched the 80-file archive. The two plugin drafts each contained 85 files.
 
 ## Creature shots and corrective motion · 0.26.0
 

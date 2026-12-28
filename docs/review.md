@@ -1,16 +1,26 @@
-# Folkex Studio · candidate 0.22.0
+# Folkex Studio · candidate 0.23.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.22.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.23.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 66 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 71 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 71 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 69 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 74 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 74 |
+
+## Wet camera cover · 0.23.0
+
+The parent flight has no direct spray crossings on the modelled cover. The nearest projected miss was 2.89 m. Slipstream explicitly adds a secondary spray population from rising wake samples. Its 100,071,860 synthetic trajectories yielded 146 front-to-back arrivals. Replaying them from the launch records placed every contact within 0.006 mm of the moving plane. This checks numerical registration. Real droplet counts, wetting parameters and aperture blur remain uncalibrated.
+
+The surface run recorded 159 coalescences and a maximum of 172 resident beads at frame 245. The volume proxy balanced across resident water, shedding and removal at every frame. On the 1280 × 720 image, bead 104 reached (1047, 659) at frame 230. With the air term disabled it reached (679, 434). With only gravity disabled it reached (1018, 320). All three passes use the same arrivals.
+
+Blender 5.2.6 reopened both scenes and the 480-image overlay offline. The original geometry samples and camera metadata matched. Five sequencer checks, including the same frame with the layer enabled and muted, differed from the external composites by at most three code values per channel. The original recording is retained as a byte-identical control. The final movie adds a plate-dependent lens pass over the completed Prism shot.
+
+All 109 Python and 19 JavaScript tests passed. Claude Code strict validation passed with its existing marketplace install-line advisory. Both local installs match the 69-file archive after backup. Review media and linked production assets stay local.
 
 ## Dispersion and foam interactions · 0.22.0
 

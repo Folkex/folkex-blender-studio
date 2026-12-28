@@ -278,6 +278,19 @@ flight.render(seconds, placeSceneAt, {
 - **Wind.** Gusts vary with position and time. The same field at water level can modulate the detail grid's small ripples. Update `weather.lake.material.uniforms.uBreeze.value.set(airflow.crosswind, airflow.headwind, airflow.turbulence)` when using that grid. Reset to zero on bypass. The model leaves the flight trajectory untouched.
 - **Checks.** Seek to a banked frame. Compare dry and moist air, opposite crosswinds, calm and turbulent flow, and exhaust at ambient temperature. Confirm that only the intended local effects disappear. Keep any estimated video depth and final grading downstream of the 3D pass. Avoid claiming measured temperatures, aerodynamic accuracy or full computational fluid dynamics.
 
+### Wet camera cover
+
+Establish which surface is exposed to water. Register the view transform, cover offset, field of view, timing and gravity. For a chase shot the airplane and camera can have different velocities. Keep the shot's existing grade and lens processing in both versions.
+
+1. Intersect live world-space particles with the moving rectangle between frames. Reject back-face crossings, discontinuous cache slots and off-window points. Count direct hits separately. A near miss cannot wet the cover. If the shot calls for *new* spray, sample an explicit secondary distribution from the parent flow. Preserve its seed, launch velocity, particle ID and impact time. Never describe those contacts as observations from the original cache.
+2. Project airflow, gravity and camera acceleration onto the tilted cover. Pin small beads, allow larger beads to slide, and conserve the radius-cubed budget through breakup and coalescence. Record water lost to the film, drying and departures. Keep streaks in window coordinates. To inspect causality, replay the same hit ledger with one force disabled at a time.
+3. Build a thickness field from the caps and residual streaks. Bend source rays at a flat entrance and a curved water surface. Check that a flat parallel slab has zero directional offset. Examine highlights, menisci, motion softness and refraction across a straight background edge. Keep the dry image exactly intact away from the matte.
+4. Check a pre-impact frame, first contact, maximum load and runoff at delivery size. Mute the upper layer in the edit to recover the parent. Recompute refraction after changing the underlying pixels or framing.
+
+The North Passage preset uses `lens_spray.py`, `wet_glass.py` and `lens_optics.py` in order. The first two use NumPy. The third also needs OpenCV. It expects the registered 480-frame Prism take at 24 fps, its original three transforms per frame, the wake MDD and eight-channel flight measurements. Use a fresh output folder. Do not point the preset at unrelated videos or silently fill absent caches.
+
+The sampled ejection envelope, retention, effective defocus, cover shear and streak decay are shot controls. The mass audit covers the bead solver. The optical film is a decaying reconstruction with a screen-space reflection estimate and reflected image borders. It cannot recover a hidden background or reproduce a calibrated multi-element lens. A full free-surface or compressible flow calculation would require different measurements and a coupled solver.
+
 ### Dispersion and foam interactions
 
 Use [Littoral](#sunlight-and-bursting-bubbles) as the reference. Keep the original light, cache timing, geometry, camera and exposure. Three observations are useful.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.0 · Slipstream · 28 December 2026
+
+- Check the existing spray against the travelling camera. Record secondary launch provenance, near misses and subframe cover impacts separately.
+- Resolve splash breakup, contact pinning, merging, sliding water and fading trails on the glass. Keep airflow, gravity and frame acceleration independently switchable.
+- Bend the finished image through the moving film, with a short shutter and controllable softness. Save straight-alpha layers and a separate Blender sequencer scene that preserves the Prism master.
+- Add registered comparison instructions and numerical checks. Keep the private shot, linked assets and generated media outside distribution archives.
+
 ## 0.22.0 · Dispersion and foam interactions · 28 December 2026
 
 - Trace three refracted and attenuated bands through the recorded Littoral wave. Retain the single-band bake for earlier shots.

@@ -28,6 +28,34 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Wet camera cover
+
+> Keep the full Prism flight and its timing. Show water striking the camera, bending the horizon and draining under gravity and moving air. Compare a second run with only the airflow term removed.
+
+Use the [wet cover guide](../../skills/folkex-blender-studio/references/make-it-real.md#wet-camera-cover). Start from the audited [Prism master](#dispersion-and-foam-interactions) with all of its original dependencies. Check the hash of the finished 1280 × 720 flight and wake cache against the registered build. The example requires Python with NumPy and OpenCV and the original offline Blender 5.2.6 profile. The private caches, films, Blender files and licensed assets are excluded from this repository. Run from the repository root with the original environment active.
+
+```powershell
+$s = "skills/folkex-blender-studio/scripts"
+$d = "build/Slipstream"
+if (Test-Path $d) { throw "Use a fresh build directory" }
+New-Item -ItemType Directory "$d/Final" -Force
+$plate = "$d/Final/Previous-After.mp4"
+Copy-Item "build/Prism/Final/After.mp4" $plate -ErrorAction Stop
+python -I -B "$s/lens_spray.py" build $d 1190
+if ($LASTEXITCODE) { throw "Check the registered trajectory, spray and contact data" }
+python -I -B "$s/wet_glass.py" build $d
+if ($LASTEXITCODE) { throw "Check the water balance" }
+python -I -B "$s/lens_optics.py" $plate $d Wet 1 480
+if ($LASTEXITCODE) { throw "Check wet plates and RGBA layers" }
+python -I -B "$s/lens_optics.py" $plate $d NoAir 182 277
+if ($LASTEXITCODE) { throw "Check the airflow comparison" }
+blender -b --disable-autoexec --offline-mode "build/Prism/Prism.blend" --python-exit-code 2 -P examples/make-it-real/slipstream.py
+```
+
+Review `Hits.json` before interpreting coverage. The original spray misses the cover. The new sampled mist is an explicit art-directed addition. The final number controls samples per rising wake emitter and affects the resulting dose. Each mode has a JSON budget and NumPy frame cache. Use `NoGravity` to remove weight alone or `Gravity` to remove both airflow and translation-induced acceleration. Impact velocities remain identical across runs.
+
+The edit opens on frame 230. In the Video Sequencer, channel 1 is the previous finished film and channel 2 is a straight-alpha image sequence. Mute channel 2 to inspect registration. Switch to the master scene for the original 3D environment. Keep the folder hierarchy intact. The finished shot uses `Wet/Wet-%04d.png` at 24 fps. Inspect the right-hand bead at 206–230 and the moving horizon on the left at 219–243. The optical layer depends on the source video and cannot be reused unchanged over a different plate.
+
 ### Dispersion and foam interactions
 
 > Keep the flight unchanged. Show the moving refracted bands on the submerged bank, catch the changing colour of a single film, then follow two neighbouring foam cells as they press together and fuse.

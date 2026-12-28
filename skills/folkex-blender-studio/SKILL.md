@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For [spray on the lens](references/make-it-real.md#wet-camera-cover), check actual crossings first. Keep secondary mist explicit. Move water in camera space and refract the locked shot through the resulting film. Compare identical arrivals with airflow off.
+
 For [underwater dispersion, iridescent films and interacting foam](references/make-it-real.md#dispersion-and-foam-interactions), preserve the parent wave and event IDs, trace each band through the water, and compare individual contacts using the same moving camera.
 
 For [caustics, bubble rupture and foam age](references/make-it-real.md#sunlight-and-bursting-bubbles), trace light from the actual sun, distinguish surface contact from expiry and audit each contact through loss or drainage. Preserve the underlying breaker mask.

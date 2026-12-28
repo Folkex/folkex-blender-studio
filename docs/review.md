@@ -1,16 +1,22 @@
-# Folkex Studio · candidate 0.25.0
+# Folkex Studio · candidate 0.26.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.25.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.26.0 adds [creature shot checks](../skills/folkex-blender-studio/references/creature-shots.md) and [corrective diagnostics](../skills/folkex-blender-studio/references/rigging.md#a-joint-bends-but-the-surface-correction-stays-still).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 75 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 80 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 80 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 77 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 82 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 82 |
+
+## Creature shots and corrective motion · 0.26.0
+
+The [preview planner](../skills/folkex-blender-studio/scripts/shot_review.py) counts regular samples and adds short, merged windows around events and boundaries. For frames 1–400 at 30 fps, a stride of ten and one contact at frame 49 with radius one give 46 distinct samples. This plans review without opening footage.
+
+The [Blender probes](../tests/check_animation.py) use synthetic data. They check a hold between equal keys, mismatched sampling phases, a redundant scale curve on a second track and a corrective input after Copy Transforms. In the last test, a raw value of −12° coexists with an evaluated local turn of +25°. Repeat the checks on the intended host version before relying on the measured values.
 
 ## Readout · 0.25.0
 

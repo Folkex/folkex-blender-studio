@@ -88,6 +88,7 @@ Read `review/audit/catalog.json` first. Resolve any archive differences or unrea
 | [Edge flow](../skills/folkex-blender-studio/references/edge-flow.md) | Loop placement, poles and deformation |
 | [Sculpting and surface fitting](../skills/folkex-blender-studio/references/sculpting.md) | Brush footprints, protected regions, projection and uneven topology |
 | [Anatomy](../skills/folkex-blender-studio/references/anatomy.md) | Skull landmarks, eye closure, silhouette and bending regions |
+| [Creature shots](../skills/folkex-blender-studio/references/creature-shots.md) | Sculpt clearance, projection, tiled paint, acting, conflicting tracks, light groups and missed preview frames |
 | [Rigging](../skills/folkex-blender-studio/references/rigging.md) | Control mappings, local axes, facial actions and skinning |
 | [Quadruped movement](../skills/folkex-blender-studio/references/movement.md) | Support, toe roll, root travel and action timing |
 | [Coat diagnosis](../skills/folkex-blender-studio/references/coat-diagnosis.md) | Guide direction, modifier order, attachment and pigmentation |
@@ -105,6 +106,7 @@ Run these checks after building the examples above. The dependency test delibera
 
 ```sh
 python -m unittest discover -s tests -v
+blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python tests/check_animation.py
 blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python tests/check_dependencies.py
 blender --background --factory-startup --disable-autoexec --offline-mode build/garden/Meadow.blend --python-exit-code 1 --python tests/check_scene.py
 blender --background --factory-startup --disable-autoexec --offline-mode build/coat/Coat-Study.blend --python-exit-code 1 --python tests/check_scene.py

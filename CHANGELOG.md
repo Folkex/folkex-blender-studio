@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.26.0 · Creature shots and corrective motion · 28 December 2026
+
+- Compare raw rotation with the evaluated bend on a constrained joint. Check mirrored ranges, lid clearance, action compatibility and the middle of a pose switch.
+- Check jaw and plate clearance, projection errors, UDIM paint, normal detail and generated rig controls before animating.
+- Diagnose missed glances, unsteady holds and conflicting NLA channels. Test each behavior with synthetic animation data in Blender.
+- Check occlusion, eye emission and motion across prop swaps when rebuilding a shot from passes.
+- Plan regular previews and separate full-speed checks at shot boundaries and contact frames. Preserve fractional frame rates and report missed endpoints.
+
 ## 0.25.0 · Readout · 28 December 2026
 
 - Estimate centred row timing from adjacent frames with forward and backward motion checks. Dampen motion at unsupported boundaries.

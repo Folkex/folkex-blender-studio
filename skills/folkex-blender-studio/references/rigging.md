@@ -632,6 +632,54 @@ When bone selection is difficult, check viewport visibility first. **In Front** 
 
 Separate placement errors from pose-specific changes. Save the neutral shape before editing. Compare a relative corrective key at zero and one **without moving the jaw**. Then test intermediate angles and close the mouth. Seeing a key at full value establishes one pose only. Verify how its influence is driven and whether the correction survives export before claiming playback.
 
+## A joint bends but the surface correction stays still
+
+Start with a single shoulder. Leave both feet planted. Raise the shoulder using the animation control and record the angle on the weighted bone, its evaluated bend relative to its parent and the corrective displacement. Check the return to neutral. Change the chest heading and repeat.
+
+- **The handle works and the driver still reads zero.** Inspect its variable. A Single Property reading a pose bone's Euler component sees that field. A full Copy Transforms constraint can turn the bone while the field stays still. For a response to the resulting bend, test a Transform Channel on the receiving bone in Local Space. Verify the axis and rotation order. Keep the property reader if the input itself is the intended signal. A final orientation alone cannot count complete revolutions.
+- **A direct edit triggers a correction without a visible bend.** In a test with aligned shafts, the joint's authored angle was −12° and a full copy placed it at +25° relative to its parent. The two drivers reported −12° and +25° respectively. A valid data path can therefore drive a correction in the wrong direction. Test each side alone with the other at rest.
+- **Releasing the shoulder makes a second bulge.** Plot small positive and negative inputs. An absolute value repeats the response on both sides of zero. For lift on just one side, measure the neutral offset and restrict the lift to the active interval. Check aim separately. An aiming constraint can still turn a bone with zero added translation.
+- **The other knee moves at rest.** Label both ends of the mapping by pose. If the left bend runs from zero to a positive angle and the right bend from zero to a negative angle, the right minimum corresponds to the bent pose. Pair each output there with the bent value and its maximum with the rest value. Check quarter bend, midpoint, full flexion, overtravel and reset. Compare the exposed silhouette with the limb in its normal covering.
+
+### A blink fits at both ends but intersects the eye halfway
+
+Track one rim point relative to a fixed eye center. For two points a quarter turn apart on a unit circle, a half-strength linear mix lies at radius 0.7071. The missing radial clearance is almost 30 percent. Slowing the slider changes the time of the intersection. Check a lid pivot or a shaped intermediate pose against the actual globe. Sample the rim throughout closure and reopening at neutral gaze and looking up.
+
+When both sides share a sculpt, inspect the raw vertex offsets separately from their masks and driver inputs. On a working copy, set one side to full and the other to zero, swap them, then apply both. A shared seam with equal half weights should receive one full offset when both keys store the same change relative to the same base. Check the actual seam weights. A snapshot of a mixed expression can also include an unrelated active key. Inspect a known unaffected point before accepting the new target.
+
+### The transition looks clean until the middle frame
+
+Align the two source poses in a shared space. Log the gap from a parent's tail to the next head at zero, half and full influence. Two touching endpoints at each extreme do not guarantee contact if the parent rotates while the child head interpolates along a straight segment. For unit links turning from −45° to +45°, the midpoint gap can reach 0.2929 before any downstream stretch. Inspect the intermediate helpers as well as the final surface. Test both an aligned pose and a deliberately mismatched one.
+
+If a helper doubles a whole-body translation, hold all local inputs still and move the shared base by a known amount. Compare the displacement of the target, the helper and its child. An Armature constraint following a moving target can add travel already received from the parent. Relative target weights and the influence of the entire constraint answer separate questions. Restore the original stack after each isolation test.
+
+### A half-strength copy makes a stronger twist
+
+Check where the motion already enters the chain. In an aligned test rig, turn a handle 40° around its shaft and slide it two units along the shaft. Give two helpers a Copy Transforms constraint targeting that handle, both at 0.5 influence with Replace.
+
+- A helper parented to the handle already inherits its turn. With both spaces Local, the additional half turn brings the total to 60° and the travel to three units.
+- Start the second helper under a stationary sibling at the same pivot. With both spaces World, the result is 20° and one unit. This can distribute a twist through the waist. Check the rest axes and repeat with the common parent moving.
+
+These numbers assume aligned axes, unit scale and a single turn of less than 180°. Read the turn relative to the moving base. Track a side marker because a shaft can keep pointing at its stretch target while rolling around its own axis. Then translate without turning. If just one end follows, trace the parent of each endpoint control before changing the weights.
+
+### The head stays level but the neck pinches
+
+Keep the head socket attached while you vary the amount of rotation that follows the neck. Use separate location, scale and rotation copies on a helper under the common base. Drive the rotation influence independently. Have the source follow the neck control. Trace any path back from a deforming segment that already reads the head.
+
+On continuous skin, track a mark beside the throat as the chest turns. To carry the chest's roll, a separate helper can inherit from the chest, copy the neck base position and aim toward the neck tip with Damped Track. Aiming at a coincident head gives no direction. Test scale separately after changing parents.
+
+For a segment that must reach the next joint, try copying a fraction of the head orientation before Stretch To. Measure the endpoint after the entire stack. In a unit-length test with 35° of axial roll, a final rotation copy left the tip one unit away from its target at 60° of tilt. Putting Stretch To last restored contact and preserved roll. Check both directions and recovery from the extremes. A level head alone says little about the skin at its base.
+
+### A sliding rod leaves its socket when two controls turn
+
+Mark both seats. Test the head alone, then turn the neck as well. If the lower seat moves with the neck while its housing stays on the chest, trace the target parent and the rod parent separately. An axle can use Locked Track while a child guide uses Damped Track to aim at the other seat. For a plain rod, Stretch To without volume compensation can preserve thickness. Add a temporary stripe to check for unwanted surface stretch. A machined groove or a printed marking may require actual sliding geometry.
+
+For overlapping plates, follow just part of the adjacent joint's local motion on a helper. Leave the visible control available for hand posing. Watch the leading edge from the side during a lift. If it cuts through the housing, measure the joint channel that changes during the lift and test a small cross-axis correction. Verify both mirrored inputs at rest, halfway and beyond the intended limit. Inspect the clearance again with translation and rotation combined.
+
+### A copied action moves the paw but misses its turn
+
+Inspect the active slot, channel paths and the recipient's rotation mode. A location curve on a matching name can work while keyed Euler components are inactive on a quaternion recipient. Check the actual keyed channels on both sides before converting anything. On a disposable copy, match the source mode, sample a keyed turn and its midpoint, then return to the original setup. For a production conversion, preserve the evaluated motion and verify it again after export.
+
 ## Transfer between families
 
 Describe intent with semantic actions and landmarks. Keep rig bindings, local axes, useful ranges, contact offsets and timing adjustments in a separate mapping for each body plan. An absent ear, extra tail or folded wing changes the available cues. Do not require an animal to have a particular bone for an intent to exist. Carry the shared action revision with the binding. Changes to a shared action require review of all affected bindings, including existing characters.

@@ -165,7 +165,7 @@ class Distribution(unittest.TestCase):
         self.assertEqual(skill.sha256(files["LICENSES/GPL-3.0-or-later.txt"]).hexdigest(),
                          "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986")
         expected = {"scripts/coat_test.py", "scripts/meadow.py", "scripts/scene.py",
-                    "scripts/studio.py", "scripts/studio_stage.py", "tests/check_dependencies.py",
+                    "scripts/studio.py", "scripts/studio_stage.py", "tests/check_animation.py", "tests/check_dependencies.py",
                     "tests/check_scene.py", "tests/check_studio.py", "scripts/realize.py",
                     "examples/make-it-real/camera.py", "examples/make-it-real/turntable.py",
                     "examples/make-it-real/cinema_build.py", "examples/make-it-real/cinema_render.py",

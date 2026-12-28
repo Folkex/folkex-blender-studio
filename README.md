@@ -189,6 +189,8 @@ Trace the path to the teal door as trees, flowers and a cottage fill the little 
 
 All six studies share a camera, three lights and a linen floor. The bundled scripts create editable scenes and matching previews in Blender 5.3. [Rebuild the six studies](docs/workflows.md#rebuild-the-gallery) · [Explore the portrait garden](docs/workflows.md#portrait-garden)
 
+[Diagnose a creature shot](skills/folkex-blender-studio/references/creature-shots.md) when a blink pulls the forehead, an animation layer stops the breathing or a preview skips a contact. The [frame planner](skills/folkex-blender-studio/references/creature-shots.md#a-quick-preview-misses-a-pop) gives you short ranges to inspect at full speed.
+
 ### Seasonal landscapes
 
 <a href="docs/preview/seasons.png"><img src="docs/preview/seasons.png" width="100%" alt="Three botanical spheres on linen. A flowering meadow, a bank of autumn leaves and an alpine ridge with pines and snow."></a>
@@ -248,6 +250,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.25.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.26.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

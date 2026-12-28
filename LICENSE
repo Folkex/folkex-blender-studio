@@ -36,6 +36,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     examples/make-it-real/slipstream.py
     examples/make-it-real/dewpoint.py
     examples/make-it-real/readout.py
+    tests/check_animation.py
     tests/check_dependencies.py
     tests/check_scene.py
     tests/check_studio.py
@@ -53,7 +54,8 @@ SPDX-License-Identifier: MIT
   scripts/water_response.py, scripts/valley.mjs, scripts/valley_light.py,
   scripts/radiance.mjs, scripts/path_light.cu, scripts/path_light.py,
   scripts/ray_water.mjs, scripts/spray.mjs, scripts/spray_driver.py, scripts/coupled_spray.py,
-  scripts/surf.py, scripts/shore_flip.py, scripts/shore_flip.cu, scripts/entrainment.py,
+  scripts/surf.py, scripts/shore_flip.py, scripts/shore_flip.cu, scripts/shot_review.py,
+  scripts/entrainment.py,
   scripts/capillary.py, scripts/arrivals.py, scripts/caustic.py, scripts/caustic.cu,
   scripts/whitecaps.py, scripts/spectrum.py, scripts/rafts.py,
   scripts/lens_spray.py, scripts/wet_glass.py, scripts/lens_optics.py,

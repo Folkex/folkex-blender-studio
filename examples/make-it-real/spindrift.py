@@ -114,10 +114,10 @@ def water():
     g.links.new(add.outputs[0], out.inputs["Volume"])
 
 
-def instances(key, air):
+def instances(key, air, extra_blocks=0):
     info = json.loads((root / (key + ".json")).read_text())
     cap = info["slots"]
-    count = cap * (2 if air else 3)
+    count = cap * ((2 if air else 3) + extra_blocks)
     path = root / (key + ".mdd")
     assert path.stat().st_size == 1928 + 480 * count * 12 and len(info["values"]) == 480
     mesh = bpy.data.meshes.new(key + " | animation attributes")
@@ -210,6 +210,7 @@ def instances(key, air):
         wire(downhill.outputs[0], inst.inputs["Rotation"])
     wire(inst.outputs[0], out.inputs[0])
     obj.modifiers.new("Animated glass instances", "NODES").node_group = g
+    return offset
 
 
 def relink():

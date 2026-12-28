@@ -28,6 +28,38 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Dispersion and foam interactions
+
+> Keep the flight unchanged. Show the moving refracted bands on the submerged bank, catch the changing colour of a single film, then follow two neighbouring foam cells as they press together and fuse.
+
+Start with the full [Littoral](#sunlight-and-bursting-bubbles) build beside its Capillary and Spindrift parents. Its saved heights, bed, original light metadata, event packets, geometry and camera must still be available. The temporary triangle exports are unnecessary. Retain Blender 5.2.6, Geo-Scatter 5.6.4, the linked originals and the CUDA Python environment described below. Check the dependencies offline before assembly. Use the [method guide](../../skills/folkex-blender-studio/references/make-it-real.md#dispersion-and-foam-interactions) when adapting the preset.
+
+```powershell
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+$p = "build/Littoral"
+$d = "build/Prism"
+if (Test-Path $d) { throw "Choose a fresh destination" }
+New-Item -ItemType Directory $d
+foreach ($item in "SkyMaps","Spray.mdd") {
+    Copy-Item "$p/$item" $d -Recurse -ErrorAction Stop
+}
+foreach ($stage in "spectrum","rafts") {
+    & $python -B -I "$s/$stage.py" $p $d
+    if ($LASTEXITCODE) { throw "Check $stage" }
+}
+& $python -B -I "$s/rafts.py" --verify $p $d
+if ($LASTEXITCODE) { throw "Inspect contacts and light maps" }
+& $blender -b --disable-autoexec --offline-mode "$p/Littoral.blend" --python-exit-code 2 -P "$e/prism.py"
+if ($LASTEXITCODE) { throw "Check registered originals and all input streams" }
+```
+
+Reopen `build/Prism/Prism.blend` with auto-execution off. Check the Bands sequence and the four MDD blocks for position, scale, normal and tangent. The length of the stored tangent carries film thickness in nanometres. Validate dome flags separately from the drops. Use the [flight recipe](#flip-around-rocks) with Prism as the destination and `--prism` for the cloud pass. For this exact registered camera, pass `--reuse-littoral-tail` with `--prism` to read frames 37–480 directly from the verified parent after the local bank leaves the view. Render all plates for a changed trajectory, region or lighting setup.
+
+The underwater camera uses a 17 mm lens at (63.68, 141.06, 1.33) m looking at (63.85, 140.59, 0.855) m for frames 9–24. The earlier bubble shot follows event 1544972. For a paired contact study, follow event 11508116 over frames 357–372 with a 47 mm lens, a 36 mm sensor and an offset of (0.039, −0.084, 0.113) m. Aim 3 mm above the cell centre on both sides. Check the ledger for its contact with 11732487 and the change in the surviving cap at frame 363.
+
+See the [Blender manual on film thickness and IOR](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html) and the [IAPWS reference for water](https://iapws.org/technical-guidance/release/Rindex) for background. The scene uses fixed representative indices and artistic extinction values.
+
 ### Sunlight and bursting bubbles
 
 > Keep the same North Passage flight. Focus sunlight onto the underwater rock, follow a bubble until its cap breaks and let the resulting foam drain with age.

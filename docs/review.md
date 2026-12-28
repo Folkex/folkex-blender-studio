@@ -1,16 +1,26 @@
-# Folkex Studio · candidate 0.21.0
+# Folkex Studio · candidate 0.22.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.21.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.22.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 64 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 69 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 69 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 66 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 71 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 71 |
+
+## Dispersion and foam interactions · 0.22.0
+
+All 480 three-band maps passed the dry receiver check. Every map had a nonzero red–blue separation. The angular offsets and extinction parameters are fixed for the shot. The numerical checks establish correspondence and consistency. They do not calibrate a full spectral transport solver.
+
+The 480-frame contact bake identified 11,609 participating IDs, 24,822 contact samples and 1,720 fusions. A persistent pair can generate several samples. The largest per-step relative volume-proxy error was below 4 × 10⁻¹⁶. Every fusion had a corresponding multi-frame contact history. Absorbed cells did not reappear. In the original pass the silhouette was compressed twice, opening a visible gap. The corrected cap axes stay in contact at frames 360–362. At 363 cell 11508116 absorbs 11732487. The final geometry covers only histories with contact, so an isolated ruptured film leaves its original residue.
+
+Blender reopened the revised scene with the original libraries and matches the film and cap attributes at the sampled frames. A GPU error interrupted the contact shot after frame 364. Short batches resumed with frame 365 using unchanged camera and sample settings. The 36 local flight plates precede the original 444 off-bank plates. The cloud pass was restarted after the final plate arrived because frame 32 exceeded its streaming wait interval. The optional reuse flag reads the verified parent tail directly. The flight still at frame 15 falls below the contrast threshold. Check the close cameras for visible feedback. The production view has not been artificially boosted.
+
+The suite passed 101 Python and 19 JavaScript tests. Claude Code strict validation passed with the existing marketplace instruction advisory. Both local installations were backed up and matched the 66-file archive. Public packages exclude the licensed environment, source caches, recorded frames and comparison movies.
 
 ## Sunlight and bursting bubbles · 0.21.0
 

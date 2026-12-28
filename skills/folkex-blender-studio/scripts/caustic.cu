@@ -31,7 +31,17 @@ extern "C" __global__ void upper(const float *a, float *z, const int *count){
 }
 extern "C" __global__ void focus(const float *z,const float *bed,const float *slope,const float *white,float *flux){
   int i=blockIdx.x*blockDim.x+threadIdx.x;
+#ifdef PRISM
+  if(i>=3*H*W)return;
+  const int band=i/(H*W);
+  i-=band*H*W;
+  flux+=band*H*W;
+  const float index=band==0?REF0:(band==1?REF1:REF2);
+  const float extinction=band==0?LOSS0:(band==1?LOSS1:LOSS2);
+#else
   if(i>=H*W)return;
+  const float index=1.333f,extinction=.255f;
+#endif
   int x=i%W,y=i/W;
   if(z[i]<-3.05f || bed[i]>=z[i]-.028f || bed[i]<-14.f || x<4 || y<4 || x>=W-4 || y>=H-4)return;
   // Reject light hidden by the upstream crest or a local rock.
@@ -50,7 +60,7 @@ extern "C" __global__ void focus(const float *z,const float *bed,const float *sl
     float nl=rsqrtf(lx*lx+ly*ly+lz*lz);lx*=nl;ly*=nl;lz*=nl;
     float ci=-(nx*lx+ny*ly+inv*lz);
     if(ci<.003f)continue;
-    const float eta=1.f/1.333f;
+    const float eta=1.f/index;
     float ct=sqrtf(1-eta*eta*(1-ci*ci));
     float s=(eta*ci-ct)/(eta*ci+ct),p=(ci-eta*ct)/(ci+eta*ct);
     float trans=1-.5f*(s*s+p*p);
@@ -78,7 +88,7 @@ extern "C" __global__ void focus(const float *z,const float *bed,const float *sl
       int ix=(int)tx,iy=(int)ty;
       if(ix<1||ix>=W-2||iy<1||iy>=H-2)break;
       float edge=fminf(1.f,fminf(fminf(x,W-1-x),fminf(y,H-1-y))*.024f);
-      float a1=fminf(1.15f,ci/inv)*trans*expf(-.255f*hi)*edge*(1.f-.87f*white[i])*.25f;
+      float a1=fminf(1.15f,ci/inv)*trans*expf(-extinction*hi)*edge*(1.f-.87f*white[i])*.25f;
       float kx=tx-ix,ky=ty-iy;
       atomicAdd(flux+cell(ix,iy),a1*(1-kx)*(1-ky));
       atomicAdd(flux+cell(ix+1,iy),a1*kx*(1-ky));

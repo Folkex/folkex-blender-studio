@@ -32,6 +32,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     examples/make-it-real/capillary_shot.py
     examples/make-it-real/light_surface.py
     examples/make-it-real/littoral.py
+    examples/make-it-real/prism.py
     tests/check_dependencies.py
     tests/check_scene.py
     tests/check_studio.py
@@ -51,7 +52,7 @@ SPDX-License-Identifier: MIT
   scripts/ray_water.mjs, scripts/spray.mjs, scripts/spray_driver.py, scripts/coupled_spray.py,
   scripts/surf.py, scripts/shore_flip.py, scripts/shore_flip.cu, scripts/entrainment.py,
   scripts/capillary.py, scripts/arrivals.py, scripts/caustic.py, scripts/caustic.cu,
-  scripts/whitecaps.py,
+  scripts/whitecaps.py, scripts/spectrum.py, scripts/rafts.py,
   examples/make-it-real/bank_sdf.py, examples/make-it-real/bank_cache.py,
   examples/make-it-real/skim_fields.py, examples/make-it-real/cinema_spray.py,
   examples/make-it-real/flow_fields.py,

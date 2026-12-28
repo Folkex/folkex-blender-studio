@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.0 · Dispersion and foam interactions · 28 December 2026
+
+- Trace three refracted and attenuated bands through the recorded Littoral wave. Retain the single-band bake for earlier shots.
+- Shade the bubble film using local thickness, viewing angle and a Cycles thin-film layer. Keep the ejected water on its original shader.
+- Track neighbouring foam patches in space and time. Transfer a bounded volume proxy, deform contacts and merge disjoint persistent pairs. Verify surviving identities, cache attributes and dry receivers.
+- Add offline Blender assembly instructions and numerical regression tests. Keep licensed source assets, caches and rendered comparisons local.
+
 ## 0.21.0 · Sunlight and bursting bubbles · 28 December 2026
 
 - Project a finite solar bundle through the moving bank onto submerged terrain and rock. Include Fresnel transmission, foam screening and attenuation.

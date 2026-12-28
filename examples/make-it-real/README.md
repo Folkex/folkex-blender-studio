@@ -28,6 +28,40 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Sunlight and bursting bubbles
+
+> Keep the same North Passage flight. Focus sunlight onto the underwater rock, follow a bubble until its cap breaks and let the resulting foam drain with age.
+
+Start with [Capillary](#capillary-contact-and-refraction) and the neighbouring Spindrift source caches. Retain all linked libraries, the original Blender 5.2.6 and Geo-Scatter 5.6.4 profile, and an offline CUDA Python environment with NumPy, PyTorch, NVRTC and OpenCV. Set `$blender` and `$python` to those executables. Work from the repository root. Allow space for 480 evaluated triangle sets, height grids, light sequences, event samples and animation streams. Review the [method and limitations](../../skills/folkex-blender-studio/references/make-it-real.md#sunlight-and-bursting-bubbles) before integrating a different scene.
+
+```powershell
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+$p = "build/Capillary"
+$d = "build/Littoral"
+if (Test-Path $d) { throw "Choose a fresh destination" }
+New-Item -ItemType Directory $d
+foreach ($item in "SkyMaps","Spray.mdd") {
+    Copy-Item "$p/$item" $d -Recurse -ErrorAction Stop
+}
+& $blender -b --disable-autoexec --offline-mode "$p/Capillary.blend" --python-exit-code 2 -P "$e/light_surface.py"
+if ($LASTEXITCODE) { throw "Check evaluated surfaces" }
+& $python -B -I "$s/arrivals.py" build/Spindrift "$d/Exits"
+if ($LASTEXITCODE) { throw "Air replay failed" }
+foreach ($stage in "caustic","whitecaps") {
+    & $python -B -I "$s/$stage.py" build/Spindrift $d
+    if ($LASTEXITCODE) { throw "Check $stage" }
+}
+& $python -B -I "$s/whitecaps.py" --verify $d
+if ($LASTEXITCODE) { throw "Check the event ledger" }
+& $blender -b --disable-autoexec --offline-mode "$p/Capillary.blend" --python-exit-code 2 -P "$e/littoral.py"
+if ($LASTEXITCODE) { throw "Check the parent scene and new streams" }
+```
+
+Reopen `build/Littoral/Littoral.blend` offline with file scripts disabled. Check the 480-frame Focus and Froth sequences, the Receiver map, both MDD streams and inherited libraries before rendering. Use the [flight recipe](#flip-around-rocks) with the Littoral destination and `--littoral` for cinema_clouds.cjs. The wake still comes from Spindrift. Only reuse a plate after the affected bank has passed out of shot and its reflections no longer contribute.
+
+For an inspection shot, find event 1544972 in `Events/Frame-0047.npz` and follow its XYZ coordinates with the same camera on both sides. The 52 mm lens sits at an offset of (0.056, −0.116, 0.093) m from the contact and aims 3 mm above it. Inspect rupture at frame 49 and the declining footprint before frame 71. The wide flight alone cannot resolve a millimetre-scale jet.
+
 ### Capillary contact and refraction
 
 > Show how water beads merge and shed smaller drops, let them draw a thin receding trail, and compare refraction through foam and submerged bubbles. Keep the original flight.

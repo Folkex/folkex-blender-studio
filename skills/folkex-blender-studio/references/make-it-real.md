@@ -278,6 +278,17 @@ flight.render(seconds, placeSceneAt, {
 - **Wind.** Gusts vary with position and time. The same field at water level can modulate the detail grid's small ripples. Update `weather.lake.material.uniforms.uBreeze.value.set(airflow.crosswind, airflow.headwind, airflow.turbulence)` when using that grid. Reset to zero on bypass. The model leaves the flight trajectory untouched.
 - **Checks.** Seek to a banked frame. Compare dry and moist air, opposite crosswinds, calm and turbulent flow, and exhaust at ambient temperature. Confirm that only the intended local effects disappear. Keep any estimated video depth and final grading downstream of the 3D pass. Avoid claiming measured temperatures, aerodynamic accuracy or full computational fluid dynamics.
 
+### Sunlight and bursting bubbles
+
+Decide which side of the surface the camera sees. In a wide shot keep the sun, water depth, lens, grading and wave timing fixed. Add a matched underwater detail and track one surface bubble. The North Passage preset expects the complete [Capillary](#capillary-contact-and-refraction) and Spindrift inputs. Use the source repository examples for Blender assembly. The portable skill contains the numerical tools only.
+
+- Measure the illuminated surface, the real receiver and the direction of the sun. [Project light](../scripts/caustic.py) through the evaluated interface with the [CUDA kernel](../scripts/caustic.cu). Four rays per 2 cm source texel sample a finite sun. Use Snell refraction at 1.333, Fresnel transmission, local crest shadows, foam attenuation and underwater extinction. Deposit the surviving power on the first terrain or rock hit. Reject dry or mismatched receivers. Decode the non-color sequence as twice the squared signal.
+- [Replay the air parcels](../scripts/arrivals.py) against the original cache. Fail on any different frame. Identify each event by exit frame and prior air slot. Reject expiry, solid contact, domain escape and buried or steep sheets. A bubble can wash out before its film ruptures.
+- [Track surface foam](../scripts/whitecaps.py) at 24 fps. Give the dome one or two frames, then retract its broken rim and launch droplets ballistically. Transport the residue in the measured horizontal flow. Give each patch a seeded, radius-dependent lifetime from 0.34 to 2.4 seconds. Its initial 90 ms spread and power-law drainage affect the additional mask only. The earlier whitewater layer has its own history.
+- Verify the identity and MDD counts for every frame, including the final survivors. Inspect the cap, first open frame, returning drops and late decay at the same time on both sides. Look for rings that float, slide on rock, or glow in a dry patch.
+
+These are local secondary effects. The height field sees only the upper sheet. The small optical ripples, scattering gain, foam drainage, breakup and jet sizes are appearance models. They do not resolve overhangs, all light paths, gas pressure, surfactants or feedback into the main FLIP solve.
+
 ### Capillary contact and refraction
 
 Preserve the measured bank, parent liquid, spray landings, air trajectories and camera. The [contact equations](../scripts/capillary.py) are usable without Blender. The [worked inlet](https://github.com/Folkex/folkex-blender-studio/tree/main/examples/make-it-real#capillary-contact-and-refraction) adds the Blender surface solver and optical materials.

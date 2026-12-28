@@ -25,11 +25,11 @@ HOSTS = {"claude": ".claude", "codex": ".agents"}
 GUIDES = """anatomy character coat-diagnosis edge-flow environment eyes head-blockout
 limb-blockout movement physics procedural-sets reference-analysis rigging sculpting
 shot-planning study surface make-it-real""".split()
-SCRIPTS = "atmosphere catalog coat_test depth finish meadow realize sample scene studio studio_stage tracking cfd cfd_view terrain_fields terrain_wind water_response valley_light path_light spray_driver coupled_spray surf shore_flip entrainment capillary".split()
+SCRIPTS = "atmosphere catalog coat_test depth finish meadow realize sample scene studio studio_stage tracking cfd cfd_view terrain_fields terrain_wind water_response valley_light path_light spray_driver coupled_spray surf shore_flip entrainment capillary arrivals caustic whitecaps".split()
 FILES = ("SKILL.md", "agents/openai.yaml",
          "LICENSES/MIT.txt", "LICENSES/GPL-3.0-or-later.txt",
          *(f"references/{name}.md" for name in GUIDES),
-         "scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", "scripts/airflow.mjs", "scripts/valley.mjs", "scripts/radiance.mjs", "scripts/ray_water.mjs", "scripts/spray.mjs", "scripts/cfd.cu", "scripts/path_light.cu", "scripts/shore_flip.cu", *(f"scripts/{name}.py" for name in SCRIPTS))
+         "scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", "scripts/airflow.mjs", "scripts/valley.mjs", "scripts/radiance.mjs", "scripts/ray_water.mjs", "scripts/spray.mjs", "scripts/cfd.cu", "scripts/path_light.cu", "scripts/shore_flip.cu", "scripts/caustic.cu", *(f"scripts/{name}.py" for name in SCRIPTS))
 
 
 def check_entry(path):

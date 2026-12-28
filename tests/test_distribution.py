@@ -172,14 +172,15 @@ class Distribution(unittest.TestCase):
                     "examples/make-it-real/estuary.py", "examples/make-it-real/breakers.py",
                     "examples/make-it-real/surge.py", "examples/make-it-real/runoff.py",
                     "examples/make-it-real/spindrift.py", "examples/make-it-real/meniscus.py",
-                    "examples/make-it-real/capillary_shot.py"}
+                    "examples/make-it-real/capillary_shot.py", "examples/make-it-real/light_surface.py",
+                    "examples/make-it-real/littoral.py"}
         listed = {line.strip() for line in files["LICENSE"].decode().splitlines()
                   if line.strip().endswith(".py")}
         self.assertEqual(listed, expected)
         for path in (sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "tools").glob("*.py"))
                      + sorted((ROOT / "examples").rglob("*.py"))):
             files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
-        for path in ("scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", "scripts/airflow.mjs", "scripts/valley.mjs", "scripts/radiance.mjs", "scripts/ray_water.mjs", "scripts/spray.mjs", "scripts/cfd.cu", "scripts/path_light.cu", "scripts/shore_flip.cu"):
+        for path in ("scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", "scripts/airflow.mjs", "scripts/valley.mjs", "scripts/radiance.mjs", "scripts/ray_water.mjs", "scripts/spray.mjs", "scripts/cfd.cu", "scripts/path_light.cu", "scripts/shore_flip.cu", "scripts/caustic.cu"):
             self.assertIn(b"SPDX-License-Identifier: MIT", files[path])
         for name, content in files.items():
             if not name.endswith(".py"):

@@ -105,7 +105,7 @@ def library(paths):
 
 class Program:
     """Compile the packaged source only. Use the device context owned by PyTorch."""
-    def __init__(self, defines, *, paths=False, shore=False):
+    def __init__(self, defines, *, paths=False, shore=False, caustics=False):
         import torch
         torch.cuda.init()
         self.stream=torch.cuda.current_stream()
@@ -118,7 +118,7 @@ class Program:
         else:
             compiler=library(["libnvrtc.so","libnvrtc.so.12","libnvrtc.so.11.2"])
         program=ct.c_void_p()
-        kernel_file=Path(__file__).with_name("shore_flip.cu" if shore else "path_light.cu" if paths else "cfd.cu")
+        kernel_file=Path(__file__).with_name("caustic.cu" if caustics else "shore_flip.cu" if shore else "path_light.cu" if paths else "cfd.cu")
         source=(defines+kernel_file.read_text(encoding="utf-8")).encode()
         def check(status):
             if status:

@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For [caustics, bubble rupture and foam age](references/make-it-real.md#sunlight-and-bursting-bubbles), trace light from the actual sun, distinguish surface contact from expiry and audit each contact through loss or drainage. Preserve the underlying breaker mask.
+
 For [coalescence, pinch-off, wet trails and foam refraction](references/make-it-real.md#capillary-contact-and-refraction), track individual drops with [capillary contact equations](scripts/capillary.py). Check the volume ledger and compare the same macro frames before and after.
 
 For [bubbles below a wave and droplets on rock](references/make-it-real.md#bubbles-and-runoff), capture the liquid velocity field. Use [air transport](scripts/entrainment.py) in the registered inlet, match runoff to real contacts and verify with a submerged view and a macro shot.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.0 · Sunlight and bursting bubbles · 28 December 2026
+
+- Project a finite solar bundle through the moving bank onto submerged terrain and rock. Include Fresnel transmission, foam screening and attenuation.
+- Recover free-surface exits from the original air simulation. Give each contact its own delay, cap, rupturing lip, ejected droplets and advected foam lifetime.
+- Preserve the original breaker foam and previous effects. Check the entire air replay and both new animation streams against their event ledger.
+- Package the solvers for Claude Code and Codex. Keep the Blender assembly in the examples and licensed assets and renders local.
+
 ## 0.20.0 · Capillary contact and refraction · 28 December 2026
 
 - Model bead pinning, relaxation, pairwise coalescence and trailing satellite release on the original triangles.

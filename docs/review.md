@@ -1,16 +1,26 @@
-# Folkex Studio · candidate 0.20.0
+# Folkex Studio · candidate 0.21.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.20.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.21.0 expands [Make It Real](../examples/make-it-real/README.md).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 60 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 65 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 65 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 64 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 69 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 69 |
+
+## Sunlight and bursting bubbles · 0.21.0
+
+A replay of the original 480-frame air cache matched every position and scale. The contact filter accepted 250,242 of 358,549 potential exits. The event ledger reconciled 247,527 ruptures, 2,452 contacts lost before rupture and 263 pending at the cut. All active sphere and lip counts and their animation attributes matched the exported cache. The macro inspection follows event 1544972 from contact at frame 47 through opening at 49 and loss by 71.
+
+All 479 adjacent light-map pairs differ. The receiver elevation encoding differed by at most 0.246 mm from the sampled height field. No encoded light survived the dry-cell check. The map clipped 3,411 peak texels across 480 frames. These tests measure consistency. The 2 cm field resolves one interface per column, with an artistic light gain and secondary foam and jet motion. It does not calibrate radiometry or individual physical film lifetimes.
+
+The saved Blender scene reopened offline with the original libraries, 38,864 scattered trees and matching counts at eight times. An early uniform rim looked too thick in close-up. The revised template uses broken arcs and fine droplets. The macro sequence recovered from a GPU error at frame 52 by resuming in smaller batches. The flight uses the same path and 36 new plates before rejoining the previous 444 native plates.
+
+All 93 Python tests and 19 JavaScript tests passed. Claude Code strict validation passed with an advisory about marketplace installation instructions. The private-upload package is separate from a marketplace listing. Both local skill installations matched the 64-file archive after backup. The public source excludes private scenes, licensed libraries and comparisons.
 
 ## Capillary contact and refraction · 0.20.0
 

@@ -79,7 +79,7 @@ class Air:
         self.phase = self.rng.uniform(0, 6.28, capacity)
         self.count = 0
 
-    def advance(self, water, flow, solid):
+    def advance(self, water, flow, solid, on_exit=None):
         self.count += 1
         rng = self.rng
         old = np.flatnonzero(self.life > 0)
@@ -102,6 +102,17 @@ class Air:
                 & (sample(solid, pos) < 0.2)
                 & (self.life[old] > 0)
             )
+            if on_exit is not None:
+                dead = old[~alive]
+                if len(dead):
+                    xyz = self.p[dead]
+                    dry = inside(xyz, water.shape) & (self.life[dead] > 0)
+                    dry &= (sample(water, xyz) <= 77.0) & (sample(solid, xyz) < 0.12)
+                    ids = dead[dry]
+                    if len(ids):
+                        on_exit(
+                            j, ids, ORIGIN + (self.p[ids] + 0.5) * CELL, self.r[ids], self.drift[ids]
+                        )
             self.life[old[~alive]] = 0.0
             old = old[alive]
         candidates, charge = crest(water, flow, solid)

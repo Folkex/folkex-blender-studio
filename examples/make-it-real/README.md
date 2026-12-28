@@ -28,6 +28,38 @@ node examples/make-it-real/flight.cjs build/flight
 
 Open `build/flight/index.html`. The flight is an independent example. For an existing project, follow the [outdoor integration](../../skills/folkex-blender-studio/references/make-it-real.md#outdoor-daylight-and-water). Use the application's own time, light scale and camera.
 
+### Scene-linear effects and changing water
+
+> Keep the previous low flight, move all image effects before display encoding and solve deformation blur on the breaking waves. Compare a zero-velocity control and the finished HDR take.
+
+Use the [linear workflow](../../skills/folkex-blender-studio/references/make-it-real.md#scene-linear-effects-and-changing-water) after the [Latitude capture](#linear-hdr-and-dual-exposure). Verify the original Prism master, weather bundle, fine liquid grids, current packets, camera poses, tracking configuration, licensed vegetation and camera histories. Use the approved offline Blender profile, local Chrome with Playwright and the verified GPU Python environment with Video Depth Anything Small. Set the local CUDA paths as for the CFD study. The solver folder below is the registered low pass.
+
+```powershell
+$d = "build/Radiance"
+$e = "examples/make-it-real"
+$s = "skills/folkex-blender-studio/scripts"
+New-Item -ItemType Directory "$d/Final" -ErrorAction Stop
+Copy-Item "build/Latitude/Final/After.mp4" "$d/Final/Previous-After.mp4" -ErrorAction Stop
+& $blender -b --disable-autoexec --offline-mode build/Prism/Prism.blend --python-exit-code 2 -P "$e/cinema_render.py" -- Water 5 100 1 36
+& $blender -b --disable-autoexec --offline-mode build/Prism/Prism.blend --python-exit-code 2 -P "$e/cinema_render.py" -- Still 5 100 10 10
+foreach ($mode in "ShoreStill","ShoreMotion") {
+    & $blender -b --disable-autoexec --offline-mode build/Prism/Prism.blend --python-exit-code 2 -P "$e/cinema_render.py" -- $mode 32 100 26 26
+}
+node "$e/radiance_clouds.cjs" 1 480
+& $gpuPython -I -B "$s/cfd_view.py" build/Skim-Jet build/Prism/Clouds "$d/Exhaust" --fields-only
+& $gpuPython -I -B "$s/light_transport.py" $d --home $vdaHome
+& $gpuPython -I -B "$s/linear_camera.py" $d
+& $blender -b --disable-autoexec --offline-mode build/Latitude/Latitude.blend --python-exit-code 2 -P "$e/radiance_edit.py"
+# For a separate capture disk, pass --output $capture to linear_camera.py
+# and append -- --capture $capture to the Blender edit command. Keep that disk mounted.
+```
+
+The flight uses the fine simulation for the visible opening. For this exact path all corners of its domain are more than 32 m behind the lens from frame 37 on. Check the poses and SHA-256 of every inherited linear plate. Changing the domain, camera or lighting requires a fresh visibility check and matching captures. The fixed 65 mm view at frame 26 isolates water deformation on a 140° shutter. Keep that inspection view out of the flight.
+
+The cloud extractor reads the original generated valley bundle and runs its registered shader offline. It checks each pose and writes two half-float targets without loading a beauty plate. The CFD pass stores floating displacements and opacity. Compare its ledger to Prism/Optics/optical.json. Use the original air solution, wave fields and camera droplets. VDA receives a separate unencoded guide. The output edit retains both pre-sensor and merged EXR sequences alongside the SDR screening edit.
+
+The PQ PNGs contain full-range BT.2020 ST 2084 signals. Convert to limited-range BT.2020 non-constant luminance at 10 bits. Tag the stream and container, preserve the source clock and verify the decoded pixels. Compare against Latitude's clean PQ on an HDR display and against its finished SDR on an ordinary display. All scene inputs and outputs stay local.
+
 ### Linear HDR and dual exposure
 
 > Use scene-linear Cycles values for two simultaneous exposures. Show the normalized highlight recovery, the film print and a comparison with the previous wet flight.

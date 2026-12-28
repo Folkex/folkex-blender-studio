@@ -37,6 +37,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     examples/make-it-real/dewpoint.py
     examples/make-it-real/readout.py
     examples/make-it-real/latitude.py
+    examples/make-it-real/radiance_edit.py
     tests/check_animation.py
     tests/check_dependencies.py
     tests/check_scene.py
@@ -63,6 +64,7 @@ SPDX-License-Identifier: MIT
   scripts/focus_drive.py, scripts/window_dew.py, scripts/lens_climate.py,
   scripts/row_scan.py, scripts/internal_light.py, scripts/film_sensor.py,
   scripts/dual_exposure.py, scripts/film_print.py, scripts/flight_negative.py,
+  scripts/surface_motion.py, scripts/light_transport.py, scripts/linear_camera.py,
   examples/make-it-real/bank_sdf.py, examples/make-it-real/bank_cache.py,
   examples/make-it-real/skim_fields.py, examples/make-it-real/cinema_spray.py,
   examples/make-it-real/flow_fields.py,

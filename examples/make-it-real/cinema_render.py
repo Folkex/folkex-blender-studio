@@ -72,7 +72,9 @@ s.render.fps = 24
 spec = sys.argv[sys.argv.index("--") + 1 :]
 if len(spec) != 5 or not spec[0].isalnum():
     raise ValueError("Pass folder, samples, percentage, first frame and last frame")
-linear = spec[0] == "Latitude"
+bank = spec[0] in ("ShoreStill", "ShoreMotion")
+water = spec[0] in ("Water", "Still") or bank
+linear = spec[0] == "Latitude" or water
 if linear:
     s.render.image_settings.file_format = "OPEN_EXR"
     s.render.image_settings.color_mode = "RGB"
@@ -81,6 +83,8 @@ if linear:
     s.render.use_lock_interface = True
     log("Capture", "Scene-linear, RGB float32, ZIP", s.cycles.sample_clamp_indirect)
 target = home / "build/Latitude/Linear" if linear else base / spec[0]
+if water:
+    target = home / "build/Radiance" / spec[0]
 target.mkdir(exist_ok=True)
 s.cycles.samples = int(spec[1])
 s.render.resolution_percentage = int(spec[2])
@@ -139,8 +143,86 @@ def posecheck(scene, dg):
         checked.add(scene.frame_current)
 
 
-bpy.app.handlers.frame_change_post.append(posecheck)
-bpy.ops.render.render(animation=True)
-if checked != set(range(start, stop + 1)):
-    raise RuntimeError("Failed camera or aircraft checks")
+def shutter_frames():
+    from surface_motion import velocity
+
+    if (
+        base.name != "Prism"
+        or not s.render.use_motion_blur
+        or s.render.motion_blur_position != "CENTER"
+    ):
+        raise ValueError("Expected the original centred shutter and fine FLIP domain")
+    original = s.objects["FLIP | overtopping water"]
+    if original.hide_render or any(
+        abs(x - y) > 1.0e-5
+        for a, b in zip(original.matrix_world, Matrix.Identity(4))
+        for x, y in zip(a, b)
+    ):
+        raise ValueError("Expected a visible world-space surface")
+    if bank:
+        from mathutils import Vector
+
+        camera = bpy.data.cameras.new("Shore | shutter inspection")
+        ob = bpy.data.objects.new("Shore | locked camera", camera)
+        s.collection.objects.link(ob)
+        camera.lens = 65.0
+        camera.sensor_width = 36.0
+        camera.clip_end = 16000.0
+        ob.location = Vector((56.0, 125.0, 6.25))
+        target_point = Vector((65.0, 136.5, 2.01))
+        camera.dof.use_dof = True
+        camera.dof.aperture_fstop = 7.1
+        camera.dof.focus_distance = (target_point - ob.location).length
+        ob.rotation_euler = (target_point - ob.location).to_track_quat("-Z", "Y").to_euler()
+        s.camera = ob
+    for frame in range(start, stop + 1):
+        s.frame_set(frame)
+        dg = bpy.context.evaluated_depsgraph_get()
+        if not bank:
+            check(s, dg)
+        obj = original.evaluated_get(dg)
+        data = bpy.data.meshes.new_from_object(obj, preserve_all_data_layers=True, depsgraph=dg)
+        n = len(data.vertices)
+        if n < 100000 or not data.materials or not data.attributes.get("Water depth"):
+            raise ValueError("Incomplete FLIP mesh")
+        p = np.empty((n, 3), "f4")
+        data.vertices.foreach_get("co", p.ravel())
+        speed, core = velocity(home / "build/Spindrift/FLIP", frame, p)
+        if spec[0] in ("Still", "ShoreStill"):
+            speed.fill(0)
+        attr = data.attributes.new("velocity", "FLOAT_VECTOR", "POINT")
+        attr.data.foreach_set("vector", speed.ravel())
+        data.update()
+        proxy = bpy.data.objects.new("FLIP | shutter sample", data)
+        s.collection.objects.link(proxy)
+        proxy.cycles.use_motion_blur = True
+        proxy.cycles.use_deform_motion = True
+        original.hide_render = True
+        try:
+            log(
+                "SHUTTER",
+                frame,
+                n,
+                core,
+                float(np.linalg.norm(speed, axis=1).mean()),
+                float(np.abs(speed).max()),
+                [mat.name for mat in data.materials],
+            )
+            s.render.filepath = str(target / f"clean-{frame:04}.exr")
+            bpy.ops.render.render(write_still=True)
+            if not (target / f"clean-{frame:04}.exr").is_file():
+                raise RuntimeError("Missing shutter plate")
+        finally:
+            original.hide_render = False
+            bpy.data.objects.remove(proxy, do_unlink=True)
+            bpy.data.meshes.remove(data)
+
+
+if water:
+    shutter_frames()
+else:
+    bpy.app.handlers.frame_change_post.append(posecheck)
+    bpy.ops.render.render(animation=True)
+    if checked != set(range(start, stop + 1)):
+        raise RuntimeError("Failed camera or aircraft checks")
 log("Done", time.time() - t)

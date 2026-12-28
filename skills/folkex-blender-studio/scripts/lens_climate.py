@@ -82,9 +82,9 @@ def texture():
     return grain, beads, speck
 
 
-def scatter(img, mass, pull, scale, patterns):
+def scatter(img, mass, pull, scale, patterns, *, scene_linear=False):
     cv = opencv()
-    overlay = np.zeros((HEIGHT, WIDTH, 4), "u1")
+    overlay = np.zeros((HEIGHT, WIDTH, 4), "f4" if scene_linear else "u1")
     if np.max(mass) < 0.12:
         return overlay
     grain, beads, speck = patterns
@@ -100,13 +100,17 @@ def scatter(img, mass, pull, scale, patterns):
     highlights = breathe(cv.GaussianBlur(speck, (0, 0), blur), scale)
     # Broad forward scattering picks up the moving sun, water and exhaust on the source plate.
     low = cv.resize(img, (160, 90), interpolation=cv.INTER_AREA)
-    bgr = LINEAR[low]
+    bgr = low if scene_linear else LINEAR[low]
     close = cv.GaussianBlur(bgr, (0, 0), 1.9)
     broad = cv.GaussianBlur(bgr, (0, 0), 12.0)
     airlight = bgr[:23].mean((0, 1)) * np.array([1.03, 1.02, 0.96], "f4")
     diffuse = 0.41 * close + 0.265 * broad + 0.325 * airlight[None, None, :]
     scatter = cv.resize(diffuse, SIZE, interpolation=cv.INTER_CUBIC)
     scatter += 0.064 * highlights[:, :, None]
+    if scene_linear:
+        overlay[:, :, :3] = np.maximum(scatter,0) * light[:, :, None]
+        overlay[:, :, 3] = light
+        return overlay
     overlay[:, :, :3] = encode(scatter)
     overlay[:, :, 3] = np.rint(light * 255).astype("u1")
     overlay[overlay[:, :, 3] == 0, :3] = 0

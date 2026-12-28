@@ -121,9 +121,11 @@ def register(src):
     return np.array(result)
 
 
-def measure(img, position):
+def measure(img, position, *, scene_linear=False):
     cv = opencv()
-    small = cv.resize(img, (160, 90), interpolation=cv.INTER_AREA).astype("f4") / 255
+    small = cv.resize(img, (160, 90), interpolation=cv.INTER_AREA).astype("f4")
+    # Normalize only the detector. No intensity data flows back into the plate.
+    small = small / (small + .44) if scene_linear else small / 255
     y, x = np.mgrid[:90, :160].astype("f4")
     x = x * 8 + 3.5
     y = y * 8 + 3.5

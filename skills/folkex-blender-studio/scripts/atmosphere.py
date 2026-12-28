@@ -255,7 +255,7 @@ class Volume:
                 pattern[channel] += tint[channel]*shape
         return F.interpolate(pattern[None], size=self.size, mode="bilinear", align_corners=False)[0]
 
-    def lens(self, scene, z):
+    def lens(self, scene, z, *, scene_linear=False):
         if self.optics is None:
             self.optics = self.lens_pattern()
         sx, sy = self.sun
@@ -268,7 +268,8 @@ class Volume:
         key = (mask*light).sum()/mask.sum().clamp_min(.00001)
         # The source's brightest actual pixels drive the small, moving component of lens glow.
         thumb = F.interpolate(scene[None], size=self.grid, mode="area")
-        hot = (thumb-.62).clamp_min(0)**2
+        # A fixed energy fraction replaces the display-space square on an HDR input.
+        hot = ((thumb-.88).clamp_min(0)*.0042 if scene_linear else (thumb-.62).clamp_min(0)**2)
         shine = F.avg_pool2d(F.pad(hot, (4,)*4, mode="replicate"), 9, stride=1)
         line = F.avg_pool2d(F.pad(hot, (35, 35, 1, 1), mode="replicate"), (3, 71), stride=1)
         scatter = F.interpolate(.51*shine+.48*line, size=self.size, mode="bilinear", align_corners=False)

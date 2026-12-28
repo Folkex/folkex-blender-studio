@@ -99,11 +99,11 @@ def rays(x, y, gx, gy):
     return uu, vv, cosine, k, nx, ny
 
 
-def optics(img, h, field, near=0.0):
+def optics(img, h, field, near=0.0, *, scene_linear=False):
     if not 0.0 <= near <= 1.0:
         raise ValueError("Invalid lens pull")
     cv = opencv()
-    layer = np.zeros((HEIGHT, WIDTH, 4), np.uint8)
+    layer = np.zeros((HEIGHT, WIDTH, 4), np.float32 if scene_linear else np.uint8)
     valid = h > 0.00075
     y, x = np.nonzero(valid)
     if not len(x):
@@ -124,25 +124,27 @@ def optics(img, h, field, near=0.0):
         column(v),
         cv.INTER_LINEAR,
         borderMode=cv.BORDER_REFLECT_101,
-    ).reshape(-1, 3)[:count] / np.float32(255)
+    ).reshape(-1, 3)[:count]
+    if not scene_linear:
+        radiance = (radiance / np.float32(255)) ** 2.2
     fresnel = 0.0204 + 0.9796 * (1 - np.clip(ci, 0, 1)) ** 5
     reflection = np.where(k <= 0, 1.0, fresnel)
     # Diffuse hemisphere plus a warm glint from the upper-left key light.
     sky = np.clip(0.5 - ny * 1.4, 0, 1)
     env = np.array([0.09, 0.065, 0.055], "f4") + np.array([0.65, 0.76, 0.88], "f4") * sky[:, None]
     slope = np.hypot(nx, ny)
-    key = 0.47 + np.mean(img[12:162, 120:510, 2]) / 240.0
+    key = 0.47 + np.mean(img[12:162, 120:510, 2]) / (1.0 if scene_linear else 240.0)
     light = key * np.exp(-((nx + 0.227 - 0.065 * (x / WIDTH - 0.5)) ** 2 + (ny + 0.34) ** 2) / 0.008)
     glint = np.exp(-((nx - 0.295) ** 2 + (ny - 0.29) ** 2) / 0.039)
     ring = np.clip(slope * 1.66, 0, 0.9)
     colour = (
-        radiance**2.2 * ((1 - reflection) * (1 - 0.76 * ring))[:, None] + env * reflection[:, None]
+        radiance * ((1 - reflection) * (1 - 0.76 * ring))[:, None] + env * reflection[:, None]
     )
     colour += (light * 1.95 + glint * 0.34)[:, None] * np.array([0.71, 0.9, 1.06], "f4")
     # Effective lens softness is a shot control. Convolve premultiplied values before unpremultiplying.
     alpha = (1.0 - np.exp(-a * 43)) * 0.97
     values = np.zeros((HEIGHT, WIDTH, 4), "f4")
-    values[y, x, :3] = np.minimum(colour, 2.5) * alpha[:, None]
+    values[y, x, :3] = (colour if scene_linear else np.minimum(colour, 2.5)) * alpha[:, None]
     values[y, x, 3] = alpha
     # Approximate a short shutter by backtracking the contact velocity.
     # No sample can predate an impact and the deposited film stays fixed.
@@ -163,6 +165,9 @@ def optics(img, h, field, near=0.0):
     spread = blur(values, 1.86 - near * 1.20)
     halo = 0.26 - 0.18 * near
     mix = spread * (1.0 - halo) + blur(values, 5.0 - 2.2 * near) * halo
+    if scene_linear:
+        # Keep the filtered layer premultiplied to retain dim edges and bright glints.
+        return mix, float(np.median(np.hypot(u-x, v-y))), float(np.mean(mix[:, :, 3]))
     visible = mix[:, :, 3] > 0.002
     rgb = mix[visible, :3] / mix[visible, 3:4]
     layer[visible, :3] = np.rint(255 * np.minimum(1, rgb ** (1 / 2.2))).astype("u1")

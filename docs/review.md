@@ -1,16 +1,28 @@
-# Folkex Studio · candidate 0.27.0
+# Folkex Studio · candidate 0.28.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-**Version 0.27.0 adds [linear HDR capture](../examples/make-it-real/README.md#linear-hdr-and-dual-exposure) alongside [creature shot checks](../skills/folkex-blender-studio/references/creature-shots.md) and [corrective diagnostics](../skills/folkex-blender-studio/references/rigging.md#a-joint-bends-but-the-surface-correction-stays-still).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.28.0 adds [scene-linear effects and water motion](../examples/make-it-real/README.md#scene-linear-effects-and-changing-water) to [linear HDR capture](../examples/make-it-real/README.md#linear-hdr-and-dual-exposure) alongside [creature shot checks](../skills/folkex-blender-studio/references/creature-shots.md) and [corrective diagnostics](../skills/folkex-blender-studio/references/rigging.md#a-joint-bends-but-the-surface-correction-stays-still).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 80 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 85 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 85 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 83 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 88 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 88 |
+
+## Radiance · 0.28.0
+
+The opening uses the original remeshed liquid at the centre of each exposure and a velocity attribute for shutter integration. The frame 10 control used the same geometry with zero velocity. A separate 65 mm inspection at frame 26 keeps the camera fixed. Recorded grid velocities cover the contact zone. Outside it, the reconstruction estimates normal speed from liquid density over time.
+
+The full path measures pre-sensor and reconstructed linear light separately. The HDR comparison uses the previous clean PQ render as its left side. The SDR comparison uses the previous complete composite. Verify crest edges, flare, the return from near focus and the final frame.
+
+All 480 frames retained incident and merged 32-bit EXR sequences. Eight floating-point exports from the reopened Blender edit matched their source pixels exactly, including values above one. Ten screenings passed the SDR preview checks. In the 75-frame repeat test, all mosaic pairs, merged frames and both display encodings matched byte for byte. Eight incident-light channel values differed by at most 5.97 × 10⁻⁸ before sensor sampling.
+
+Of 47,732,701 simulated sites over the long-exposure limit, the second response retained 47,181,178 (98.84%). Both readings saturated at the remaining 551,523. The display master peaked at 960.37 nits, with a maximum frame average of 102.31 nits before encoding. These are signal estimates. The run did not involve a calibrated HDR display.
+
+The standard Python suite ran 147 cases with three camera-runtime skips. Both seven-case camera suites passed in that runtime, including the three skipped checks. All 19 JavaScript tests passed. Strict Claude Code validation passed with the marketplace install advisory. Both local installations matched the 83-file personal archive.
 
 ## Latitude · 0.27.0
 

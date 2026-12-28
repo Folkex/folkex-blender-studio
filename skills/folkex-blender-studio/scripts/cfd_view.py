@@ -29,7 +29,7 @@ def local_camera(row):
     return np.array(result,np.float32)
 
 
-def integrate(grid,plate,out,first=0,frames=480,humidity=.964,gain=14.,extinction=450.,stream_poses=None):
+def integrate(grid,plate,out,first=0,frames=480,humidity=.964,gain=14.,extinction=450.,stream_poses=None,fields_only=False):
     import cv2
     import torch
     if not 0<=humidity<=1 or not 0<=gain<=30 or not 0<=extinction<=10000:
@@ -92,6 +92,17 @@ def integrate(grid,plate,out,first=0,frames=480,humidity=.964,gain=14.,extinctio
         maps=pixels.cpu().numpy()
         if not np.isfinite(maps).all():
             raise ValueError("Invalid optical field")
+        if fields_only:
+            # Store displacements and optical depth without touching display colour.
+            delta=maps.copy()
+            delta[:,:,0]-=np.arange(1280,dtype=np.float32)
+            delta[:,:,1]-=np.arange(720,dtype=np.float32)[:,None]
+            opacity=delta[:,:,2]
+            stats.append([i,float(opacity.max()),float(opacity.mean()),float(abs(delta[:,:,0]).max())])
+            np.savez_compressed(out/f"Ray-{i+1:04}.npz",rays=delta)
+            if (i-first)%24==0:
+                print("Ray field",*stats[-1],flush=True)
+            continue
         frame=cv2.imread(str(plate/f"clean-{i:03d}.png"))
         if frame is None or frame.shape!=(720,1280,3):
             raise ValueError("Use the clean matching 1280 x 720 plate")
@@ -122,4 +133,5 @@ if __name__=="__main__":
     for name,value in dict(first=0,frames=480,humidity=.964,gain=14.,extinction=450.).items():
         cli.add_argument("--"+name,type=type(value),default=value)
     cli.add_argument("--stream-poses",type=Path,help="Reference transforms for simultaneous full-length capture")
+    cli.add_argument("--fields-only",action="store_true",help="Export floating ray displacement and opacity without a colour plate")
     integrate(**vars(cli.parse_args()))

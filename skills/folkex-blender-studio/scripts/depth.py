@@ -73,7 +73,7 @@ def clock(stamps):
     return unit, [(int(t*unit), int(d*unit)) for t,d in stamps]
 
 
-def estimate(job):
+def estimate(job, *, guidance=None):
     # This worker runs under an isolated interpreter, without importing the host project.
     import av
     import cv2
@@ -97,6 +97,8 @@ def estimate(job):
     # Store compact predictions on disk. Keep at most one window plus overlap in host memory.
     blocks, history, anchors, samples = [], [], None, []
     start = 0
+    if guidance is not None:
+        raw = Path(job["linear_output"])/"Disparity.f32"
     with raw.open("xb") as cache:
         def predict(frames, flush=False):
             nonlocal history, anchors, start, samples
@@ -130,7 +132,8 @@ def estimate(job):
                 start, history, anchors, samples = end, [], None, []
 
         batch, prev = [], None
-        with sys.stdin.buffer as stream_in:
+        from contextlib import nullcontext
+        with (sys.stdin.buffer if guidance is None else nullcontext(guidance)) as stream_in:
             for i in range(count):
                 frame = stream_in.read(w*h*3)
                 if len(frame) != w*h*3:
@@ -148,6 +151,9 @@ def estimate(job):
             if stream_in.read(1):
                 raise ValueError("Decoded frame count changed")
             predict(batch, True)
+
+    if guidance is not None:
+        return dict(blocks=blocks, work=[w,h], model=MODEL, revision=REVISION, frames=count, device=device)
 
     # A single percentile window per continuous shot prevents per-frame exposure pumping.
     rate = Fraction(1,unit)

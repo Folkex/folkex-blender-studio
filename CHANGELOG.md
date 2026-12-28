@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.0 · Radiance · 28 December 2026
+
+- Assign shutter velocities to changing FLIP surfaces using the fine current grid and an estimated normal speed at its margins. Add a matched zero-motion control and an independent bank camera.
+- Capture floating cloud transport, wave displacement and exhaust fields. Keep unencoded depth and motion guides separate from the radiance path.
+- Carry atmospheric scattering, refraction, condensation, rolling readout and internal reflections through the dual-exposure sensor. Produce a film print, a PQ transfer and separate Blender edits for linear and viewing data.
+
 ## 0.27.0 · Latitude · 28 December 2026
 
 - Add 32-bit scene-linear Cycles capture, co-timed 14-bit RGGB exposures, a recoverable mosaic archive and floating HDR fusion.

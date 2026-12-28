@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For [scene-linear effects or breaking water blur](references/make-it-real.md#scene-linear-effects-and-changing-water), keep colour floating through the lens and sensor. Sample remeshed surfaces with shutter velocities, compare a locked zero-velocity control and verify the HDR export.
+
 For [linear HDR, dual exposure or film response](references/make-it-real.md#linear-hdr-and-dual-exposure), verify the Blender working space and use scene-linear RGB EXR. Keep the simulated mosaic, floating capture, HDR delivery and any display overlays separate. Report clipping in both branches.
 
 For [rolling shutter, sensor noise or internal lens reflections](references/make-it-real.md#sensor-and-internal-reflections), retain the source timing, test fast edges and compare noise and reflection paths separately. Identify simulated camera settings.

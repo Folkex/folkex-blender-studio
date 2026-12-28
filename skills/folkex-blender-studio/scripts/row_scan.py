@@ -60,7 +60,7 @@ def displacement(past, future, dt, scale):
     return -scale * w * np.where(dt[:, None, None] < 0, past, future)
 
 
-def expose(img, past, future, grid_full, clock):
+def expose(img, past, future, grid_full, clock, *, scene_linear=False):
     cv = opencv()
     half = displacement(past, future, clock, WIDTH / past.shape[1])
     # Fill short confidence holes before the inverse refinement. Bound gradients near
@@ -85,7 +85,9 @@ def expose(img, past, future, grid_full, clock):
     coordinates = grid_full + flow
     np.clip(coordinates[:, :, 0], 0, WIDTH - 1, out=coordinates[:, :, 0])
     np.clip(coordinates[:, :, 1], 0, HEIGHT - 1, out=coordinates[:, :, 1])
-    remapped = cv.remap(img, coordinates, None, cv.INTER_CUBIC, borderMode=cv.BORDER_REPLICATE)
+    # Positive weights avoid negative lobes around unbounded light.
+    method = cv.INTER_LINEAR if scene_linear else cv.INTER_CUBIC
+    remapped = cv.remap(img, coordinates, None, method, borderMode=cv.BORDER_REPLICATE)
     norm = cv.magnitude(half[:, :, 0], half[:, :, 1])
     ymax, xmax = np.unravel_index(np.argmax(norm), norm.shape)
     return remapped, [

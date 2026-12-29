@@ -6568,5 +6568,155 @@ export const releases=[
         "frames": 394
       }
     ]
+  },
+  {
+    "id": "120",
+    "topic": "Ice Run",
+    "name": "Lower snow-laden boughs",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.120.0",
+    "before": "0.119.0",
+    "after": "0.120.0",
+    "note": "Three editable winter trees now carry broken lower whorls and forked tips with unequal snow loads. Trees keep their original roots, upper crown and silhouette at distance.",
+    "tip": "Look for the shadowed branches just above the snowbank at 8.1 s. The three new streams each begin with the entire corresponding broken crown. Inspect high-contrast fine tips for distant aliasing.",
+    "base": "887d0c855d00",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 10,
+        "frames": 3573
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 10,
+        "overBudget": 9,
+        "frames": 3792
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.5,
+          "p95Ms": 10,
+          "overBudget": 6,
+          "frames": 3659,
+          "systemBusy": 84.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 10,
+          "frames": 3573,
+          "systemBusy": 77.4
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 8,
+          "frames": 4090,
+          "systemBusy": 67.9
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 9,
+          "frames": 3792,
+          "systemBusy": 78.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 4239,
+          "systemBusy": 66.7
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 17,
+          "frames": 3475,
+          "systemBusy": 75.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 307,
+        "triangles": 2620568,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 307,
+        "triangles": 3010038,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2709
+      },
+      "intervals": 2709,
+      "median": 6.7,
+      "p95": 13.2,
+      "missed": 33
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1018
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.9,
+        "frames": 841
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 725
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 599
+      }
+    ]
   }
 ];

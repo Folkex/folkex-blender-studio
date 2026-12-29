@@ -328,6 +328,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **A wooded approach to the port.** Use shorelineCanopy on indexed port banks with negative X as the sheltered side. Sample density from triangle area and reduce tree height toward the quay. Verify the nearest branch envelope as well as root positions before adapting the channel to other hosts. [See 0.119.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v119).
 
+**Lower snow-laden boughs.** Rebuild the fourteen-tree nursery with forest_kit.py. Keep the three extra meshes on the near winter tier and give depth and colour the same vertex deformation. Inspect the low spray in a shutter-off pass and check the handoff to the simple crown. [See 0.120.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v120).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

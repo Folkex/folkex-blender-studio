@@ -470,7 +470,7 @@ export function nursery(T,trunks,offsets,detail){
   const root=new T.Group(),noise=field(1284),groups=[],pose=new T.Object3D(),tint=new T.Color();
   const foliage=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.94,flatShading:true});
   const frost=winterBoughs(T,foliage);
-  const fans=[0,1,2,8,9,10].map(kind=>{
+  const fans=[0,1,2,8,9,10,11,12,13].map(kind=>{
     const geo=branchMesh(T,kind);
     geo.setAttribute("simpleCrown",new T.BufferAttribute(new Float32Array(geo.attributes.position.count),1));
     return geo;
@@ -493,14 +493,14 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false){
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false,skirt=false){
     frost.update(t,snow,d,tier,fade,canopy,drift,split,compact);
     root.visible=!!enabled;if(!enabled)return;
     const [near,far]=canopyDistances(tier,canopy,compact);
-    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split,compact].join("/");
+    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split,compact,skirt].join("/");
     if(key===stamp)return;key=stamp;
     for(const {members,mesh,simple,geo,kind} of groups){
-      mesh.geometry=canopy&&!simple?fans[kind+(split?3:0)]:geo;
+      mesh.geometry=canopy&&!simple?fans[kind+(split?(skirt?6:3):0)]:geo;
       let j=0;
       for(const {i,x,y,z,h,station} of members){
         const mode=detail(tier,Math.max(0,Math.abs(station-7*Math.floor(d/7))-21));

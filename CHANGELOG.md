@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.120.0 · Lower snow-laden boughs · 29 December 2026
+
+- Three editable winter trees now carry broken lower whorls and forked tips with unequal snow loads. Trees keep their original roots, upper crown and silhouette at distance.
+- [Matched image, film and timings](docs/interactive.md#v120).
+
 ## 0.119.1 · Contact, pose and motion checks · 29 December 2026
 
 - Follow a point from a keyed pose through constraints, skinning, baking and export with the [motion review guide](skills/folkex-blender-studio/references/motion-review.md). Check support changes, apparent reversals, loop timing and camera visibility.

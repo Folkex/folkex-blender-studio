@@ -65,7 +65,7 @@ test("tree batches cannot vanish inside a transition, even across cache boundari
 
 import {branchData} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
 test("Baked branches have embedded bases, crowns, bark and finite triangle data",()=>{
-  assert.throws(()=>branchData(11));
+  assert.throws(()=>branchData(14));
   for(let i=0;i<8;i++){
     const {pos,colors}=branchData(i),y=pos.filter((_,j)=>j%3===1);
     assert.equal(pos.length%9,0);assert.ok(pos.length>=4500);
@@ -210,4 +210,14 @@ test("windward rock, sheltered canopy and clearance at the harbour",()=>{
   assert.ok(coastalCover(-82,38,100,.83,.6)>coastalCover(82,38,100,.83,.6));
   for(const [x,y,d,u] of [[53,44,140,.8],[-100,1,110,1],[-80,24,280,.8],[90,31,100,.2]])
     assert.equal(coastalCover(x,y,d,u,.9),0);
+});
+
+test("three extended crowns preserve the packed source and add lower sprays",()=>{
+  for(let i=0;i<3;i++){
+    const {pos,colors}=branchData(11+i),base=branchData(8+i);
+    assert.deepEqual(pos.slice(0,base.pos.length),base.pos);
+    assert.deepEqual(colors.slice(0,base.colors.length),base.colors);
+    const low=pos.slice(base.pos.length);
+    assert.ok(low.length>450&&low.filter((_,j)=>j%3===1).every(y=>y>=0&&y<.34));
+  }
 });

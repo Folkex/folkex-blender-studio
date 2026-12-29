@@ -20,7 +20,7 @@ def radial(a, radius, height):
     return Vector((radius*math.cos(a), radius*math.sin(a), height))
 
 
-def tree(kind, name, winter=False):
+def tree(kind, name, winter=False, skirt=False):
     rnd = random.Random(227 + kind*701)
     points, rgb = [], []
     habit = (0, 1, 2, 3, 0, 1, 2, 0)[kind]
@@ -94,6 +94,35 @@ def tree(kind, name, winter=False):
                     triangle(neck, end+split+tangent*.066, left.lerp(end,.76), tone*1.08)
                     triangle(neck, right.lerp(end,.7), end+split*.64-tangent*.081, tone*.87)
             triangle(stem, stem.lerp(tip, .51)+Vector((0, 0, .036)), tip, needles)
+    if skirt:
+        # Drooping, uneven low whorls. The lower sprays touch the bank while
+        # snapped stubs leave a few openings at the base of each tree.
+        for row in range(3):
+            offset = rnd.uniform(-.42, .42)
+            for j in range(7):
+                if rnd.random() < (.25 if kind == 2 else .09):
+                    continue
+                a = j*math.tau/7+offset
+                length = (.243, .193, .226)[kind]*rnd.uniform(.74, 1.15)
+                lift = .11+.052*row+rnd.uniform(-.015, .015)
+                base = Vector((0, 0, lift))
+                end = radial(a, length, max(.026, lift-length*rnd.uniform(.18, .42)))
+                tangent = radial(a+math.pi/2, length, 0)
+                triangle(base, end, base+Vector((.012, 0, .009)), bark)
+                for q in range(4):
+                    side = 1 if q%2 else -1
+                    t = .14+q*.15
+                    shoulder = base.lerp(end, t)
+                    spine = base.lerp(end, t+.27)
+                    ridge = spine+Vector((0, 0, rnd.uniform(.018, .045)))
+                    tip = spine+tangent*side*rnd.uniform(.14, .33)
+                    tip.z = max(.024, tip.z-rnd.uniform(.017, .065))
+                    green = needles*rnd.uniform(.37, .89)
+                    triangle(shoulder, ridge, tip, green)
+                    triangle(shoulder, tip, tip.lerp(end, .4), green*.81)
+                    if math.sin(a+.7) < .42 and q%2:
+                        dust = Vector((.53, .61, .69))*rnd.uniform(.59, .94)
+                        triangle(ridge, ridge.lerp(end,.46), tip, dust)
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(points, [], [(i,i+1,i+2) for i in range(0,len(points),3)])
     mesh.update()
@@ -101,14 +130,15 @@ def tree(kind, name, winter=False):
     for i, c in enumerate(rgb):
         tint.data[i].color = (*c, 1.)
     mat = bpy.data.materials.new(name)
-    mat.use_nodes = True
+    if not mat.use_nodes:
+        mat.use_nodes = True
     attr = mat.node_tree.nodes.new("ShaderNodeVertexColor")
     attr.layer_name = "Needle"
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
     mat.node_tree.links.new(attr.outputs["Color"], bsdf.inputs["Base Color"])
     mesh.materials.append(mat)
     obj = bpy.data.objects.new(name, mesh)
-    obj.location.x = (kind + (8 if winter else 0))*1.2
+    obj.location.x = (kind + (11 if skirt else 8 if winter else 0))*1.2
     scene.collection.objects.link(obj)
     buf = bytearray()
     for i, vertex in enumerate(mesh.vertices):
@@ -123,16 +153,18 @@ for k, title in enumerate(["Mountain fir", "Veil spruce", "Golden larch", "Quay 
     tree(k, title)
 for k, title in enumerate(["Split fir", "Leeward spruce", "Broken larch"]):
     tree(k, title, winter=True)
-path = root / "build" / "nursery103.blend"
+for k, title in enumerate(["Low fir", "Loaded spruce", "Open larch"]):
+    tree(k, title, winter=True, skirt=True)
+path = root / "build" / "nursery120.blend"
 path.parent.mkdir(exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
 bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
-assert len(bpy.data.scenes["Ridgeline nursery"].objects) == 11
+assert len(bpy.data.scenes["Ridgeline nursery"].objects) == 14
 assert not bpy.data.libraries and all(i.source != "FILE" for i in bpy.data.images)
 header = ("// SPDX-FileCopyrightText: 2026 Folkex\n// SPDX-License-Identifier: MIT\n"
           "// Blender forest_kit.py. Little-endian XYZ x 24000 and linear RGB8 per vertex.\n")
 target = root / "skills/folkex-blender-studio/scripts/crowns.mjs"
-target.write_text(header+"export const crowns="+json.dumps(encoded[:8],indent=2)+";\n",encoding="utf-8")
+target.write_text(header+"export const crowns="+json.dumps(encoded[:8],indent=2)+";\n",encoding="utf-8",newline="\n")
 target = target.with_name("winter-crowns.mjs")
-target.write_text(header+"export const winterCrowns="+json.dumps(encoded[8:],indent=2)+";\n",encoding="utf-8")
-print("Eleven original tree meshes reopened", [len(s)//36 for s in encoded])
+target.write_text(header+"export const winterCrowns="+json.dumps(encoded[8:],indent=2)+";\n",encoding="utf-8",newline="\n")
+print("Fourteen original tree meshes reopened", [len(s)//36 for s in encoded])

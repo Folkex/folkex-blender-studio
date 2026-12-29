@@ -4,8 +4,26 @@
 import * as T from "three";
 import assert from "node:assert/strict";
 import {create} from "./rally.mjs";
+import {createRequire} from "node:module";
+const sharp=createRequire(import.meta.url)("sharp");
+// Decode the same packed maps used by the browser in this DOM-free test.
+class EmbeddedMap {
+  load(url,ready,progress,fail){
+    const texture=new T.DataTexture();
+    assert.match(url,/^data:image\/webp;base64,/);
+    sharp(Buffer.from(url.split(",")[1],"base64")).ensureAlpha().raw()
+      .toBuffer({resolveWithObject:true}).then(({data,info})=>{
+        texture.image={data,width:info.width,height:info.height};
+        texture.flipY=true;
+        texture.needsUpdate=true;
+        ready(texture);
+      },fail);
+    return texture;
+  }
+}
 const renderer={shadowMap:{},getRenderTarget:()=>null,setRenderTarget(){},render(){}};
-const sim=create(T,renderer);
+const sim=create({...T,TextureLoader:EmbeddedMap},renderer);
+await sim.ready;
 const bed=sim.world.children.find(o=>o.geometry?.attributes.route);
 const stand=sim.world.children.find(o=>o.isInstancedMesh&&o.geometry.type==="CylinderGeometry");
 const cast=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0)),pose=new T.Matrix4();

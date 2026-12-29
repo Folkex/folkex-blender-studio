@@ -95,6 +95,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.117.0](#v117) | Wheel spray and rear snow pickup | [Still](preview/mir-117.png) · [Movie](video/mir-117.mp4?raw=1) | 10.0 → 10.1 |
 | [0.118.0](#v118) | Wooded gullies and exposed chutes | [Still](preview/mir-118.png) · [Movie](video/mir-118.mp4?raw=1) | 10.1 → 13.3 |
 | [0.119.0](#v119) | A wooded approach to the port | [Still](preview/mir-119.png) · [Movie](video/mir-119.mp4?raw=1) | 10.2 → 10.0 |
+| [0.120.0](#v120) | Lower snow-laden boughs | [Still](preview/mir-120.png) · [Movie](video/mir-120.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2800,3 +2801,42 @@ Visible pixels in the isolated grove pass at 640 × 360, grouped by root height 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `screenTrees` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check119 44fe3f037c8b 0.119.0 0.6 screenTrees`.
 
 ![A wooded approach to the port at 0.6 s, 0.118.0 left and 0.119.0 right](preview/mir-119.png)
+
+<a id="v120"></a>
+
+## 0.120.0 · Lower snow-laden boughs
+
+**[rally · 20 s comparison video](video/mir-120.mp4?raw=1)** · 0.119.0 → 0.120.0 · Still at 8.1 s.
+
+Three editable winter trees now carry broken lower whorls and forked tips with unequal snow loads. Trees keep their original roots, upper crown and silhouette at distance. Look for the shadowed branches just above the snowbank at 8.1 s. The three new streams each begin with the entire corresponding broken crown. Inspect high-contrast fine tips for distant aliasing.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.119.0 | 6.6 | 10.0 | 10 / 3573 | 2,620,568 | 307 | 77.4% |
+| 0.120.0 | 3.4 | 10.0 | 9 / 3792 | 3,010,038 | 307 | 78.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.119.0 | 1 | 6.5 | 10.0 | 6 / 3659 | 84.3% |
+| 0.119.0 | 2 | 6.6 | 10.0 | 10 / 3573 | 77.4% |
+| 0.119.0 | 3 | 3.4 | 10.0 | 8 / 4090 | 67.9% |
+| 0.120.0 | 1 | 3.4 | 10.0 | 9 / 3792 | 78.6% |
+| 0.120.0 | 2 | 3.4 | 6.8 | 1 / 4239 | 66.7% |
+| 0.120.0 | 3 | 6.6 | 10.0 | 17 / 3475 | 75.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1018 frames) · Medium 6.9 ms (841 frames) · High 10.1 ms (725 frames) · Ultra 13.3 ms (599 frames). The normal-speed High runs are above. · [Without the shutter at 8.1 s](preview/mir-120-sharp.png) Normal-speed Auto p95 was 13.2 ms with 33 late intervals in 2709. Tier counts {'high': 2709}.
+
+The shutter-off view exposes a low fork against the snow at the base of the left foreground tree. At speed the difference is smaller. The CPU check decoded the packed stone maps, ray-tested all 1,760 trunk bases and counted 172 floating trees with the old root placement and zero with ground attachment. Exact attachment does not guarantee that each branch touches snow.
+
+The table reports a complete repeat after variable timings on the first pass. In that first pass, High p95 was 13.3, 20.0 and 13.4 ms before and 13.4, 16.7 and 23.3 ms after, with measured CPU busy time of 99.2–100%. Auto reached 23.3 ms and spent 1,212 of 1,946 intervals on Low. The added triangles still cost work. Allow for this spread under load.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `skirts` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check120 887d0c855d00 0.120.0 8.1 skirts`.
+
+![Lower snow-laden boughs at 8.1 s, 0.119.0 left and 0.120.0 right](preview/mir-120.png)

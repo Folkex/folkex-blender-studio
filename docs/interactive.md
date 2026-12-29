@@ -51,6 +51,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.73.0](#v73) | Slope and moisture stands | [Still](preview/mir-73.png) · [Movie](video/mir-73.mp4?raw=1) | 10.0 → 10.0 |
 | [0.74.0](#v74) | Frosted branches and winter light | [Still](preview/mir-74.png) · [Movie](video/mir-74.mp4?raw=1) | 10.0 → 10.1 |
 | [0.75.0](#v75) | District facade materials | [Still](preview/mir-75.png) · [Movie](video/mir-75.mp4?raw=1) | 10.1 → 10.2 |
+| [0.76.0](#v76) | Window surrounds and roof plant | [Still](preview/mir-76.png) · [Movie](video/mir-76.mp4?raw=1) | 10.1 → 13.4 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -992,3 +993,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `cladding` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check75 cce97e8942c3 0.75.0 6.5 cladding`.
 
 ![District facade materials at 6.5 s, 0.74.0 left and 0.75.0 right](preview/mir-75.png)
+
+<a id="v76"></a>
+
+## 0.76.0 · Window surrounds and roof plant
+
+**[coast · 20 s comparison video](video/mir-76.mp4?raw=1)** · 0.75.0 → 0.76.0 · Still at 5.8 s.
+
+Give the front rows projecting mullions, sills, balcony rails, dark soffits and rooftop service equipment. Check the shadow line below the balcony slabs and the side profile as the aircraft passes. New relief covers the nearest two rows of box sections. Curved façades keep their projecting rims.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.75.0 | 6.7 | 10.1 | 14 / 2545 | 416,882 | 410 | 100.0% |
+| 0.76.0 | 10.0 | 13.4 | 47 / 2090 | 508,922 | 416 | 100.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.8 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (614 frames) · Medium 16.7 ms (377 frames) · Ultra 13.4 ms (391 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `reveals` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check76 9f3a1b87e77d 0.76.0 5.8 reveals`.
+
+![Window surrounds and roof plant at 5.8 s, 0.75.0 left and 0.76.0 right](preview/mir-76.png)

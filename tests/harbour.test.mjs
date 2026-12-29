@@ -62,3 +62,16 @@ test("Brick, render, anodized panels and ceramic stay attached to their lots",()
   assert.deepEqual(["old port","business","marina"].map(z=>finishId(z,.29)),[0,2,3]);
   assert.equal(finishId("marina",.7),1);assert.throws(()=>finishId("business",NaN));
 });
+
+import {envelope} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("Quay reveals have volume and keep out of the flight corridor",()=>{
+  const plans=districtPlan().lots.map(envelope);
+  for(const name of ["posts","ledges","soffits","plant"]){
+    const pieces=plans.flatMap(p=>p[name]);
+    assert.ok(pieces.length>12);
+    for(const [x,y,z,w,h,l] of pieces){
+      assert.ok(Math.abs(x)-w/2>65&&Number.isFinite(z)&&y>2.6);
+      assert.ok(Math.min(w,h,l)>0);
+    }
+  }
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.76.0 · Window surrounds and roof plant · 29 December 2026
+
+- Give the front rows projecting mullions, sills, balcony rails, dark soffits and rooftop service equipment.
+- [Matched image, film and timings](docs/interactive.md#v76).
+
 ## 0.75.0 · District facade materials · 29 December 2026
 
 - Separate fired brick, mineral render, metal rain screens and light tiles by urban zone. Filter mortar and panel seams at distance.

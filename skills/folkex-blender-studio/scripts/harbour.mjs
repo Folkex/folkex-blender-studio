@@ -117,6 +117,40 @@ export const facingShader=`
     return base*wash*(1.+.38*(variation-.5)*lod)*mix(1.,.46+.94*brick,grout);
   }
 `;
+// Match the two UV axes used by the box window material.
+export function envelope(lot){
+  const posts=[],ledges=[],soffits=[],plant=[];
+  const {sections}=skyline(lot);
+  const side=Math.sign(lot.x);
+  for(const part of sections){
+    if(part.shape!=="box"||lot.row>1)continue;
+    const {x,y,z,w,h,l}=part,edge=x-side*w*.5;
+    const cols=Math.max(1,Math.floor(w*.296)),floors=Math.max(1,Math.floor(h*.284));
+    const deep=lot.zone!=="business"&&lot.row===0;
+    for(let i=0;i<=cols;i++){
+      const q=i/cols-.5;
+      posts.push([edge-side*.21,y,z+q*l,.56,h,.29]);
+      if(lot.row===0)posts.push([x+q*w,y,z+l/2+.15,.29,h,.44]);
+    }
+    for(let i=1;i<=floors;i++){
+      const v=y-h/2+i*h/floors;
+      const ledge=deep&&i%3===1?1.64:.64;
+      ledges.push([edge-side*ledge*.43,v,z,ledge,.24,l+.41]);
+      soffits.push([edge-side*ledge*.4,v-.184,z,.86*ledge,.13,l]);
+      if(lot.row===0)ledges.push([x,v,z+l*.5+.27,w+.6,.26,.76]);
+      if(ledge>1)posts.push([edge-side*1.42,v+.81,z,.1,.12,l]);
+    }
+    if(y+h/2>=lot.h+2.61){
+      const top=y+h*.5;
+      plant.push([x,top+1.36,z,w*.33,2.34,l*.37]);
+      for(let i=-1;i<=1;i++){
+        plant.push([x+w*.265,top+.94,z+l*.19*i,2.42,1.49,l*.144]);
+        soffits.push([x+w*.265,top+1.73,z+l*.19*i,2.02,.17,l*.11]);
+      }
+    }
+  }
+  return {posts,ledges,soffits,plant};
+}
 export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const {lots,squares}=districts?districtPlan(seed,half,blocks):{lots:parcels(seed,half,blocks),squares:[]};
   const root=new T.Group(),buildings=new T.Group(),roads=new T.Group(),bridges=new T.Group();
@@ -231,7 +265,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       }`);
   };
   batch(root,base,0x9b9b9d);const roof=batch(buildings,trim,0xb2bdca);
-  const forms=new T.Group();buildings.add(forms);
+  const forms=new T.Group(),relief=new T.Group();buildings.add(forms);forms.add(relief);
+  let oldBands;
   if(districts){
     const shapes={box:[],round:[],taper:[]},bands=[],caps=[],rims=[],masts=[];
     for(const lot of lots){
@@ -264,7 +299,13 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       section.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(ids,1));
       section.material.dispose();section.material=mass.material;
     }
-    batch(forms,bands,0xe1d6bd);batch(forms,caps,0x9ba6ac);
+    const shells=lots.map(envelope);
+    for(const [name,tone,metal] of [["posts",0x475564,.59],["ledges",0xe2d7bc,.2],
+      ["soffits",0x2b3845,.16],["plant",0x98a4a8,.4]]){
+      const rows=shells.flatMap(f=>f[name]);
+      if(rows.length)batch(relief,rows,tone,metal);
+    }
+    oldBands=batch(forms,bands,0xe1d6bd);batch(forms,caps,0x9ba6ac);
     batch(forms,rims,0xe0d6c4,.2,new T.CylinderGeometry(.5,.5,1,20));
     batch(forms,masts,0xb7cdd3,.61);
   }
@@ -283,6 +324,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   }
   batch(bridges,deck,0xdc6942);batch(bridges,cable,0xfff1db);
   return {root,lots,squares,update(e){
+    relief.visible=!!e.reveals;
+    if(oldBands)oldBands.visible=!relief.visible;
     clad.value=!!e.cladding&&districts;
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;

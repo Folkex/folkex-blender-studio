@@ -1092,5 +1092,33 @@ export const releases=[
         "frames": 2385
       }
     ]
+  },
+  {
+    "id": "76",
+    "topic": "Port flight",
+    "name": "Window surrounds and roof plant",
+    "demo": "coast",
+    "time": 5.8,
+    "release": "0.76.0",
+    "before": "0.75.0",
+    "after": "0.76.0",
+    "note": "Give the front rows projecting mullions, sills, balcony rails, dark soffits and rooftop service equipment.",
+    "tip": "Check the shadow line below the balcony slabs and the side profile as the aircraft passes. New relief covers the nearest two rows of box sections. Curved façades keep their projecting rims.",
+    "base": "9f3a1b87e77d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 14,
+        "frames": 2545
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 47,
+        "frames": 2090
+      }
+    ]
   }
 ];

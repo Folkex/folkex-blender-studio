@@ -200,6 +200,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **District facade materials.** Enable `districts`, `shapes`, `windows`, `rooms` and `cladding` in [harbour.mjs](../scripts/harbour.mjs). Assign `finishId(zone, tone)` once per lot. Scale modules in metres and keep the finish constant across setbacks. [See 0.75.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v75).
 
+**Window surrounds and roof plant.** Pair `reveals` with `shapes` on district buildings. [harbour.mjs](../scripts/harbour.mjs) sizes `envelope(lot)` to the same bay and storey count as the box shader. Batch by finish, retire the old generic bands and keep the central flyway clear. [See 0.76.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v76).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

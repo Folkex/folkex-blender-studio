@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.64.0 · Bridge spans and promenades · 29 December 2026
+
+- Connect the bridge towers with stays, hangers and deck markings, then add planted walks, railings, shelters and lit shop fronts.
+- [Matched image, film and timings](docs/interactive.md#v64).
+
 ## 0.63.0 · Parallax rooms and glazing · 29 December 2026
 
 - Place view-dependent interiors behind window grids with blinds, warm and cool lighting, frames and angle-dependent sky highlights.

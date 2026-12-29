@@ -170,6 +170,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Parallax rooms and glazing.** Enable `rooms` and `windows` on the district harbour. The fragment shader projects into one box per pane, locking light choices to tower and cell. Use wall-local UVs with integer horizontal repeats on round walls. Measure window shimmer from a grazing view. [See 0.63.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v63).
 
+**Bridge spans and promenades.** Use `streetPlan(side)` with the default 54 m half-channel in [waterfront.mjs](../scripts/waterfront.mjs). Enable streets with the district and waterfront layers. Recompute approach exclusions and kerb positions before changing the bridge spacing. Keep moving traffic in its reserved lanes. [See 0.64.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v64).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

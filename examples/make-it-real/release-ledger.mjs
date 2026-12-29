@@ -756,5 +756,33 @@ export const releases=[
         "frames": 3213
       }
     ]
+  },
+  {
+    "id": "64",
+    "topic": "Port flight",
+    "name": "Bridge spans and promenades",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.64.0",
+    "before": "0.63.0",
+    "after": "0.64.0",
+    "note": "Connect the bridge towers with stays, hangers and deck markings, then add planted walks, railings, shelters and lit shop fronts.",
+    "tip": "Compare the bridge supports, lower windows and planted edge below the buildings. Small street features are static decoration. The channel, traffic timing and flight route are preserved.",
+    "base": "794513895157",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4448
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4580
+      }
+    ]
   }
 ];

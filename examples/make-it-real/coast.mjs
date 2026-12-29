@@ -66,7 +66,7 @@ export function create(T,renderer){
     renderer.render(screen,ortho);
   }
   return {world,scene:"coast",owned:[kit,city,port,district,promenade,air,water,plate,{dispose(){weather?.dispose();finish?.restore()}}],...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
-    layers:[["rooms","Glass and rooms"],["shapes","Distinct buildings"],["districts","Quay districts"],["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
+    layers:[["streets","Promenade detail"],["rooms","Glass and rooms"],["shapes","Distinct buildings"],["districts","Quay districts"],["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
       ["reflections","Water reflections"],["waves","Wave normals"],["clouds","Cloud volume"],["finish","Jet surfaces"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.23*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};

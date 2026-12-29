@@ -1,10 +1,10 @@
-# Folkex Studio · candidate 0.63.0
+# Folkex Studio · candidate 0.64.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest [version 0.63.0](interactive.md#v63) · [Release comparisons](interactive.md#release-comparisons)
+Latest [version 0.64.0](interactive.md#v64) · [Release comparisons](interactive.md#release-comparisons)
 
 **Version 0.50.0 connects the [interactive rendering workflow](../examples/make-it-real/README.md#apply-the-050-workflow) with [14 release comparisons](interactive.md#release-comparisons), three adaptive routes and a 19-pair offline gallery.** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 

@@ -37,6 +37,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.61.0](#v61) | Waterfront districts | [Still](preview/mir-61.png) · [Movie](video/mir-61.mp4?raw=1) | 6.7 → 6.8 |
 | [0.62.0](#v62) | Five architectural profiles | [Still](preview/mir-62.png) · [Movie](video/mir-62.mp4?raw=1) | 6.7 → 6.8 |
 | [0.63.0](#v63) | Parallax rooms and glazing | [Still](preview/mir-63.png) · [Movie](video/mir-63.mp4?raw=1) | 6.8 → 10.0 |
+| [0.64.0](#v64) | Bridge spans and promenades | [Still](preview/mir-64.png) · [Movie](video/mir-64.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -672,3 +673,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `rooms` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check63 8a69dfde9a1c 0.63.0 6 rooms`.
 
 ![Parallax rooms and glazing at 6 s, 0.62.0 left and 0.63.0 right](preview/mir-63.png)
+
+<a id="v64"></a>
+
+## 0.64.0 · Bridge spans and promenades
+
+**[coast · 20 s comparison video](video/mir-64.mp4?raw=1)** · 0.63.0 → 0.64.0 · Still at 6.5 s.
+
+Connect the bridge towers with stays, hangers and deck markings, then add planted walks, railings, shelters and lit shop fronts. Compare the bridge supports, lower windows and planted edge below the buildings. Small street features are static decoration. The channel, traffic timing and flight route are preserved.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.63.0 | 3.4 | 6.7 | 0 / 4448 | 359,282 | 396 | 67.8% |
+| 0.64.0 | 3.4 | 6.7 | 0 / 4580 | 416,882 | 410 | 55.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `streets` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check64 794513895157 0.64.0 6.5 streets`.
+
+![Bridge spans and promenades at 6.5 s, 0.63.0 left and 0.64.0 right](preview/mir-64.png)

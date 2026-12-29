@@ -877,7 +877,7 @@ Run `node skills/folkex-blender-studio/scripts/project.mjs examples/make-it-real
 
 [Download the gallery](../../downloads/make-it-real-gallery.zip?raw=1), extract it and open `index.html`. Keep the preview and demo folders beside it. File previews inside a ZIP may not run scripts. Use a WebGL 2 browser for the demos.
 
-To rebuild from the repository, use the Node dependencies above and Python 3.11+. Pick new output folders. The builder includes the 44 release pairs and five earlier studies, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
+To rebuild from the repository, use the Node dependencies above and Python 3.11+. Pick new output folders. The builder includes the 59 release pairs and five earlier studies, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
 
 ```sh
 python examples/make-it-real/gallery.py build/gallery
@@ -917,7 +917,7 @@ Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 --pyth
 | High | 0.88 | 8 | 80% | 192 × 448 |
 | Ultra | 1.24 | 18 | 100% | 240 × 560 |
 
-These settings target the three interactive routes. The original glacial demo retains its existing controls. The 0.80 gallery stores 49 comparison images and reports offline. Each release video is available separately from GitHub.
+These settings target the three interactive routes. The original glacial demo retains its existing controls. The 0.95 gallery stores 64 comparison images and reports offline. Each release video is available separately from GitHub.
 
 For a summary still, run the comparison with a trusted base commit and append `--still`. Example command for the pursuit from 0.36 to 0.50 is `node examples/make-it-real/compare-release.cjs chase build/overall-chase 2cbcdfcf8284 0.50.0 10 balance --still`. This mode checks the matched state and switches, then exits before timing and movie export. Use `coast` at 6 seconds with `life` or `rally` at 5 seconds with `ruts` in separate folders.
 
@@ -950,7 +950,7 @@ Run `blender --background --factory-startup --disable-autoexec --offline-mode --
 
 ## Outdoor materials and visibility
 
-The 0.80 gallery includes the full sequence from 0.65. Reproduce the [three summary stills](../../docs/interactive.md#from-065-to-080) at the repository root with the same review dependencies as the per-release comparisons. Select a fresh folder for each capture.
+The archived 0.80 gallery includes the full sequence from 0.65. Use the 0.80 checkout to reproduce that study. Reproduce the [three summary stills](../../docs/interactive.md#from-065-to-080) at the repository root with the same review dependencies as the per-release comparisons. Select a fresh folder for each capture.
 
 ```powershell
 node examples/make-it-real/compare-release.cjs chase build/all80chase 88299ec0b782 0.80.0 6 depthSun --still
@@ -970,3 +970,25 @@ The extracted scene verification opens a new offline browser per route. It reads
 Capture High in order AB, BA, AB with two seconds of warm-up for each 20 second run. The ledger uses the observation with the middle p95 on each side. Inspect all six rows in the release details. The browser hook totals live immutable 2D texture levels, assuming four bytes per pixel for unknown formats. Mutable allocations, cubes, multisampling, buffers, driver overhead and decoded source images are outside that estimate. Timing excludes encoding. The runner writes additional route stills locally and compares the return to seven seconds from three other poses. State mismatches fail. Record pixel-only drift separately. Append `--still` for checks without timing or film, or `--motion` to include the film without timing.
 
 For a second changed route, `--secondary` records the matched stills and four accelerated tier checks, without encoding or the six normal-speed runs. From 0.84 the accelerated sweep includes High so it can be compared across routes under that protocol.
+
+## Surface scale, vegetation and architecture
+
+To reproduce the [0.80 to 0.95 comparison](../../docs/interactive.md#from-080-to-095), use the 0.95 checkout and preserve the earlier commit in its local history. Use the same tools and clean output paths as the release procedure. Each command captures a 20 second film with a still and extra checkpoints. The movie pass verifies each side against the same simulation time. The playback rate is 24 fps.
+
+```sh
+node examples/make-it-real/compare-release.cjs chase build/compare95-chase 83652155b054 0.95.0 6 slabs --motion
+node examples/make-it-real/compare-release.cjs rally build/compare95-rally 83652155b054 0.95.0 8.1 spindrift --motion
+node examples/make-it-real/compare-release.cjs coast build/compare95-coast 83652155b054 0.95.0 6.5 quarters --motion
+```
+
+For individual changes, use the source revision and arguments in the [comparison ledger](../../docs/interactive.md#release-comparisons). The benches and quarters cases also produce clay and outline pairs. The spindrift and windDetail cases add shutter-off samples. Keep the test copies local. The six primary timing runs and estimated immutable 2D storage are also in each 0.81–0.95 gallery report.
+
+After rebuilding, run the fresh scene checks above followed by a shared-context pass. Use one directory per extracted archive. The normal-speed sweep samples all presets, then lets the live governor choose its tier for a separate run. Repeat touch and timing commands with `rally` and `coast` as well.
+
+```sh
+node examples/make-it-real/verify-scenes.cjs build/review-gallery --shared
+node examples/make-it-real/verify-touch.cjs build/review-gallery/chase
+node examples/make-it-real/measure-quality.cjs build/review-gallery/chase build/chase-quality.json --auto
+```
+
+For a pixel discrepancy, run `node examples/make-it-real/diagnose-pixels.cjs build/review-gallery chase`. This separate report compares raw channels at seven seconds on three static frames, every layer disabled and restored individually, and nine returns. The first changed byte is zero-based in the WebGL buffer. Bounds are inclusive pixel coordinates from the top left. Review `changedFrames` and `differences` even when the command completes. Any game state drift or capture error stops the command. Keep `verify-scenes.cjs` as the strict equality test.

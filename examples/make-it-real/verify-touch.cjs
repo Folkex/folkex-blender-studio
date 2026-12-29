@@ -15,6 +15,7 @@ async function main(){
     page.on("console",m=>{if(m.type()==="error")problems.push(m.text())});
     await page.goto(pathToFileURL(path.join(folder,"index.html")).href);
     await page.waitForFunction(()=>!!window.demo);
+    await page.evaluate(async()=>{await window.demo.game.ready});
     const session=await page.context().newCDPSession(page);
     const active=await page.evaluate(()=>window.demo.game.adaptive);
     if(active){
@@ -38,7 +39,10 @@ async function main(){
       await page.evaluate(()=>{scrollTo(0,0);window.demo.seek(false,6)});
       const layout=await page.evaluate(()=>{
         const box=id=>document.getElementById(id).getBoundingClientRect(),s=box("stage");
-        return document.documentElement.scrollWidth<=innerWidth&&["hud","mode"].every(id=>{
+        return [...document.querySelectorAll("#layers label")].every(label=>{
+          const bounds=label.getBoundingClientRect();
+          return bounds.left>=0&&bounds.right<=innerWidth&&label.scrollWidth<=label.clientWidth+1;
+        })&&document.documentElement.scrollWidth<=innerWidth&&["hud","mode"].every(id=>{
           const r=box(id);return r.left>=s.left&&r.right<=s.right&&r.top>=s.top&&r.bottom<=s.bottom;
         })&&box("hud").top>box("mode").bottom&&[...document.querySelectorAll("#keys button")].every(b=>{
           const r=b.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.bottom<=innerHeight;

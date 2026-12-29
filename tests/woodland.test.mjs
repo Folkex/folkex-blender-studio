@@ -127,3 +127,20 @@ test("The ice margin tapers before the reflector ends and never reaches the bank
   }
   assert.equal(iceMargin(310,0),1);assert.ok(iceMargin(366,2)<.5);
 });
+
+import {understory} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("Habitat groups receive the local slope shadow and release it on bypass",()=>{
+  const ground=new T.PlaneGeometry(30,80,36,96);
+  ground.rotateX(-Math.PI/2);ground.translate(67,3,-55);
+  const group=understory(T,[{geometry:ground}],859,"river");
+  assert.ok(group.root.children.length>0);
+  for(const on of [true,false,true]){
+    group.shadow(on);group.update(6,true);
+    for(const mesh of group.root.children){
+      assert.equal(mesh.receiveShadow,on);
+      assert.equal(mesh.castShadow,on&&mesh.userData.station-6<96);
+      assert.equal(mesh.material.color.g,on?.79:1);
+    }
+  }
+  group.dispose();ground.dispose();
+});

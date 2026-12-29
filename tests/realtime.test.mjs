@@ -38,3 +38,14 @@ test("Stone radius scales in metres and only upper tiers cast local port shadows
   assert.deepEqual(tiers.map(t=>policy("coast",t,{balance:true}).castPort),[false,false,true,true]);
   assert.equal(policy("chase","high",{}).stoneReach,undefined);
 });
+
+test("Distance budgets preserve host choices and retain far rocks at Ultra",()=>{
+  const flags={balance:true,range:true,rooms:false,scan:false};
+  const a=policy("chase","low",flags),b=policy("chase","ultra",flags);
+  assert.deepEqual(b.rockBands,[810,415]);assert.ok(a.rockBands[0]<b.rockBands[0]);
+  assert.equal(b.flags.scan,false);assert.equal(a.flags.stratum,false);
+  assert.equal(policy("coast","high",flags).flags.rooms,false);
+  assert.equal(policy("rally","low",flags).flags.outcrops,false);
+  assert.equal(policy("coast","high",flags).frontage,306);
+  assert.equal(policy("chase","high",{...flags,balance:false}).rockBands,undefined);
+});

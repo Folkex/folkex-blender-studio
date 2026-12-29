@@ -11,13 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 class GalleryTests(unittest.TestCase):
     def test_offline_release_uses_the_published_frames_and_only_expected_members(self):
         pairs = [f"preview/mir-{name}.png" for name in ("replay", "rally", "harbour", "pursuit", "forest")]
-        pairs.extend(f"preview/mir-{n}.png" for n in range(37, 81))
+        pairs.extend(f"preview/mir-{n}.png" for n in range(37, 96))
         pages = ["index.html"] + [name + "/index.html" for name in ("flight", "rally", "coast", "chase")]
         licenses = ["Folkex-MIT.txt", "Three-MIT.txt"]
         with zipfile.ZipFile(ROOT / "downloads/make-it-real-gallery.zip") as bundle:
             self.assertCountEqual(bundle.namelist(), pairs + pages + licenses)
             self.assertIn(b"Rock Face 03", bundle.read("index.html"))
-            self.assertIn(b"0.80", bundle.read("index.html"))
+            self.assertIn(b"0.95", bundle.read("index.html"))
             for name in pairs:
                 self.assertEqual(bundle.read(name), (ROOT / "docs" / name).read_bytes())
             for name in pages:
@@ -27,6 +27,26 @@ class GalleryTests(unittest.TestCase):
                 self.assertNotRegex(data, r"(?i)file:///|[a-z]:[\\/](users|documents)[\\/]|/(home|Users)/|sourceMappingURL=")
             for name in licenses:
                 self.assertIn(b"Permission is hereby granted", bundle.read(name))
+
+    def test_route_comparisons_and_repeated_samples(self):
+        script = (ROOT / "examples/make-it-real/release-ledger.mjs").read_text(encoding="utf-8")
+        ledger = json.loads(script.split("export const releases=", 1)[1].strip().removesuffix(";"))
+        for n in range(81, 96):
+            entry = ledger[n-37]
+            self.assertEqual(entry["id"], str(n))
+            self.assertEqual([len(g) for g in entry["highPairs"]], [3, 3])
+            self.assertEqual([r["from"] for r in entry["returnChecks"]], [4.9, 13, 16.7])
+            for i, group in enumerate(entry["highPairs"]):
+                self.assertEqual(sorted(r["p95Ms"] for r in group)[1], entry["runs"][i]["p95Ms"])
+                self.assertGreater(entry["render"][i]["draws"], 0)
+                self.assertGreater(entry["render"][i]["triangles"], 0)
+        docs = (ROOT / "docs/interactive.md").read_text(encoding="utf-8")
+        for route in ("chase", "coast", "rally"):
+            for folder, suffix, sig in (("preview", "png", b"PNG"), ("video", "mp4", b"ftyp")):
+                name = f"{folder}/mir-80-95-{route}.{suffix}"
+                self.assertIn(name, docs)
+                with (ROOT / "docs" / name).open("rb") as src:
+                    self.assertIn(sig, src.read(16))
 
     def test_release_evidence_is_contiguous_and_matches_published_links(self):
         script = (ROOT / "examples/make-it-real/release-ledger.mjs").read_text(encoding="utf-8")

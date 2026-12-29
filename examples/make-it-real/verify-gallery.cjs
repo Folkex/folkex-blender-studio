@@ -19,16 +19,22 @@ async function main(){
     const tabs=page.locator("#tabs button"),range=page.locator("#divider");
     assert.equal(await tabs.count(),5);
     await page.evaluate(async()=>{await Promise.all([...document.images].map(im=>im.decode()))});
-    await page.screenshot({path:path.join(dir,"comparison-80.png"),fullPage:true});
-    for(let n=37;n<=80;n++){
+    await page.screenshot({path:path.join(dir,"comparison-95.png"),fullPage:true});
+    for(let n=37;n<=95;n++){
       await page.selectOption("#release",String(n));
       await page.evaluate(()=>Promise.all([...document.images].map(im=>im.decode())));
       assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth===1920&&im.naturalHeight===580)));
       assert.ok((await page.locator("#film").getAttribute("href")).endsWith("mir-"+n+".mp4"));
       assert.ok((await page.locator("#name").textContent()).length>4);
+      if(n>=81){
+        const saved=await page.evaluate(async()=>await (await fetch(document.getElementById("save").href)).json());
+        assert.deepEqual(saved.highPairs.map(group=>group.length),[3,3]);
+        assert.equal(saved.render.length,2);
+        assert.ok(saved.returnChecks.length===3&&saved.render[1].draws>0);
+      }
       assert.equal(await range.inputValue(),"50");
     }
-    console.log("Verified 44 successive release pairs and movie destinations");
+    console.log("Verified 59 successive release pairs and movie destinations");
     const expected=[[3.4,13.4],[6.7,16.7],[3.5,6.8],[6.8,10],[6.7,6.7]];
     for(let i=0;i<5;i++){
       await tabs.nth(i).click();

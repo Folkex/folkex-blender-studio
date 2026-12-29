@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.95.0 · Distance budgets and the 64-pair gallery · 29 December 2026
+
+- Visible rock groups share instance buffers, projected tree sizes trim redundant winter geometry and facade detail scales with quality. New shore plants receive terrain shadows. The refreshed gallery contains 59 release pairs and five earlier studies.
+- [Matched image, film and timings](docs/interactive.md#v95).
+- Add a repeat-frame diagnostic, [cumulative stills and films](docs/interactive.md#from-080-to-095) and [device checks](docs/interactive.md#095-desktop-and-input-checks).
+
 ## 0.94.0 · Shared sky light and snow in the beams · 29 December 2026
 
 - Sun and bounce respond to the outdoor cloud field. Pursuit mist preserves the far gap. The winter panorama follows the cascade axis and moving snow catches both headlights.

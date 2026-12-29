@@ -22,6 +22,7 @@ async function main(){
     page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
     await page.goto(pathToFileURL(resolve(process.argv[2],"index.html")).href);
     await page.waitForFunction(()=>!!window.demo);
+    await page.evaluate(async()=>{await window.demo.game.ready});
     let baseline;
     for(const level of ["high","low","ultra","medium"]){
       const [idle,total]=cpu();
@@ -51,6 +52,36 @@ async function main(){
       row.busy=+(100*(1-(endIdle-idle)/(endTotal-total))).toFixed(1);
       baseline??=row.state;assert.deepEqual(row.state,baseline);delete row.state;
       assert.deepEqual(errors,[]);console.log(row);runs.push(row);
+    }
+    if(process.argv.includes("--auto")){
+      const auto=await page.evaluate(async()=>{
+        const d=window.demo,select=document.getElementById("tier"),button=document.getElementById("play");
+        select.value="auto";select.dispatchEvent(new Event("change"));d.seek(false,6);
+        const state=d.state(),tick=()=>new Promise(resolve=>requestAnimationFrame(resolve)),levels={};
+        let last=await tick();button.click();
+        const samples=[];
+        for(const duration of [2000,20000]){
+          const start=last;
+          while(last-start<duration){
+            if(document.hidden)throw Error("Auto replay lost focus");
+            const now=await tick();
+            if(duration===20000){
+              const tier=document.getElementById("mode").textContent.split(" · ").at(-1);
+              levels[tier]=(levels[tier]||0)+1;
+              samples.push(now-last);
+            }
+            last=now;
+          }
+        }
+        button.click();d.seek(false,6);
+        if(JSON.stringify(d.state())!==JSON.stringify(state))throw Error("Auto changed the state");
+        samples.sort((a,b)=>a-b);
+        const n=samples.length;
+        return {level:"auto",levels,intervals:n,median:+samples[n>>1].toFixed(1),
+          p95:+samples[Math.ceil(.95*n)-1].toFixed(1),missed:samples.filter(ms=>ms>1000/60).length};
+      });
+      assert.ok(Object.keys(auto.levels).every(k=>["high","medium","low"].includes(k)));
+      assert.deepEqual(errors,[]);console.log(auto);runs.push(auto);
     }
     fs.writeFileSync(process.argv[3],JSON.stringify(runs,null,2)+"\n",{flag:"wx"});
   }finally{await browser.close()}

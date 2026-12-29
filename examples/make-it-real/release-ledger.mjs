@@ -1259,6 +1259,97 @@ export const releases=[
         "overBudget": 2,
         "frames": 3120
       }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3286,
+          "systemBusy": 37.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 14,
+          "frames": 3015,
+          "systemBusy": 47.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 2919,
+          "systemBusy": 68.8
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 33,
+          "frames": 3222,
+          "systemBusy": 42.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3120,
+          "systemBusy": 41.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2889,
+          "systemBusy": 49.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 178,
+        "triangles": 1196398,
+        "estimatedImmutable2DMiB": 16.77
+      },
+      {
+        "draws": 178,
+        "triangles": 1196398,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true
+      },
+      {
+        "from": 13,
+        "exact": true
+      },
+      {
+        "from": 16.7,
+        "exact": true
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1069
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 941
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 551
+      }
     ]
   },
   {
@@ -1286,6 +1377,97 @@ export const releases=[
         "p95Ms": 10.1,
         "overBudget": 14,
         "frames": 2733
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.8,
+          "overBudget": 2,
+          "frames": 3472,
+          "systemBusy": 49.3
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 60,
+          "frames": 2164,
+          "systemBusy": 98.8
+        },
+        {
+          "medianMs": 9.7,
+          "p95Ms": 12.5,
+          "overBudget": 11,
+          "frames": 2326,
+          "systemBusy": 97.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 2,
+          "frames": 3308,
+          "systemBusy": 61.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 14,
+          "frames": 2733,
+          "systemBusy": 80
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13,
+          "overBudget": 31,
+          "frames": 2367,
+          "systemBusy": 94.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 188,
+        "triangles": 1491102,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 188,
+        "triangles": 1491102,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true
+      },
+      {
+        "from": 13,
+        "exact": false
+      },
+      {
+        "from": 16.7,
+        "exact": false
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 965
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 954
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 577
       }
     ]
   },
@@ -1315,6 +1497,103 @@ export const releases=[
         "overBudget": 5,
         "frames": 2959
       }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 1,
+          "frames": 3450,
+          "systemBusy": 49.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2960,
+          "systemBusy": 54.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 2979,
+          "systemBusy": 44
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3155,
+          "systemBusy": 63.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 2959,
+          "systemBusy": 70.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 2965,
+          "systemBusy": 45.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 184,
+        "triangles": 1403548,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 256,
+        "triangles": 1390528,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1102
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 915
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 555
+      }
     ]
   },
   {
@@ -1342,6 +1621,108 @@ export const releases=[
         "p95Ms": 6.7,
         "overBudget": 2,
         "frames": 4259
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 2,
+          "frames": 4917,
+          "systemBusy": 55.9
+        },
+        {
+          "medianMs": 6.5,
+          "p95Ms": 6.9,
+          "overBudget": 13,
+          "frames": 3764,
+          "systemBusy": 65.4
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 10,
+          "frames": 3182,
+          "systemBusy": 91.2
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4573,
+          "systemBusy": 51.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 2,
+          "frames": 4259,
+          "systemBusy": 50.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 7,
+          "overBudget": 0,
+          "frames": 3427,
+          "systemBusy": 85.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 185,
+        "triangles": 701478,
+        "estimatedImmutable2DMiB": 5.58
+      },
+      {
+        "draws": 185,
+        "triangles": 701478,
+        "estimatedImmutable2DMiB": 17.91
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1172
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 762
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 685
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 9.7,
+        "frames": 664
       }
     ]
   },
@@ -1371,6 +1752,108 @@ export const releases=[
         "overBudget": 20,
         "frames": 3211
       }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 17,
+          "frames": 3249,
+          "systemBusy": 97.8
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 16,
+          "frames": 3078,
+          "systemBusy": 98.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 28,
+          "frames": 3060,
+          "systemBusy": 99.8
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 20,
+          "frames": 3211,
+          "systemBusy": 97.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 16,
+          "frames": 3069,
+          "systemBusy": 98.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 19,
+          "frames": 2969,
+          "systemBusy": 98.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 305,
+        "triangles": 2656460,
+        "estimatedImmutable2DMiB": 18.19
+      },
+      {
+        "draws": 305,
+        "triangles": 2656460,
+        "estimatedImmutable2DMiB": 18.19
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1032
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 718
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 486
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 487
+      }
     ]
   },
   {
@@ -1398,6 +1881,108 @@ export const releases=[
         "p95Ms": 10.3,
         "overBudget": 1,
         "frames": 2396
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 12.5,
+          "overBudget": 1,
+          "frames": 2301,
+          "systemBusy": 97.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2697,
+          "systemBusy": 72.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 4,
+          "frames": 2589,
+          "systemBusy": 78.5
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 3,
+          "frames": 2046,
+          "systemBusy": 96
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 10.3,
+          "overBudget": 1,
+          "frames": 2396,
+          "systemBusy": 85
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2526,
+          "systemBusy": 73
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 256,
+        "triangles": 1390528,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 307,
+        "triangles": 1343976,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 915
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.9,
+        "frames": 663
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 485
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 477
       }
     ]
   },
@@ -1427,6 +2012,108 @@ export const releases=[
         "overBudget": 1,
         "frames": 2592
       }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2998,
+          "systemBusy": 61.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2480,
+          "systemBusy": 76.5
+        },
+        {
+          "medianMs": 9.7,
+          "p95Ms": 10.1,
+          "overBudget": 7,
+          "frames": 2367,
+          "systemBusy": 78.4
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2735,
+          "systemBusy": 61.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2592,
+          "systemBusy": 71.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 0,
+          "frames": 2518,
+          "systemBusy": 67.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 292,
+        "triangles": 1192692,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 290,
+        "triangles": 1210788,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 978
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 793
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 504
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 475
+      }
     ]
   },
   {
@@ -1454,6 +2141,108 @@ export const releases=[
         "p95Ms": 10,
         "overBudget": 19,
         "frames": 3398
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 2,
+          "frames": 4735,
+          "systemBusy": 70.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 28,
+          "frames": 2916,
+          "systemBusy": 95.9
+        },
+        {
+          "medianMs": 6.5,
+          "p95Ms": 10,
+          "overBudget": 16,
+          "frames": 3614,
+          "systemBusy": 81.9
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.9,
+          "overBudget": 1,
+          "frames": 4147,
+          "systemBusy": 75.1
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 19,
+          "frames": 3397,
+          "systemBusy": 85.7
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 19,
+          "frames": 3398,
+          "systemBusy": 82.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 305,
+        "triangles": 2656460,
+        "estimatedImmutable2DMiB": 18.19
+      },
+      {
+        "draws": 305,
+        "triangles": 2917740,
+        "estimatedImmutable2DMiB": 18.19
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1026
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.8,
+        "frames": 802
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 600
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.4,
+        "frames": 503
       }
     ]
   },
@@ -1483,6 +2272,108 @@ export const releases=[
         "overBudget": 0,
         "frames": 3543
       }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.6,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 3986,
+          "systemBusy": 75.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 3540,
+          "systemBusy": 73.4
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 3122,
+          "systemBusy": 93.9
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 3667,
+          "systemBusy": 68.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3543,
+          "systemBusy": 65.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 11,
+          "frames": 3066,
+          "systemBusy": 88.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 186,
+        "triangles": 776298,
+        "estimatedImmutable2DMiB": 17.58
+      },
+      {
+        "draws": 186,
+        "triangles": 832854,
+        "estimatedImmutable2DMiB": 17.92
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1134
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 714
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 662
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 611
+      }
     ]
   },
   {
@@ -1510,6 +2401,108 @@ export const releases=[
         "p95Ms": 6.7,
         "overBudget": 0,
         "frames": 4242
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.5,
+          "p95Ms": 6.8,
+          "overBudget": 2,
+          "frames": 3871,
+          "systemBusy": 77.7
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4200,
+          "systemBusy": 40.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4094,
+          "systemBusy": 54.7
+        }
+      ],
+      [
+        {
+          "medianMs": 6.5,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 3844,
+          "systemBusy": 69
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4294,
+          "systemBusy": 51.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4242,
+          "systemBusy": 52.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 186,
+        "triangles": 816258,
+        "estimatedImmutable2DMiB": 17.59
+      },
+      {
+        "draws": 187,
+        "triangles": 781002,
+        "estimatedImmutable2DMiB": 17.95
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1140
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 884
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.7,
+        "frames": 839
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.7,
+        "frames": 852
       }
     ]
   },
@@ -1539,6 +2532,108 @@ export const releases=[
         "overBudget": 0,
         "frames": 4353
       }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4851,
+          "systemBusy": 58.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4131,
+          "systemBusy": 66.7
+        },
+        {
+          "medianMs": 3.5,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 3998,
+          "systemBusy": 67.2
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4581,
+          "systemBusy": 50.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4353,
+          "systemBusy": 34.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4179,
+          "systemBusy": 40.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 189,
+        "triangles": 853230,
+        "estimatedImmutable2DMiB": 17.6
+      },
+      {
+        "draws": 189,
+        "triangles": 855426,
+        "estimatedImmutable2DMiB": 17.93
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1197
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 899
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 839
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 836
+      }
     ]
   },
   {
@@ -1566,6 +2661,108 @@ export const releases=[
         "p95Ms": 6.7,
         "overBudget": 0,
         "frames": 4310
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4889,
+          "systemBusy": 51.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4252,
+          "systemBusy": 33.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4242,
+          "systemBusy": 29.6
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4600,
+          "systemBusy": 48.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4310,
+          "systemBusy": 43.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4178,
+          "systemBusy": 41.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 189,
+        "triangles": 853986,
+        "estimatedImmutable2DMiB": 17.6
+      },
+      {
+        "draws": 189,
+        "triangles": 853986,
+        "estimatedImmutable2DMiB": 17.98
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1165
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 917
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.7,
+        "frames": 839
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 635
       }
     ]
   },
@@ -1595,6 +2792,108 @@ export const releases=[
         "overBudget": 0,
         "frames": 4161
       }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4886,
+          "systemBusy": 44.9
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4267,
+          "systemBusy": 47.4
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4046,
+          "systemBusy": 54
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4227,
+          "systemBusy": 63.7
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4161,
+          "systemBusy": 52.5
+        },
+        {
+          "medianMs": 3.5,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3923,
+          "systemBusy": 56.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 191,
+        "triangles": 826182,
+        "estimatedImmutable2DMiB": 17.63
+      },
+      {
+        "draws": 212,
+        "triangles": 885402,
+        "estimatedImmutable2DMiB": 17.96
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1199
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 836
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.7,
+        "frames": 849
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 770
+      }
     ]
   },
   {
@@ -1622,6 +2921,238 @@ export const releases=[
         "p95Ms": 10.1,
         "overBudget": 8,
         "frames": 2804
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 3030,
+          "systemBusy": 66.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 33,
+          "frames": 2455,
+          "systemBusy": 78.7
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 37,
+          "frames": 2279,
+          "systemBusy": 81.7
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 8,
+          "frames": 2804,
+          "systemBusy": 77.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3022,
+          "systemBusy": 60.7
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 32,
+          "frames": 2144,
+          "systemBusy": 84
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 328,
+        "triangles": 1445772,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 328,
+        "triangles": 1445772,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 894
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 645
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 362
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 471
+      }
+    ]
+  },
+  {
+    "id": "95",
+    "topic": "Mountain pursuit",
+    "name": "Distance budgets and the 64-pair gallery",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.95.0",
+    "before": "0.94.0",
+    "after": "0.95.0",
+    "note": "Visible rock groups share instance buffers, projected tree sizes trim redundant winter geometry and facade detail scales with quality. New shore plants receive terrain shadows. The refreshed gallery contains 59 release pairs and five earlier studies.",
+    "tip": "Compare the far bank at 6 s. Much of this change is visible in the draw count. Check the cumulative route comparisons for the complete visual difference. At 16.7 s check the low grass inside the cliff shadow.",
+    "base": "24402d54b8b5",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 24,
+        "frames": 2061
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.3,
+        "overBudget": 11,
+        "frames": 2212
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 24,
+          "frames": 2061,
+          "systemBusy": 89.4
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 106,
+          "frames": 1720,
+          "systemBusy": 96.5
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 12.9,
+          "overBudget": 12,
+          "frames": 2272,
+          "systemBusy": 76.9
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.3,
+          "overBudget": 28,
+          "frames": 2118,
+          "systemBusy": 85.7
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 9,
+          "frames": 2224,
+          "systemBusy": 87.4
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 11,
+          "frames": 2212,
+          "systemBusy": 74.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 307,
+        "triangles": 1236002,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 217,
+        "triangles": 1270614,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 831
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 676
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 385
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.5,
+        "frames": 372
       }
     ]
   }

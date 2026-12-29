@@ -327,16 +327,57 @@ export function scree(T,valley,seed=519){
     });
     shards.add(mesh);
   }
-  return {root:shards,material,support,update(d,on,cover,detail=false,reach=385,sortedBank=false){
+  // Coalesce visible bands by family and detail without changing their independent switch points.
+  // Keep the replay stateless by keying both the active bands and their mesh selection.
+  const pools=[];
+  for(const shape of [0,1,2]){
+    const rows=[...sorted.values()].filter(b=>b.shape===shape);
+    const max=rows.reduce((sum,b)=>sum+b.mesh.count,0);
+    for(const geometry of [variants[shape],chipped[shape]]){
+      const mesh=new T.InstancedMesh(geometry,material,max);
+      mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(max*3),3);
+      mesh.visible=false;mesh.count=0;shards.add(mesh);
+      pools.push({rows,mesh,stamp:""});
+    }
+  }
+  function combine(active){
+    for(const pool of pools){
+      const {rows,mesh}=pool;
+      mesh.visible=false;
+      if(!active)continue;
+      const live=rows.filter(b=>b.mesh.visible&&b.mesh.geometry===mesh.geometry);
+      if(!live.length)continue;
+      mesh.visible=true;
+      const key=live.map(b=>b.station).join(",");
+      if(pool.stamp!==key){
+        pool.stamp=key;
+        let offset=0;
+        for(const b of live){
+          mesh.instanceMatrix.array.set(b.mesh.instanceMatrix.array,offset*16);
+          mesh.instanceColor.array.set(b.mesh.instanceColor.array,offset*3);
+          offset+=b.mesh.count;
+        }
+        mesh.count=offset;
+        for(const a of [mesh.instanceMatrix,mesh.instanceColor]){
+          a.clearUpdateRanges();a.addUpdateRange(0,offset*a.itemSize);a.needsUpdate=true;
+        }
+        mesh.computeBoundingSphere();
+      }
+      for(const b of live)b.mesh.visible=false;
+    }
+  }
+  return {root:shards,material,support,update(d,on,cover,detail=false,reach=385,sortedBank=false,limits=null){
     strand.value=!!sortedBank;
     damp.value=!!cover;shards.visible=!!on;old.visible=!on;
     for(const batches of [groups,sorted])for(const {mesh,station,shape} of batches.values()){
       if((batches===sorted)!==!!sortedBank){mesh.visible=false;continue}
-      mesh.visible=station>d-220&&station<d+(shape?810:415);
+      mesh.visible=limits&&sortedBank?station>d-160&&station<d+(shape?limits[0]:limits[1]):
+        station>d-220&&station<d+(shape?810:415);
       const g=(detail&&station<d+reach&&station>d-Math.min(220,reach)?chipped:variants)[shape];
       if(mesh.geometry!==g){mesh.geometry=g;mesh.boundingSphere=null}
     }
-  },dispose(){old.visible=true;shards.removeFromParent();for(const map of [groups,sorted])for(const b of map.values())b.mesh.dispose();
+    combine(!!(limits&&on&&sortedBank));
+  },dispose(){old.visible=true;shards.removeFromParent();for(const {mesh} of pools)mesh.dispose();for(const map of [groups,sorted])for(const b of map.values())b.mesh.dispose();
     [...variants,...chipped].forEach(g=>g.dispose());material.dispose()}};
 }
 

@@ -1,20 +1,26 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-// Check the extracted 0.80 demos at each fixed tier before testing touch.
+// Check the extracted 0.95 demos at each fixed tier before testing touch.
 const {chromium}=require("playwright");
 const {pathToFileURL}=require("node:url");
 const {resolve}=require("node:path");
 const assert=require("node:assert/strict");
 async function main(){
+  const options={offline:true,viewport:{width:1440,height:960}};
+  const shared=process.argv.includes("--shared");
+  const common=shared?await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"}):null;
+  const context=common?await common.newContext(options):null;
+  try{
   for(const scene of ["chase","rally","coast"]){
-    const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});
+    const browser=common||await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});
     try{
-      const page=await browser.newPage({offline:true,viewport:{width:1440,height:960}});
+      const page=context?await context.newPage():await browser.newPage(options);
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
       page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
       await page.goto(pathToFileURL(resolve(process.argv[2],scene,"index.html")).href);
       await page.waitForFunction(()=>!!window.demo);
+      await page.evaluate(async()=>{await window.demo.game.ready});
       const report=await page.evaluate(()=>{
         const d=window.demo,stage=document.querySelector("canvas"),pick=document.getElementById("tier");
         const state=()=>JSON.stringify(d.state());
@@ -72,7 +78,8 @@ async function main(){
       assert.equal(report.audit,true);
       assert.ok(report.meshes>0&&report.layers>5&&report.restored);
       assert.deepEqual(errors,[]);await page.close();
-    }finally{await browser.close()}
+    }finally{if(!common)await browser.close()}
   }
+  }finally{if(common)await common.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

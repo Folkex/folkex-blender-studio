@@ -409,18 +409,19 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false){
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false){
     frost.update(t,snow,d,tier,fade,canopy,drift);
     root.visible=!!enabled;if(!enabled)return;
     const [near,far]=canopyDistances(tier,canopy);
-    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift].join("/");
+    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim].join("/");
     if(key===stamp)return;key=stamp;
     for(const {members,mesh,simple,geo,kind} of groups){
       mesh.geometry=canopy&&!simple?fans[kind]:geo;
       let j=0;
       for(const {i,x,y,z,h,station} of members){
         const mode=detail(tier,Math.max(0,Math.abs(station-7*Math.floor(d/7))-21));
-        if(fade?!candidate(Math.abs(-z-7*Math.floor(d/7)),simple,drift?near*(simple?.77:1.18):near,far):mode!==(simple?"simple":"full"))continue;
+        const projected=trim?Math.min(1.18,Math.max(.77,h/9)):simple?.77:1.18;
+        if(fade?!candidate(Math.abs(-z-7*Math.floor(d/7)),simple,drift?near*projected:near,far):mode!==(simple?"simple":"full"))continue;
         const [dx,dy]=bound?offsets[i]:[0,0],q=noise(i,3);
         pose.position.set(x+dx,y+dy,z);pose.rotation.set(.036*(q-.5),6.28*q,.07*(noise(i,1)-.5));
         pose.scale.set(h*(.81+.44*q),h,h);pose.updateMatrix();mesh.setMatrixAt(j,pose.matrix);
@@ -519,7 +520,13 @@ export function understory(T,banks,seed=859,habits="legacy"){
     });
     root.add(mesh);
   }
-  return {root,audit,update(d,on,range=1){
+  let receives=false;
+  return {root,audit,shadow(enabled){
+    if(receives===!!enabled)return;
+    receives=!!enabled;
+    for(const mesh of root.children)mesh.receiveShadow=receives;
+    mat.color.setRGB(...(receives?[.68,.79,.69]:[1,1,1]));
+  },update(d,on,range=1){
     root.visible=!!on;
     for(const mesh of root.children){
       const gap=mesh.userData.station-d;

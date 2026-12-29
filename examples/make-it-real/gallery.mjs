@@ -36,6 +36,10 @@ function show(i){
   $("open").href=s.demo+"/index.html";
   const metrics=[["Median",r=>r.medianMs.toFixed(1)+" ms"],["95th percentile",r=>r.p95Ms.toFixed(1)+" ms"],
     ["Over 16.67 ms",r=>r.overBudget.toLocaleString("en")],["Intervals",r=>r.frames.toLocaleString("en")]];
+  if(s.render){
+    metrics.push(["Draw calls",r=>s.render[+(r===b)].draws.toLocaleString("en")],
+      ["Triangles",r=>s.render[+(r===b)].triangles.toLocaleString("en")]);
+  }
   $("metrics").replaceChildren(...metrics.map(([label,format])=>{
     const row=document.createElement("tr");row.insertCell().textContent=label;
     for(const run of [a,b])row.insertCell().textContent=format(run);

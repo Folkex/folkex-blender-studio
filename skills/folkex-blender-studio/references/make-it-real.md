@@ -140,6 +140,20 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Route review
+
+Ask which camera, gameplay state and display budget define a successful upgrade. Keep one input tape with identical weather, seed, colour transform and UI. Run an untouched original and a reference build with separate, disposable visual layers. The [three 0.80 to 0.95 studies](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-080-to-095) illustrate this workflow.
+
+| Concern | Start with | Verify before moving on |
+| --- | --- | --- |
+| Material scale | [Stone projections](../scripts/lithology.mjs) and [vehicle panels](../scripts/patina.mjs) | Use measured repeats in the terrain frame and a rigid local frame on moving panels. Check one doubled instance, one banked subject, the roughness channel and the wet line. |
+| Cliffs and talus | [Bank geometry](../scripts/highlands.mjs) | Inspect a neutral outline from the near turn and a far bend. Check burial, edge contacts and flight clearance separately. Keep surface queries authoritative. |
+| Vegetation | [Root selection and crowns](../scripts/woodland.mjs) | Anchor on the actual triangles. Group by root and moisture, screen out road and water, then check projected-size transitions and depth motion. The Blender source bakes eight original crowns. |
+| Buildings | [Wall grids and rooms](../scripts/harbour.mjs) and [quay fixtures](../scripts/waterfront.mjs) | Measure width and depth separately. Check actual arc lengths, canopy seats, door heights, interior stability, glass beyond the image edge and reflected pier contact. |
+| Light and route cost | [Shared daylight](../scripts/alpine-light.mjs), [winter response](../scripts/winter.mjs) and [distance controls](../scripts/realtime.mjs) | Align environment and shadow directions. Check fog and blur separately. Compare High in AB, BA, AB order with warm-up, then test manual presets, Auto and real devices. |
+
+Report p95, median, late intervals, passes, triangles and texture estimates alongside the device. Keep all three timing pairs. Record pixel differences separately from state drift. A narrow timing difference on one desktop is weak evidence of a speed gain. Capture comparison films separately. Use host-owned or licensed maps and keep the private references outside published reports.
+
 ### Materials and visibility
 
 For Three.js, identify a host surface and one repeatable pose. Use the [0.80 scene checks](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#outdoor-materials-and-visibility) for an example. Check resource provenance, scale and dependencies before changing a scene. Keep an original bypass and a release-to-release comparison.
@@ -251,6 +265,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 **Doorsteps and quay waterlines.** Generate `quayKit` from district lots. Tie entry sills to the quay datum, mooring heads to existing landings and footings to the crossing axis. Apply the same wet colour and roughness response above and below reflected views. [See 0.93.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v93).
 
 **Shared sky light and snow in the beams.** Call `daylight` after resetting light and fog values for each new frame. Use the same sun, clock, density field and cloud altitude as `outdoorLayers`. `snowBeams` takes route distance and time. The four cloud samples estimate local direct-light loss. They do not create a full terrain shadow texture. [See 0.94.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v94).
+
+**Distance budgets and the 64-pair gallery.** Use `range` with `balance` in the example policy. Pool only visible groups with the same geometry and detail. Keep the family and distance boundaries independent. Reserve the close scan for higher tiers and test the original, fixed and automatic modes. [See 0.95.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v95).
 
 <!-- environment-layers -->
 

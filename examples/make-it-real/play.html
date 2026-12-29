@@ -14,7 +14,7 @@ input{accent-color:#64dcbf;vertical-align:middle}input[type=range]{flex:1;min-wi
 label{white-space:nowrap;cursor:pointer}#layers{display:flex;gap:8px 18px;flex-wrap:wrap;margin:15px 0}
 footer{border-top:1px solid #2a3747;padding:14px 0;color:#c1d0df}#keys{display:flex;gap:6px}#keys button{min-width:44px;min-height:44px;touch-action:none;user-select:none}
 @media(max-height:500px) and (orientation:landscape){main{width:min(96%,125vh);margin:4px auto}#stage{margin:4px auto}#help,header{display:none}nav{gap:4px}#keys{order:-1}#keys button{padding:4px}button{padding:6px}}
-@media(max-width:700px){main{width:96%;margin:10px auto}nav,header,footer{gap:6px}button,select{padding:7px 10px}#help{width:100%}#layers{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px}}
+@media(max-width:700px){main{width:96%;margin:10px auto}nav,header,footer{gap:6px}button,select{padding:7px 10px}#help{width:100%}#layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;font-size:13px}#layers label{display:flex;align-items:center;white-space:normal;line-height:1.3;gap:5px;min-height:38px;overflow-wrap:anywhere}#layers input{flex:none;width:16px;height:16px}}
 </style>
 <main><header><b>FOLKEX</b><h1 id="title"></h1><span id="help"></span></header>
 <fieldset id="desk"><div id="stage"><span id="mode"></span><output id="hud"></output></div>

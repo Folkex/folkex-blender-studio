@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Folkex
 # SPDX-License-Identifier: MIT
-"""Build the offline review from forty-nine published pairs and four fresh example bundles."""
+"""Build the offline review from sixty-four published pairs and four fresh example bundles."""
 from pathlib import Path
 import re
 import subprocess
@@ -9,7 +9,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PAIRS = ("replay", "rally", "harbour", "pursuit", "forest") + tuple(map(str, range(37, 81)))
+PAIRS = ("replay", "rally", "harbour", "pursuit", "forest") + tuple(map(str, range(37, 96)))
 DEMOS = ("flight", "rally", "coast", "chase")
 BUNDLE = """
 const esbuild=require("esbuild"), path=require("node:path"), fs=require("node:fs");

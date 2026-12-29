@@ -147,7 +147,7 @@ export function create(T,renderer){
     if(e.ridges)(cliff?walls:valley).update(d,tier,e.bands);
     rockBeds.update(e.benches&&cliff);
     ledges.update(d,e.fins&&cliff,quality.trees);
-    stones.update(d,e.scree&&cliff,e.deposits,e.talus,quality.stoneReach,e.debris);
+    stones.update(d,e.scree&&cliff,e.deposits,e.talus,quality.stoneReach,e.debris,quality.rockBands);
     fallen.update(e.slabs&&e.scan&&e.scree&&cliff,e.stratum,e.debris&&e.deposits);
     granite.update(e.scan&&cliff,e.stratum,e.debris&&e.deposits);
     rockFinish.update(e.minerals,e.deposits);
@@ -169,11 +169,13 @@ export function create(T,renderer){
     }
     if(e.sunlight&&e.light)daylight(sun,fill,world,layers.sky,jet.position);
     ground.update(d,cliff&&e.cover&&!e.colonies,quality.trees);
+    // The new habitat groups are outside the legacy light actor list.
+    thickets.shadow(!!(e.range&&e.light));
     thickets.update(d,cliff&&e.cover&&e.colonies,quality.trees);
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
   return {world,scene:"chase",support:stones.support,roots:thickets.audit,ready:library.ready,owned:[fallen,library,granite,ledges,...chaseParts,ground,thickets,stones,rockFinish,layers,valley,walls,rockBeds,pine,grove,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["sunlight","Sky transfer"],["windDetail","Crown size transitions"],["colonies","Shore plant communities"],["families","Mixed crown ages"],["panels","Fitted panel wear"],["debris","Sorted shore debris"],["benches","Carved cliff beds"],["slabs","Stone across banks"],["depthSun","Valley sun and depth"],["habitat","Valley ecology"],["needles","Blender branches"],["lacquer","Enamel and glazing"],["talus","Broken boulders"],["stratum","Stone scale blend"],["fins","Fractured ridges"],["scan","Scanned stone"],["definition","Valley definition"],["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+    layers:[["range","Distance budgets"],["sunlight","Sky transfer"],["windDetail","Crown size transitions"],["colonies","Shore plant communities"],["families","Mixed crown ages"],["panels","Fitted panel wear"],["debris","Sorted shore debris"],["benches","Carved cliff beds"],["slabs","Stone across banks"],["depthSun","Valley sun and depth"],["habitat","Valley ecology"],["needles","Blender branches"],["lacquer","Enamel and glazing"],["talus","Broken boulders"],["stratum","Stone scale blend"],["fins","Fractured ridges"],["scan","Scanned stone"],["definition","Valley definition"],["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

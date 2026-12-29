@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For a moving camera, follow the [route review](references/make-it-real.md#route-review). Verify scale across related objects, repeat the shot with a neutral surface and compare the exact same pose on return. Keep original art, physics and controls available. Budget quality on each target device.
+
 For calibrated rock, vegetation or architecture in Three.js follow [surface and habitat checks](references/make-it-real.md#surface-and-habitat-checks). Verify source rights and physical scale. Inspect roughness under moving highlights and check the silhouette at play speed before applying finishing effects.
 
 For editable WebGL landscapes and cities use the [environment workflow](references/make-it-real.md#environment-workflow). Verify the host units and asset permissions first. Preserve the host route and collision geometry. Compare native silhouettes before turning on haze and speed blur.

@@ -132,5 +132,8 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filt
     finally{renderer.setRenderTarget(dest)}
     renderer.render(scene,ortho);
   }
-  return {draw,dispose(){linear?.dispose();target.dispose();quad.geometry.dispose();m.dispose()}};
+  return {draw,exposure(pixels=maxPixels){
+    if(!Number.isFinite(pixels)||pixels<=0||pixels>64)throw RangeError("Invalid streak cap");
+    u.cap.value=pixels;
+  },dispose(){linear?.dispose();target.dispose();quad.geometry.dispose();m.dispose()}};
 }

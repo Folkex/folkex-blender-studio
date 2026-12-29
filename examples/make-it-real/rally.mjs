@@ -4,7 +4,8 @@ import {wheelSnow,trackGLSL} from "../../skills/folkex-blender-studio/scripts/im
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {carTrim} from "./trim-data.mjs";
-import {planting,nursery} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
+import {winterRange} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
+import {planting,nursery,bankHeight} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {CSM} from "three/addons/csm/CSM.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
@@ -188,6 +189,8 @@ export function create(T,renderer){
   const v=hills.geometry.attributes.position;
   for(let i=0;i<v.count;i++)v.setY(i,v.getY(i)+.09*rand());
   hills.geometry.computeVertexNormals();hills.castShadow=false;
+  const ridges=winterRange(T,center,(x,d)=>bankHeight(terrain[1].attributes.position,85,x,d));
+  world.add(ridges.root);
   const flakes=new Float32Array(1800*3);
   const foam=new T.BufferGeometry();
   foam.setAttribute("position",new T.BufferAttribute(flakes,3));
@@ -212,6 +215,7 @@ export function create(T,renderer){
     else forest(p.d,tier,planted);
     firs.update(p.d,tier,diverse,planted,p.t,e.boughs&&!before,e.fade&&!before);
     const v=before?{}:e;
+    ridges.root.visible=!!(v.alpine&&v.drifts);hills.visible=!ridges.root.visible;
     cuts.update(p,v.ruts);weather.update(v.wear,.85);kit.root.visible=!!v.trim;
     const {x,d,t}=p;
     const here=center(d)+x;flags.lamps.value=!!v.beams;flags.origin.value.set(x,d);
@@ -244,7 +248,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",owned:[firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",owned:[ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

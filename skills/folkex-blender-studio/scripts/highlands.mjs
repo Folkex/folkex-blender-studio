@@ -274,3 +274,69 @@ export function scree(T,valley,seed=519){
   },dispose(){old.visible=true;shards.removeFromParent();for(const b of groups.values())b.mesh.dispose();
     variants.forEach(g=>g.dispose());material.dispose()}};
 }
+
+// Cross-valley silhouettes for an approach along -Z. The innermost foot stays
+// clear of the playable road, including when the route bends.
+export function winterFold(seed=342){
+  const f=field(seed);
+  return (d,u,side)=>{
+    const v=d+side*421,crease=f(v/57,side),broad=f(v/115,side+7);
+    const crest=55+93*broad+45*crease;
+    const folded=d+11*Math.sin(u*3.9+v*.016)+7*f(v/36,u*4);
+    const ridge=Math.abs(f(folded/25,side+u*.43)-.52);
+    const jagged=16*ridge+8*f(folded/6,u*2);
+    const depth=29+39*crease+u*(62+54*broad)+31*ridge*Math.sin(u*2.3);
+    const y=-9+Math.pow(u,1.12)*crest*(.52+.44*f(v/28,side+u*.43))+jagged*u+
+      (1-Math.exp(-u*7))*(19*ridge+4*Math.sin(u*27+v*.04));
+    return [side*depth,y,-d];
+  };
+}
+export function winterRange(T,center,heightAt,seed=342){
+  const f=field(seed+3),peak=winterFold(seed),root=new T.Group();
+  const cliff=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false});
+  cliff.onBeforeCompile=sh=>{
+    sh.vertexShader="varying float rangeDepth;\n"+sh.vertexShader.replace("#include <project_vertex>",
+      "#include <project_vertex>\nrangeDepth=length(mvPosition.xyz);");
+    sh.fragmentShader="varying float rangeDepth;\n"+sh.fragmentShader.replace("#include <color_fragment>",
+      `#include <color_fragment>
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.87,.805,.716),smoothstep(54.,585.,rangeDepth)*.94);`);
+  };
+  for(const side of [-1,1]){
+    const g=new T.PlaneGeometry(1,1,20,350),p=g.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const d=-100+Math.floor(i/21)*3,u=(i%21)/20;
+      const [x,y,z]=peak(d,u,side);
+      p.setXYZ(i,center(d)+x*(1-Math.max(0,(d-795)/150)),y,z);
+    }
+    g.computeVertexNormals();
+    const n=g.attributes.normal,colors=[];
+    for(let j=0;j<p.count;j++){
+      const x=p.getX(j),y=p.getY(j),z=p.getZ(j),up=Math.abs(n.getY(j));
+      const q=f(x/6+y/14,z/6);
+      const snow=Math.min(1,Math.max(0,(up+.42*q+.0016*y-.68)*4.3));
+      const light=(.58+.35*n.getZ(j)+.26*up)*(.71+.55*q);
+      colors.push((.14+.78*snow)*light,(.18+.74*snow)*light,(.23+.7*snow)*light);
+    }
+    g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+    root.add(new T.Mesh(g,cliff));
+  }
+  const g=new T.IcosahedronGeometry(1,1),p=g.attributes.position,colors=[];
+  for(let j=0;j<p.count;j++){
+    const x=p.getX(j),y=p.getY(j),z=p.getZ(j),q=f(x*3,z*3);
+    p.setXYZ(j,x*(.81+q*.35),Math.min(.8+.12*q,y)+x*.21,z);
+    const snow=Math.min(1,Math.max(0,4*(y+.32*q-.48)));
+    colors.push(.076+snow*.76,.089+snow*.8,.12+snow*.81);
+  }
+  g.setAttribute("color",new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+  const stone=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.78});
+  const banks=new T.InstancedMesh(g,stone,320),pose=new T.Object3D();
+  for(let i=0;i<banks.count;i++){
+    const k=Math.floor(i/4),side=k%2?1:-1,q=f(i,32),d=8+k*9.6+f(i,89)*7;
+    const x=center(d)+side*(7.45+f(k,4)*7.5+q*2),size=i%4?.28+.68*q:1.14+f(k,3)*1.33;
+    pose.position.set(x,heightAt(x,d)-.17*size,-d);
+    pose.scale.set(size*.89,size*(.36+.61*q),size*1.25);
+    pose.rotation.set(.14*q,f(k,6)*6.28,.23*q);pose.updateMatrix();banks.setMatrixAt(i,pose.matrix);
+  }
+  banks.castShadow=banks.receiveShadow=true;root.add(banks);
+  return {root,dispose(){root.removeFromParent();root.children.forEach(o=>o.geometry.dispose());banks.dispose();stone.dispose();cliff.dispose()}};
+}

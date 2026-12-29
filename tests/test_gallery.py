@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Folkex
 # SPDX-License-Identifier: MIT
+import json
 from pathlib import Path
 import unittest
 import zipfile
@@ -10,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class GalleryTests(unittest.TestCase):
     def test_offline_release_uses_the_published_frames_and_only_expected_members(self):
         pairs = [f"preview/mir-{name}.png" for name in ("replay", "rally", "harbour", "pursuit", "forest")]
-        pairs.extend(f"preview/mir-{n}.png" for n in range(37, 51))
+        pairs.extend(f"preview/mir-{n}.png" for n in range(37, 66))
         pages = ["index.html"] + [name + "/index.html" for name in ("flight", "rally", "coast", "chase")]
         licenses = ["Folkex-MIT.txt", "Three-MIT.txt"]
         with zipfile.ZipFile(ROOT / "downloads/make-it-real-gallery.zip") as bundle:
@@ -24,3 +25,29 @@ class GalleryTests(unittest.TestCase):
                 self.assertNotRegex(data, r"(?i)file:///|[a-z]:[\\/](users|documents)[\\/]|/(home|Users)/|sourceMappingURL=")
             for name in licenses:
                 self.assertIn(b"Permission is hereby granted", bundle.read(name))
+
+    def test_release_evidence_is_contiguous_and_matches_published_links(self):
+        script = (ROOT / "examples/make-it-real/release-ledger.mjs").read_text(encoding="utf-8")
+        ledger = json.loads(script.split("export const releases=", 1)[1].strip().removesuffix(";"))
+        docs = (ROOT / "docs/interactive.md").read_text(encoding="utf-8")
+        last = json.loads((ROOT / "directory/plugin.json").read_text(encoding="utf-8"))["version"]
+        self.assertEqual(ledger[-1]["release"], last)
+        for n, entry in enumerate(ledger, 37):
+            with self.subTest(n=n):
+                self.assertEqual(entry["id"], str(n))
+                self.assertEqual(entry["before"], f"0.{n-1}.0")
+                self.assertEqual(entry["release"], f"0.{n}.0")
+                self.assertEqual(entry["release"], entry["after"])
+                self.assertIn(f'id="v{n}"', docs)
+                self.assertEqual(len(entry["runs"]), 2)
+                for run in entry["runs"]:
+                    self.assertTrue(0 < run["medianMs"] <= run["p95Ms"])
+                    self.assertTrue(0 <= run["overBudget"] <= run["frames"])
+        for name in [entry["id"] for entry in ledger] + ["65-rally"]:
+            for kind, ext in (("video", "mp4"), ("preview", "png")):
+                ref = f"{kind}/mir-{name}.{ext}"
+                self.assertIn(ref, docs)
+                path = ROOT / "docs" / ref
+                self.assertGreater(path.stat().st_size, 1024)
+                with path.open("rb") as asset:
+                    self.assertIn(b"ftyp" if ext == "mp4" else b"PNG", asset.read(16))

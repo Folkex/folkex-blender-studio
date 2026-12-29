@@ -7,7 +7,7 @@ export function column(height,length,falloff){
 }
 export function airlight(T,sun){
   const density={value:0},light={value:sun.clone().normalize()};
-  return {uniforms:{airDensity:density,solar:light},update(enabled){density.value=enabled ? .00184:0},
+  return {uniforms:{airDensity:density,solar:light},update(enabled,scale=1){density.value=enabled ? .00184*scale:0},
     shader:`
       uniform float airDensity;
       uniform vec3 solar;

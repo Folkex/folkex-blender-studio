@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-// Check the extracted 0.50 demos at each fixed tier before testing touch.
+// Check the extracted 0.65 demos at each fixed tier before testing touch.
 const {chromium}=require("playwright");
 const {pathToFileURL}=require("node:url");
 const {resolve}=require("node:path");

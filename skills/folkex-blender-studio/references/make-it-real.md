@@ -172,6 +172,10 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Bridge spans and promenades.** Use `streetPlan(side)` with the default 54 m half-channel in [waterfront.mjs](../scripts/waterfront.mjs). Enable streets with the district and waterfront layers. Recompute approach exclusions and kerb positions before changing the bridge spacing. Keep moving traffic in its reserved lanes. [See 0.64.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v64).
 
+**Valley clarity and environment gallery.** Use `rigidBatches(THREE, root, accept)` from [trim.mjs](../scripts/trim.mjs) only for static, opaque, UV-mapped parts with matching draw state and a shared local pivot. Exclude animation, negative scales, skinning, morphs, custom attributes and interactions. Call `update(true)` before drawing, bypass before editing and dispose before removing source geometry. Batching changes the coordinates of object-space textures. Tune the [exposure cap](../scripts/speed.mjs) against the next visible turn. Compare fixed levels before enabling adaptive changes. [See 0.65.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v65).
+
+**Winter ridges.** Create `winterRange(THREE, center, heightAt)` on a 790 m course using the actual terrain query for the roadside stones. Move the closing ridge beyond the finish for longer routes. Keep clearance behind the treeline and check the side view for clipping. [Ice Run](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#snowy-escarpments).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

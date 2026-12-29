@@ -65,3 +65,12 @@ test("weathering has a separate bypass and restores the previous material hook",
   kit.update(true,false);assert.ok(!sh.uniforms.deposits.value&&sh.uniforms.bedrockOn.value);
   kit.dispose();assert.equal(m.onBeforeCompile,original);assert.ok(freed);
 });
+
+import {winterFold} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("winter relief holds a protected corridor at every sampled station",()=>{
+  const peak=winterFold();
+  for(const side of [-1,1])for(let d=-100;d<800;d+=3){
+    assert.ok(peak(d,0,side)[1]<0&&peak(d,1,side)[1]>20);
+    for(let k=0;k<=20;k++)assert.ok(peak(d,k/20,side)[0]*side>=29);
+  }
+});

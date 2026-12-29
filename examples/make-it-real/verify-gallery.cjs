@@ -18,7 +18,9 @@ async function main(){
     await page.goto(pathToFileURL(path.join(dir,"index.html")).href);
     const tabs=page.locator("#tabs button"),range=page.locator("#divider");
     assert.equal(await tabs.count(),5);
-    for(let n=37;n<=50;n++){
+    await page.evaluate(async()=>{await Promise.all([...document.images].map(im=>im.decode()))});
+    await page.screenshot({path:path.join(dir,"comparison-65.png"),fullPage:true});
+    for(let n=37;n<=65;n++){
       await page.selectOption("#release",String(n));
       await page.evaluate(()=>Promise.all([...document.images].map(im=>im.decode())));
       assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth===1920&&im.naturalHeight===580)));
@@ -26,7 +28,7 @@ async function main(){
       assert.ok((await page.locator("#name").textContent()).length>4);
       assert.equal(await range.inputValue(),"50");
     }
-    console.log("Verified 14 successive release pairs and movie destinations");
+    console.log("Verified 29 successive release pairs and movie destinations");
     const expected=[[3.4,13.4],[6.7,16.7],[3.5,6.8],[6.8,10],[6.7,6.7]];
     for(let i=0;i<5;i++){
       await tabs.nth(i).click();

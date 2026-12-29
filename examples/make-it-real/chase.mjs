@@ -7,7 +7,7 @@ import {mist} from "../../skills/folkex-blender-studio/scripts/mist.mjs";
 import {airlight} from "../../skills/folkex-blender-studio/scripts/airlight.mjs";
 import {alpineLight} from "../../skills/folkex-blender-studio/scripts/alpine-light.mjs";
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
-import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
+import {trim,rigidBatches} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {jetTrim} from "./trim-data.mjs";
 import {woodland,understory} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {highlands,mineralFinish,scree} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
@@ -24,6 +24,8 @@ export function create(T,renderer){
   const air=airlight(T,new T.Vector3(-.52,.58,-.7));
   const previous=camera.clone(),priorLead=new T.Object3D(),subject=subjectMotion(T,[7,3.2,8]);
   const player=driver(),jet=aircraft(),lead=aircraft(),tail=wake(T),rand=random(452);
+  const batchable=part=>!part.userData.folkexSkip&&part.geometry.attributes.uv;
+  const chaseParts=[jet,lead].map(craft=>rigidBatches(T,craft,batchable));
   const history=flightHistory(player);
   const vapor=vortices(T,(mesh,p,age)=>{
     const q=history.previous(p,age);
@@ -115,6 +117,8 @@ export function create(T,renderer){
   }
   function draw(p,flags,before,tier="high",quality={}){
     const e=before?{}:flags,d=p.d*4.5,offset=p.x*1.9;
+    const clear=!!e.definition;
+    for(const parts of chaseParts)parts.update(clear);
     aim(camera,d,offset);
     // Include steering, acceleration and roll from the same short exposure.
     const q=history.previous(p,1/30);
@@ -138,14 +142,20 @@ export function create(T,renderer){
     rockFinish.update(e.minerals,e.deposits);
     strata.value=!!e.rock;layers.update(p.t);layers.sky.visible=!!e.clouds;forest.visible=!!e.forest;
     lake.visible=!e.river;layers.lake.visible=!!e.river;
-    fog.update(p.t,e.mist,quality.fog||tier,quality.strength);air.update(e.air);world.fog.density=e.air ? .00055:.00235;
+    const moisture=(quality.strength??1)*(clear?.24:1);
+    fog.update(p.t,e.mist,quality.fog||tier,moisture);
+    air.update(e.air,clear?.69:1);world.fog.density=e.air?(clear?.00036:.00055):.00235;
+    pass.exposure(clear?10:26);
     finish.update(e.film,0,quality.bloom);
     light.update(jet.position,!!e.light);
+    if(clear&&e.light){
+      fill.intensity=.49;sun.intensity=4.03;world.environmentIntensity=.54;
+    }
     ground.update(d,cliff&&e.cover,quality.trees);
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
-  return {world,scene:"chase",owned:[ground,stones,rockFinish,layers,valley,walls,pine,grove,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+  return {world,scene:"chase",owned:[...chaseParts,ground,stones,rockFinish,layers,valley,walls,pine,grove,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
+    layers:[["definition","Valley definition"],["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

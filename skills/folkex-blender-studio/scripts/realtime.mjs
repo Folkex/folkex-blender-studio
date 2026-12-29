@@ -11,13 +11,13 @@ export function policy(scene,level,flags){
   const base={flags:f,quality:level,trees:1,wing:1,fog:level,strength:1,grid:2,bloom:.19};
   if(!f.balance)return base;
   if(scene==="chase"){
-    if(i===0){f.light=false;f.river=false;f.mist=false}
+    if(i===0){f.cover=false;f.light=false;f.river=false;f.mist=false}
     if(i===1)f.river=false;
     return {...base,trees:[.32,.56,.88,1.24][i],wing:[.23,.5,.8,1][i],
       fog:["low","low","medium","ultra"][i],strength:[0,.57,.72,.85][i],bloom:[0,0,.14,.19][i]};
   }
   if(scene==="coast"){
-    if(i===0){f.reflections=false;f.life=false}
+    if(i===0){f.reflections=false;f.life=false;f.rooms=false;f.streets=false}
     return {...base,grid:i};
   }
   if(i===0){f.shadows=false;f.reflection=false;f.beams=false}

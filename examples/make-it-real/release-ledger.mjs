@@ -784,5 +784,33 @@ export const releases=[
         "frames": 4580
       }
     ]
+  },
+  {
+    "id": "65",
+    "topic": "Mountain pursuit",
+    "name": "Valley clarity and environment gallery",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.65.0",
+    "before": "0.64.0",
+    "after": "0.65.0",
+    "note": "Reveal near cliffs and river plants through lighter mist, tune sunlight and cap chase streaks at ten pixels. Batch the two aircraft by material and refresh all three routes in the gallery.",
+    "tip": "Look through the mist at the lead aircraft and both banks. Rigid batching retains material groups and vehicle transforms, with exhaust rendered separately. Low detail also omits small river plants, parallax rooms and the detailed promenade.",
+    "base": "6b207cab9d15",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3314
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 3452
+      }
+    ]
   }
 ];

@@ -917,10 +917,21 @@ Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 --pyth
 | High | 0.88 | 8 | 80% | 192 × 448 |
 | Ultra | 1.24 | 18 | 100% | 240 × 560 |
 
-These settings target the three interactive routes. The original glacial demo retains its existing controls. The 0.50 gallery stores 19 comparison images and reports offline. Each release video is available separately from GitHub.
+These settings target the three interactive routes. The original glacial demo retains its existing controls. The 0.65 gallery stores 34 comparison images and reports offline. Each release video is available separately from GitHub.
 
 For a summary still, run the comparison with a trusted base commit and append `--still`. Example command for the pursuit from 0.36 to 0.50 is `node examples/make-it-real/compare-release.cjs chase build/overall-chase 2cbcdfcf8284 0.50.0 10 balance --still`. This mode checks the matched state and switches, then exits before timing and movie export. Use `coast` at 6 seconds with `life` or `rally` at 5 seconds with `ruts` in separate folders.
 
 ### Quality sweep
 
 From the repository root, run `node examples/make-it-real/measure-quality.cjs build/review-gallery/chase build/chase-quality.json` on the extracted archive. Choose a new output file. The order is High, Low, Ultra and Medium. Close other benchmarks before comparing these whole-system measurements. Run `node examples/make-it-real/verify-touch.cjs build/review-gallery/chase` separately, repeating with `rally` and `coast` for the other interactive routes.
+
+## Environment workflow
+
+Open the [offline gallery](../../downloads/make-it-real-gallery.zip?raw=1) after extracting the whole archive. Choose a build to inspect its published comparison, then open a current demo. For a source integration follow the [environment modules](../../skills/folkex-blender-studio/references/make-it-real.md#environment-workflow). All study geometry is original. No private reference files are needed.
+
+1. **Valley.** At 6 s inspect the wall, water and lead aircraft. Turn off mist and velocity blur for a geometry check. Use Alpine ridges with Jointed cliffs before enabling Mineral relief, Bank boulders, Wet rock and snow, and Grass and shrubs. Compare the 3 s bend and 16.7 s riverbank. Inspect transitions at full speed.
+2. **Winter.** Use Snow relief and Surface planting together. Use Snowy escarpments for the enclosing range and rock clusters. Check tree bases with `node examples/make-it-real/verify-roots.mjs` and inspect the winter scene at 5 s. Use Conifer varieties for the weather and transition layers. Compare near and far silhouettes at 8 s. Ultra retains the full crowns.
+3. **Port.** Use Tower blocks with Quay districts for parcel changes. Compare Distinct buildings at 5 s and Glass and rooms with Window lights at 6 s. Promenade detail needs Waterfront life. Compare the bridge at 6.5 s. Keep the old city under the bypass.
+4. **Recheck.** Inspect each level on the real target. If a route misses its budget, reduce the costly layer and measure again. Low also suppresses the lower-bank plants, deep windows and detailed promenade. Vehicle motion, steering and timing stay in the host.
+
+To regenerate the [cumulative stills](../../docs/interactive.md#from-050-to-065), run `compare-release.cjs` from the 0.65 checkout using base `fa41777b93cc`, label `0.65.0` and `--still`. Use a new output folder for each of `chase 6 definition`, `rally 5 boughs`, and `coast 6.5 rooms`. Use the [argument order](#release-comparisons) above.

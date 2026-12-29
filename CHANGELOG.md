@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.65.0 · Valley clarity and environment gallery · 29 December 2026
+
+- Reveal near cliffs and river plants through lighter mist, tune sunlight and cap chase streaks at ten pixels. Batch the two aircraft by material and refresh all three routes in the gallery.
+- Extend the winter terrain with folded peaks, a snow line and verge stones. [Ice Run comparison](docs/interactive.md#snowy-escarpments).
+- [Matched image, film and timings](docs/interactive.md#v65).
+
 ## 0.64.0 · Bridge spans and promenades · 29 December 2026
 
 - Connect the bridge towers with stays, hangers and deck markings, then add planted walks, railings, shelters and lit shop fronts.

@@ -4,6 +4,8 @@ These are original WebGL studies. Each pair uses one clock, one camera and the s
 
 ## Release comparisons
 
+[0.50 to 0.65 in three scenes](#from-050-to-065) · [Final quality levels and input tests](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
+
 Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High tier applies wherever quality tiers are available. Timings measure browser animation intervals, including scheduling. Compare within a row. One run cannot distinguish small changes from normal variation. The target p95 is at most 16.67 ms.
 
 The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeking each simulation time. It checks vehicle transforms, camera, game state and HUD text before encoding. The 1280 × 400 silent MP4 places 640 × 360 views side by side with instrument readings above them. Download a movie if the browser cannot preview it. Videos demonstrate motion at a fixed capture rate. The timing tables measure real playback.
@@ -38,7 +40,24 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.62.0](#v62) | Five architectural profiles | [Still](preview/mir-62.png) · [Movie](video/mir-62.mp4?raw=1) | 6.7 → 6.8 |
 | [0.63.0](#v63) | Parallax rooms and glazing | [Still](preview/mir-63.png) · [Movie](video/mir-63.mp4?raw=1) | 6.8 → 10.0 |
 | [0.64.0](#v64) | Bridge spans and promenades | [Still](preview/mir-64.png) · [Movie](video/mir-64.mp4?raw=1) | 6.7 → 6.7 |
+| [0.65.0](#v65) | Valley clarity and environment gallery | [Still](preview/mir-65.png) · [Movie](video/mir-65.mp4?raw=1) · [Ice Run](#snowy-escarpments) | 10.0 → 6.8 |
 <!-- ledger -->
+
+## From 0.50 to 0.65
+
+These three stills show the cumulative change from the same 0.50 source revision. Both sides use the same High setting, simulation, camera and HUD. The release films above compare consecutive versions. Videos use the capture clock. The interval tests run separately.
+
+### Mountain pursuit at 6 s
+
+![Valley at 6 seconds, 0.50 left and 0.65 right](preview/mir-environment-chase.png)
+
+### Ice Run at 5 s
+
+![Snow road at 5 seconds, 0.50 left and 0.65 right](preview/mir-environment-rally.png)
+
+### Port flight at 6.5 s
+
+![Channel at 6.5 seconds, 0.50 left and 0.65 right](preview/mir-environment-coast.png)
 
 ## From 0.36 to 0.50
 
@@ -58,7 +77,7 @@ Each still compares two enhanced views at the same point in the same input tape.
 
 ## Original studies
 
-**[Download the 0.50 offline gallery](../downloads/make-it-real-gallery.zip?raw=1)** · Extract everything and open the top-level `index.html`. Choose a release in the menu or a tab for an earlier study. The desktop reports describe the named versions. The demos run the current code. Select **Open demo** for live rendering or **Save desktop report** for recorded measurements.
+**[Download the 0.65 offline gallery](../downloads/make-it-real-gallery.zip?raw=1)** · Extract everything and open the top-level `index.html`. Choose a release in the menu or a tab for an earlier study. The desktop reports describe the named versions. The demos run the current code. Select **Open demo** for live rendering or **Save desktop report** for recorded measurements.
 
 | Study | Original p95 | Enhanced p95 | Check |
 | --- | ---: | ---: | --- |
@@ -692,3 +711,64 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `streets` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check64 794513895157 0.64.0 6.5 streets`.
 
 ![Bridge spans and promenades at 6.5 s, 0.63.0 left and 0.64.0 right](preview/mir-64.png)
+
+<a id="v65"></a>
+
+## 0.65.0 · Valley clarity and environment gallery
+
+**[chase · 20 s comparison video](video/mir-65.mp4?raw=1)** · 0.64.0 → 0.65.0 · Still at 6 s.
+
+Reveal near cliffs and river plants through lighter mist, tune sunlight and cap chase streaks at ten pixels. Batch the two aircraft by material and refresh all three routes in the gallery. Look through the mist at the lead aircraft and both banks. Rigid batching retains material groups and vehicle transforms, with exhaust rendered separately. Low detail also omits small river plants, parallax rooms and the detailed promenade.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.64.0 | 6.6 | 10.0 | 0 / 3314 | 1,132,322 | 903 | 51.8% |
+| 0.65.0 | 6.6 | 6.8 | 0 / 3452 | 1,132,322 | 163 | 39.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `definition` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check65 6b207cab9d15 0.65.0 6 definition`.
+
+![Valley clarity and environment gallery at 6 s, 0.64.0 left and 0.65.0 right](preview/mir-65.png)
+
+### Snowy escarpments
+
+**[Ice Run · 20 s comparison](video/mir-65-rally.mp4?raw=1)** · 0.64.0 → 0.65.0 · Still at 5 s.
+
+The winter route now uses folded ridges with slope-driven snow and 320 seeded bank stones. Inspect the profile against the sun and look for dark rock through the snow along the verge. The mountain light is baked into vertex colours with a distance fade. This layer leaves road geometry and contact rules unchanged.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.64.0 | 3.4 | 9.9 | 2 / 3927 | 1,788,706 | 298 | 87.6% |
+| 0.65.0 | 6.6 | 10.0 | 18 / 3474 | 1,952,518 | 305 | 95.3% |
+
+This extra run uses the same fixed High method and desktop as the pursuit pair. Matched 480 camera, car and HUD states. Tested steering, the original view and the alpine switch. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check65snow 6b207cab9d15 0.65.0 5 alpine`. The offline gallery stores the main comparison per release.
+
+![Ice Run ridges at 5 s, 0.64 on the left and 0.65 on the right](preview/mir-65-rally.png)
+
+### Final desktop and input checks
+
+The 0.65 release includes fifteen consecutive updates from 0.50. Their fifteen primary films and the extra winter film each contain 480 matched frames at 24 fps. FFmpeg decoded every 20-second movie. The three [cumulative stills](#from-050-to-065) share state with the 0.50 starting point. Inspect the published files at full size to judge silhouettes and branch transitions.
+
+The table below is a separate performance test of the extracted 0.65 gallery on Windows with Chrome, Three.js r180 and an RTX 2080 Super. Each route ran at 1280 × 720 in the order shown, using a two-second warm-up and a twenty-second measurement per fixed tier. The controller and video capture were inactive during timing. Geometry counts include all passes at six seconds. The camera, vehicle state and instruments matched across tiers at that point. Use [the quality sweep](../examples/make-it-real/README.md#quality-sweep) to repeat the test.
+
+| Study | Tier | Median ms | p95 ms | Over 16.67 ms / intervals | Triangles | Draws | System CPU |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mountain pursuit | High | 6.6 | 6.8 | 2 / 3597 | 1,132,322 | 163 | 65.8% |
+| Mountain pursuit | Low | 3.3 | 3.4 | 4 / 5824 | 288,134 | 57 | 65.6% |
+| Mountain pursuit | Ultra | 6.6 | 10.0 | 2 / 3163 | 1,230,986 | 175 | 59.3% |
+| Mountain pursuit | Medium | 3.4 | 6.8 | 9 / 4059 | 644,383 | 107 | 99.4% |
+| Ice Run | High | 3.4 | 10.0 | 8 / 3877 | 1,921,149 | 305 | 80.0% |
+| Ice Run | Low | 3.3 | 6.6 | 1 / 5537 | 385,672 | 72 | 83.7% |
+| Ice Run | Ultra | 3.4 | 10.0 | 13 / 4019 | 5,628,644 | 293 | 77.0% |
+| Ice Run | Medium | 3.4 | 6.8 | 9 / 4163 | 1,114,270 | 242 | 82.3% |
+| Port flight | High | 6.7 | 10.1 | 9 / 2576 | 416,882 | 410 | 93.4% |
+| Port flight | Low | 3.5 | 10.0 | 25 / 3790 | 95,210 | 187 | 96.6% |
+| Port flight | Ultra | 6.9 | 13.3 | 43 / 2325 | 513,650 | 410 | 94.8% |
+| Port flight | Medium | 6.8 | 13.2 | 28 / 2350 | 294,002 | 410 | 91.6% |
+
+These are browser animation intervals. System CPU includes other processes and varied during the run. Individual slow frames remain possible even with a low p95. The 0.55 and 0.58 comparisons exceeded the target. Avoid estimating GPU time or guaranteed frame rate from these results.
+
+The offline archive contained 41 files. All four demos loaded without external requests. Checked 29 successive comparisons, movie destinations, keyboard and pointer controls, five earlier examples, and 63 effect switches across the three adaptive routes. Switching to the original, seeking and returning recovered the enhanced pixels. Simulated touch input at 360 × 800, 390 × 844 and 844 × 390 passed steering, release, control size and HUD checks on each route. Physical mobile performance, battery life and thermal behaviour remain unmeasured.
+
+The release checks passed 69 Node tests. Python ran 154 tests in the primary suite with four optional camera skips. All 19 cases in the camera suites passed in the local OpenCV environment, including those four. The additional release-ledger check and the archive test also passed. The personal skill and both plugin packages matched their sources.

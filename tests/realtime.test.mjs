@@ -23,3 +23,11 @@ test("runtime controls only rendering, restores the original and cleans up in re
   assert.deepEqual(calls,[[{},true],[{life:true},false],2,1]);
   assert.throws(()=>r.render(p,{}));
 });
+
+test("low budgets omit optional small details without affecting other levels",()=>{
+  const original=Object.freeze({balance:true,cover:true,rooms:true,streets:true});
+  assert.ok(!policy("chase","low",original).flags.cover);
+  assert.ok(!policy("coast","low",original).flags.rooms);
+  assert.ok(!policy("coast","low",original).flags.streets);
+  assert.deepEqual(policy("coast","high",original).flags,original);
+});

@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For a game, use [matched replay](references/make-it-real.md#matched-replay) with [replay.mjs](scripts/replay.mjs). Validate the camera, route and HUD before accepting timing results.
+
 For [native 4K review](references/make-it-real.md#native-uhd-flight-review), isolate mesh changes at equal sampling and resolution. Preserve camera registration and recalibrate wet optics for pixel pitch.
 
 For [scene-linear effects or breaking water blur](references/make-it-real.md#scene-linear-effects-and-changing-water), keep colour floating through the lens and sensor. Sample remeshed surfaces with shutter velocities, compare a locked zero-velocity control and verify the HDR export.

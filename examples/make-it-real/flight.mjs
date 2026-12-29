@@ -352,6 +352,14 @@ function draw(t){
   place(t);
   renderer.render(scene,camera);
 }
+import {replay,controls} from "../../skills/folkex-blender-studio/scripts/replay.mjs";
+window.compareFlight=(device,restore,progress,signal)=>replay({
+  cases:controls(["pbr","clouds","waves"]), device, route:"North Passage · 1280x720 · seed 352 · Studio",
+  select:c=>mode(c.original?"before":"studio",c.effects), draw,
+  snapshot:()=>({plane:ship.matrixWorld.toArray(),camera:camera.matrixWorld.toArray(),
+    projection:camera.projectionMatrix.toArray(),size:renderer.getDrawingBufferSize(new T.Vector2()).toArray()}),
+  restore,progress,signal
+});
 window.shot=(q,t=2.8,e={})=>{mode(q,e);draw(t);};
 window.weather=({wind,turbulence,humidity,exhaust},t)=>{
   if(!air?.airflow)return;

@@ -15,6 +15,8 @@ Bring a character to life. Give a product convincing materials. Match light acro
 
 ## Make It Real
 
+[Interactive graphics · comparisons and performance](docs/interactive.md) · [Try the browser examples](examples/make-it-real/README.md#interactive-review)
+
 [Development record and restart guide](docs/make-it-real-handoff.md) · [Implementation recipes](examples/make-it-real/README.md)
 
 Tell the assistant what feels wrong. With Folkex Studio active, a request for realism starts a comparison on a copy. The source determines what can change. A scene gives access to lights and materials. A finished clip calls for a consistent grade. A new object in footage needs tracking and compositing.
@@ -258,6 +260,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.29.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.30.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

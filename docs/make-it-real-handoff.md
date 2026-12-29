@@ -1,6 +1,6 @@
 # Make It Real · development record and restart guide
 
-**Folkex Studio · 0.29.0 Summit · 28 December 2026 · Development paused**
+**Folkex Studio · 0.29.0 Summit · 28 December 2026 · Archived film study**
 
 Make It Real is a workflow within the Folkex Studio skill for Claude and Codex. It covers illustrations, photographs, finished footage, editable Blender scenes, product renders, architecture, animation and interactive graphics. A user can request a realism pass in ordinary language. The available source determines which stages can run. The aircraft is one reference exercise.
 
@@ -92,4 +92,4 @@ node --test tests/make-real.test.mjs
 
 For camera-runtime cases, use the verified interpreter with OpenCV and OpenEXR support. Run the Latitude, Radiance and Summit test files there. Set the local Video Depth Anything test home only when that runtime is installed. Rebuild packages with `python -B tools/skill.py pack` after changing the packaged skill, then verify them again. Check the changelog, repository diff, licenses and archive contents. Publication to the public Git repository, local host installation and third-party directory approval are separate operations.
 
-**Resume only on a new request.** The first decision is the subject and delivery format. A full native UHD motion review and an HDR display check remain optional future work.
+See [interactive graphics](interactive.md) for subsequent work. The archived film remains separate. The first decision is the subject and delivery format. A full native UHD motion review and an HDR display check remain optional future work.

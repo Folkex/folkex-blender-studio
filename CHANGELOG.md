@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.30.0 · Matched replay · 29 December 2026
+
+- Measure matched Three.js replays, isolate layer cost and restore the original view. Repair both standalone camera recipe links.
+- See the [matched comparison and validation](docs/interactive.md#v30).
+
 ## 0.29.0 · Summit · 28 December 2026
 
 - Add a registered native 4K capture path, equal-sampling controls and editable N-24 airframe and mountain refinements.

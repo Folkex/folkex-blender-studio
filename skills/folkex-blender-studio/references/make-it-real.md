@@ -140,6 +140,12 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Matched replay
+
+Use [replay.mjs](../scripts/replay.mjs) with a cached simulation. Supply a descriptive device label and route including resolution, seed, inputs and weather. Call `replay({device,route,cases:controls(["clouds","waves"]),select,draw,snapshot,restore})`. In select, apply the original view for `original`, otherwise apply the effects dictionary. In draw, seek to seconds without stepping physics. Return only comparable, deterministic data from snapshot such as camera and player matrices, collision events, race clock and HUD values. Restore the paused state even on cancellation. Pass an AbortSignal as signal.
+
+Keep the tab visible. Each variant warms for two seconds then runs for 20 seconds. Compare median, p95 and missed intervals. Marginal cost is the complete interval statistic minus its value with one layer removed. Negative deltas are possible. Repeat noisy runs before tuning. Use separate GPU timers for shader diagnosis. [Run the reference flight](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#interactive-review).
+
 For Three.js WebGL, import the module in the visual component after scene loading. Pass the app's Three.js instance. The following example assumes the skill folder is beside the module importing it. Tune the light bounds and density to scene units. Render the HUD separately, especially with global tone mapping.
 
 ```js
@@ -280,7 +286,7 @@ flight.render(seconds, placeSceneAt, {
 
 ### Native UHD flight review
 
-For a [registered UHD comparison](../../../examples/make-it-real/README.md#native-uhd-flight-review), separate geometric changes from sampling and grading. Render the original and revised mesh at the same native resolution and sample count, with the same camera pose, material settings and shutter. Inspect a crop at 1:1. Then compare the two delivered camera treatments. Use the original lower-resolution frame solely on the comparison side.
+For a [registered UHD comparison](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#native-uhd-flight-review), separate geometric changes from sampling and grading. Render the original and revised mesh at the same native resolution and sample count, with the same camera pose, material settings and shutter. Inspect a crop at 1:1. Then compare the two delivered camera treatments. Use the original lower-resolution frame solely on the comparison side.
 
 - Preserve each survey vertex and the triangular interpolation in planted areas and at the waterline. Detail exposed faces. Verify the registered terrain, scatter distribution, trajectory and focus target after reopening.
 - Resolve light at the target resolution. Calibrate pixel pitch, focal distance in pixels, rolling-shutter offsets and droplet thickness filters. Unitless transmission stays unchanged. Multiply pixel offsets by the resolution ratio only once.
@@ -289,7 +295,7 @@ For a [registered UHD comparison](../../../examples/make-it-real/README.md#nativ
 
 ### Scene-linear effects and changing water
 
-For a finished HDR shot, use floating RGB from the renderer for every colour sample. A timing ledger may drive an effect but a display plate cannot supply lighting. Keep the original working space, shutter, registered assets, frame rate and output dimensions. Check the source and inherited assets before running the [North Passage recipe](../../../examples/make-it-real/README.md#scene-linear-effects-and-changing-water).
+For a finished HDR shot, use floating RGB from the renderer for every colour sample. A timing ledger may drive an effect but a display plate cannot supply lighting. Keep the original working space, shutter, registered assets, frame rate and output dimensions. Check the source and inherited assets before running the [North Passage recipe](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#scene-linear-effects-and-changing-water).
 
 1. For a remeshed water surface, evaluate the original density, modifiers, materials and attributes at the centre of the shutter. Use a temporary mesh for that exposure only. Give each point a float vector named `velocity` in local metres per second for this world-aligned, metre-scale study. Enable object and deformation motion in Cycles. The [Cycles implementation](https://github.com/blender/blender/blob/main/intern/cycles/blender/mesh.cpp) supports motion from this attribute. Never match vertex indices across different topology. Recompute at every film frame. The original solver and Blender source stay intact.
 2. Use the measured fine-grid MAC velocities inside the contact region. Feather three cells into the normal speed derived from the temporal mass change at the margins. This estimate cannot recover tangential currents outside the recorded region. Check a constant-speed plane, verify a zero-velocity control with the same seed and shutter, and inspect both a stationary camera and the actual take. A missing warning alone is insufficient.

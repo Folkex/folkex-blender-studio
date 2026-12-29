@@ -835,3 +835,15 @@ python -m unittest discover -s tests -v
 ```
 
 Use a recent FFmpeg with PCHIP curves, CAS and libx264. The media tests run with FFmpeg on PATH or via imageio-ffmpeg. The [workflow guide](../../skills/folkex-blender-studio/references/make-it-real.md) covers limitations and the separate compositing route for new visual elements.
+
+## Interactive review
+
+Use Node 22, Three.js 0.180.0 and esbuild 0.25.12. For automated capture add Playwright with local Chrome. From the repository root choose an unused folder.
+
+```sh
+node examples/make-it-real/flight.cjs build/flight30
+node examples/make-it-real/verify-web.cjs build/flight30 --measure
+node --test tests/*.test.mjs
+```
+
+Or open the local index, press **Compare Studio** and save the JSON. The optional automation checks a matched pair and exact restoration. Keep the page in front during all five replays. A hidden tab invalidates the run. The flight uses its own clock and approximates layer costs by omission. [Results](../../docs/interactive.md#v30).

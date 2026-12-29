@@ -91,7 +91,9 @@ small{color:#91a5c2}#motion{margin:0 0 14px;justify-content:center;gap:12px 24px
 <label>Relative humidity <output for="humidity">96.4%</output><input type="range" id="humidity" min="55" max="100" step=".1" value="96.4"></label>
 <label>Exhaust <output for="exhaust">780 °C</output><input type="range" id="exhaust" min="4" max="1200" value="780"></label>
 </fieldset>
-<section><small>Live 3D · Air at 4 °C · Compare Flight and Airflow at the same time. Try dry air, then reverse the wind. Camera finishing is in the separate film.</small></section></main>
+<section><small>Live 3D · Air at 4 °C · Compare Flight and Airflow at the same time. Try dry air, then reverse the wind. Camera finishing is in the separate film.</small></section>
+<section id="bench"><button id="measure">Compare Studio</button><small>5 runs × 20 s after warm-up · keep this tab visible</small>
+<output aria-live="polite" id="status"></output><a id="save" style="color:#fec083" hidden download="Flight.json">Save report</a></section></main>
 <script>`+bundle.replace(/<\/script/gi,"<\\/script")+ `</script>
 <script>
 const q=document.querySelector("select"),play=document.querySelector("button"),s=document.querySelector("#clock"),
@@ -123,6 +125,31 @@ panel.oninput=e=>{
   window.weather({wind:+values[0].value,turbulence:+values[1].value/100,humidity:+values[2].value/100,exhaust:+values[3].value},time);
 };
 s.oninput=()=>{if(start!=null)start=performance.now()-s.value*1000;show(+s.value)};
+const measure=document.querySelector("#measure"),statusText=document.querySelector("#status"),save=document.querySelector("#save");
+let cancel;
+measure.onclick=async()=>{
+  if(cancel){cancel.abort();return}
+  cancel=new AbortController();
+  const playing=start!=null;
+  if(playing)play.click();
+  const locked=[...document.querySelectorAll("main :is(button,input,select)")].filter(x=>x!==measure&&!x.disabled);
+  locked.forEach(x=>x.disabled=true);
+  measure.textContent="Cancel";
+  if(save.href)URL.revokeObjectURL(save.href);
+  save.hidden=true;
+  try{
+    const report=await window.compareFlight("Local browser",()=>q.onchange(),
+      (id,i,n)=>statusText.textContent=(i+1)+" / "+n+" · "+id,cancel.signal);
+    statusText.textContent="Median / p95 · "+report.runs.slice(0,2).map(r=>r.id+" "+r.medianMs.toFixed(1)+" / "+r.p95Ms.toFixed(1)+" ms").join(" · ");
+    save.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+    save.hidden=false;
+  } catch(e){statusText.textContent=e.name==="AbortError"?"Cancelled":e.message}
+  finally{
+    locked.forEach(x=>x.disabled=false);
+    measure.textContent="Compare Studio";cancel=null;
+    if(playing)play.click();
+  }
+};
 </script></html>`);
 async function capture(){
   const browser=await require("playwright").chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});

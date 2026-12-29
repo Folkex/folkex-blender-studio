@@ -21,6 +21,20 @@ LINK_SPEC.loader.exec_module(links)
 
 
 class Distribution(unittest.TestCase):
+    def test_standalone_recipes(self):
+        files = skill.payload()
+        guide = files["references/make-it-real.md"].decode()
+        url = "https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#"
+        examples = (ROOT / "examples/make-it-real/README.md").read_text(encoding="utf-8")
+        for title in ("Native UHD flight review", "Scene-linear effects and changing water"):
+            self.assertIn(url + title.lower().replace(" ", "-"), guide)
+            self.assertIn("### " + title, examples)
+        self.assertNotIn("](../../../examples/", guide)
+        for name, data in files.items():
+            if name.endswith(".mjs"):
+                self.assertIn(b"SPDX-License-Identifier: MIT", data)
+                self.assertIn(name, files["LICENSE"].decode())
+
     def test_both_directory_listings(self):
         plugin = skill.plugin_files(skill.payload())
         claude = json.loads(plugin[".claude-plugin/plugin.json"])

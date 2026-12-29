@@ -1,0 +1,67 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+// Run on an original local example in a fresh directory. Keep reports local by default.
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const {pathToFileURL}=require("node:url");
+const directory=path.resolve(process.argv[2]), measured=process.argv.includes("--measure");
+async function verify(){
+  const browser=await require("playwright").chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});
+  try{
+    const page=await browser.newPage({offline:true,viewport:{width:1440,height:980}});
+    const errors=[];
+    page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
+    page.on("console",m=>{if(m.type()==="error"){errors.push(m.text());console.error(m.text())}});
+    await page.goto(pathToFileURL(path.join(directory,"index.html")).href);
+    assert.deepEqual(errors,[]);
+    const gpu=await page.evaluate(()=>{
+      const gl=document.querySelector("canvas").getContext("webgl2");
+      const ext=gl.getExtension("WEBGL_debug_renderer_info");
+      return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"WebGL 2";
+    });
+    const device="Headless Chrome "+browser.version()+" · "+gpu;
+    console.log(device);
+    const write=(name,data)=>fs.writeFileSync(path.join(directory,name),data,{flag:"wx"});
+    const flight=await page.evaluate(()=>typeof window.compareFlight==="function");
+    const capture=async(before,time)=>{
+      const result=await page.evaluate(({before,time,flight})=>{
+        if(flight)window.shot(before?"before":"studio",time);
+        else window.demo.seek(before,time);
+        const main=document.querySelector("canvas");
+        const state=flight?window.flightState():window.demo.state();
+        return {data:main.toDataURL().split(",")[1],state:flight?
+          {ship:state.ship,camera:state.camera}:state};
+      },{before,time,flight});
+      return result;
+    };
+    const time=flight?2.8:6;
+    const a=await capture(true,time), b=await capture(false,time), back=await capture(true,time);
+    assert.deepEqual(a.state,b.state);
+    assert.ok(a.data!==b.data,"No visual change");
+    assert.ok(back.data===a.data,"Restoration changed pixels");
+    for(const [name,frame] of [["before",a],["after",b]])write(name+".png",Buffer.from(frame.data,"base64"));
+    const pair=await page.evaluate(async ([a,b])=>{
+      const c=document.createElement("canvas"),ctx=c.getContext("2d");
+      c.width=1920;c.height=584;
+      ctx.fillStyle="#0c1828";ctx.fillRect(0,0,1920,584);
+      for(const [i,png] of [a,b].entries()){
+        const im=new Image(); im.src="data:image/png;base64,"+png;await im.decode();
+        ctx.drawImage(im,960*i,44,960,540);
+        ctx.fillStyle=i?"#7be5d1":"#cdd8eb";ctx.font="bold 17px system-ui";
+        ctx.fillText(i?"02    AFTER":"01    BEFORE",960*i+20,29);
+      }
+      return c.toDataURL().split(",")[1];
+    },[a.data,b.data]);
+    write("pair.png",Buffer.from(pair,"base64"));
+    console.log("Matched poses and pixel-exact restoration at",time);
+    if(measured){
+      await page.exposeFunction("reportProgress",id=>console.log("Replay",id));
+      const report=await page.evaluate(async ({device,flight})=>flight?
+        window.compareFlight(device,()=>window.shot("before",2.8),window.reportProgress):
+        window.demo.measure(device,window.reportProgress),{device,flight});
+      write("metrics.json",JSON.stringify(report,null,2));
+      console.table(report.runs);
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close()}
+}
+verify().catch(e=>{console.error(e);process.exitCode=1});

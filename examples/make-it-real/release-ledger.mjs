@@ -644,5 +644,33 @@ export const releases=[
         "frames": 4294
       }
     ]
+  },
+  {
+    "id": "60",
+    "topic": "Ice Run",
+    "name": "Continuous tree transitions",
+    "demo": "rally",
+    "time": 8,
+    "release": "0.60.0",
+    "before": "0.59.0",
+    "after": "0.60.0",
+    "note": "Blend conifer detail per tree across a 26 m interval and dissolve the outermost stands over 48 m.",
+    "tip": "Follow the trees beside the next bend. Complementary screen samples share the near and distant meshes instead of switching an entire stand at once. The shadow pass receives the same distance thresholds.",
+    "base": "33b592d2762c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.3,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 5247
+      },
+      {
+        "medianMs": 3.3,
+        "p95Ms": 6.7,
+        "overBudget": 1,
+        "frames": 5023
+      }
+    ]
   }
 ];

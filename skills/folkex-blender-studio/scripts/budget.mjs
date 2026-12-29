@@ -28,8 +28,12 @@ export function governor({target=60,start="high",ceiling="ultra",windowSize=60}=
 }
 
 // Select whole scenic clusters by distance to the near edge. Keep gameplay objects separate.
+export function treeDistances(level){
+  if(!tiers.includes(level))throw RangeError("Unknown forest tier");
+  return [[34,172],[56,260],[84,388],[Infinity,Infinity]][tiers.indexOf(level)];
+}
 export function detail(level,metres){
   if(!Number.isFinite(metres)||metres<0||!tiers.includes(level))throw new RangeError("Invalid tier or distance");
-  const [near,far]=[[34,172],[56,260],[84,388],[Infinity,Infinity]][tiers.indexOf(level)];
+  const [near,far]=treeDistances(level);
   return metres<near?"full":metres<far?"simple":"cull";
 }

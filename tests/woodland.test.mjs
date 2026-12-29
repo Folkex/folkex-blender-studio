@@ -49,3 +49,16 @@ test("needle and shadow deformation share the simulation clock and bypass",()=>{
   assert.equal(a.vertexShader,b.vertexShader);f.update(.4,false);
   assert.equal(b.uniforms.firWeather.value,false);f.dispose();
 });
+
+import {candidate} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+import {treeDistances} from "../skills/folkex-blender-studio/scripts/budget.mjs";
+test("tree batches cannot vanish inside a transition, even across cache boundaries",()=>{
+  for(const tier of ["low","medium","high"]){
+    const [n,f]=treeDistances(tier);
+    for(let d=0;d<f+24;d+=.5)for(const offset of [-7,7]){
+      if(d<n+13)assert.ok(candidate(Math.abs(d+offset),false,n,f));
+      if(d>n-13)assert.ok(candidate(Math.abs(d+offset),true,n,f));
+    }
+  }
+  assert.ok(!candidate(500,true,...treeDistances("ultra")));
+});

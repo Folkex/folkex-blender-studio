@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {treeDistances} from "./budget.mjs";
 import {field,scatterSite} from "./highlands.mjs";
 // One reusable evergreen crown with a pinned trunk and layered needle sprays.
 export function crown(T,detail=true){
@@ -152,19 +153,29 @@ export function conifer(kind,young=false,simple=false){
   return {pos,colors};
 }
 // Snow clings to upper fans. The same displacement runs in the shadow pass.
+// The CPU admits both models throughout the shader blend and the seven-metre cache cell.
+export function candidate(distance,simple,near,far){
+  return simple?distance>near-21&&distance<far+32:distance<=near+21;
+}
 export function winterBoughs(T,foliage){
-  const active={value:false},clock={value:0};
+  const active={value:false},clock={value:0},view={value:[0,0,0,0]};
   const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
   const motion=shader=>{
-    shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
+    shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
     shader.vertexShader=`uniform bool firWeather;
       uniform float firTime;
+      uniform vec4 forestView;
+      attribute float simpleCrown;
+      varying vec3 forestBlend;
       varying vec3 sprig;
       varying vec2 exposure;
     `+shader.vertexShader.replace("#include <begin_vertex>",`
       #include <begin_vertex>
       sprig=position;
       vec2 pineBase=instanceMatrix[3].xz;
+      float distanceToTree=abs(-pineBase.y-forestView.x);
+      forestBlend=vec3(simpleCrown,smoothstep(forestView.y-13.,forestView.y+13.,distanceToTree),
+        smoothstep(forestView.z-24.,forestView.z+24.,distanceToTree));
       float phase=dot(pineBase,vec2(.13,.063));
       float load=.62+.32*cos(phase*3.3);
       float extent=length(position.xz);
@@ -174,6 +185,14 @@ export function winterBoughs(T,foliage){
         float root=clamp(position.y,0.,1.);
         transformed.xz+=vec2(.015,.008)*root*root*gust;
         transformed.y-=extent*load*(.168+.037*sin(firTime*2.6+phase+root*7.));
+      }`);
+    shader.fragmentShader=`uniform vec4 forestView;
+      varying vec3 forestBlend;
+    `+shader.fragmentShader.replace("#include <clipping_planes_fragment>",`
+      #include <clipping_planes_fragment>
+      if(forestView.w>.5){
+        float dither=fract(52.982*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));
+        if((forestBlend.x>.5)!=(dither<forestBlend.y)||dither<forestBlend.z)discard;
       }`);
   };
   depth.onBeforeCompile=motion;
@@ -198,7 +217,11 @@ export function winterBoughs(T,foliage){
         totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
       }`);
   };
-  return {depth,update(t,enabled){clock.value=t;active.value=!!enabled},dispose(){depth.dispose()}};
+  return {depth,update(t,enabled,d=0,tier="high",fade=false){
+    clock.value=t;active.value=!!enabled;
+    const [near,far]=treeDistances(tier);
+    view.value=[d,Math.min(near,1e5),Math.min(far,1e5),fade?1:0];
+  },dispose(){depth.dispose()}};
 }
 export function nursery(T,trunks,offsets,detail){
   const root=new T.Group(),noise=field(1284),groups=[],pose=new T.Object3D(),tint=new T.Color();
@@ -213,6 +236,7 @@ export function nursery(T,trunks,offsets,detail){
     for(const simple of [false,true]){
       const {pos,colors}=conifer(kind,young,simple);
       const geo=new T.BufferGeometry();
+      geo.setAttribute("simpleCrown",new T.BufferAttribute(new Float32Array(pos.length/3).fill(+simple),1));
       geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));
       geo.setAttribute("color",new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
       const mesh=new T.InstancedMesh(geo,foliage,members.length);
@@ -221,16 +245,17 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false){
-    frost.update(t,snow);
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false){
+    frost.update(t,snow,d,tier,fade);
     root.visible=!!enabled;if(!enabled)return;
-    const stamp=[Math.floor(d/7),tier,bound].join("/");
+    const [near,far]=treeDistances(tier);
+    const stamp=[Math.floor(d/7),tier,bound,fade].join("/");
     if(key===stamp)return;key=stamp;
     for(const {members,mesh,simple} of groups){
       let j=0;
       for(const {i,x,y,z,h,station} of members){
         const mode=detail(tier,Math.max(0,Math.abs(station-7*Math.floor(d/7))-21));
-        if(mode!==(simple?"simple":"full"))continue;
+        if(fade?!candidate(Math.abs(-z-7*Math.floor(d/7)),simple,near,far):mode!==(simple?"simple":"full"))continue;
         const [dx,dy]=bound?offsets[i]:[0,0],q=noise(i,3);
         pose.position.set(x+dx,y+dy,z);pose.rotation.set(.036*(q-.5),6.28*q,.07*(noise(i,1)-.5));
         pose.scale.set(h*(.81+.44*q),h,h);pose.updateMatrix();mesh.setMatrixAt(j,pose.matrix);

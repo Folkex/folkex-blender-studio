@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.60.0 · Continuous tree transitions · 29 December 2026
+
+- Blend conifer detail per tree across a 26 m interval and dissolve the outermost stands over 48 m.
+- [Matched image, film and timings](docs/interactive.md#v60).
+
 ## 0.59.0 · Snow-laden branches · 29 December 2026
 
 - Weight individual tree fans with patchy snow, bend their tips in passing gusts and add backlit edges.

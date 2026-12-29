@@ -162,6 +162,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Snow-laden branches.** Feed `nursery.update` the replay seconds and snow switch after the surface-binding flag. Pass the same deformation to the cascaded shadow material. Use the world normal and local fan coordinates to separate exposed snow from dark foliage. Recheck branch bases after wind changes. [See 0.59.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v59).
 
+**Continuous tree transitions.** Use `treeDistances(tier)` from [budget.mjs](../scripts/budget.mjs) and pass the final fade flag to the nursery. Keep enough overlap for both representations throughout each cache cell. Check the distant canopy while steering. Screen-door dithering can shimmer at low resolution. Ultra retains all full crowns. [See 0.60.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v60).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

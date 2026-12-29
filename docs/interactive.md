@@ -33,6 +33,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.57.0](#v57) | Alpine conifer varieties | [Still](preview/mir-57.png) · [Movie](video/mir-57.mp4?raw=1) | 6.7 → 6.7 |
 | [0.58.0](#v58) | Riparian shrubs and grasses | [Still](preview/mir-58.png) · [Movie](video/mir-58.mp4?raw=1) | 16.5 → 16.8 |
 | [0.59.0](#v59) | Snow-laden branches | [Still](preview/mir-59.png) · [Movie](video/mir-59.mp4?raw=1) | 6.7 → 6.8 |
+| [0.60.0](#v60) | Continuous tree transitions | [Still](preview/mir-60.png) · [Movie](video/mir-60.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -592,3 +593,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `boughs` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check59 57bdb946998c 0.59.0 5 boughs`.
 
 ![Snow-laden branches at 5 s, 0.58.0 left and 0.59.0 right](preview/mir-59.png)
+
+<a id="v60"></a>
+
+## 0.60.0 · Continuous tree transitions
+
+**[rally · 20 s comparison video](video/mir-60.mp4?raw=1)** · 0.59.0 → 0.60.0 · Still at 8 s.
+
+Blend conifer detail per tree across a 26 m interval and dissolve the outermost stands over 48 m. Follow the trees beside the next bend. Complementary screen samples share the near and distant meshes instead of switching an entire stand at once. The shadow pass receives the same distance thresholds.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.59.0 | 3.3 | 6.7 | 0 / 5247 | 1,751,673 | 298 | 67.7% |
+| 0.60.0 | 3.3 | 6.7 | 1 / 5023 | 1,776,377 | 298 | 65.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fade` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check60 33b592d2762c 0.60.0 8 fade`.
+
+![Continuous tree transitions at 8 s, 0.59.0 left and 0.60.0 right](preview/mir-60.png)

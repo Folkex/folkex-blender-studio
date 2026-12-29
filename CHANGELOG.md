@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.73.0 · Slope and moisture stands · 29 December 2026
+
+- Break up repetitive belts of evergreens with gaps on exposed rock and taller, greener stands by the water.
+- [Matched image, film and timings](docs/interactive.md#v73).
+
 ## 0.72.0 · Blender branch library · 29 December 2026
 
 - Give nearby pursuit trees open tiers of branches, marked bark and varied sprays from a four-tree Blender kit.

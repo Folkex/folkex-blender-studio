@@ -48,6 +48,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.70.0](#v70) | Enamel, glazing and exposed alloy | [Still](preview/mir-70.png) · [Movie](video/mir-70.mp4?raw=1) | 10.1 → 10.2 |
 | [0.71.0](#v71) | Granular snow and compacted ruts | [Still](preview/mir-71.png) · [Movie](video/mir-71.mp4?raw=1) | 10.0 → 10.3 |
 | [0.72.0](#v72) | Blender branch library | [Still](preview/mir-72.png) · [Movie](video/mir-72.mp4?raw=1) | 6.9 → 10.0 |
+| [0.73.0](#v73) | Slope and moisture stands | [Still](preview/mir-73.png) · [Movie](video/mir-73.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -926,3 +927,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `needles` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check72 901a219edf86 0.72.0 4.9 needles`.
 
 ![Blender branch library at 4.9 s, 0.71.0 left and 0.72.0 right](preview/mir-72.png)
+
+<a id="v73"></a>
+
+## 0.73.0 · Slope and moisture stands
+
+**[chase · 20 s comparison video](video/mir-73.mp4?raw=1)** · 0.72.0 → 0.73.0 · Still at 4.9 s.
+
+Break up repetitive belts of evergreens with gaps on exposed rock and taller, greener stands by the water. Compare the right bank and the canopy line on both sides. This uses a river-relative height and patch mask as a moisture estimate. It keeps the original root positions and compacts each batch once.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.72.0 | 6.7 | 10.0 | 8 / 2982 | 1,912,446 | 184 | 77.7% |
+| 0.73.0 | 6.7 | 10.0 | 6 / 2863 | 1,440,348 | 184 | 77.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 4.9 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (979 frames) · Medium 6.8 ms (786 frames) · Ultra 10.1 ms (475 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `habitat` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check73 61d3bcd1b8e4 0.73.0 4.9 habitat`.
+
+![Slope and moisture stands at 4.9 s, 0.72.0 left and 0.73.0 right](preview/mir-73.png)

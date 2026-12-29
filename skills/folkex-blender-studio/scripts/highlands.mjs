@@ -106,7 +106,7 @@ export function highlands(T,bend,{seed=85,scarps=false}={}){
       rock.set(0x817873).lerp(tree,slope*(1-ice)*(.5+.47*a))
         .lerp(snow,ice).multiplyScalar((.62+.5*a+.28*q)*(.65+.35*up));
       rock.toArray(colors,i*3);
-      if(up>.58&&y>1.4&&y<118&&q<.43+b*.34&&a>.21)points.push([x,y,d,3+b*8+q*5]);
+      if(up>.58&&y>1.4&&y<118&&q<.43+b*.34&&a>.21)points.push([x,y,d,3+b*8+q*5,up]);
       if(y>-.5&&y<6&&q<.46)stones.push([x,y,d,a,q]);
     }
     geo.setAttribute("color",new T.BufferAttribute(colors,3));

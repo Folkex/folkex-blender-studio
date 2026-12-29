@@ -194,6 +194,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Blender branch library.** Use `branchMesh(THREE, kind)` in [woodland.mjs](../scripts/woodland.mjs) for fir, spruce, larch and alder (0 to 3). Scale the one-unit crown to real height. Keep the root collar buried and check branches against the sky. Pass the fifth argument to `woodland.update` for near trees. [See 0.72.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v72).
 
+**Slope and moisture stands.** Pass `[x, heightAboveWater, station, metresTall, normalY]` to `woodland` and enable the sixth `update` argument. Use `stand` in [woodland.mjs](../scripts/woodland.mjs) to thin a fixed terrain sample. Use coherent patches for moisture and an independent draw per root. [See 0.73.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v73).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

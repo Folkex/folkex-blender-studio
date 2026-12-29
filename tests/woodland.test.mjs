@@ -74,3 +74,13 @@ test("Baked branches have embedded bases, crowns, bark and finite triangle data"
     assert.ok(colors.every(v=>v>=0&&v<=1));
   }
 });
+
+import {stand} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("Forest patches keep moist flats, thin outcrops and stop at the treeline",()=>{
+  assert.equal(stand(.53,3,.9,.1),null);
+  assert.equal(stand(1,115,.9,.1),null);
+  assert.equal(stand(.8,42,.05,.6),null);
+  const low=stand(.99,3,.9,.6),high=stand(.8,80,.55,.04);
+  assert.ok(low.size>high.size&&low.hue>high.hue);
+  assert.deepEqual(stand(.99,3,.9,.6),low);
+});

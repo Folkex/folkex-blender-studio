@@ -50,6 +50,27 @@ export function crown(T,detail=true){
 export function visibility(gap,range=1){
   return (gap<=-95||gap>=785*range)?-1:+(gap>165*range);
 }
+// Height above water, normal Y, a patch field and one independent seed per root.
+export function stand(up,y,patch,seed){
+  if(![up,y,patch,seed].every(Number.isFinite)||up<.59||y<1.4||y>110)return null;
+  const moisture=.41*Math.exp(-y/22)+.59*patch;
+  const shelter=Math.min(1,(up-.55)*2.7)*Math.min(1,(110-y)/38);
+  const chance=(.38+.69*moisture)*(.24+.81*shelter);
+  if(seed>chance)return null;
+  return {size:.42+.5*shelter+.37*moisture,hue:moisture};
+}
+function standData(trees,noise,source){
+  const positions=source.clone(),tints=[],matrix=positions.array;
+  let count=0;
+  trees.forEach(([x,y,d,,up=1],i)=>{
+    const site=stand(up,y,noise(x/28,d/39),noise(x+41,d-6));
+    if(!site)return;
+    matrix.copyWithin(count*16,i*16,i*16+16);
+    for(let j=0;j<11;j++)matrix[count*16+j]*=site.size;
+    tints.push(site.hue);count++;
+  });
+  return {positions,tints,count};
+}
 export function woodland(T,points,{snow=0}={}){
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
@@ -86,28 +107,44 @@ export function woodland(T,points,{snow=0}={}){
       pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix);
       tint.setRGB(.092+a*.093,.13+.17*a,.15+.088*a);mesh.setColorAt(i,tint);
     });
-    mesh.computeBoundingSphere();mesh.boundingSphere.radius+=3;
+    mesh.computeBoundingSphere();mesh.boundingSphere.radius+=12;
     const legacy=mesh.instanceColor.clone(),summer=legacy.clone();
     for(let i=0;i<trees.length;i++){
       const a=noise(k,i);
       summer.setXYZ(i,.72+.6*a,.77+.53*a,.72+.4*a);
     }
-    root.add(mesh);batches.push({mesh,station:k*55+27.5,legacy,summer,kind:Math.floor(noise(k,75)*2.72)});
+    root.add(mesh);batches.push({mesh,station:k*55+27.5,legacy,summer,
+      trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
-  return {root,update(seconds,d,enabled=true,range=1,needles=false){
+  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false){
     root.visible=enabled;time.value=seconds;
-    for(const {mesh,station,legacy,summer,kind} of batches){
+    for(const batch of batches){
+      const {mesh,station,legacy,summer,kind}=batch;
       const gap=station-d;
       const level=visibility(gap,range);
       mesh.visible=enabled&&level!==-1;
       const rich=needles&&level===0;
       if(mesh.visible){
         const nextGeo=rich?detailed[kind]:shapes[level];
-        if(nextGeo===mesh.geometry){mesh.castShadow=mesh.receiveShadow=gap<110;continue}
+        const change=batch.planted!==!!sites;
+        if(change){
+          if(sites)batch.eco??=standData(batch.trees,noise,batch.original);
+          mesh.instanceMatrix.array.set((sites?batch.eco.positions:batch.original).array);
+          mesh.instanceMatrix.needsUpdate=true;
+          mesh.count=sites?batch.eco.count:batch.trees.length;
+          batch.planted=!!sites;
+        }
+        if(!change&&nextGeo===mesh.geometry){mesh.castShadow=mesh.receiveShadow=gap<110;continue}
         mesh.geometry=nextGeo;
         const next=rich?summer:legacy;
         if(next!==mesh.instanceColor){
-          mesh.instanceColor.array.set(next.array);mesh.instanceColor.needsUpdate=true;
+          mesh.instanceColor.array.set(next.array);
+          if(sites)batch.eco.tints.forEach((w,i)=>{
+            const v=.72+.41*noise(i,station);
+            const r=1.48-.76*w,g=.83+.41*w,b=.46+.6*w;
+            mesh.instanceColor.setXYZ(i,v*r*(rich?1:.14),v*g*(rich?1:.21),v*b*(rich?1:.17));
+          });
+          mesh.instanceColor.needsUpdate=true;
         }
       }
       mesh.castShadow=mesh.receiveShadow=gap<110;

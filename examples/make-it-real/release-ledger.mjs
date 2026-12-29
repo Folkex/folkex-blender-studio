@@ -1008,5 +1008,33 @@ export const releases=[
         "frames": 3072
       }
     ]
+  },
+  {
+    "id": "73",
+    "topic": "Mountain pursuit",
+    "name": "Slope and moisture stands",
+    "demo": "chase",
+    "time": 4.9,
+    "release": "0.73.0",
+    "before": "0.72.0",
+    "after": "0.73.0",
+    "note": "Break up repetitive belts of evergreens with gaps on exposed rock and taller, greener stands by the water.",
+    "tip": "Compare the right bank and the canopy line on both sides. This uses a river-relative height and patch mask as a moisture estimate. It keeps the original root positions and compacts each batch once.",
+    "base": "61d3bcd1b8e4",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 8,
+        "frames": 2982
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 6,
+        "frames": 2863
+      }
+    ]
   }
 ];

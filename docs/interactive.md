@@ -101,6 +101,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.123.0](#v123) | Reflected traffic and grouped rooms | [Still](preview/mir-123.png) · [Movie](video/mir-123.mp4?raw=1) | 16.5 → 16.6 |
 | [0.124.0](#v124) | Cloud shade and surface highlights | [Still](preview/mir-124.png) · [Movie](video/mir-124.mp4?raw=1) | 16.7 → 16.7 |
 | [0.125.0](#v125) | Projected detail and the 94-pair gallery | [Still](preview/mir-125.png) · [Movie](video/mir-125.mp4?raw=1) | 16.7 → 13.4 |
+| [0.126.0](#v126) | Recessed walls above the river | [Still](preview/mir-126.png) · [Movie](video/mir-126.mp4?raw=1) | 13.4 → 13.5 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3144,3 +3145,68 @@ In a further fresh pursuit process, the full diagnostic found one-step differenc
 On a 360 × 800, 390 × 844 and 844 × 390 simulated touchscreen, the three routes were checked for readable HUD bounds, label wrapping, 44 px controls, steering and release. Review the captured 390 px layouts for [pursuit](preview/mir-125-input-chase.png), [coast](preview/mir-125-input-coast.png) and [snow](preview/mir-125-input-rally.png). These are desktop emulations.
 
 [Reproduce the checks](../examples/make-it-real/README.md#rebuild-the-0125-evidence). An adapter test used centimetres, camera zoom and a resized buffer. Physical phone performance, heat, independent recognition scores for the three districts, an external production host and full race or collision validation in that host remain open.
+
+<a id="v126"></a>
+
+## 0.126.0 · Recessed walls above the river
+
+**[chase · 20 s comparison video](video/mir-126.mp4?raw=1)** · 0.125.0 → 0.126.0 · Still at 4.9 s.
+
+Slanted ribs cut through the upper terraces. Narrow slots and shadowed lips break up the slope without adding triangles. Follow the upper right lip at 4.9 s. At 0.4 s the change reaches farther along the snow line. Look through the opening at 6 s and compare the outline and depth views. The broad lower shelf remains visible.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.125.0 | 10.0 | 13.4 | 54 / 2085 | 2,451,329 | 197 | 73.1% |
+| 0.126.0 | 10.0 | 13.5 | 41 / 1895 | 2,451,329 | 197 | 86.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 4.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.125.0 | 1 | 10.0 | 13.4 | 34 / 2081 | 80.7% |
+| 0.125.0 | 2 | 10.0 | 16.7 | 99 / 1799 | 84.8% |
+| 0.125.0 | 3 | 10.0 | 13.4 | 54 / 2085 | 73.1% |
+| 0.126.0 | 1 | 10.0 | 13.5 | 41 / 1895 | 86.2% |
+| 0.126.0 | 2 | 10.0 | 13.5 | 38 / 1846 | 89.4% |
+| 0.126.0 | 3 | 9.9 | 13.3 | 22 / 2225 | 72.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (864 frames) · Medium 10.0 ms (775 frames) · High 16.3 ms (356 frames) · Ultra 16.7 ms (325 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 23 late intervals in 2368. Tier counts {'high': 2368}.
+
+[6 s](preview/mir-126-at-6.png) · [16.7 s](preview/mir-126-at-16.7.png) · [0.4 s](preview/mir-126-at-0.4.png) · [Clay 4.9 s on 0.125](preview/mir-126-clay-4.9-0.png) · [Clay 4.9 s on 0.126](preview/mir-126-clay-4.9-1.png) · [Outline 6 s on 0.125](preview/mir-126-outline-6-0.png) · [Outline 6 s on 0.126](preview/mir-126-outline-6-1.png) · [Depth 6 s on 0.125](preview/mir-126-depth-6-0.png) · [Depth 6 s on 0.126](preview/mir-126-depth-6-1.png)
+
+At 4.9 s, 19,928 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+
+
+The light background fraction in the upper 240 rows of the 1280 × 720 outline views measures the opening between the upper slopes. Threshold the green channel at 128. The study excludes instances, small meshes and custom shaders.
+
+| Route time | 0.125 | 0.126 |
+| --- | ---: | ---: |
+| 0.4 s | 42.42% | 41.26% |
+| 4.9 s | 38.09% | 36.70% |
+| 5.75 s | 44.34% | 43.87% |
+| 6 s | 47.08% | 46.74% |
+| 6.25 s | 47.64% | 47.25% |
+| 16.7 s | 37.68% | 37.13% |
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 16 / 2554 | high 2554 | 58,165,748 |
+| 40 | 13.4 | 36 / 2232 | high 2232 | 58,165,748 |
+| 60 | 16.7 | 110 / 1961 | high 930, medium 1031 | 58,165,748 |
+| 80 | 13.4 | 33 / 2263 | medium 169, high 2094 | 58,165,748 |
+| 100 | 13.4 | 24 / 2287 | high 2287 | 58,165,748 |
+| 120 | 13.4 | 26 / 2407 | high 2407 | 58,165,748 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `ribs` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check126 876e87405afd 0.126.0 4.9 ribs`.
+
+![Recessed walls above the river at 4.9 s, 0.125.0 left and 0.126.0 right](preview/mir-126.png)

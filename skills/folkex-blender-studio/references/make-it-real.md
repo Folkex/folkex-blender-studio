@@ -342,6 +342,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 [Host setup, layer switches, rollback and 0.125 reproduction](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0125-in-a-host) · [Three route comparisons](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0110-to-0125) · [Desktop and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0125-desktop-and-input-checks).
 
+**Recessed walls above the river.** Pass a third boolean to bedding.update after enabling the beds and joints. The optional ribs deform the existing indexed surface in valley coordinates. The demo keeps the first 48 m above the river fixed and protects the corners of potentially plantable triangles below 111 m. Preserve the original collision mesh. Toggle ribs off to recover jointed positions and colors. Check the upper opening from more than one pose. [See 0.126.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v126).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -7469,5 +7469,155 @@ export const releases=[
         "frames": 281
       }
     ]
+  },
+  {
+    "id": "126",
+    "topic": "Mountain pursuit",
+    "name": "Recessed walls above the river",
+    "demo": "chase",
+    "time": 4.9,
+    "release": "0.126.0",
+    "before": "0.125.0",
+    "after": "0.126.0",
+    "note": "Slanted ribs cut through the upper terraces. Narrow slots and shadowed lips break up the slope without adding triangles.",
+    "tip": "Follow the upper right lip at 4.9 s. At 0.4 s the change reaches farther along the snow line. Look through the opening at 6 s and compare the outline and depth views. The broad lower shelf remains visible.",
+    "base": "876e87405afd",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 54,
+        "frames": 2085
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.5,
+        "overBudget": 41,
+        "frames": 1895
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 34,
+          "frames": 2081,
+          "systemBusy": 80.7
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 99,
+          "frames": 1799,
+          "systemBusy": 84.8
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 54,
+          "frames": 2085,
+          "systemBusy": 73.1
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 41,
+          "frames": 1895,
+          "systemBusy": 86.2
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 38,
+          "frames": 1846,
+          "systemBusy": 89.4
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 22,
+          "frames": 2225,
+          "systemBusy": 72.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 197,
+        "triangles": 2451329,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 197,
+        "triangles": 2451329,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2368
+      },
+      "intervals": 2368,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 23
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 864
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 775
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.3,
+        "frames": 356
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 325
+      }
+    ]
   }
 ];

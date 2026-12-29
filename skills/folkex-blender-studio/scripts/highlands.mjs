@@ -688,10 +688,32 @@ export function splitFace(d,x,y,up){
   const cut=13*recess+rupture-11*lip+1.7;
   return [side*(r+strength*cut),y+strength*(4*lip-6*recess-.3*rupture)];
 }
+// Rake broad ribs across the horizontal bedding. Only bare vertical faces
+// can opt into relief below the treeline. Work in signed valley coordinates.
+export function wallRib(d,x,y,bare=false){
+  const side=Math.sign(x),r=Math.abs(x);
+  if(y<=(bare?48:112)||r<=60||r>=620)return [x,y];
+  const ease=t=>{const a=Math.max(0,Math.min(1,t));return a*a*(3-2*a)};
+  const upper=ease((y-112)/36);
+  const w=Math.max(upper,bare?.54*ease((y-48)/39):0)*ease((r-60)/60)*ease((620-r)/220);
+  const dip=side*(.24+.18*Math.sin(d*.008+side));
+  const u=d+dip*(y-160)+.08*r+side*39;
+  const phase=.081*u+1.3*Math.sin(.018*u)+.4*Math.sin(.047*u+side);
+  const swell=.5+.5*Math.cos(phase);
+  const slot=Math.max(0,1-3.8*swell)**2;
+  const rib=swell**1.6*(.85+.15*Math.sin(.034*r+.021*u));
+  const sill=y-179-11*Math.cos(.026*u)+.037*r;
+  const undercut=(Math.exp(-((sill/12)**2))+Math.exp(-(((sill+100)/10)**2)))*(.4+.6*rib);
+  return [side*(r+w*(25*slot-26*rib+13*undercut)),
+    y+w*(10*rib-28*slot-8*undercut+5*Math.sin(.027*u))];
+}
 export function bedding(valley,bend,split=false){
   const skins=valley.root.children.slice(0,2).map(({geometry:g})=>{
     const {position:v,normal:n}=g.attributes;
     const initial=v.array.slice(),cut=initial.slice(),jointed=split?initial.slice():null;
+    const fluted=split?initial.slice():null;
+    const color=g.attributes.color,base=split&&color?color.array.slice():null;
+    const relief=base?.slice();
     for(let i=0;i<v.count;i++){
       const d=-v.getZ(i),origin=bend(d);
       const [x,h]=bedSection(d,v.getX(i)-origin,v.getY(i),Math.abs(n.getY(i)));
@@ -701,14 +723,39 @@ export function bedding(valley,bend,split=false){
         jointed[3*i]=origin+a;jointed[3*i+1]=b;
       }
     }
+    if(split){
+      // Reserve all three corners of every plantable triangle. A point
+      // scattered by barycentric weights stays on its original face.
+      const guard=new Uint8Array(v.count),ids=g.index.array;
+      for(let j=0;j<ids.length;j+=3){
+        const a=3*ids[j],b=3*ids[j+1],c=3*ids[j+2];
+        if(Math.min(jointed[a+1],jointed[b+1],jointed[c+1])>111)continue;
+        const u=jointed[b]-jointed[a],h=jointed[b+1]-jointed[a+1],z=jointed[b+2]-jointed[a+2];
+        const l=jointed[c]-jointed[a],m=jointed[c+1]-jointed[a+1],r=jointed[c+2]-jointed[a+2];
+        const up=z*l-u*r;
+        if(Math.abs(up)>=.56*Math.hypot(h*r-z*m,up,u*m-h*l))
+          guard[ids[j]]=guard[ids[j+1]]=guard[ids[j+2]]=1;
+      }
+      for(let i=0;i<v.count;i++){
+        const d=-v.getZ(i),origin=bend(d),x=jointed[3*i]-origin,y=jointed[3*i+1];
+        const bare=!guard[i]&&Math.abs(n.getY(i))<.54;
+        const [rx,ry]=guard[i]?[x,y]:wallRib(d,x,y,bare);
+        fluted[3*i]=origin+rx;fluted[3*i+1]=ry;
+        if(relief){
+          const tint=Math.max(.48,Math.min(1.23,1+(Math.abs(x)-Math.abs(rx))*.019));
+          for(let k=0;k<3;k++)relief[i*3+k]*=tint;
+        }
+      }
+    }
     // Flat shading derives its normals from the final triangle. Keep planting normals untouched.
     return active=>{
-      v.array.set(active===2?jointed:active?cut:initial);v.needsUpdate=true;g.computeBoundingSphere();
+      if(base){color.array.set(active===3?relief:base);color.needsUpdate=true}
+      v.array.set(active===3?fluted:active===2?jointed:active?cut:initial);v.needsUpdate=true;g.computeBoundingSphere();
     };
   });
   let last=false;
-  function update(active,faults=false){
-    const state=active?(split&&faults?2:1):0;
+  function update(active,faults=false,ribs=false){
+    const state=active?(split&&faults?(ribs?3:2):1):0;
     if(last===state)return;
     last=state;skins.forEach(change=>change(last));
   }

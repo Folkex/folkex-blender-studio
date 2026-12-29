@@ -190,3 +190,47 @@ test("fault blocks preserve the toe, lateral margin and planted slopes",()=>{
   assert.ok(cuts>20&&lips>20);
   assert.ok(remoteStand(-175,174)&&!remoteStand(174,174)&&!remoteStand(400,Infinity));
 });
+
+import {wallRib} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("cliff ribs alternate with slots above the planted toe and inside the distant rim",()=>{
+  for(const side of [-1,1]){
+    let front=0,back=0;
+    for(let d=0;d<2400;d+=4){
+      for(const [x,y] of [[200,112],[620,221],[60,152]])assert.deepEqual(wallRib(d,x*side,y),[x*side,y]);
+      const [x,y]=wallRib(d,240*side,205);
+      assert.ok(x*side>60&&y>112);
+      if(x*side<225)front++;
+      if(x*side>255)back++;
+    }
+    assert.ok(front>40&&back>20);
+  }
+});
+
+test("bare lower walls can break the shelf while the planted and river vertices stay fixed",()=>{
+  assert.deepEqual(wallRib(560,-177,91),[-177,91]);
+  assert.notDeepEqual(wallRib(560,-177,91,true),[-177,91]);
+  assert.deepEqual(wallRib(560,177,48,true),[177,48]);
+});
+
+import {bedding} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("the rib switch restores jointed colours and positions and keeps planted faces flat",()=>{
+  const attr=a=>({array:new Float32Array(a),count:a.length/3,
+    getX(i){return this.array[3*i]},getY(i){return this.array[3*i+1]},getZ(i){return this.array[3*i+2]}});
+  const position=attr([200,70,-10,201,70,-10,200,70,-11,200,240,-10,201,265,-10,200,240,-11]);
+  const normal=attr([0,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,0]);
+  const color=attr(Array(18).fill(.62));
+  const geometry={index:{array:[0,1,2,3,4,5]},attributes:{position,normal,color},computeBoundingSphere(){}};
+  const layers=bedding({root:{children:[{geometry}]}},()=>0,true);
+  const original=position.array.slice();
+  layers.update(true,true);
+  const saved=position.array.slice(),shade=color.array.slice();
+  layers.update(true,true,true);
+  assert.deepEqual(saved.slice(0,9),position.array.slice(0,9));
+  assert.notDeepEqual(saved,position.array);
+  assert.notDeepEqual(shade,color.array);
+  layers.update(true,true);
+  assert.deepEqual(saved,position.array);
+  assert.deepEqual(shade,color.array);
+  layers.dispose();
+  assert.deepEqual(original,position.array);
+});

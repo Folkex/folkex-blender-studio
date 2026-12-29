@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.126.0 · Recessed walls above the river · 29 December 2026
+
+- Slanted ribs cut through the upper terraces. Narrow slots and shadowed lips break up the slope without adding triangles.
+- [Matched image, film and timings](docs/interactive.md#v126).
+
 ## 0.125.0 · Projected detail and the 94-pair gallery · 29 December 2026
 
 - Screen-space limits adjust distant boughs and window hardware. The offline gallery adds fifteen matched comparisons and updated playable examples.

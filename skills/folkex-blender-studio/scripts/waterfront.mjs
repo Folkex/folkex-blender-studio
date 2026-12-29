@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {branchMesh} from "./woodland.mjs";
 // Deterministic traffic lanes and small passenger launches along a negative-Z quay.
 export function lane(t,index,water=false){
   const side=index%2?1:-1;
@@ -22,6 +23,18 @@ export function streetPlan(side){
     rails.push([side*54.53,-d]);
   }
   return {trees,stops,lights,rails};
+}
+// Repeated across the three 108 m spans. The top stays below the flight path.
+export function bridgeDeck(z){
+  const joints=[],rails=[],surface=[[0,7.015,z,108,.022,9.45]];
+  for(const s of [-1,1]){
+    const edge=z+s*4.49;
+    rails.push([0,7.19,edge,108,.29,.41],[0,8.17,edge,108,.104,.147]);
+    for(let j=-53;j<=53;j+=2)rails.push([j,7.7,edge,.11,1.08,.16]);
+    joints.push([0,7.065,z+s*3.87,108,.05,.15]);
+    for(let j=-48;j<=48;j+=12)surface.push([j,6.74,z+s*5.57,.68,.77,1.16]);
+  }
+  return {joints,rails,surface};
 }
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
@@ -68,7 +81,10 @@ export function waterfront(T,lots){
   batch(oldTrim,awnings,0xfda74e,true);batch(basic,poles,0x3e4049);batch(basic,lamps,0xffd27d,true);
   batch(basic,trees,0xffffff,false,new T.IcosahedronGeometry(1,1));
   batch(basic,stems,0x916548);batch(shore,berths,0xc0986a);
+  const garden=new T.Group(),oldCanopy=new T.Group(),decking=new T.Group();
+  walk.add(garden,oldCanopy);span.add(decking);
   if(lots[0]?.zone){
+    const alders=[],grates=[],crossings=[];
     const trunks=[],crowns=[],curbs=[],dark=[],lit=[],awnings=[],shops=[],plinth=[],bollards=[],beams=[],lanes=[];
     for(const s of [-1,1]){
       const plan=streetPlan(s);
@@ -78,6 +94,9 @@ export function waterfront(T,lots){
         for(let k=0;k<4;k++)bollards.push([x,3.41,z-4.7+k*2.52,.14,1.35,.14]);
       }
       for(const [x,z,h] of plan.trees){
+        const tall=1.12*h+1.23;
+        alders.push([x,2.69,z,tall*1.3,tall,tall*1.22,z*.729]);
+        grates.push([x,3.04,z,1.86,.056,2.19]);
         trunks.push([x,2.65+h*.36,z,.28,h*.72,.28]);
         plinth.push([x,2.84,z,2.7,.36,3.1]);
         for(let k=0;k<6;k++){
@@ -95,6 +114,11 @@ export function waterfront(T,lots){
         plinth.push([bx,3.02,z,2.81,.69,9]);
         dark.push([bx,4.4,z-4,.23,3.56,.23],[bx,4.4,z+4,.23,3.56,.23]);
         awnings.push([bx,6.29,z,3.6,.27,10.17,0,0x5f8579]);
+      }
+      for(let b=1;b<18;b++){
+        const cross=-292-b*56;
+        if(b%6===2)continue;
+        for(let j=0;j<7;j++)crossings.push([s*(60.8+j*1.04),2.768,cross+6.34,.48,.032,2.91]);
       }
       for(const z of [-404,-740,-1076]){
         for(const a of [-1,1]){
@@ -123,8 +147,16 @@ export function waterfront(T,lots){
     }
     batch(walk,curbs,0xb4af9d);batch(walk,dark,0x263641);batch(walk,bollards,0x60717c);
     batch(walk,plinth,0x8f7e69);batch(walk,lit,0xffce88,true);batch(walk,awnings,0xffffff);
-    batch(walk,shops,0x254151);batch(walk,trunks,0x544133);
-    batch(walk,crowns,0xffffff,false,new T.IcosahedronGeometry(1,0));
+    batch(walk,shops,0x254151);batch(oldCanopy,trunks,0x544133);
+    batch(oldCanopy,crowns,0xffffff,false,new T.IcosahedronGeometry(1,0));
+    const tree=batch(garden,alders,0xffffff,false,branchMesh(T,3));
+    tree.material.vertexColors=true;tree.material.side=T.DoubleSide;
+    tree.material.roughness=.9;tree.material.metalness=0;
+    batch(garden,grates,0x465351);batch(garden,crossings,0xe2ded2);
+    const spans=[-404,-740,-1076].map(bridgeDeck);
+    batch(decking,spans.flatMap(d=>d.rails),0xabbac3);
+    batch(decking,spans.flatMap(d=>d.surface),0x353f43);
+    batch(decking,spans.flatMap(d=>d.joints),0xf6bf5b);
     batch(span,beams,0x963a27);batch(span,lanes,0xe9d4af);
   }
   function mobile(water,w,h,l,dy,dz,color,lit=false){
@@ -141,6 +173,7 @@ export function waterfront(T,lots){
   mobile(false,1.64,.19,.13,.05,-2.14,0xffdfa7,true);
   mobile(false,1.7,.18,.15,.05,2.14,0xc22a15,true);
   return {root,update(t,e){
+    garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;
     walk.visible=!!(e.streets&&lots[0]?.zone);basic.visible=!walk.visible;
     span.visible=walk.visible&&!!e.bridges;
     oldTrim.visible=!(e.shapes&&lots[0]?.zone);

@@ -22,3 +22,15 @@ test("promenade planting and lamps leave bridge crossings clear",()=>{
     }
   }
 });
+
+import {bridgeDeck} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+test("Bridge rails and kerbs stay inside the span, clear of the aircraft",()=>{
+  for(const z of [-404,-740,-1076]){
+    const items=Object.values(bridgeDeck(z)).flat();
+    assert.ok(items.length>100);
+    for(const [x,y,d,w,h,l] of items){
+      assert.ok(Math.abs(x)+w*.5<=54&&Math.abs(d-z)+l*.5<6.3);
+      assert.ok(y+.5*h<8.3);
+    }
+  }
+});

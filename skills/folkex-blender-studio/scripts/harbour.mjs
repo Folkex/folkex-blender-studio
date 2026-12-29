@@ -376,7 +376,22 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     batch(forms,rims,0xe0d6c4,.2,new T.CylinderGeometry(.5,.5,1,20));
     batch(forms,masts,0xb7cdd3,.61);
   }
-  batch(roads,streets,0x26394c);batch(roads,marks,0xffdd82);
+  const asphalt=batch(roads,streets,0x26394c),grain={value:false};
+  batch(roads,marks,0xffdd82);
+  asphalt.material.onBeforeCompile=shader=>{
+    shader.uniforms.streetStone=grain;
+    shader.vertexShader="varying vec2 streetPoint;\n"+shader.vertexShader.replace(
+      "#include <begin_vertex>","#include <begin_vertex>\nstreetPoint=(instanceMatrix*vec4(position,1.)).xz;");
+    shader.fragmentShader="varying vec2 streetPoint;uniform bool streetStone;\n"+shader.fragmentShader.replace(
+      "#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
+      if(streetStone){
+        float chip=fract(sin(dot(floor(streetPoint*3.),vec2(4.17,9.17)))*1294.);
+        float laneWear=1.-smoothstep(.13,.54,abs(abs(mod(abs(streetPoint.x)-62.,4.)-2.)-.89));
+        float aggregate=(chip-.5)*(1.-smoothstep(.21,.62,length(fwidth(streetPoint))));
+        diffuseColor.rgb=vec3(.084,.081,.078)*(.86-.3*laneWear+.51*aggregate);
+        roughnessFactor=.89-.29*laneWear+.14*aggregate;
+      }`);
+  };
   for(let i=2;i<=blocks;i+=6){
     const z=-292-56*i;
     deck.push([0,6,z,2*half+22,2,11]);
@@ -391,6 +406,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   }
   batch(bridges,deck,0xdc6942);batch(bridges,cable,0xfff1db);
   return {root,lots,squares,update(e){
+    grain.value=!!e.quays;
     relief.visible=!!e.reveals;
     if(oldBands)oldBands.visible=!relief.visible;
     clad.value=!!e.cladding&&districts;

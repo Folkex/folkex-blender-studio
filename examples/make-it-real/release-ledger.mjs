@@ -1148,5 +1148,33 @@ export const releases=[
         "frames": 2110
       }
     ]
+  },
+  {
+    "id": "78",
+    "topic": "Port flight",
+    "name": "Quay trees and bridge decks",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.78.0",
+    "before": "0.77.0",
+    "after": "0.78.0",
+    "note": "Integrate alder meshes, tree grates, zebra crossings, asphalt wear, deck beams and safety rails with the existing street and bridge plan.",
+    "tip": "Compare the deck surface, span edges and trees along the walk. The fine street details are easier to see during the approach. The crossings and wear are visual only.",
+    "base": "5c65d41fcbfd",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.8,
+        "p95Ms": 10.2,
+        "overBudget": 19,
+        "frames": 2334
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.3,
+        "overBudget": 30,
+        "frames": 2238
+      }
+    ]
   }
 ];

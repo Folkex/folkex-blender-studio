@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.78.0 · Quay trees and bridge decks · 29 December 2026
+
+- Integrate alder meshes, tree grates, zebra crossings, asphalt wear, deck beams and safety rails with the existing street and bridge plan.
+- [Matched image, film and timings](docs/interactive.md#v78).
+
 ## 0.77.0 · Reflected banks and room blinds · 29 December 2026
 
 - Trace the first two opposite rows in a compact height atlas, fade back to the sky above the skyline and vary the slatted blinds by room.

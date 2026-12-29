@@ -204,6 +204,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Reflected banks and room blinds.** Enable `glints` with `rooms` in [harbour.mjs](../scripts/harbour.mjs). Rebuild `bankProfile` only when the parcels change. Use linear data and the same negative-Z coordinate system for the atlas and reflected ray. Dispose of the texture with the harbour. [See 0.77.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v77).
 
+**Quay trees and bridge decks.** Use `quays` with `streets`, `life`, `districts`, `roads` and `bridges`. Reuse the fourth crown from [woodland.mjs](../scripts/woodland.mjs) and `bridgeDeck` from [waterfront.mjs](../scripts/waterfront.mjs). Check bridge clearance before publishing a new flight path. [See 0.78.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v78).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -896,5 +896,33 @@ export const releases=[
         "frames": 2339
       }
     ]
+  },
+  {
+    "id": "69",
+    "topic": "Mountain pursuit",
+    "name": "Broken stone and snow caps",
+    "demo": "chase",
+    "time": 5.15,
+    "release": "0.69.0",
+    "before": "0.68.0",
+    "after": "0.69.0",
+    "note": "Replace the closest rounded debris with layered, angular boulders and carry the same rock shaping to the snow course.",
+    "tip": "Inspect the angular blocks at the water on the right. The winter variant uses raised faces in the stone coordinates. Distant pursuit batches retain their light meshes.",
+    "base": "2162ce4ad56f",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.5,
+        "p95Ms": 10.1,
+        "overBudget": 3,
+        "frames": 2397
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.3,
+        "overBudget": 21,
+        "frames": 2222
+      }
+    ]
   }
 ];

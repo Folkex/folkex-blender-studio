@@ -215,6 +215,7 @@ export function create(T,renderer){
     else forest(p.d,tier,planted);
     firs.update(p.d,tier,diverse,planted,p.t,e.boughs&&!before,e.fade&&!before);
     const v=before?{}:e;
+    ridges.update(v.talus);
     ridges.root.visible=!!(v.alpine&&v.drifts);hills.visible=!ridges.root.visible;
     cuts.update(p,v.ruts);weather.update(v.wear,.85);kit.root.visible=!!v.trim;
     const {x,d,t}=p;
@@ -248,7 +249,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",owned:[ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",owned:[ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

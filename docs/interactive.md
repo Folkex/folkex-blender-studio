@@ -44,6 +44,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.66.0](#v66) | Scanned stone at metre scale | [Still](preview/mir-66.png) · [Movie](video/mir-66.mp4?raw=1) | 10.0 → 10.1 |
 | [0.67.0](#v67) | Fractured valley ridges | [Still](preview/mir-67.png) · [Movie](video/mir-67.mp4?raw=1) | 10.1 → 10.1 |
 | [0.68.0](#v68) | Cross-grain mineral layers | [Still](preview/mir-68.png) · [Movie](video/mir-68.mp4?raw=1) | 10.1 → 10.1 |
+| [0.69.0](#v69) | Broken stone and snow caps | [Still](preview/mir-69.png) · [Movie](video/mir-69.mp4?raw=1) | 10.1 → 13.3 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -838,3 +839,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `stratum` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check68 5b7ee30135c5 0.68.0 0.4 stratum`.
 
 ![Cross-grain mineral layers at 0.4 s, 0.67.0 left and 0.68.0 right](preview/mir-68.png)
+
+<a id="v69"></a>
+
+## 0.69.0 · Broken stone and snow caps
+
+**[chase · 20 s comparison video](video/mir-69.mp4?raw=1)** · 0.68.0 → 0.69.0 · Still at 5.15 s.
+
+Replace the closest rounded debris with layered, angular boulders and carry the same rock shaping to the snow course. Inspect the angular blocks at the water on the right. The winter variant uses raised faces in the stone coordinates. Distant pursuit batches retain their light meshes.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.68.0 | 9.5 | 10.1 | 3 / 2397 | 1,431,382 | 190 | 86.4% |
+| 0.69.0 | 9.9 | 13.3 | 21 / 2222 | 1,593,382 | 190 | 91.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.15 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 7.0 ms (782 frames) · Medium 10.3 ms (535 frames) · Ultra 20.0 ms (372 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `talus` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check69 2162ce4ad56f 0.69.0 5.15 talus`.
+
+![Broken stone and snow caps at 5.15 s, 0.68.0 left and 0.69.0 right](preview/mir-69.png)

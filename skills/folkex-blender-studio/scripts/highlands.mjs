@@ -208,6 +208,31 @@ export function scatterSite(a,b,c,u,v){
   const x=Math.sqrt(Math.max(0,Math.min(1,u))),w=Math.max(0,Math.min(1,v));
   return a.map((q,i)=>(1-x)*q+x*((1-w)*b[i]+w*c[i]));
 }
+// Flat exfoliation, jointed granite and broken crystalline boulders.
+export function rockPoint(x,y,z,kind){
+  if(![0,1,2,3].includes(kind))throw RangeError("Rock family");
+  const p=x*3.6+z*1.38+kind*8,layer=y+.14*x-.17*z;
+  const split=Math.exp(-14*Math.abs(Math.sin(layer*5.3+.28*Math.sin(p))));
+  const seam=Math.abs(Math.sin(p+.36*Math.cos(z*5)+y*.65));
+  const vein=.5+.5*Math.sin(14*layer+Math.sin(p*.64));
+  const edge=1-.17*split-.115*seam+.12*Math.sin(z*6.7+x*3.4+kind);
+  const power=[.79,.63,.49,.66][kind],cut=q=>Math.sign(q)*Math.pow(Math.abs(q),power);
+  const shape=[cut(x)*edge+.15*y,cut(y)*edge*(kind===1?.75:1)+.17*z,cut(z)*edge];
+  const shade=(.55+.27*vein+.22*seam)*(1-.63*split)*(.52+.45*(y+1));
+  return {shape,shade};
+}
+export function talusMesh(T,kind){
+  const g=new T.IcosahedronGeometry(1,kind===0?0:kind===3?3:2),v=g.attributes.position,colors=[];
+  for(let i=0;i<v.count;i++){
+    const {shape,shade}=rockPoint(v.getX(i),v.getY(i),v.getZ(i),kind);
+    v.setXYZ(i,...shape);
+    const snow=kind===3?Math.max(0,Math.min(1,4*(shape[1]+.13*shape[0]-.22))):0;
+    const k=shade*(kind===3?.134:1);
+    colors.push(k+.71*snow,k*.92+.77*snow,k*.86+.87*snow);
+  }
+  g.setAttribute("color",new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+  g.computeBoundingSphere();return g;
+}
 export function scree(T,valley,seed=519){
   const noise=field(seed),shards=new T.Group(),groups=new Map();
   const banks=valley.root.children.slice(0,2),old=valley.root.children[2];
@@ -238,6 +263,7 @@ export function scree(T,valley,seed=519){
     }
     g.setAttribute("color",new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g;
   });
+  const chipped=[0,1,2].map(i=>talusMesh(T,i));
   banks.forEach(({geometry:g},side)=>{
     const pos=g.attributes.position,ix=g.index.array;
     const at=i=>[pos.getX(i),pos.getY(i),pos.getZ(i)];
@@ -268,11 +294,15 @@ export function scree(T,valley,seed=519){
     });
     shards.add(mesh);
   }
-  return {root:shards,update(d,on,cover){
+  return {root:shards,update(d,on,cover,detail=false){
     damp.value=!!cover;shards.visible=!!on;old.visible=!on;
-    for(const {mesh,station,shape} of groups.values())mesh.visible=station>d-220&&station<d+(shape?810:415);
+    for(const {mesh,station,shape} of groups.values()){
+      mesh.visible=station>d-220&&station<d+(shape?810:415);
+      const g=(detail&&station<d+385?chipped:variants)[shape];
+      if(mesh.geometry!==g){mesh.geometry=g;mesh.boundingSphere=null}
+    }
   },dispose(){old.visible=true;shards.removeFromParent();for(const b of groups.values())b.mesh.dispose();
-    variants.forEach(g=>g.dispose());material.dispose()}};
+    [...variants,...chipped].forEach(g=>g.dispose());material.dispose()}};
 }
 
 // Cross-valley silhouettes for an approach along -Z. The innermost foot stays
@@ -338,7 +368,14 @@ export function winterRange(T,center,heightAt,seed=342){
     pose.rotation.set(.14*q,f(k,6)*6.28,.23*q);pose.updateMatrix();banks.setMatrixAt(i,pose.matrix);
   }
   banks.castShadow=banks.receiveShadow=true;root.add(banks);
-  return {root,dispose(){root.removeFromParent();root.children.forEach(o=>o.geometry.dispose());banks.dispose();stone.dispose();cliff.dispose()}};
+  const cap=talusMesh(T,3);
+  return {root,update(active){
+    const choice=active?cap:g;
+    if(choice!==banks.geometry){banks.geometry=choice;banks.boundingSphere=null}
+  },dispose(){
+    root.removeFromParent();for(const o of root.children)if(o!==banks)o.geometry.dispose();
+    g.dispose();cap.dispose();banks.dispose();stone.dispose();cliff.dispose();
+  }};
 }
 
 // Fractured rock fins rooted in sampled, steep faces. All coordinates are in terrain space.

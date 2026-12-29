@@ -86,3 +86,15 @@ test("Layered fins never enter the flight corridor",()=>{
   }
   assert.throws(()=>buttress(0,10,0,0,1,bend));
 });
+
+import {rockPoint} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("Coherent fracture surfaces, buried roots and exposed snow caps",()=>{
+  const crest=new Set();
+  for(let i=0;i<=3;i++){
+    const foot=rockPoint(0,-1,0,i),top=rockPoint(0,1,0,i);
+    assert.ok(foot.shape[1]<-.5&&top.shape[1]>.4);
+    assert.ok(top.shade>0);crest.add(top.shape.join(","));
+    assert.deepEqual(top,rockPoint(0,1,0,i));
+  }
+  assert.equal(crest.size,4);
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.69.0 · Broken stone and snow caps · 29 December 2026
+
+- Replace the closest rounded debris with layered, angular boulders and carry the same rock shaping to the snow course.
+- [Matched image, film and timings](docs/interactive.md#v69).
+
 ## 0.68.0 · Cross-grain mineral layers · 29 December 2026
 
 - Break up repeating rock with continuous deformation and two broader cross-grain deposits. Carry relief and roughness through the same blend.

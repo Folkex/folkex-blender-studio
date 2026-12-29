@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.33.0 · Mountain pursuit · 29 December 2026
+
+- Add seeded GPU exhaust and reconstruct motion from depth and camera velocity. Compare both aircraft on a replayable river course.
+- See the [matched comparison and validation](docs/interactive.md#v33).
+
 ## 0.32.0 · Coastal city · 29 December 2026
 
 - Generate a waterfront city with roads and cable bridges. Trace reflections against the current view and fade to sky at its edges.

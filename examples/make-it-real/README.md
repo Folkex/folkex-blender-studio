@@ -860,3 +860,7 @@ Open the generated index. Select Drive and use arrows or the on-screen keys to s
 ### Sundown · Port flight
 
 Build with `node examples/make-it-real/play.cjs coast build/port` and check with `node examples/make-it-real/verify-web.cjs build/port --measure`. Use Fly to bank and change speed. Compare the channel at 6 s, the last bridge at 10 s and the open sea at 17 s. Windows require tower blocks. The deck and foundations use a straight local channel. [Results](../../docs/interactive.md#v32).
+
+### Kestrel · Mountain pursuit
+
+Run `node examples/make-it-real/play.cjs chase build/chase` followed by `node examples/make-it-real/verify-web.cjs build/chase --measure`. Inspect the right bank at 6 s and the near wing at 10 s. Check the sky, rock, forest, river, GPU exhaust and depth reprojection separately. [Results](../../docs/interactive.md#v33).

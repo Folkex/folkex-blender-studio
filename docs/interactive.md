@@ -45,3 +45,15 @@ At 6 s, bare quays become a waterfront with lit towers, streets, bridges and ref
 On Windows with headless Chrome 159 and an RTX 2080 Super at 1280 × 720, the two 20-second passes followed separate two-second warm-ups. Median / p95 intervals changed from 3.3 / 3.5 ms to 3.4 / 6.8 ms. The enhanced pass exceeded 16.67 ms on 1 of 4172 intervals.
 
 ![The same flight changes from bare quays to a lit city with bridges and water reflections](preview/mir-harbour.png)
+
+<a id="v33"></a>
+
+## 0.33.0 · Mountain pursuit
+
+At the same six-second turn, the flat river gains reflections, banks show rock and trees, and exhaust particles stream behind the twin engines. All six switches made a visible change and returned the exact pixels, with both planes, camera and HUD unchanged. Steering and a 390 px viewport passed in the offline browser.
+
+The GPU updates 1,800 points from fixed seeds, speed and time. A 1/35 s shutter uses the earlier route position at the current speed and lateral offset. Nine taps include the centre. The first 34 metres stay sharp, including nearby scenery. Blur describes camera motion through the landscape. It omits the lead plane’s independent velocity and lateral steering speed. Unit tests cover pauses, jumps, stationary camera, cuts and render target recovery.
+
+On Windows with headless Chrome 159 and an RTX 2080 Super at 1280 × 720, the two 20-second passes followed separate two-second warm-ups. Median / p95 intervals changed from 3.4 / 6.8 ms to 6.7 / 10.0 ms. The enhanced pass exceeded 16.67 ms on 14 of 3028 intervals.
+
+![The same mountain turn with GPU exhaust, textured rock and velocity blur](preview/mir-pursuit.png)

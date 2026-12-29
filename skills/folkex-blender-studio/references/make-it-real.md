@@ -140,6 +140,12 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Mountain pursuit
+
+Attach wake(THREE, {count,seed,spacing}) from [speed.mjs](../scripts/speed.mjs) to an exhaust frame pointing down local +Z. Set points.position at the nozzles, spacing to half their separation in metres and call update(seconds,metresPerSecond). Each particle follows an analytical path in the vertex shader. There is no simulation history or CPU particle upload per frame. Use another approach for a lingering world-space wake.
+
+Create velocityPass(THREE,width,height,{protectedMetres,maxPixels}) at the output resolution. Call draw(renderer,scene,camera,earlierCamera) with a standard perspective depth buffer. Supply a second camera at the start of the exposure, or null on cuts. Each pixel reprojects through the inverse current and earlier view-projection matrices. Reject distant depth samples across silhouettes. Set the protected distance beyond the player and composite the HUD last. Rebuild on resize and dispose both helpers. Independently moving bodies need object motion vectors for accurate blur. See [Kestrel](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/chase.mjs).
+
 ### Coastal city
 
 Use [harbour.mjs](../scripts/harbour.mjs) for a new straight channel in metres. Call harbour(THREE, {seed,half,blocks}), add its root once and update the city, roads, bridges and windows flags without moving the banks. Keep flight above the deck and pylons. Author a new placement transform for curved shores. Check street crossings at a grazing angle.

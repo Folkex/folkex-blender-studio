@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For motion through a rigid landscape, use [speed.mjs](scripts/speed.mjs) and the [mountain pursuit](references/make-it-real.md#mountain-pursuit) procedure. Keep instruments outside the effect.
+
 For an urban shoreline, use [harbour.mjs](scripts/harbour.mjs) with the [coastal city](references/make-it-real.md#coastal-city) instructions. Check building clearance and reflection loss during a bank.
 
 For winter driving use [winter.mjs](scripts/winter.mjs) and the [snow rally](references/make-it-real.md#snow-rally). Check snow at rest, tire contact, bank edges and ice glare at speed.

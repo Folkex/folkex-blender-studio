@@ -2,7 +2,7 @@
 
 [Gallery](../README.md) · [Download the skill ZIP](../downloads/folkex-blender-studio.zip?raw=1) · [Inspect the instructions](../skills/folkex-blender-studio/SKILL.md) · [Data handling](../PRIVACY.md)
 
-Choose one installation method per host. The [Agent Skills format](https://agentskills.io/specification) keeps one instruction file, 19 reference guides, forty-seven Python files, 12 JavaScript modules, four CUDA source files, Codex interface metadata, the license map and two license texts together. Use the 87-file archive containing one folder named `folkex-blender-studio`. The [directory review package](review.md) and the repository ZIP have different layouts.
+Choose one installation method per host. The [Agent Skills format](https://agentskills.io/specification) keeps one instruction file, 19 reference guides, forty-seven Python files, 13 JavaScript modules, four CUDA source files, Codex interface metadata, the license map and two license texts together. Use the 88-file archive containing one folder named `folkex-blender-studio`. The [directory review package](review.md) and the repository ZIP have different layouts.
 
 For automatic depth extraction, volumetric fog, light shafts, defocus, camera tracking and shot finishing, also complete the [local video depth setup](../skills/folkex-blender-studio/references/make-it-real.md#local-video-depth-setup). Both desktop hosts can share one installation. The archives contain the connector. Install the optional model and its runtime separately.
 

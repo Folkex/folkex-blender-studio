@@ -52,3 +52,12 @@ test("Quay doors meet thresholds, bridge bases reach water and piles miss launch
   assert.equal(kit.footings.length,12);
   assert.equal(kit.stone.filter(v=>v[4]===3.1).length,336);
 });
+
+import {quayFeet} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+test("Shore contact geometry leaves the navigation lane open",()=>{
+  const kit=quayFeet([{x:85,z:-500,w:22,row:0,l:24,zone:"business"}]);
+  assert.equal(kit.ties.length,40);
+  for(const batch of Object.values(kit))for(const [x,y,z,w,h,l] of batch){
+    assert.ok(Math.abs(x)-w/2>40&&Number.isFinite(y+z)&&w>0&&h>0&&l>0);
+  }
+});

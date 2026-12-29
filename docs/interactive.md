@@ -83,6 +83,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.105.0](#v105) | Three distinct waterfront profiles | [Still](preview/mir-105.png) · [Movie](video/mir-105.mp4?raw=1) | 10.1 → 10.0 |
 | [0.106.0](#v106) | Deep window returns and service floors | [Still](preview/mir-106.png) · [Movie](video/mir-106.mp4?raw=1) | 10.0 → 10.1 |
 | [0.107.0](#v107) | Rooms by floor and moving reflections | [Still](preview/mir-107.png) · [Movie](video/mir-107.mp4?raw=1) | 10.0 → 9.9 |
+| [0.108.0](#v108) | Street contact and launch wakes | [Still](preview/mir-108.png) · [Movie](video/mir-108.mp4?raw=1) | 6.9 → 10.0 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -2234,3 +2235,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `closeGlass` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check107 1b1260108c92 0.107.0 6.5 closeGlass`.
 
 ![Rooms by floor and moving reflections at 6.5 s, 0.106.0 left and 0.107.0 right](preview/mir-107.png)
+
+<a id="v108"></a>
+
+## 0.108.0 · Street contact and launch wakes
+
+**[coast · 20 s comparison video](video/mir-108.mp4?raw=1)** · 0.107.0 → 0.108.0 · Still at 6.5 s.
+
+Wheels, contact patches, entrance mats, planting grates and mooring fittings ground the promenade. Launch wakes disperse reflected light near the quay. Follow the wake behind the launch and the shadow under the crossing. Wakes are analytic surface normals and foam. Vehicle contact uses dark support patches. At 6.5 s the first test missed exact image recovery after water reflections and glazing toggles. That run recorded no difference magnitude. Both switches passed on a fresh run. The initial and repeated comparison PNGs matched byte for byte. A separate check at the same time matched all 42 frames, including ten cycles of contact, water reflections and close glass. Checks remain exact.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.107.0 | 3.4 | 6.9 | 4 / 3949 | 917,526 | 222 | 63.9% |
+| 0.108.0 | 6.6 | 10.0 | 11 / 3301 | 974,886 | 237 | 71.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 17.6 → 18.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.107.0 | 1 | 3.4 | 6.7 | 0 / 4882 | 50.0% |
+| 0.107.0 | 2 | 6.6 | 6.9 | 6 / 3716 | 75.6% |
+| 0.107.0 | 3 | 3.4 | 6.9 | 4 / 3949 | 63.9% |
+| 0.108.0 | 1 | 3.4 | 6.8 | 0 / 4165 | 61.2% |
+| 0.108.0 | 2 | 6.6 | 10.0 | 11 / 3301 | 71.0% |
+| 0.108.0 | 3 | 6.6 | 10.0 | 7 / 3654 | 62.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1133 frames) · Medium 6.7 ms (864 frames) · High 10.0 ms (628 frames) · Ultra 10.0 ms (675 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 7 late intervals in 3663. Tier counts {'high': 3663}. · [Launch wake at 7.7 s](preview/mir-108-wake.png)
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `contact,reflections,closeGlass` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check108 68e6a4f2d7a9 0.108.0 6.5 contact,reflections,closeGlass`.
+
+![Street contact and launch wakes at 6.5 s, 0.107.0 left and 0.108.0 right](preview/mir-108.png)

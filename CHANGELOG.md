@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.108.0 · Street contact and launch wakes · 29 December 2026
+
+- Wheels, contact patches, entrance mats, planting grates and mooring fittings ground the promenade. Launch wakes disperse reflected light near the quay.
+- [Matched image, film and timings](docs/interactive.md#v108).
+
 ## 0.107.0 · Rooms by floor and moving reflections · 29 December 2026
 
 - Nearby glazing follows the traffic lanes and shades under projecting edges. Blinds and lamps form groups of three bays per floor.

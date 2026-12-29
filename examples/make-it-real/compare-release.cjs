@@ -178,13 +178,32 @@ async function run(){
       const d=demos[1],c=views[1],state=JSON.stringify(d.state());
       const controls=[...c.ownerDocument.querySelectorAll("#layers input")];
       const frame=c.toDataURL(),diff=views[0].toDataURL()!==frame;
-      const tests=[];
+      const tests=[],gl=c.getContext("webgl2");
+      function pixels(){
+        const data=new Uint8Array(c.width*c.height*4);
+        gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,data);
+        return data;
+      }
+      const reference=pixels();
       for(const name of effect.split(",")){
         const cb=controls.find(el=>el.name===name);
         if(!cb)throw Error("Missing control "+name);
         cb.click();const changed=c.toDataURL()!==frame;
         if(JSON.stringify(d.state())!==state)throw Error("Control drift");
-        cb.click();tests.push([name,changed,c.toDataURL()===frame]);
+        cb.click();const exact=c.toDataURL()===frame;
+        if(!exact){
+          const result=pixels(),detail={name,count:0,peak:0};
+          for(let j=0;j<result.length;j++){
+            const gap=Math.abs(result[j]-reference[j]);
+            if(!gap)continue;
+            detail.count++;
+            if(gap>detail.peak){
+              detail.peak=gap;detail.x=(j>>2)%c.width;detail.y=c.height-1-Math.floor((j>>2)/c.width);
+            }
+          }
+          console.error("Pixel return mismatch "+JSON.stringify(detail));
+        }
+        tests.push([name,changed,exact]);
       }
       d.seek(true,time);const baseline=c.toDataURL();
       d.seek(false,time);d.seek(true,time);

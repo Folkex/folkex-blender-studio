@@ -80,6 +80,27 @@ export function quayKit(lots){
   }
   return {stone,doors,metal,lamps,steps,timber,footings};
 }
+// Local dark contact patches sit just above the matching support levels.
+export function quayFeet(lots){
+  const rims=[],beds=[],ties=[];
+  for(const [x,y,z,w,h,l] of quayKit(lots).steps){
+    if(Math.abs(y-2.71)>.001)continue;
+    beds.push([x,2.624,z,w+.31,.039,l+.39]);
+    rims.push([x+Math.sign(x)*.64,2.843,z,.37,.037,l*.74]);
+  }
+  for(const side of [-1,1]){
+    for(const [x,z] of streetPlan(side).trees){
+      beds.push([x,3.081,z,1.74,.035,2.04]);
+      for(let j=-3;j<=3;j++)rims.push([x+j*.218,3.111,z,.051,.034,1.98]);
+    }
+    for(let i=0;i<5;i++)for(const dir of [-1,1]){
+      const z=-319-i*231+dir*11.8;
+      rims.push([side*43.08,.074,z,.81,.42,.81]);
+      ties.push([side*43.08,2.72,z,.19,.44,.21],[side*43.08,2.94,z,.59,.12,.19]);
+    }
+  }
+  return {rims,beds,ties};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -239,7 +260,27 @@ export function waterfront(T,lots){
   mobile(false,1.67,.62,2.49,.61,.12,0x152531);
   mobile(false,1.64,.19,.13,.05,-2.14,0xffdfa7,true);
   mobile(false,1.7,.18,.15,.05,2.14,0xc22a15,true);
+  const supports=new T.Group(),{rims,beds,ties}=quayFeet(lots);
+  shore.add(supports);batch(supports,rims,0x554435);batch(supports,beds,0x282525);batch(supports,ties,0x394455);
+  const tyres=batch(roads,Array.from({length:46*4},()=>[0,0,0,1,1,1]),0x14181c,false,
+    new T.CylinderGeometry(.5,.5,1,10).rotateZ(Math.PI/2));
+  const shade=batch(roads,Array.from({length:46},()=>[0,0,0,1,1,1]),0x171d23);
+  tyres.frustumCulled=shade.frustumCulled=false;
+  function travel(mesh,i,x,y,z,w,h,l){
+    obj.position.set(x,y,z);obj.rotation.set(0,0,0);obj.scale.set(w,h,l);obj.updateMatrix();
+    mesh.setMatrixAt(i,obj.matrix);
+  }
   return {root,update(t,e){
+    supports.visible=!!(e.contact&&e.quay&&e.quays&&e.streets);
+    tyres.visible=shade.visible=!!e.contact;
+    if(e.contact&&e.life&&e.roads){
+      for(let i=0;i<46;i++){
+        const [x,,z]=lane(t,i);
+        travel(shade,i,x,2.715,z,2.28,.046,4.5);
+        for(let j=0;j<4;j++)travel(tyres,4*i+j,x+(j%2?1:-1)*.93,2.908,z+(j<2?-1:1)*1.31,.284,.502,.502);
+      }
+      shade.instanceMatrix.needsUpdate=tyres.instanceMatrix.needsUpdate=true;
+    }
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;
     walk.visible=!!(e.streets&&lots[0]?.zone);basic.visible=!walk.visible;
     span.visible=walk.visible&&!!e.bridges;

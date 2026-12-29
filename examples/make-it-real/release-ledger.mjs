@@ -4828,5 +4828,145 @@ export const releases=[
         "frames": 790
       }
     ]
+  },
+  {
+    "id": "108",
+    "topic": "Port flight",
+    "name": "Street contact and launch wakes",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.108.0",
+    "before": "0.107.0",
+    "after": "0.108.0",
+    "note": "Wheels, contact patches, entrance mats, planting grates and mooring fittings ground the promenade. Launch wakes disperse reflected light near the quay.",
+    "tip": "Follow the wake behind the launch and the shadow under the crossing. Wakes are analytic surface normals and foam. Vehicle contact uses dark support patches. At 6.5 s the first test missed exact image recovery after water reflections and glazing toggles. That run recorded no difference magnitude. Both switches passed on a fresh run. The initial and repeated comparison PNGs matched byte for byte. A separate check at the same time matched all 42 frames, including ten cycles of contact, water reflections and close glass. Checks remain exact.",
+    "base": "68e6a4f2d7a9",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.9,
+        "overBudget": 4,
+        "frames": 3949
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 11,
+        "frames": 3301
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4882,
+          "systemBusy": 50
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.9,
+          "overBudget": 6,
+          "frames": 3716,
+          "systemBusy": 75.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.9,
+          "overBudget": 4,
+          "frames": 3949,
+          "systemBusy": 63.9
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4165,
+          "systemBusy": 61.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 11,
+          "frames": 3301,
+          "systemBusy": 71
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 3654,
+          "systemBusy": 62.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 222,
+        "triangles": 917526,
+        "estimatedImmutable2DMiB": 17.64
+      },
+      {
+        "draws": 237,
+        "triangles": 974886,
+        "estimatedImmutable2DMiB": 17.97
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3663
+      },
+      "intervals": 3663,
+      "median": 6.6,
+      "p95": 10,
+      "missed": 7
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1133
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 864
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 628
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 675
+      }
+    ]
   }
 ];

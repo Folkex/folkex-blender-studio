@@ -813,7 +813,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
 export function channelWater(T,renderer,w,h){
   const grids=[],flat=new T.PlaneGeometry(5400,7000);
   const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
-  const u={t:{value:0},colour:{value:target.texture},depthMap:{value:target.depthTexture},
+  const u={contact:{value:false},wakes:{value:Array.from({length:6},()=>new T.Vector3())},
+    t:{value:0},colour:{value:target.texture},depthMap:{value:target.depthTexture},
     surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
   const plane=new T.Mesh(flat,new T.ShaderMaterial({uniforms:u,
     vertexShader:swell+`varying vec3 wp;void main(){
@@ -822,7 +823,8 @@ export function channelWater(T,renderer,w,h){
       gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
     }`,
     fragmentShader:swell+crest+`varying vec3 wp;
-      uniform sampler2D depthMap,colour;uniform bool ripples,ssr;
+      uniform sampler2D depthMap,colour;uniform bool ripples,ssr,contact;
+      uniform vec3 wakes[6];
       uniform vec2 clip;uniform mat4 projectionMatrix;
       void main(){
         vec3 v=normalize(wp-cameraPosition);
@@ -836,6 +838,24 @@ export function channelWater(T,renderer,w,h){
           swellBand+=train(chop,vec2(-.83,.69),2.6,.021);
           swellBand+=train(chop,vec2(.1,1.),1.75,.011);
           n=normalize(vec3(n.x*.83-swellBand.y*.76,1.,n.z*.75-swellBand.z*.74));
+        }
+        float wash=0.,wall=0.;
+        if(contact){
+          float side=abs(wp.x);
+          float pier=abs(mod(-wp.z-404.+168.,336.)-168.);
+          float pile=abs(abs(mod(-wp.z-319.+115.5,231.)-115.5)-11.8);
+          float bank=(1.-smoothstep(.1,3.6,abs(side-53.65)));
+          float footing=1.-smoothstep(2.9,5.3,max(abs(side-42.),pier));
+          float post=1.-smoothstep(.36,1.34,length(vec2(side-43.08,pile)));
+          wall=max(max(bank,footing),post)*smoothstep(290.,317.,-wp.z)*(1.-smoothstep(1260.,1310.,-wp.z));
+          if(abs(wp.x)<54.)for(int j=0;j<6;j++){
+            vec2 p=wp.xz-wakes[j].xy;
+            float rear=p.y*wakes[j].z;
+            float trail=smoothstep(1.8,5.,rear)*(1.-smoothstep(9.,32.,rear));
+            float line=1.-smoothstep(.07,1.3,abs(abs(p.x)-.98-.23*rear));
+            wash+=trail*line*(.67+.33*cos(2.*rear+wp.x*5.));
+          }
+          n=normalize(n+vec3(a,0.,b)*(.06*wall+.093*wash));
         }
         vec3 r=reflect(v,n);
         vec3 sky=mix(vec3(.34,.52,.8),vec3(1.2,.65,.32),pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),8.));
@@ -865,12 +885,21 @@ export function channelWater(T,renderer,w,h){
           water=mix(water,vec3(.77,.865,.89),foam(wp,swellBand));
           glint=glint*.49+.19*pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),92.);
         }
+        if(contact){
+          water*=1.-.38*wall;
+          water=mix(water,vec3(.79,.87,.92),clamp(.47*wash+.12*wall*(1.+a*.54),0.,.8));
+          glint*=1.-.67*clamp(wash+wall,0.,1.);
+        }
         gl_FragColor=vec4(water+glint*vec3(2.,1.2,.53),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`}));
   plane.rotation.x=-Math.PI/2;plane.position.z=-1200;
   return {plane,prepare(scene,camera,time,e,quality=2){
+    u.contact.value=!!(e.contact&&e.life&&e.city);
+    if(u.contact.value)u.wakes.value.forEach((p,i)=>{
+      const [x,,z,dir]=lane(time,i,true);p.set(x,z,dir);
+    });
     u.clip.value.set(camera.near,camera.far);u.t.value=time;
     u.surf.value=!!e.surf;
     plane.geometry=e.surf?(grids[quality]??=surfGrid(T,quality)):flat;

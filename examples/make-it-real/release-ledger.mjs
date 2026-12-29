@@ -1568,5 +1568,33 @@ export const releases=[
         "frames": 4310
       }
     ]
+  },
+  {
+    "id": "93",
+    "topic": "Port flight",
+    "name": "Doorsteps and quay waterlines",
+    "demo": "coast",
+    "time": 3.9,
+    "release": "0.93.0",
+    "before": "0.92.0",
+    "after": "0.93.0",
+    "note": "Recessed shop entrances, sills, tree surrounds and warm canopy lights meet the promenade. Segmented stone, timber piles and bridge footings carry the tide mark into the harbour.",
+    "tip": "Check the quay at 3.9, 6.5 and 11.5 s. The kit has 29 entry thresholds and 336 waterside facing panels. It retains the boat lanes, road and flight deck elevations.",
+    "base": "c005b0d48146",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4267
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4161
+      }
+    ]
   }
 ];

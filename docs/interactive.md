@@ -68,6 +68,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.90.0](#v90) | District rooflines and three crossings | [Still](preview/mir-90.png) · [Movie](video/mir-90.mp4?raw=1) | 6.7 → 6.7 |
 | [0.91.0](#v91) | Construction courses and service roofs | [Still](preview/mir-91.png) · [Movie](video/mir-91.mp4?raw=1) | 6.7 → 6.7 |
 | [0.92.0](#v92) | Glazing and occupied rooms | [Still](preview/mir-92.png) · [Movie](video/mir-92.mp4?raw=1) | 6.7 → 6.7 |
+| [0.93.0](#v93) | Doorsteps and quay waterlines | [Still](preview/mir-93.png) · [Movie](video/mir-93.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1593,3 +1594,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `interiors` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check92 d192f9240bc7 0.92.0 6.5 interiors`.
 
 ![Glazing and occupied rooms at 6.5 s, 0.91.0 left and 0.92.0 right](preview/mir-92.png)
+
+<a id="v93"></a>
+
+## 0.93.0 · Doorsteps and quay waterlines
+
+**[coast · 20 s comparison video](video/mir-93.mp4?raw=1)** · 0.92.0 → 0.93.0 · Still at 3.9 s.
+
+Recessed shop entrances, sills, tree surrounds and warm canopy lights meet the promenade. Segmented stone, timber piles and bridge footings carry the tide mark into the harbour. Check the quay at 3.9, 6.5 and 11.5 s. The kit has 29 entry thresholds and 336 waterside facing panels. It retains the boat lanes, road and flight deck elevations.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.92.0 | 3.4 | 6.7 | 0 / 4267 | 826,182 | 191 | 47.4% |
+| 0.93.0 | 3.4 | 6.7 | 0 / 4161 | 885,402 | 212 | 52.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 3.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 17.6 → 18.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.92.0 | 1 | 3.4 | 6.7 | 0 / 4886 | 44.9% |
+| 0.92.0 | 2 | 3.4 | 6.7 | 0 / 4267 | 47.4% |
+| 0.92.0 | 3 | 3.4 | 6.8 | 0 / 4046 | 54.0% |
+| 0.93.0 | 1 | 3.4 | 6.7 | 0 / 4227 | 63.7% |
+| 0.93.0 | 2 | 3.4 | 6.7 | 0 / 4161 | 52.5% |
+| 0.93.0 | 3 | 3.5 | 6.8 | 0 / 3923 | 56.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1199 frames) · Medium 6.7 ms (836 frames) · High 6.7 ms (849 frames) · Ultra 6.8 ms (770 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quay` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check93 c005b0d48146 0.93.0 3.9 quay`.
+
+![Doorsteps and quay waterlines at 3.9 s, 0.92.0 left and 0.93.0 right](preview/mir-93.png)

@@ -36,6 +36,50 @@ export function bridgeDeck(z){
   }
   return {joints,rails,surface};
 }
+export function quayKit(lots){
+  const stone=[],doors=[],metal=[],lamps=[],steps=[],timber=[],footings=[];
+  for(const {x,z,w,l,row,zone} of lots){
+    if(row!==0)continue;
+    const s=Math.sign(x),front=x-s*w/2,wide=zone==="business"?3.41:2.18;
+    const threshold=front-s*.48;
+    // The quay top is at 2.6 m. A low sill and canopy sit outside the glass.
+    steps.push([front-s*.92,2.71,z,1.84,.22,wide+1.3]);
+    doors.push([threshold,4.5,z,.18,3.36,wide]);
+    for(const sign of [-1,1]){
+      metal.push([threshold-s*.1,4.54,z+sign*wide*.48,.16,3.44,.13],
+        [threshold-s*.14,4.19,z+sign*.17,.086,.78,.065]);
+      const center=z+sign*(.24*l+wide*.24);
+      stone.push([front-s*.22,2.89,center,.58,.58,l*.46-wide*.56]);
+    }
+    metal.push([threshold-s*.12,4.54,z,.12,3.44,.084],[front-s*1.19,6.37,z,2.56,.23,wide+.51]);
+    lamps.push([front-s*2.38,6.23,z,.12,.06,wide+.32]);
+  }
+  for(const s of [-1,1]){
+    const {trees,rails}=streetPlan(s);
+    for(const [x,z] of trees)for(const sign of [-1,1]){
+      metal.push([x+sign*1.03,3.062,z,.124,.09,2.55],[x,3.062,z+sign*1.19,2.1,.09,.127]);
+    }
+    for(let i=0;i<168;i++){
+      const z=-295-i*6;
+      stone.push([s*53.84,1.04,z,.36,3.1,5.97]);
+      steps.push([s*53.92,2.68,z,.72,.18,5.98]);
+    }
+    for(const z of [-404,-740,-1076]){
+      footings.push([s*42,-.21,z,5.7,2.74,6.58],[s*42,1.42,z,5.04,.52,5.88]);
+    }
+    for(let i=0;i<5;i++){
+      const z=-319-i*231;
+      // Place piles just inside the existing T-shaped landings, outside the ferry lane.
+      for(const sign of [-1,1]){
+        timber.push([s*43.08,.41,z+sign*11.8,.72,3.94,.72]);
+        metal.push([s*43.08,2.47,z+sign*11.8,.91,.2,.91]);
+      }
+      steps.push([s*49,1.986,z,9.8,.08,3.09]);
+    }
+    for(const [x,z] of rails)timber.push([s*53.55,1.1,z,.29,2.94,.58]);
+  }
+  return {stone,doors,metal,lamps,steps,timber,footings};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -83,7 +127,30 @@ export function waterfront(T,lots){
   batch(basic,stems,0x916548);batch(shore,berths,0xc0986a);
   const garden=new T.Group(),oldCanopy=new T.Group(),decking=new T.Group();
   walk.add(garden,oldCanopy);span.add(decking);
+  const contact=new T.Group(),piers=new T.Group();
+  walk.add(contact);span.add(piers);
   if(lots[0]?.zone){
+    const kit=quayKit(lots);
+    batch(contact,kit.doors,0x1a3944);
+    batch(contact,kit.metal,0x786450);
+    batch(contact,kit.lamps,0xffd189,true);
+    batch(contact,kit.steps,0xbdac8c);
+    for(const [name,color] of [["stone",0x9e907e],["timber",0x655341],["footings",0x797269]]){
+      const m=batch(name==="footings"?piers:contact,kit[name],color).material;
+      m.onBeforeCompile=sh=>{
+        sh.vertexShader="varying vec3 quayPoint;\n"+sh.vertexShader.replace("#include <begin_vertex>",`
+          #include <begin_vertex>
+          quayPoint=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;`);
+        sh.fragmentShader="varying vec3 quayPoint;\n"+sh.fragmentShader.replace("#include <roughnessmap_fragment>",`
+          #include <roughnessmap_fragment>
+          float edge=.14*sin(quayPoint.z*2.)+.08*sin(quayPoint.x*7.+quayPoint.z*5.);
+          float wet=1.-smoothstep(.07,1.06,quayPoint.y+edge);
+          vec2 joint=abs(fract(vec2(quayPoint.z*.36,quayPoint.y*1.67))-.5);
+          float line=smoothstep(.447,.5,max(joint.x,joint.y));
+          diffuseColor.rgb*=mix(vec3(1.),vec3(.21,.35,.32),wet)*(1.-.28*line);
+          roughnessFactor=mix(.87,.23,wet);`);
+      };
+    }
     const alders=[],grates=[],crossings=[];
     const trunks=[],crowns=[],curbs=[],dark=[],lit=[],awnings=[],shops=[],plinth=[],bollards=[],beams=[],lanes=[];
     for(const s of [-1,1]){
@@ -176,6 +243,7 @@ export function waterfront(T,lots){
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;
     walk.visible=!!(e.streets&&lots[0]?.zone);basic.visible=!walk.visible;
     span.visible=walk.visible&&!!e.bridges;
+    contact.visible=!!e.quay&&!!e.quays;piers.visible=contact.visible&&!!e.quarters;
     const oldFrame=span.getObjectByName("Legacy bridge truss");
     if(oldFrame)oldFrame.visible=!(e.quarters&&e.shapes&&e.districts);
     oldTrim.visible=!(e.shapes&&lots[0]?.zone);

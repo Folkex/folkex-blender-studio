@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.93.0 · Doorsteps and quay waterlines · 29 December 2026
+
+- Recessed shop entrances, sills, tree surrounds and warm canopy lights meet the promenade. Segmented stone, timber piles and bridge footings carry the tide mark into the harbour.
+- [Matched image, film and timings](docs/interactive.md#v93).
+
 ## 0.92.0 · Glazing and occupied rooms · 29 December 2026
 
 - Building use now sets room depth, curtain heights and occupancy. Reflection rays test five rows on the opposite bank with a second lookup at the actual setback.

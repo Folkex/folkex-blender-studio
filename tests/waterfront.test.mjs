@@ -34,3 +34,21 @@ test("Bridge rails and kerbs stay inside the span, clear of the aircraft",()=>{
     }
   }
 });
+
+import {quayKit} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+import {districtPlan} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("Quay doors meet thresholds, bridge bases reach water and piles miss launch lanes",()=>{
+  const kit=quayKit(districtPlan().lots);
+  assert.equal(kit.doors.length,29);
+  for(const [x,y,z,w,h] of kit.doors){
+    assert.ok(Math.abs(x)>67);
+    const sill=kit.steps.find(a=>Math.abs(a[0]-x)<1&&a[2]===z);
+    assert.ok(Math.abs(y-h/2-sill[1]-sill[4]/2)<.00001);
+  }
+  for(const [x,y,z,w,h,l] of kit.timber){
+    assert.ok(Math.abs(x)-w/2>38&&y-h/2<0&&y+h/2<3);
+    assert.ok([-404,-740,-1076].every(d=>Math.abs(z-d)>7+l/2));
+  }
+  assert.equal(kit.footings.length,12);
+  assert.equal(kit.stone.filter(v=>v[4]===3.1).length,336);
+});

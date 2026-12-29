@@ -21,3 +21,18 @@ test("terrain retains the camera and a full shadow margin",()=>{
   }
   assert.throws(()=>bands(NaN,"high"));assert.throws(()=>bands(0,"max"));
 });
+
+import {escarpment} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("scarps retain both water edges and lift rock above the bench",()=>{
+  const rock=relief(),cliff=escarpment();
+  let faces=0;
+  for(const side of [-1,1])for(let d=0;d<3000;d+=11){
+    assert.deepEqual(cliff(d,0,side),rock(d,0,side));
+    for(let j=1;j<=32;j++){
+      const [x,y]=cliff(d,j/104,side);
+      assert.ok(x*side>=24&&Number.isFinite(y));
+      if(y-rock(d,j/104,side)[1]>70)faces++;
+    }
+  }
+  assert.ok(faces>750);
+});

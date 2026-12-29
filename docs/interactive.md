@@ -25,6 +25,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.49.0](#v49) | Filmic highlights | [Still](preview/mir-49.png) · [Movie](video/mir-49.mp4?raw=1) | 13.4 → 16.7 |
 | [0.50.0](#v50) | Adaptive scene controls | [Still](preview/mir-50.png) · [Movie](video/mir-50.mp4?raw=1) | 16.7 → 17.1 |
 | [0.51.0](#v51) | Terrain distance bands | [Still](preview/mir-51.png) · [Movie](video/mir-51.mp4?raw=1) | 10.0 → 10.0 |
+| [0.52.0](#v52) | Jointed valley cliffs | [Still](preview/mir-52.png) · [Movie](video/mir-52.mp4?raw=1) | 6.8 → 13.3 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -430,3 +431,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bands` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check51 fa41777b93cc 0.51.0 6 bands`.
 
 ![Terrain distance bands at 6 s, 0.50.0 left and 0.51.0 right](preview/mir-51.png)
+
+<a id="v52"></a>
+
+## 0.52.0 · Jointed valley cliffs
+
+**[chase · 20 s comparison video](video/mir-52.mp4?raw=1)** · 0.51.0 → 0.52.0 · Still at 1.5 s.
+
+Lift broken rock walls above the river with exposed ledges, recessed joints and a stepped shoulder. Check the upper right cliff. On the full source meshes along the replay, area steeper than 75 degrees between elevations 0 and 120 m rose from 1.14% to 42.32% by triangle area. These figures describe the study geometry, not a universal terrain target.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.51.0 | 6.6 | 6.8 | 0 / 3596 | 2,519,604 | 862 | 45.7% |
+| 0.52.0 | 6.7 | 13.3 | 8 / 2781 | 1,281,847 | 862 | 62.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 1.5 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `scarps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check52 7b640e87dd89 0.52.0 1.5 scarps`.
+
+![Jointed valley cliffs at 1.5 s, 0.51.0 left and 0.52.0 right](preview/mir-52.png)

@@ -42,7 +42,7 @@ export function create(T,renderer){
   const pass=velocityPass(T,1280,720,{protectedMetres:34,maxPixels:26,filters:[air,fog,finish],subject,grade:finish.grade});
   const lake=new T.Mesh(new T.PlaneGeometry(6800,6800),new T.MeshBasicMaterial({color:0x338697}));
   lake.rotation.x=-Math.PI/2;
-  const valley=highlands(T,bend),legacy=new T.Group();world.add(valley.root,legacy);
+  const valley=highlands(T,bend),walls=highlands(T,bend,{scarps:true}),legacy=new T.Group();world.add(valley.root,walls.root,legacy);
   const forest=new T.Group(),points=[],strata={value:false};
   const stone=new T.MeshStandardMaterial({flatShading:true,side:T.DoubleSide,vertexColors:true});
   stone.onBeforeCompile=s=>{
@@ -67,7 +67,7 @@ export function create(T,renderer){
       }
     `);
   };
-  for(const o of valley.root.children)if(!o.isInstancedMesh)o.material.onBeforeCompile=stone.onBeforeCompile;
+  for(const o of [...valley.root.children,...walls.root.children])if(!o.isInstancedMesh)o.material.onBeforeCompile=stone.onBeforeCompile;
   for(const side of [-1,1]){
     const g=new T.PlaneGeometry(1,1,75,468),v=g.attributes.position;
     const colors=[],rock=new T.Color();
@@ -96,11 +96,11 @@ export function create(T,renderer){
     temp.position.set(x,y+h*.38,-d);temp.scale.set(h*.17,h,h*.17);temp.updateMatrix();
     pines.setMatrixAt(i,temp.matrix);
   });
-  const pine=woodland(T,valley.points);forest.add(pines,pine.root);
+  const pine=woodland(T,valley.points),grove=woodland(T,walls.points);forest.add(pines,pine.root,grove.root);
   world.background=new T.Color(0x8bc1e2);world.fog=new T.FogExp2(0xffe7d1,.00235);
   const fill=new T.HemisphereLight(0xddeeff,0xa4b2bb,1.55);
   world.add(layers.sky,layers.lake,lake,forest,jet,lead,sun,fill);
-  const light=alpineLight(T,renderer,world,sun,fill,[jet,lead,valley.root]);
+  const light=alpineLight(T,renderer,world,sun,fill,[jet,lead,valley.root,walls.root]);
   function aim(cam,d,offset){
     cam.position.set(bend(d-23)+offset,rise(d)+6.9,-d+23);
     cam.lookAt(bend(d+16)+offset*.8,rise(d)+.2,-d-16);
@@ -124,9 +124,13 @@ export function create(T,renderer){
     jet.userData.exhaust(p.t,false);lead.userData.exhaust(p.t,true);
     vapor.update(p,!!e.vapor,quality.wing);
     tail.update(p.t,e.particles?4.5*p.speed:0);
-    valley.root.visible=pines.visible=!!e.ridges;legacy.visible=trees.visible=!e.ridges;
-    pine.update(p.t,d,!!(e.wood&&e.ridges&&e.forest),quality.trees);if(pine.root.visible)pines.visible=false;
-    valley.update(d,tier,e.bands&&e.ridges);
+    const cliff=!!(e.ridges&&e.scarps);
+    walls.root.visible=cliff;
+    valley.root.visible=pines.visible=!!e.ridges&&!cliff;legacy.visible=trees.visible=!e.ridges;
+    pine.update(p.t,d,!!(e.wood&&e.ridges&&e.forest&&!cliff),quality.trees);
+    grove.update(e.wood?p.t:0,d,cliff&&!!e.forest,quality.trees);
+    if(pine.root.visible)pines.visible=false;
+    if(e.ridges)(cliff?walls:valley).update(d,tier,e.bands);
     strata.value=!!e.rock;layers.update(p.t);layers.sky.visible=!!e.clouds;forest.visible=!!e.forest;
     lake.visible=!e.river;layers.lake.visible=!!e.river;
     fog.update(p.t,e.mist,quality.fog||tier,quality.strength);air.update(e.air);world.fog.density=e.air ? .00055:.00235;
@@ -134,8 +138,8 @@ export function create(T,renderer){
     light.update(jet.position,!!e.light);
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
-  return {world,scene:"chase",owned:[layers,valley,pine,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+  return {world,scene:"chase",owned:[layers,valley,walls,pine,grove,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
+    layers:[["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

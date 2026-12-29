@@ -420,5 +420,33 @@ export const releases=[
         "frames": 3142
       }
     ]
+  },
+  {
+    "id": "52",
+    "topic": "Mountain pursuit",
+    "name": "Jointed valley cliffs",
+    "demo": "chase",
+    "time": 1.5,
+    "release": "0.52.0",
+    "before": "0.51.0",
+    "after": "0.52.0",
+    "note": "Lift broken rock walls above the river with exposed ledges, recessed joints and a stepped shoulder.",
+    "tip": "Check the upper right cliff. On the full source meshes along the replay, area steeper than 75 degrees between elevations 0 and 120 m rose from 1.14% to 42.32% by triangle area. These figures describe the study geometry, not a universal terrain target.",
+    "base": "7b640e87dd89",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 3596
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 8,
+        "frames": 2781
+      }
+    ]
   }
 ];

@@ -55,7 +55,8 @@ function strips(T,g,w,h){
       const next=Math.min(h,y+(z<bounds[1]?1:z<bounds[2]?3:8));
       for(let x=0;x<w;x++){
         const a=y*(w+1)+x,b=next*(w+1)+x;
-        indices.array.set([a,b,a+1,b,b+1,a+1],n);n+=6;
+        const buf=indices.array;
+        buf[n++]=a;buf[n++]=b;buf[n++]=a+1;buf[n++]=b;buf[n++]=b+1;buf[n++]=a+1;
       }
       y=next;
     }
@@ -63,8 +64,26 @@ function strips(T,g,w,h){
     g.setIndex(indices);g.setDrawRange(0,n);
   };
 }
-export function highlands(T,bend,{seed=85}={}){
-  const sample=relief(seed),noise=field(seed+2),root=new T.Group(),points=[],stones=[];
+// Exposed seams climb in steps along a jointed escarpment. Horizontal offsets
+// stay outside the protected bed. The edge is unchanged at k = 0.
+export function escarpment(seed=85){
+  const rock=relief(seed),f=field(seed+41),sat=v=>Math.min(1,Math.max(0,v));
+  return (d,k,side)=>{
+    const [x,y,t]=rock(d,k,side),u=1030*k**1.62;
+    const ridge=f(d/260,side+43),joint=f(d/37,side-5),rift=f(d/12,side);
+    const start=11+ridge*23+joint*29,wall=.5+.5*Math.sin(d*.007+side*1.85);
+    const exposure=sat((wall+ridge*.82-.43)*1.7);
+    const toe=(u-start+rift*4)/(16+8*joint);
+    const step=sat(toe),crest=sat((toe-1.4)/1.3);
+    const face=(23+82*joint+66*ridge)*exposure*step;
+    const h=y+face*Math.exp(-Math.max(0,u-135)/240)+
+      crest*(f(d/99,u/104)*150+42*f(d/26,u/37))*Math.min(1,u/80);
+    const shelf=exposure*step*(1-crest)*(8+6*rift+3*Math.sin(h*.13));
+    return [side*(Math.abs(x)-Math.min(u*.69,shelf)),h,t];
+  };
+}
+export function highlands(T,bend,{seed=85,scarps=false}={}){
+  const sample=scarps?escarpment(seed):relief(seed),noise=field(seed+2),root=new T.Group(),points=[],stones=[];
   const stone=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.87});
   const w=104,h=920,updates=[];
   for(const side of [-1,1]){
@@ -77,6 +96,7 @@ export function highlands(T,bend,{seed=85}={}){
       v.setXYZ(i,bend(d)+x,y,-d);
     }
     geo.computeVertexNormals();
+    if(scarps)stone.flatShading=true;
     const norm=geo.attributes.normal;
     for(let i=0;i<v.count;i++){
       const x=v.getX(i),y=v.getY(i),d=-v.getZ(i),up=Math.abs(norm.getY(i));

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.52.0 · Jointed valley cliffs · 29 December 2026
+
+- Lift broken rock walls above the river with exposed ledges, recessed joints and a stepped shoulder.
+- [Matched image, film and timings](docs/interactive.md#v52).
+
 ## 0.51.0 · Terrain distance bands · 29 December 2026
 
 - Keep continuous riverbank seams while thinning distant terrain and skipping the valley behind the camera.

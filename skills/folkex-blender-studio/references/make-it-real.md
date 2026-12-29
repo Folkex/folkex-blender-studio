@@ -146,6 +146,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Terrain distance bands.** Use [highlands.mjs](../scripts/highlands.mjs) with your route centre function. Call `update(station,tier,enabled)` before drawing. Shared rows retain all bank vertices at transitions. Inspect the far skyline while crossing a 200 m boundary. Widen the rear margin for reverse views. [See 0.51.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v51).
 
+**Jointed valley cliffs.** Choose `highlands(THREE,bend,{scarps:true})` for a steep pass. Use its returned planting sites on the displaced surface. Recheck wing clearance in turns before accepting a different bend. Compare cliff shadows and the bare ridge with mist disabled. [See 0.52.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v52).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

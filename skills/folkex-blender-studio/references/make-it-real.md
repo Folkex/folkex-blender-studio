@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Wind in the pines
+
+Use [woodland.mjs](../scripts/woodland.mjs). Call `woodland(T, points)` with `[x, groundY, distance, height]` rows. Attach `root` and call `update(seconds, cameraDistance, enabled, range)` each frame with a positive range multiplier. The reference route follows negative Z. Branch tips respond to a shared world-space wind field. `dispose()` releases the owned meshes, geometry and material. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v38).
+
 ### Alpine terrain
 
 Use [highlands.mjs](../scripts/highlands.mjs). Call highlands(THREE, centreAtDistance) with the original route in metres along negative Z. Add its root and use its slope-filtered point list for trees. Keep collision data unchanged. The sampler combines six scales of ridged noise, channel cuts, rock benches and a slope-dependent snow line. Keep the bank outside the largest swept wing and review the full route before increasing amplitude. Call dispose on removal. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v37).

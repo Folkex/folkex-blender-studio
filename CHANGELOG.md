@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.38.0 · Wind in the pines · 29 December 2026
+
+- Build instanced crowns with irregular branch sprays, wind and distance-based detail for the pursuit valley.
+- See the [matched comparison and validation](docs/interactive.md#v38).
+
 ## 0.37.0 · Alpine terrain · 29 December 2026
 
 - Shape ridged terrain and river banks around a protected chase route.

@@ -11,6 +11,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | Build | Study | Evidence | p95 ms before → after |
 | --- | --- | --- | ---: |
 | [0.37.0](#v37) | Alpine terrain | [Still](preview/mir-37.png) · [Movie](video/mir-37.mp4?raw=1) | 10.1 → 10.1 |
+| [0.38.0](#v38) | Wind in the pines | [Still](preview/mir-38.png) · [Movie](video/mir-38.mp4?raw=1) | 6.8 → 6.8 |
 <!-- ledger -->
 
 ## Original studies
@@ -133,3 +134,20 @@ The uniform valley walls gain varying setbacks, terraces, outcrops, scree and a 
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `ridges` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check37 2cbcdfcf8284 0.37.0 6 ridges`.
 
 ![Alpine terrain at 6 s, 0.36.0 on the left and 0.37.0 on the right](preview/mir-37.png)
+
+<a id="v38"></a>
+
+## 0.38.0 · Wind in the pines
+
+**[chase · 20 s comparison video](video/mir-38.mp4?raw=1)** · 0.37.0 → 0.38.0 · Still at 10 s.
+
+The left bank at 10 s shows the change from repeating narrow cones to broader, irregular crowns. Look toward the upper right for stems and gaps between branches. Far stands use a simpler mesh. Detail changes by stand, so a transition may be visible in slow flight.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.37.0 | 6.6 | 6.8 | 0 / 3728 |
+| 0.38.0 | 6.6 | 6.8 | 0 / 3647 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `wood` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check38 af111772428b 0.38.0 10 wood`.
+
+![Wind in the pines at 10 s, 0.37.0 on the left and 0.38.0 on the right](preview/mir-38.png)

@@ -4,6 +4,7 @@ import {wheelSnow,trackGLSL} from "../../skills/folkex-blender-studio/scripts/im
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {carTrim} from "./trim-data.mjs";
+import {planting} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {CSM} from "three/addons/csm/CSM.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
@@ -141,15 +142,25 @@ export function create(T,renderer){
       if(i>=3)mesh.castShadow=false;
       return {mesh,all:mesh.instanceMatrix.array.slice(),mode:i<3?"full":"simple",parts:i===1||i===2?6:1};
     });
-  let lastTier=null;
-  function forest(d,tier){
-    let dirty=tier!==lastTier;lastTier=tier;
+  const plantedOffsets=planting(trunks,terrain[1].attributes.position,center);
+  for(const b of batches){
+    b.bound=b.all.slice();
+    for(let i=0;i<trunks.length;i++)for(let j=0;j<b.parts;j++){
+      const k=(i*b.parts+j)*16;
+      b.bound[k+12]+=plantedOffsets[i][0];b.bound[k+13]+=plantedOffsets[i][1];
+    }
+    b.mesh.boundingSphere.radius+=35;
+  }
+  let lastTier=null,lastBound=null;
+  function forest(d,tier,bound){
+    let dirty=tier!==lastTier||lastBound!==bound;lastTier=tier;lastBound=bound;
     for(const a of stands.values()){
       const mode=detail(tier,Math.max(0,Math.abs(a.at-d)-21));
       if(a.mode!==mode){a.mode=mode;dirty=true}
     }
     if(!dirty)return;
-    for(const {mesh,all,mode,parts} of batches){
+    for(const batch of batches){
+      const {mesh,mode,parts}=batch,all=bound?batch.bound:batch.all;
       const buffer=mesh.instanceMatrix;
       let offset=0;
       if(tier==="ultra"){
@@ -195,7 +206,7 @@ export function create(T,renderer){
   const weather=patina(T,car.root,["Rally enamel","Trim steel"]);
   const bg=new T.Color(0x9ec7ec);
   function draw(p,e,before,tier="ultra"){
-    forest(p.d,tier);
+    forest(p.d,tier,!before&&!!e.roots&&!!e.drifts);
     const v=before?{}:e;
     cuts.update(p,v.ruts);weather.update(v.wear,.85);kit.root.visible=!!v.trim;
     const {x,d,t}=p;
@@ -229,7 +240,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",owned:[kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",owned:[kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

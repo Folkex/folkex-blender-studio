@@ -79,3 +79,35 @@ export function woodland(T,points,{snow=0}={}){
   },dispose(){root.removeFromParent();for(const b of batches)b.mesh.dispose();
     leaf.dispose();shapes.forEach(g=>g.dispose())}};
 }
+
+// Uniform route stations with irregular horizontal spacing. Query both
+// triangles in the same winding as the road index buffer, including bends.
+export function bankHeight(vertices,columns,x,d,origin=-30){
+  const row=Math.floor(d-origin),v=d-origin-row;
+  if(row<0||(row+2)*columns>vertices.count)throw RangeError("Outside route");
+  for(let i=row*columns;i<(row+1)*columns-1;i++){
+    const a=i,b=i+1,c=i+columns,k=c+1;
+    const left=(1-v)*vertices.getX(a)+v*vertices.getX(c);
+    const right=(1-v)*vertices.getX(b)+v*vertices.getX(k);
+    if(x<left||x>right)continue;
+    const split=(1-v)*vertices.getX(a)+v*vertices.getX(k);
+    if(x<split){
+      const u=(x-left)/(vertices.getX(k)-vertices.getX(c));
+      return vertices.getY(a)*(1-v)+vertices.getY(k)*u+vertices.getY(c)*(v-u);
+    }
+    const u=(right-x)/(vertices.getX(b)-vertices.getX(a));
+    return vertices.getY(k)*v+vertices.getY(a)*u+vertices.getY(b)*(1-u-v);
+  }
+  throw RangeError("Outside bank");
+}
+export function planting(trunks,terrain,center,columns=85){
+  const n=field(971);
+  return trunks.map(([x,y,z,w,h])=>{
+    const d=-z,side=Math.sign(x-center(d)),a=n(d/29,side),b=n(d/13,side*3);
+    const shift=side*(((a-.5)*13+(b-.5)*6)+Math.sin(x*.53)*1.8);
+    const offset=Math.max(8.3,Math.min(55,Math.abs(x-center(d))+side*shift));
+    const next=center(d)+side*offset;
+    const floor=bankHeight(terrain,columns,next,d);
+    return [next-x,floor+.5*h-y-Math.max(.22,1.1*w)];
+  });
+}

@@ -532,5 +532,33 @@ export const releases=[
         "frames": 1266
       }
     ]
+  },
+  {
+    "id": "56",
+    "topic": "Ice Run",
+    "name": "Surface planting",
+    "demo": "rally",
+    "time": 5,
+    "release": "0.56.0",
+    "before": "0.55.0",
+    "after": "0.56.0",
+    "note": "Redistribute stands along the bends and anchor each trunk and crown to the actual triangulated snow bank.",
+    "tip": "Follow the row of trees on the right. `node examples/make-it-real/verify-roots.mjs` raycasts the centre and twelve rim samples per trunk. Bases with a gap exceeding 10 cm at every sample fell from 172 to zero across 1,760 trees. The count includes off-camera trees.",
+    "base": "1ba4a1a130f5",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 3,
+        "frames": 3422
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 8,
+        "frames": 3201
+      }
+    ]
   }
 ];

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.56.0 · Surface planting · 29 December 2026
+
+- Redistribute stands along the bends and anchor each trunk and crown to the actual triangulated snow bank.
+- [Matched image, film and timings](docs/interactive.md#v56).
+
 ## 0.55.0 · Wet stone and alpine deposits · 29 December 2026
 
 - Carry a wet line from the channel onto the boulders and vary moss, erosion marks and snow across cliff shelves.

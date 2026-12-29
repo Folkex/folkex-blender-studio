@@ -154,6 +154,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Wet stone and alpine deposits.** Use the second argument of `mineralFinish.update(relief, deposits)` and the third argument of `scree.update(station, enabled, deposits)` together. Recalibrate the height bands for the local water datum, climate and model scale. The masks describe static accumulation and wear. [See 0.55.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v55).
 
+**Surface planting.** Call `planting(trunks, position, center, columns)` in [woodland.mjs](../scripts/woodland.mjs) for the one-metre rally grid starting at station −30. Move every detail level with the same offsets. For another mesh use its own triangle diagonal and transform to terrain space before querying height. [See 0.56.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v56).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

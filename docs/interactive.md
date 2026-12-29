@@ -29,6 +29,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.53.0](#v53) | Triplanar mineral relief | [Still](preview/mir-53.png) · [Movie](video/mir-53.mp4?raw=1) | 10.4 → 13.4 |
 | [0.54.0](#v54) | Riverbank boulders and scree | [Still](preview/mir-54.png) · [Movie](video/mir-54.mp4?raw=1) | 10.0 → 13.2 |
 | [0.55.0](#v55) | Wet stone and alpine deposits | [Still](preview/mir-55.png) · [Movie](video/mir-55.mp4?raw=1) | 16.8 → 20.0 |
+| [0.56.0](#v56) | Surface planting | [Still](preview/mir-56.png) · [Movie](video/mir-56.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -510,3 +511,24 @@ The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Su
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `deposits` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check55 ccbd59ebfc9d 0.55.0 16.7 deposits`.
 
 ![Wet stone and alpine deposits at 16.7 s, 0.54.0 left and 0.55.0 right](preview/mir-55.png)
+
+A second timed comparison of the same offline bundles, without video encoding, measured 13.3 / 16.7 ms on 0.54 and 13.4 / 16.8 ms on 0.55 (median / p95). Over-budget intervals were 155 / 1,536 and 356 / 1,368. System CPU was 96.9% and 99.0%. Both runs exceeded the 60 Hz target. The difference between runs warrants a quieter machine for attribution.
+
+<a id="v56"></a>
+
+## 0.56.0 · Surface planting
+
+**[rally · 20 s comparison video](video/mir-56.mp4?raw=1)** · 0.55.0 → 0.56.0 · Still at 5 s.
+
+Redistribute stands along the bends and anchor each trunk and crown to the actual triangulated snow bank. Follow the row of trees on the right. `node examples/make-it-real/verify-roots.mjs` raycasts the centre and twelve rim samples per trunk. Bases with a gap exceeding 10 cm at every sample fell from 172 to zero across 1,760 trees. The count includes off-camera trees.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.55.0 | 6.6 | 10.0 | 3 / 3422 | 1,054,964 | 275 | 99.9% |
+| 0.56.0 | 6.6 | 10.0 | 8 / 3201 | 1,054,964 | 275 | 98.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `roots` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check56 1ba4a1a130f5 0.56.0 5 roots`.
+
+![Surface planting at 5 s, 0.55.0 left and 0.56.0 right](preview/mir-56.png)

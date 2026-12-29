@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.61.0 · Waterfront districts · 29 December 2026
+
+- Lay out an old port, a business centre and a marina along the two banks, leaving eleven sites for small public squares.
+- [Matched image, film and timings](docs/interactive.md#v61).
+
 ## 0.60.0 · Continuous tree transitions · 29 December 2026
 
 - Blend conifer detail per tree across a 26 m interval and dissolve the outermost stands over 48 m.

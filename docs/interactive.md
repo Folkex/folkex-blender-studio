@@ -34,6 +34,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.58.0](#v58) | Riparian shrubs and grasses | [Still](preview/mir-58.png) · [Movie](video/mir-58.mp4?raw=1) | 16.5 → 16.8 |
 | [0.59.0](#v59) | Snow-laden branches | [Still](preview/mir-59.png) · [Movie](video/mir-59.mp4?raw=1) | 6.7 → 6.8 |
 | [0.60.0](#v60) | Continuous tree transitions | [Still](preview/mir-60.png) · [Movie](video/mir-60.mp4?raw=1) | 6.7 → 6.7 |
+| [0.61.0](#v61) | Waterfront districts | [Still](preview/mir-61.png) · [Movie](video/mir-61.mp4?raw=1) | 6.7 → 6.8 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -612,3 +613,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fade` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check60 33b592d2762c 0.60.0 8 fade`.
 
 ![Continuous tree transitions at 8 s, 0.59.0 left and 0.60.0 right](preview/mir-60.png)
+
+<a id="v61"></a>
+
+## 0.61.0 · Waterfront districts
+
+**[coast · 20 s comparison video](video/mir-61.mp4?raw=1)** · 0.60.0 → 0.61.0 · Still at 6 s.
+
+Lay out an old port, a business centre and a marina along the two banks, leaving eleven sites for small public squares. Follow the stepped height profile towards the sea. The city now has 169 occupied parcels and 11 public spaces. Check the left plaza while crossing the bridge.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.60.0 | 3.4 | 6.7 | 0 / 4265 | 338,962 | 388 | 77.1% |
+| 0.61.0 | 3.4 | 6.8 | 4 / 4267 | 334,714 | 394 | 70.3% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `districts` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check61 1747c398d094 0.61.0 6 districts`.
+
+![Waterfront districts at 6 s, 0.60.0 left and 0.61.0 right](preview/mir-61.png)

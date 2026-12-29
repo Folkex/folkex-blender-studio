@@ -672,5 +672,33 @@ export const releases=[
         "frames": 5023
       }
     ]
+  },
+  {
+    "id": "61",
+    "topic": "Port flight",
+    "name": "Waterfront districts",
+    "demo": "coast",
+    "time": 6,
+    "release": "0.61.0",
+    "before": "0.60.0",
+    "after": "0.61.0",
+    "note": "Lay out an old port, a business centre and a marina along the two banks, leaving eleven sites for small public squares.",
+    "tip": "Follow the stepped height profile towards the sea. The city now has 169 occupied parcels and 11 public spaces. Check the left plaza while crossing the bridge.",
+    "base": "1747c398d094",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4265
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 4,
+        "frames": 4267
+      }
+    ]
   }
 ];

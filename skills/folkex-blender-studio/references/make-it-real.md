@@ -164,6 +164,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Continuous tree transitions.** Use `treeDistances(tier)` from [budget.mjs](../scripts/budget.mjs) and pass the final fade flag to the nursery. Keep enough overlap for both representations throughout each cache cell. Check the distant canopy while steering. Screen-door dithering can shimmer at low resolution. Ultra retains all full crowns. [See 0.60.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v60).
 
+**Waterfront districts.** Use `districtPlan(seed,half,blocks)` in [harbour.mjs](../scripts/harbour.mjs). With `harbour(THREE,{districts:true})`, pass its lots to the waterfront module so roofs and street fronts follow the same plan. Preserve the flight channel, traffic lanes and cross-street clearances. This example uses straight banks. [See 0.61.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v61).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

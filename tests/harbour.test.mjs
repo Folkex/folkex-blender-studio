@@ -17,3 +17,16 @@ test("quays, facades and roads share one layout through reversal",()=>{
   city.update({});assert.equal(city.root.children[0].visible,false);
   city.dispose();assert.equal(s.children.length,0);
 });
+
+import {districtPlan} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("port districts reserve squares and respect street setbacks",()=>{
+  const {lots,squares}=districtPlan();
+  assert.equal(lots.length+squares.length,180);assert.ok(squares.length>=8);
+  assert.equal(new Set(lots.map(l=>l.zone)).size,3);
+  for(const lot of lots){
+    const {x,z,row,block,w,l}=lot;
+    assert.ok(Math.abs(Math.abs(x)-89-row*49)+w/2<20);
+    assert.ok(Math.abs(z+320+block*56)+l/2<22.5);
+  }
+  assert.deepEqual(districtPlan(),{lots,squares});
+});

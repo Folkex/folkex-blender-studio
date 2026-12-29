@@ -14,8 +14,30 @@ export function parcels(seed=73,half=54,blocks=18){
   return lots;
 }
 
-export function harbour(T,{seed=73,half=54,blocks=18}={}){
-  const lots=parcels(seed,half,blocks),root=new T.Group(),buildings=new T.Group(),roads=new T.Group(),bridges=new T.Group();
+// Preserve the quay lanes and cross streets. Both banks keep their own
+// waterfront setbacks and centres of activity along the flight corridor.
+export function districtPlan(seed=73,half=54,blocks=18){
+  const lots=[],squares=[];
+  parcels(seed,half,blocks).forEach((base,i)=>{
+    const row=i%5,side=Math.sign(base.x),block=Math.floor(i/5)%blocks;
+    const key=base.tone,station=(block+.5)/blocks;
+    const core=Math.exp(-(((station-(side===1?.56:.39))/.17)**2));
+    const zone=core>.39?"business":station<.46?"old port":"marina";
+    const w=21+12*key,l=24+14*(1-key),height=base.h;
+    const dx=(.5-key)*(36-w)+Math.sin(block*.85+side)*1.4;
+    const dz=(key-.5)*(42-l);
+    const h=(zone==="business"?49:zone==="marina"?13:9)+
+      (.19+.91*core)*height*(row===0?.66:1)+row*2;
+    const lot={...base,x:base.x+side*dx,z:base.z+dz,h,w,l,zone,row,block};
+    if((row===0&&(block+(side>0?2:0))%5===1)||(row===2&&block%7===4)){
+      squares.push(lot);
+    }else lots.push(lot);
+  });
+  return {lots,squares};
+}
+export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
+  const {lots,squares}=districts?districtPlan(seed,half,blocks):{lots:parcels(seed,half,blocks),squares:[]};
+  const root=new T.Group(),buildings=new T.Group(),roads=new T.Group(),bridges=new T.Group();
   root.add(buildings,roads,bridges);
   const pose=new T.Object3D(),items=[],trim=[],streets=[],marks=[],deck=[],cable=[];
   function batch(parent,rows,color,metalness=.12){
@@ -41,6 +63,17 @@ export function harbour(T,{seed=73,half=54,blocks=18}={}){
     items.push([x,2.65+h*.5,z,w,h,l,0,tint]);
     trim.push([x,h+2.8,z,w+1,1,l+1],[x,h+4.8,z,w*.53,4,l*.48]);
     if(h>85)trim.push([x,h+13,z,1,19,1]);
+  }
+  if(squares.length){
+    const walks=[],planters=[],seats=[];
+    for(const {x,z} of squares){
+      walks.push([x,2.71,z,36,.12,39]);
+      for(const side of [-1,1]){
+        planters.push([x+side*10,3,z,11,.62,28]);
+        for(let j=-1;j<=1;j++)seats.push([x+side*3.3,3.13,z+10*j,1.2,.92,5]);
+      }
+    }
+    batch(buildings,walks,0xc4ad91);batch(buildings,planters,0x516a39);batch(buildings,seats,0x926847);
   }
   const mass=batch(buildings,items,0xffffff,.32);
   const lit={value:true},facade={value:false};
@@ -93,9 +126,9 @@ export function harbour(T,{seed=73,half=54,blocks=18}={}){
     }
   }
   batch(bridges,deck,0xdc6942);batch(bridges,cable,0xfff1db);
-  return {root,lots,update(e){
+  return {root,lots,squares,update(e){
     buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;facade.value=!!e.life;
-  },dispose(){root.removeFromParent();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}};
+  },dispose(){root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})}};
 }
 
 // Ray march the visible bank against its own opaque depth. Off-screen rays see sky.

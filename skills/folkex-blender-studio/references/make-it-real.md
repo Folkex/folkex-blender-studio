@@ -196,6 +196,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Slope and moisture stands.** Pass `[x, heightAboveWater, station, metresTall, normalY]` to `woodland` and enable the sixth `update` argument. Use `stand` in [woodland.mjs](../scripts/woodland.mjs) to thin a fixed terrain sample. Use coherent patches for moisture and an independent draw per root. [See 0.73.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v73).
 
+**Frosted branches and winter light.** Pass the final `canopy` switch to `nursery.update` in [woodland.mjs](../scripts/woodland.mjs). Keep bough motion and dither enabled. Use the same wind time for colour and depth and transition detail at 148 m on Ultra, with a 640 m outer range. [See 0.74.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v74).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

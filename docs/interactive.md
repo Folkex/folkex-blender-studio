@@ -49,6 +49,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.71.0](#v71) | Granular snow and compacted ruts | [Still](preview/mir-71.png) · [Movie](video/mir-71.mp4?raw=1) | 10.0 → 10.3 |
 | [0.72.0](#v72) | Blender branch library | [Still](preview/mir-72.png) · [Movie](video/mir-72.mp4?raw=1) | 6.9 → 10.0 |
 | [0.73.0](#v73) | Slope and moisture stands | [Still](preview/mir-73.png) · [Movie](video/mir-73.mp4?raw=1) | 10.0 → 10.0 |
+| [0.74.0](#v74) | Frosted branches and winter light | [Still](preview/mir-74.png) · [Movie](video/mir-74.mp4?raw=1) | 10.0 → 10.1 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -948,3 +949,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `habitat` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check73 61d3bcd1b8e4 0.73.0 4.9 habitat`.
 
 ![Slope and moisture stands at 4.9 s, 0.72.0 left and 0.73.0 right](preview/mir-73.png)
+
+<a id="v74"></a>
+
+## 0.74.0 · Frosted branches and winter light
+
+**[rally · 20 s comparison video](video/mir-74.mp4?raw=1)** · 0.73.0 → 0.74.0 · Still at 8.1 s.
+
+Fit the Blender tree set to the rally, bend loaded tips in wind and let light filter through exposed foliage. Compare the sunlit tops and gaps between dark tips approaching the bend. The light through needles uses a directional approximation. Ultra retains distant sprays in the fade band instead of drawing the whole route at full detail.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.73.0 | 6.6 | 10.0 | 12 / 3396 | 2,332,340 | 305 | 93.5% |
+| 0.74.0 | 6.7 | 10.1 | 24 / 2859 | 2,656,460 | 305 | 96.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (752 frames) · Medium 13.4 ms (510 frames) · Ultra 17.2 ms (407 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `canopy` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check74 12d4382c030f 0.74.0 8.1 canopy`.
+
+![Frosted branches and winter light at 8.1 s, 0.73.0 left and 0.74.0 right](preview/mir-74.png)

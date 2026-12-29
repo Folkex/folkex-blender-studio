@@ -229,12 +229,16 @@ export function conifer(kind,young=false,simple=false){
 export function candidate(distance,simple,near,far){
   return simple?distance>near-21&&distance<far+32:distance<=near+21;
 }
+export function canopyDistances(tier,canopy){
+  return tier==="ultra"&&canopy?[148,640]:treeDistances(tier);
+}
 export function winterBoughs(T,foliage){
+  const canopy={value:false};
   const active={value:false},clock={value:0},view={value:[0,0,0,0]};
   const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
   const motion=shader=>{
-    shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
-    shader.vertexShader=`uniform bool firWeather;
+    shader.uniforms.iceFans=canopy;shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
+    shader.vertexShader=`uniform bool firWeather,iceFans;
       uniform float firTime;
       uniform vec4 forestView;
       attribute float simpleCrown;
@@ -255,6 +259,11 @@ export function winterBoughs(T,foliage){
       if(firWeather){
         float gust=sin(1.62*firTime+phase)+.38*sin(3.7*firTime+.56*phase);
         float root=clamp(position.y,0.,1.);
+        if(iceFans){
+          float eddy=sin(dot(pineBase,vec2(.39,.02))+firTime*3.8+6.*position.y);
+          transformed.xz+=vec2(.011,.027)*eddy*extent*(.72-.42*load)*root;
+          transformed.y-=extent*load*.095*root;
+        }
         transformed.xz+=vec2(.015,.008)*root*root*gust;
         transformed.y-=extent*load*(.168+.037*sin(firTime*2.6+phase+root*7.));
       }`);
@@ -270,7 +279,7 @@ export function winterBoughs(T,foliage){
   depth.onBeforeCompile=motion;
   foliage.onBeforeCompile=shader=>{
     motion(shader);
-    shader.fragmentShader=`uniform bool firWeather;
+    shader.fragmentShader=`uniform bool firWeather,iceFans;
       varying vec3 sprig;
       varying vec2 exposure;
     `+shader.fragmentShader.replace("#include <normal_fragment_maps>",`
@@ -286,12 +295,23 @@ export function winterBoughs(T,foliage){
         diffuseColor.rgb=mix(fir,snow,cover);
         float rim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
         float light=max(0.,dot(normalize(-vViewPosition),mat3(viewMatrix)*normalize(vec3(.83,.52,-.38))));
+        if(iceFans){
+          vec3 solar=normalize(vec3(.83,.52,-.38));
+          float frost=smoothstep(-.24,.61,wn.y+.27*flake+.25*exposure.x-.17);
+          float carry=frost*(.66+.34*exposure.x);
+          vec3 green=vec3(.026,.099,.071)*(.7+.45*flake+.34*sprig.y);
+          diffuseColor.rgb=mix(green,snow,carry);
+          float scatter=(.18+.82*light)*max(0.,dot(-wn,solar))*(1.-carry);
+          totalEmissiveRadiance+=vec3(.148,.236,.077)*scatter+
+            vec3(.114,.159,.26)*carry*rim*(1.-upward);
+        }
         totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
       }`);
   };
-  return {depth,update(t,enabled,d=0,tier="high",fade=false){
+  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false){
+    canopy.value=!!enhanced;
     clock.value=t;active.value=!!enabled;
-    const [near,far]=treeDistances(tier);
+    const [near,far]=canopyDistances(tier,enhanced);
     view.value=[d,Math.min(near,1e5),Math.min(far,1e5),fade?1:0];
   },dispose(){depth.dispose()}};
 }
@@ -299,6 +319,11 @@ export function nursery(T,trunks,offsets,detail){
   const root=new T.Group(),noise=field(1284),groups=[],pose=new T.Object3D(),tint=new T.Color();
   const foliage=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.94,flatShading:true});
   const frost=winterBoughs(T,foliage);
+  const fans=[0,1,2].map(kind=>{
+    const geo=branchMesh(T,kind);
+    geo.setAttribute("simpleCrown",new T.BufferAttribute(new Float32Array(geo.attributes.position.count),1));
+    return geo;
+  });
   for(let kind=0;kind<3;kind++)for(const young of [true,false]){
     const members=[];
     trunks.forEach(([x,y,z,w,h],i)=>{
@@ -313,17 +338,18 @@ export function nursery(T,trunks,offsets,detail){
       geo.setAttribute("color",new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
       const mesh=new T.InstancedMesh(geo,foliage,members.length);
       mesh.customDepthMaterial=frost.depth;mesh.receiveShadow=true;mesh.castShadow=!simple;mesh.frustumCulled=false;
-      groups.push({mesh,members,simple});root.add(mesh);
+      groups.push({mesh,members,simple,geo,kind});root.add(mesh);
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false){
-    frost.update(t,snow,d,tier,fade);
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false){
+    frost.update(t,snow,d,tier,fade,canopy);
     root.visible=!!enabled;if(!enabled)return;
-    const [near,far]=treeDistances(tier);
-    const stamp=[Math.floor(d/7),tier,bound,fade].join("/");
+    const [near,far]=canopyDistances(tier,canopy);
+    const stamp=[Math.floor(d/7),tier,bound,fade,canopy].join("/");
     if(key===stamp)return;key=stamp;
-    for(const {members,mesh,simple} of groups){
+    for(const {members,mesh,simple,geo,kind} of groups){
+      mesh.geometry=canopy&&!simple?fans[kind]:geo;
       let j=0;
       for(const {i,x,y,z,h,station} of members){
         const mode=detail(tier,Math.max(0,Math.abs(station-7*Math.floor(d/7))-21));
@@ -336,7 +362,7 @@ export function nursery(T,trunks,offsets,detail){
       mesh.count=j;mesh.visible=j>0;mesh.instanceMatrix.needsUpdate=true;
       if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
     }
-  },dispose(){root.removeFromParent();frost.dispose();foliage.dispose();for(const {mesh} of groups){mesh.geometry.dispose();mesh.dispose()}}};
+  },dispose(){root.removeFromParent();frost.dispose();foliage.dispose();fans.forEach(g=>g.dispose());for(const {mesh,geo} of groups){geo.dispose();mesh.dispose()}}};
 }
 
 export function habitat(up,y,patch){

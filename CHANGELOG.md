@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.74.0 · Frosted branches and winter light · 29 December 2026
+
+- Fit the Blender tree set to the rally, bend loaded tips in wind and let light filter through exposed foliage.
+- [Matched image, film and timings](docs/interactive.md#v74).
+
 ## 0.73.0 · Slope and moisture stands · 29 December 2026
 
 - Break up repetitive belts of evergreens with gaps on exposed rock and taller, greener stands by the water.

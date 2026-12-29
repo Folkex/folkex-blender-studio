@@ -84,3 +84,10 @@ test("Forest patches keep moist flats, thin outcrops and stop at the treeline",(
   assert.ok(low.size>high.size&&low.hue>high.hue);
   assert.deepEqual(stand(.99,3,.9,.6),low);
 });
+
+import {canopyDistances} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("Winter crowns cap Ultra overlap and keep other route distances",()=>{
+  assert.deepEqual(canopyDistances("high",true),[84,388]);
+  assert.deepEqual(canopyDistances("ultra",false),[Infinity,Infinity]);
+  assert.deepEqual(canopyDistances("ultra",true),[148,640]);
+});

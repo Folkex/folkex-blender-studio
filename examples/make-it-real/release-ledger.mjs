@@ -1036,5 +1036,33 @@ export const releases=[
         "frames": 2863
       }
     ]
+  },
+  {
+    "id": "74",
+    "topic": "Ice Run",
+    "name": "Frosted branches and winter light",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.74.0",
+    "before": "0.73.0",
+    "after": "0.74.0",
+    "note": "Fit the Blender tree set to the rally, bend loaded tips in wind and let light filter through exposed foliage.",
+    "tip": "Compare the sunlit tops and gaps between dark tips approaching the bend. The light through needles uses a directional approximation. Ultra retains distant sprays in the fade band instead of drawing the whole route at full detail.",
+    "base": "12d4382c030f",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 12,
+        "frames": 3396
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 24,
+        "frames": 2859
+      }
+    ]
   }
 ];

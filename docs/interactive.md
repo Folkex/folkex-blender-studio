@@ -35,3 +35,13 @@ The floating sky is original. Treads are pre-existing grooves, independent of th
 On Windows with headless Chrome 159 and an RTX 2080 Super at 1280 × 720, the two 20-second passes followed separate two-second warm-ups. Median / p95 intervals changed from 3.3 / 6.7 ms to 6.7 / 16.7 ms. The enhanced pass exceeded 16.67 ms on 126 of 2334 intervals.
 
 ![Juniper before and after snow banks, cloudy sky, tracks and directional light](preview/mir-rally.png)
+
+<a id="v32"></a>
+
+## 0.32.0 · Coastal city
+
+At 6 s, bare quays become a waterfront with lit towers, streets, bridges and reflected light. Nine switches changed the image individually and returned to the exact starting pixels with the same pose and HUD. The flight follows a fixed channel. Screen-space rays can miss hidden towers or produce streaks near the waterline. Engine glow has its own switch. The city renders into a single-sample target to keep repeated frames stable.
+
+On Windows with headless Chrome 159 and an RTX 2080 Super at 1280 × 720, the two 20-second passes followed separate two-second warm-ups. Median / p95 intervals changed from 3.3 / 3.5 ms to 3.4 / 6.8 ms. The enhanced pass exceeded 16.67 ms on 1 of 4172 intervals.
+
+![The same flight changes from bare quays to a lit city with bridges and water reflections](preview/mir-harbour.png)

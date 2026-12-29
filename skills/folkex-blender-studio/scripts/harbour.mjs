@@ -1,0 +1,131 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+// Seeded waterfront layout in metres. Forward is -Z. Keep bridge decks below the flight.
+export function parcels(seed=73,half=54,blocks=18){
+  if(!Number.isInteger(seed)||!Number.isFinite(half)||half<15||!Number.isInteger(blocks)||blocks<2||blocks>60)
+    throw new RangeError("Check seed, bank clearance and block count");
+  const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+  const lots=[];
+  for(const side of [-1,1])for(let i=0;i<blocks;i++)for(let row=0;row<5;row++){
+    const w=21+rand()*16,l=25+rand()*14,h=18+rand()**1.7*(row===0?85:175);
+    lots.push({x:side*(half+35+row*49),z:-320-i*56,w,l,h,tone:rand()});
+  }
+  return lots;
+}
+
+export function harbour(T,{seed=73,half=54,blocks=18}={}){
+  const lots=parcels(seed,half,blocks),root=new T.Group(),buildings=new T.Group(),roads=new T.Group(),bridges=new T.Group();
+  root.add(buildings,roads,bridges);
+  const pose=new T.Object3D(),items=[],trim=[],streets=[],marks=[],deck=[],cable=[];
+  function batch(parent,rows,color,metalness=.12){
+    const material=new T.MeshStandardMaterial({color,roughness:.34,metalness});
+    const mesh=new T.InstancedMesh(new T.BoxGeometry(),material,rows.length);
+    rows.forEach(([x,y,z,w,h,d,r=0,tint],i)=>{
+      pose.position.set(x,y,z);pose.scale.set(w,h,d);pose.rotation.z=r;pose.updateMatrix();
+      mesh.setMatrixAt(i,pose.matrix);
+      if(tint)mesh.setColorAt(i,tint);
+    });
+    parent.add(mesh);return mesh;
+  }
+  const base=[];
+  for(const side of [-1,1]){
+    const z=-292-blocks*28;
+    base.push([side*(half+141),.1,z,282,5,blocks*56]);
+    for(let i=0;i<=5;i++)streets.push([side*(half+10+i*49),2.66,z,9,.06,blocks*56]);
+    for(let i=0;i<=blocks;i++)streets.push([side*(half+134),2.67,-292-i*56,263,.08,11]);
+    for(let i=0;i<blocks*7;i++)marks.push([side*(half+10),2.73,-294-i*8,.31,.06,4]);
+  }
+  for(const {x,z,w,l,h,tone} of lots){
+    const tint=new T.Color().setHSL(.56+.083*tone,.23,.23+.4*tone);
+    items.push([x,2.65+h*.5,z,w,h,l,0,tint]);
+    trim.push([x,h+2.8,z,w+1,1,l+1],[x,h+4.8,z,w*.53,4,l*.48]);
+    if(h>85)trim.push([x,h+13,z,1,19,1]);
+  }
+  const mass=batch(buildings,items,0xffffff,.32);
+  const lit={value:true};
+  mass.material.onBeforeCompile=shader=>{
+    shader.uniforms.windowsOn=lit;
+    shader.vertexShader="varying vec3 tower;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\ntower=(instanceMatrix*vec4(position,1.)).xyz;");
+    shader.fragmentShader="uniform bool windowsOn;varying vec3 tower;\n"+shader.fragmentShader.replace(
+      "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
+      if(windowsOn){
+        vec2 p=vec2((tower.x+tower.z)*.356,tower.y*.31);
+        vec2 f=fract(p);
+        float pane=step(.085,f.x)*step(.17,f.y)*step(f.y,.91);
+        float light=fract(sin(dot(floor(p),vec2(17.35,64.23)))*925.47);
+        totalEmissiveRadiance+=pane*step(.805,light)*vec3(.92,.44,.16)*(.5+light);
+        diffuseColor.rgb*=mix(vec3(1.36),vec3(.23,.42,.64),pane);
+        totalEmissiveRadiance+=vec3(.12,.17,.22)*pane*max(0.,normal.y+.5);
+      }`);
+  };
+  batch(root,base,0x9b9b9d);batch(buildings,trim,0xb2bdca);
+  batch(roads,streets,0x26394c);batch(roads,marks,0xffdd82);
+  for(let i=2;i<=blocks;i+=6){
+    const z=-292-56*i;
+    deck.push([0,6,z,2*half+22,2,11]);
+    for(const side of [-1,1]){
+      const x=side*(half-12);
+      deck.push([x,12,z,4,32,3]);
+      for(let j=1;j<=8;j++){
+        const dx=side*j*4;
+        cable.push([x-dx*.5,17,z,Math.hypot(dx,20),.34,.34,Math.atan2(20,dx)]);
+      }
+    }
+  }
+  batch(bridges,deck,0xdc6942);batch(bridges,cable,0xfff1db);
+  return {root,lots,update(e){
+    buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;
+  },dispose(){root.removeFromParent();root.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}};
+}
+
+// Ray march the visible bank against its own opaque depth. Off-screen rays see sky.
+export function channelWater(T,renderer,w,h){
+  const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
+  const u={t:{value:0},colour:{value:target.texture},depthMap:{value:target.depthTexture},
+    ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
+  const plane=new T.Mesh(new T.PlaneGeometry(5400,7000),new T.ShaderMaterial({uniforms:u,
+    vertexShader:`varying vec3 wp;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
+    fragmentShader:`varying vec3 wp;
+      uniform sampler2D depthMap,colour;uniform float t;uniform bool ripples,ssr;
+      uniform vec2 clip;uniform mat4 projectionMatrix;
+      void main(){
+        vec3 v=normalize(wp-cameraPosition);
+        float a=sin(dot(wp.xz,vec2(.18,.56))+t*2.)+.29*sin(wp.z*3.4-t*3.);
+        float b=sin(dot(wp.xz,vec2(.66,1.4))-t*1.4)+.42*sin(wp.x*2.+wp.z*5.+t);
+        vec3 n=normalize(vec3(.031*b,1.,.072*a)*float(ripples)+vec3(0.,.001,0.));
+        vec3 r=reflect(v,n);
+        vec3 sky=mix(vec3(.34,.52,.8),vec3(1.2,.65,.32),pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),8.));
+        vec3 reflected=sky;
+        if(ssr){
+          vec3 start=(viewMatrix*vec4(wp,1.)).xyz,dir=mat3(viewMatrix)*r;
+          for(int i=1;i<=30;i++){
+            float fi=float(i);
+            vec3 p=start+dir*(fi*1.1+fi*fi*.38);
+            vec4 q=projectionMatrix*vec4(p,1.);
+            vec2 uv=.5+.5*q.xy/q.w;
+            float edge=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
+            if(edge<=0.||q.w<=0.)break;
+            float z=texture2D(depthMap,uv).x;
+            float hit=-p.z-clip.x*clip.y/(clip.y-z*(clip.y-clip.x));
+            if(hit>=0.&&hit<4.+fi*.86&&z<.99999){
+              reflected=mix(sky,texture2D(colour,uv).rgb,smoothstep(.0,.085,edge));break;
+            }
+          }
+        }
+        float glint=pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),300.);
+        vec3 water=mix(vec3(.023,.145,.19),reflected,.21+.65*pow(1.-max(.0,-dot(v,n)),3.));
+        gl_FragColor=vec4(water+glint*vec3(2.,1.2,.53),1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`}));
+  plane.rotation.x=-Math.PI/2;plane.position.z=-1200;
+  return {plane,prepare(scene,camera,time,e){
+    u.clip.value.set(camera.near,camera.far);u.t.value=time;
+    u.ripples.value=!!e.waves;u.ssr.value=!!e.reflections;
+    if(!u.ssr.value)return;
+    const prev=renderer.getRenderTarget(),visible=plane.visible;
+    try{plane.visible=false;renderer.setRenderTarget(target);renderer.render(scene,camera)}
+    finally{renderer.setRenderTarget(prev);plane.visible=visible}
+  },dispose(){plane.removeFromParent();plane.geometry.dispose();plane.material.dispose();target.dispose()}};
+}

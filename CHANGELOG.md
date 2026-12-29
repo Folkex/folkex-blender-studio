@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.0 · Coastal city · 29 December 2026
+
+- Generate a waterfront city with roads and cable bridges. Trace reflections against the current view and fade to sky at its edges.
+- See the [matched comparison and validation](docs/interactive.md#v32).
+
 ## 0.31.0 · Snow rally · 29 December 2026
 
 - Add a driveable snow course, twelve independent visual controls and a measured replay through the frozen crossing.

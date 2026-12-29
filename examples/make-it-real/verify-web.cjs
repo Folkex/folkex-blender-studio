@@ -37,7 +37,11 @@ async function verify(){
     const a=await capture(true,time), b=await capture(false,time), back=await capture(true,time);
     assert.deepEqual(a.state,b.state);
     assert.ok(a.data!==b.data,"No visual change");
-    assert.ok(back.data===a.data,"Restoration changed pixels");
+    if(back.data!==a.data){
+      for(const [key,frame] of [["a",a],["b",b],["restored",back]])
+        write(key+".png",Buffer.from(frame.data,"base64"));
+      throw new Error("Restoration changed pixels");
+    }
     for(const [name,frame] of [["before",a],["after",b]])write(name+".png",Buffer.from(frame.data,"base64"));
     const pair=await page.evaluate(async ([a,b])=>{
       const c=document.createElement("canvas"),ctx=c.getContext("2d");

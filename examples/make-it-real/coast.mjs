@@ -1,0 +1,58 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+import {harbour,channelWater} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
+import {outdoorLayers} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
+import {surfacePass} from "../../skills/folkex-blender-studio/scripts/physical.mjs";
+import {aircraft} from "./plane.mjs";
+import {driver,random} from "./track.mjs";
+export function create(T,renderer){
+  const world=new T.Scene(),camera=new T.PerspectiveCamera(49,16/9,.8,2900),player=driver();
+  const jet=aircraft(),city=harbour(T),water=channelWater(T,renderer,960,540);
+  // Keep overlapping nozzle trim in a fixed draw order across material swaps.
+  let order=0;
+  jet.traverse(o=>{if(o.isMesh)o.renderOrder=++order});
+  const sun=new T.DirectionalLight(0xffc28d,3.2),direction=[.18,.25,-1];
+  sun.position.fromArray(direction);
+  const air=outdoorLayers(T,{direction,altitude:670,cover:.48,cloudSteps:48});
+  const rand=random(73),cliffs=new T.Group();
+  for(const side of [-1,1]){
+    const g=new T.PlaneGeometry(1,1,50,100),v=g.attributes.position;
+    for(let i=0;i<v.count;i++){
+      const d=-300+Math.floor(i/51)*20,k=(i%51)/50;
+      const start=d>270?321:65+20*Math.sin(d*.022);
+      const h=(.6+.26*Math.sin(d*.014+k*8)+.18*Math.cos(d*.037+k*17)+.22*rand())*Math.pow(k,.54)*302;
+      v.setXYZ(i,side*(start+k*620),h-8,-d);
+    }
+    g.computeVertexNormals();
+    cliffs.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0x456576,flatShading:true,side:T.DoubleSide})));
+  }
+  world.background=new T.Color(0x8fc1e7);world.fog=new T.FogExp2(0xfbcdb5,.0017);
+  world.add(air.sky,sun,new T.HemisphereLight(0xfff1ed,0x91aadb,1.6),jet,cliffs,water.plane,city.root);
+  // Composite additive exhaust in floating point, then quantize once.
+  const plate=new T.WebGLRenderTarget(1280,720,{type:T.HalfFloatType,samples:0});
+  const screen=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  screen.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:plate.texture,depthTest:false})));
+  let finish;
+  function draw(p,flags,before){
+    const e=before?{}:flags,t=p.t,z=-p.d*3.23,x=11*Math.sin(t*.91)+p.x*2.6;
+    const y=39+7*Math.sin(.68*t)+Math.max(0,t-13)*7;
+    jet.position.set(x,y,z);jet.rotation.set(.04,-.103*Math.cos(t*.91),.35*Math.sin(t*.91)-.2*p.steer);
+    jet.userData.exhaust(t,!!e.exhaust);
+    camera.position.set(x+6*Math.cos(t*.65),y+8,z+25);
+    camera.lookAt(x*.77,y-2,z-22);
+    camera.rotateZ(.052*Math.sin(t*.91));
+    if(e.finish&&!finish)finish=surfacePass(T,jet,{"Enamel white":"enamel","Enamel signal":"signal",
+      Glass:"canopy","Aluminum rim":"alloy","Metal charcoal":"graphite"});
+    else if(!e.finish&&finish){finish.restore();finish=null}
+    city.update(e);air.sky.visible=!!e.clouds;air.update(t);
+    water.prepare(world,camera,t,e);
+    renderer.setRenderTarget(plate);
+    try{renderer.render(world,camera)}finally{renderer.setRenderTarget(null)}
+    renderer.render(screen,ortho);
+  }
+  return {...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
+    layers:[["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
+      ["reflections","Water reflections"],["waves","Wave normals"],["clouds","Cloud volume"],["finish","Jet surfaces"]],
+    draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray()}),
+    hud:p=>Math.round(p.speed*3.23*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
+}

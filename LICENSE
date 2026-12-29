@@ -74,6 +74,7 @@ SPDX-License-Identifier: MIT
   examples/make-it-real/export_volume.py, the installer,
   scripts/replay.mjs,
   scripts/winter.mjs,
+  scripts/harbour.mjs,
   scripts/make-real.mjs, scripts/outdoor.mjs, scripts/physical.mjs, scripts/flight-effects.mjs, scripts/airflow.mjs and the JavaScript examples,
   standalone tests and original Folkex artwork are available under MIT,
   subject to the exclusions below. Keep the copyright and permission notice.

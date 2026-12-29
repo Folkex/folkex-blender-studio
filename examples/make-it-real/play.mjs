@@ -11,6 +11,8 @@ export function start(create){
   const game=create(T,renderer);
   $("title").textContent=document.title=game.title;
   $("help").textContent=game.help;
+  const verb=game.verb||"Drive";
+  $("drive").textContent=verb;
   const held=new Set(),inputs=[];
   let time=6,playing=false,live=false,prior=0,before=false,busy=false;
   let effects=Object.fromEntries(game.layers.map(([k])=>[k,true]));
@@ -23,7 +25,7 @@ export function start(create){
     $("clock").value=time;
     $("stamp").textContent=time.toFixed(2)+" s";
     $("swap").textContent=before?"Show upgrade":"Show original";
-    $("mode").textContent=(live?"Driving":"Replay")+"  /  "+(before?"Original":"Enhanced");
+    $("mode").textContent=(live?(verb==="Drive"?"Driving":"Flying"):"Replay")+"  /  "+(before?"Original":"Enhanced");
     $("play").textContent=playing?"Pause":"Play";
     $("clock").disabled=busy||live;
   }
@@ -51,7 +53,7 @@ export function start(create){
   $("play").onclick=run;$("swap").onclick=toggle;
   $("drive").onclick=()=>{
     live=!live;playing=live;time=0;game.reset();held.clear();
-    $("drive").textContent=live?"End drive":"Drive";
+    $("drive").textContent=live?"End run":verb;
     draw();
   };
   $("clock").oninput=()=>{time=Number($("clock").value);playing=false;draw()};
@@ -67,7 +69,7 @@ export function start(create){
     b.onlostpointercapture=()=>held.delete(b.dataset.key);
   }
   async function measure(device,progress,all=false,signal){
-    if(busy||live)throw new Error("End the drive to compare the replay");
+    if(busy||live)throw new Error("End the run to compare the replay");
     const save={effects,before,time,playing};
     busy=true;playing=false;$("desk").disabled=true;
     return replay({device,route:game.title+" · 1280x720 · fixed route",progress,signal,
@@ -79,7 +81,7 @@ export function start(create){
   let controller;
   $("measure").onclick=async()=>{
     if(controller){controller.abort();return}
-    if(live){$("result").textContent="End the drive first";return}
+    if(live){$("result").textContent="End the run first";return}
     controller=new AbortController();$("json").hidden=true;$("measure").textContent="Cancel";
     try{
       const r=await measure("Local browser",(id,i,n)=>$("result").textContent=(i+1)+" / "+n+" · "+id,$("full").checked,controller.signal);

@@ -140,6 +140,12 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Coastal city
+
+Use [harbour.mjs](../scripts/harbour.mjs) for a new straight channel in metres. Call harbour(THREE, {seed,half,blocks}), add its root once and update the city, roads, bridges and windows flags without moving the banks. Keep flight above the deck and pylons. Author a new placement transform for curved shores. Check street crossings at a grazing angle.
+
+Add the plane from channelWater(THREE,renderer,width,height). Call prepare(scene,camera,seconds,{waves,reflections}) before drawing the visible view. Use a perspective camera with a fixed clipping range. Thirty increasing depth probes trace visible features. Missing hits and the outer screen band use an analytical sky. Look for disocclusion, clipped silhouettes and disconnected reflections. Dispose both helpers after use. [Example](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/coast.mjs).
+
 ### Snow rally
 
 Start with the vehicle and the original steering clock. Inspect [Juniper](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/rally.mjs) and [winter.mjs](../scripts/winter.mjs). Use treadMap with a lateral 0–1 UV across four metres, longitudinal repeats every four metres and verified axle spacing. Sample sprayRate per wheel with speed and normalized slip. A stationary wheel contributes zero spray. The generated floating winter sky is for new studies only. Preserve any assigned environment. Use roadFinish on a private fixed-size target with matched near and far planes. Dispose the pass and owned textures afterwards.

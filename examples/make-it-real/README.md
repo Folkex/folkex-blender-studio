@@ -856,3 +856,7 @@ node examples/make-it-real/verify-web.cjs build/juniper --measure
 ```
 
 Open the generated index. Select Drive and use arrows or the on-screen keys to steer, accelerate and brake for 20 seconds. End drive to seek the fixed 60 Hz tape. B changes the treatment at any time. Check the forest at 6 s and the frozen crossing at 10 s. Select Measure for two runs, or Isolate each layer for fourteen. The same instructions apply to the other play examples. [Results and limits](../../docs/interactive.md#v31).
+
+### Sundown · Port flight
+
+Build with `node examples/make-it-real/play.cjs coast build/port` and check with `node examples/make-it-real/verify-web.cjs build/port --measure`. Use Fly to bank and change speed. Compare the channel at 6 s, the last bridge at 10 s and the open sea at 17 s. Windows require tower blocks. The deck and foundations use a straight local channel. [Results](../../docs/interactive.md#v32).

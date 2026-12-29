@@ -48,7 +48,7 @@ export function wake(T,{count=1800,seed=18,spacing=.96}={}){
 
 // Reproject the depth of a rigid world into the earlier view.
 // Render the HUD separately. Near chase vehicles stay sharp inside protectedMetres.
-export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22}={}){
+export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filters=[]}={}){
   if(![width,height].every(n=>Number.isInteger(n)&&n>0&&n<=8192)||
       !(Number.isFinite(protectedMetres)&&protectedMetres>=0&&maxPixels>0&&maxPixels<=64))
     throw new RangeError("Invalid pass dimensions or limits");
@@ -56,13 +56,17 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22}={})
   const u={source:{value:target.texture},zMap:{value:target.depthTexture},
     size:{value:new T.Vector2(width,height)},protect:{value:protectedMetres},cap:{value:maxPixels},
     history:{value:new T.Matrix4()},nearFar:{value:new T.Vector2()},enabled:{value:false}};
+  u.clipToWorld={value:new T.Matrix4()};u.eye={value:new T.Vector3()};
+  for(const filter of filters)Object.assign(u,filter.uniforms);
   const m=new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 tex;void main(){tex=uv;gl_Position=vec4(position.xy,0.,1.);}`,
     fragmentShader:`
       varying vec2 tex;
       uniform sampler2D source,zMap;
       uniform vec2 size,nearFar;
-      uniform mat4 history;
+      uniform mat4 history,clipToWorld;
+      uniform vec3 eye;
+      ${filters.map(f=>f.shader).join("\n")}
       uniform float cap,protect;
       uniform bool enabled;
       float depth(float z){return nearFar.x*nearFar.y/mix(nearFar.y,nearFar.x,z);}
@@ -86,7 +90,12 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22}={})
         return base/n;
       }
       void main(){
-        gl_FragColor=vec4(sampleMotion(),1.);
+        float z=texture2D(zMap,tex).x;
+        vec4 point=clipToWorld*vec4(vec3(tex,z)*2.-1.,1.);
+        vec3 worldAt=point.xyz/max(.000001,point.w);
+        vec3 color=sampleMotion();
+        ${filters.map(f=>"color="+f.call+"(color,worldAt,eye,z);").join("\n")}
+        gl_FragColor=vec4(color,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
@@ -97,6 +106,8 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22}={})
     if(!camera.isPerspectiveCamera||previous&&!previous.isPerspectiveCamera)
       throw new Error("Provide a perspective view");
     camera.updateWorldMatrix(true,false);previous?.updateWorldMatrix(true,false);
+    u.clipToWorld.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse);
+    u.eye.value.setFromMatrixPosition(camera.matrixWorld);
     u.enabled.value=!!previous;
     u.nearFar.value.set(camera.near,camera.far);
     if(previous)u.history.value.copy(previous.projectionMatrix).multiply(previous.matrixWorldInverse)

@@ -15,6 +15,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.39.0](#v39) | Blender vehicle details | [Still](preview/mir-39.png) · [Movie](video/mir-39.mp4?raw=1) | 9.9 → 6.9 |
 | [0.40.0](#v40) | Weathered vehicle finishes | [Still](preview/mir-40.png) · [Movie](video/mir-40.mp4?raw=1) | 10.0 → 9.9 |
 | [0.41.0](#v41) | Valley lighting | [Still](preview/mir-41.png) · [Movie](video/mir-41.mp4?raw=1) | 10.0 → 10.2 |
+| [0.42.0](#v42) | Atmospheric perspective | [Still](preview/mir-42.png) · [Movie](video/mir-42.mp4?raw=1) | 16.8 → 16.8 |
 <!-- ledger -->
 
 ## Original studies
@@ -205,3 +206,20 @@ Check the shaded river bank and engine rims during the bank. A moving shadow box
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `light` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check41 77534ddd53dc 0.41.0 7 light`.
 
 ![Valley lighting at 7 s, 0.40.0 on the left and 0.41.0 on the right](preview/mir-41.png)
+
+<a id="v42"></a>
+
+## 0.42.0 · Atmospheric perspective
+
+**[chase · 20 s comparison video](video/mir-42.mp4?raw=1)** · 0.41.0 → 0.42.0 · Still at 10 s.
+
+The low bend now recedes through cooler air with a directional warm haze near the sun. Check separation of high ridges from nearer banks. The depth pass leaves the sky, the nearest 32 metres and the separately drawn instruments alone. Single scattering is an approximation. An initial trial washed out the upper slopes. A lower optical density and a capped in-scattering term recover the ridgeline in the published run.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.41.0 | 13.3 | 16.8 | 176 / 1447 |
+| 0.42.0 | 13.3 | 16.8 | 181 / 1448 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `air` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check42 832af17ac753 0.42.0 10 air`.
+
+![Atmospheric perspective at 10 s, 0.41.0 on the left and 0.42.0 on the right](preview/mir-42.png)

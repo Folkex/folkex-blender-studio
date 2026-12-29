@@ -86,6 +86,7 @@ SPDX-License-Identifier: MIT
   scripts/trim.mjs,
   scripts/patina.mjs,
   scripts/alpine-light.mjs,
+  scripts/airlight.mjs,
   scripts/make-real.mjs, scripts/outdoor.mjs, scripts/physical.mjs, scripts/flight-effects.mjs, scripts/airflow.mjs and the JavaScript examples,
   standalone tests and original Folkex artwork are available under MIT,
   subject to the exclusions below. Keep the copyright and permission notice.

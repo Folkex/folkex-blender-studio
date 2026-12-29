@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Atmospheric perspective
+
+Use [airlight.mjs](../scripts/airlight.mjs). Pass the object returned by `airlight(T, direction)` in the `filters` array of `velocityPass`. Call its `update(enabled)` before drawing. Reduce existing fog to avoid doubling the effect. The pass expects a perspective camera, a linear render target and metre units. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v42).
+
 ### Valley lighting
 
 Use [alpine-light.mjs](../scripts/alpine-light.mjs). Use `alpineLight(T, renderer, world, sun, fill, roots)` on a directional light and hemisphere fill dedicated to the scene. Update with the subject position and enabled flag. Install after assigning the sky, keep the shadow radius close to the action and call `dispose()` before releasing the scene. The moving light target leaves the camera and vehicle untouched. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v41).

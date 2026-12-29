@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.42.0 · Atmospheric perspective · 29 December 2026
+
+- Reconstruct visible distances from depth and vary scattering with elevation and the angle to the sun.
+- See the [matched comparison and validation](docs/interactive.md#v42).
+
 ## 0.41.0 · Valley lighting · 29 December 2026
 
 - Follow the jet with a shadow volume and light vehicle surfaces from a high dynamic range sky and ground probe.

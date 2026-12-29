@@ -616,5 +616,33 @@ export const releases=[
         "frames": 1561
       }
     ]
+  },
+  {
+    "id": "59",
+    "topic": "Ice Run",
+    "name": "Snow-laden branches",
+    "demo": "rally",
+    "time": 5,
+    "release": "0.59.0",
+    "before": "0.58.0",
+    "after": "0.59.0",
+    "note": "Weight individual tree fans with patchy snow, bend their tips in passing gusts and add backlit edges.",
+    "tip": "Look for broken snow patches on the near trees. Branches bend about the planted base, with the same gust phase in the shadow pass. The light transmission is an approximate rim response.",
+    "base": "57bdb946998c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4882
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 10,
+        "frames": 4294
+      }
+    ]
   }
 ];

@@ -38,3 +38,14 @@ test("river ground cover avoids water, bare cliffs and high rocks",()=>{
   assert.equal(habitat(.88,4,.1),0);
   assert.ok(habitat(.9,3,.6)>habitat(.9,48,.6));
 });
+
+import {winterBoughs} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("needle and shadow deformation share the simulation clock and bypass",()=>{
+  const m={},f=winterBoughs({MeshDepthMaterial:class{dispose(){}}},m);
+  const fresh=()=>({vertexShader:"#include <begin_vertex>",fragmentShader:"",uniforms:{}});
+  const a=fresh(),b=fresh();m.onBeforeCompile(a);f.depth.onBeforeCompile(b);
+  f.update(7,true);
+  assert.equal(a.uniforms.firTime.value,7);assert.equal(a.uniforms.firTime,b.uniforms.firTime);
+  assert.equal(a.vertexShader,b.vertexShader);f.update(.4,false);
+  assert.equal(b.uniforms.firWeather.value,false);f.dispose();
+});

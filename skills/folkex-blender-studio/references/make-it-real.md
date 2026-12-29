@@ -160,6 +160,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Riparian shrubs and grasses.** Build `understory(THREE, banks)` with the two full resolution indexed meshes before reducing terrain detail. Update it after lighting with station, switch and view range. Exclude water and cliff faces using `habitat`. Check for ground contact before extending the planting radius. [See 0.58.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v58).
 
+**Snow-laden branches.** Feed `nursery.update` the replay seconds and snow switch after the surface-binding flag. Pass the same deformation to the cascaded shadow material. Use the world normal and local fan coordinates to separate exposed snow from dark foliage. Recheck branch bases after wind changes. [See 0.59.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v59).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

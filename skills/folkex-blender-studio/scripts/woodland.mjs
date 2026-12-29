@@ -151,9 +151,59 @@ export function conifer(kind,young=false,simple=false){
   }
   return {pos,colors};
 }
+// Snow clings to upper fans. The same displacement runs in the shadow pass.
+export function winterBoughs(T,foliage){
+  const active={value:false},clock={value:0};
+  const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
+  const motion=shader=>{
+    shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
+    shader.vertexShader=`uniform bool firWeather;
+      uniform float firTime;
+      varying vec3 sprig;
+      varying vec2 exposure;
+    `+shader.vertexShader.replace("#include <begin_vertex>",`
+      #include <begin_vertex>
+      sprig=position;
+      vec2 pineBase=instanceMatrix[3].xz;
+      float phase=dot(pineBase,vec2(.13,.063));
+      float load=.62+.32*cos(phase*3.3);
+      float extent=length(position.xz);
+      exposure=vec2(load,phase);
+      if(firWeather){
+        float gust=sin(1.62*firTime+phase)+.38*sin(3.7*firTime+.56*phase);
+        float root=clamp(position.y,0.,1.);
+        transformed.xz+=vec2(.015,.008)*root*root*gust;
+        transformed.y-=extent*load*(.168+.037*sin(firTime*2.6+phase+root*7.));
+      }`);
+  };
+  depth.onBeforeCompile=motion;
+  foliage.onBeforeCompile=shader=>{
+    motion(shader);
+    shader.fragmentShader=`uniform bool firWeather;
+      varying vec3 sprig;
+      varying vec2 exposure;
+    `+shader.fragmentShader.replace("#include <normal_fragment_maps>",`
+      #include <normal_fragment_maps>
+      if(firWeather&&length(sprig.xz)>.014){
+        vec3 wn=normalize(normal*mat3(viewMatrix));
+        vec3 p=sprig*vec3(153.,107.,193.);
+        float flake=.48*sin(p.y+p.x+sin(p.z))+.32*cos(p.z-p.x)+.2*sin(p.y*2.71+exposure.y);
+        float upward=.46+.54*wn.y;
+        float cover=smoothstep(.78,1.16,upward*.83+.54*exposure.x+.27*flake+.31*diffuseColor.b);
+        vec3 fir=mix(vec3(.009,.036,.027),vec3(.066,.138,.085),.5+.4*flake);
+        vec3 snow=vec3(.77,.84,.94)*(.87+.18*flake);
+        diffuseColor.rgb=mix(fir,snow,cover);
+        float rim=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
+        float light=max(0.,dot(normalize(-vViewPosition),mat3(viewMatrix)*normalize(vec3(.83,.52,-.38))));
+        totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
+      }`);
+  };
+  return {depth,update(t,enabled){clock.value=t;active.value=!!enabled},dispose(){depth.dispose()}};
+}
 export function nursery(T,trunks,offsets,detail){
   const root=new T.Group(),noise=field(1284),groups=[],pose=new T.Object3D(),tint=new T.Color();
   const foliage=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.94,flatShading:true});
+  const frost=winterBoughs(T,foliage);
   for(let kind=0;kind<3;kind++)for(const young of [true,false]){
     const members=[];
     trunks.forEach(([x,y,z,w,h],i)=>{
@@ -166,12 +216,13 @@ export function nursery(T,trunks,offsets,detail){
       geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));
       geo.setAttribute("color",new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
       const mesh=new T.InstancedMesh(geo,foliage,members.length);
-      mesh.receiveShadow=true;mesh.castShadow=!simple;mesh.frustumCulled=false;
+      mesh.customDepthMaterial=frost.depth;mesh.receiveShadow=true;mesh.castShadow=!simple;mesh.frustumCulled=false;
       groups.push({mesh,members,simple});root.add(mesh);
     }
   }
   let key="";
-  return {root,update(d,tier,enabled,bound){
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false){
+    frost.update(t,snow);
     root.visible=!!enabled;if(!enabled)return;
     const stamp=[Math.floor(d/7),tier,bound].join("/");
     if(key===stamp)return;key=stamp;
@@ -188,7 +239,7 @@ export function nursery(T,trunks,offsets,detail){
       mesh.count=j;mesh.visible=j>0;mesh.instanceMatrix.needsUpdate=true;
       if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
     }
-  },dispose(){root.removeFromParent();foliage.dispose();for(const {mesh} of groups){mesh.geometry.dispose();mesh.dispose()}}};
+  },dispose(){root.removeFromParent();frost.dispose();foliage.dispose();for(const {mesh} of groups){mesh.geometry.dispose();mesh.dispose()}}};
 }
 
 export function habitat(up,y,patch){

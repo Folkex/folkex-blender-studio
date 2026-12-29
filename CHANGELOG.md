@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.59.0 · Snow-laden branches · 29 December 2026
+
+- Weight individual tree fans with patchy snow, bend their tips in passing gusts and add backlit edges.
+- [Matched image, film and timings](docs/interactive.md#v59).
+
 ## 0.58.0 · Riparian shrubs and grasses · 29 December 2026
 
 - Grow patchy grasses and broad shrubs between trees on the lower valley banks.

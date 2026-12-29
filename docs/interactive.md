@@ -32,6 +32,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.56.0](#v56) | Surface planting | [Still](preview/mir-56.png) · [Movie](video/mir-56.mp4?raw=1) | 10.0 → 10.0 |
 | [0.57.0](#v57) | Alpine conifer varieties | [Still](preview/mir-57.png) · [Movie](video/mir-57.mp4?raw=1) | 6.7 → 6.7 |
 | [0.58.0](#v58) | Riparian shrubs and grasses | [Still](preview/mir-58.png) · [Movie](video/mir-58.mp4?raw=1) | 16.5 → 16.8 |
+| [0.59.0](#v59) | Snow-laden branches | [Still](preview/mir-59.png) · [Movie](video/mir-59.mp4?raw=1) | 6.7 → 6.8 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -572,3 +573,22 @@ The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Su
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `cover` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check58 b8dff9ed76be 0.58.0 3 cover`.
 
 ![Riparian shrubs and grasses at 3 s, 0.57.0 left and 0.58.0 right](preview/mir-58.png)
+
+<a id="v59"></a>
+
+## 0.59.0 · Snow-laden branches
+
+**[rally · 20 s comparison video](video/mir-59.mp4?raw=1)** · 0.58.0 → 0.59.0 · Still at 5 s.
+
+Weight individual tree fans with patchy snow, bend their tips in passing gusts and add backlit edges. Look for broken snow patches on the near trees. Branches bend about the planted base, with the same gust phase in the shadow pass. The light transmission is an approximate rim response.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.58.0 | 3.4 | 6.7 | 0 / 4882 | 1,763,794 | 298 | 74.6% |
+| 0.59.0 | 3.4 | 6.8 | 10 / 4294 | 1,763,794 | 298 | 80.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `boughs` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check59 57bdb946998c 0.59.0 5 boughs`.
+
+![Snow-laden branches at 5 s, 0.58.0 left and 0.59.0 right](preview/mir-59.png)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.0 · Adaptive forest detail · 29 December 2026
+
+- Adjust scenery detail from measured frame intervals. Lock replay quality and check touch controls in both orientations.
+- See the [matched comparison and validation](docs/interactive.md#v34).
+
 ## 0.33.0 · Mountain pursuit · 29 December 2026
 
 - Add seeded GPU exhaust and reconstruct motion from depth and camera velocity. Compare both aircraft on a replayable river course.

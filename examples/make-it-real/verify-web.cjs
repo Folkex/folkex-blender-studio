@@ -4,6 +4,7 @@
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const {pathToFileURL}=require("node:url");
 const directory=path.resolve(process.argv[2]), measured=process.argv.includes("--measure");
+const tune=process.argv.includes("--tune");
 async function verify(){
   const browser=await require("playwright").chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});
   try{
@@ -23,19 +24,28 @@ async function verify(){
     const write=(name,data)=>fs.writeFileSync(path.join(directory,name),data,{flag:"wx"});
     const flight=await page.evaluate(()=>typeof window.compareFlight==="function");
     const capture=async(before,time)=>{
-      const result=await page.evaluate(({before,time,flight})=>{
+      const result=await page.evaluate(({before,time,flight,tune})=>{
         if(flight)window.shot(before?"before":"studio",time);
-        else window.demo.seek(before,time);
+        else {
+          if(tune)document.getElementById("tier").value=before?"ultra":"high";
+          window.demo.seek(tune?false:before,time);
+        }
         const main=document.querySelector("canvas");
         const state=flight?window.flightState():window.demo.state();
-        return {data:main.toDataURL().split(",")[1],state:flight?
+        return {stats:flight?null:window.demo.stats(),data:main.toDataURL().split(",")[1],state:flight?
           {ship:state.ship,camera:state.camera}:state};
-      },{before,time,flight});
+      },{before,time,flight,tune});
       return result;
     };
     const time=flight?2.8:6;
     const a=await capture(true,time), b=await capture(false,time), back=await capture(true,time);
     assert.deepEqual(a.state,b.state);
+    if(tune){
+      console.log("Ultra",a.stats,"High",b.stats);
+      assert.ok(b.stats.triangles<a.stats.triangles,"No reduction in submitted triangles");
+      await page.selectOption("#tier","high");
+      await page.check("#tune");
+    }
     assert.ok(a.data!==b.data,"No visual change");
     if(back.data!==a.data){
       for(const [key,frame] of [["a",a],["b",b],["restored",back]])
@@ -85,7 +95,7 @@ async function verify(){
       await page.setViewportSize({width:390,height:844});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Narrow overflow");
       await page.setViewportSize({width:1440,height:980});
-      await capture(true,time);
+      await capture(!tune,time);
     }
     if(measured){
       await page.exposeFunction("reportProgress",id=>console.log("Replay",id));
@@ -93,6 +103,7 @@ async function verify(){
         window.compareFlight(device,()=>window.shot("before",2.8),window.reportProgress):
         window.demo.measure(device,window.reportProgress),{device,flight});
       write("metrics.json",JSON.stringify(report,null,2));
+      if(tune)assert.match(report.route,/Ultra vs high/);
       console.table(report.runs);
     }
     assert.deepEqual(errors,[]);

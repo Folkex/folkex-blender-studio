@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+When frame intervals exceed the budget, use [budget.mjs](scripts/budget.mjs) to adjust scenery with [adaptive forest detail](references/make-it-real.md#adaptive-forest-detail). Lock each benchmark and separate emulation from device tests.
+
 For motion through a rigid landscape, use [speed.mjs](scripts/speed.mjs) and the [mountain pursuit](references/make-it-real.md#mountain-pursuit) procedure. Keep instruments outside the effect.
 
 For an urban shoreline, use [harbour.mjs](scripts/harbour.mjs) with the [coastal city](references/make-it-real.md#coastal-city) instructions. Check building clearance and reflection loss during a bank.

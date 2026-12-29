@@ -864,3 +864,7 @@ Build with `node examples/make-it-real/play.cjs coast build/port` and check with
 ### Kestrel · Mountain pursuit
 
 Run `node examples/make-it-real/play.cjs chase build/chase` followed by `node examples/make-it-real/verify-web.cjs build/chase --measure`. Inspect the right bank at 6 s and the near wing at 10 s. Check the sky, rock, forest, river, GPU exhaust and depth reprojection separately. [Results](../../docs/interactive.md#v33).
+
+### Adaptive detail and phone checks
+
+Build a fresh rally. Select **High** and **Compare with Ultra** for the two locked treatments. Run `node examples/make-it-real/verify-web.cjs build/rally --tune --measure` and `node examples/make-it-real/verify-touch.cjs build/rally` separately. The second command emulates held touch and release in Chromium at three viewport sizes. It makes no phone performance measurement. For the device check, open the offline build in a WebGL 2 browser on the handset. Repeat the comparison at least twice, save reports and check the controls after rotating the phone. [Results](../../docs/interactive.md#v34).

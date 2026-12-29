@@ -57,3 +57,15 @@ The GPU updates 1,800 points from fixed seeds, speed and time. A 1/35 s shutter 
 On Windows with headless Chrome 159 and an RTX 2080 Super at 1280 × 720, the two 20-second passes followed separate two-second warm-ups. Median / p95 intervals changed from 3.4 / 6.8 ms to 6.7 / 10.0 ms. The enhanced pass exceeded 16.67 ms on 14 of 3028 intervals.
 
 ![The same mountain turn with GPU exhaust, textured rock and velocity blur](preview/mir-pursuit.png)
+
+<a id="v34"></a>
+
+## 0.34.0 · Adaptive forest detail
+
+The left view uses the full 0.31 forest (Ultra). The right view locks High on the same frame, retaining the vehicle, HUD, camera, 1280 × 720 output and twelve effects. At six seconds the renderer submitted 3,023,892 triangles in 264 calls on Ultra and 1,040,344 in 268 on High, a 65.6% reduction in triangles across passes. Medium submitted 910,200 and Low 611,888. Distant branches simplify to cones and distant trees stop casting shadows. Transitions can pop at cluster boundaries.
+
+A first implementation submitted 352 calls on High and p95 rose to 10.0 ms. Repacking five batches when a cluster changes tier reduced that overhead. The final fixed-tier comparison on Windows, headless Chrome 159 and RTX 2080 Super used a two-second warm-up per 20-second pass. Ultra recorded 3.3 / 6.7 ms median / p95 and one interval over 16.67 ms in 5,049. High recorded 3.4 / 6.7 ms and nine in 4,632. The reduction in geometry produced no measured p95 speedup here.
+
+All twelve switches passed again. Chromium touch emulation at 360 × 800, 390 × 844 and 844 × 390 verified press, steering, release, 44 px keys, viewport fit and HUD separation. Governor tests exercised overload, recovery, ceilings and pauses. No physical phone was available. Thermals, mobile frame timing and real touch latency remain unverified.
+
+![At the same corner Ultra draws every branch and High reduces detail on trees in the distance](preview/mir-forest.png)

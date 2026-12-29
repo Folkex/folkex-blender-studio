@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {CSM} from "three/addons/csm/CSM.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
 import {winterLayers,treadMap,sprayRate,winterSky,roadFinish} from "../../skills/folkex-blender-studio/scripts/winter.mjs";
@@ -103,7 +104,7 @@ export function create(T,renderer){
     const x=center(d)+side*5.05;
     poles.push([x,.54,-d,.085,1.08,0]);red.push([x,.96,-d,.092,.29,0]);
   }
-  scatter(new T.CylinderGeometry(.77,1,1,5),0x4d3832,trunks,world);
+  const trunk=scatter(new T.CylinderGeometry(.77,1,1,5),0x4d3832,trunks,world);
   function bough(){
     const g=new T.ConeGeometry(1,1,24,1,true),a=g.attributes.position;
     for(let i=0;i<a.count;i++){
@@ -112,8 +113,50 @@ export function create(T,renderer){
     }
     g.computeVertexNormals();return g;
   }
-  scatter(bough(),0x124438,green,world);
-  scatter(bough(),0xdceaff,caps);
+  const leaves=scatter(bough(),0x124438,green,world),frost=scatter(bough(),0xdceaff,caps);
+  // Keep the previous full stand for the Ultra control. Split other tiers by route station.
+  const stands=new Map(),far=[],white=[];
+  trunks.forEach((base,i)=>{
+    const k=Math.floor(-base[2]/42);
+    if(!stands.has(k))stands.set(k,{at:42*k+21,trees:[],mode:null});
+    stands.get(k).trees.push(i);
+    for(const [src,out] of [[green,far],[caps,white]]){
+      const [x,y,z,w,h,r]=src[i*6];out.push([x,y+h*.92,z,w,h*2.82,r]);
+    }
+  });
+  const cone=new T.ConeGeometry(1,1,7,1,true);
+  const batches=[trunk,leaves,frost,scatter(cone,0x124438,far,world),scatter(cone,0xdceaff,white)]
+    .map((mesh,i)=>{
+      mesh.computeBoundingSphere(); // The full stand bounds enclose every subset.
+      if(i>=3)mesh.castShadow=false;
+      return {mesh,all:mesh.instanceMatrix.array.slice(),mode:i<3?"full":"simple",parts:i===1||i===2?6:1};
+    });
+  let lastTier=null;
+  function forest(d,tier){
+    let dirty=tier!==lastTier;lastTier=tier;
+    for(const a of stands.values()){
+      const mode=detail(tier,Math.max(0,Math.abs(a.at-d)-21));
+      if(a.mode!==mode){a.mode=mode;dirty=true}
+    }
+    if(!dirty)return;
+    for(const {mesh,all,mode,parts} of batches){
+      const buffer=mesh.instanceMatrix;
+      let offset=0;
+      if(tier==="ultra"){
+        if(mode==="full"){buffer.array.set(all);offset=all.length}
+      }else for(const a of stands.values())if(a.mode===mode){
+        for(const index of a.trees){
+          const first=16*parts*index;
+          buffer.array.set(all.subarray(first,first+16*parts),offset);
+          offset+=16*parts;
+        }
+      }
+      mesh.count=offset/16;mesh.visible=offset>0;
+      if(offset){
+        buffer.clearUpdateRanges();buffer.addUpdateRange(0,offset);buffer.needsUpdate=true;
+      }
+    }
+  }
   scatter(new T.BoxGeometry(),0x252c36,poles,world);
   scatter(new T.BoxGeometry(),0xff3107,red,world);
   const peaks=[];
@@ -140,7 +183,8 @@ export function create(T,renderer){
     m.customProgramCacheKey=()=>m===snow?"road":"club";
   }
   const bg=new T.Color(0x9ec7ec);
-  function draw(p,e,before){
+  function draw(p,e,before,tier="ultra"){
+    forest(p.d,tier);
     const v=before?{}:e;
     const {x,d,t}=p;
     const here=center(d)+x;flags.lamps.value=!!v.beams;flags.origin.value.set(x,d);
@@ -173,7 +217,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {...driver(),title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:winterLayers,draw,
+  return {...driver(),adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:winterLayers,draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

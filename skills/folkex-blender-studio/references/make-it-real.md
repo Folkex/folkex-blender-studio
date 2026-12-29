@@ -140,6 +140,12 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Adaptive forest detail
+
+Use governor({target:60,start:"high",ceiling:"high"}) from [budget.mjs](../scripts/budget.mjs). Feed sample(ms) positive animation intervals only during visible playback. Use get() for the current tier. After a pause or mode change call reset() to discard the window history. The default window spans 60 callbacks. Reduce one step after two windows with p95 over 108% of the target interval. Allow five below 80% for recovery, with a two-window hold after a change. A display refresh limit can prevent promotion.
+
+Use detail(tier,metres) on clusters of distant scenery, keeping control surfaces, colliders, the road, players and HUD in the original simulation. Repack instances when membership changes. Check for popping at every transition. The distances in this module suit the [rally](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/rally.mjs). Calibrate them to the camera and scene scale. Lock both passes to named tiers before timing. Test a real handset separately with the same route, resolution, charge state, browser and warm-up. Save the JSON locally, check heat after repeated runs and record input and HUD legibility in portrait and landscape.
+
 ### Mountain pursuit
 
 Attach wake(THREE, {count,seed,spacing}) from [speed.mjs](../scripts/speed.mjs) to an exhaust frame pointing down local +Z. Set points.position at the nozzles, spacing to half their separation in metres and call update(seconds,metresPerSecond). Each particle follows an analytical path in the vertex shader. There is no simulation history or CPU particle upload per frame. Use another approach for a lingering world-space wake.

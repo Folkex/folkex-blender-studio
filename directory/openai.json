@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Add seeded GPU exhaust and reconstruct motion from depth and camera velocity. Compare both aircraft on a replayable river course.",
+    "release_notes": "Adjust scenery detail from measured frame intervals. Lock replay quality and check touch controls in both orientations.",
     "countries": []
   }
 }

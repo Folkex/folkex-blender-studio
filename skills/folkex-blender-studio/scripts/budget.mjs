@@ -1,0 +1,35 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+import {frameStats} from "./make-real.mjs";
+export const tiers=Object.freeze(["low","medium","high","ultra"]);
+
+// Exclude background time by suspending sampling when hidden, paused or profiling.
+export function governor({target=60,start="high",ceiling="ultra",windowSize=60}={}){
+  const max=tiers.indexOf(ceiling),initial=tiers.indexOf(start);
+  if(!Number.isFinite(target)||target<15||target>240||max<0||initial<0||initial>max||
+      !Number.isInteger(windowSize)||windowSize<10||windowSize>600)throw new RangeError("Invalid frame target or quality bounds");
+  let index=initial,slow=0,fast=0,hold=0,samples=[];
+  const get=()=>tiers[index];
+  function reset(){slow=fast=hold=0;samples.length=0}
+  function sample(ms){
+    if(!Number.isFinite(ms)||ms<=0)throw new TypeError("Expected a positive frame interval");
+    samples.push(ms);
+    if(samples.length<windowSize)return get();
+    const load=frameStats(samples).p95Ms*target/1000;
+    samples.length=0;
+    if(hold){hold--;return get()}
+    slow=load>1.08?slow+1:0;fast=load<.8?fast+1:0;
+    if((slow>=2&&index>0)||(fast>=5&&index<max)){
+      index+=slow>=2?-1:1;reset();hold=2;
+    }
+    return get();
+  }
+  return {get,reset,sample};
+}
+
+// Select whole scenic clusters by distance to the near edge. Keep gameplay objects separate.
+export function detail(level,metres){
+  if(!Number.isFinite(metres)||metres<0||!tiers.includes(level))throw new RangeError("Invalid tier or distance");
+  const [near,far]=[[34,172],[56,260],[84,388],[Infinity,Infinity]][tiers.indexOf(level)];
+  return metres<near?"full":metres<far?"simple":"cull";
+}

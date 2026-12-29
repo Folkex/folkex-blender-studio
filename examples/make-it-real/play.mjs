@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
 import * as T from "three";
+import {governor} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {controls,replay} from "../../skills/folkex-blender-studio/scripts/replay.mjs";
 
 export function start(create){
@@ -9,8 +10,15 @@ export function start(create){
   renderer.setSize(1280,720,false);
   $("stage").prepend(renderer.domElement);
   const game=create(T,renderer);
+  renderer.info.autoReset=false;
   $("title").textContent=document.title=game.title;
   $("help").textContent=game.help;
+  const auto=governor({start:"high",ceiling:"high"});
+  let fixed=null;
+  const tier=()=>fixed||($("tier").value==="auto"?auto.get():$("tier").value);
+  $("tierBox").hidden=$("tuneBox").hidden=!game.adaptive;
+  $("tier").onchange=()=>{auto.reset();draw()};
+  $("tune").onchange=()=>{$("full").disabled=$("tune").checked};
   const verb=game.verb||"Drive";
   $("drive").textContent=verb;
   const held=new Set(),inputs=[];
@@ -20,18 +28,20 @@ export function start(create){
   const snapshot=()=>({...pose(),...game.state(),hud:$("hud").textContent});
   function draw(){
     const p=pose();
-    game.draw(p,effects,before);
+    renderer.info.reset();game.draw(p,effects,before,tier());
     $("hud").textContent=game.hud(p);
     $("clock").value=time;
     $("stamp").textContent=time.toFixed(2)+" s";
     $("swap").textContent=before?"Show upgrade":"Show original";
-    $("mode").textContent=(live?(verb==="Drive"?"Driving":"Flying"):"Replay")+"  /  "+(before?"Original":"Enhanced");
+    $("mode").textContent=(live?(verb==="Drive"?"Driving":"Flying"):"Replay")+"  /  "+(before?"Original":"Enhanced")+(game.adaptive?" · "+tier():"");
     $("play").textContent=playing?"Pause":"Play";
     $("clock").disabled=busy||live;
   }
   function seek(original,t){before=original;time=t;draw()}
   function frame(now){
     if(playing&&!busy){
+      if(game.adaptive&&$("tier").value==="auto"&&!document.hidden&&prior>0&&now>prior)
+        auto.sample(now-prior);
       const dt=Math.min(.08,Math.max(0,(now-prior)/1000));
       if(live){game.step(dt,held);time=game.player().t;if(time>=20)playing=false}
       else time=(time+dt)%20;
@@ -42,7 +52,7 @@ export function start(create){
   function toggle(){before=!before;draw()}
   function run(){
     if(live&&time>=20){game.reset();time=0}
-    playing=!playing;draw();
+    auto.reset();playing=!playing;draw();
   }
   for(const [key,name] of game.layers){
     const label=document.createElement("label"),box=document.createElement("input");
@@ -52,7 +62,7 @@ export function start(create){
   }
   $("play").onclick=run;$("swap").onclick=toggle;
   $("drive").onclick=()=>{
-    live=!live;playing=live;time=0;game.reset();held.clear();
+    auto.reset();live=!live;playing=live;time=0;game.reset();held.clear();
     $("drive").textContent=live?"End run":verb;
     draw();
   };
@@ -63,20 +73,25 @@ export function start(create){
     if(live&&e.code.startsWith("Arrow")){held.add(e.code);e.preventDefault()}
   });
   addEventListener("keyup",e=>held.delete(e.code));
-  addEventListener("blur",()=>{held.clear();playing=false;if(!busy)draw()});
+  addEventListener("blur",()=>{held.clear();auto.reset();playing=false;if(!busy)draw()});
   for(const b of document.querySelectorAll("[data-key]")){
     b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.add(b.dataset.key)};
     b.onlostpointercapture=()=>held.delete(b.dataset.key);
   }
-  async function measure(device,progress,all=false,signal){
+  async function measure(device,progress,all=false,signal,tune=$("tune").checked){
     if(busy||live)throw new Error("End the run to compare the replay");
     const save={effects,before,time,playing};
-    busy=true;playing=false;$("desk").disabled=true;
-    return replay({device,route:game.title+" · 1280x720 · fixed route",progress,signal,
-      cases:controls(game.layers.map(a=>a[0])).slice(0,all?undefined:2),
-      select:c=>{effects=c.effects;before=!!c.original},
-      draw:t=>{time=t;draw()},snapshot,
-      restore(){busy=false;$("desk").disabled=false;({effects,before,time,playing}=save);draw()}});
+    const selected=tier();
+    if(tune&&(!game.adaptive||selected==="ultra"))throw new Error("Choose a lower forest tier for the comparison");
+    const cases=controls(game.layers.map(a=>a[0])).slice(0,all&&!tune?undefined:2);
+    if(tune)cases[0].effects=cases[1].effects;
+    const lock=value=>{for(const k of ["tier","tune","desk"])$(k).disabled=value};
+    const label=game.adaptive?" · "+(tune?"Ultra vs ":"")+selected:"";
+    busy=true;playing=false;lock(true);
+    return replay({device,route:game.title+" · 1280x720 · fixed route"+label,progress,signal,cases,
+      select:c=>{fixed=tune&&c.original?"ultra":selected;effects=c.effects;before=!!c.original&&!tune},
+      draw:t=>{time=t;draw();return renderer.info.render.calls},snapshot,
+      restore(){fixed=null;busy=false;lock(false);({effects,before,time,playing}=save);draw()}});
   }
   let controller;
   $("measure").onclick=async()=>{
@@ -91,6 +106,6 @@ export function start(create){
     }catch(e){$("result").textContent=e.message}
     finally{controller=null;$("measure").textContent="Measure"}
   };
-  window.demo={seek,state:snapshot,measure,game};
+  window.demo={seek,state:snapshot,measure,game,stats:()=>({...renderer.info.render})};
   draw();requestAnimationFrame(frame);
 }

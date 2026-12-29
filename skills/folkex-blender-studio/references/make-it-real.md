@@ -286,6 +286,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Glaze, tread and rear deposits.** Use the third `wheelSnow.update` argument and pass its returned load to `patina.update`. Supply four wheel offsets and a 2.25 s contact history. The sample assumes four grounded wheels, a 260–370 m ice patch and route distance in metres. Filter airborne contacts in hosts with suspension. [See 0.104.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v104).
 
+**Three distinct waterfront profiles.** Use the signature option of `skyline`, `envelope` and `bankProfile` together. Allow for all retained comparison variants during setup. Recheck the lowest flight, open parcels and the original three bridge decks before drawing. [See 0.105.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v105).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

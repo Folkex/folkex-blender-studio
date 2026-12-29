@@ -80,6 +80,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.102.0](#v102) | Sheltered groves and saplings | [Still](preview/mir-102.png) · [Movie](video/mir-102.mp4?raw=1) | 10.1 → 10.2 |
 | [0.103.0](#v103) | Forked winter crowns and snow load | [Still](preview/mir-103.png) · [Movie](video/mir-103.mp4?raw=1) | 13.4 → 13.3 |
 | [0.104.0](#v104) | Glaze, tread and rear deposits | [Still](preview/mir-104.png) · [Movie](video/mir-104.mp4?raw=1) | 10.2 → 13.3 |
+| [0.105.0](#v105) | Three distinct waterfront profiles | [Still](preview/mir-105.png) · [Movie](video/mir-105.mp4?raw=1) | 10.1 → 10.0 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -2116,3 +2117,48 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `glaze` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check104 46e33ba9c590 0.104.0 10.4 glaze`.
 
 ![Glaze, tread and rear deposits at 10.4 s, 0.103.0 left and 0.104.0 right](preview/mir-104.png)
+
+<a id="v105"></a>
+
+## 0.105.0 · Three distinct waterfront profiles
+
+**[coast · 20 s comparison video](video/mir-105.mp4?raw=1)** · 0.104.0 → 0.105.0 · Still at 6.5 s.
+
+The old port has lower pitched roofs, the business district a twin tower with a signal gallery, and the marina receding oval terraces. Narrow plots open gaps between clusters. Compare the upper third and the openings between towers. The neutral geometry and silhouettes are provided for review. No independent blind identification score was collected. The [480-pose envelope check](../examples/make-it-real/verify-channel.mjs) measured a minimum 49.48 m lateral gap to the occupied building sections. Clearance over conservative full-width bridge envelopes was 19.23, 1.84 and 31.87 m in replay order. This does not assess free flight.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.104.0 | 6.7 | 10.1 | 16 / 2741 | 896,430 | 210 | 94.7% |
+| 0.105.0 | 6.7 | 10.0 | 5 / 2979 | 876,234 | 210 | 89.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 17.6 → 18.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.104.0 | 1 | 6.6 | 10.0 | 8 / 3462 | 83.0% |
+| 0.104.0 | 2 | 6.7 | 10.1 | 16 / 2741 | 94.7% |
+| 0.104.0 | 3 | 9.7 | 13.4 | 48 / 2297 | 99.9% |
+| 0.105.0 | 1 | 6.7 | 10.0 | 5 / 3061 | 86.1% |
+| 0.105.0 | 2 | 6.7 | 10.0 | 5 / 2979 | 89.1% |
+| 0.105.0 | 3 | 6.7 | 10.3 | 21 / 2806 | 92.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (914 frames) · Medium 6.9 ms (723 frames) · High 13.3 ms (470 frames) · Ultra 13.2 ms (482 frames). The normal-speed High runs are above.
+
+[Review the three shuffled upper thirds](preview/mir-105-review.png) before reading the camera order. Match each view to the old port, marina or business district.
+
+<details><summary>Camera order</summary>
+
+A at 9.1 s, B at 2.55 s and C at 6.5 s. More than one district can appear along a sightline. No independent score was collected.
+
+</details> Normal-speed Auto p95 was 10 ms with 8 late intervals in 3136. Tier counts {'high': 3136}.
+
+Geometry checks at the same camera pose. [Clay 0.104.0](preview/mir-105-clay-a.png) · [Clay 0.105.0](preview/mir-105-clay-b.png) · [Outline 0.104.0](preview/mir-105-outline-a.png) · [Outline 0.105.0](preview/mir-105-outline-b.png)
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `districtForm` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check105 84c453fdbb67 0.105.0 6.5 districtForm`.
+
+![Three distinct waterfront profiles at 6.5 s, 0.104.0 left and 0.105.0 right](preview/mir-105.png)

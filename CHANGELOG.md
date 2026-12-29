@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.105.0 · Three distinct waterfront profiles · 29 December 2026
+
+- The old port has lower pitched roofs, the business district a twin tower with a signal gallery, and the marina receding oval terraces. Narrow plots open gaps between clusters.
+- [Matched image, film and timings](docs/interactive.md#v105).
+
 ## 0.104.0 · Glaze, tread and rear deposits · 29 December 2026
 
 - Snow pickup on the rear body follows wheel contact, recent slip and distance on ice. Ruts and ridges interrupt the road reflection.

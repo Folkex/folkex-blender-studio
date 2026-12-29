@@ -234,6 +234,24 @@ async function run(){
         }
       }
     }
+    if(effect==="districtForm"){
+      // Fixed shuffle without district names, identical upper frame crop at all three poses.
+      const sheet=await page.evaluate(async()=>{
+        const canvas=document.createElement("canvas");canvas.width=960;canvas.height=3*218;
+        const ctx=canvas.getContext("2d");ctx.fillStyle="#0a1723";ctx.fillRect(0,0,960,654);
+        for(const [i,t] of [9.1,2.55,6.5].entries()){
+          demos[1].seek(false,t);
+          const im=new Image();
+          im.src="data:image/png;base64,"+views[1].ownerDocument.defaultView.study("clay","coast");
+          await im.decode();
+          ctx.drawImage(im,0,0,im.width,im.height/3,0,218*i,960,180);
+          ctx.fillStyle="#e6f2f8";ctx.font="bold 18px system-ui";
+          ctx.fillText("ABC"[i],18,218*i+205);
+        }
+        return canvas.toDataURL().split(",")[1];
+      });
+      fs.writeFileSync(path.join(out,"review.png"),Buffer.from(sheet,"base64"));
+    }
     if(["windDetail","spindrift","tips"].includes(effect)){
       for(const t of scene==="chase"?[4.9,6]:[5,8.1,10.4,12]){
         const still=await page.evaluate(({scene,t})=>{

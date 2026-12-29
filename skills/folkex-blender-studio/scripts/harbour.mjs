@@ -36,10 +36,35 @@ export function districtPlan(seed=73,half=54,blocks=18){
   return {lots,squares};
 }
 // Each section remains inside its parcel, with an occupied podium at street level.
+// All new masses fit their original footprint. A low block keeps a clear gap in each cluster.
+export function portMass(lot){
+  const {zone,row,block,tone,x}=lot;
+  const k=(block+2*row+(x<0?3:0))%6;
+  let h,w=lot.w,l=lot.l;
+  if(zone==="old port"){
+    h=11+9*tone+2*row+(k===4?12:0);
+    if(row===0&&block===2&&x<0)h=54;
+    else if(k===0){w*=.69;h*=.73}
+  }else if(zone==="business"){
+    h=lot.h*[.42,.89,.74,1.14,.56,.98][k];
+    if(row===0)h=Math.min(h,93);
+    if(row===0&&block===8&&x>0)h=157;
+    else if(k===0){w*=.67;l*=.71}
+  }else{
+    h=(12+34*tone+4*row)*(k===3?1.28:.87);
+    if(row===0&&block===13&&x>0)h=71;
+    if(k===1)l*=.59;
+  }
+  return {...lot,h,w,l};
+}
 export function skyline(lot,regional=false){
+  const signature=regional==="signature";
+  if(signature)lot=portMass(lot);
   const {x,z,w,l,h,row,block,zone}=lot;
   const original=(block+2*row+(x>0?1:3))%5;
-  const form=!regional?original:zone==="old port"?[4,1,2,4,1][original]:
+  const form=signature&&row===0&&zone==="business"&&block===8&&x>0?2:
+    signature&&zone==="old port"?(block%3===2?1:4):
+    signature&&zone==="marina"?(row%2===0?0:1):!regional?original:zone==="old port"?[4,1,2,4,1][original]:
     zone==="business"?[3,1,4,2,1][original]:[0,3,0,4,0][original];
   const sections=[],base=Math.min(10,h*.24);
   function place(shape,low,high,width,depth,dx=0,dz=0){
@@ -74,6 +99,13 @@ export function skyline(lot,regional=false){
       if(zone==="marina"){part.w*=.88;part.l*=.91}
       if(zone==="business"&&delta>h*.58)part.w*=.84;
     }
+  }
+  if(signature&&zone==="marina"&&row%2===0){
+    // Three receding oval terraces. Each high slab rests on the lower volume.
+    const top=Math.max(...sections.map(p=>p.y+p.h/2))-2.65;
+    sections.splice(1);
+    for(let j=0;j<3;j++)place("round",base+(top-base)*j/3,base+(top-base)*(j+1)/3,
+      w*(.94-.17*j),l*(.97-.14*j),Math.sign(x)*w*j*.048);
   }
   const landmark=regional?row===0&&((block===2&&x<0&&zone==="old port")||
     (block===8&&x>0&&zone==="business")||(block===13&&x>0&&zone==="marina")):
@@ -394,6 +426,9 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   revised.needsUpdate=true;
   const fullCity=new T.DataTexture(bankProfile(lots,blocks,half,true,5).pixels,width,10);
   fullCity.needsUpdate=true;
+  const harbourMap=new T.DataTexture(bankProfile(lots,blocks,half,"signature",5).pixels,width,10);
+  const frontageMap=new T.DataTexture(bankProfile(lots,blocks,half,"signature").pixels,width,4);
+  harbourMap.needsUpdate=frontageMap.needsUpdate=true;
   const occupied={value:false},activeProfile={value:profile};
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
@@ -496,13 +531,19 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   };
   batch(root,base,0x9b9b9d);const roof=batch(buildings,trim,0xb2bdca);
   const forms=new T.Group(),panes=[];buildings.add(forms);
-  if(districts)for(const regional of [false,true]){
+  if(districts)for(const regional of [false,true,"signature"]){
     const edition=new T.Group(),relief=new T.Group(),streetDetail=[],roofs=[],tiles=[];
     forms.add(edition);edition.add(relief);
     let oldBands;
     const shapes={box:[],round:[],taper:[]},bands=[],caps=[],rims=[],masts=[];
     for(const lot of lots){
       const {form,sections,landmark}=skyline(lot,regional);
+      if(regional==="signature"&&landmark&&lot.zone==="business"){
+        const p=sections[1],y=p.y+.5*p.h;
+        // A cantilevered signal gallery tied into the taller of the two towers.
+        roofs.push([p.x,y+1.1,p.z,p.w*.7,2.2,p.l*.84],
+          [p.x,y+7.1,p.z,3.6,12,3.6],[p.x,y+13.4,p.z,p.w*.94,.9,p.l*.84]);
+      }
       const finish=new T.Color().setHSL([.55,.066,.59,.52,.103][form],.12+.18*lot.tone,.28+.33*lot.tone);
       for(const part of sections){
         const {shape,x,y,z,w,h,l}=part;
@@ -634,10 +675,12 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     modules.value=!!(e.facades&&measured.value&&e.cladding);
     const varied=!!(districts&&e.quarters&&e.shapes);
     occupied.value=!!(varied&&e.interiors&&e.rooms&&e.glints);
-    activeProfile.value=occupied.value?fullCity:varied?revised:profile;
+    const editionKey=varied&&e.districtForm?"signature":varied;
+    activeProfile.value=editionKey==="signature"?(occupied.value?harbourMap:frontageMap):
+      occupied.value?fullCity:varied?revised:profile;
     standard.visible=!varied;local.visible=varied;
     for(const {edition,regional,relief,oldBands,streetDetail} of panes){
-      edition.visible=regional===varied;
+      edition.visible=regional===editionKey;
       if(!edition.visible)continue;
       if(e.reveals)for(const stage of streetDetail)stage(z,radius);
       relief.visible=!!e.reveals;oldBands.visible=!relief.visible;
@@ -648,7 +691,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;
     buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;facade.value=!!e.life;
-  },dispose(){fullCity.dispose();revised.dispose();atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})}};
+  },dispose(){frontageMap.dispose();harbourMap.dispose();fullCity.dispose();revised.dispose();atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})}};
 }
 
 // Ray march the visible bank against its own opaque depth. Off-screen rays see sky.

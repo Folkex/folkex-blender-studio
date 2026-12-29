@@ -4408,5 +4408,145 @@ export const releases=[
         "frames": 836
       }
     ]
+  },
+  {
+    "id": "105",
+    "topic": "Port flight",
+    "name": "Three distinct waterfront profiles",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.105.0",
+    "before": "0.104.0",
+    "after": "0.105.0",
+    "note": "The old port has lower pitched roofs, the business district a twin tower with a signal gallery, and the marina receding oval terraces. Narrow plots open gaps between clusters.",
+    "tip": "Compare the upper third and the openings between towers. The neutral geometry and silhouettes are provided for review. No independent blind identification score was collected. The [480-pose envelope check](../examples/make-it-real/verify-channel.mjs) measured a minimum 49.48 m lateral gap to the occupied building sections. Clearance over conservative full-width bridge envelopes was 19.23, 1.84 and 31.87 m in replay order. This does not assess free flight.",
+    "base": "84c453fdbb67",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 16,
+        "frames": 2741
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 5,
+        "frames": 2979
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 8,
+          "frames": 3462,
+          "systemBusy": 83
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 16,
+          "frames": 2741,
+          "systemBusy": 94.7
+        },
+        {
+          "medianMs": 9.7,
+          "p95Ms": 13.4,
+          "overBudget": 48,
+          "frames": 2297,
+          "systemBusy": 99.9
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 3061,
+          "systemBusy": 86.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 2979,
+          "systemBusy": 89.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.3,
+          "overBudget": 21,
+          "frames": 2806,
+          "systemBusy": 92.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 210,
+        "triangles": 896430,
+        "estimatedImmutable2DMiB": 17.63
+      },
+      {
+        "draws": 210,
+        "triangles": 876234,
+        "estimatedImmutable2DMiB": 18.01
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3136
+      },
+      "intervals": 3136,
+      "median": 6.6,
+      "p95": 10,
+      "missed": 8
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 914
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.9,
+        "frames": 723
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 470
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.2,
+        "frames": 482
+      }
+    ]
   }
 ];

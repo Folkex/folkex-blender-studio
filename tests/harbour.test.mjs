@@ -162,3 +162,19 @@ test("The deep reflection lookup has ten populated rows with consistent setbacks
   }
   assert.throws(()=>bankProfile(lots,18,54,true,6));
 });
+
+import {portMass} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("Three districts keep every occupied section inside its lot with one beacon per district",()=>{
+  const ids=[];
+  for(const lot of districtPlan().lots){
+    const p=portMass(lot),s=skyline(lot,"signature");
+    assert.ok(p.w<=lot.w&&p.l<=lot.l&&p.h>0);
+    if(s.landmark)ids.push(lot.zone);
+    for(const q of s.sections){
+      assert.ok(q.h>0&&Math.abs(q.x)-q.w*.5>65);
+      assert.ok(Math.abs(q.x-lot.x)+q.w*.5<=lot.w*.5+1e-5);
+      assert.ok(Math.abs(q.z-lot.z)+q.l*.5<=lot.l*.5+1e-5);
+    }
+  }
+  assert.deepEqual(ids.sort(),["business","marina","old port"]);
+});

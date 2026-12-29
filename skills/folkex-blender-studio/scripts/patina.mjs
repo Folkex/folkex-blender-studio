@@ -34,7 +34,24 @@ export function coating(name){
   if(["Enamel signal","Enamel white","Rally enamel"].includes(name))return 1;
   return 0;
 }
+// Attach a local coordinate set to rigid child meshes. Repeated geometry may have different pivots.
+export function panelCoordinates(T,root,names){
+  const original=[];
+  root.traverse(o=>{
+    if(!o.isMesh||!o.geometry?.attributes?.position||o.isSkinnedMesh||o.isInstancedMesh||!names.includes(o.material?.name)||!o.material.isMeshStandardMaterial)return;
+    const matrix=new T.Matrix4();
+    for(let part=o;part&&part!==root;part=part.parent){
+      if(part.matrixAutoUpdate)part.updateMatrix();
+      matrix.premultiply(part.matrix);
+    }
+    const g=o.geometry.clone(),p=g.attributes.position.clone();
+    p.applyMatrix4(matrix);g.setAttribute("bodyLocal",p);
+    original.push([o,o.geometry,g]);o.geometry=g;
+  });
+  return ()=>{for(const [o,source,g] of original){if(o.geometry===g)o.geometry=source;g.dispose()}original.length=0};
+}
 export function patina(T,root,names){
+  const restore=panelCoordinates(T,root,names),panels={value:false};
   const tile=new T.DataTexture(wearPlate(),256,256);
   tile.magFilter=T.LinearFilter;tile.minFilter=T.LinearMipmapLinearFilter;
   tile.wrapS=tile.wrapT=T.RepeatWrapping;tile.generateMipmaps=true;
@@ -50,15 +67,15 @@ export function patina(T,root,names){
     m.customProgramCacheKey=()=>cache+"|weathered-plate-v1";
     m.onBeforeCompile=function(s,r){
       hook.call(this,s,r);
-      Object.assign(s.uniforms,{wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
-      s.vertexShader="varying vec3 surfaceP;\n"+s.vertexShader.replace("#include <begin_vertex>",`
+      Object.assign(s.uniforms,{fitted:panels,wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
+      s.vertexShader="attribute vec3 bodyLocal; uniform bool fitted; varying vec3 surfaceP;\n"+s.vertexShader.replace("#include <begin_vertex>",`
         #include <begin_vertex>
-        surfaceP=position;
+        surfaceP=fitted?bodyLocal:position;
       `);
       s.fragmentShader=`varying vec3 surfaceP;
         uniform sampler2D wearTile;
         uniform float wearAmount,roadSalt,coatFamily;
-        uniform bool outerSkin;
+        uniform bool outerSkin,fitted;
       `+s.fragmentShader.replace("#include <color_fragment>",`
         #include <color_fragment>
         vec2 surfaceUV=vec2(surfaceP.x+surfaceP.y*.41,surfaceP.z+surfaceP.y*.8);
@@ -66,6 +83,16 @@ export function patina(T,root,names){
         float grime=texture2D(wearTile,surfaceUV*.079).a;
         float exposed=wearAmount*clamp(.12+.68*plate.a+.57*grime,0.,1.);
         float dust=roadSalt*(1.-smoothstep(.3,.91,surfaceP.y+.42*grime))*(.48+plate.a);
+        float span=clamp((abs(surfaceP.x)-.65)/6.22,0.,1.);
+        float chord=(surfaceP.z+3.-4.93*span)/max(.6,5.92-4.81*span);
+        float axle=min(abs(surfaceP.z+1.35),abs(surfaceP.z-1.32));
+        float arch=exp(-2.6*axle)*smoothstep(.48,1.,abs(surfaceP.x));
+        float rear=smoothstep(.93,2.04,surfaceP.z)*smoothstep(.28,.89,abs(surfaceP.x));
+        float grit=texture2D(wearTile,vec2(abs(surfaceP.x)*.83+surfaceP.z*.07,surfaceP.y*.51)).a;
+        if(fitted){
+          dust*=clamp(.2+1.8*arch+rear*.73,0.,1.);
+          exposed*=.31+.48*grime;
+        }
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.08,.065,.056),exposed*.73);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.65,.71,.75),wearAmount*dust*.55);
       `).replace("#include <roughnessmap_fragment>",`
@@ -96,24 +123,61 @@ export function patina(T,root,names){
           float code=fract(sin(dot(floor(bay),vec2(43.,17.)))*1573.);
           float rivet=1.-smoothstep(.027,.074,length(delta-.41));
           float wash=texture2D(wearTile,panel*.18).b;
+          if(fitted){
+            // Swept wing ribs and trailing control surface. Car cuts follow sill, roof and door stations.
+            float rib=min(min(abs(span-.31),abs(span-.47)),min(abs(span-.62),abs(span-.76)));
+            float control=min(abs(chord-.73),abs(chord-.824));
+            float seam=min(rib*6.22,control*max(.6,5.92-4.81*span));
+            float along=rib*6.22<control?surfaceP.z:surfaceP.x;
+            if(roadSalt>0.){
+              seam=min(abs(surfaceP.y-.97),min(abs(surfaceP.z+.74),abs(surfaceP.z-1.36)));
+              seam=min(seam,abs(abs(surfaceP.x)-.79));
+              along=surfaceP.x+surfaceP.y;
+            }else if(span<.06||chord<0.||chord>1.){
+              seam=min(abs(surfaceP.z-2.45),abs(surfaceP.z-3.36));
+            }
+            float aa=clamp(fwidth(seam),.002,.058);
+            line=smoothstep(.003,.012+aa,seam);
+            rivet=1.-smoothstep(.009,.024+aa,length(vec2(seam-.047,(fract(along*6.)-.5)/6.)));
+            code=.76+.15*sin(surfaceP.z*.71)+.09*wash;
+          }
           if(coatFamily>2.5){
             diffuseColor.rgb*=vec3(.24,.45,.65);
             roughnessFactor=.09;metalnessFactor=.18;
             float rim=.075+.69*edge+.18*exp(-28.*abs(rv.y-.08));
+            if(fitted){
+              float fresnel=.045+.94*edge;
+              roughnessFactor=.078+.068*wash;
+              rim=.048+.6*fresnel+.12*exp(-49.*abs(rv.y-.08));
+              diffuseColor.rgb*=vec3(.81,.96,1.08);
+            }
             totalEmissiveRadiance+=rim*sunset;
           }else if(coatFamily>1.5){
             float stain=smoothstep(.1,.8,plate.b);
             diffuseColor.rgb*=mix(vec3(.64,.78,1.),vec3(1.,.77,.51),stain);
+            if(fitted&&roadSalt==0.){
+              float heat=smoothstep(2.98,4.72,surfaceP.z)*(1.-smoothstep(.6,.92,abs(abs(surfaceP.x)-.96)));
+              diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.67,.42,.24),vec3(.25,.34,.63),stain),heat);
+              stain=mix(stain,.79,heat);
+            }
             metalnessFactor=.93;roughnessFactor=.186+.32*stain;
             totalEmissiveRadiance+=sunset*(.032+.087*edge);
           }else{
             float chips=smoothstep(.59,.91,plate.a+.12*(1.-line))*wearAmount;
+            if(fitted)chips*=.13+.87*(1.-line)+.54*rivet;
             float enamel=(.75+.26*code)*(.66+.34*line-.27*rivet);
             diffuseColor.rgb=mix(diffuseColor.rgb*enamel,vec3(.43,.47,.51),chips);
             roughnessFactor=mix(.185+.28*wash,.48,chips);
             metalnessFactor=mix(.065,.87,chips);
             float crust=roadSalt*(1.-smoothstep(.42,.93,surfaceP.y+.5*(grime-.38)))*
               smoothstep(.24,.65,plate.a*.63+grime*.42+.28*wash+.2*abs(surfaceP.x));
+            if(fitted){
+              float spray=clamp(.12+1.15*arch+1.17*rear,0.,1.);
+              float margin=.39+.37*spray+.095*sin(35.*surfaceP.x)+.26*(grit-.5);
+              crust=roadSalt*spray*(1.-smoothstep(margin-.11,margin+.06,surfaceP.y))*
+                smoothstep(.09,.57,.43*plate.a+.21*wash+.33*grit);
+              roughnessFactor+=.13*(1.-line)+.1*rivet;
+            }
             diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.74,.81),crust);
             roughnessFactor=mix(roughnessFactor,.91,crust);
             totalEmissiveRadiance+=sunset*(.02+.15*edge)*(1.-crust);
@@ -124,11 +188,11 @@ export function patina(T,root,names){
     };
     m.needsUpdate=true;
   });
-  return {update(enabled,residue=0,lacquer=false){finish.value=!!lacquer;amount.value=enabled?1:0;salt.value=Math.min(1,Math.max(0,residue))},
+  return {update(enabled,residue=0,lacquer=false,fit=false){panels.value=!!fit;finish.value=!!lacquer;amount.value=enabled?1:0;salt.value=Math.min(1,Math.max(0,residue))},
     dispose(){for(const [m,[hook,key,ownHook,ownKey]] of changes){
       // An inherited hook must stay inherited so a later material pass can identify it.
       if(ownHook)m.onBeforeCompile=hook;else delete m.onBeforeCompile;
       if(ownKey)m.customProgramCacheKey=key;else delete m.customProgramCacheKey;
       m.needsUpdate=true;
-    }changes.clear();tile.dispose()}};
+    }changes.clear();restore();tile.dispose()}};
 }

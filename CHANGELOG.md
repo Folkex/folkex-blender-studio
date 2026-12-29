@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.85.0 · Fitted airframe and rally finishes · 29 December 2026
+
+- Wing panels follow the swept planform. Engine rings gain heat tint, the canopy catches a narrower rim and winter deposits collect behind the wheels.
+- [Matched image, film and timings](docs/interactive.md#v85).
+
 ## 0.84.0 · Coastal rock and winter caps · 29 December 2026
 
 - The coastal inlet gains eroded ledges and tide staining. The rally reuses the measured stone where foreground caps leave rock exposed.

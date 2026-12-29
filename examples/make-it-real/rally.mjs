@@ -240,7 +240,7 @@ export function create(T,renderer){
     glacial.update(v.outcrops&&v.alpine&&v.drifts,true);
     ridges.update(v.talus);
     ridges.root.visible=!!(v.alpine&&v.drifts);hills.visible=!ridges.root.visible;
-    cuts.update(p,v.ruts);weather.update(v.wear,.85,v.lacquer);kit.root.visible=!!v.trim;
+    cuts.update(p,v.ruts);weather.update(v.wear,.85,v.lacquer,v.panels);kit.root.visible=!!v.trim;
     const {x,d,t}=p;
     const here=center(d)+x;flags.lamps.value=!!v.beams;flags.origin.value.set(x,d);
     car.root.position.set(here,.015,-d);
@@ -273,7 +273,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",ready:library.ready,owned:[library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",ready:library.ready,owned:[library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

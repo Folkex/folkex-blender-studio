@@ -60,6 +60,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.82.0](#v82) | Continuous cliff beds and notched crests | [Still](preview/mir-82.png) · [Movie](video/mir-82.mp4?raw=1) | 12.5 → 10.1 |
 | [0.83.0](#v83) | Jointed slabs and river sediment | [Still](preview/mir-83.png) · [Movie](video/mir-83.mp4?raw=1) | 10.0 → 10.0 |
 | [0.84.0](#v84) | Coastal rock and winter caps | [Still](preview/mir-84.png) · [Movie](video/mir-84.mp4?raw=1) | 6.9 → 6.7 |
+| [0.85.0](#v85) | Fitted airframe and rally finishes | [Still](preview/mir-85.png) · [Movie](video/mir-85.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1297,3 +1298,42 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `outcrops` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check84 6a1879542574 0.84.0 0.6 outcrops`.
 
 ![Coastal rock and winter caps at 0.6 s, 0.83.0 left and 0.84.0 right](preview/mir-84.png)
+
+<a id="v85"></a>
+
+## 0.85.0 · Fitted airframe and rally finishes
+
+**[rally · 20 s comparison video](video/mir-85.mp4?raw=1)** · 0.84.0 → 0.85.0 · Still at 8.1 s.
+
+Wing panels follow the swept planform. Engine rings gain heat tint, the canopy catches a narrower rim and winter deposits collect behind the wheels. Compare the upper glass and low rear corners. Scratches stay in vehicle space through both banks. These are fitted model masks and an analytic sky response.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.84.0 | 6.6 | 10.1 | 17 / 3249 | 2,656,460 | 305 | 97.8% |
+| 0.85.0 | 6.6 | 10.1 | 20 / 3211 | 2,656,460 | 305 | 97.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.84.0 | 1 | 6.6 | 10.1 | 17 / 3249 | 97.8% |
+| 0.84.0 | 2 | 6.6 | 10.1 | 16 / 3078 | 98.5% |
+| 0.84.0 | 3 | 6.6 | 10.1 | 28 / 3060 | 99.8% |
+| 0.85.0 | 1 | 6.6 | 10.1 | 20 / 3211 | 97.2% |
+| 0.85.0 | 2 | 6.6 | 10.1 | 16 / 3069 | 98.6% |
+| 0.85.0 | 3 | 6.7 | 10.1 | 19 / 2969 | 98.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1032 frames) · Medium 10.0 ms (718 frames) · High 16.6 ms (486 frames) · Ultra 16.6 ms (487 frames). The normal-speed High runs are above.
+
+[Chase at 0.4 s](preview/mir-85-chase.png) · Additional route, accelerated p95 in ms. Low 6.7 · Medium 6.8 · High 10.3 · Ultra 10.1. Three exact returns.
+
+[Coast at 6.5 s](preview/mir-85-coast.png) · Additional route, accelerated p95 in ms. Low 6.6 · Medium 6.7 · High 10.1 · Ultra 10.2. Three exact returns.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `panels` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check85 4c20b3ac32ed 0.85.0 8.1 panels`.
+
+![Fitted airframe and rally finishes at 8.1 s, 0.84.0 left and 0.85.0 right](preview/mir-85.png)

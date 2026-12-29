@@ -1344,5 +1344,33 @@ export const releases=[
         "frames": 4259
       }
     ]
+  },
+  {
+    "id": "85",
+    "topic": "Ice Run",
+    "name": "Fitted airframe and rally finishes",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.85.0",
+    "before": "0.84.0",
+    "after": "0.85.0",
+    "note": "Wing panels follow the swept planform. Engine rings gain heat tint, the canopy catches a narrower rim and winter deposits collect behind the wheels.",
+    "tip": "Compare the upper glass and low rear corners. Scratches stay in vehicle space through both banks. These are fitted model masks and an analytic sky response.",
+    "base": "4c20b3ac32ed",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 17,
+        "frames": 3249
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 20,
+        "frames": 3211
+      }
+    ]
   }
 ];

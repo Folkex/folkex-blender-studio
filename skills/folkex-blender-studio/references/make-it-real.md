@@ -232,6 +232,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Coastal rock and winter caps.** Load the shared `stoneSet` once per scene. Use `inlet` on static coastal meshes and `outcrop` with the winter climate on capped roadside stones. Exclude the low-cost distant range. Wait for the plates before capturing. [See 0.84.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v84).
 
+**Fitted airframe and rally finishes.** Use `panelCoordinates` through `patina` on named rigid shells. Supply local panel stations for the host craft. The example uses 6.22 m of exposed wing and axles at −1.35 and 1.32 m. Keep identification marks, lamps and exhaust outside the selection. Restore before releasing batches. [See 0.85.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v85).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

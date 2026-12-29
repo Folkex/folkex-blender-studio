@@ -30,3 +30,16 @@ test("rigid batching retains transformed bounds and leaves other objects alone",
   assert.equal(mesh.geometry.index.count,144);kit.dispose();assert.equal(root.children.length,5);
   assert.ok(root.children.every(o=>o.visible));
 });
+
+import {panelCoordinates} from "../skills/folkex-blender-studio/scripts/patina.mjs";
+test("Body coordinates preserve a shared rigid panel across banking and reset",()=>{
+  const root=new T.Group(),wing=new T.Group(),base=new T.BoxGeometry(),paint=new T.MeshStandardMaterial();
+  paint.name="Enamel white";wing.position.x=2;root.add(wing);root.position.y=15;
+  const a=new T.Mesh(base,paint),b=new T.Mesh(base,paint);b.position.x=5;wing.add(a,b);
+  const clear=panelCoordinates(T,root,[paint.name]);
+  assert.notEqual(a.geometry,b.geometry);
+  root.rotation.z=.87;root.updateMatrixWorld();
+  for(const [o,x] of [[a,2],[b,7]])for(let i=0;i<24;i++)
+    assert.equal(o.geometry.attributes.bodyLocal.getX(i),base.attributes.position.getX(i)+x);
+  clear();assert.equal(a.geometry,base);assert.equal(b.geometry,base);assert.ok(!base.attributes.bodyLocal);
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.109.0 · Sun transmission across the landscape · 29 December 2026
+
+- A projected cloud sheet modulates opaque materials and water highlights across the valley and port. The winter course uses a softer overcast field.
+- [Matched image, film and timings](docs/interactive.md#v109).
+
 ## 0.108.0 · Street contact and launch wakes · 29 December 2026
 
 - Wheels, contact patches, entrance mats, planting grates and mooring fittings ground the promenade. Launch wakes disperse reflected light near the quay.

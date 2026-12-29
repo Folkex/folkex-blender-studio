@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
 import {face} from "./rock-face.mjs";
+import {cloudBanks} from "../../skills/folkex-blender-studio/scripts/alpine-light.mjs";
 import {stoneSet,outcrop} from "../../skills/folkex-blender-studio/scripts/lithology.mjs";
 import {wheelSnow,trackGLSL} from "../../skills/folkex-blender-studio/scripts/impressions.mjs";
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
@@ -257,6 +258,7 @@ export function create(T,renderer){
   const library=stoneSet(T,face),glacial=outcrop(T,ridges.stone,library.maps,{climate:"winter"});
   const weather=patina(T,car.root,["Rally enamel","Trim steel","Rally glazing","Rally chrome"]);
   const bg=new T.Color(0x9ec7ec);
+  const shade=cloudBanks(T,world,null,{winter:true,direction});
   function draw(p,e,before,tier="ultra"){
     const planted=!before&&!!e.roots&&!!e.drifts,diverse=!before&&!!e.species;
     if(diverse){for(const b of batches)b.mesh.visible=false;lastTier=null}
@@ -304,9 +306,11 @@ export function create(T,renderer){
       });
       foam.attributes.position.needsUpdate=true;
     }
+    shade.update(t,v.sheet&&v.sunlight&&v.sky);
+    if(v.sheet&&v.sunlight&&v.sky)world.fog.density*=.948;
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",ready:library.ready,owned:[snowAir,winterSun,library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["glaze","Glaze and wheel deposits"],["tips","Broken boughs and lee snow"],["localStone","Wind-cut snow caps"],["range","Distance budgets"],["sunlight","Snow in headlight beams"],["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",ready:library.ready,owned:[shade,snowAir,winterSun,library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["sheet","Cloud transmission by position"],["glaze","Glaze and wheel deposits"],["tips","Broken boughs and lee snow"],["localStone","Wind-cut snow caps"],["range","Distance budgets"],["sunlight","Snow in headlight beams"],["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

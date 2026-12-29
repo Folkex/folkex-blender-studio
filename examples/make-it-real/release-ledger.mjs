@@ -4968,5 +4968,145 @@ export const releases=[
         "frames": 675
       }
     ]
+  },
+  {
+    "id": "109",
+    "topic": "Mountain pursuit",
+    "name": "Sun transmission across the landscape",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.109.0",
+    "before": "0.108.0",
+    "after": "0.109.0",
+    "note": "A projected cloud sheet modulates opaque materials and water highlights across the valley and port. The winter course uses a softer overcast field.",
+    "tip": "Follow the dark bend, reflective ice and bright port skyline. The valley and coastal fields sample the volume once at start. The winter backdrop has no volume and uses an analytic overcast model. Reflected geometry receives the same lighting. Only local water highlights get a second lookup. The three diagnostic views show the direct diffuse and specular light on receivers, transmission normalized from 0.64 to 1, and the valley with atmospheric layers disabled at 6 s. The first pursuit pass before trimming the High range used 349 calls and 3,036,721 triangles at 6 s. Its three initial p95 readings for 0.108 were 13.4, 16.7 and 20.0 ms, compared with 16.7, 16.9 and 19.9 ms for the initial change. System CPU was 84.3–99.7%. All three returns differed by one level across 1,512, 1,573 and 1,573 channels. The final High run below uses a smaller distant stone and tree budget with the sheet, and clearer valley air under direct sun. Ultra retains the full range.",
+    "base": "ebb3f2c9a24f",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 7,
+        "frames": 2779
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 10,
+        "frames": 2805
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 2987,
+          "systemBusy": 53.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 3,
+          "frames": 2680,
+          "systemBusy": 51.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 2779,
+          "systemBusy": 41.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 2975,
+          "systemBusy": 52.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 10,
+          "frames": 2805,
+          "systemBusy": 56.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2621,
+          "systemBusy": 60.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 349,
+        "triangles": 3036721,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 345,
+        "triangles": 3001873,
+        "estimatedImmutable2DMiB": 20.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2581
+      },
+      "intervals": 2581,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 8
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 987
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 839
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.2,
+        "frames": 516
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 446
+      }
+    ]
   }
 ];

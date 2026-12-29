@@ -109,3 +109,108 @@ export function daylight(sun,fill,world,sky,point){
   world.fog.density*=.84+.41*(1-k);
   return k;
 }
+
+// Receiver-space illumination. Project to sea level along the fixed sun direction.
+// The host sky scrolls, so one sampled sheet serves both the live and reflected views.
+export function lightShift(p,sun,h,t){
+  if(!(sun.y>.01&&h>0&&Number.isFinite(h+t)))throw RangeError("Sun or cloud layer");
+  return [p.x-p.y*sun.x/sun.y-.0028*t*h/.207,p.z-p.y*sun.z/sun.y+.00063*t*h/.207];
+}
+export function cloudBanks(T,world,sky,{direction=null,water=null,winter=false}={}){
+  const fields=sky?.material?.uniforms;
+  const dir=direction||fields.uSun.value,h=winter?800:fields.uAltitude.value;
+  const layer=winter?null:{visible:true,material:{uniforms:{...fields,uTime:{value:0}}}};
+  const w=96,n=192,span=winter?1700:5600,width=winter?780:3200;
+  const sample=(x,z)=>winter?.86+.083*Math.cos(x*.037-z*.019)+.047*Math.sin(z*.048+x*.021):
+    skyTransmission(layer,{x,y:0,z});
+  const bytes=new Uint8Array(w*n);
+  for(let j=0;j<n;j++)for(let i=0;i<w;i++){
+    bytes[i+w*j]=Math.round(255*sample(((i+.5)/w-.5)*width,((j+.5)/n-.85)*span));
+  }
+  const sheet=new T.DataTexture(bytes,w,n,T.RedFormat);
+  sheet.minFilter=sheet.magFilter=T.LinearFilter;sheet.needsUpdate=true;
+  const flow={value:new T.Vector4()},active={value:false},baseline={value:1};
+  const cloudDebug={value:0};
+  const uniforms={cloudDebug,cloudTile:{value:sheet},cloudFlow:flow,cloudGain:baseline,cloudShade:active};
+  const code=`uniform int cloudDebug;
+    uniform sampler2D cloudTile;
+    uniform vec4 cloudFlow;
+    uniform float cloudGain;
+    uniform bool cloudShade;
+    float cloudAt(vec3 point){
+      vec2 uv=(point.xz-point.y*cloudFlow.xy+cloudFlow.zw)/vec2(${width}.0,${span}.0)+vec2(.5,.85);
+      return texture2D(cloudTile,clamp(uv,0.,1.)).r;
+    }
+  `;
+  const records=new Map();
+  let installed=false;
+  function release(m){
+    const binding=records.get(m);if(!binding)return;
+    const {hook,key,attach,ownHook,ownKey}=binding;
+    if(m.onBeforeCompile===attach){
+      if(ownHook)m.onBeforeCompile=hook;else delete m.onBeforeCompile;
+      if(ownKey)m.customProgramCacheKey=key;else delete m.customProgramCacheKey;
+      m.needsUpdate=true;
+    }
+    records.delete(m);
+  }
+  function install(root){
+    root.traverse(o=>{
+      const m=o.material;
+      if(!m?.isMeshStandardMaterial||m.transparent||records.has(m))return;
+      const hook=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
+      function attach(shader,r){
+        hook.call(this,shader,r);
+        Object.assign(shader.uniforms,uniforms);
+        shader.vertexShader="varying vec3 cloudWorld;\n"+shader.vertexShader.replace("#include <project_vertex>",`
+          vec4 cloudPoint=vec4(transformed,1.);
+          #ifdef USE_INSTANCING
+            cloudPoint=instanceMatrix*cloudPoint;
+          #endif
+          cloudWorld=(modelMatrix*cloudPoint).xyz;
+          #include <project_vertex>
+        `);
+        shader.fragmentShader=code+"varying vec3 cloudWorld;\n"+shader.fragmentShader.replace("#include <lights_fragment_end>",`
+          #include <lights_fragment_end>
+          if(cloudShade){
+            float k=cloudAt(cloudWorld);
+            reflectedLight.directDiffuse*=k/cloudGain;
+            reflectedLight.directSpecular*=k/cloudGain;
+            reflectedLight.indirectDiffuse*=1.+.22*(cloudGain-k);
+          }
+        `).replace("#include <opaque_fragment>",`
+          if(cloudDebug==1)outgoingLight=reflectedLight.directDiffuse+reflectedLight.directSpecular;
+          if(cloudDebug==2)outgoingLight=vec3(clamp((cloudAt(cloudWorld)-.64)/.36,0.,1.));
+          #include <opaque_fragment>
+        `);
+      }
+      const ownHook=Object.hasOwn(m,"onBeforeCompile"),ownKey=Object.hasOwn(m,"customProgramCacheKey");
+      m.onBeforeCompile=attach;m.customProgramCacheKey=()=>base+"|bank-sun";
+      m.needsUpdate=true;records.set(m,{hook,key,attach,ownHook,ownKey});
+    });
+  }
+  // Reflection captures already contain shaded geometry. Apply transmission only to the local glint.
+  const old=water?.fragmentShader;
+  if(water){
+    Object.assign(water.uniforms,uniforms);
+    water.fragmentShader=code+old.replace("peak*7.5+glitter*.42",
+      "(peak*7.5+glitter*.42)*(cloudShade?cloudAt(vWorld):1.)").replace(
+      "water+glint*vec3","water+glint*(cloudShade?cloudAt(wp):1.)*vec3");
+    water.needsUpdate=true;
+  }
+  return {bind:install,unbind:root=>root.traverse(o=>release(o.material)),
+    inspect(mode=0){cloudDebug.value=mode},probe(p,t){return sample(...lightShift(p,dir,h,t))},
+    update(t,on,gain=1){
+      if(!installed){install(world);installed=true}
+      active.value=!!on&&(winter||sky.visible);baseline.value=gain;
+      const [x,z]=lightShift({x:0,y:0,z:0},dir,h,t);
+      flow.value.set(dir.x/dir.y,dir.z/dir.y,x,z);
+    },dispose(){
+      for(const m of records.keys())release(m);
+      if(water){
+        water.fragmentShader=old;water.needsUpdate=true;
+        for(const k in uniforms)delete water.uniforms[k];
+      }
+      records.clear();sheet.dispose();
+    }};
+}

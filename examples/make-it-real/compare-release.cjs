@@ -217,6 +217,17 @@ async function run(){
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
       fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
     }
+    if(effect==="sheet"&&scene==="chase"){
+      for(const [i,mode] of ["scene","direct","transmission","clear"].entries()){
+        const data=await page.evaluate(i=>{
+          const d=demos[1];d.game.lightView(i);d.seek(false,6);
+          const frame=views[1].toDataURL().split(",")[1];d.game.lightView(0);return frame;
+        },i);
+        fs.writeFileSync(path.join(out,mode+"-6.png"),Buffer.from(data,"base64"));
+      }
+      const attenuation=await page.evaluate(()=>[.4,4.9,6,16.7].map(t=>[t,...demos[1].game.lightStudy(t)]));
+      fs.writeFileSync(path.join(out,"sun.json"),JSON.stringify(attenuation));
+    }
     if(effect==="groves"){
       const samples=await page.evaluate(scene=>(scene==="coast"?[.6,1.5]:[2.6,6]).map(t=>{
         demos[1].seek(false,t);

@@ -294,6 +294,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Street contact and launch wakes.** Use `quayFeet` with the same lots as the waterfront. Run `channelWater.prepare` with the same replay seconds and six launch lanes. Set the contact flag independently of the water and glazing reflection flags. Retain the sky fallback when the ray leaves the frame. [See 0.108.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v108).
 
+**Sun transmission across the landscape.** Use `cloudBanks` on a fixed sun direction. The 96 × 192 R8 sheet takes 18 KiB and scrolls with replay seconds. Pass the current daylight gain to avoid double attenuation. The reflected view uses world coordinates. Keep emissive lamps and display overlays independent. Rebuild the sheet when changing the light direction or cloud density. Call `unbind(vehicle)` before replacing its material and `bind(vehicle)` after the new finish is ready. [See 0.109.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v109).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -35,3 +35,33 @@ test("Direct light tracks the cloud texture and headlights restore seeded flake 
   beam.update(true,10,330);beam.update(true,5,160);assert.deepEqual(g.position.array,sample);
   beam.update(false,0,0);assert.equal(beam.root.visible,false);beam.dispose();
 });
+
+import {lightShift,cloudBanks} from "../skills/folkex-blender-studio/scripts/alpine-light.mjs";
+test("Receivers along the same sun ray share a fixed field reference regardless of camera",()=>{
+  const dir={x:.3,y:.5,z:-.2},p={x:13,y:7,z:-208},q={x:16,y:12,z:-210};
+  const a=lightShift(p,dir,1200,8),b=lightShift(q,dir,1200,8);
+  assert.ok(a.every((v,i)=>Math.abs(v-b[i])<1e-8));
+  assert.notDeepEqual(a,lightShift(p,dir,1200,9));
+  assert.throws(()=>lightShift(p,{...dir,y:0},1200,0));
+});
+
+test("Receiver lighting releases an inherited hook before a vehicle is repainted",()=>{
+  const scene=new T.Scene(),jet=new T.Mesh(new T.BoxGeometry(),new T.MeshStandardMaterial());
+  scene.add(jet);
+  const light=cloudBanks(T,scene,null,{winter:true,direction:new T.Vector3(.3,.5,-.2)});
+  const inherited=jet.material.onBeforeCompile;
+  light.update(.5,true);
+  assert.notEqual(jet.material.onBeforeCompile,inherited);
+  light.unbind(jet);
+  assert.equal(jet.material.onBeforeCompile,inherited);
+  assert.equal(Object.hasOwn(jet.material,"onBeforeCompile"),false);
+  jet.material.dispose();
+  jet.material=new T.MeshPhysicalMaterial();
+  const coat=()=>{};jet.material.onBeforeCompile=coat;
+  light.bind(jet);
+  assert.notEqual(jet.material.onBeforeCompile,coat);
+  light.dispose();
+  assert.equal(jet.material.onBeforeCompile,coat);
+  assert.equal(Object.hasOwn(jet.material,"customProgramCacheKey"),false);
+  jet.geometry.dispose();jet.material.dispose();
+});

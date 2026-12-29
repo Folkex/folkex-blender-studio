@@ -7,7 +7,7 @@ import {outcrop,stoneSet} from "../../skills/folkex-blender-studio/scripts/litho
 import {face} from "./rock-face.mjs";
 import {mist} from "../../skills/folkex-blender-studio/scripts/mist.mjs";
 import {airlight} from "../../skills/folkex-blender-studio/scripts/airlight.mjs";
-import {alpineLight,daylight} from "../../skills/folkex-blender-studio/scripts/alpine-light.mjs";
+import {alpineLight,daylight,cloudBanks} from "../../skills/folkex-blender-studio/scripts/alpine-light.mjs";
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim,rigidBatches} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {jetTrim} from "./trim-data.mjs";
@@ -137,8 +137,16 @@ export function create(T,renderer){
     model.position.set(bend(d)+x,rise(d),-d);
     model.rotation.set(.1*Math.cos(d*.016),yaw(d),.52*Math.sin(d*.011)+roll,"YXZ");
   }
+  let lightReview=0;
+  const shade=cloudBanks(T,world,layers.sky,{water:layers.lake.material});
   function draw(p,flags,before,tier="high",quality={}){
     const e=before?{}:flags,d=p.d*4.5,offset=p.x*1.9;
+    const litSheet=!!(e.sheet&&e.sunlight&&e.light);
+    // High leaves the first bank intact and spends fewer triangles beyond the approach.
+    if(litSheet&&e.range&&e.balance&&tier==="high"&&quality.rockBands){
+      quality={...quality,trees:Math.min(.76,quality.trees),stoneReach:Math.min(162,quality.stoneReach),
+        rockBands:[Math.min(620,quality.rockBands[0]),Math.min(283,quality.rockBands[1])]};
+    }
     const clear=!!e.definition;
     for(const parts of chaseParts)parts.update(clear);
     aim(camera,d,offset);
@@ -177,7 +185,7 @@ export function create(T,renderer){
     const separated=!!e.depthSun;
     const moisture=(quality.strength??1)*(e.sunlight?.73:1)*(separated?.108:clear?.24:1);
     fog.update(p.t,e.mist,quality.fog||tier,moisture);
-    air.update(e.air,e.sunlight?.54:clear?.69:1,separated);
+
     world.fog.density=e.air?(separated?.00028:clear?.00036:.00055):.00235;
     pass.exposure(clear?10:26);
     finish.update(e.film,0,quality.bloom);
@@ -188,7 +196,14 @@ export function create(T,renderer){
     if(separated&&e.light){
       fill.intensity=.54;sun.intensity=4.26;world.environmentIntensity=.42;
     }
-    if(e.sunlight&&e.light)daylight(sun,fill,world,layers.sky,jet.position);
+    const keyLight=e.sunlight&&e.light?daylight(sun,fill,world,layers.sky,jet.position):1;
+    shade.update(p.t,litSheet,keyLight);
+    const haze=litSheet?.374+.19*(1.-keyLight):e.sunlight?.54:clear?.69:1;
+    air.update(e.air,haze,separated);
+    if(litSheet&&e.air)world.fog.density*=.91;
+    if(lightReview===3){
+      world.fog.density=0;fog.update(p.t,false,quality.fog||tier,0);air.update(false,0,separated);
+    }
     ground.update(d,cliff&&e.cover&&!e.colonies,quality.trees);
     // The new habitat groups are outside the legacy light actor list.
     thickets.shadow(!!(e.range&&e.light));
@@ -200,8 +215,11 @@ export function create(T,renderer){
     }
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
-  return {world,scene:"chase",groveStudy:()=>[cut.woods,cut.walls.root.children.slice(0,2),camera],stoneView:i=>{cut.granite.inspect(i);cut.fallen.inspect(i)},support:cut.stones.support,roots:cut.herbs.audit,census:()=>cut.herbs.census(camera),ready:library.ready,owned:[...original.owned,...cut.owned,library,...chaseParts,layers,valley,pine,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["groves","Sheltered groves"],["forms","Grass, shrubs and moss"],["optics","Engine collars and highlights"],["footprints","Bank exposure and footing"],["facies","Fracture, patina and silt"],["profile","Spurs and side valleys"],["range","Distance budgets"],["sunlight","Sky transfer"],["windDetail","Crown size transitions"],["colonies","Shore plant communities"],["families","Mixed crown ages"],["panels","Fitted panel wear"],["debris","Sorted shore debris"],["benches","Carved cliff beds"],["slabs","Stone across banks"],["depthSun","Valley sun and depth"],["habitat","Valley ecology"],["needles","Blender branches"],["lacquer","Enamel and glazing"],["talus","Broken boulders"],["stratum","Stone scale blend"],["fins","Fractured ridges"],["scan","Scanned stone"],["definition","Valley definition"],["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+  return {world,scene:"chase",lightView:i=>{lightReview=i;shade.inspect(i)},lightStudy:t=>{
+      const d=player.pose(t).d*4.5;
+      return [d+95,d+320].map(at=>shade.probe({x:bend(at)+52,y:17,z:-at},t));
+    },groveStudy:()=>[cut.woods,cut.walls.root.children.slice(0,2),camera],stoneView:i=>{cut.granite.inspect(i);cut.fallen.inspect(i)},support:cut.stones.support,roots:cut.herbs.audit,census:()=>cut.herbs.census(camera),ready:library.ready,owned:[shade,...original.owned,...cut.owned,library,...chaseParts,layers,valley,pine,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
+    layers:[["sheet","Cloud transmission by position"],["groves","Sheltered groves"],["forms","Grass, shrubs and moss"],["optics","Engine collars and highlights"],["footprints","Bank exposure and footing"],["facies","Fracture, patina and silt"],["profile","Spurs and side valleys"],["range","Distance budgets"],["sunlight","Sky transfer"],["windDetail","Crown size transitions"],["colonies","Shore plant communities"],["families","Mixed crown ages"],["panels","Fitted panel wear"],["debris","Sorted shore debris"],["benches","Carved cliff beds"],["slabs","Stone across banks"],["depthSun","Valley sun and depth"],["habitat","Valley ecology"],["needles","Blender branches"],["lacquer","Enamel and glazing"],["talus","Broken boulders"],["stratum","Stone scale blend"],["fins","Fractured ridges"],["scan","Scanned stone"],["definition","Valley definition"],["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

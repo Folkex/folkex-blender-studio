@@ -9,7 +9,7 @@ import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {alpineLight,daylight,cloudBanks} from "../../skills/folkex-blender-studio/scripts/alpine-light.mjs";
 import {trim,rigidBatches} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {jetTrim} from "./trim-data.mjs";
-import {harbour,channelWater} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
+import {harbour,channelWater,plotProfile} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
 import {outdoorLayers} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
 import {surfacePass} from "../../skills/folkex-blender-studio/scripts/physical.mjs";
 import {aircraft} from "./plane.mjs";
@@ -23,7 +23,8 @@ export function create(T,renderer){
   jet.traverse(o=>{if(o.isMesh)o.renderOrder=++order});
   const port=waterfront(T,city.lots);world.add(port.root);
   const district=harbour(T,{districts:true}),promenade=waterfront(T,district.lots);
-  world.add(district.root,promenade.root);
+  const blocks=waterfront(T,district.lots.map(plotProfile));
+  world.add(district.root,promenade.root,blocks.root);
   const kit=trim(T,jet,jetTrim);
   const sun=new T.DirectionalLight(0xffc28d,3.2),direction=[.18,.25,-1];
   sun.position.fromArray(direction);
@@ -60,7 +61,7 @@ export function create(T,renderer){
   world.background=new T.Color(0x8fc1e7);world.fog=new T.FogExp2(0xfbcdb5,.0017);
   const fill=new T.HemisphereLight(0xfff1ed,0x91aadb,1.6),focus=new T.Vector3();
   world.add(air.sky,sun,fill,jet,cliffs,water.plane,city.root);
-  const key=alpineLight(T,renderer,world,sun,fill,[jet,district.root,promenade.root],
+  const key=alpineLight(T,renderer,world,sun,fill,[jet,district.root,promenade.root,blocks.root],
     {radius:173,size:1536,singlePass:true});
   // Composite additive exhaust in floating point, then quantize once.
   const plate=new T.WebGLRenderTarget(1280,720,{type:T.HalfFloatType,samples:0});
@@ -86,7 +87,12 @@ export function create(T,renderer){
     if(repaint)shade.bind(jet);
     weather.update(e.wear,0,e.lacquer,e.panels,e.optics);const varied=!!(e.districts&&e.city);
     district.root.visible=varied;city.root.visible=!varied;
-    if(varied){port.root.visible=false;district.update(e,z,quality.frontage,t);promenade.update(t,e)}
+    const revised=!!(varied&&e.quarters&&e.shapes&&e.districtForm&&e.beacon&&e.parcels);
+    blocks.root.visible=promenade.root.visible=false;
+    if(varied){
+      port.root.visible=false;district.update(e,z,quality.frontage,t);
+      (revised?blocks:promenade).update(t,e);
+    }
     else{promenade.root.visible=false;city.update(e);port.update(t,e)}
     const split=!!(e.outcrops&&e.localStone&&e.inletShape);
     for(const group of [cove,terrace,herbs,pockets,patches]){
@@ -115,8 +121,8 @@ export function create(T,renderer){
     try{renderer.render(world,camera)}finally{renderer.setRenderTarget(null)}
     renderer.render(screen,ortho);
   }
-  return {world,scene:"coast",closestBank,stoneView:i=>shores.forEach(s=>s.inspect(i)),windowView:district.inspect,groveStudy:()=>[canopy.root.visible?canopy:slopeTrees,cliffs.children,camera],roots:pockets.audit,census:()=>pockets.census(camera),ready:library.ready,owned:[library,...shores,cove,terrace,herbs,woods,pockets,patches,slopeTrees,canopy,kit,hull,key,city,port,district,promenade,air,water,plate,{dispose(){weather?.dispose();finish?.restore()}},shade],...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
-    layers:[["hamlet","Sheltered boatyards and stepped walk"],["tideline","Tidal rock shelves and salt line"],["lightBalance","Cloud shade and surface highlights"],["movingGlass","Street reflections and room groups"],["wraps","Curved window reveals"],["beacon","Harbour beacon and stepped skyline"],["screenTrees","Wooded port approach"],["inletShape","Asymmetric headlands"],["runoff","Water paths"],["iron","Mineral stains"],["polish","Damp surface response"],["growth","Lichen at wet margins"],["substrate","Rocky ground and fine gravel"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["contact","Moorings and launch wakes"],["closeGlass","Grouped rooms and traffic in glass"],["depthBays","Sills and sun fins"],["districtForm","Waterfront silhouettes"],["groves","Sheltered groves"],["forms","Grass, shrubs and moss"],["optics","Engine collars and highlights"],["localStone","Sea ledges and recesses"],["range","Distance budgets"],["sunlight","Sky transfer"],["quay","Shopfronts and waterline"],["interiors","Glazing and occupancy"],["facades","Construction details"],["quarters","District silhouettes"],["bays","Metric window bays"],["colonies","Shore plant communities"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["portLight","Harbour sunlight"],["quays","Alders and bridge decks"],["glints","Neighbour reflections"],["reveals","Window surrounds"],["cladding","District finishes"],["lacquer","Enamel and glazing"],["streets","Promenade detail"],["rooms","Glass and rooms"],["shapes","Distinct buildings"],["districts","Quay districts"],["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
+  return {world,scene:"coast",closestBank,stoneView:i=>shores.forEach(s=>s.inspect(i)),windowView:district.inspect,groveStudy:()=>[canopy.root.visible?canopy:slopeTrees,cliffs.children,camera],roots:pockets.audit,census:()=>pockets.census(camera),ready:library.ready,owned:[library,...shores,cove,terrace,herbs,woods,pockets,patches,slopeTrees,canopy,kit,hull,key,city,port,district,promenade,blocks,air,water,plate,{dispose(){weather?.dispose();finish?.restore()}},shade],...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
+    layers:[["parcels","Plot widths and varied podiums"],["hamlet","Sheltered boatyards and stepped walk"],["tideline","Tidal rock shelves and salt line"],["lightBalance","Cloud shade and surface highlights"],["movingGlass","Street reflections and room groups"],["wraps","Curved window reveals"],["beacon","Harbour beacon and stepped skyline"],["screenTrees","Wooded port approach"],["inletShape","Asymmetric headlands"],["runoff","Water paths"],["iron","Mineral stains"],["polish","Damp surface response"],["growth","Lichen at wet margins"],["substrate","Rocky ground and fine gravel"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["contact","Moorings and launch wakes"],["closeGlass","Grouped rooms and traffic in glass"],["depthBays","Sills and sun fins"],["districtForm","Waterfront silhouettes"],["groves","Sheltered groves"],["forms","Grass, shrubs and moss"],["optics","Engine collars and highlights"],["localStone","Sea ledges and recesses"],["range","Distance budgets"],["sunlight","Sky transfer"],["quay","Shopfronts and waterline"],["interiors","Glazing and occupancy"],["facades","Construction details"],["quarters","District silhouettes"],["bays","Metric window bays"],["colonies","Shore plant communities"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["portLight","Harbour sunlight"],["quays","Alders and bridge decks"],["glints","Neighbour reflections"],["reveals","Window surrounds"],["cladding","District finishes"],["lacquer","Enamel and glazing"],["streets","Promenade detail"],["rooms","Glass and rooms"],["shapes","Distinct buildings"],["districts","Quay districts"],["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
       ["reflections","Water reflections"],["waves","Wave normals"],["clouds","Cloud volume"],["finish","Jet surfaces"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.23*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};

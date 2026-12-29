@@ -108,6 +108,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.130.0](#v130) | Mixed-age stands and clearings | [Still](preview/mir-130.png) · [Movie](video/mir-130.mp4?raw=1) | 13.2 → 13.4 |
 | [0.131.0](#v131) | Weathered rock at the tide line | [Still](preview/mir-131.png) · [Movie](video/mir-131.mp4?raw=1) | 10.0 → 10.0 |
 | [0.132.0](#v132) | A sheltered landing before the city | [Still](preview/mir-132.png) · [Movie](video/mir-132.mp4?raw=1) | 13.3 → 10.2 |
+| [0.133.0](#v133) | Distinct plots and podiums by district | [Still](preview/mir-133.png) · [Movie](video/mir-133.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3510,3 +3511,50 @@ The route passes the workshops on the left, leaving only a roof edge at the bott
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `hamlet` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check132 3def5acea009 0.132.0 1.5 hamlet`.
 
 ![A sheltered landing before the city at 1.5 s, 0.131.0 left and 0.132.0 right](preview/mir-132.png)
+
+<a id="v133"></a>
+
+## 0.133.0 · Distinct plots and podiums by district
+
+**[coast · 20 s comparison video](video/mir-133.mp4?raw=1)** · 0.132.0 → 0.133.0 · Still at 5.8 s.
+
+The old port has narrower frontages, the business district mixes tall curved and rectangular buildings, and the marina has lower setbacks. The original three landmarks keep their dimensions. Compare the old port at 2.55 s, the tower group at 5.8 s and the rounded marina at 9.1 s. Try to identify each district from its silhouette before checking the colored frames.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.132.0 | 6.4 | 10.0 | 1 / 3799 | 1,012,874 | 238 | 57.9% |
+| 0.133.0 | 6.6 | 10.0 | 1 / 3277 | 1,019,450 | 244 | 71.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.1 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 1 changed channels (peak 1), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.132.0 | 1 | 3.4 | 6.8 | 0 / 4303 | 54.5% |
+| 0.132.0 | 2 | 6.4 | 10.0 | 1 / 3799 | 57.9% |
+| 0.132.0 | 3 | 6.6 | 10.0 | 2 / 3523 | 57.4% |
+| 0.133.0 | 1 | 6.6 | 10.0 | 1 / 3277 | 71.5% |
+| 0.133.0 | 2 | 6.7 | 10.1 | 11 / 2915 | 81.6% |
+| 0.133.0 | 3 | 3.5 | 6.8 | 0 / 3895 | 52.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1154 frames) · Medium 6.7 ms (911 frames) · High 6.8 ms (790 frames) · Ultra 10.0 ms (694 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.8 ms with 0 late intervals in 4043. Tier counts {'high': 4043}.
+
+[2.55 s](preview/mir-133-at-2.55.png) · [9.1 s](preview/mir-133-at-9.1.png) · [Shuffled skyline study](preview/mir-133-review.png) · [Earlier business district](preview/mir-133-outline-5.8-0.png) · [Current business district](preview/mir-133-outline-5.8-1.png)
+
+At 5.8 s, 132,096 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The geometry checks cover the original plot boundaries and landmark shapes. Independent recognition by three viewers has not been tested. No viewer score is claimed.
+
+<details><summary>Answer key for the neutral study</summary>
+
+A is the marina exit at 9.1 s. B looks from the old port at 2.55 s. C crosses the business district at 6.5 s. Distances and camera angles also differ, so correct answers alone cannot identify the visual cue a viewer used.
+
+</details>
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `parcels` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check133 97eb8997a5ba 0.133.0 5.8 parcels`.
+
+![Distinct plots and podiums by district at 5.8 s, 0.132.0 left and 0.133.0 right](preview/mir-133.png)

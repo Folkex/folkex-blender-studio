@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.133.0 · Distinct plots and podiums by district · 29 December 2026
+
+- The old port has narrower frontages, the business district mixes tall curved and rectangular buildings, and the marina has lower setbacks. The original three landmarks keep their dimensions.
+- [Matched image, film and timings](docs/interactive.md#v133).
+
 ## 0.132.0 · A sheltered landing before the city · 29 December 2026
 
 - Four low workshops, pitched roofs and planted edges lead from the wooded inlet into the quay. A stepped walk connects the landing to the old port promenade.

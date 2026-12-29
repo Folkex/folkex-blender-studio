@@ -273,3 +273,19 @@ test("reflected tree stations use live plan gaps and the correct side",()=>{
     }
   }
 });
+
+import {plotProfile,districtPlan as plotDistrict,skyline as drawPlot} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("parcel changes keep the three principal landmarks and every lot boundary",()=>{
+  let anchors=0,altered=0;
+  for(const lot of plotDistrict().lots){
+    const p=plotProfile(lot),old=drawPlot(lot,"beacon"),built=drawPlot(lot,"plots");
+    if(old.landmark){assert.deepEqual(built,old);anchors++}
+    else if(old.sections[0].w!==p.w)altered++;
+    for(const b of built.sections){
+      assert.ok(b.h>0&&b.w>0&&b.l>0);
+      assert.ok(Math.abs(b.x-lot.x)+b.w/2<=lot.w/2+.001);
+      assert.ok(Math.abs(b.z-lot.z)+b.l/2<=lot.l/2+.001);
+    }
+  }
+  assert.equal(anchors,3);assert.ok(altered>110);
+});

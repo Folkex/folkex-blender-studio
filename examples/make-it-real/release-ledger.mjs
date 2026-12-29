@@ -8520,5 +8520,155 @@ export const releases=[
         "frames": 414
       }
     ]
+  },
+  {
+    "id": "133",
+    "topic": "Port flight",
+    "name": "Distinct plots and podiums by district",
+    "demo": "coast",
+    "time": 5.8,
+    "release": "0.133.0",
+    "before": "0.132.0",
+    "after": "0.133.0",
+    "note": "The old port has narrower frontages, the business district mixes tall curved and rectangular buildings, and the marina has lower setbacks. The original three landmarks keep their dimensions.",
+    "tip": "Compare the old port at 2.55 s, the tower group at 5.8 s and the rounded marina at 9.1 s. Try to identify each district from its silhouette before checking the colored frames.",
+    "base": "97eb8997a5ba",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.4,
+        "p95Ms": 10,
+        "overBudget": 1,
+        "frames": 3799
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 1,
+        "frames": 3277
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4303,
+          "systemBusy": 54.5
+        },
+        {
+          "medianMs": 6.4,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3799,
+          "systemBusy": 57.9
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3523,
+          "systemBusy": 57.4
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3277,
+          "systemBusy": 71.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 11,
+          "frames": 2915,
+          "systemBusy": 81.6
+        },
+        {
+          "medianMs": 3.5,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3895,
+          "systemBusy": 52.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 238,
+        "triangles": 1012874,
+        "estimatedImmutable2DMiB": 41.67
+      },
+      {
+        "draws": 244,
+        "triangles": 1019450,
+        "estimatedImmutable2DMiB": 42.06
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 4043
+      },
+      "intervals": 4043,
+      "median": 3.4,
+      "p95": 6.8,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 1,
+        "peak": 1
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1154
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 911
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 790
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 694
+      }
+    ]
   }
 ];

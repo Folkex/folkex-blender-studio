@@ -356,6 +356,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **A sheltered landing before the city.** Enable hamlet on the shaped inlet and the district waterfront. The sample uses two instanced batches from landingPlan. Fit their elevations and the end of the walk to the local tidal datum and pavement before reuse. The route and road lanes remain separate. Hide the landing to restore the previous harbour approach. [See 0.132.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v132).
 
+**Distinct plots and podiums by district.** Use plotProfile on a copy of each planned lot. Select the plots option in skyline and match the quay kit, window reveals and reflection map to those same plots. The sample selects that edition with parcels and beacon. Switching parcels off restores the previous street and building layout. [See 0.133.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v133).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

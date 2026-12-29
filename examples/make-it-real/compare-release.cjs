@@ -350,8 +350,9 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+    if(["parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=["inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
+      if(effect==="parcels")targets.push(5.8);
       if(["crests","ribs"].includes(effect))targets.push(5.75,6.25);
       for(const t of targets)for(const mode of ["crests","ribs"].includes(effect)?["clay","outline","depth"]:["clay","outline"]){
         for(const i of [0,1]){
@@ -362,7 +363,7 @@ async function run(){
         }
       }
     }
-    if(["beacon","districtForm"].includes(effect)){
+    if(["parcels","beacon","districtForm"].includes(effect)){
       // Fixed shuffle without district names, identical upper frame crop at all three poses.
       const sheet=await page.evaluate(async()=>{
         const canvas=document.createElement("canvas");canvas.width=960;canvas.height=3*218;

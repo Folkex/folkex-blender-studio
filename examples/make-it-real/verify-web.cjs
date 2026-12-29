@@ -53,6 +53,36 @@ async function verify(){
     },[a.data,b.data]);
     write("pair.png",Buffer.from(pair,"base64"));
     console.log("Matched poses and pixel-exact restoration at",time);
+    if(!flight){
+      const check=await page.evaluate(()=>{
+        const {game,seek,state}=window.demo, canvas=document.querySelector("canvas");
+        const rows=[];
+        for(const [id] of game.layers){
+          const t=id==="reflection"?10:6;
+          seek(false,t);
+          const on=canvas.toDataURL(),s=JSON.stringify(state());
+          const button=document.getElementsByName(id)[0];
+          button.click();
+          const changed=canvas.toDataURL()!==on;
+          button.click();
+          rows.push([id,changed,JSON.stringify(state())===s,canvas.toDataURL()===on]);
+        }
+        return rows;
+      });
+      console.log("Switches",check);
+      assert.ok(check.every(r=>r.slice(1).every(Boolean)),"Missing response, drift or restore failure");
+      const lake=await capture(false,10);
+      write("middle.png",Buffer.from(lake.data,"base64"));
+      await page.locator("#drive").click();
+      await page.keyboard.down("ArrowRight");
+      await page.waitForFunction(()=>window.demo.game.player().x>.1,null,{timeout:10000});
+      await page.keyboard.up("ArrowRight");
+      await page.locator("#drive").click();
+      await page.setViewportSize({width:390,height:844});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Narrow overflow");
+      await page.setViewportSize({width:1440,height:980});
+      await capture(true,time);
+    }
     if(measured){
       await page.exposeFunction("reportProgress",id=>console.log("Replay",id));
       const report=await page.evaluate(async ({device,flight})=>flight?

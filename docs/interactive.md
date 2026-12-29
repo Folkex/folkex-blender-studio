@@ -23,3 +23,15 @@ Headless Chrome 159, Windows, RTX 2080 Super, 1280 × 720, two seconds of warm-u
 Dropping volume reduced p95 by 6.7 ms. The other changes left p95 effectively unchanged. Their negative median deltas warrant repeated runs. One complete-view interval exceeded 16.67 ms. This study uses a scripted flight. No live controls or mobile GPU were tested here. The portable guide now links to the two camera recipes on GitHub.
 
 ![North Passage before and after Studio at 2.8 s](preview/mir-replay.png)
+
+<a id="v31"></a>
+
+## 0.31.0 · Snow rally
+
+A plain road and uncoated pines become rutted snow with shaded banks and warm light. Twelve individual switch tests changed pixels, preserved the vehicle, HUD and camera, then restored the enhanced frame exactly. We tested the reflector at 10 s and other layers at 6 s. The automated drive steered right and the 390 px layout fit the viewport. Unit tests exercise contact, finish time, stationary spray and tape repeatability.
+
+The floating sky is original. Treads are pre-existing grooves, independent of the player's path. The depth-neighbour occlusion, lit cones, rim transmission and radial blur are low-cost approximations. The latter protects a central area and needs adjustment for other cameras. The crossing uses a planar reflection masked by the snow. We reduced its intensity to keep the trail visible. This is a timed driving exercise with boundary contacts.
+
+On Windows with headless Chrome 159 and an RTX 2080 Super at 1280 × 720, the two 20-second passes followed separate two-second warm-ups. Median / p95 intervals changed from 3.3 / 6.7 ms to 6.7 / 16.7 ms. The enhanced pass exceeded 16.67 ms on 126 of 2334 intervals.
+
+![Juniper before and after snow banks, cloudy sky, tracks and directional light](preview/mir-rally.png)

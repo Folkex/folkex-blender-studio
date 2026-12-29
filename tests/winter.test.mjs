@@ -1,0 +1,29 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as T from "three";
+import {tape,advance,fresh} from "../examples/make-it-real/track.mjs";
+import {winterLayers,sprayRate,treadMap,winterSky} from "../skills/folkex-blender-studio/scripts/winter.mjs";
+
+test("twelve separate switches, repeating tread and floating winter sun",()=>{
+  assert.equal(new Set(winterLayers.map(([id])=>id)).size,12);
+  const texture=treadMap(T),sky=winterSky(T);
+  assert.ok(texture.image.data.some((x,i)=>i%4===0&&x!==128));
+  assert.ok(sky.image.data.some(x=>x>10));
+  texture.dispose();sky.dispose();
+});
+test("stationary tires stop throwing snow, slip increases spray",()=>{
+  assert.equal(sprayRate(0,1),0);
+  assert.ok(sprayRate(30,.9)>sprayRate(30,0));
+  assert.throws(()=>sprayRate(NaN,1));
+});
+test("the driver and the recorded route have deterministic contact and timing",()=>{
+  const a=tape(),b=tape();
+  for(const t of [19,3,.1,20,0,6])assert.deepEqual(a(t),b(t));
+  assert.ok(a(10).d>260&&a(10).d<370);
+  const p=fresh();
+  for(let i=0;i<1300;i++)advance(p,1/60,1,1);
+  assert.ok(p.contacts>0&&p.x<=4.4);
+  assert.equal(p.t,20);
+});

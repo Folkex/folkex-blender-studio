@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folkex Studio</title>
+<style>
+*{box-sizing:border-box}body{background:#0a111b;color:#edf3fe;margin:0;font:14px/1.45 system-ui,sans-serif}
+main{width:min(1260px,96%);margin:18px auto}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0 auto 0 0;font-size:22px}b,a,#stamp{color:#70e9cd}b{font-size:12px;letter-spacing:.14em}
+fieldset{border:none;padding:0;margin:0;min-width:0}#stage{position:relative;margin:14px 0;overflow:hidden;border-radius:14px}
+canvas{display:block;width:100%;aspect-ratio:16/9}#hud,#mode{position:absolute;pointer-events:none;color:white;font-weight:750;background:#091529c7;border-radius:7px;padding:.4em .8em;font-size:clamp(11px,1.45vw,18px);font-variant-numeric:tabular-nums}
+#hud{bottom:4%;left:2.5%;white-space:pre}#mode{right:2.5%;top:4%;font-size:clamp(10px,1.1vw,14px)}
+button,select{cursor:pointer;color:inherit;font:inherit;font-weight:600;background:#1a3043;padding:8px 15px;border:1px solid #314457;border-radius:8px}
+button:hover{background:#33546e}#play{background:#70e9cd;color:#0b1822;min-width:80px}
+input{accent-color:#64dcbf;vertical-align:middle}input[type=range]{flex:1;min-width:110px}
+label{white-space:nowrap;cursor:pointer}#layers{display:flex;gap:8px 18px;flex-wrap:wrap;margin:15px 0}
+footer{border-top:1px solid #2a3747;padding:14px 0;color:#c1d0df}#keys{display:flex;gap:6px}#keys button{touch-action:none;user-select:none}
+@media(max-width:700px){main{width:96%;margin:10px auto}nav,header,footer{gap:6px}button,select{padding:7px 10px}#help{width:100%}#layers{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px}}
+</style>
+<main><header><b>FOLKEX</b><h1 id="title"></h1><span id="help"></span></header>
+<fieldset id="desk"><div id="stage"><span id="mode"></span><output id="hud"></output></div>
+<nav><button id="play">Play</button><button id="drive">Drive</button><button id="swap">Show original</button>
+<input id="clock" type="range" min="0" max="20" step=".01" aria-label="Route time"><output id="stamp"></output>
+<div id="keys"><button data-key="ArrowLeft" aria-label="Left">←</button><button data-key="ArrowRight" aria-label="Right">→</button><button data-key="ArrowUp" aria-label="Accelerate">↑</button><button data-key="ArrowDown" aria-label="Brake">↓</button></div></nav>
+<div id="layers"></div></fieldset>
+<footer><button id="measure">Measure</button><label><input type="checkbox" id="full"> Isolate each layer</label><span id="result" aria-live="polite">20 s per view after warm-up · keep this window visible</span><a id="json" download="replay.json" hidden>Save report</a></footer>
+</main><script>/* bundle */</script></html>

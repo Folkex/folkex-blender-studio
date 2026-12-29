@@ -1,0 +1,94 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+import * as T from "three";
+import {controls,replay} from "../../skills/folkex-blender-studio/scripts/replay.mjs";
+
+export function start(create){
+  const $=id=>document.getElementById(id);
+  const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  renderer.setSize(1280,720,false);
+  $("stage").prepend(renderer.domElement);
+  const game=create(T,renderer);
+  $("title").textContent=document.title=game.title;
+  $("help").textContent=game.help;
+  const held=new Set(),inputs=[];
+  let time=6,playing=false,live=false,prior=0,before=false,busy=false;
+  let effects=Object.fromEntries(game.layers.map(([k])=>[k,true]));
+  const pose=()=>live?game.player():game.pose(time);
+  const snapshot=()=>({...pose(),...game.state(),hud:$("hud").textContent});
+  function draw(){
+    const p=pose();
+    game.draw(p,effects,before);
+    $("hud").textContent=game.hud(p);
+    $("clock").value=time;
+    $("stamp").textContent=time.toFixed(2)+" s";
+    $("swap").textContent=before?"Show upgrade":"Show original";
+    $("mode").textContent=(live?"Driving":"Replay")+"  /  "+(before?"Original":"Enhanced");
+    $("play").textContent=playing?"Pause":"Play";
+    $("clock").disabled=busy||live;
+  }
+  function seek(original,t){before=original;time=t;draw()}
+  function frame(now){
+    if(playing&&!busy){
+      const dt=Math.min(.08,Math.max(0,(now-prior)/1000));
+      if(live){game.step(dt,held);time=game.player().t;if(time>=20)playing=false}
+      else time=(time+dt)%20;
+      draw();
+    }
+    prior=now;requestAnimationFrame(frame);
+  }
+  function toggle(){before=!before;draw()}
+  function run(){
+    if(live&&time>=20){game.reset();time=0}
+    playing=!playing;draw();
+  }
+  for(const [key,name] of game.layers){
+    const label=document.createElement("label"),box=document.createElement("input");
+    box.type="checkbox";box.checked=true;box.name=key;inputs.push(box);
+    box.onchange=()=>{effects[key]=box.checked;before=false;draw()};
+    label.append(box," "+name);$("layers").append(label);
+  }
+  $("play").onclick=run;$("swap").onclick=toggle;
+  $("drive").onclick=()=>{
+    live=!live;playing=live;time=0;game.reset();held.clear();
+    $("drive").textContent=live?"End drive":"Drive";
+    draw();
+  };
+  $("clock").oninput=()=>{time=Number($("clock").value);playing=false;draw()};
+  addEventListener("keydown",e=>{
+    if(busy || e.altKey || e.ctrlKey || e.metaKey)return;
+    if(e.code==="KeyB"&&!e.repeat)toggle();
+    if(live&&e.code.startsWith("Arrow")){held.add(e.code);e.preventDefault()}
+  });
+  addEventListener("keyup",e=>held.delete(e.code));
+  addEventListener("blur",()=>{held.clear();playing=false;if(!busy)draw()});
+  for(const b of document.querySelectorAll("[data-key]")){
+    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.add(b.dataset.key)};
+    b.onlostpointercapture=()=>held.delete(b.dataset.key);
+  }
+  async function measure(device,progress,all=false,signal){
+    if(busy||live)throw new Error("End the drive to compare the replay");
+    const save={effects,before,time,playing};
+    busy=true;playing=false;$("desk").disabled=true;
+    return replay({device,route:game.title+" · 1280x720 · fixed route",progress,signal,
+      cases:controls(game.layers.map(a=>a[0])).slice(0,all?undefined:2),
+      select:c=>{effects=c.effects;before=!!c.original},
+      draw:t=>{time=t;draw()},snapshot,
+      restore(){busy=false;$("desk").disabled=false;({effects,before,time,playing}=save);draw()}});
+  }
+  let controller;
+  $("measure").onclick=async()=>{
+    if(controller){controller.abort();return}
+    if(live){$("result").textContent="End the drive first";return}
+    controller=new AbortController();$("json").hidden=true;$("measure").textContent="Cancel";
+    try{
+      const r=await measure("Local browser",(id,i,n)=>$("result").textContent=(i+1)+" / "+n+" · "+id,$("full").checked,controller.signal);
+      $("result").textContent="p95 · "+r.runs.slice(0,2).map(x=>x.p95Ms.toFixed(1)).join(" → ")+" ms";
+      const a=$("json");if(a.href)URL.revokeObjectURL(a.href);
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:"application/json"}));a.hidden=false;
+    }catch(e){$("result").textContent=e.message}
+    finally{controller=null;$("measure").textContent="Measure"}
+  };
+  window.demo={seek,state:snapshot,measure,game};
+  draw();requestAnimationFrame(frame);
+}

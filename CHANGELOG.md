@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.0 · Snow rally · 29 December 2026
+
+- Add a driveable snow course, twelve independent visual controls and a measured replay through the frozen crossing.
+- See the [matched comparison and validation](docs/interactive.md#v31).
+
 ## 0.30.0 · Matched replay · 29 December 2026
 
 - Measure matched Three.js replays, isolate layer cost and restore the original view. Repair both standalone camera recipe links.

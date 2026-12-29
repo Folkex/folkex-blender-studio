@@ -847,3 +847,12 @@ node --test tests/*.test.mjs
 ```
 
 Or open the local index, press **Compare Studio** and save the JSON. The optional automation checks a matched pair and exact restoration. Keep the page in front during all five replays. A hidden tab invalidates the run. The flight uses its own clock and approximates layer costs by omission. [Results](../../docs/interactive.md#v30).
+
+### Juniper · Ice Run
+
+```sh
+node examples/make-it-real/play.cjs rally build/juniper
+node examples/make-it-real/verify-web.cjs build/juniper --measure
+```
+
+Open the generated index. Select Drive and use arrows or the on-screen keys to steer, accelerate and brake for 20 seconds. End drive to seek the fixed 60 Hz tape. B changes the treatment at any time. Check the forest at 6 s and the frozen crossing at 10 s. Select Measure for two runs, or Isolate each layer for fourteen. The same instructions apply to the other play examples. [Results and limits](../../docs/interactive.md#v31).

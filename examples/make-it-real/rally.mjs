@@ -1,0 +1,179 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+import {CSM} from "three/addons/csm/CSM.js";
+import {Reflector} from "three/addons/objects/Reflector.js";
+import {winterLayers,treadMap,sprayRate,winterSky,roadFinish} from "../../skills/folkex-blender-studio/scripts/winter.mjs";
+import {driver,random,center,slope,clamp} from "./track.mjs";
+import {coupe} from "./coupe.mjs";
+
+export function create(T,renderer){
+  const world=new T.Scene(),camera=new T.PerspectiveCamera(55,16/9,.25,650);
+  const rand=random(197),sky=winterSky(T),track=treadMap(T),post=roadFinish(T,renderer,1280,720);
+  const car=coupe(T),field=new T.Group();
+  world.add(car.root,field);
+  const sun=new T.DirectionalLight(0xffdfad,2.2);
+  sun.position.set(40,29,-60);world.add(sun,new T.HemisphereLight(0xd1e8ff,0xa6c8e5,.86));
+  world.fog=new T.FogExp2(0xf3e7dc,.0052);
+  const csm=new CSM({camera,parent:world,cascades:3,maxFar:128,shadowMapSize:1024,
+    lightDirection:new T.Vector3(-.83,-.52,.38).normalize(),lightIntensity:3.1,shadowBias:-.00012});
+  csm.fade=true;csm.updateFrustums();
+  for(const l of csm.lights){l.color.set(0xffdfad);l.shadow.normalBias=.032}
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const flags={rough:{value:false},shine:{value:false},detail:{value:false},glass:{value:false},lamps:{value:false},origin:{value:new T.Vector2()}};
+  const snow=new T.MeshStandardMaterial({color:0xf4f8ff,roughness:.91,normalMap:track});
+  snow.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,flags);
+    s.fragmentShader=`uniform bool rough,shine,detail,glass,lamps;uniform vec2 origin; varying vec2 road;
+      float grain(vec2 p){
+        vec2 a=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        vec4 r=fract(sin(dot(a,vec2(53.2,27.1))+vec4(0.,53.2,27.1,80.3))*3298.3);
+        return mix(mix(r.x,r.y,f.x),mix(r.z,r.w,f.x),f.y);
+      }
+      `+s.fragmentShader.replace("#include <color_fragment>",`
+        #include <color_fragment>
+        float n=grain(road*.5)*.5+grain(road*3.5)*.33+grain(road*16.)*.17;
+        float line=abs(abs(road.x)-.86);
+        float ice=1.-smoothstep(.12,.39,line);
+        if(detail)diffuseColor.rgb*=vec3(.85,.91,1.)*(.63+.54*n);
+        if(rough)diffuseColor.rgb*=mix(vec3(1.),vec3(.48,.62,.81),ice);
+        if(glass&&road.y>260.&&road.y<370.&&abs(road.x)<5.15&&n<.64&&line>.16)discard;
+      `).replace("#include <roughnessmap_fragment>",`
+        #include <roughnessmap_fragment>
+        if(rough)roughnessFactor=mix(.92,.115,ice);
+      `).replace("#include <emissivemap_fragment>",`
+        #include <emissivemap_fragment>
+        float head=road.y-origin.y;
+        if(lamps&&head>2.&&head<19.){
+          float side=abs(abs(road.x-origin.x)-.74);
+          totalEmissiveRadiance+=vec3(1.2,.78,.29)*exp(-side*side/(.1+head*.2))*smoothstep(2.,4.,head)*(1.-smoothstep(6.,19.,head));
+        }
+        if(shine)totalEmissiveRadiance+=vec3(.48,.25,.12)*smoothstep(4.8,6.3,abs(road.x))*
+          (1.-smoothstep(6.3,8.,abs(road.x)))*smoothstep(-.5,.5,normal.x);
+      `);
+    s.vertexShader="attribute vec2 route; varying vec2 road;\n"+s.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\nroad=route;");
+  };
+  const u=[],road=[],pos=[],flat=[],index=[];
+  for(let i=0;i<=820;i++){
+    const d=i-30;
+    for(let j=0;j<=84;j++){
+      const x=(j-42)*.25,offset=x+Math.sign(x)*Math.pow(Math.max(0,Math.abs(x)-6),2.8);
+      const drift=clamp((Math.abs(x)-5.3)*1.6,0,1);
+      const height=drift*(.71+.17*Math.cos(d*.55)+.22*Math.sin(offset*1.6+d*.3)+.27*rand())+
+        Math.max(0,Math.abs(offset)-14)*(.17+.14*Math.sin(d*.04+x)+rand()*.14);
+      pos.push(center(d)+offset,height,-d);flat.push(center(d)+offset,height*.33,-d);
+      road.push(offset,d);u.push(clamp(offset/4+.5,0,1),d/4);
+      const k=i*85+j;
+      if(i&&j)index.push(k-86,k-85,k,k-86,k,k-1);
+    }
+  }
+  const terrain=[flat,pos].map(points=>{
+    const geo=new T.BufferGeometry();
+    geo.setAttribute("position",new T.Float32BufferAttribute(points,3));
+    geo.setAttribute("route",new T.Float32BufferAttribute(road,2));
+    geo.setAttribute("uv",new T.Float32BufferAttribute(u,2));geo.setIndex(index);
+    geo.computeVertexNormals();return geo;
+  });
+  const bed=new T.Mesh(terrain[1],snow);bed.receiveShadow=true;world.add(bed);
+  const mirror=new Reflector(new T.PlaneGeometry(75,111),{textureWidth:768,textureHeight:432,color:0xd5e8fd});
+  mirror.material.fragmentShader=mirror.material.fragmentShader.replace("blendOverlay( base.rgb, color )",
+    "mix(vec3(.28,.43,.61),base.rgb,.32)");
+  mirror.rotation.x=-Math.PI/2;mirror.position.set(0,-.009,-315);world.add(mirror);
+  const item=new T.Object3D();
+  function scatter(geometry,color,items,group=field){
+    const m=new T.InstancedMesh(geometry,new T.MeshStandardMaterial({color,flatShading:true}),items.length);
+    items.forEach(([x,y,z,w,h,r],i)=>{
+      item.position.set(x,y,z);item.scale.set(w,h,w);item.rotation.y=r;item.updateMatrix();
+      m.setMatrixAt(i,item.matrix);
+    });
+    m.castShadow=m.receiveShadow=true;group.add(m);return m;
+  }
+  const green=[],caps=[],trunks=[],poles=[],red=[];
+  for(let i=0;i<1760;i++){
+    const d=rand()*798-18,s=i%2?1:-1;
+    const x=center(d)+s*(8.5+rand()**1.55*46),z=-d,h=3+rand()*11;
+    const y=Math.max(0,Math.abs(x-center(d))-14)*.22;
+    trunks.push([x,y+h*.23,z,h*.026,h*.62,0]);
+    for(let k=0;k<6;k++){
+      const w=h*(.174-.024*k),b=y+h*(.31+.117*k),r=rand()*5;
+      green.push([x,b,z,w,h*.32,r]);caps.push([x,b+.04*h,z,w*.98,h*.31,r]);
+    }
+  }
+  for(let d=0;d<790;d+=16)for(const side of [-1,1]){
+    const x=center(d)+side*5.05;
+    poles.push([x,.54,-d,.085,1.08,0]);red.push([x,.96,-d,.092,.29,0]);
+  }
+  scatter(new T.CylinderGeometry(.77,1,1,5),0x4d3832,trunks,world);
+  function bough(){
+    const g=new T.ConeGeometry(1,1,24,1,true),a=g.attributes.position;
+    for(let i=0;i<a.count;i++){
+      const w=i%2?.56+rand()*.22:1;
+      if(a.getY(i)<0)a.setXYZ(i,a.getX(i)*w,-.5+(1-w)*.65+.14*rand(),a.getZ(i)*w);
+    }
+    g.computeVertexNormals();return g;
+  }
+  scatter(bough(),0x124438,green,world);
+  scatter(bough(),0xdceaff,caps);
+  scatter(new T.BoxGeometry(),0x252c36,poles,world);
+  scatter(new T.BoxGeometry(),0xff3107,red,world);
+  const peaks=[];
+  for(let i=0;i<90;i++)peaks.push([(i%2?1:-1)*(114+rand()*176),26,-48-rand()*880,53+rand()*46,110+rand()*168,rand()*6]);
+  for(let i=0;i<13;i++)peaks.push([(rand()-.5)*460,20,-810-rand()*120,95,100+rand()*180,rand()*6]);
+  const hills=scatter(new T.ConeGeometry(1,1,7,7),0xaabfd4,peaks,world);
+  const v=hills.geometry.attributes.position;
+  for(let i=0;i<v.count;i++)v.setY(i,v.getY(i)+.09*rand());
+  hills.geometry.computeVertexNormals();hills.castShadow=false;
+  const flakes=new Float32Array(1800*3);
+  const foam=new T.BufferGeometry();
+  foam.setAttribute("position",new T.BufferAttribute(flakes,3));
+  const spray=new T.Points(foam,new T.PointsMaterial({color:0xf6fbff,size:.058,transparent:true,opacity:.62,depthWrite:false}));
+  spray.frustumCulled=false;car.root.add(spray);
+  const offsets=Array.from({length:1800},()=>[rand(),rand(),rand()]);
+  const materials=new Set();
+  world.traverse(o=>{if(o.material?.isMeshStandardMaterial)materials.add(o.material)});
+  // Preserve the terrain shader when installing the cascaded shadow defines.
+  for(const m of materials){
+    const base=m.onBeforeCompile;
+    csm.setupMaterial(m);
+    const hook=m.onBeforeCompile;
+    m.onBeforeCompile=function(shader,r){base.call(this,shader,r);hook.call(this,shader,r)};
+    m.customProgramCacheKey=()=>m===snow?"road":"club";
+  }
+  const bg=new T.Color(0x9ec7ec);
+  function draw(p,e,before){
+    const v=before?{}:e;
+    const {x,d,t}=p;
+    const here=center(d)+x;flags.lamps.value=!!v.beams;flags.origin.value.set(x,d);
+    car.root.position.set(here,.015,-d);
+    car.root.rotation.y=-Math.atan(slope(d))-.17*p.steer;
+    camera.position.set(here-6.2*slope(d),3.02,6.7-d);
+    camera.lookAt(center(d+10)+x*.7,.25,-d-10);
+    field.visible=!!v.drifts;bed.geometry=terrain[+!!v.drifts];
+    flags.detail.value=!!v.drifts;flags.rough.value=!!v.roughness;flags.shine.value=!!v.scatter;
+    const ice=!!v.reflection&&d>120&&d<380;
+    flags.glass.value=mirror.visible=ice;
+    snow.normalScale.setScalar(v.tracks?1.12:0);
+    world.background=v.sky?sky:bg;world.environment=v.sky?sky:null;
+    sun.visible=!v.shadows;
+    for(const l of csm.lights)l.visible=!!v.shadows;
+    renderer.shadowMap.enabled=!!v.shadows;
+    camera.updateMatrixWorld();if(v.shadows)csm.update();
+    for(const light of car.lamps)light.visible=!!v.beams;
+    const rate=sprayRate(p.speed,p.slip);
+    spray.visible=!!v.spray&&rate>0;
+    if(spray.visible){
+      foam.setDrawRange(0,Math.floor(rate*offsets.length));
+      offsets.forEach(([a,b,c],i)=>{
+        const age=(a+t*1.75)%1,wheel=car.wheels[i%4].position;
+        flakes[3*i]=wheel.x+Math.sign(wheel.x)*(age*b*1.91-.12);
+        flakes[3*i+1]=.08+age*(1-age)*(1.9+5*c)*rate;
+        flakes[3*i+2]=wheel.z+.25+age*p.speed*.26;
+      });
+      foam.attributes.position.needsUpdate=true;
+    }
+    post.render(world,camera,v,p.speed);
+  }
+  return {...driver(),title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:winterLayers,draw,
+    state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
+    hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
+}

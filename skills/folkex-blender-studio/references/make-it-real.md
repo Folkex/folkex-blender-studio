@@ -140,6 +140,12 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Snow rally
+
+Start with the vehicle and the original steering clock. Inspect [Juniper](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/rally.mjs) and [winter.mjs](../scripts/winter.mjs). Use treadMap with a lateral 0–1 UV across four metres, longitudinal repeats every four metres and verified axle spacing. Sample sprayRate per wheel with speed and normalized slip. A stationary wheel contributes zero spray. The generated floating winter sky is for new studies only. Preserve any assigned environment. Use roadFinish on a private fixed-size target with matched near and far planes. Dispose the pass and owned textures afterwards.
+
+Use the original camera and collision mesh. First isolate drifts and the two track materials. Then check contact shading, environment and cascades. Mask snow out of the ice reflector. Test backlight, slip, shafts and grading separately, and place the UI after the lens pass. Input events, tire contact and clock must match on both sides.
+
 ### Matched replay
 
 Use [replay.mjs](../scripts/replay.mjs) with a cached simulation. Supply a descriptive device label and route including resolution, seed, inputs and weather. Call `replay({device,route,cases:controls(["clouds","waves"]),select,draw,snapshot,restore})`. In select, apply the original view for `original`, otherwise apply the effects dictionary. In draw, seek to seconds without stepping physics. Return only comparable, deterministic data from snapshot such as camera and player matrices, collision events, race clock and HUD values. Restore the paused state even on cancellation. Pass an AbortSignal as signal.

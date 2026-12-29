@@ -1,0 +1,100 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+// All distances are metres. Pass the application's Three instance and wheel poses.
+export const winterLayers=[
+  ["drifts","Snow relief"],["tracks","Tread normals"],["roughness","Powder & ice"],
+  ["occlusion","Contact shading"],["sky","Winter HDR sky"],["shadows","Soft cascades"],
+  ["reflection","Ice reflection"],["scatter","Snow transmission"],["spray","Wheel spray"],
+  ["beams","Light shafts"],["blur","Speed blur"],["grade","Colour grade"]
+];
+export function sprayRate(speed,slip){
+  if(![speed,slip].every(Number.isFinite))throw new TypeError("Check wheel speed and slip");
+  return Math.min(1,Math.abs(speed)/16)*(.28+.72*Math.min(1,Math.abs(slip)));
+}
+export function winterSky(T){
+  const w=512,h=256,pixels=new Float32Array(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const a=(x/w-.5)*2*Math.PI,e=(y/h-.5)*Math.PI,k=Math.max(0,Math.sin(e));
+    const d=Math.acos(Math.min(1,Math.sin(e)*.21+Math.cos(e)*Math.sqrt(1-.21**2)*Math.cos(a+1.83)));
+    const sun=24*Math.exp(-d*d*2300)+1.45*Math.exp(-d*d*9);
+    const air=Math.exp(-k*3.8);
+    pixels.set([.14+.98*air+sun,.36+.69*air+sun*.68,.69+.33*air+sun*.32,1],4*(y*w+x));
+  }
+  const map=new T.DataTexture(pixels,w,h,T.RGBAFormat,T.FloatType);
+  map.mapping=T.EquirectangularReflectionMapping;
+  map.minFilter=map.magFilter=T.LinearFilter;map.needsUpdate=true;
+  return map;
+}
+
+// Height derivatives drive a repeatable two-track tangent-space normal texture.
+export function treadMap(T){
+  const n=256,bytes=new Uint8Array(n*n*4);
+  function height(i,j){
+    const x=(i/n-.5)*4, f=Math.abs(Math.abs(x)-.86);
+    const ridge=Math.sin((j/n*18+f*3.2)*Math.PI*2);
+    return f<.155?-.45+.18*ridge:0;
+  }
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const a=height(i-1,j)-height(i+1,j),b=height(i,j-1)-height(i,j+1);
+    const l=Math.hypot(a,b,1);
+    bytes.set([128+Math.round(125*a/l),128+Math.round(125*b/l),Math.round(250/l),255],4*(j*n+i));
+  }
+  const map=new T.DataTexture(bytes,n,n);map.wrapT=T.RepeatWrapping;
+  map.generateMipmaps=true;map.minFilter=T.LinearMipmapLinearFilter;map.magFilter=T.LinearFilter;
+  map.anisotropy=4;map.needsUpdate=true;
+  return map;
+}
+
+// An inexpensive depth-neighbour SSAO and forward motion pass. Draw HTML instruments afterwards.
+export function roadFinish(T,renderer,w,h){
+  const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
+  const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  const u={image:{value:target.texture},zTex:{value:target.depthTexture},clip:{value:new T.Vector2()},
+    strength:{value:0},ao:{value:false},grade:{value:false}};
+  const mat=new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,
+    vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+    fragmentShader:`varying vec2 v;
+    uniform sampler2D image,zTex;
+    uniform vec2 clip;
+    uniform float strength;
+    uniform bool ao,grade;
+    float depth(vec2 p){float z=texture2D(zTex,p).r;return clip.x*clip.y/(clip.y-z*(clip.y-clip.x));}
+    void main(){
+      float d=depth(v);
+      vec3 col=texture2D(image,v).rgb;
+      if(ao&&d<65.){
+        float occ=0.;
+        for(int i=0;i<8;i++){
+          float a=float(i)*.785398;
+          vec2 off=vec2(.5625*cos(a),sin(a))*.25/max(d,2.);
+          float a1=d-depth(v+off),a2=d-depth(v-off);
+          occ+=smoothstep(.018,.22,a1)*smoothstep(.0,.25,a1+a2)*(1.-smoothstep(.5,1.5,a1));
+        }
+        col*=1.-.075*occ;
+      }
+      vec2 delta=v-vec2(.5,.54);
+      float mask=smoothstep(.2,.47,length(delta*vec2(1.65,.76)))*smoothstep(.132,.225,abs(v.x-.5)+max(0.,v.y-.52));
+      if(strength>0.&&mask>0.){
+        vec3 sum=col;
+        for(int i=1;i<8;i++)sum+=texture2D(image,v-delta*(float(i)*.006*mask*strength)).rgb;
+        col=sum*.125;
+      }
+      if(grade){
+        float lum=dot(col,vec3(.21,.72,.07));
+        col*=mix(vec3(.79,.94,1.1),vec3(1.08,1.015,.92),smoothstep(.28,1.7,lum));
+        col=1.-exp(-col*1.05);
+      }else col=col/(.65+col);
+      gl_FragColor=vec4(col,1.);
+      #include <colorspace_fragment>
+    }`});
+  const quad=new T.Mesh(new T.PlaneGeometry(2,2),mat); scene.add(quad);
+  return {render(world,camera,e,speed){
+    const prior=renderer.getRenderTarget();
+    u.clip.value.set(camera.near,camera.far);
+    u.strength.value=e.blur?Math.min(1.3,Math.abs(speed)/32):0;
+    u.ao.value=!!e.occlusion;u.grade.value=!!e.grade;
+    try{renderer.setRenderTarget(target);renderer.render(world,camera)}
+    finally{renderer.setRenderTarget(prior)}
+    renderer.render(scene,cam);
+  },dispose(){quad.geometry.dispose();mat.dispose();target.dispose()}};
+}

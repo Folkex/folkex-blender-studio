@@ -312,6 +312,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Overlapping ridges at the river bend.** Use ridgeline({height,setback,protectedWidth,seed}) in highlands with the profile enabled. Distances are in metres. Build surface samples after shaping and compare the depth sequence with the flat silhouette. The replay test checks a lateral envelope for both aircraft at 480 poses, not collisions in a host game. [See 0.111.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v111).
 
+**Cross joints and ledge breaks.** Pass true as the third argument of bedding on a steep bank and use update(active, faults). Keep root-bearing faces and the lowest 23 m protected. Use woodland sideLimit in host units only on a route whose lateral origin follows the valley. The example boundary is 174 m from world X zero. Check both sides of the transition. [See 0.112.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v112).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

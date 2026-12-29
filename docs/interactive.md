@@ -87,6 +87,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.109.0](#v109) | Sun transmission across the landscape | [Still](preview/mir-109.png) · [Movie](video/mir-109.mp4?raw=1) | 10.0 → 10.1 |
 | [0.110.0](#v110) | Visible detail budgets and the 79-pair gallery | [Still](preview/mir-110.png) · [Movie](video/mir-110.mp4?raw=1) | 10.0 → 10.0 |
 | [0.111.0](#v111) | Overlapping ridges at the river bend | [Still](preview/mir-111.png) · [Movie](video/mir-111.mp4?raw=1) | 13.4 → 16.6 |
+| [0.112.0](#v112) | Cross joints and ledge breaks | [Still](preview/mir-112.png) · [Movie](video/mir-112.mp4?raw=1) | 13.5 → 13.4 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2475,3 +2476,40 @@ The light background in the top 240 rows of the 1280 px outline, counting green 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `crests` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check111 9a163e005f66 0.111.0 6 crests`.
 
 ![Overlapping ridges at the river bend at 6 s, 0.110.0 left and 0.111.0 right](preview/mir-111.png)
+
+<a id="v112"></a>
+
+## 0.112.0 · Cross joints and ledge breaks
+
+**[chase · 20 s comparison video](video/mir-112.mp4?raw=1)** · 0.111.0 → 0.112.0 · Still at 4.9 s.
+
+Intersecting fractures cut recesses and projecting lips into steep faces. Distant stands across the mountainside use the simpler crown even when abeam of the aircraft. Inspect the overhang on the upper right at 4.9 s, then follow it in the clay view. The switch isolates joints. The paired builds also include the lateral tree budget. The existing four-point probes cover detailed debris only. They cannot certify every low-detail overhang.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.111.0 | 10.0 | 13.5 | 46 / 1979 | 3,968,671 | 219 | 78.4% |
+| 0.112.0 | 9.9 | 13.4 | 41 / 2137 | 2,949,660 | 219 | 70.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 4.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Across 5,473 slabs, 21,892 finite footprint samples found 26 positive edge gaps above 1 mm and 0 completely unsupported slabs. Ranges in the 125 m ahead of the aircraft: 4.9 s (162 slabs, -5.19 to -0.19 m), 9.8 s (129 slabs, -6.13 to 0.21 m), 16.7 s (127 slabs, -5.22 to 0.15 m). Tested 16,657 rock pivots. Burial 0.0019–1.2470 m, 0 above the source surface, maximum vertical packing error 0.00000095 m.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.111.0 | 1 | 10.0 | 13.4 | 24 / 1962 | 86.1% |
+| 0.111.0 | 2 | 10.0 | 13.5 | 46 / 1979 | 78.4% |
+| 0.111.0 | 3 | 10.0 | 13.5 | 43 / 1876 | 80.9% |
+| 0.112.0 | 1 | 9.4 | 13.3 | 18 / 2328 | 70.4% |
+| 0.112.0 | 2 | 9.9 | 13.4 | 41 / 2137 | 70.5% |
+| 0.112.0 | 3 | 10.0 | 13.4 | 22 / 2030 | 77.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (839 frames) · Medium 10.0 ms (692 frames) · High 16.7 ms (415 frames) · Ultra 20.0 ms (380 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 47 late intervals in 2191. Tier counts {'high': 2191}.
+
+Geometry checks at the same camera pose. [Clay 0.111.0](preview/mir-112-clay-a.png) · [Clay 0.112.0](preview/mir-112-clay-b.png) · [Outline 0.111.0](preview/mir-112-outline-a.png) · [Outline 0.112.0](preview/mir-112-outline-b.png)
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `faults` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check112 b35f3d41bc02 0.112.0 4.9 faults`.
+
+![Cross joints and ledge breaks at 4.9 s, 0.111.0 left and 0.112.0 right](preview/mir-112.png)

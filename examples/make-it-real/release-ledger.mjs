@@ -5388,5 +5388,145 @@ export const releases=[
         "frames": 286
       }
     ]
+  },
+  {
+    "id": "112",
+    "topic": "Mountain pursuit",
+    "name": "Cross joints and ledge breaks",
+    "demo": "chase",
+    "time": 4.9,
+    "release": "0.112.0",
+    "before": "0.111.0",
+    "after": "0.112.0",
+    "note": "Intersecting fractures cut recesses and projecting lips into steep faces. Distant stands across the mountainside use the simpler crown even when abeam of the aircraft.",
+    "tip": "Inspect the overhang on the upper right at 4.9 s, then follow it in the clay view. The switch isolates joints. The paired builds also include the lateral tree budget. The existing four-point probes cover detailed debris only. They cannot certify every low-detail overhang.",
+    "base": "b35f3d41bc02",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.5,
+        "overBudget": 46,
+        "frames": 1979
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 41,
+        "frames": 2137
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 24,
+          "frames": 1962,
+          "systemBusy": 86.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 46,
+          "frames": 1979,
+          "systemBusy": 78.4
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 43,
+          "frames": 1876,
+          "systemBusy": 80.9
+        }
+      ],
+      [
+        {
+          "medianMs": 9.4,
+          "p95Ms": 13.3,
+          "overBudget": 18,
+          "frames": 2328,
+          "systemBusy": 70.4
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 41,
+          "frames": 2137,
+          "systemBusy": 70.5
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 22,
+          "frames": 2030,
+          "systemBusy": 77.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 219,
+        "triangles": 3968671,
+        "estimatedImmutable2DMiB": 20.3
+      },
+      {
+        "draws": 219,
+        "triangles": 2949660,
+        "estimatedImmutable2DMiB": 20.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2191
+      },
+      "intervals": 2191,
+      "median": 9.9,
+      "p95": 13.4,
+      "missed": 47
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 839
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 692
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 415
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20,
+        "frames": 380
+      }
+    ]
   }
 ];

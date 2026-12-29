@@ -175,3 +175,18 @@ test("paired ridges keep the low river and both replay aircraft clear",()=>{
   }
   assert.ok(openings>10000);
 });
+
+import {splitFace} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+import {remoteStand} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("fault blocks preserve the toe, lateral margin and planted slopes",()=>{
+  let cuts=0,lips=0;
+  for(let d=0;d<3000;d+=5)for(const x of [-90,90]){
+    assert.deepEqual(splitFace(d,x,18,.18),[x,18]);
+    assert.deepEqual(splitFace(d,x,80,.52),[x,80]);
+    const [a,b]=splitFace(d,x,80,.19);
+    assert.ok(a*x>0&&Math.abs(a)>39&&b>65);
+    cuts+=Math.abs(a)>96;lips+=Math.abs(a)<83;
+  }
+  assert.ok(cuts>20&&lips>20);
+  assert.ok(remoteStand(-175,174)&&!remoteStand(174,174)&&!remoteStand(400,Infinity));
+});

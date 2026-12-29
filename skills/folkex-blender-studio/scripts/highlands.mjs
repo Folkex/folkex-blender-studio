@@ -670,21 +670,47 @@ export function bedSection(d,x,h,up){
   const notch=Math.min(1,Math.max(0,(h-104)/65))*(19*wave-31*cleft+7*joint);
   return [side*Math.max(25,r+strength*(5.7*cleft-3.6*shelf-6*rib)),h+strength*(notch-1.76*shelf)];
 }
-export function bedding(valley,bend){
+// Two intersecting families of joints dip in different directions.
+// Leave root-bearing surfaces, the river toe and the protected corridor intact.
+export function splitFace(d,x,y,up){
+  const side=Math.sign(x),r=Math.abs(x);
+  if(up>=.49||y<=23||r<39)return [x,y];
+  const {tilt,bed}=rockUnit(d,side);
+  const f=Math.sin(.011*d+side)+.53*Math.sin(.028*d-.01*r);
+  const u=d+.36*side*y+tilt*r+14*f;
+  const v=y+(.41*f+tilt)*r-7*Math.cos(.032*u);
+  const joint=Math.abs(Math.sin(.055*u+.3*Math.sin(.16*v)));
+  const recess=Math.max(0,1-3.8*joint);
+  const z=v/(bed*1.6),step=z-Math.floor(z);
+  const lip=Math.min(1,step*10,(1-step)*2.5);
+  const strength=Math.min(1,(.49-up)*4.8,(r-39)/23,(y-23)/28);
+  const rupture=6*Math.sin(u*.044)*Math.cos(.041*v);
+  const cut=13*recess+rupture-11*lip+1.7;
+  return [side*(r+strength*cut),y+strength*(4*lip-6*recess-.3*rupture)];
+}
+export function bedding(valley,bend,split=false){
   const skins=valley.root.children.slice(0,2).map(({geometry:g})=>{
     const {position:v,normal:n}=g.attributes;
-    const initial=v.array.slice(),cut=initial.slice();
+    const initial=v.array.slice(),cut=initial.slice(),jointed=split?initial.slice():null;
     for(let i=0;i<v.count;i++){
       const d=-v.getZ(i),origin=bend(d);
       const [x,h]=bedSection(d,v.getX(i)-origin,v.getY(i),Math.abs(n.getY(i)));
       cut[i*3]=origin+x;cut[i*3+1]=h;
+      if(jointed){
+        const [a,b]=splitFace(d,x,h,Math.abs(n.getY(i)));
+        jointed[3*i]=origin+a;jointed[3*i+1]=b;
+      }
     }
     // Flat shading derives its normals from the final triangle. Keep planting normals untouched.
     return active=>{
-      v.array.set(active?cut:initial);v.needsUpdate=true;g.computeBoundingSphere();
+      v.array.set(active===2?jointed:active?cut:initial);v.needsUpdate=true;g.computeBoundingSphere();
     };
   });
   let last=false;
-  function update(active){if(last===!!active)return;last=!!active;skins.forEach(change=>change(last))}
+  function update(active,faults=false){
+    const state=active?(split&&faults?2:1):0;
+    if(last===state)return;
+    last=state;skins.forEach(change=>change(last));
+  }
   return {update,dispose(){update(false)}};
 }

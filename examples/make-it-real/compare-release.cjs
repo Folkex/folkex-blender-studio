@@ -265,7 +265,7 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+    if(["faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=effect==="localStone"?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="crests")targets.push(5.75,6.25);
       for(const t of targets)for(const mode of effect==="crests"?["clay","outline","depth"]:["clay","outline"]){

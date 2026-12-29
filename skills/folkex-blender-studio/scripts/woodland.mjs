@@ -129,21 +129,25 @@ export function canopyBatches(T,root){
     }
   },dispose(){for(const {mesh} of bins.values()){mesh.removeFromParent();mesh.dispose()}bins.clear()}};
 }
-export function woodland(T,points,{snow=0}={}){
+export function remoteStand(x,limit){
+  return Math.abs(x)>limit;
+}
+export function woodland(T,points,{snow=0,sideLimit=Infinity}={}){
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
   const depth=new T.MeshDepthMaterial({side:T.DoubleSide,depthPacking:T.RGBADepthPacking});
-  const projected={value:[0,0,0]};
+  const projected={value:[0,0,0]},limit={value:Math.min(1e8,sideLimit)};
   leaf.onBeforeCompile=depth.onBeforeCompile=s=>{
-    s.uniforms.pineView=projected;
+    s.uniforms.pineView=projected;s.uniforms.sideLimit=limit;
     s.uniforms.pineClock=time;
-    s.vertexShader="uniform vec3 pineView; attribute float farCrown; varying vec2 treeBlend; uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
+    s.vertexShader="uniform vec3 pineView; uniform float sideLimit; attribute float farCrown; varying vec2 treeBlend; uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
       #include <begin_vertex>
       vec2 base=instanceMatrix[3].xz;
       float gust=sin(dot(base,vec2(.13,.037))+pineClock*1.61);
       transformed.xz+=vec2(.011,.006)*gust*pow(max(position.y,0.),2.);
       float threshold=pineView.y*clamp(length(instanceMatrix[1].xyz)/10.,.75,1.21);
-      treeBlend=vec2(farCrown,pineView.z>0.?smoothstep(threshold-18.,threshold+18.,-base.y-pineView.x):-1.);
+      float travel=max(-base.y-pineView.x,abs(base.x)>sideLimit?1.e6:-1.e6);
+      treeBlend=vec2(farCrown,pineView.z>0.?smoothstep(threshold-18.,threshold+18.,travel):-1.);
     `);
     s.fragmentShader="varying vec2 treeBlend;\n"+s.fragmentShader.replace("#include <clipping_planes_fragment>",`
       #include <clipping_planes_fragment>
@@ -162,7 +166,7 @@ export function woodland(T,points,{snow=0}={}){
   }
   const pose=new T.Object3D(),tint=new T.Color();
   for(const p of points){
-    const k=Math.floor(p[2]/55);
+    const k=Math.floor(p[2]/55)+(remoteStand(p[0],sideLimit)?.5:0);
     if(!chunks.has(k))chunks.set(k,[]);
     chunks.get(k).push(p);
   }
@@ -199,7 +203,8 @@ export function woodland(T,points,{snow=0}={}){
     return children;
   }
   const batches=[];
-  for(const [k,trees] of chunks){
+  for(const [bucket,trees] of chunks){
+    const k=Math.floor(bucket),remote=k!==bucket;
     const mesh=new T.InstancedMesh(shapes[0],leaf,trees.length);mesh.customDepthMaterial=depth;
     trees.forEach(([x,y,d,h],i)=>{
       const a=noise(x,d),scale=h*(.71+.55*a);
@@ -213,7 +218,7 @@ export function woodland(T,points,{snow=0}={}){
       const a=noise(k,i);
       summer.setXYZ(i,.72+.6*a,.77+.53*a,.72+.4*a);
     }
-    root.add(mesh);batches.push({mesh,station:k*55+27.5,legacy,summer,
+    root.add(mesh);batches.push({mesh,remote,station:k*55+27.5,legacy,summer,
       trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
   const packs=canopyBatches(T,root);
@@ -228,7 +233,7 @@ export function woodland(T,points,{snow=0}={}){
       const level=blend&&baseLevel>=0?1:baseLevel;
       mesh.visible=enabled&&level!==-1;
       const rich=needles&&level===0;
-      const mixed=enabled&&sites&&families&&(blend?
+      const mixed=enabled&&sites&&families&&!(blend&&batch.remote)&&(blend?
         baseLevel>=0&&gap<=165*range*1.21+47:rich);
       const children=all.get(batch)||(mixed?plant(batch):[]);
       for(const tree of children){

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.112.0 · Cross joints and ledge breaks · 29 December 2026
+
+- Intersecting fractures cut recesses and projecting lips into steep faces. Distant stands across the mountainside use the simpler crown even when abeam of the aircraft.
+- [Matched image, film and timings](docs/interactive.md#v112).
+
 ## 0.111.0 · Overlapping ridges at the river bend · 29 December 2026
 
 - Two offset ridgelines and a lower saddle expose the next reach of the valley. The river toe and aircraft trajectories stay fixed.

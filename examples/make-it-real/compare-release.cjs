@@ -39,6 +39,47 @@ function instrument(){
 }
 // Diagnostic geometry only. Source scenes remain intact. The colour pass never calls this function.
 function survey(T,renderer,game){
+  // Attribute projected coverage to new stands only. Use the exact bank and camera,
+  // pin branches at rest and count the opaque mask after depth rejection by that bank.
+  window.measureGroves=()=>{
+    const [layer,bank,camera]=game.groveStudy(),scene=new T.Scene(),objects=[];
+    const target=new T.WebGLRenderTarget(640,360),buffer=new Uint8Array(640*360*4);
+    const black=new T.MeshBasicMaterial({color:0,side:T.DoubleSide});
+    const id=new T.ShaderMaterial({side:T.DoubleSide,vertexShader:`
+      varying vec2 mark;
+      void main(){
+        vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.);
+        float d=length((modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz);
+        mark=vec2(instanceColor.r,d<100.?.2:d<235.?.5:.8);
+        gl_Position=projectionMatrix*p;
+      }`,fragmentShader:`varying vec2 mark;
+        void main(){gl_FragColor=vec4(mark,1.,1.);}`});
+    scene.background=new T.Color(0);
+    for(const wall of bank){
+      const m=new T.Mesh(wall.geometry,black);m.matrix.copy(wall.matrixWorld);m.matrixAutoUpdate=false;scene.add(m);
+    }
+    const matrix=new T.Matrix4(),color=new T.Color();
+    layer.root.traverseVisible(o=>{
+      if(!o.isInstancedMesh||!o.count)return;
+      const proxy=new T.InstancedMesh(o.geometry,id,o.count);
+      for(let i=0;i<o.count;i++){
+        o.getMatrixAt(i,matrix);proxy.setMatrixAt(i,matrix);
+        const up=layer.grade(matrix.elements[12],matrix.elements[14]);
+        if(!Number.isFinite(up))throw Error("Missing tree slope");
+        proxy.setColorAt(i,color.setRGB(up>.8?.8:.2,0,0));
+      }
+      proxy.matrix.copy(o.matrixWorld);proxy.matrixAutoUpdate=false;objects.push(proxy);scene.add(proxy);
+    });
+    const prior=renderer.getRenderTarget();
+    renderer.setRenderTarget(target);renderer.render(scene,camera);
+    renderer.readRenderTargetPixels(target,0,0,640,360,buffer);
+    renderer.setRenderTarget(prior);target.dispose();black.dispose();id.dispose();
+    for(const proxy of objects)proxy.dispose();
+    const bins=[[0,0,0],[0,0,0]];
+    for(let i=0;i<buffer.length;i+=4)if(buffer[i+2]>128)
+      bins[Number(buffer[i]>128)][buffer[i+1]<90?0:buffer[i+1]<170?1:2]++;
+    return {bins,planted:layer.count};
+  };
   window.study=(mode,scene)=>{
     const frame=new T.Scene(),camera=scene==="rally"?new T.PerspectiveCamera(55,16/9,.25,650):new T.PerspectiveCamera(scene==="chase"?52:49,16/9,scene==="chase"?.6:.8,2900);
     camera.matrix.fromArray(window.demo.state().camera).decompose(camera.position,camera.quaternion,camera.scale);
@@ -156,6 +197,14 @@ async function run(){
       if(t===time)continue;
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
       fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
+    }
+    if(effect==="groves"){
+      const samples=await page.evaluate(scene=>(scene==="coast"?[.6,1.5]:[2.6,6]).map(t=>{
+        demos[1].seek(false,t);
+        return {t,...views[1].ownerDocument.defaultView.measureGroves()};
+      }),scene);
+      fs.writeFileSync(path.join(out,"groves.json"),JSON.stringify(samples));
+      check();
     }
     if(effect==="forms"){
       for(const t of scene==="chase"?[6,16.7]:[.6,1.5]){

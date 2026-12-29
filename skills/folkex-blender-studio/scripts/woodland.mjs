@@ -598,3 +598,37 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false){
     }
   },dispose(){root.removeFromParent();for(const m of root.children)m.dispose();geom.dispose();for(const g of shapes.values())g.dispose();mat.dispose()}};
 }
+
+// Regenerate after sculpting the banks. Clumps follow sheltered ledges and avoid open shore.
+export function ledgeSite(x,h,d,up,coast,patch,centre=0){
+  if(![x,h,d,up,patch,centre].every(Number.isFinite))return false;
+  return up>=(coast?.54:.65)&&h>(coast?4:3.1)&&h<(coast?105:75)&&
+    Math.abs(x-centre)>(coast?53:32)&&(!coast||d<253&&d> -80)&&patch>(coast?.39:.61);
+}
+export function copses(T,banks,{coast=false,centre=()=>0,seed=9912}={}){
+  const noise=field(seed),points=[],slope=new Map();
+  const key=(x,z)=>Math.round(x*8)+"/"+Math.round(z*8);
+  for(const {geometry} of banks){
+    const v=geometry.attributes.position,ix=geometry.index.array;
+    const vertex=i=>[v.getX(i),v.getY(i),v.getZ(i)];
+    for(let i=0;i<ix.length;i+=3){
+      const j=ix[i],y=v.getY(j),z=v.getZ(j);
+      if(y<1||y>115||(coast&&-z>275))continue;
+      const a=vertex(j),b=vertex(ix[i+1]),c=vertex(ix[i+2]);
+      const u=new T.Vector3(...b).sub(new T.Vector3(...a));
+      const n=u.cross(new T.Vector3(...c).sub(new T.Vector3(...a))).normalize();
+      const up=Math.abs(n.y),patch=noise(a[0]/34,z/31);
+      if(!ledgeSite(a[0],y,-z,up,coast,patch,centre(-z)))continue;
+      if(noise(i,8)>(coast?.91:.185))continue;
+      const count=coast?3+Math.floor(8*patch):2+Math.floor(2*patch);
+      for(let k=0;k<count;k++){
+        const [x,h,w]=scatterSite(a,b,c,noise(i+11,k),noise(i+55,k+7));
+        if(!ledgeSite(x,h,-w,up,coast,patch,centre(-w)))continue;
+        const size=(k===0?11:3.1)+(coast?12:8)*noise(i,k+31);
+        points.push([x,h,-w,size,up]);slope.set(key(x,w),up);
+      }
+    }
+  }
+  const group=woodland(T,points);
+  return {...group,count:points.length,grade:(x,z)=>slope.get(key(x,z))};
+}

@@ -156,3 +156,11 @@ test("Separate plant silhouettes have contact below grade and matched colour arr
   }
   assert.equal(counts.size,3);
 });
+
+import {ledgeSite} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("Groves leave the channel, exposed cliffs and port parcels clear",()=>{
+  assert.equal(ledgeSite(91,12,55,.82,true,.81),true);
+  for(const row of [[44,15,21,.8],[82,15,274,.81],[88,14,71,.34],[90,2,77,.7]])
+    assert.equal(ledgeSite(...row,true,.91),false);
+  assert.equal(ledgeSite(52,19,304,.9,false,.97,28),false);
+});

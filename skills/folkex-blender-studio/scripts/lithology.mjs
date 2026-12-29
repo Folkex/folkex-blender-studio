@@ -111,9 +111,10 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           ridge*=1.12+.34*fresh-.79*silt;
           plateRough=mix(props.g*.83+.146,.94,silt)-.19*fresh-.075*drain;
           if(province==2.){
-            float seam=abs(sin(metres.y*.64+metres.z*.058+props.b*.97));
+            float fold=sin(.17*metres.z+.12*metres.y)+cos(.084*metres.x+.17*metres.y);
+            float seam=abs(sin(metres.y*.48+metres.z*.058+props.b*2.4+fold*.93));
             float chalk=(1.-smoothstep(.09,.49,seam))*smoothstep(.2,.74,props.r)*steep;
-            granite=mix(granite*vec3(.89,.96,1.05),vec3(.39,.31,.22),chalk*.64);
+            granite=mix(granite*vec3(.89,.96,1.05),vec3(.39,.31,.22),chalk*.44*smoothstep(-.57,.75,fold));
           }
           if(!bankStone&&province==0.)exposed=max(exposed,(.82-.38*shelf)*smoothstep(.2,3.,metres.y));
         }

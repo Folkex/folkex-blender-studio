@@ -280,6 +280,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Grass, brush and low moss.** Pass `true` as the last argument of `understory(T,banks,seed,habitat,true)` after all terrain cuts. Instanced shapes share a material and darken towards the soil. Call `census(camera)` after drawing to count active instances and projected roots. [See 0.101.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v101).
 
+**Sheltered groves and saplings.** Call `copses(T,banks,{centre})` on the final bank mesh, or set `coast:true` for a port approach. Keep the same seeded blend through LOD changes. Give the port clear parcel and channel limits. Preserve the original host forest. [See 0.102.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v102).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

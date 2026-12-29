@@ -77,6 +77,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.99.0](#v99) | Sea ledges and wind-cut snow caps | [Still](preview/mir-99.png) · [Movie](video/mir-99.mp4?raw=1) | 10.1 → 6.7 |
 | [0.100.0](#v100) | Aircraft paint, glazing and exhaust collars | [Still](preview/mir-100.png) · [Movie](video/mir-100.mp4?raw=1) | 10.0 → 10.0 |
 | [0.101.0](#v101) | Grass, brush and low moss | [Still](preview/mir-101.png) · [Movie](video/mir-101.mp4?raw=1) | 16.4 → 13.5 |
+| [0.102.0](#v102) | Sheltered groves and saplings | [Still](preview/mir-102.png) · [Movie](video/mir-102.mp4?raw=1) | 10.1 → 10.2 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -2002,3 +2003,44 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `forms` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check101 e2938893fb07 0.101.0 6 forms`.
 
 ![Grass, brush and low moss at 6 s, 0.100.0 left and 0.101.0 right](preview/mir-101.png)
+
+<a id="v102"></a>
+
+## 0.102.0 · Sheltered groves and saplings
+
+**[chase · 20 s comparison video](video/mir-102.mp4?raw=1)** · 0.101.0 → 0.102.0 · Still at 6 s.
+
+Small, seeded groups of mature trees and saplings occupy sheltered ledges and selected coastal terraces. Local folds interrupt the regular coastal bands. Compare open stretches with the denser sheltered steps, and follow the coastal turn from 0.6 to 1.5 s. The added stand mask uses the current camera with the bank as occluder, static foliage and both active transition meshes. Existing trees and vehicles do not occlude this isolated diagnostic.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.101.0 | 6.7 | 10.1 | 1 / 2681 | 2,563,014 | 249 | 53.7% |
+| 0.102.0 | 6.7 | 10.2 | 10 / 2665 | 3,036,721 | 349 | 47.7% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Chase root counts by type at 6 s, active {'grass': 1587, 'brush': 2314, 'moss': 235}, in the frustum {'grass': 748, 'brush': 930, 'moss': 171}. Chase generated 23,738 grasses, 32,060 shrubs and 5,358 moss patches. Water / steep face / road exclusions violated by 0 / 0 / 0 accepted roots. Coast root counts by type at 0.6 s, active {'grass': 365, 'brush': 783, 'moss': 16}, in the frustum {'grass': 104, 'brush': 189, 'moss': 6}. Coast generated 721 grasses, 1,049 shrubs and 31 moss patches. Water / steep face / road exclusions violated by 0 / 0 / 0 accepted roots.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.101.0 | 1 | 6.6 | 10.0 | 0 / 3259 | 53.1% |
+| 0.101.0 | 2 | 6.7 | 10.1 | 1 / 2681 | 53.7% |
+| 0.101.0 | 3 | 10.0 | 13.4 | 25 / 2133 | 76.6% |
+| 0.102.0 | 1 | 6.7 | 10.0 | 5 / 2957 | 38.1% |
+| 0.102.0 | 2 | 6.7 | 10.2 | 10 / 2665 | 47.7% |
+| 0.102.0 | 3 | 10.1 | 16.6 | 61 / 1751 | 85.1% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 7.0 ms (718 frames) · Medium 13.4 ms (437 frames) · High 19.9 ms (280 frames) · Ultra 16.8 ms (290 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.6 ms with 77 late intervals in 2086. Tier counts {'high': 1006, 'medium': 660, 'low': 420}.
+
+[Coast additional 480-frame comparison](video/mir-102-coast.mp4?raw=1)
+
+[Coast at 0.6 s](preview/mir-102-coast.png) · Additional route, accelerated p95 in ms. Low 6.4 · Medium 6.7 · High 6.8 · Ultra 10.1 · Auto 9.9 at normal speed. Three exact returns.
+
+Added trees on a 640 × 360 mask. Counts within each slope class cover distances under 100 m, 100–235 m and beyond, in pixels. Pursuit at 2.6 s, 5.21% overall, surface normal Y magnitude up to 0.8 [0, 1800, 269], above 0.8 [0, 9524, 414]. Pursuit at 6 s, 3.11% overall, surface normal Y magnitude up to 0.8 [0, 0, 224], above 0.8 [0, 4754, 2197]. Coast at 0.6 s, 3.05% overall, surface normal Y magnitude up to 0.8 [0, 807, 113], above 0.8 [0, 5957, 153]. Coast at 1.5 s, 5.80% overall, surface normal Y magnitude up to 0.8 [0, 516, 0], above 0.8 [808, 12043, 0].
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `groves` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check102 1d276cbe5dcf 0.102.0 6 groves`.
+
+![Sheltered groves and saplings at 6 s, 0.101.0 left and 0.102.0 right](preview/mir-102.png)

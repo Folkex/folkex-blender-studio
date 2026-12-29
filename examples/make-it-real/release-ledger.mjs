@@ -3985,5 +3985,147 @@ export const releases=[
         "frames": 326
       }
     ]
+  },
+  {
+    "id": "102",
+    "topic": "Mountain pursuit",
+    "name": "Sheltered groves and saplings",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.102.0",
+    "before": "0.101.0",
+    "after": "0.102.0",
+    "note": "Small, seeded groups of mature trees and saplings occupy sheltered ledges and selected coastal terraces. Local folds interrupt the regular coastal bands.",
+    "tip": "Compare open stretches with the denser sheltered steps, and follow the coastal turn from 0.6 to 1.5 s. The added stand mask uses the current camera with the bank as occluder, static foliage and both active transition meshes. Existing trees and vehicles do not occlude this isolated diagnostic.",
+    "base": "1d276cbe5dcf",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 1,
+        "frames": 2681
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.2,
+        "overBudget": 10,
+        "frames": 2665
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3259,
+          "systemBusy": 53.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2681,
+          "systemBusy": 53.7
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 25,
+          "frames": 2133,
+          "systemBusy": 76.6
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 2957,
+          "systemBusy": 38.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 10,
+          "frames": 2665,
+          "systemBusy": 47.7
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.6,
+          "overBudget": 61,
+          "frames": 1751,
+          "systemBusy": 85.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 249,
+        "triangles": 2563014,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 349,
+        "triangles": 3036721,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1006,
+        "medium": 660,
+        "low": 420
+      },
+      "intervals": 2086,
+      "median": 10,
+      "p95": 16.6,
+      "missed": 77
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 7,
+        "frames": 718
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 437
+      },
+      {
+        "level": "high",
+        "p95Ms": 19.9,
+        "frames": 280
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.8,
+        "frames": 290
+      }
+    ]
   }
 ];

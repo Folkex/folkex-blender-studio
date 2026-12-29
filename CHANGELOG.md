@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.102.0 · Sheltered groves and saplings · 29 December 2026
+
+- Small, seeded groups of mature trees and saplings occupy sheltered ledges and selected coastal terraces. Local folds interrupt the regular coastal bands.
+- [Matched image, film and timings](docs/interactive.md#v102).
+
 ## 0.101.0 · Grass, brush and low moss · 29 December 2026
 
 - Tapered blades, branching woody shrubs and low pads take separate shapes on the final valley and coastal surfaces.

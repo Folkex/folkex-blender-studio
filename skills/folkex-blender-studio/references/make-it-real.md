@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Filmic highlights
+
+Use [cinema.mjs](../scripts/cinema.mjs). Add the `cinema()` filter last in `velocityPass` and pass its `grade` uniform as the `grade` option. Call `update(enabled, exposureEV, bloom)` before drawing. The exposure range is ±3 stops. Apply display conversion once and draw the UI separately. The renderer falls back to an 8-bit target without float render support. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v49).
+
 ### Port traffic and skyline
 
 Use [waterfront.mjs](../scripts/waterfront.mjs). Call `waterfront(T, city.lots)` on the default quay layout. Add `root` to the world and update it with absolute seconds and the `life`, `city` and `roads` flags before preparing reflections. `dispose()` releases the instanced geometry. For another layout, adapt lane widths, span and berth offsets first. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v48).

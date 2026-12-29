@@ -48,11 +48,12 @@ export function wake(T,{count=1800,seed=18,spacing=.96}={}){
 
 // Reproject the depth of a rigid world into the earlier view.
 // Render the HUD separately. Near chase vehicles stay sharp inside protectedMetres.
-export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filters=[],subject=null}={}){
+export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filters=[],subject=null,grade=null}={}){
   if(![width,height].every(n=>Number.isInteger(n)&&n>0&&n<=8192)||
       !(Number.isFinite(protectedMetres)&&protectedMetres>=0&&maxPixels>0&&maxPixels<=64))
     throw new RangeError("Invalid pass dimensions or limits");
   const target=new T.WebGLRenderTarget(width,height,{depthTexture:new T.DepthTexture(width,height)});
+  let linear=null;
   const u={source:{value:target.texture},zMap:{value:target.depthTexture},
     size:{value:new T.Vector2(width,height)},protect:{value:protectedMetres},cap:{value:maxPixels},
     history:{value:new T.Matrix4()},nearFar:{value:new T.Vector2()},enabled:{value:false}};
@@ -123,9 +124,13 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filt
     if(previous)u.history.value.copy(previous.projectionMatrix).multiply(previous.matrixWorldInverse)
       .multiply(camera.matrixWorld).multiply(camera.projectionMatrixInverse);
     const dest=renderer.getRenderTarget();
-    try{renderer.setRenderTarget(target);renderer.render(world,camera)}
+    if(grade?.value&&!linear&&renderer.extensions.has("EXT_color_buffer_float"))
+      linear=new T.WebGLRenderTarget(width,height,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(width,height)});
+    const active=grade?.value&&linear?linear:target;
+    u.source.value=active.texture;u.zMap.value=active.depthTexture;
+    try{renderer.setRenderTarget(active);renderer.render(world,camera)}
     finally{renderer.setRenderTarget(dest)}
     renderer.render(scene,ortho);
   }
-  return {draw,dispose(){target.dispose();quad.geometry.dispose();m.dispose()}};
+  return {draw,dispose(){linear?.dispose();target.dispose();quad.geometry.dispose();m.dispose()}};
 }

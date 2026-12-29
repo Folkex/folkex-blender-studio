@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+[Filmic highlights](references/make-it-real.md#filmic-highlights) · Keep the chase in linear half-float color through motion and weather, then roll off highlights, soften hard edges and add selective bloom.
+
 [Port traffic and skyline](references/make-it-real.md#port-traffic-and-skyline) · Add moving traffic and launches, planted promenades, piers and varied rooflines to the port flight.
 
 [Moving aircraft exposure](references/make-it-real.md#moving-aircraft-exposure) · Reproject the lead aircraft from its own earlier transform and include steering and bank in the shutter interval.

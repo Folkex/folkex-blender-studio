@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.49.0 · Filmic highlights · 29 December 2026
+
+- Keep the chase in linear half-float color through motion and weather, then roll off highlights, soften hard edges and add selective bloom.
+- See the [matched comparison and validation](docs/interactive.md#v49).
+
 ## 0.48.0 · Port traffic and skyline · 29 December 2026
 
 - Add moving traffic and launches, planted promenades, piers and varied rooflines to the port flight.

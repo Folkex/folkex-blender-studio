@@ -22,6 +22,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.46.0](#v46) | Wingtip vapour | [Still](preview/mir-46.png) · [Movie](video/mir-46.mp4?raw=1) | 33.3 → 40.0 |
 | [0.47.0](#v47) | Moving aircraft exposure | [Still](preview/mir-47.png) · [Movie](video/mir-47.mp4?raw=1) | 13.4 → 13.5 |
 | [0.48.0](#v48) | Port traffic and skyline | [Still](preview/mir-48.png) · [Movie](video/mir-48.mp4?raw=1) | 9.9 → 9.9 |
+| [0.49.0](#v49) | Filmic highlights | [Still](preview/mir-49.png) · [Movie](video/mir-49.mp4?raw=1) | 13.4 → 16.7 |
 <!-- ledger -->
 
 ## Original studies
@@ -333,3 +334,22 @@ Matched 480 poses, cameras and instrument readings. Verified the original return
 Whole-system CPU occupancy during warm-up and playback was 84.0% → 81.1%. Other processes can contribute to this figure. It is separate from the browser timing above.
 
 ![Port traffic and skyline at 9 s, 0.47.0 on the left and 0.48.0 on the right](preview/mir-48.png)
+
+<a id="v49"></a>
+
+## 0.49.0 · Filmic highlights
+
+**[chase · 20 s comparison video](video/mir-49.mp4?raw=1)** · 0.48.0 → 0.49.0 · Still at 12 s.
+
+Look at the brightest engine cores, glints and shaded fuselage in the turn. Highlights compress gently while the bright-pass halo spreads into nearby pixels. The edge filter operates on a single frame and cannot remove all temporal shimmer. The named effect excludes the HUD.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.48.0 | 10.0 | 13.4 | 34 / 1920 |
+| 0.49.0 | 10.2 | 16.7 | 97 / 1718 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `film` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check49 84de31401c7d 0.49.0 12 film`.
+
+Whole-system CPU occupancy during warm-up and playback was 86.5% → 85.8%. Other processes can contribute to this figure. It is separate from the browser timing above.
+
+![Filmic highlights at 12 s, 0.48.0 on the left and 0.49.0 on the right](preview/mir-49.png)

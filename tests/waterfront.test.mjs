@@ -74,3 +74,18 @@ test("pier, workshop doors and promenade join outside the channel and before the
     assert.ok(deck);
   }
 });
+
+import {shopRows} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+import {districtPlan as shopPlan,plotProfile as plotShop} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("service shutters, sills and shop counters keep the quay traffic corridor clear",()=>{
+  const {trim,glass,lights,docks,crowns}=shopRows(shopPlan().lots.map(plotShop));
+  assert.ok(crowns.length>0&&crowns.length%8===0);
+  assert.ok(crowns.every(([x,y,z])=>Math.abs(x)>69.5&&y>5.3&&z< -292));
+  assert.equal(docks.length,40);
+  assert.ok(trim.length>200&&lights.length<glass.length&&lights.length>20);
+  for(const [x,y,,w,h,,,,roll=0] of [...trim,...glass,...lights]){
+    const half=.5*(Math.abs(Math.cos(roll))*w+Math.abs(Math.sin(roll))*h);
+    assert.ok(Math.abs(x)-half>=68.5);
+    assert.ok(y-h/2>=2.59);
+  }
+});

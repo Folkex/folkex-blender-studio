@@ -144,6 +144,78 @@ export function landingPlan(){
   }
   return {parts,shrubs,doors};
 }
+// Reserve the existing central entrance and stay on the landward side
+// of the 9 m quay road. Storefront boxes use per-instance colors.
+export function shopRows(lots){
+  const trim=[],lights=[],glass=[],docks=[],crowns=[];
+  for(const {x,z,w,l,row,zone,block} of lots){
+    if(row!==0)continue;
+    const s=Math.sign(x),front=x-s*w*.5;
+    const room=Math.min(4.5,Math.abs(front)-68.76);
+    if(room<.82)continue;
+    const old=zone==="old port",pier=zone==="marina";
+    const space=Math.abs(front)-68.85;
+    if(space>1.3){
+      // A contrasting paving band runs to the centre door. Keep a clear
+      // 4.6 m axial passage and leave cross streets open at the lot ends.
+      const x=s*(68.85+.5*space);
+      trim.push([x,2.62,z,space,.032,l,0,old?0x977b68:0x899394],
+        [x,2.645,z,space,.014,4.58,0,0xbca98d]);
+      for(let k=-2;k<=2;k++){
+        if(!k)continue;
+        trim.push([x,2.648,z+k*l*.19,space,.019,.13,0,0x575e61]);
+      }
+      if(space>5.25)for(const j of [-1,1]){
+        const px=s*70.45,d=z+j*l*.29;
+        trim.push([px,2.667,d,3.04,.027,5.2,0,0x303733],
+          [px,2.94,d,2.15,.61,4.4,0,old?0x9e7460:0x7e8987],
+          [px,3.29,d,1.84,.12,4.1,0,0x3c4c31],
+          [px,4.77,d,.23,3.03,.25,0,0x50412b]);
+        for(let k=0;k<4;k++){
+          const u=k*2.4+block;
+          crowns.push([px+.74*Math.sin(u),6.53+Math.sin(u*.5),d+.87*Math.cos(u),
+            1.29,1.69+.63*Math.cos(u),1.44,u,k===1?0x73843b:0x426836]);
+        }
+        if(space>7){
+          const b=px+s*1.79;
+          trim.push([b,3.16,d,.72,.16,3.1,0,0xb78a54]);
+          for(const end of [-1,1])trim.push([b,2.87,d+end*1.12,.48,.46,.19,0,0x363c3c]);
+        }
+      }
+    }
+    const bays=old?3:pier?2:1;
+    const len=(l*.48-2.55)/bays;
+    for(const side of [-1,1])for(let j=0;j<bays;j++){
+      const station=z+side*(2.55+(j+.5)*len),width=len-.16;
+      const closed=side===1&&j===bays-1&&block%3===1;
+      const projection=room*(closed?.24:old?.89:pier?.74:.97);
+      const h=closed?6.2:old?6.77:pier?6.31:7.31;
+      const tone=closed?0x586469:old?[0x993a22,0xe1b474,0x35665f][(block+j)%3]:
+        pier?0xe1d9bd:0x22404b;
+      glass.push([front-s*.14,(h+2.8)*.5,station,.31,h-2.8,width,0,closed?0x54575a:0x183746]);
+      trim.push([front-s*.31,2.83,station,.69,.29,width,0,0x473b31],
+        [front-s*.31,(h+2.8)*.5,station+side*width*.49,.36,h-2.8,.23,0,0x8a7861],
+        [front-s*projection*.5,h,station,projection,.24,width+.09,0,tone,s*(old?.16:.035)],
+        [front-s*(projection-.06),h-(old?.42:.15),station,.12,.4,width,0,tone]);
+      if(closed){
+        for(let k=0;k<6;k++)trim.push([front-s*.35,3.3+k*.43,station,.15,.08,width,0,0x272f31]);
+        continue;
+      }
+      lights.push([front-s*.35,h-.68,station,.14,.23,width*.91,0,old?0xffaf55:0xffe1a9]);
+      if(room>2.1){
+        trim.push([front-s*1.05,3.04,station,.69,.78,width*.55,0,0x8f6447],
+          [front-s*1.05,3.61,station,.74,.58,width*.51,0,0x455c2a],
+          [front-s*1.16,2.627,station,1.74,.036,width*.79,0,0x302f2d]);
+      }
+    }
+  }
+  for(const s of [-1,1])for(let j=0;j<5;j++)for(const end of [-1,1]){
+    const z=-319-231*j+end*8.4;
+    docks.push([s*42.7,2.03,z,.68,.56,1.02,0,0x394246],
+      [s*42.7,2.4,z,.94,.22,1.29,0,0xd6ac6a]);
+  }
+  return {trim,lights,glass,docks,crowns};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -166,6 +238,7 @@ export function waterfront(T,lots){
     batch(landing,shrubs,0xffffff,false,new T.IcosahedronGeometry(1));
     shore.add(landing);
   }
+  const stalls=new T.Group(),previous=new T.Group();
   const ribs=[],cornices=[],awnings=[],louvers=[],trees=[],stems=[],lamps=[],poles=[],berths=[];
   for(const {x,z,w,h,l,tone} of lots){
     const s=Math.sign(x);
@@ -271,6 +344,7 @@ export function waterfront(T,lots){
         for(let j=0;j<10;j++)lanes.push([s*(j*6+2),7.03,z,3.7,.05,.22]);
       }
     }
+    const oldLights=[],oldDark=[],oldAwnings=[];
     for(const {x,w,l,z,row,block} of lots){
       if(row>0)continue;
       const side=Math.sign(x),front=x-side*w*.5;
@@ -278,14 +352,21 @@ export function waterfront(T,lots){
       for(let i=-2;i<=2;i++){
         const d=z+l*.18*i;
         const color=[0xa44434,0xd7b06c,0x537673][(block+i+3)%3];
-        awnings.push([front-side*1.09,7.71,d,2.93,.27,l*.173,0,color]);
-        lit.push([front-side*.33,6.98,d,.18,.24,l*.15]);
-        dark.push([front-side*.37,5.04,d+l*.086,.16,4.4,.18]);
+        oldAwnings.push([front-side*1.09,7.71,d,2.93,.27,l*.173,0,color]);
+        oldLights.push([front-side*.33,6.98,d,.18,.24,l*.15]);
+        oldDark.push([front-side*.37,5.04,d+l*.086,.16,4.4,.18]);
       }
     }
     batch(walk,curbs,0xb4af9d);batch(walk,dark,0x263641);batch(walk,bollards,0x60717c);
     batch(walk,plinth,0x8f7e69);batch(walk,lit,0xffce88,true);batch(walk,awnings,0xffffff);
-    batch(walk,shops,0x254151);batch(oldCanopy,trunks,0x544133);
+    walk.add(previous,stalls);
+    batch(previous,shops,0x254151);batch(previous,oldDark,0x263641);
+    batch(previous,oldLights,0xffce88,true);batch(previous,oldAwnings,0xffffff);
+    const counters=shopRows(lots);
+    batch(stalls,[...counters.trim,...counters.docks],0xffffff);
+    if(counters.crowns.length)batch(stalls,counters.crowns,0xffffff,false,new T.IcosahedronGeometry(1,0));
+    batch(stalls,counters.glass,0xffffff);batch(stalls,counters.lights,0xffffff,true);
+    batch(oldCanopy,trunks,0x544133);
     batch(oldCanopy,crowns,0xffffff,false,new T.IcosahedronGeometry(1,0));
     const tree=batch(garden,alders,0xffffff,false,branchMesh(T,3));
     tree.material.vertexColors=true;tree.material.side=T.DoubleSide;
@@ -333,6 +414,7 @@ export function waterfront(T,lots){
     }
     landing.visible=!!(e.hamlet&&e.inletShape&&e.localStone&&e.outcrops);
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;
+    stalls.visible=!!e.shops;previous.visible=!stalls.visible;
     walk.visible=!!(e.streets&&lots[0]?.zone);basic.visible=!walk.visible;
     span.visible=walk.visible&&!!e.bridges;
     contact.visible=!!e.quay&&!!e.quays;piers.visible=contact.visible&&!!e.quarters;

@@ -110,6 +110,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.132.0](#v132) | A sheltered landing before the city | [Still](preview/mir-132.png) · [Movie](video/mir-132.mp4?raw=1) | 13.3 → 10.2 |
 | [0.133.0](#v133) | Distinct plots and podiums by district | [Still](preview/mir-133.png) · [Movie](video/mir-133.mp4?raw=1) | 10.0 → 10.0 |
 | [0.134.0](#v134) | Blue glass, warm masonry and metal | [Still](preview/mir-134.png) · [Movie](video/mir-134.mp4?raw=1) | 10.0 → 10.0 |
+| [0.135.0](#v135) | Shop thresholds, awnings and service bays | [Still](preview/mir-135.png) · [Movie](video/mir-135.mp4?raw=1) | 16.6 → 16.6 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3600,3 +3601,44 @@ Across 34 samples from 5.8 to 9.1 s, toggling the existing local reflection prox
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `frontFinish` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check134 765425bf56f0 0.134.0 6.5 frontFinish`.
 
 ![Blue glass, warm masonry and metal at 6.5 s, 0.133.0 left and 0.134.0 right](preview/mir-134.png)
+
+<a id="v135"></a>
+
+## 0.135.0 · Shop thresholds, awnings and service bays
+
+**[coast · 20 s comparison video](video/mir-135.mp4?raw=1)** · 0.134.0 → 0.135.0 · Still at 6.5 s.
+
+Working shops and service shutters sit behind a paved approach. Planted seating areas flank the entrances, leaving the center clear. Mooring hardware follows the existing landings. Look below the nearest right building at 6.5 s. Compare the awning lengths, shuttered bays and open paving as the bridge passes. Contact patches are baked into the kit. They do not replace dynamic shadows.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.134.0 | 10.0 | 16.6 | 92 / 1848 | 1,041,842 | 244 | 99.9% |
+| 0.135.0 | 10.0 | 16.6 | 80 / 1813 | 1,095,146 | 253 | 100.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.134.0 | 1 | 10.0 | 16.7 | 97 / 1881 | 100.0% |
+| 0.134.0 | 2 | 10.0 | 16.6 | 92 / 1848 | 99.9% |
+| 0.134.0 | 3 | 10.0 | 13.6 | 45 / 1932 | 98.1% |
+| 0.135.0 | 1 | 10.0 | 16.6 | 80 / 1813 | 100.0% |
+| 0.135.0 | 2 | 10.1 | 16.7 | 112 / 1744 | 99.7% |
+| 0.135.0 | 3 | 10.0 | 13.4 | 38 / 2062 | 93.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (960 frames) · Medium 10.1 ms (532 frames) · High 13.3 ms (495 frames) · Ultra 13.3 ms (486 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 41 late intervals in 2152. Tier counts {'high': 2152}.
+
+[3.9 s](preview/mir-135-at-3.9.png) · [7.7 s](preview/mir-135-at-7.7.png)
+
+At 6.5 s, 14,885 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+There are 114 storefront bays, including nine service shutters and 105 light strips. Fifty-two small trees break up the wider forecourts. The minimum distance from the rotated shop boxes and paving to the road edge is 0.35 m on the revised lots. The separate dock fittings are outside this street test. The first clearance-correct High sweep measured 16.6 to 16.7 ms at p95. Four overlapping crown pieces on each small tree now use 20 faces each instead of 80, saving 12,480 triangles per full submission. The table uses the fresh run on this lighter kit. Both experiments include host scheduling.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shops` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check135 0e9d795708da 0.135.0 6.5 shops`.
+
+![Shop thresholds, awnings and service bays at 6.5 s, 0.134.0 left and 0.135.0 right](preview/mir-135.png)

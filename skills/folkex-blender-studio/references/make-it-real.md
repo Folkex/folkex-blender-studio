@@ -360,6 +360,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Blue glass, warm masonry and metal.** Turn on frontFinish after the cladding, room and window layers. The finish responds to the parcel skin and use code. It changes the reflection tint, grazing reflectance, frame width and weathering with no extra texture set. Toggle it off to recover the earlier finish. Use the room and reflection inspections separately. [See 0.134.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v134).
 
+**Shop thresholds, awnings and service bays.** Use shopRows with the same measured waterfront lots as the district. The shops switch replaces the previous strips under the street layer. Leave the central entrance open, shorten canopies as the road approaches and verify both directions of traffic on the host street. [See 0.135.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v135).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

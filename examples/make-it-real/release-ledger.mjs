@@ -8820,5 +8820,155 @@ export const releases=[
         "frames": 515
       }
     ]
+  },
+  {
+    "id": "135",
+    "topic": "Port flight",
+    "name": "Shop thresholds, awnings and service bays",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.135.0",
+    "before": "0.134.0",
+    "after": "0.135.0",
+    "note": "Working shops and service shutters sit behind a paved approach. Planted seating areas flank the entrances, leaving the center clear. Mooring hardware follows the existing landings.",
+    "tip": "Look below the nearest right building at 6.5 s. Compare the awning lengths, shuttered bays and open paving as the bridge passes. Contact patches are baked into the kit. They do not replace dynamic shadows.",
+    "base": "0e9d795708da",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 92,
+        "frames": 1848
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 80,
+        "frames": 1813
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 97,
+          "frames": 1881,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 92,
+          "frames": 1848,
+          "systemBusy": 99.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.6,
+          "overBudget": 45,
+          "frames": 1932,
+          "systemBusy": 98.1
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 80,
+          "frames": 1813,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.7,
+          "overBudget": 112,
+          "frames": 1744,
+          "systemBusy": 99.7
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 38,
+          "frames": 2062,
+          "systemBusy": 93.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 244,
+        "triangles": 1041842,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 253,
+        "triangles": 1095146,
+        "estimatedImmutable2DMiB": 42.01
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2152
+      },
+      "intervals": 2152,
+      "median": 9.9,
+      "p95": 13.4,
+      "missed": 41
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 960
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 532
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 495
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 486
+      }
+    ]
   }
 ];

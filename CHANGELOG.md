@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.135.0 · Shop thresholds, awnings and service bays · 29 December 2026
+
+- Working shops and service shutters sit behind a paved approach. Planted seating areas flank the entrances, leaving the center clear. Mooring hardware follows the existing landings.
+- [Matched image, film and timings](docs/interactive.md#v135).
+
 ## 0.134.0 · Blue glass, warm masonry and metal · 29 December 2026
 
 - Cool curtain walls contrast with opaque warm walls. Mineral joints, sill shadows and alloy spandrels stay aligned to the existing floor grid.

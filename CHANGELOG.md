@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.130.0 · Mixed-age stands and clearings · 29 December 2026
+
+- Low saplings and groups of mature crowns vary along sheltered shoulders. Warmer stands interrupt the long green bands and the rock chutes stay open.
+- [Matched image, film and timings](docs/interactive.md#v130).
+
 ## 0.129.0 · Snow chutes and damp seams · 29 December 2026
 
 - Broken snow ribbons follow sheltered channels down the mountain. Exposed spurs show bare stone, with darker damp seams at the foot.

@@ -8069,5 +8069,156 @@ export const releases=[
         "frames": 255
       }
     ]
+  },
+  {
+    "id": "130",
+    "topic": "Mountain pursuit",
+    "name": "Mixed-age stands and clearings",
+    "demo": "chase",
+    "time": 2.6,
+    "release": "0.130.0",
+    "before": "0.129.0",
+    "after": "0.130.0",
+    "note": "Low saplings and groups of mature crowns vary along sheltered shoulders. Warmer stands interrupt the long green bands and the rock chutes stay open.",
+    "tip": "Compare the left bank at 2.6 s and the distant tree line through the gap at 6 s. At 16.7 s look at the spaces between the saplings and the first tall crowns.",
+    "base": "2c98d2c59649",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.2,
+        "overBudget": 13,
+        "frames": 2632
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 16,
+        "frames": 2118
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.8,
+          "p95Ms": 13.3,
+          "overBudget": 20,
+          "frames": 2344,
+          "systemBusy": 71.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.2,
+          "overBudget": 15,
+          "frames": 2662,
+          "systemBusy": 48.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.2,
+          "overBudget": 13,
+          "frames": 2632,
+          "systemBusy": 50.7
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 34,
+          "frames": 1928,
+          "systemBusy": 84.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 13,
+          "frames": 2348,
+          "systemBusy": 71.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 16,
+          "frames": 2118,
+          "systemBusy": 74.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 214,
+        "triangles": 3232247,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 214,
+        "triangles": 3163314,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2019,
+        "medium": 420
+      },
+      "intervals": 2439,
+      "median": 6.7,
+      "p95": 13.4,
+      "missed": 44
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 991,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 830
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 738
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 450
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 385
+      }
+    ]
   }
 ];

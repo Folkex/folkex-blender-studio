@@ -727,7 +727,16 @@ export function forestMargin(x,y,d,up,patch){
   const belt=Math.min(1,(y-4)/17,(105-y)/26);
   return belt*Math.min(1,Math.max(0,1.24*patch+.74*spur+.35*up-.64));
 }
-export function montaneStands(T,banks,centre=()=>0,seed=582){
+// Return tree heights in metres for stable recruitment patches. A zero
+// height leaves an exposed gap. The same field drives both shadow and colour.
+export function cohortHeight(base,patch,age,margin){
+  if(![base,patch,age,margin].every(Number.isFinite)||base<=0)throw RangeError("Invalid stand");
+  if(patch<.21||margin<=.08)return 0;
+  if(age<.27||patch<.38)return 1.1+3.6*margin+age;
+  const adult=age>.69?1.23:.79;
+  return base*adult*(.68+.59*patch);
+}
+export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false){
   const noise=field(seed),points=[],grades=new Map();
   const key=(x,z)=>Math.round(Math.fround(x)*8)+"/"+Math.round(Math.fround(z)*8);
   for(const {geometry} of banks){
@@ -740,13 +749,17 @@ export function montaneStands(T,banks,centre=()=>0,seed=582){
       const ab=new T.Vector3(...b).sub(new T.Vector3(...a));
       const up=Math.abs(ab.cross(new T.Vector3(...c).sub(new T.Vector3(...a))).normalize().y);
       const cover=forestMargin(x,y,d,up,noise(x/47,d/87));
-      if(cover*.18<=noise(j,18))continue;
+      const band=noise(x/49+9,d/83-2);
+      if(cover*(cohorts?.06+.26*band:.18)<=noise(j,18))continue;
       for(let k=0;k<1+Math.floor(3*cover);k++){
         const [u,h,z]=scatterSite(a,b,c,noise(j,k+7),noise(j,k+33));
         const m=forestMargin(u-centre(-z),h,-z,up,noise((u-centre(-z))/47,-z/87));
         if(m<=.08)continue;
         const size=(k===0?12.5:4.6)+(3+7*m)*noise(i,k+12);
-        points.push([u,h,-z,size,up]);
+        const patch=noise((u-centre(-z))/49+9,-z/83-2);
+        const height=cohorts?cohortHeight(size,patch,noise(j+37,k*13),m):size;
+        if(height===0)continue;
+        points.push([u,h,-z,height,up]);
         grades.set(key(u,z),up);
       }
     }
@@ -754,8 +767,12 @@ export function montaneStands(T,banks,centre=()=>0,seed=582){
   const palette=(c,x,y,d)=>{
     const sun=noise(x/41,d/78);
     c.r*=.59+.65*sun;c.g*=.78+.29*sun;c.b*=.63+.18*sun+.24*y/105;
+    if(cohorts){
+      const warm=Math.max(0,Math.min(1,(noise(x/24-5,d/46+31)-.61)*4.6));
+      c.r*=.84+2.18*warm;c.g*=.81+.32*sun;c.b*=.94-.54*warm;
+    }
   };
-  const group=woodland(T,points,{sideLimit:154,palette});
+  const group=woodland(T,points,{sideLimit:154,palette,breadth:cohorts?1.16:1});
   return {...group,count:points.length,grade:(x,z)=>grades.get(key(x,z))};
 }
 

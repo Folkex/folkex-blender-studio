@@ -221,3 +221,12 @@ test("three extended crowns preserve the packed source and add lower sprays",()=
     assert.ok(low.length>450&&low.filter((_,j)=>j%3===1).every(y=>y>=0&&y<.34));
   }
 });
+
+import {cohortHeight} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("recruitment patches keep chutes open with saplings between mixed adult trees",()=>{
+  assert.throws(()=>cohortHeight(NaN,.8,.7,.9));
+  assert.equal(cohortHeight(12,.8,.7,.07),0);
+  assert.equal(cohortHeight(12,.1,.7,.9),0);
+  const a=[.1,.5,.9].map(age=>cohortHeight(12,.76,age,.81));
+  assert.ok(a[0]<5&&a[1]>a[0]&&a[2]>a[1]);
+});

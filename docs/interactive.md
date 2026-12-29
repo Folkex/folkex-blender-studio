@@ -105,6 +105,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.127.0](#v127) | Rockfall fans along the banks | [Still](preview/mir-127.png) · [Movie](video/mir-127.mp4?raw=1) | 13.3 → 13.3 |
 | [0.128.0](#v128) | Aligned cliff and gravel materials | [Still](preview/mir-128.png) · [Movie](video/mir-128.mp4?raw=1) | 13.1 → 13.3 |
 | [0.129.0](#v129) | Snow chutes and damp seams | [Still](preview/mir-129.png) · [Movie](video/mir-129.mp4?raw=1) | 13.3 → 13.3 |
+| [0.130.0](#v130) | Mixed-age stands and clearings | [Still](preview/mir-130.png) · [Movie](video/mir-130.mp4?raw=1) | 13.2 → 13.4 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3371,3 +3372,57 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `chutes` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check129 22856def11fe 0.129.0 16.7 chutes`.
 
 ![Snow chutes and damp seams at 16.7 s, 0.128.0 left and 0.129.0 right](preview/mir-129.png)
+
+<a id="v130"></a>
+
+## 0.130.0 · Mixed-age stands and clearings
+
+**[chase · 20 s comparison video](video/mir-130.mp4?raw=1)** · 0.129.0 → 0.130.0 · Still at 2.6 s.
+
+Low saplings and groups of mature crowns vary along sheltered shoulders. Warmer stands interrupt the long green bands and the rock chutes stay open. Compare the left bank at 2.6 s and the distant tree line through the gap at 6 s. At 16.7 s look at the spaces between the saplings and the first tall crowns.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.129.0 | 6.7 | 13.2 | 13 / 2632 | 3,232,247 | 214 | 50.7% |
+| 0.130.0 | 10.0 | 13.4 | 16 / 2118 | 3,163,314 | 214 | 74.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 2.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 991 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.129.0 | 1 | 9.8 | 13.3 | 20 / 2344 | 71.9% |
+| 0.129.0 | 2 | 6.7 | 13.2 | 15 / 2662 | 48.8% |
+| 0.129.0 | 3 | 6.7 | 13.2 | 13 / 2632 | 50.7% |
+| 0.130.0 | 1 | 10.0 | 13.4 | 34 / 1928 | 84.7% |
+| 0.130.0 | 2 | 6.7 | 13.4 | 13 / 2348 | 71.1% |
+| 0.130.0 | 3 | 10.0 | 13.4 | 16 / 2118 | 74.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (830 frames) · Medium 10.0 ms (738 frames) · High 13.4 ms (450 frames) · Ultra 16.6 ms (385 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 44 late intervals in 2439. Tier counts {'high': 2019, 'medium': 420}.
+
+[6 s](preview/mir-130-at-6.png) · [16.7 s](preview/mir-130-at-16.7.png)
+
+At 2.6 s, 66,748 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Run `node examples/make-it-real/verify-stands.mjs` against the full indexed planting surface. All 15,824 packed roots lay within 0.15 mm of a triangle in this test. The initial vertical instance scale was below 5 m for 5,908 and above 16 m for 2,125. The rendered crown kit can change the final height. Distant simplified bands approximate the source surface.
+
+The 640 × 360 grove mask includes bank occlusion, excluding the base forest. At 2.6 s coverage from roots below 24 m fell from 18,276 to 9,470 pixels. At 6 s coverage from roots at or above 56 m rose from 1,496 to 1,871 pixels. The distinct clearings are visible in flight even though 338 more instances were planted across the valley.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 3 / 2623 | high 2623 | 59,435,860 |
+| 40 | 10.1 | 5 / 2755 | high 2755 | 59,435,860 |
+| 60 | 13.3 | 19 / 2575 | high 2575 | 59,435,860 |
+| 80 | 10.1 | 7 / 2598 | high 2598 | 59,435,860 |
+| 100 | 10.1 | 5 / 2689 | high 2689 | 59,435,860 |
+| 120 | 13.4 | 14 / 2050 | high 2050 | 59,435,860 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `succession` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check130 2c98d2c59649 0.130.0 2.6 succession`.
+
+![Mixed-age stands and clearings at 2.6 s, 0.129.0 left and 0.130.0 right](preview/mir-130.png)

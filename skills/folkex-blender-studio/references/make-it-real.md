@@ -350,6 +350,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Snow chutes and damp seams.** Pass chutes and runoff together to the surface options of outcrop.update for a valley wall. The field uses altitude, mapped cavities, the existing drainage path and the surface slope. It retains the parent normal on the softest snow. Keep this layer disabled on loose stones. Toggle chutes off to isolate the earlier wetness treatment. [See 0.129.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v129).
 
+**Mixed-age stands and clearings.** Set the fifth argument of montaneStands to true on the finished, jointed banks. The age field and the color field share stable world positions. Retain the earlier stand for instant rollback or dispose it when no longer needed. In the sample the succession switch requires ribs and treeline. Inspect the root mask at the bend and check shadows in motion. [See 0.130.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v130).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

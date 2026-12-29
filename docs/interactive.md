@@ -81,6 +81,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.103.0](#v103) | Forked winter crowns and snow load | [Still](preview/mir-103.png) · [Movie](video/mir-103.mp4?raw=1) | 13.4 → 13.3 |
 | [0.104.0](#v104) | Glaze, tread and rear deposits | [Still](preview/mir-104.png) · [Movie](video/mir-104.mp4?raw=1) | 10.2 → 13.3 |
 | [0.105.0](#v105) | Three distinct waterfront profiles | [Still](preview/mir-105.png) · [Movie](video/mir-105.mp4?raw=1) | 10.1 → 10.0 |
+| [0.106.0](#v106) | Deep window returns and service floors | [Still](preview/mir-106.png) · [Movie](video/mir-106.mp4?raw=1) | 10.0 → 10.1 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -2162,3 +2163,38 @@ Geometry checks at the same camera pose. [Clay 0.104.0](preview/mir-105-clay-a.p
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `districtForm` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check105 84c453fdbb67 0.105.0 6.5 districtForm`.
 
 ![Three distinct waterfront profiles at 6.5 s, 0.104.0 left and 0.105.0 right](preview/mir-105.png)
+
+<a id="v106"></a>
+
+## 0.106.0 · Deep window returns and service floors
+
+**[coast · 20 s comparison video](video/mir-106.mp4?raw=1)** · 0.105.0 → 0.106.0 · Still at 5.8 s.
+
+Masonry sills, facade fins, balcony partitions and screened service floors change the shadows on the nearest waterfront buildings. Follow grazing edges beside the bridge. The closest straight elevations have instanced hardware. Inset glass is an optical depth cue. The curved walls do not carry individual physical jambs. The new grid covers 1,956 straight faces and 127 curved wraps with 15,014 horizontal bays counted once per section wall. The regression case retains the previous 308 first-row box faces. The instanced kit includes 994 fins, 1,484 masonry pieces, 16 dividers and 296 service louvres before distance selection.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.105.0 | 6.6 | 10.0 | 11 / 3112 | 869,826 | 210 | 88.5% |
+| 0.106.0 | 6.7 | 10.1 | 15 / 2879 | 910,938 | 219 | 92.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 17.6 → 18.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.105.0 | 1 | 3.4 | 6.8 | 1 / 4234 | 73.6% |
+| 0.105.0 | 2 | 6.7 | 10.1 | 6 / 2956 | 92.4% |
+| 0.105.0 | 3 | 6.6 | 10.0 | 11 / 3112 | 88.5% |
+| 0.106.0 | 1 | 6.6 | 10.0 | 2 / 3492 | 82.7% |
+| 0.106.0 | 2 | 6.7 | 10.1 | 15 / 2879 | 92.6% |
+| 0.106.0 | 3 | 6.8 | 13.3 | 37 / 2387 | 99.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.9 ms (912 frames) · Medium 13.5 ms (502 frames) · High 13.4 ms (396 frames) · Ultra 16.7 ms (429 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 12 late intervals in 2788. Tier counts {'high': 2788}.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `depthBays` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check106 7dfeee15229f 0.106.0 5.8 depthBays`.
+
+![Deep window returns and service floors at 5.8 s, 0.105.0 left and 0.106.0 right](preview/mir-106.png)

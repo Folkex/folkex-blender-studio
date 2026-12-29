@@ -178,3 +178,26 @@ test("Three districts keep every occupied section inside its lot with one beacon
   }
   assert.deepEqual(ids.sort(),["business","marina","old port"]);
 });
+
+import {revealSet} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("Measured returns fit all new straight and curved sections and preserve clearances",()=>{
+  let walls=0,old=0;
+  for(const lot of districtPlan().lots){
+    const detail=revealSet(lot);
+    for(const group of Object.values(detail))for(const [x,y,z,w,h,l] of group)
+      assert.ok(Math.abs(x)-w/2>60&&Number.isFinite(y+z)&&w>0&&h>0&&l>0);
+    for(const p of skyline(lot,"signature").sections){
+      const g=wallGrid(p.w,p.l,p.shape);
+      if(p.shape==="box"){
+        assert.equal(g.front,Math.max(1,Math.round(p.w/3.4)));
+        assert.equal(g.flank,Math.max(1,Math.round(p.l/3.4)));
+        walls+=4;
+      }else{
+        assert.ok(Math.abs(g.arc.at(-1)-g.wrap)<1e-7);
+        assert.ok(g.arc.every((a,i)=>!i||a>g.arc[i-1]));walls++;
+      }
+    }
+    if(lot.row===0)old+=skyline(lot).sections.filter(p=>p.shape==="box").length*4;
+  }
+  assert.equal(old,308);assert.ok(walls>old);
+});

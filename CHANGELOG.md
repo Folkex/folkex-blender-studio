@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.106.0 · Deep window returns and service floors · 29 December 2026
+
+- Masonry sills, facade fins, balcony partitions and screened service floors change the shadows on the nearest waterfront buildings.
+- [Matched image, film and timings](docs/interactive.md#v106).
+
 ## 0.105.0 · Three distinct waterfront profiles · 29 December 2026
 
 - The old port has lower pitched roofs, the business district a twin tower with a signal gallery, and the marina receding oval terraces. Narrow plots open gaps between clusters.

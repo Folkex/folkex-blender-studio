@@ -4548,5 +4548,145 @@ export const releases=[
         "frames": 482
       }
     ]
+  },
+  {
+    "id": "106",
+    "topic": "Port flight",
+    "name": "Deep window returns and service floors",
+    "demo": "coast",
+    "time": 5.8,
+    "release": "0.106.0",
+    "before": "0.105.0",
+    "after": "0.106.0",
+    "note": "Masonry sills, facade fins, balcony partitions and screened service floors change the shadows on the nearest waterfront buildings.",
+    "tip": "Follow grazing edges beside the bridge. The closest straight elevations have instanced hardware. Inset glass is an optical depth cue. The curved walls do not carry individual physical jambs. The new grid covers 1,956 straight faces and 127 curved wraps with 15,014 horizontal bays counted once per section wall. The regression case retains the previous 308 first-row box faces. The instanced kit includes 994 fins, 1,484 masonry pieces, 16 dividers and 296 service louvres before distance selection.",
+    "base": "7dfeee15229f",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 11,
+        "frames": 3112
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 15,
+        "frames": 2879
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 4234,
+          "systemBusy": 73.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 6,
+          "frames": 2956,
+          "systemBusy": 92.4
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 11,
+          "frames": 3112,
+          "systemBusy": 88.5
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3492,
+          "systemBusy": 82.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 15,
+          "frames": 2879,
+          "systemBusy": 92.6
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 37,
+          "frames": 2387,
+          "systemBusy": 99.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 210,
+        "triangles": 869826,
+        "estimatedImmutable2DMiB": 17.64
+      },
+      {
+        "draws": 219,
+        "triangles": 910938,
+        "estimatedImmutable2DMiB": 17.97
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2788
+      },
+      "intervals": 2788,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 12
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.9,
+        "frames": 912
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.5,
+        "frames": 502
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 396
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 429
+      }
+    ]
   }
 ];

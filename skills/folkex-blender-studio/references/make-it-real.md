@@ -288,6 +288,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Three distinct waterfront profiles.** Use the signature option of `skyline`, `envelope` and `bankProfile` together. Allow for all retained comparison variants during setup. Recheck the lowest flight, open parcels and the original three bridge decks before drawing. [See 0.105.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v105).
 
+**Deep window returns and service floors.** Use `revealSet` for straight fronts beside the channel. Match the wall grid and the signed view ray to the frame width. Curved glass uses the measured arc and a shader recess. Skip extra hardware beyond the frontage radius. [See 0.106.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v106).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -152,7 +152,7 @@ export function finishId(zone,tone){
   return tone<.36?3:1;
 }
 export const facingShader=`
-  uniform bool clad,modules;
+  uniform bool clad,modules,deepBays;
   varying float skin;
   vec3 finishWall(vec3 world,vec2 key,vec3 n,vec2 grid,out float rough){
     float u=dot(world.xz,vec2(n.z,-n.x));
@@ -225,6 +225,38 @@ export function plantRoom(lot,part){
     for(let i=-2;i<=2;i++)grilles.push([cx,base+.26+2*scale,z+depth*i*.18,width*.82,.08,depth*.083]);
   }
   return {plant,grilles};
+}
+// Project real returns around nearby flat glazing. Curved walls retain their measured wrap.
+export function revealSet(lot,regional="signature"){
+  const fins=[],stone=[],guards=[],service=[];
+  if(lot.row>1)return {fins,stone,guards,service};
+  const side=Math.sign(lot.x);
+  for(const {shape,x,y,z,w,h,l} of skyline(lot,regional).sections){
+    if(shape!=="box")continue;
+    const edge=x-side*w*.5,{front,flank}=wallGrid(w,l),floors=Math.max(1,Math.floor(h*.284));
+    const bottom=y-h*.5,pitch=h/floors;
+    if(lot.zone==="business"){
+      for(let j=0;j<=flank;j++)fins.push([edge-side*.58,y,z+l*(j/flank-.5),1.03,h,.142]);
+      for(let j=0;j<=front;j++)fins.push([x+w*(j/front-.5),y,z+l*.5+.46,.14,h,.86]);
+    }
+    for(let f=0;f<floors;f++){
+      const level=bottom+pitch*f;
+      if(lot.zone==="old port"){
+        for(let j=0;j<flank;j++){
+          const station=z+l*((j+.5)/flank-.5);
+          stone.push([edge-side*.31,level+pitch*.184,station,.81,.19,l/flank*.84],
+            [edge-side*.27,level+pitch*.828,station,.62,.26,l/flank*.89]);
+        }
+      }else if(lot.zone==="marina"&&f%3===1&&f<floors-1){
+        const width=1.37+.68*lot.tone;
+        for(const offset of [-.28,.18])guards.push([edge-side*width*.48,level+.66,z+l*offset,width*.86,1.31,.19]);
+      }
+      if(f&&f%6===0&&lot.zone==="business"){
+        for(let j=0;j<4;j++)service.push([edge-side*.36,level+.27+j*.29,z,.75,.135,l]);
+      }
+    }
+  }
+  return {fins,stone,guards,service};
 }
 export function envelope(lot,measured=false,regional=false,modules=false){
   const posts=[],ledges=[],soffits=[],plant=[];
@@ -432,13 +464,13 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const occupied={value:false},activeProfile={value:profile};
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
-  const modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
+  const deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
   const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
     shader.uniforms.inhabited=occupied;shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
-    shader.uniforms.neighbours=neighbours;
+    shader.uniforms.deepBays=deepBays;shader.uniforms.neighbours=neighbours;
     shader.uniforms.riverSize={value:[half,blocks*56]};
     shader.uniforms.bankAtlas=activeProfile;
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
@@ -471,6 +503,18 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
             skin<2.5?vec2(.029,.067):vec2(.105,.15);
           vec2 opening=smoothstep(inset-filterSize,inset+filterSize,border);
           pane=opening.x*opening.y;
+          if(deepBays){
+            float distanceFade=1.-smoothstep(92.,261.,length(vViewPosition));
+            vec2 recess=roomRay.xy/max(.22,facing)*(skin<.5?.091:skin<1.5?.06:.038);
+            vec2 farEdge=min(local+recess,1.-local-recess);
+            vec2 well=smoothstep(inset-filterSize,inset+filterSize,farEdge);
+            float back=well.x*well.y;
+            float serviceBand=step(5.,mod(floor(roomUV.y),6.))*step(.5,buildingUse)*(1.-step(1.5,buildingUse));
+            float occlusion=pane*(1.-back)*distanceFade;
+            base*=1.-occlusion*.58;
+            pane*=mix(1.,back*(1.-.74*serviceBand),distanceFade);
+            finishRough=clamp(finishRough+.18*occlusion,.11,.96);
+          }
           diffuseColor.rgb=base;
           metalnessFactor=mix(skin>1.5&&skin<2.5?.67:.028,.19,pane);
           sky*=skin>1.5&&skin<2.5?vec3(.83,1.,1.13):vec3(1.07,.91,.77);
@@ -626,6 +670,27 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       });
     }
     }
+    if(regional==="signature"){
+      const additions=lots.map(lot=>revealSet(lot,regional));
+      for(const [key,colour,metal] of [["fins",0x89a9b5,.78],["stone",0xd4be9e,.05],
+        ["guards",0xf3ebd7,.21],["service",0x3a4551,.41]]){
+        const rows=additions.flatMap(a=>a[key]).sort((a,b)=>b[2]-a[2]);
+        if(!rows.length)continue;
+        const group=batch(relief,rows,colour,metal),origin=group.instanceMatrix.array.slice();
+        group.computeBoundingSphere();let last="";
+        streetDetail.push((z,radius)=>{
+          group.visible=deepBays.value;
+          if(!group.visible)return;
+          const centre=Math.round(z/24)*24,reach=Math.min(255,radius);
+          if(last===centre+"/"+reach)return;
+          last=centre+"/"+reach;
+          let a=0,b=rows.length;
+          while(a<b&&rows[a][2]>centre+60)a++;
+          while(b>a&&rows[b-1][2]<centre-reach)b--;
+          group.count=b-a;group.instanceMatrix.array.set(origin.subarray(16*a,16*b));group.instanceMatrix.needsUpdate=true;
+        });
+      }
+    }
     oldBands=batch(edition,bands,0xe1d6bd);batch(edition,caps,0x9ba6ac);
     batch(edition,rims,0xe0d6c4,.2,new T.CylinderGeometry(.5,.5,1,20));
     if(masts.length)batch(edition,masts,0xb7cdd3,.61);
@@ -673,6 +738,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   return {root,lots,squares,update(e,z=0,radius=Infinity){
     measured.value=!!(districts&&e.bays&&e.shapes);
     modules.value=!!(e.facades&&measured.value&&e.cladding);
+    deepBays.value=!!(modules.value&&e.depthBays&&e.reveals);
     const varied=!!(districts&&e.quarters&&e.shapes);
     occupied.value=!!(varied&&e.interiors&&e.rooms&&e.glints);
     const editionKey=varied&&e.districtForm?"signature":varied;

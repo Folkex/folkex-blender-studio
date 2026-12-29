@@ -877,15 +877,16 @@ Run `node skills/folkex-blender-studio/scripts/project.mjs examples/make-it-real
 
 [Download the gallery](../../downloads/make-it-real-gallery.zip?raw=1), extract it and open `index.html`. Keep the preview and demo folders beside it. File previews inside a ZIP may not run scripts. Use a WebGL 2 browser for the demos.
 
-To rebuild from the repository, use the Node dependencies above and Python 3.11+. Pick new output folders. The builder includes only the five published pairs, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
+To rebuild from the repository, use the Node dependencies above and Python 3.11+. Pick new output folders. The builder includes the 14 release pairs and five earlier studies, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
 
 ```sh
 python examples/make-it-real/gallery.py build/gallery
 python -m zipfile -e build/gallery.zip build/review-gallery
 node examples/make-it-real/verify-gallery.cjs build/review-gallery
+node examples/make-it-real/verify-scenes.cjs build/review-gallery
 ```
 
-[Validation and limits](../../docs/interactive.md#v36).
+[Archived validation](../../docs/interactive.md#v36) · [Current comparisons](../../docs/interactive.md#release-comparisons).
 
 ### Release comparisons
 
@@ -900,3 +901,26 @@ Check out the target revision to reproduce an earlier release. Arguments select 
 ## Vehicle authoring
 
 Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python examples/make-it-real/coachwork.py` in a scratch checkout with Blender 5.3. This regenerates `trim-data.mjs` and an editable `build/coachwork.blend`. The separated parts use metres. Only the local mesh vertices are exported. Check `tests/trim.test.mjs` before bundling.
+
+## Apply the 0.50 workflow
+
+1. Run the read-only project scan and inspect a trusted scene in the browser. Record a 20-second input tape. Pin the same simulation and camera state for original and enhanced rendering.
+2. Pick the closest demo as a starting point. Use **Quality** to lock Low, Medium, High or Ultra. **Scale effects** applies the per-scene limits. Choose Auto to let the live controller respond to sustained frame pressure. Auto starts at High. It cannot exceed High.
+3. **Show original** bypasses the visual switches. **Compare with Ultra** uses the enhanced settings at both quality levels. Clear that option for the original comparison. Use **Isolate each layer** to measure each disabled effect. A manual effect change returns to enhanced mode.
+4. Test in a foreground tab on the intended hardware. Save the performance report and inspect the draw counts. Keep the HUD readable and repeat the same turn by touch and keyboard. Record a real phone separately from any emulated viewport.
+5. For a custom game, pass the host renderer and a draw callback to the [runtime](../../skills/folkex-blender-studio/scripts/realtime.mjs). Use the [pursuit](chase.mjs), [rally](rally.mjs) and [port](coast.mjs) for the metre and axis conventions. The runtime never writes to physics, controls or the camera. Retain a bypass in the host and dispose owned layers when unloading.
+
+| Tier | Pine distance multiplier | Valley fog samples | Wing particles | Ocean grid |
+| --- | ---: | ---: | ---: | ---: |
+| Low | 0.32 | 0 | 23% | 54 × 136 |
+| Medium | 0.56 | 4 | 50% | 96 × 256 |
+| High | 0.88 | 8 | 80% | 192 × 448 |
+| Ultra | 1.24 | 18 | 100% | 240 × 560 |
+
+These settings target the three interactive routes. The original glacial demo retains its existing controls. The 0.50 gallery stores 19 comparison images and reports offline. Each release video is available separately from GitHub.
+
+For a summary still, run the comparison with a trusted base commit and append `--still`. Example command for the pursuit from 0.36 to 0.50 is `node examples/make-it-real/compare-release.cjs chase build/overall-chase 2cbcdfcf8284 0.50.0 10 balance --still`. This mode checks the matched state and switches, then exits before timing and movie export. Use `coast` at 6 seconds with `life` or `rally` at 5 seconds with `ruts` in separate folders.
+
+### Quality sweep
+
+From the repository root, run `node examples/make-it-real/measure-quality.cjs build/review-gallery/chase build/chase-quality.json` on the extracted archive. Choose a new output file. The order is High, Low, Ultra and Medium. Close other benchmarks before comparing these whole-system measurements. Run `node examples/make-it-real/verify-touch.cjs build/review-gallery/chase` separately, repeating with `rally` and `coast` for the other interactive routes.

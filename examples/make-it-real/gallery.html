@@ -20,6 +20,9 @@ button:hover{background:#e5ebe8}button[aria-pressed=true]{background:#152b35;col
   touch-action:pan-y;cursor:ew-resize;user-select:none}
 #stage:has(:focus-visible),:focus-visible{outline:3px solid #047e85;outline-offset:3px}
 #stage img{position:absolute;width:200%;height:108.14814815%;bottom:0;pointer-events:none}
+#stage.revision img{height:107.40740741%}
+#release{max-width:100%;color:#064842;background:#e2f2ed;padding:9px 12px;border:1px solid #96b8ac;border-radius:8px;font:inherit;font-weight:650}
+#film{color:#056657;font-weight:700;margin-left:16px;text-decoration:underline}
 #original{left:0}#enhanced{right:0}#crop{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 #handle{position:absolute;left:var(--split);width:2px;top:0;bottom:0;transform:translateX(-50%);background:white;
  box-shadow:0 0 6px #13293266}
@@ -46,8 +49,8 @@ footer{border-top:1px solid #ccd4d2;margin-top:22px;padding-top:14px;color:#5266
 <body><main>
 <header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#132d38"/>
 <path d="M8 8H29L25 14H15V17H23L19 23H15V29H8Z" fill="#78ead3"/></svg> FOLKEX STUDIO</div>
-<small>Interactive graphics &nbsp; / &nbsp; Offline edition</small></header>
-<div class="line"><h1>Make It Real</h1><nav id="tabs" aria-label="Choose a study"></nav></div>
+<small>0.50 &nbsp; / &nbsp; Offline gallery</small></header>
+<div class="line"><h1>Make It Real</h1><select id="release" aria-label="Compare releases"><option value="">Earlier studies</option></select><nav id="tabs" aria-label="Choose a study"></nav></div>
 <div class="grid"><section>
 <div id="stage" role="group">
 <img id="enhanced" alt=""><div id="crop"><img id="original" alt=""></div>
@@ -59,8 +62,8 @@ footer{border-top:1px solid #ccd4d2;margin-top:22px;padding-top:14px;color:#5266
 <aside aria-live="polite"><div id="shot"></div><h2 id="name"></h2><div id="subject"></div>
 <p id="note"></p><table aria-label="Recorded performance"><thead><tr><th>Frame timing</th><th id="a"></th><th id="b"></th></tr></thead>
 <tbody id="metrics"></tbody></table>
-<a id="save" download>↓ Save desktop report</a></aside></div>
+<a id="save" download>↓ Save desktop report</a><a id="film" target="_blank" rel="noopener" hidden>Video online ↗</a></aside></div>
 <footer>Recorded on Windows · Headless Chrome 159 · RTX 2080 Super · 1280 × 720<br>
 Each 20 s replay follows a 2 s warm-up. Lower intervals are faster. Browser scheduling affects these measurements.
-Open a demo to measure your device. The stills share one camera and simulation time.</footer>
+Each comparison uses the versions named above. The four playable demos use 0.50. Video links open online. Open a demo to measure your device. The stills share one camera and simulation time.</footer>
 </main><script>/* bundle */</script></body></html>

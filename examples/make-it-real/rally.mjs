@@ -229,7 +229,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",owned:[kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

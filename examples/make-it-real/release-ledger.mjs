@@ -1,0 +1,396 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+export const releases=[
+  {
+    "id": "37",
+    "topic": "Mountain pursuit",
+    "name": "Alpine terrain",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.37.0",
+    "before": "0.36.0",
+    "after": "0.37.0",
+    "note": "Shape ridged terrain and river banks around a protected chase route.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "2cbcdfcf8284",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 25,
+        "frames": 2859
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 13,
+        "frames": 2829
+      }
+    ]
+  },
+  {
+    "id": "38",
+    "topic": "Mountain pursuit",
+    "name": "Wind in the pines",
+    "demo": "chase",
+    "time": 10,
+    "release": "0.38.0",
+    "before": "0.37.0",
+    "after": "0.38.0",
+    "note": "Build instanced crowns with irregular branch sprays, wind and distance-based detail for the pursuit valley.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "af111772428b",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 3728
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 3647
+      }
+    ]
+  },
+  {
+    "id": "39",
+    "topic": "Ice Run",
+    "name": "Blender vehicle details",
+    "demo": "rally",
+    "time": 6,
+    "release": "0.39.0",
+    "before": "0.38.0",
+    "after": "0.39.0",
+    "note": "Fit Blender-authored nozzle rings, hinges, lamp guards, slats and exhaust trim to the original jet and coupe.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "51c5940a717c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 9.9,
+        "overBudget": 12,
+        "frames": 4318
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.9,
+        "overBudget": 15,
+        "frames": 4290
+      }
+    ]
+  },
+  {
+    "id": "40",
+    "topic": "Mountain pursuit",
+    "name": "Weathered vehicle finishes",
+    "demo": "chase",
+    "time": 4,
+    "release": "0.40.0",
+    "before": "0.39.0",
+    "after": "0.40.0",
+    "note": "Layer scored metal, varied surface roughness and road residue over the named finishes of both vehicles.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "677806db9d87",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3360
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 9.9,
+        "overBudget": 1,
+        "frames": 3482
+      }
+    ]
+  },
+  {
+    "id": "41",
+    "topic": "Mountain pursuit",
+    "name": "Valley lighting",
+    "demo": "chase",
+    "time": 7,
+    "release": "0.41.0",
+    "before": "0.40.0",
+    "after": "0.41.0",
+    "note": "Follow the jet with a shadow volume and light vehicle surfaces from a high dynamic range sky and ground probe.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "77534ddd53dc",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 10,
+        "frames": 2864
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.2,
+        "overBudget": 2,
+        "frames": 2589
+      }
+    ]
+  },
+  {
+    "id": "42",
+    "topic": "Mountain pursuit",
+    "name": "Atmospheric perspective",
+    "demo": "chase",
+    "time": 10,
+    "release": "0.42.0",
+    "before": "0.41.0",
+    "after": "0.42.0",
+    "note": "Reconstruct visible distances from depth and vary scattering with elevation and the angle to the sun.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "832af17ac753",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.8,
+        "overBudget": 176,
+        "frames": 1447
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.8,
+        "overBudget": 181,
+        "frames": 1448
+      }
+    ]
+  },
+  {
+    "id": "43",
+    "topic": "Mountain pursuit",
+    "name": "Low valley clouds",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.43.0",
+    "before": "0.42.0",
+    "after": "0.43.0",
+    "note": "Fly through drifting, sunlit cloud banks with depth-limited integration and a selectable weather budget.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "f7fbb4efc4cb",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 36,
+        "frames": 2179
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.9,
+        "overBudget": 217,
+        "frames": 1458
+      }
+    ]
+  },
+  {
+    "id": "44",
+    "topic": "Port flight",
+    "name": "Coastal swell",
+    "demo": "coast",
+    "time": 6,
+    "release": "0.44.0",
+    "before": "0.43.0",
+    "after": "0.44.0",
+    "note": "Displace the water surface with directional waves and blend slope, foam and angle-dependent reflections in the port flight.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "8d15b9e1bc8e",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 27,
+        "frames": 2683
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 30,
+        "frames": 2677
+      }
+    ]
+  },
+  {
+    "id": "45",
+    "topic": "Ice Run",
+    "name": "Fresh snow tracks",
+    "demo": "rally",
+    "time": 5,
+    "release": "0.45.0",
+    "before": "0.44.0",
+    "after": "0.45.0",
+    "note": "Press four wheel paths into the road from live controls or recorded poses and vary the compacted snow with slip.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "3d920f5e681c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 7,
+        "frames": 3483
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 14,
+        "frames": 3402
+      }
+    ]
+  },
+  {
+    "id": "46",
+    "topic": "Mountain pursuit",
+    "name": "Wingtip vapour",
+    "demo": "chase",
+    "time": 4,
+    "release": "0.46.0",
+    "before": "0.45.0",
+    "after": "0.46.0",
+    "note": "Trace the leading aircraft with wind-drifted GPU particles emitted from both wing tips along its recorded path.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "c60fcf91cbb7",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.1,
+        "p95Ms": 33.3,
+        "overBudget": 188,
+        "frames": 1357
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 40,
+        "overBudget": 293,
+        "frames": 1154
+      }
+    ]
+  },
+  {
+    "id": "47",
+    "topic": "Mountain pursuit",
+    "name": "Moving aircraft exposure",
+    "demo": "chase",
+    "time": 7,
+    "release": "0.47.0",
+    "before": "0.46.0",
+    "after": "0.47.0",
+    "note": "Reproject the lead aircraft from its own earlier transform and include steering and bank in the shutter interval.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "c53d6ed36339",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 27,
+        "frames": 1979
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.5,
+        "overBudget": 48,
+        "frames": 1872
+      }
+    ]
+  },
+  {
+    "id": "48",
+    "topic": "Port flight",
+    "name": "Port traffic and skyline",
+    "demo": "coast",
+    "time": 9,
+    "release": "0.48.0",
+    "before": "0.47.0",
+    "after": "0.48.0",
+    "note": "Add moving traffic and launches, planted promenades, piers and varied rooflines to the port flight.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "fea86283f473",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 9.9,
+        "overBudget": 4,
+        "frames": 3381
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 9.9,
+        "overBudget": 6,
+        "frames": 3395
+      }
+    ]
+  },
+  {
+    "id": "49",
+    "topic": "Mountain pursuit",
+    "name": "Filmic highlights",
+    "demo": "chase",
+    "time": 12,
+    "release": "0.49.0",
+    "before": "0.48.0",
+    "after": "0.49.0",
+    "note": "Keep the chase in linear half-float color through motion and weather, then roll off highlights, soften hard edges and add selective bloom.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "84de31401c7d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 34,
+        "frames": 1920
+      },
+      {
+        "medianMs": 10.2,
+        "p95Ms": 16.7,
+        "overBudget": 97,
+        "frames": 1718
+      }
+    ]
+  },
+  {
+    "id": "50",
+    "topic": "Mountain pursuit",
+    "name": "Adaptive scene controls",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.50.0",
+    "before": "0.49.0",
+    "after": "0.50.0",
+    "note": "Coordinate live effect budgets, scene inspection and reversible playback across the pursuit, ice run and port flight.",
+    "tip": "Drag to compare successive releases. Open the latest demo to try the controls.",
+    "base": "91338dc6b3be",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 130,
+        "frames": 1553
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 17.1,
+        "overBudget": 186,
+        "frames": 1474
+      }
+    ]
+  }
+];

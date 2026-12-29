@@ -110,7 +110,7 @@ export function create(T,renderer){
     model.position.set(bend(d)+x,rise(d),-d);
     model.rotation.set(.1*Math.cos(d*.016),yaw(d),.52*Math.sin(d*.011)+roll,"YXZ");
   }
-  function draw(p,flags,before,tier="high"){
+  function draw(p,flags,before,tier="high",quality={}){
     const e=before?{}:flags,d=p.d*4.5,offset=p.x*1.9;
     aim(camera,d,offset);
     // Include steering, acceleration and roll from the same short exposure.
@@ -122,18 +122,18 @@ export function create(T,renderer){
     subject.update(lead,priorLead,previous,!!e.rigid);
     weather.update(e.wear);kit.root.visible=!!e.trim;
     jet.userData.exhaust(p.t,false);lead.userData.exhaust(p.t,true);
-    vapor.update(p,!!e.vapor);
+    vapor.update(p,!!e.vapor,quality.wing);
     tail.update(p.t,e.particles?4.5*p.speed:0);
     valley.root.visible=pines.visible=!!e.ridges;legacy.visible=trees.visible=!e.ridges;
-    pine.update(p.t,d,!!(e.wood&&e.ridges&&e.forest));if(pine.root.visible)pines.visible=false;
+    pine.update(p.t,d,!!(e.wood&&e.ridges&&e.forest),quality.trees);if(pine.root.visible)pines.visible=false;
     strata.value=!!e.rock;layers.update(p.t);layers.sky.visible=!!e.clouds;forest.visible=!!e.forest;
     lake.visible=!e.river;layers.lake.visible=!!e.river;
-    fog.update(p.t,e.mist,tier);air.update(e.air);world.fog.density=e.air ? .00055:.00235;
-    finish.update(e.film);
+    fog.update(p.t,e.mist,quality.fog||tier,quality.strength);air.update(e.air);world.fog.density=e.air ? .00055:.00235;
+    finish.update(e.film,0,quality.bloom);
     light.update(jet.position,!!e.light);
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
-  return {world,...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
+  return {world,scene:"chase",owned:[layers,valley,pine,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
     layers:[["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};

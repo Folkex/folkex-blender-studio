@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Adaptive scene controls
+
+Use [realtime.mjs](../scripts/realtime.mjs). Create `realTime({scene, world, renderer, draw})` with `scene` set to `chase`, `rally` or `coast`. The adapter supplies `draw(pose, flags, original, tier, quality)` with a fresh set of flags. Read `quality` for the tree range, vapour budget, mist, bloom and ocean grid. Use `render(pose, { ...effects, balance: true })`, and pass `true` as the third argument for the original. Only feed `sample(ms)` while the page is visible and playing. Lock a tier for matched timing. `inspect(p95Ms)` produces a scene report without copying scene content. Register only layers the adapter owns via `own(layer)` and call `dispose()` on shutdown. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v50).
+
 ### Filmic highlights
 
 Use [cinema.mjs](../scripts/cinema.mjs). Add the `cinema()` filter last in `velocityPass` and pass its `grade` uniform as the `grade` option. Call `update(enabled, exposureEV, bloom)` before drawing. The exposure range is ±3 stops. Apply display conversion once and draw the UI separately. The renderer falls back to an 8-bit target without float render support. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v49).
@@ -194,7 +198,7 @@ Use [highlands.mjs](../scripts/highlands.mjs). Call highlands(THREE, centreAtDis
 
 ### Offline comparison gallery
 
-[Download the gallery](https://github.com/Folkex/folkex-blender-studio/raw/refs/heads/main/downloads/make-it-real-gallery.zip). Extract all files together and open the top-level index.html in a browser. Pick a study, drag the divider or focus the range with Tab and use the arrow keys. The end buttons isolate each view. Save desktop report exports recorded data. Open demo launches the matching scene. Use Measure or Compare Studio to record a new run. Keep local device reports private until reviewed.
+[Download the gallery](https://github.com/Folkex/folkex-blender-studio/raw/refs/heads/main/downloads/make-it-real-gallery.zip). Extract all files together and open the top-level index.html in a browser. Choose a version pair in the menu or one of the five earlier studies. Drag the divider or focus the range with Tab and use the arrow keys. The end buttons isolate each view. Save desktop report exports recorded data. Open demo launches the current version of the matching scene. Videos are online, and the stills and reports open offline. Use Measure or Compare Studio to record a new run. Keep local device reports private until reviewed.
 
 For an approved comparison in another app, align two images of the same pose and dimensions in a fixed stage. Clip the before layer with `clip-path: inset(0 calc(100% - var(--split)) 0 0)`. Use a labelled range input. Call compare(stage,input,{initial:50}) from [comparison.mjs](../scripts/comparison.mjs), set(0) for after, set(100) for before and dispose() on removal. Keep the stage free of other interactive controls. See the [implementation](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/gallery.mjs).
 

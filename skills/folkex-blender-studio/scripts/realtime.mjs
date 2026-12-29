@@ -1,0 +1,56 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+import {governor,tiers} from "./budget.mjs";
+import {inspectScene} from "./inspect.mjs";
+
+// Keep this policy separate from simulation and preserve user-disabled features.
+export function policy(scene,level,flags){
+  const i=tiers.indexOf(level);
+  if(i<0||!["chase","rally","coast"].includes(scene))throw RangeError("Choose a supported study and detail tier");
+  const f={...flags};
+  const base={flags:f,quality:level,trees:1,wing:1,fog:level,strength:1,grid:2,bloom:.19};
+  if(!f.balance)return base;
+  if(scene==="chase"){
+    if(i===0){f.light=false;f.river=false;f.mist=false}
+    if(i===1)f.river=false;
+    return {...base,trees:[.32,.56,.88,1.24][i],wing:[.23,.5,.8,1][i],
+      fog:["low","low","medium","ultra"][i],strength:[0,.57,.72,.85][i],bloom:[0,0,.14,.19][i]};
+  }
+  if(scene==="coast"){
+    if(i===0){f.reflections=false;f.life=false}
+    return {...base,grid:i};
+  }
+  if(i===0){f.shadows=false;f.reflection=false;f.beams=false}
+  if(i===1)f.reflection=false;
+  return base;
+}
+
+// Supply a host draw callback. Never step the game clock in this adapter.
+export function realTime({scene,world,renderer,draw,target=60}){
+  if(typeof draw!=="function")throw TypeError("Expected a host draw callback");
+  const budget=governor({start:"high",ceiling:"high",target});
+  let ended=false;
+  const cleanups=[];
+  const api={
+    get:budget.get,sample:budget.sample,reset:budget.reset,
+    inspect:p95Ms=>inspectScene(world,{renderer,p95Ms,budgetMs:1000/target}),
+    own(layer){
+      if(ended||typeof layer?.dispose!=="function")throw TypeError("Need a disposable layer");
+      cleanups.push(layer);return layer;
+    },
+    render(pose,flags,original=false,level=budget.get()){
+      if(ended)throw Error("Runtime already released");
+      const q=policy(scene,level,original?{}:flags);
+      return draw(pose,q.flags,original,level,q);
+    },
+    dispose(){
+      if(ended)return;
+      ended=true;
+      const errors=[];
+      for(const layer of cleanups.reverse())try{layer.dispose()}catch(e){errors.push(e)}
+      cleanups.length=0;
+      if(errors.length)throw new AggregateError(errors,"Layer cleanup failed");
+    }
+  };
+  return api;
+}

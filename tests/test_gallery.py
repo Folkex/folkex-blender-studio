@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class GalleryTests(unittest.TestCase):
     def test_offline_release_uses_the_published_frames_and_only_expected_members(self):
         pairs = [f"preview/mir-{name}.png" for name in ("replay", "rally", "harbour", "pursuit", "forest")]
+        pairs.extend(f"preview/mir-{n}.png" for n in range(37, 51))
         pages = ["index.html"] + [name + "/index.html" for name in ("flight", "rally", "coast", "chase")]
         licenses = ["Folkex-MIT.txt", "Three-MIT.txt"]
         with zipfile.ZipFile(ROOT / "downloads/make-it-real-gallery.zip") as bundle:

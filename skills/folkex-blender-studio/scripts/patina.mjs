@@ -39,7 +39,7 @@ export function patina(T,root,names){
     if(!o.isMesh||!m?.isMeshStandardMaterial||!names.includes(m.name)||changes.has(m))return;
     const hook=m.onBeforeCompile,key=m.customProgramCacheKey;
     const cache=key.call(m);
-    changes.set(m,[hook,key]);
+    changes.set(m,[hook,key,Object.hasOwn(m,"onBeforeCompile"),Object.hasOwn(m,"customProgramCacheKey")]);
     m.customProgramCacheKey=()=>cache+"|weathered-plate-v1";
     m.onBeforeCompile=function(s,r){
       hook.call(this,s,r);
@@ -79,7 +79,10 @@ export function patina(T,root,names){
     m.needsUpdate=true;
   });
   return {update(enabled,residue=0){amount.value=enabled?1:0;salt.value=Math.min(1,Math.max(0,residue))},
-    dispose(){for(const [m,[hook,key]] of changes){
-      m.onBeforeCompile=hook;m.customProgramCacheKey=key;m.needsUpdate=true;
+    dispose(){for(const [m,[hook,key,ownHook,ownKey]] of changes){
+      // An inherited hook must stay inherited so a later material pass can identify it.
+      if(ownHook)m.onBeforeCompile=hook;else delete m.onBeforeCompile;
+      if(ownKey)m.customProgramCacheKey=key;else delete m.customProgramCacheKey;
+      m.needsUpdate=true;
     }changes.clear();tile.dispose()}};
 }

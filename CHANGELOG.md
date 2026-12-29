@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.50.0 · Adaptive scene controls · 29 December 2026
+
+- Coordinate live effect budgets, scene inspection and reversible playback across the pursuit, ice run and port flight.
+- Restore inherited material hooks after weathering so the port aircraft recovers its finish when returning from the original view.
+- See the [matched comparison and validation](docs/interactive.md#v50).
+
 ## 0.49.0 · Filmic highlights · 29 December 2026
 
 - Keep the chase in linear half-float color through motion and weather, then roll off highlights, soften hard edges and add selective bloom.

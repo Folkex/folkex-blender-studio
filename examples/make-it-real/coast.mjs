@@ -39,7 +39,7 @@ export function create(T,renderer){
   const screen=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
   screen.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:plate.texture,depthTest:false})));
   let finish,weather;
-  function draw(p,flags,before){
+  function draw(p,flags,before,tier,quality={}){
     const e=before?{}:flags,t=p.t,z=-p.d*3.23,x=11*Math.sin(t*.91)+p.x*2.6;
     const y=39+7*Math.sin(.68*t)+Math.max(0,t-13)*7;
     jet.position.set(x,y,z);jet.rotation.set(.04,-.103*Math.cos(t*.91),.35*Math.sin(t*.91)-.2*p.steer);
@@ -54,12 +54,12 @@ export function create(T,renderer){
     else if(!e.finish&&finish){finish.restore();finish=null}
     weather??=patina(T,jet,["Enamel white","Enamel signal","Aluminum rim","Metal charcoal","Trim steel"]);
     weather.update(e.wear);port.update(t,e);city.update(e);air.sky.visible=!!e.clouds;air.update(t);
-    water.prepare(world,camera,t,e);
+    water.prepare(world,camera,t,e,quality.grid);
     renderer.setRenderTarget(plate);
     try{renderer.render(world,camera)}finally{renderer.setRenderTarget(null)}
     renderer.render(screen,ortho);
   }
-  return {world,...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
+  return {world,scene:"coast",owned:[kit,city,port,air,water,plate,{dispose(){weather?.dispose();finish?.restore()}}],...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
     layers:[["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
       ["reflections","Water reflections"],["waves","Wave normals"],["clouds","Cloud volume"],["finish","Jet surfaces"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray()}),

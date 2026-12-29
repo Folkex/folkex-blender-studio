@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import test from "node:test";
 import assert from "node:assert/strict";
-import {wearPlate} from "../skills/folkex-blender-studio/scripts/patina.mjs";
+import {patina,wearPlate} from "../skills/folkex-blender-studio/scripts/patina.mjs";
 test("tile gradients and roughness are varied, bounded and repeatable",()=>{
   const tile=wearPlate(64);
   assert.deepEqual(tile,wearPlate(64));
@@ -10,4 +10,19 @@ test("tile gradients and roughness are varied, bounded and repeatable",()=>{
   assert.equal(tile.length,64*64*4);
   for(let j=0;j<4;j++)assert.ok(new Set(tile.filter((_,i)=>i%4===j)).size>9);
   assert.throws(()=>wearPlate(0));
+});
+
+test("removing wear preserves inherited and custom hooks across finish swaps",()=>{
+  const defaults={onBeforeCompile(){},customProgramCacheKey(){return "default"}};
+  for(const own of [true,false]){
+    const material=Object.assign(Object.create(defaults),{name:"Body",isMeshStandardMaterial:true});
+    if(own)Object.assign(material,defaults);
+    const root={traverse:visit=>visit({isMesh:true,material})};
+    const pass=patina({DataTexture:class{dispose(){}}},root,["Body"]);
+    pass.dispose();
+    for(const name of Object.keys(defaults)){
+      assert.equal(material[name],defaults[name]);
+      assert.equal(Object.hasOwn(material,name),own);
+    }
+  }
 });

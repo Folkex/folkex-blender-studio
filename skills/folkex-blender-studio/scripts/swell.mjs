@@ -4,8 +4,9 @@
 export function focus(u,local,span){
   return Math.sign(u)*(Math.abs(u)*local+(span-local)*Math.abs(u)**4);
 }
-export function surfGrid(T){
-  const geo=new T.PlaneGeometry(2,2,192,448),v=geo.attributes.position;
+export function surfGrid(T,index=2){
+  const [width,height]=[[54,136],[96,256],[192,448],[240,560]][index];
+  const geo=new T.PlaneGeometry(2,2,width,height),v=geo.attributes.position;
   for(let i=0;i<v.count;i++){
     v.setXY(i,focus(v.getX(i),64,2700),focus(v.getY(i),470,3500));
   }

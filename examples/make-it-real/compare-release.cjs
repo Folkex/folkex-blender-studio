@@ -100,6 +100,10 @@ async function run(){
     },{effect,time});
     console.log(device,prior,version,proof);
     assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
+    if(process.argv[8]==="--still"){
+      console.log("Verified still only",scene,time);
+      return;
+    }
     const runs=[];
     for(const i of [0,1]){
       const startCPU=cpu();

@@ -36,11 +36,13 @@ export function cinema(){
         float edge=smoothstep(.08,.54,hi-lo);
         color+=clamp(avg-center,-.16,.16)*.31*edge;
         if(glare>0.){
+          int taps=glare<.16?8:16;
           for(int i=0;i<16;i++){
-            float j=float(i)+.5,angle=j*2.4;
+            if(i>=taps)break;
+            float j=(float(i)+.5)*16./float(taps),angle=(float(i)+.5)*2.4;
             vec2 delta=px*vec2(cos(angle),sin(angle))*(2.+j*j*.064);
             vec3 c=texture2D(source,tex+delta).rgb;
-            bright+=min(vec3(5.),c)*smoothstep(.79,2.2,grey(c))*.0625;
+            bright+=min(vec3(5.),c)*smoothstep(.79,2.2,grey(c))/float(taps);
           }
         }
         vec2 r=tex-.5;

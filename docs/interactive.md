@@ -4,7 +4,7 @@ These are original WebGL studies. Each pair uses one clock, one camera and the s
 
 ## Release comparisons
 
-Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High forest tier applies to the rally. Timings measure browser animation intervals, including scheduling. Compare within a row. One run cannot distinguish small changes from normal variation. The target p95 is at most 16.67 ms.
+Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High tier applies wherever quality tiers are available. Timings measure browser animation intervals, including scheduling. Compare within a row. One run cannot distinguish small changes from normal variation. The target p95 is at most 16.67 ms.
 
 The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeking each simulation time. It checks vehicle transforms, camera, game state and HUD text before encoding. The 1280 × 400 silent MP4 places 640 × 360 views side by side with instrument readings above them. Download a movie if the browser cannot preview it. Videos demonstrate motion at a fixed capture rate. The timing tables measure real playback.
 
@@ -23,11 +23,28 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.47.0](#v47) | Moving aircraft exposure | [Still](preview/mir-47.png) · [Movie](video/mir-47.mp4?raw=1) | 13.4 → 13.5 |
 | [0.48.0](#v48) | Port traffic and skyline | [Still](preview/mir-48.png) · [Movie](video/mir-48.mp4?raw=1) | 9.9 → 9.9 |
 | [0.49.0](#v49) | Filmic highlights | [Still](preview/mir-49.png) · [Movie](video/mir-49.mp4?raw=1) | 13.4 → 16.7 |
+| [0.50.0](#v50) | Adaptive scene controls | [Still](preview/mir-50.png) · [Movie](video/mir-50.mp4?raw=1) | 16.7 → 17.1 |
 <!-- ledger -->
+
+## From 0.36 to 0.50
+
+Each still compares two enhanced views at the same point in the same input tape. The camera, vehicle transforms, simulation state and instruments are matched. Each row in the release table above has a separate 20-second movie and timing run. These three summary stills are visual checks only.
+
+### Mountain pursuit at 10 s
+
+![Mountain pursuit, 0.36 on the left and 0.50 on the right](preview/mir-overall-chase.png)
+
+### Ice Run at 5 s
+
+![Ice Run, 0.36 on the left and 0.50 on the right](preview/mir-overall-rally.png)
+
+### Port flight at 6 s
+
+![Port flight, 0.36 on the left and 0.50 on the right](preview/mir-overall-coast.png)
 
 ## Original studies
 
-**[Download the 0.36 offline gallery](../downloads/make-it-real-gallery.zip?raw=1)** · Extract everything and open the top-level `index.html`. Choose a tab to compare the same moment. Select **Open demo** for live rendering or **Save desktop report** for recorded measurements.
+**[Download the 0.50 offline gallery](../downloads/make-it-real-gallery.zip?raw=1)** · Extract everything and open the top-level `index.html`. Choose a release in the menu or a tab for an earlier study. The desktop reports describe the named versions. The demos run the current code. Select **Open demo** for live rendering or **Save desktop report** for recorded measurements.
 
 | Study | Original p95 | Enhanced p95 | Check |
 | --- | ---: | ---: | --- |
@@ -353,3 +370,43 @@ Matched 480 poses, cameras and instrument readings. Verified the original return
 Whole-system CPU occupancy during warm-up and playback was 86.5% → 85.8%. Other processes can contribute to this figure. It is separate from the browser timing above.
 
 ![Filmic highlights at 12 s, 0.48.0 on the left and 0.49.0 on the right](preview/mir-49.png)
+
+<a id="v50"></a>
+
+## 0.50.0 · Adaptive scene controls
+
+**[chase · 20 s comparison video](video/mir-50.mp4?raw=1)** · 0.49.0 → 0.50.0 · Still at 6 s.
+
+The high setting now integrates the valley cloud in eight samples, with lighter haze, shorter tree range, fewer particles and reduced bloom. Both passes lock high for comparability. Use Auto while playing to allow reductions after sustained slow frames. Low settings also limit expensive reflections. Automatic changes are disabled during measurements.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.49.0 | 13.3 | 16.7 | 130 / 1553 |
+| 0.50.0 | 13.3 | 17.1 | 186 / 1474 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `balance` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check50 91338dc6b3be 0.50.0 6 balance`.
+
+Whole-system CPU occupancy during warm-up and playback was 93.6% → 93.2%. Other processes can contribute to this figure. It is separate from the browser timing above.
+
+![Adaptive scene controls at 6 s, 0.49.0 on the left and 0.50.0 on the right](preview/mir-50.png)
+
+### Quality tiers on the final pursuit
+
+This separate run used the extracted gallery in an offline Chrome window with no recording. Each fixed tier ran the same enhanced route for 20 s after 2 s of warm-up. All four poses, cameras and instrument readings matched at 6 s. Draw calls and submitted triangles include every pass at that instant. CPU figures cover the whole computer over each run. Read the rows in execution order.
+
+| Tier | Median ms | p95 ms | Over 16.67 ms / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| High | 10.1 | 16.5 | 55 / 1778 | 2,557,938 | 862 | 86.8% |
+| Low | 3.4 | 6.8 | 5 / 4000 | 673,111 | 341 | 82.0% |
+| Ultra | 10.0 | 16.7 | 95 / 1850 | 2,758,526 | 872 | 77.3% |
+| Medium | 10.0 | 13.4 | 46 / 2040 | 1,529,610 | 675 | 90.3% |
+
+A single run is sensitive to scheduling, competing CPU demand and shader warm-up. Use the local report to choose a tier. A repeatable 60 fps on every device remains unverified.
+
+### Offline and touch checks
+
+The extracted archive opened all four demos without network requests. The reviewer loaded all 14 release comparisons and checked the five earlier dividers with pointer and keyboard input. Across the three adaptive demos, 47 effect switches were exercised. Each demo recovered its enhanced canvas exactly after cycling switches, visiting the original and seeking away and back. This check caught a material override on the port jet. Removing weathering now restores inherited material hooks.
+
+Chromium touch emulation at 360 × 800, 390 × 844 and 844 × 390 checked steering and release, HUD separation and button size on all three routes. Physical phone performance, thermal stability and battery use remain unmeasured. The capture scripts and gallery use original scenes and assets.
+
+The release check passed 52 Node tests. Python ran 154 tests with 150 passes and four camera-runtime skips. The dedicated camera environment then passed all 19 tests in those suites, including the four skipped by the first interpreter. The personal ZIP and both plugin packages passed archive verification.

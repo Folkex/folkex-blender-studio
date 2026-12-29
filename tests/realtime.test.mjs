@@ -1,0 +1,25 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+import test from "node:test";
+import assert from "node:assert/strict";
+import {policy,realTime} from "../skills/folkex-blender-studio/scripts/realtime.mjs";
+test("scene policies never enable an opted-out layer or change the source settings",()=>{
+  const flags=Object.freeze({balance:true,film:false,light:true,mist:true});
+  for(const scene of ["rally","coast","chase"])for(const tier of ["low","medium","high","ultra"]){
+    const q=policy(scene,tier,flags);assert.equal(q.flags.film,false);assert.notEqual(q.flags,flags);
+  }
+  assert.equal(policy("chase","low",flags).flags.light,false);
+  assert.equal(policy("chase","high",flags).fog,"medium");
+  assert.equal(policy("rally","low",{shadows:true}).flags.shadows,true);
+  assert.throws(()=>policy("unknown","high",flags));
+});
+test("runtime controls only rendering, restores the original and cleans up in reverse",()=>{
+  const calls=[],p=Object.freeze({x:1});
+  const r=realTime({scene:"coast",draw:(pose,f,before)=>{assert.equal(p,pose);calls.push([f,before])}});
+  r.own({dispose(){calls.push(1)}});r.own({dispose(){calls.push(2)}});
+  r.render(p,{life:true},true);r.render(p,{life:true});
+  for(let i=0;i<125;i++)r.sample(26);
+  assert.equal(r.get(),"medium");r.dispose();r.dispose();
+  assert.deepEqual(calls,[[{},true],[{life:true},false],2,1]);
+  assert.throws(()=>r.render(p,{}));
+});

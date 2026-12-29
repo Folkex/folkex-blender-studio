@@ -100,7 +100,7 @@ export function harbour(T,{seed=73,half=54,blocks=18}={}){
 
 // Ray march the visible bank against its own opaque depth. Off-screen rays see sky.
 export function channelWater(T,renderer,w,h){
-  const grid=surfGrid(T),flat=new T.PlaneGeometry(5400,7000);
+  const grids=[],flat=new T.PlaneGeometry(5400,7000);
   const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
   const u={t:{value:0},colour:{value:target.texture},depthMap:{value:target.depthTexture},
     surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
@@ -159,15 +159,15 @@ export function channelWater(T,renderer,w,h){
         #include <colorspace_fragment>
       }`}));
   plane.rotation.x=-Math.PI/2;plane.position.z=-1200;
-  return {plane,prepare(scene,camera,time,e){
+  return {plane,prepare(scene,camera,time,e,quality=2){
     u.clip.value.set(camera.near,camera.far);u.t.value=time;
     u.surf.value=!!e.surf;
-    plane.geometry=e.surf?grid:flat;
+    plane.geometry=e.surf?(grids[quality]??=surfGrid(T,quality)):flat;
     plane.position.z=e.surf?Math.round(camera.position.z/2)*2-110:-1200;
     u.ripples.value=!!e.waves;u.ssr.value=!!e.reflections;
     if(!u.ssr.value)return;
     const prev=renderer.getRenderTarget(),visible=plane.visible;
     try{plane.visible=false;renderer.setRenderTarget(target);renderer.render(scene,camera)}
     finally{renderer.setRenderTarget(prev);plane.visible=visible}
-  },dispose(){plane.removeFromParent();flat.dispose();grid.dispose();plane.material.dispose();target.dispose()}};
+  },dispose(){plane.removeFromParent();flat.dispose();grids.forEach(g=>g.dispose());plane.material.dispose();target.dispose()}};
 }

@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
 import * as T from "three";
-import {inspectScene} from "../../skills/folkex-blender-studio/scripts/inspect.mjs";
-import {governor} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
+import {realTime} from "../../skills/folkex-blender-studio/scripts/realtime.mjs";
 import {controls,replay} from "../../skills/folkex-blender-studio/scripts/replay.mjs";
 
 export function start(create){
@@ -14,7 +13,10 @@ export function start(create){
   renderer.info.autoReset=false;
   $("title").textContent=document.title=game.title;
   $("help").textContent=game.help;
-  const auto=governor({start:"high",ceiling:"high"});
+  const auto=realTime({scene:game.scene,world:game.world,renderer,draw:game.draw});
+  for(const layer of game.owned||[])auto.own(layer);
+  game.adaptive=true;
+  game.layers.unshift(["balance","Scale effects"]);
   let fixed=null;
   const tier=()=>fixed||($("tier").value==="auto"?auto.get():$("tier").value);
   $("tierBox").hidden=$("tuneBox").hidden=!game.adaptive;
@@ -29,7 +31,7 @@ export function start(create){
   const snapshot=()=>({...pose(),...game.state(),hud:$("hud").textContent});
   function draw(){
     const p=pose();
-    renderer.info.reset();game.draw(p,effects,before,tier());
+    renderer.info.reset();auto.render(p,effects,before,tier());
     $("hud").textContent=game.hud(p);
     $("clock").value=time;
     $("stamp").textContent=time.toFixed(2)+" s";
@@ -83,7 +85,7 @@ export function start(create){
     if(busy||live)throw new Error("End the run to compare the replay");
     const save={effects,before,time,playing};
     const selected=tier();
-    if(tune&&(!game.adaptive||selected==="ultra"))throw new Error("Choose a lower forest tier for the comparison");
+    if(tune&&(!game.adaptive||selected==="ultra"))throw new Error("Choose a lower quality tier for the comparison");
     const cases=controls(game.layers.map(a=>a[0])).slice(0,all&&!tune?undefined:2);
     if(tune)cases[0].effects=cases[1].effects;
     const lock=value=>{for(const k of ["tier","tune","desk"])$(k).disabled=value};
@@ -107,7 +109,7 @@ export function start(create){
     }catch(e){$("result").textContent=e.message}
     finally{controller=null;$("measure").textContent="Measure"}
   };
-  const inspect=()=>inspectScene(game.world,{renderer});
+  const inspect=()=>auto.inspect();
   $("audit").onclick=()=>{
     const report=inspect(),s=report.stats;
     $("inspection").hidden=false;
@@ -119,6 +121,7 @@ export function start(create){
     link.href=URL.createObjectURL(new Blob([JSON.stringify({...report,time,view:$("mode").textContent},null,2)],{type:"application/json"}));
     link.hidden=false;
   };
+  window.addEventListener("pagehide",e=>{if(!e.persisted){playing=false;auto.dispose();renderer.dispose()}});
   window.demo={seek,state:snapshot,measure,game,inspect,stats:()=>({...renderer.info.render})};
   draw();requestAnimationFrame(frame);
 }

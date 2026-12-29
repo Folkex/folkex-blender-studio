@@ -31,31 +31,14 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
-[Filmic highlights](references/make-it-real.md#filmic-highlights) · Keep the chase in linear half-float color through motion and weather, then roll off highlights, soften hard edges and add selective bloom.
+For a Three.js game, first match camera, input, simulation time and HUD. Use [adaptive controls](references/make-it-real.md#adaptive-scene-controls) to change rendering only. Keep manual switches, one original view and a fixed tier for testing. Measure the same input tape again after each layer.
 
-[Port traffic and skyline](references/make-it-real.md#port-traffic-and-skyline) · Add moving traffic and launches, planted promenades, piers and varied rooflines to the port flight.
-
-[Moving aircraft exposure](references/make-it-real.md#moving-aircraft-exposure) · Reproject the lead aircraft from its own earlier transform and include steering and bank in the shutter interval.
-
-[Wingtip vapour](references/make-it-real.md#wingtip-vapour) · Trace the leading aircraft with wind-drifted GPU particles emitted from both wing tips along its recorded path.
-
-[Fresh snow tracks](references/make-it-real.md#fresh-snow-tracks) · Press four wheel paths into the road from live controls or recorded poses and vary the compacted snow with slip.
-
-[Coastal swell](references/make-it-real.md#coastal-swell) · Displace the water surface with directional waves and blend slope, foam and angle-dependent reflections in the port flight.
-
-[Low valley clouds](references/make-it-real.md#low-valley-clouds) · Fly through drifting, sunlit cloud banks with depth-limited integration and a selectable weather budget.
-
-[Atmospheric perspective](references/make-it-real.md#atmospheric-perspective) · Reconstruct visible distances from depth and vary scattering with elevation and the angle to the sun.
-
-[Valley lighting](references/make-it-real.md#valley-lighting) · Follow the jet with a shadow volume and light vehicle surfaces from a high dynamic range sky and ground probe.
-
-[Weathered vehicle finishes](references/make-it-real.md#weathered-vehicle-finishes) · Layer scored metal, varied surface roughness and road residue over the named finishes of both vehicles.
-
-[Blender vehicle details](references/make-it-real.md#blender-vehicle-details) · Fit Blender-authored nozzle rings, hinges, lamp guards, slats and exhaust trim to the original jet and coupe.
-
-[Wind in the pines](references/make-it-real.md#wind-in-the-pines) · Build instanced crowns with irregular branch sprays, wind and distance-based detail for the pursuit valley.
-
-[Alpine terrain](references/make-it-real.md#alpine-terrain) · Shape ridged terrain and river banks around a protected chase route.
+| Scene | Choose effects that address the visible gap |
+| --- | --- |
+| Mountain pursuit | [Terrain](references/make-it-real.md#alpine-terrain), [wind](references/make-it-real.md#wind-in-the-pines), [lighting](references/make-it-real.md#valley-lighting), [air](references/make-it-real.md#atmospheric-perspective) and [mist](references/make-it-real.md#low-valley-clouds) |
+| Vehicles | [Blender parts](references/make-it-real.md#blender-vehicle-details), [paint](references/make-it-real.md#weathered-vehicle-finishes), [wingtip vapour](references/make-it-real.md#wingtip-vapour) and [snow contact](references/make-it-real.md#fresh-snow-tracks) |
+| Coastal flight | [Swell](references/make-it-real.md#coastal-swell) and [port traffic](references/make-it-real.md#port-traffic-and-skyline) |
+| Camera | [Subject motion](references/make-it-real.md#moving-aircraft-exposure) and [filmic highlights](references/make-it-real.md#filmic-highlights) |
 
 For the review, use [comparison.mjs](scripts/comparison.mjs) with the [offline gallery](references/make-it-real.md#offline-comparison-gallery). Report recorded measurements and fresh device runs separately.
 

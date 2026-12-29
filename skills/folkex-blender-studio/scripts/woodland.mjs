@@ -132,7 +132,7 @@ export function canopyBatches(T,root){
 export function remoteStand(x,limit){
   return Math.abs(x)>limit;
 }
-export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null}={}){
+export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadth=1}={}){
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
   const depth=new T.MeshDepthMaterial({side:T.DoubleSide,depthPacking:T.RGBADepthPacking});
@@ -210,7 +210,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null}={}){
     const mesh=new T.InstancedMesh(shapes[0],leaf,trees.length);mesh.customDepthMaterial=depth;
     trees.forEach(([x,y,d,h],i)=>{
       const a=noise(x,d),scale=h*(.71+.55*a);
-      pose.position.set(x,y,-d);pose.scale.set(scale*(.78+.65*a),scale,scale);pose.rotation.y=17*a;
+      pose.position.set(x,y,-d);pose.scale.set(scale*(.78+.65*a)*breadth,scale,scale*breadth);pose.rotation.y=17*a;
       pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix);
       tint.setRGB(.092+a*.093,.13+.17*a,.15+.088*a);mesh.setColorAt(i,tint);
     });
@@ -757,4 +757,47 @@ export function montaneStands(T,banks,centre=()=>0,seed=582){
   };
   const group=woodland(T,points,{sideLimit:154,palette});
   return {...group,count:points.length,grade:(x,z)=>grades.get(key(x,z))};
+}
+
+// A sheltered slope leads into a lower planted quay. The opposite headland
+// leaves a largely bare face. Use signed metres from the flight channel.
+export function coastalCover(x,y,d,up,patch){
+  if(![x,y,d,up,patch].every(Number.isFinite)||Math.abs(x)<54||Math.abs(x)>330||
+     y<2.3||y>104||up<.595||d< -54||d>254)return 0;
+  const wind=x<0?.76:.19;
+  const shore=Math.min(1,(y-2)/9,(108-y)/17);
+  return shore*Math.min(1,Math.max(0,wind+.63*patch+.24*up-.32));
+}
+export function shorelineCanopy(T,banks,seed=711){
+  const n=field(seed),points=[],slopes=new Map();
+  const key=(x,z)=>Math.round(8*Math.fround(x))+"/"+Math.round(8*Math.fround(z));
+  for(const {geometry} of banks){
+    const p=geometry.attributes.position,ix=geometry.index.array;
+    const vertex=i=>[p.getX(i),p.getY(i),p.getZ(i)];
+    for(let i=0;i<ix.length;i+=3){
+      const a=vertex(ix[i]),b=vertex(ix[i+1]),c=vertex(ix[i+2]);
+      if(a[2]<-282||a[2]>83||a[1]>135||Math.abs(a[0])>389)continue;
+      const normal=new T.Vector3(...b).sub(new T.Vector3(...a))
+        .cross(new T.Vector3(...c).sub(new T.Vector3(...a)));
+      const area=normal.length()*.5,up=Math.abs(normal.normalize().y);
+      const patch=n(a[0]/42,a[2]/56);
+      const count=Math.min(9,Math.floor(n(61,i)+area/(a[0]<0?12:29)));
+      for(let j=0;j<count;j++){
+        const [x,h,z]=scatterSite(a,b,c,n(i,j+66),n(i+52,j+111));
+        const density=coastalCover(x,h,-z,up,patch);
+        if(n(i+121,j+8)>=density)continue;
+        const age=n(x*.17,z*.21),quay=Math.min(1,Math.max(0,(250+z)/91));
+        const size=(6+19*age+6*patch)*(.54+.46*quay);
+        points.push([x,h,-z,size,up]);slopes.set(key(x,z),up);
+      }
+    }
+  }
+  function palette(tint,x,h,d){
+    const patch=n(x/37,d/63);
+    if(patch>.69){tint.r*=2.8;tint.g*=.7;tint.b*=.55}
+    else if(patch>.41){tint.r*=1.34;tint.g*=1.22;tint.b*=.64}
+    else{tint.r*=.61;tint.g*=1.05;tint.b*=.84}
+  }
+  const layer=woodland(T,points,{palette,breadth:1.65,sideLimit:123});
+  return {...layer,count:points.length,grade:(x,z)=>slopes.get(key(x,z))};
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.119.0 · A wooded approach to the port · 29 December 2026
+
+- A sheltered grove moves across the old port on approach. Broader crowns and clustered colour follow the slope. The exposed bank retains larger gaps.
+- [Matched image, film and timings](docs/interactive.md#v119).
+
 ## 0.118.0 · Wooded gullies and exposed chutes · 29 December 2026
 
 - Groups of tall pines and younger trees follow the shoulders of drainage paths between clear rocky slopes.

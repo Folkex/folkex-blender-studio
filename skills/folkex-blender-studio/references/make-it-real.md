@@ -326,6 +326,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Wooded gullies and exposed chutes.** Pass the final banks and the route centre function to montaneStands. The replacement grove layer follows local slope, exposure and root elevation. Keep exposed channels open. Compare occluded masks by root height and include the host visibility range in the test. [See 0.118.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v118).
 
+**A wooded approach to the port.** Use shorelineCanopy on indexed port banks with negative X as the sheltered side. Sample density from triangle area and reduce tree height toward the quay. Verify the nearest branch envelope as well as root positions before adapting the channel to other hosts. [See 0.119.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v119).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

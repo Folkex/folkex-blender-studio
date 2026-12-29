@@ -204,3 +204,10 @@ test("gully planting protects water, cliffs and the upper snow line",()=>{
   const views=Array.from({length:450},(_,i)=>forestMargin(82,55,i,.81,.77));
   assert.ok(views.includes(0)&&Math.max(...views)>.9);
 });
+
+import {coastalCover} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("windward rock, sheltered canopy and clearance at the harbour",()=>{
+  assert.ok(coastalCover(-82,38,100,.83,.6)>coastalCover(82,38,100,.83,.6));
+  for(const [x,y,d,u] of [[53,44,140,.8],[-100,1,110,1],[-80,24,280,.8],[90,31,100,.2]])
+    assert.equal(coastalCover(x,y,d,u,.9),0);
+});

@@ -94,6 +94,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.116.0](#v116) | Frost breaks on clear ice | [Still](preview/mir-116.png) · [Movie](video/mir-116.mp4?raw=1) | 6.7 → 6.8 |
 | [0.117.0](#v117) | Wheel spray and rear snow pickup | [Still](preview/mir-117.png) · [Movie](video/mir-117.mp4?raw=1) | 10.0 → 10.1 |
 | [0.118.0](#v118) | Wooded gullies and exposed chutes | [Still](preview/mir-118.png) · [Movie](video/mir-118.mp4?raw=1) | 10.1 → 13.3 |
+| [0.119.0](#v119) | A wooded approach to the port | [Still](preview/mir-119.png) · [Movie](video/mir-119.mp4?raw=1) | 10.2 → 10.0 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2752,3 +2753,50 @@ Visible pixels in the isolated grove pass at 640 × 360, grouped by root height 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `treeline` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check118 5393c862e324 0.118.0 6 treeline`.
 
 ![Wooded gullies and exposed chutes at 6 s, 0.117.0 left and 0.118.0 right](preview/mir-118.png)
+
+<a id="v119"></a>
+
+## 0.119.0 · A wooded approach to the port
+
+**[coast · 20 s comparison video](video/mir-119.mp4?raw=1)** · 0.118.0 → 0.119.0 · Still at 0.6 s.
+
+A sheltered grove moves across the old port on approach. Broader crowns and clustered colour follow the slope. The exposed bank retains larger gaps. Watch the skyline above the left bank at 0.6 and 1.5 s. Compare the amount of visible tree cover with the first crossing at 2.55 s. The centre of the port remains open for navigation.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.118.0 | 6.7 | 10.2 | 15 / 2553 | 1,880,233 | 281 | 84.2% |
+| 0.119.0 | 6.7 | 10.0 | 2 / 2953 | 2,770,131 | 278 | 74.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 14 changed channels (peak 1), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.118.0 | 1 | 3.5 | 9.9 | 2 / 3851 | 70.9% |
+| 0.118.0 | 2 | 6.7 | 10.2 | 15 / 2553 | 84.2% |
+| 0.118.0 | 3 | 10.0 | 13.4 | 46 / 1999 | 97.7% |
+| 0.119.0 | 1 | 6.6 | 10.0 | 2 / 3364 | 75.5% |
+| 0.119.0 | 2 | 6.7 | 10.0 | 2 / 2953 | 74.0% |
+| 0.119.0 | 3 | 9.9 | 13.3 | 11 / 2246 | 92.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (947 frames) · Medium 10.1 ms (554 frames) · High 13.4 ms (392 frames) · Ultra 13.4 ms (394 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 27 late intervals in 1957. Tier counts {'high': 1957}.
+
+The [canopy check](../examples/make-it-real/verify-inlet.mjs) examined eight crown geometries in 106,941 instance samples every 7 m on approach. It bounded the animated inner edge at 43.43 m from the channel centre. The [aircraft box](../examples/make-it-real/verify-channel.mjs) remained inside 21 m. The plant count is 7,074 candidates. The stand mask falls to zero after the headland passes behind the camera. The central tower skyline can already be seen on approach.
+
+Visible pixels in the isolated grove pass at 640 × 360, grouped by root height below 24 m, 24–56 m and above 56 m. These are stationary crowns with bank occlusion. The rest of the scene is excluded.
+
+| Time | Earlier | Updated |
+| --- | --- | --- |
+| 0.6 s | 8298 · 1063 · 0 | 19527 · 8492 · 2327 |
+| 1.5 s | 9159 · 0 · 0 | 21501 · 129 · 0 |
+| 2.55 s | 0 · 0 · 0 | 0 · 0 · 0 |
+| 3.9 s | 0 · 0 · 0 | 0 · 0 · 0 |
+
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `screenTrees` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check119 44fe3f037c8b 0.119.0 0.6 screenTrees`.
+
+![A wooded approach to the port at 0.6 s, 0.118.0 left and 0.119.0 right](preview/mir-119.png)

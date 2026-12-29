@@ -6418,5 +6418,155 @@ export const releases=[
         "frames": 394
       }
     ]
+  },
+  {
+    "id": "119",
+    "topic": "Port flight",
+    "name": "A wooded approach to the port",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.119.0",
+    "before": "0.118.0",
+    "after": "0.119.0",
+    "note": "A sheltered grove moves across the old port on approach. Broader crowns and clustered colour follow the slope. The exposed bank retains larger gaps.",
+    "tip": "Watch the skyline above the left bank at 0.6 and 1.5 s. Compare the amount of visible tree cover with the first crossing at 2.55 s. The centre of the port remains open for navigation.",
+    "base": "44fe3f037c8b",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.2,
+        "overBudget": 15,
+        "frames": 2553
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 2,
+        "frames": 2953
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.5,
+          "p95Ms": 9.9,
+          "overBudget": 2,
+          "frames": 3851,
+          "systemBusy": 70.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 15,
+          "frames": 2553,
+          "systemBusy": 84.2
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 46,
+          "frames": 1999,
+          "systemBusy": 97.7
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3364,
+          "systemBusy": 75.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 2953,
+          "systemBusy": 74
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 11,
+          "frames": 2246,
+          "systemBusy": 92.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 281,
+        "triangles": 1880233,
+        "estimatedImmutable2DMiB": 41.65
+      },
+      {
+        "draws": 278,
+        "triangles": 2770131,
+        "estimatedImmutable2DMiB": 41.99
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1957
+      },
+      "intervals": 1957,
+      "median": 10,
+      "p95": 13.4,
+      "missed": 27
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 14,
+        "peak": 1
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 947
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 554
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 392
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 394
+      }
+    ]
   }
 ];

@@ -112,6 +112,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.134.0](#v134) | Blue glass, warm masonry and metal | [Still](preview/mir-134.png) · [Movie](video/mir-134.mp4?raw=1) | 10.0 → 10.0 |
 | [0.135.0](#v135) | Shop thresholds, awnings and service bays | [Still](preview/mir-135.png) · [Movie](video/mir-135.mp4?raw=1) | 16.6 → 16.6 |
 | [0.136.0](#v136) | Sheltered waves and reflected sunlight | [Still](preview/mir-136.png) · [Movie](video/mir-136.mp4?raw=1) | 13.4 → 13.4 |
+| [0.137.0](#v137) | Asymmetric snow loads on conifers | [Still](preview/mir-137.png) · [Movie](video/mir-137.mp4?raw=1) | 13.3 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3686,3 +3687,44 @@ At 17 s, the strongest horizontal frequency accounts for 6.23% of the sampled po
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fetchWaves` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check136 12adb7ca7fb9 0.136.0 11.5 fetchWaves`.
 
 ![Sheltered waves and reflected sunlight at 11.5 s, 0.135.0 left and 0.136.0 right](preview/mir-136.png)
+
+<a id="v137"></a>
+
+## 0.137.0 · Asymmetric snow loads on conifers
+
+**[rally · 20 s comparison video](video/mir-137.mp4?raw=1)** · 0.136.0 → 0.137.0 · Still at 8.1 s.
+
+The same local snow load changes branch spread, droop and exposed needles on the winter tree kits. Nearby boughs break the roof of the snow bank at different heights. Look at the trees on the left at 8.1 s. Follow the gaps under the snowy branches, then check the opposite side at 16.7 s. The sharp study disables motion blur on both builds.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.136.0 | 6.7 | 13.3 | 31 / 2580 | 2,704,810 | 307 | 92.6% |
+| 0.137.0 | 6.7 | 13.3 | 33 / 2657 | 2,704,810 | 307 | 93.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.136.0 | 1 | 6.6 | 10.0 | 9 / 3139 | 89.9% |
+| 0.136.0 | 2 | 6.7 | 13.3 | 31 / 2580 | 92.6% |
+| 0.136.0 | 3 | 6.9 | 16.6 | 96 / 2143 | 98.9% |
+| 0.137.0 | 1 | 6.7 | 13.3 | 28 / 2643 | 96.7% |
+| 0.137.0 | 2 | 6.7 | 13.3 | 33 / 2657 | 93.1% |
+| 0.137.0 | 3 | 6.8 | 13.4 | 65 / 2307 | 99.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.3 ms (612 frames) · Medium 16.6 ms (438 frames) · High 20.0 ms (356 frames) · Ultra 23.3 ms (327 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 71 late intervals in 2254. Tier counts {'high': 2254}.
+
+[5 s](preview/mir-137-at-5.png) · [16.7 s](preview/mir-137-at-16.7.png) · [Stationary branch comparison without motion blur](preview/mir-137-sharp-8.1.png)
+
+At 8.1 s, 182,518 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The original editable winter kits are retained. The seasonal change is a runtime deformation and shading pass. The separate root test sampled 1,760 tree placements on the existing planted banks and found zero unsupported roots. This checks the existing planted layout under the new branch pass. At 8.1 s, the unblurred left stand retains gaps at the trunks while the upper boughs overlap. The accelerated High and Ultra sweeps exceeded 16.67 ms. See the real-time runs separately.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `snowLoad` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check137 b3c3d91d23e4 0.137.0 8.1 snowLoad`.
+
+![Asymmetric snow loads on conifers at 8.1 s, 0.136.0 left and 0.137.0 right](preview/mir-137.png)

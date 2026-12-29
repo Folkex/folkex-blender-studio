@@ -9120,5 +9120,155 @@ export const releases=[
         "frames": 500
       }
     ]
+  },
+  {
+    "id": "137",
+    "topic": "Ice Run",
+    "name": "Asymmetric snow loads on conifers",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.137.0",
+    "before": "0.136.0",
+    "after": "0.137.0",
+    "note": "The same local snow load changes branch spread, droop and exposed needles on the winter tree kits. Nearby boughs break the roof of the snow bank at different heights.",
+    "tip": "Look at the trees on the left at 8.1 s. Follow the gaps under the snowy branches, then check the opposite side at 16.7 s. The sharp study disables motion blur on both builds.",
+    "base": "b3c3d91d23e4",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 31,
+        "frames": 2580
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 33,
+        "frames": 2657
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 9,
+          "frames": 3139,
+          "systemBusy": 89.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 31,
+          "frames": 2580,
+          "systemBusy": 92.6
+        },
+        {
+          "medianMs": 6.9,
+          "p95Ms": 16.6,
+          "overBudget": 96,
+          "frames": 2143,
+          "systemBusy": 98.9
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 28,
+          "frames": 2643,
+          "systemBusy": 96.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 33,
+          "frames": 2657,
+          "systemBusy": 93.1
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 65,
+          "frames": 2307,
+          "systemBusy": 99.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 307,
+        "triangles": 2704810,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 307,
+        "triangles": 2704810,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2254
+      },
+      "intervals": 2254,
+      "median": 6.9,
+      "p95": 13.4,
+      "missed": 71
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.3,
+        "frames": 612
+      },
+      {
+        "level": "medium",
+        "p95Ms": 16.6,
+        "frames": 438
+      },
+      {
+        "level": "high",
+        "p95Ms": 20,
+        "frames": 356
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 23.3,
+        "frames": 327
+      }
+    ]
   }
 ];

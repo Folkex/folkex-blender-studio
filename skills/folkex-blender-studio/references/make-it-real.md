@@ -364,6 +364,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Sheltered waves and reflected sunlight.** Enable fetchWaves with surf for both displacement and shading. Use negative Z down the inlet, in metres. Adapt the entrance and breakwater distances in shelterFactor and the CPU check fetchScale together. Keep the sky fallback when a screen-space ray misses. Turning the feature off restores the previous wave trains. [See 0.136.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v136).
 
+**Asymmetric snow loads on conifers.** Pass the final load switch to nursery.update along with the seasonal bough controls. The visible and shadow shaders share the vertex displacement. It vanishes at the root. The snow mass is a repeatable function of branch position, shelter and tree location. Disable snowLoad to use the original crowns. [See 0.137.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v137).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

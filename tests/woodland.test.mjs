@@ -230,3 +230,19 @@ test("recruitment patches keep chutes open with saplings between mixed adult tre
   const a=[.1,.5,.9].map(age=>cohortHeight(12,.76,age,.81));
   assert.ok(a[0]<5&&a[1]>a[0]&&a[2]>a[1]);
 });
+
+import {winterBoughs as ladenBoughs} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("snow mass deforms both shadow and visible fir passes without changing the roots",()=>{
+  const T={MeshDepthMaterial:class{dispose(){}}},foliage={};
+  const controller=ladenBoughs(T,foliage);
+  const shader=()=>({uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <normal_fragment_maps>"});
+  const view=shader(),depth=shader();
+  foliage.onBeforeCompile(view);controller.depth.onBeforeCompile(depth);
+  controller.update(3,true,12,"high",true,true,true,true,true,115,true);
+  assert.equal(view.uniforms.loadedFir.value,true);
+  assert.equal(view.uniforms.loadedFir,depth.uniforms.loadedFir);
+  assert.equal(view.vertexShader,depth.vertexShader);
+  controller.update(5,true);
+  assert.equal(view.uniforms.loadedFir.value,false);
+  controller.dispose();
+});

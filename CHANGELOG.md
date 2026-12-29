@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.137.0 · Asymmetric snow loads on conifers · 29 December 2026
+
+- The same local snow load changes branch spread, droop and exposed needles on the winter tree kits. Nearby boughs break the roof of the snow bank at different heights.
+- [Matched image, film and timings](docs/interactive.md#v137).
+
 ## 0.136.0 · Sheltered waves and reflected sunlight · 29 December 2026
 
 - Different wave trains cross at sea and soften beside the quay. Each moving stern leaves a short turbulent center inside its longer wake. The sun streak spreads along the view and distant capillary detail fades with the pixel footprint. Reflections fade into the environment at the screen edge.

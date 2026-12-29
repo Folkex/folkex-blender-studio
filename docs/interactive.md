@@ -102,6 +102,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.124.0](#v124) | Cloud shade and surface highlights | [Still](preview/mir-124.png) · [Movie](video/mir-124.mp4?raw=1) | 16.7 → 16.7 |
 | [0.125.0](#v125) | Projected detail and the 94-pair gallery | [Still](preview/mir-125.png) · [Movie](video/mir-125.mp4?raw=1) | 16.7 → 13.4 |
 | [0.126.0](#v126) | Recessed walls above the river | [Still](preview/mir-126.png) · [Movie](video/mir-126.mp4?raw=1) | 13.4 → 13.5 |
+| [0.127.0](#v127) | Rockfall fans along the banks | [Still](preview/mir-127.png) · [Movie](video/mir-127.mp4?raw=1) | 13.3 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3210,3 +3211,55 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `ribs` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check126 876e87405afd 0.126.0 4.9 ribs`.
 
 ![Recessed walls above the river at 4.9 s, 0.125.0 left and 0.126.0 right](preview/mir-126.png)
+
+<a id="v127"></a>
+
+## 0.127.0 · Rockfall fans along the banks
+
+**[chase · 20 s comparison video](video/mir-127.mp4?raw=1)** · 0.126.0 → 0.127.0 · Still at 9.8 s.
+
+The existing stones now grade from coarse inland blocks into finer debris at the river. Gaps between fans expose the bank, with occasional upright stones at the waterline. At 9.8 s follow the gaps between blocks on the right bank. At 16.7 s inspect the smaller stone groups on the dark left shoulder. The size pattern follows the same joint field used by the bedrock.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.126.0 | 6.8 | 13.3 | 32 / 2367 | 2,581,713 | 214 | 52.2% |
+| 0.127.0 | 6.8 | 13.3 | 40 / 2375 | 2,581,713 | 214 | 48.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 1445 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.126.0 | 1 | 6.7 | 13.1 | 11 / 2641 | 69.7% |
+| 0.126.0 | 2 | 9.9 | 13.4 | 48 / 2304 | 48.0% |
+| 0.126.0 | 3 | 6.8 | 13.3 | 32 / 2367 | 52.2% |
+| 0.127.0 | 1 | 6.8 | 13.4 | 15 / 2348 | 77.4% |
+| 0.127.0 | 2 | 6.7 | 13.3 | 22 / 2547 | 58.5% |
+| 0.127.0 | 3 | 6.8 | 13.3 | 40 / 2375 | 48.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 7.0 ms (871 frames) · Medium 10.1 ms (646 frames) · High 16.6 ms (382 frames) · Ultra 20.0 ms (394 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 42 late intervals in 2361. Tier counts {'high': 2361}.
+
+[0.4 s](preview/mir-127-at-0.4.png) · [16.7 s](preview/mir-127-at-16.7.png)
+
+At 9.8 s, 70,023 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Across both detail meshes, all 10,946 tested slab instances touched their support at the anchor ray. The nearest sampled slab vertex stayed 26.17 m from the route centre. The scatter marked 47 candidates for taller shoreline stacks. These are placement counts across the route, including occluded and submerged sites. The checks cover anchors and vertices, not continuous hull clearance. Run `node examples/make-it-real/verify-bank.mjs` for the placement and pool checks. At station 1320.65 m, 1,611 active instances shrank in transform volume by more than ten percent and 156 grew by more than ten percent. These counts include fragments. Horizontal anchors survived all four test positions, and both toggling and returning from 500 m downstream restored the same active matrices. The new stationary view differed in 1,445 channels by a single 8-bit step after warm-up. All three return checks and the warmed layer toggle matched exactly. In the accelerated four-second check Ultra exceeded the 60 Hz budget. The normal-speed High runs are the paired cost comparison.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 31 / 2504 | high 2504 | 58,165,748 |
+| 40 | 13.4 | 40 / 2218 | high 2218 | 58,165,748 |
+| 60 | 13.4 | 56 / 2180 | high 2180 | 58,165,748 |
+| 80 | 13.4 | 66 / 2263 | high 2263 | 58,165,748 |
+| 100 | 13.3 | 54 / 2283 | high 2283 | 58,165,748 |
+| 120 | 13.3 | 61 / 2283 | high 2283 | 58,165,748 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fans` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check127 98e105a47bb1 0.127.0 9.8 fans`.
+
+![Rockfall fans along the banks at 9.8 s, 0.126.0 left and 0.127.0 right](preview/mir-127.png)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.127.0 · Rockfall fans along the banks · 29 December 2026
+
+- The existing stones now grade from coarse inland blocks into finer debris at the river. Gaps between fans expose the bank, with occasional upright stones at the waterline.
+- [Matched image, film and timings](docs/interactive.md#v127).
+
 ## 0.126.0 · Recessed walls above the river · 29 December 2026
 
 - Slanted ribs cut through the upper terraces. Narrow slots and shadowed lips break up the slope without adding triangles.

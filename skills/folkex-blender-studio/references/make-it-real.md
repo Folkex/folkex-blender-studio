@@ -344,6 +344,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Recessed walls above the river.** Pass a third boolean to bedding.update after enabling the beds and joints. The optional ribs deform the existing indexed surface in valley coordinates. The demo keeps the first 48 m above the river fixed and protects the corners of potentially plantable triangles below 111 m. Preserve the original collision mesh. Toggle ribs off to recover jointed positions and colors. Check the upper opening from more than one pose. [See 0.126.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v126).
 
+**Rockfall fans along the banks.** Pass a centreline and true as the fifth argument of scree to prepare a second matrix set. Enable the final fans argument of update with sorted deposits and footprints. The shapes share the current bank anchors and the pool key includes the selected set. The sample envelope assumes a maximum horizontal bend rate of 0.39. Check clearance on your own route and leave collision geometry unchanged. [See 0.127.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v127).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -467,6 +467,10 @@ async function run(){
     },time);
     check();
     const support=await page.evaluate(()=>demos[1].game.support);
+    if(support?.fan){
+      const {tested,unsupported,stacks,minOffset}=support.fan;
+      assert.ok(tested>0&&stacks>0&&minOffset>=22);assert.equal(unsupported,0);
+    }
     if(support?.feet?.slabs){
       const f=support.feet;
       assert.equal(f.unsupported,0);assert.ok(f.tested>=f.slabs);

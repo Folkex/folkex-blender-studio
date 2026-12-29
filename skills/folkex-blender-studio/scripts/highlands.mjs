@@ -303,9 +303,25 @@ export function soleDistance(v,x,y,z){
   }
   return low;
 }
-export function scree(T,valley,seed=519,bend=null){
+// Sort fragments by elevation and distance across a widening runout.
+// Keep the ground anchor immutable. All dimensions are in metres.
+export function rockFan(d,side,h,q,primary=true){
+  if(![-1,1].includes(side)||![d,h,q].every(Number.isFinite))throw RangeError("Invalid talus site");
+  const toe=Math.max(0,Math.min(1,1-h/16));
+  const station=d+side*(.27*h+13*Math.sin(d*.011))+6*Math.sin(.052*d+side);
+  const width=.29+.53*toe;
+  const joint=rockUnit(station,side).joint;
+  const channel=Math.max(0,1-Math.abs(joint)/width);
+  const run=channel*(.52+.48*Math.cos(.034*station+side)**2);
+  const water=Math.max(0,1-Math.abs(h-.28)/1.95);
+  const stack=primary&&q>.62?water*run:0;
+  const size=primary?.32+run*(1.68-.67*toe)+.34*(1-toe)*q:.49+toe*(.45+1.21*run);
+  return {size,height:size*(primary?.66+.54*run:.56)+stack*1.8,run,stack};
+}
+export function scree(T,valley,seed=519,bend=null,fanBanks=false){
   const noise=field(seed),shards=new T.Group(),groups=new Map();
   const sorted=new Map(),support={blocks:0,gaps:0,minimum:Infinity,maximum:0,maxError:0};
+  const fan=fanBanks?support.fan={tested:0,unsupported:0,stacks:0,minOffset:Infinity}:null;
   const feet=support.feet={slabs:0,tested:0,overhangs:0,unsupported:0,min:Infinity,max:-Infinity,stations:[]};
   const banks=valley.root.children.slice(0,2),old=valley.root.children[2];
   const material=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.84});
@@ -379,6 +395,7 @@ export function scree(T,valley,seed=519,bend=null){
   for(const batch of [...groups.values(),...sorted.values()]){
     const mesh=batch.mesh=new T.InstancedMesh(variants[batch.shape],material,batch.rocks.length);
     if(bend&&batch.rocks[0][6])batch.buried=new Float32Array(16*batch.rocks.length);
+    if(fan&&batch.buried)batch.fan=new Float32Array(batch.buried.length);
     batch.rocks.forEach(([x,y,z,r,q,t,spec,site],i)=>{
       pose.position.set(x,y-r*.1,z);pose.scale.set(r*(.75+.56*q),r*(.45+.7*t),r*(.7+.85*t));
       pose.rotation.set(.49*q,6.28*t,-.46+.82*q);
@@ -418,6 +435,31 @@ export function scree(T,valley,seed=519,bend=null){
             feet.min=Math.min(feet.min,...signed);feet.max=Math.max(feet.max,...signed);
             feet.stations.push([-root[2],Math.min(...signed),Math.max(...signed)]);
           }
+          if(batch.fan){
+            const form=rockFan(-root[2],side,root[1],q,!!spec.kind);
+            const offset=Math.abs(root[0]-bend(-root[2]));
+            pose.scale.x*=form.size;pose.scale.y*=form.height;
+            pose.scale.z*=form.size*(1+.27*form.run);
+            // Bound both LODs using the radius around the instance origin.
+            // The bend derivative stays below .39 m per metre on this route.
+            const extent=2.6*Math.max(...pose.scale.toArray());
+            const limit=Math.min(1,Math.max(.01,(offset-22)/extent));
+            pose.scale.multiplyScalar(limit);
+            pose.position.y=root[1]-spec.burial*form.height*limit;
+            pose.updateMatrix();pose.matrix.toArray(batch.fan,i*16);
+            if(form.stack>.14)fan.stacks++;
+            if(spec.kind){
+              for(const geo of [variants[spec.kind],chipped[spec.kind]]){
+                const v=geo.attributes.position.clone().applyMatrix4(pose.matrix);
+                if(soleDistance(v.array,...root)>.001)fan.unsupported++;
+                fan.tested++;
+                for(let j=0;j<v.count;j++){
+                  const u=Math.abs(v.getX(j)-bend(-v.getZ(j)));
+                  fan.minOffset=Math.min(fan.minOffset,u);
+                }
+              }
+            }
+          }
         }
       }
       mesh.setColorAt(i,color.setHSL(.055+.05*q,.08+t*.14,.23+.27*q));
@@ -438,6 +480,7 @@ export function scree(T,valley,seed=519,bend=null){
       pools.push({rows,mesh,stamp:""});
     }
   }
+  let fanning=false;
   function combine(active){
     for(const pool of pools){
       const {rows,mesh}=pool;
@@ -446,7 +489,7 @@ export function scree(T,valley,seed=519,bend=null){
       const live=rows.filter(b=>b.mesh.visible&&b.mesh.geometry===mesh.geometry);
       if(!live.length)continue;
       mesh.visible=true;
-      const key=Number(washLine.value)+":"+live.map(b=>b.station).join(",");
+      const key=Number(fanning)+":"+Number(washLine.value)+":"+live.map(b=>b.station).join(",");
       if(pool.stamp!==key){
         pool.stamp=key;
         let offset=0;
@@ -464,12 +507,14 @@ export function scree(T,valley,seed=519,bend=null){
       for(const b of live)b.mesh.visible=false;
     }
   }
-  return {root:shards,material,support,update(d,on,cover,detail=false,reach=385,sortedBank=false,limits=null,footprints=false){
+  return {root:shards,material,support,update(d,on,cover,detail=false,reach=385,sortedBank=false,limits=null,footprints=false,fans=false){
     const seated=!!(footprints&&bend&&sortedBank);
-    if(washLine.value!==seated){
+    const scatter=!!(seated&&fan&&fans);
+    if(washLine.value!==seated||fanning!==scatter){
+      fanning=scatter;
       washLine.value=seated;
       for(const b of sorted.values()){
-        b.mesh.instanceMatrix.array.set(seated?b.buried:b.initial);
+        b.mesh.instanceMatrix.array.set(fanning?b.fan:seated?b.buried:b.initial);
         b.mesh.instanceMatrix.needsUpdate=true;b.mesh.boundingSphere=null;
       }
     }

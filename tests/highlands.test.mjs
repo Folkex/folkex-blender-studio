@@ -234,3 +234,19 @@ test("the rib switch restores jointed colours and positions and keeps planted fa
   layers.dispose();
   assert.deepEqual(original,position.array);
 });
+
+import {rockFan} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("runout fans leave gaps and separate larger inland blocks from isolated stacks",()=>{
+  assert.throws(()=>rockFan(1,0,4,0));
+  for(const side of [-1,1]){
+    let teeth=0,gaps=0,crest=0;
+    for(let i=0;i<1200;i++){
+      const a=rockFan(i,side,.28,.93),b=rockFan(i,side,14,.93);
+      if(a.stack>.2)teeth++;
+      if(a.run===0)gaps++;
+      if(b.size>1.25)crest++;
+      assert.ok(a.height>0&&b.stack===0&&rockFan(i,side,.28,.93,false).stack===0);
+    }
+    assert.ok(teeth>30&&gaps>200&&crest>30);
+  }
+});

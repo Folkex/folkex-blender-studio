@@ -7619,5 +7619,155 @@ export const releases=[
         "frames": 325
       }
     ]
+  },
+  {
+    "id": "127",
+    "topic": "Mountain pursuit",
+    "name": "Rockfall fans along the banks",
+    "demo": "chase",
+    "time": 9.8,
+    "release": "0.127.0",
+    "before": "0.126.0",
+    "after": "0.127.0",
+    "note": "The existing stones now grade from coarse inland blocks into finer debris at the river. Gaps between fans expose the bank, with occasional upright stones at the waterline.",
+    "tip": "At 9.8 s follow the gaps between blocks on the right bank. At 16.7 s inspect the smaller stone groups on the dark left shoulder. The size pattern follows the same joint field used by the bedrock.",
+    "base": "98e105a47bb1",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.3,
+        "overBudget": 32,
+        "frames": 2367
+      },
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.3,
+        "overBudget": 40,
+        "frames": 2375
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.1,
+          "overBudget": 11,
+          "frames": 2641,
+          "systemBusy": 69.7
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 48,
+          "frames": 2304,
+          "systemBusy": 48
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 32,
+          "frames": 2367,
+          "systemBusy": 52.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 15,
+          "frames": 2348,
+          "systemBusy": 77.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 22,
+          "frames": 2547,
+          "systemBusy": 58.5
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 40,
+          "frames": 2375,
+          "systemBusy": 48.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 214,
+        "triangles": 2581713,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 214,
+        "triangles": 2581713,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2361
+      },
+      "intervals": 2361,
+      "median": 6.8,
+      "p95": 13.3,
+      "missed": 42
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 1445,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 7,
+        "frames": 871
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 646
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 382
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20,
+        "frames": 394
+      }
+    ]
   }
 ];

@@ -410,6 +410,30 @@ async function run(){
         fs.writeFileSync(path.join(out,"matte-"+t+".png"),Buffer.from(image,"base64"));
       }
     }
+    if(effect==="contactWake"){
+      // Run the same live inputs on both builds in a single browser task.
+      // Pause synchronously so requestAnimationFrame cannot add an extra step.
+      for(const [name,keys,settle] of [["coast",[],0],["brake",["ArrowDown"],0],
+        ["slip",["ArrowRight"],0],["settled",["ArrowRight"],50]]){
+        const result=await page.evaluate(({keys,settle})=>{
+          for(const [i,d] of demos.entries()){
+            const doc=views[i].ownerDocument;
+            doc.getElementById("drive").click();doc.getElementById("play").click();
+            const free=new Set(),press=new Set(keys);
+            for(let j=0;j<600+settle;j++)d.game.step(1/60,j>=580&&j<600?press:free);
+          }
+          const stamp=demos[0].game.player().t;
+          const image=drawPair(stamp,960,true),pose=demos[1].game.player();
+          const result={image,speed:pose.speed,slip:pose.slip,contacts:pose.contacts};
+          for(const c of views)c.ownerDocument.getElementById("drive").click();
+          return result;
+        },{keys,settle});
+        assert.equal(result.contacts,0);
+        console.log(name,result.speed,result.slip);
+        fs.writeFileSync(path.join(out,"wheel-"+name+".png"),Buffer.from(result.image,"base64"));
+      }
+      check();
+    }
     if(effect==="pressedIce"){
       for(const t of [8.1,9.5,10.4]){
         const channel=await page.evaluate(t=>drawPair(t,960,true,"roughness"),t);
@@ -417,7 +441,7 @@ async function run(){
       }
       check();
     }
-    if(["pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
+    if(["contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
       for(const t of scene==="chase"?[4.9,6]:[5,8.1,10.4,12]){
         const still=await page.evaluate(({scene,t})=>{
           const boxes=views.map(v=>v.ownerDocument.querySelector('#layers input[name="'+(scene==="rally"?"blur":"motion")+'"]'));

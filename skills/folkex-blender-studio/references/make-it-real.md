@@ -368,6 +368,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Compressed tracks and broken ice.** Enable pressedIce with blackIce, ruts, reflection and roughness. The reflection cutout and road shading share pressureGlass. Use rutFraction to verify the normalized inputs. The finite planar reflector still ends at the ice boundary. Disable pressedIce to restore the previous frost rule. [See 0.138.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v138).
 
+**Wheel shadows and separate powder plumes.** Use wheelAt with host wheel offsets to set the contact positions in road coordinates. Enable contactWake, the throwSnow layer, wheel histories and the spray switch together. Pass the last boolean of throwSnow for the two particle classes and use the same option in sprayProfile.update. The existing load history continues to drive rear pickup. [See 0.139.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v139).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

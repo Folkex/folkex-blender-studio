@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.139.0 · Wheel shadows and separate powder plumes · 29 December 2026
+
+- Contact shades follow the four wheels and break the reflected patch. Faster fine snow separates from heavier clumps. Lateral wind and slip change the wheel-local trajectories.
+- [Matched image, film and timings](docs/interactive.md#v139).
+
 ## 0.138.0 · Compressed tracks and broken ice · 29 December 2026
 
 - Wheel pressure opens a polished path through the frost. Powder at the rut edge breaks the reflection, with a softer reflected footprint on scuffed ice.

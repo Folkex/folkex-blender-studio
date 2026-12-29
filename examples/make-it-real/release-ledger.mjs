@@ -9420,5 +9420,155 @@ export const releases=[
         "frames": 795
       }
     ]
+  },
+  {
+    "id": "139",
+    "topic": "Ice Run",
+    "name": "Wheel shadows and separate powder plumes",
+    "demo": "rally",
+    "time": 12.8,
+    "release": "0.139.0",
+    "before": "0.138.0",
+    "after": "0.139.0",
+    "note": "Contact shades follow the four wheels and break the reflected patch. Faster fine snow separates from heavier clumps. Lateral wind and slip change the wheel-local trajectories.",
+    "tip": "Watch the shaded patch under each tire at 9.5 s and the settling plume at 12.8 s. Compare the lamp edges and roadside poles while the car moves.",
+    "base": "07e6812ce515",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 4506
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 2,
+        "frames": 4390
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4506,
+          "systemBusy": 65.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.9,
+          "overBudget": 3,
+          "frames": 4137,
+          "systemBusy": 65.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4747,
+          "systemBusy": 53.9
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 2,
+          "frames": 4390,
+          "systemBusy": 62.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 8,
+          "frames": 3896,
+          "systemBusy": 69.1
+        },
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4955,
+          "systemBusy": 45.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 243,
+        "triangles": 2040718,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 243,
+        "triangles": 2040718,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 4303
+      },
+      "intervals": 4303,
+      "median": 3.4,
+      "p95": 7,
+      "missed": 3
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1170
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 1085
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.7,
+        "frames": 978
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 951
+      }
+    ]
   }
 ];

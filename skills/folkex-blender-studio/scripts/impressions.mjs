@@ -107,7 +107,19 @@ export const trackGLSL=`
 
 // Ballistic arcs start at the wheel patch. Age is a deterministic phase,
 // wind is lateral metres per second, and gravity uses seconds.
-export function throwSnow(buffer,k,wheel,age,b,c,speed,slip,load,wind=0){
+export function throwSnow(buffer,k,wheel,age,b,c,speed,slip,load,wind=0,separate=false){
+  if(separate){
+    // Clumps settle ballistically. Fine powder loses lateral momentum to drag.
+    const sign=Math.sign(wheel.x),clump=b>.77;
+    const gain=(.31+.79*load+.54*Math.abs(slip))*(wheel.z>0?1.13:.83);
+    const up=(clump?1.03+1.78*c:1.57+2.67*c)*gain;
+    const t=age*(up+Math.sqrt(up*up+2*9.81*.049))/9.81;
+    const drag=clump?t:(1-Math.exp(-3.7*t))/3.7;
+    buffer[k]=wheel.x+sign*(b-.5)*.142+sign*(.48+3.8*b)*drag+wind*(t-drag*.7);
+    buffer[k+1]=Math.max(0,.049+up*t-4.905*t*t);
+    buffer[k+2]=wheel.z+.091+speed*(clump?.3*t:.79*t-.31*drag);
+    return;
+  }
   const sign=Math.sign(wheel.x),up=(.78+2.89*c)*(.38+.51*load+.37*Math.abs(slip));
   const t=age*(up+Math.sqrt(up*up+2*9.81*.082))/9.81;
   buffer[k]=wheel.x+sign*(b-.5)*.18+(wind+sign*(.41+2.8*b))*t;
@@ -118,17 +130,18 @@ export function throwSnow(buffer,k,wheel,age,b,c,speed,slip,load,wind=0){
 // Retain the particle positions, but break up their silhouettes and feather
 // the edges in the point shader. Keep a uniform bypass for the original view.
 export function sprayProfile(T,points,offsets){
-  const enabled={value:false},m=points.material,g=points.geometry;
+  const twoSizes={value:false},enabled={value:false},m=points.material,g=points.geometry;
   if(g.attributes.position.count!==offsets.length)throw RangeError("Expected one seed per snow particle");
   const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
   g.setAttribute("flakeSeed",new T.BufferAttribute(Float32Array.from(offsets,v=>v[1]),1));
   m.onBeforeCompile=function(shader,renderer){
     prior.call(this,shader,renderer);
-    shader.uniforms.splitSpray=enabled;
-    const glsl="uniform bool splitSpray; varying float particle;\n";
+    shader.uniforms.twoSizes=twoSizes;shader.uniforms.splitSpray=enabled;
+    const glsl="uniform bool splitSpray,twoSizes; varying float particle;\n";
     shader.vertexShader=glsl+"attribute float flakeSeed;\n"+shader.vertexShader.replace("gl_PointSize = size;",`
       particle=flakeSeed;
-      gl_PointSize=size*(splitSpray?.37+1.22*fract(32.4*flakeSeed):1.);`);
+      gl_PointSize=size*(splitSpray?.37+1.22*fract(32.4*flakeSeed):1.);
+      if(twoSizes)gl_PointSize*=flakeSeed>.77?.84:1.82;`);
     shader.fragmentShader=glsl+shader.fragmentShader.replace("#include <map_particle_fragment>",`
       #include <map_particle_fragment>
       if(splitSpray){
@@ -138,12 +151,13 @@ export function sprayProfile(T,points,offsets){
         p.x*=1.+.74*fract(14.6*particle);
         float r=length(p)+.085*sin(p.x*8.+a)*cos(p.y*11.);
         if(r>=1.)discard;
+        if(twoSizes&&particle<=.77)diffuseColor.a*=.51*(1.-smoothstep(.24,.98,r));
         diffuseColor.a*=(1.-smoothstep(.14,1.,r))*(.58+.42*particle);
       }`);
     if(!shader.vertexShader.includes("particle=flakeSeed"))throw Error("Incompatible point shader");
   };
   m.customProgramCacheKey=()=>base+"|snow-grains";m.needsUpdate=true;
-  return {update(state){enabled.value=!!state},dispose(){
+  return {update(state,dual=false){enabled.value=!!state;twoSizes.value=!!(state&&dual)},dispose(){
     m.onBeforeCompile=prior;m.customProgramCacheKey=key;g.deleteAttribute("flakeSeed");m.needsUpdate=true;
   }};
 }

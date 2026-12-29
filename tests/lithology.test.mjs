@@ -218,3 +218,18 @@ test("pressure polishes the strip and the lip and frost close it without leaking
   assert.equal(rutFraction(0,0,1,1,0,0),0);
   assert.throws(()=>rutFraction(1,.1,2,.5,0,0));
 });
+
+import {throwSnow as castFlake} from "../skills/folkex-blender-studio/scripts/impressions.mjs";
+test("wheel-local powder and clumps settle at ground level and respond to slip and braking",()=>{
+  for(const x of [-.82,.82])for(const b of [.36,.85]){
+    const at=(age,speed,slip)=>{
+      const p=[];
+      castFlake(p,0,{x,z:1.23},age,b,.55,speed,slip,.49,-.3,true);
+      return p;
+    };
+    assert.ok(Math.abs(at(0,22,.2)[0]-x)<.1);
+    assert.ok(at(.5,22,.58)[1]>at(.5,22,.04)[1]);
+    assert.ok(at(.5,22,.24)[2]>at(.5,11,.24)[2]);
+    assert.ok(at(1,22,.32)[1]<1e-7);
+  }
+});

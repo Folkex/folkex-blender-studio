@@ -26,3 +26,9 @@ test("removing wear preserves inherited and custom hooks across finish swaps",()
     }
   }
 });
+
+import {engineBand} from "../skills/folkex-blender-studio/scripts/patina.mjs";
+test("Engine finish follows the six collars in body coordinates",()=>{
+  for(let i=0;i<6;i++)for(const offset of [-.078,0,.078])assert.equal(engineBand(4+.16*i+offset),i);
+  for(const z of [3.36,3.91,4.89,5])assert.equal(engineBand(z),-1);
+});

@@ -75,6 +75,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.97.0](#v97) | Bedding, fresh faces and sediment | [Still](preview/mir-97.png) · [Movie](video/mir-97.mp4?raw=1) | 10.0 → 13.3 |
 | [0.98.0](#v98) | Slab footprints and sheltered gravel | [Still](preview/mir-98.png) · [Movie](video/mir-98.mp4?raw=1) | 10.0 → 10.0 |
 | [0.99.0](#v99) | Sea ledges and wind-cut snow caps | [Still](preview/mir-99.png) · [Movie](video/mir-99.mp4?raw=1) | 10.1 → 6.7 |
+| [0.100.0](#v100) | Aircraft paint, glazing and exhaust collars | [Still](preview/mir-100.png) · [Movie](video/mir-100.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -1922,3 +1923,42 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `localStone` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check99 a604b50dbb3c 0.99.0 0.6 localStone`.
 
 ![Sea ledges and wind-cut snow caps at 0.6 s, 0.98.0 left and 0.99.0 right](preview/mir-99.png)
+
+<a id="v100"></a>
+
+## 0.100.0 · Aircraft paint, glazing and exhaust collars
+
+**[chase · 20 s comparison video](video/mir-100.mp4?raw=1)** · 0.99.0 → 0.100.0 · Still at 6 s.
+
+Paint, exposed edges and the six collars on each nozzle carry different highlights. A lower glass rim keeps the sky reflection controlled. Track the exposed aft wing panel, canopy rim and the six metal collars as the jet rolls. Exhaust light is part of the original effect. In the 960 × 540 pursuit image, the 370 × 204 rectangle at (297,236) including background had 0.362% → 0.354% of pixels at luma 249/255 or higher at 6 s, and zero on both sides at 4.9 and 9.8 s. This is a display probe, not a canopy-only measurement.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.99.0 | 6.7 | 10.0 | 5 / 2832 | 2,566,768 | 229 | 59.5% |
+| 0.100.0 | 6.7 | 10.0 | 7 / 2955 | 2,566,768 | 229 | 47.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.99.0 | 1 | 6.6 | 10.0 | 0 / 3232 | 56.8% |
+| 0.99.0 | 2 | 6.7 | 10.1 | 2 / 2708 | 62.3% |
+| 0.99.0 | 3 | 6.7 | 10.0 | 5 / 2832 | 59.5% |
+| 0.100.0 | 1 | 6.6 | 10.0 | 0 / 3131 | 49.4% |
+| 0.100.0 | 2 | 6.7 | 10.0 | 7 / 2955 | 47.6% |
+| 0.100.0 | 3 | 6.7 | 10.1 | 6 / 2624 | 66.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1080 frames) · Medium 6.8 ms (884 frames) · High 10.0 ms (551 frames) · Ultra 13.8 ms (509 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 2 late intervals in 2646. Tier counts {'high': 2646}.
+
+[Coast additional 480-frame comparison](video/mir-100-coast.mp4?raw=1)
+
+[Coast at 5.8 s](preview/mir-100-coast.png) · Additional route, accelerated p95 in ms. Low 6.7 · Medium 10.1 · High 16.6 · Ultra 13.4 · Auto 13.4 at normal speed. Three exact returns.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `optics` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check100 fbaa67ff72c3 0.100.0 6 optics`.
+
+![Aircraft paint, glazing and exhaust collars at 6 s, 0.99.0 left and 0.100.0 right](preview/mir-100.png)

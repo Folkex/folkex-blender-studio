@@ -50,13 +50,17 @@ export function panelCoordinates(T,root,names){
   });
   return ()=>{for(const [o,source,g] of original){if(o.geometry===g)o.geometry=source;g.dispose()}original.length=0};
 }
+// The sample uses a twin nacelle at +/-0.96, a 0.16 ring pitch and six collars.
+export function engineBand(z){
+  return z>=3.92&&z<4.88?Math.floor((z-3.92+1e-9)/.16):-1;
+}
 export function patina(T,root,names){
   const restore=panelCoordinates(T,root,names),panels={value:false};
   const tile=new T.DataTexture(wearPlate(),256,256);
   tile.magFilter=T.LinearFilter;tile.minFilter=T.LinearMipmapLinearFilter;
   tile.wrapS=tile.wrapT=T.RepeatWrapping;tile.generateMipmaps=true;
   tile.anisotropy=4;tile.needsUpdate=true;
-  const changes=new Map(),finish={value:false},amount={value:0},salt={value:0};
+  const changes=new Map(),optics={value:false},finish={value:false},amount={value:0},salt={value:0};
   root.traverse(o=>{
     const m=o.material;
     if(!o.isMesh||!m?.isMeshStandardMaterial||!names.includes(m.name)||changes.has(m))return;
@@ -67,7 +71,7 @@ export function patina(T,root,names){
     m.customProgramCacheKey=()=>cache+"|weathered-plate-v1";
     m.onBeforeCompile=function(s,r){
       hook.call(this,s,r);
-      Object.assign(s.uniforms,{fitted:panels,wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
+      Object.assign(s.uniforms,{flightSkin:optics,fitted:panels,wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
       s.vertexShader="attribute vec3 bodyLocal; uniform bool fitted; varying vec3 surfaceP;\n"+s.vertexShader.replace("#include <begin_vertex>",`
         #include <begin_vertex>
         surfaceP=fitted?bodyLocal:position;
@@ -75,7 +79,7 @@ export function patina(T,root,names){
       s.fragmentShader=`varying vec3 surfaceP;
         uniform sampler2D wearTile;
         uniform float wearAmount,roadSalt,coatFamily;
-        uniform bool outerSkin,fitted;
+        uniform bool outerSkin,fitted,flightSkin;
       `+s.fragmentShader.replace("#include <color_fragment>",`
         #include <color_fragment>
         vec2 surfaceUV=vec2(surfaceP.x+surfaceP.y*.41,surfaceP.z+surfaceP.y*.8);
@@ -151,6 +155,13 @@ export function patina(T,root,names){
               rim=.048+.6*fresnel+.12*exp(-49.*abs(rv.y-.08));
               diffuseColor.rgb*=vec3(.81,.96,1.08);
             }
+              if(flightSkin){
+              float arc=exp(-42.*abs(rv.y-.24));
+              roughnessFactor=.052+.046*wash;
+              metalnessFactor=.06;
+              rim=min(.46,.034+.37*edge+.085*arc);
+              diffuseColor.rgb*=vec3(.52,.83,.94);
+            }
             totalEmissiveRadiance+=rim*sunset;
           }else if(coatFamily>1.5){
             float stain=smoothstep(.1,.8,plate.b);
@@ -161,7 +172,17 @@ export function patina(T,root,names){
               stain=mix(stain,.79,heat);
             }
             metalnessFactor=.93;roughnessFactor=.186+.32*stain;
-            totalEmissiveRadiance+=sunset*(.032+.087*edge);
+            if(flightSkin){
+              vec2 bore=vec2(abs(surfaceP.x)-.96,surfaceP.y);
+              float ring=clamp(floor((surfaceP.z-3.92)/.16),0.,5.);
+              float nozzle=step(3.92,surfaceP.z)*(1.-step(4.88,surfaceP.z))*(1.-smoothstep(.69,.74,length(bore)));
+              float bands=fract((surfaceP.z-3.92)/.16);
+              float lip=1.-smoothstep(.04,.12+min(fwidth(bands),.24),min(bands,1.-bands));
+              vec3 burnt=mix(vec3(.65,.42,.26),vec3(.25,.41,.64),.2+.12*ring);
+              diffuseColor.rgb*=mix(vec3(1.12),burnt*(1.26-.45*lip),nozzle);
+              roughnessFactor=mix(.119+.108*wash,.27+.052*mod(ring,2.)+.095*lip,nozzle);
+              totalEmissiveRadiance+=sunset*(.048+.16*edge)*(1.-.6*nozzle);
+            }else totalEmissiveRadiance+=sunset*(.032+.087*edge);
           }else{
             float chips=smoothstep(.59,.91,plate.a+.12*(1.-line))*wearAmount;
             if(fitted)chips*=.13+.87*(1.-line)+.54*rivet;
@@ -178,6 +199,14 @@ export function patina(T,root,names){
                 smoothstep(.09,.57,.43*plate.a+.21*wash+.33*grit);
               roughnessFactor+=.13*(1.-line)+.1*rivet;
             }
+            if(flightSkin){
+              float bare=clamp(chips*(1.55-.5*line)+.44*rivet,0.,1.);
+              float polish=smoothstep(.28,.89,code)*(.3+.7*line);
+              roughnessFactor=mix(.37+.11*wash-.17*polish,.134+.048*wash,bare);
+              metalnessFactor=mix(.035,.93,bare);
+              diffuseColor.rgb*=.88+.105*line-.18*rivet;
+              totalEmissiveRadiance+=sunset*(.026+.14*edge)*polish;
+            }
             diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.74,.81),crust);
             roughnessFactor=mix(roughnessFactor,.91,crust);
             totalEmissiveRadiance+=sunset*(.02+.15*edge)*(1.-crust);
@@ -188,7 +217,7 @@ export function patina(T,root,names){
     };
     m.needsUpdate=true;
   });
-  return {update(enabled,residue=0,lacquer=false,fit=false){panels.value=!!fit;finish.value=!!lacquer;amount.value=enabled?1:0;salt.value=Math.min(1,Math.max(0,residue))},
+  return {update(enabled,residue=0,lacquer=false,fit=false,flight=false){optics.value=!!(flight&&fit);panels.value=!!fit;finish.value=!!lacquer;amount.value=enabled?1:0;salt.value=Math.min(1,Math.max(0,residue))},
     dispose(){for(const [m,[hook,key,ownHook,ownKey]] of changes){
       // An inherited hook must stay inherited so a later material pass can identify it.
       if(ownHook)m.onBeforeCompile=hook;else delete m.onBeforeCompile;

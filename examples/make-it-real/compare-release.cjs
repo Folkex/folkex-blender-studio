@@ -40,7 +40,7 @@ function instrument(){
 // Diagnostic geometry only. Source scenes remain intact. The colour pass never calls this function.
 function survey(T,renderer,game){
   window.study=(mode,scene)=>{
-    const frame=new T.Scene(),camera=new T.PerspectiveCamera(scene==="chase"?52:49,16/9,scene==="chase"?.6:.8,2900);
+    const frame=new T.Scene(),camera=scene==="rally"?new T.PerspectiveCamera(55,16/9,.25,650):new T.PerspectiveCamera(scene==="chase"?52:49,16/9,scene==="chase"?.6:.8,2900);
     camera.matrix.fromArray(window.demo.state().camera).decompose(camera.position,camera.quaternion,camera.scale);
     const flat=mode==="outline",mat=flat?new T.MeshBasicMaterial({color:0x121926,side:T.DoubleSide}):
       new T.MeshStandardMaterial({color:0xbababa,flatShading:true,side:T.DoubleSide});

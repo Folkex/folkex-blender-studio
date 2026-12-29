@@ -276,6 +276,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Sea ledges and wind-cut snow caps.** Use `inlet.update(true,true)` with `inlet.reef` as the planting surface. Hold all triangles intersecting sea level. Call `winterRange.update(true,true)` to select wind-cut blocks and retain the low-cost far ridge. Check the road margin with the host centreline. [See 0.99.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v99).
 
+**Aircraft paint, glazing and exhaust collars.** Pass a fifth true argument to `patina.update` on the fitted aircraft. Match the example collar radius, 0.16 pitch and paired centres to the host mesh. Local panel coordinates hold the wear in place during banking. The sky tint remains an approximation. [See 0.100.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v100).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

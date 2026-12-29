@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.100.0 · Aircraft paint, glazing and exhaust collars · 29 December 2026
+
+- Paint, exposed edges and the six collars on each nozzle carry different highlights. A lower glass rim keeps the sky reflection controlled.
+- [Matched image, film and timings](docs/interactive.md#v100).
+
 ## 0.99.0 · Sea ledges and wind-cut snow caps · 29 December 2026
 
 - Deep inlets break the coastal slope above a fixed waterline. Slabs beside the winter road carry partial snow caps.

@@ -3705,5 +3705,145 @@ export const releases=[
         "frames": 448
       }
     ]
+  },
+  {
+    "id": "100",
+    "topic": "Mountain pursuit",
+    "name": "Aircraft paint, glazing and exhaust collars",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.100.0",
+    "before": "0.99.0",
+    "after": "0.100.0",
+    "note": "Paint, exposed edges and the six collars on each nozzle carry different highlights. A lower glass rim keeps the sky reflection controlled.",
+    "tip": "Track the exposed aft wing panel, canopy rim and the six metal collars as the jet rolls. Exhaust light is part of the original effect. In the 960 × 540 pursuit image, the 370 × 204 rectangle at (297,236) including background had 0.362% → 0.354% of pixels at luma 249/255 or higher at 6 s, and zero on both sides at 4.9 and 9.8 s. This is a display probe, not a canopy-only measurement.",
+    "base": "fbaa67ff72c3",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 5,
+        "frames": 2832
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 7,
+        "frames": 2955
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3232,
+          "systemBusy": 56.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2708,
+          "systemBusy": 62.3
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 2832,
+          "systemBusy": 59.5
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3131,
+          "systemBusy": 49.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 2955,
+          "systemBusy": 47.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 6,
+          "frames": 2624,
+          "systemBusy": 66
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 229,
+        "triangles": 2566768,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 229,
+        "triangles": 2566768,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2646
+      },
+      "intervals": 2646,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 2
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1080
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 884
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 551
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.8,
+        "frames": 509
+      }
+    ]
   }
 ];

@@ -151,3 +151,14 @@ test("Services sit on the cap or curb, inside the actual roof and clear of gable
   }
   assert.ok(tested>200);
 });
+
+test("The deep reflection lookup has ten populated rows with consistent setbacks",()=>{
+  const lots=districtPlan().lots,{width,pixels}=bankProfile(lots,18,54,true,5);
+  assert.equal(pixels.length,width*10*4);
+  for(let i=0;i<10;i++){
+    const row=pixels.slice(i*width*4,(i+1)*width*4);
+    const spans=row.filter((v,j)=>j%4===2&&v>0);
+    assert.ok(spans.length>0&&Math.min(...spans)>=49*(i%5)+8);
+  }
+  assert.throws(()=>bankProfile(lots,18,54,true,6));
+});

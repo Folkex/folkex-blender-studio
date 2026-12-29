@@ -246,6 +246,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Construction courses and service roofs.** Activate modules with measured bays and cladding. Keep a whole number of construction courses per bay. Use `plantRoom` on flat roof sections. Pass the real cap elevation and exclude pitched roofs and landmarks. [See 0.91.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v91).
 
+**Glazing and occupied rooms.** Enable interiors with regional districts, rooms and neighbour glints. Select the reflected parcel in world space. Fall back to sky when a ray clears the skyline. The 1152 × 10 RGBA8 lookup needs 45 KiB without mipmaps and adds no scene render pass. [See 0.92.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v92).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

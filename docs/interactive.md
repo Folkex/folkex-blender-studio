@@ -67,6 +67,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.89.0](#v89) | Window bays by actual wall span | [Still](preview/mir-89.png) · [Movie](video/mir-89.mp4?raw=1) | 6.8 → 6.8 |
 | [0.90.0](#v90) | District rooflines and three crossings | [Still](preview/mir-90.png) · [Movie](video/mir-90.mp4?raw=1) | 6.7 → 6.7 |
 | [0.91.0](#v91) | Construction courses and service roofs | [Still](preview/mir-91.png) · [Movie](video/mir-91.mp4?raw=1) | 6.7 → 6.7 |
+| [0.92.0](#v92) | Glazing and occupied rooms | [Still](preview/mir-92.png) · [Movie](video/mir-92.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1557,3 +1558,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `facades` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check91 a2ef639538cd 0.91.0 5.8 facades`.
 
 ![Construction courses and service roofs at 5.8 s, 0.90.0 left and 0.91.0 right](preview/mir-91.png)
+
+<a id="v92"></a>
+
+## 0.92.0 · Glazing and occupied rooms
+
+**[coast · 20 s comparison video](video/mir-92.mp4?raw=1)** · 0.91.0 → 0.92.0 · Still at 6.5 s.
+
+Building use now sets room depth, curtain heights and occupancy. Reflection rays test five rows on the opposite bank with a second lookup at the actual setback. Follow a window to the edge of the screen. Rooms stay tied to the parcel. The lookup still approximates each vertical column with a height and setback, so undercuts and moving traffic are absent.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.91.0 | 3.4 | 6.7 | 0 / 4252 | 853,986 | 189 | 33.5% |
+| 0.92.0 | 3.4 | 6.7 | 0 / 4310 | 853,986 | 189 | 43.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 17.6 → 18.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.91.0 | 1 | 3.4 | 6.7 | 0 / 4889 | 51.2% |
+| 0.91.0 | 2 | 3.4 | 6.7 | 0 / 4252 | 33.5% |
+| 0.91.0 | 3 | 3.4 | 6.7 | 0 / 4242 | 29.6% |
+| 0.92.0 | 1 | 3.4 | 6.7 | 0 / 4600 | 48.5% |
+| 0.92.0 | 2 | 3.4 | 6.7 | 0 / 4310 | 43.2% |
+| 0.92.0 | 3 | 3.4 | 6.7 | 0 / 4178 | 41.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1165 frames) · Medium 6.7 ms (917 frames) · High 6.7 ms (839 frames) · Ultra 10.0 ms (635 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `interiors` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check92 d192f9240bc7 0.92.0 6.5 interiors`.
+
+![Glazing and occupied rooms at 6.5 s, 0.91.0 left and 0.92.0 right](preview/mir-92.png)

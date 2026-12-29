@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.92.0 · Glazing and occupied rooms · 29 December 2026
+
+- Building use now sets room depth, curtain heights and occupancy. Reflection rays test five rows on the opposite bank with a second lookup at the actual setback.
+- [Matched image, film and timings](docs/interactive.md#v92).
+
 ## 0.91.0 · Construction courses and service roofs · 29 December 2026
 
 - Joints align with bays across brick, render, metal and ceramic. Runoff collects below edges, balconies gain railings and service boxes sit on roof curbs.

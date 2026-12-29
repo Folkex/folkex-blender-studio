@@ -1540,5 +1540,33 @@ export const releases=[
         "frames": 4353
       }
     ]
+  },
+  {
+    "id": "92",
+    "topic": "Port flight",
+    "name": "Glazing and occupied rooms",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.92.0",
+    "before": "0.91.0",
+    "after": "0.92.0",
+    "note": "Building use now sets room depth, curtain heights and occupancy. Reflection rays test five rows on the opposite bank with a second lookup at the actual setback.",
+    "tip": "Follow a window to the edge of the screen. Rooms stay tied to the parcel. The lookup still approximates each vertical column with a height and setback, so undercuts and moving traffic are absent.",
+    "base": "d192f9240bc7",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4252
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4310
+      }
+    ]
   }
 ];

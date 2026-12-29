@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.98.0 · Slab footprints and sheltered gravel · 29 December 2026
+
+- Near slabs follow the cut bank, with joint-dependent burial and longer fragments. Gravel spreads in sheltered pockets. The wet band varies with exposure.
+- [Matched image, film and timings](docs/interactive.md#v98).
+
 ## 0.97.0 · Bedding, fresh faces and sediment · 29 December 2026
 
 - Fracture edges, weathered seams and sheltered silt respond separately to light on valley walls and loose blocks.

@@ -3425,5 +3425,145 @@ export const releases=[
         "frames": 499
       }
     ]
+  },
+  {
+    "id": "98",
+    "topic": "Mountain pursuit",
+    "name": "Slab footprints and sheltered gravel",
+    "demo": "chase",
+    "time": 4.9,
+    "release": "0.98.0",
+    "before": "0.97.0",
+    "after": "0.98.0",
+    "note": "Near slabs follow the cut bank, with joint-dependent burial and longer fragments. Gravel spreads in sheltered pockets. The wet band varies with exposure.",
+    "tip": "Inspect the broken wet edge and pale blocks along the turn. Four vertical probes per primary slab use the detailed mesh and the full-resolution cut bank, including pieces outside the camera. Signed distances below zero indicate burial. This does not cover every point on a block or the simplified distant terrain.",
+    "base": "283d506d8762",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 1,
+        "frames": 2946
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 2955
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.9,
+          "overBudget": 2,
+          "frames": 3371,
+          "systemBusy": 41.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2946,
+          "systemBusy": 54.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 2716,
+          "systemBusy": 64.8
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.9,
+          "overBudget": 0,
+          "frames": 3321,
+          "systemBusy": 29.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 2955,
+          "systemBusy": 66.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 2771,
+          "systemBusy": 72.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 241,
+        "triangles": 2044390,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 241,
+        "triangles": 2044390,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2872
+      },
+      "intervals": 2872,
+      "median": 6.7,
+      "p95": 10,
+      "missed": 1
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1076
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 889
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 566
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 516
+      }
+    ]
   }
 ];

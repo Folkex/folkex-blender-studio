@@ -116,7 +116,7 @@ async function run(){
           ctx.fillText(d.state().hud,(i+1)*width-230,26);
         }
         if(states[0]!==states[1])throw Error("Simulation or camera drift at "+t);
-        if(!still&&labels[1]==="0.94.0"){
+        if(!still&&["0.94.0","0.109.0"].includes(labels[1])){
           const pixels=ctx.getImageData(width,bar,width,h).data;
           let n=0,lum=0,white=0;
           for(let y=2;y<h;y+=6)for(let x=3;x<width;x+=6){
@@ -176,7 +176,7 @@ async function run(){
         }
       }
     }
-    if(["windDetail","spindrift"].includes(effect)){
+    if(["windDetail","spindrift","tips"].includes(effect)){
       for(const t of scene==="chase"?[4.9,6]:[5,8.1,10.4,12]){
         const still=await page.evaluate(({scene,t})=>{
           const boxes=views.map(v=>v.ownerDocument.querySelector('#layers input[name="'+(scene==="rally"?"blur":"motion")+'"]'));
@@ -273,10 +273,49 @@ async function run(){
     },time);
     check();
     const support=await page.evaluate(()=>demos[1].game.support);
+    if(support?.feet?.slabs){
+      const f=support.feet;
+      assert.equal(f.unsupported,0);assert.ok(f.tested>=f.slabs);
+      const route=await page.evaluate(()=>[4.9,9.8,16.7].map(t=>[t,demos[1].game.pose(t).d*4.5]));
+      f.windows=route.map(([time,d])=>{
+        const rows=f.stations.filter(([s])=>s>=d&&s<d+125);
+        return {time,station:d,count:rows.length,min:Math.min(...rows.map(v=>v[1])),max:Math.max(...rows.map(v=>v[2]))};
+      });
+      delete f.stations;
+    }
     if(support){assert.equal(support.gaps,0);assert.ok(support.maxError<.00001&&support.blocks>0)}
     const roots=await page.evaluate(()=>demos[1].game.roots);
     if(roots){assert.equal(roots.water+roots.steep+roots.road,0);assert.ok(roots.grass+roots.brush+roots.moss>0)}
-    const report={roots,support,returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
+      const auto=await page.evaluate(async()=>{
+        const window=views[1].ownerDocument.defaultView,document=window.document;
+        const d=window.demo,select=document.getElementById("tier"),button=document.getElementById("play");
+        select.value="auto";select.dispatchEvent(new Event("change"));d.seek(false,6);
+        const state=d.state(),tick=()=>new Promise(resolve=>requestAnimationFrame(resolve)),levels={};
+        let last=await tick();button.click();
+        const samples=[];
+        for(const duration of [2000,20000]){
+          const start=last;
+          while(last-start<duration){
+            if(document.hidden)throw Error("Auto replay lost focus");
+            const now=await tick();
+            if(duration===20000){
+              const tier=document.getElementById("mode").textContent.split(" · ").at(-1);
+              levels[tier]=(levels[tier]||0)+1;
+              samples.push(now-last);
+            }
+            last=now;
+          }
+        }
+        button.click();d.seek(false,6);
+        if(JSON.stringify(d.state())!==JSON.stringify(state))throw Error("Auto changed the state");
+        samples.sort((a,b)=>a-b);
+        const n=samples.length;
+        return {level:"auto",levels,intervals:n,median:+samples[n>>1].toFixed(1),
+          p95:+samples[Math.ceil(.95*n)-1].toFixed(1),missed:samples.filter(ms=>ms>1000/60).length};
+      });
+      assert.ok(Object.keys(auto.levels).every(k=>["high","medium","low"].includes(k)));
+      check();console.log(auto);
+    const report={auto,roots,support,returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
     fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
     if(process.argv[8]==="--secondary")return;
     }
@@ -293,7 +332,7 @@ async function run(){
     encoder.stdin.end();assert.equal((await done)[0],0);encoder=null;
     const log=cp.execFileSync(ff,["-v","error","-xerror","-i",movie,"-progress","pipe:1","-f","null","-"],{encoding:"utf8"});
     assert.match(log,/frame=480\s/);assert.match(log,/out_time=00:00:20\.000000/);
-    if(version==="0.94.0")fs.writeFileSync(path.join(out,"trace.json"),
+    if(["0.94.0","0.109.0"].includes(version))fs.writeFileSync(path.join(out,"trace.json"),
       JSON.stringify(await page.evaluate(()=>exposureTrace)));
     const input=await page.evaluate(()=>{
       const d=demos[1],p=d.game.player();d.game.reset();

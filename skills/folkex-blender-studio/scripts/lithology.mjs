@@ -20,7 +20,7 @@ export function stoneSet(T,urls){
 export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="valley"}={}){
   const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
   if(!["valley","winter","coast"].includes(climate))throw RangeError("Stone climate");
-  const controls={facies:{value:false},rockView:{value:0},province:{value:climate==="winter"?1:climate==="coast"?2:0},tide:{value:false},bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
+  const controls={washEdge:{value:false},facies:{value:false},rockView:{value:0},province:{value:climate==="winter"?1:climate==="coast"?2:0},tide:{value:false},bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
   for(const name of ["colour","relief","surface"]){
     if(!maps[name]?.isTexture)throw TypeError("Missing "+name);
     controls["rf_"+name]={value:maps[name]};
@@ -36,7 +36,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       #endif
       rfPoint=(modelMatrix*rfLocal).xyz;`);
     sh.fragmentShader=`varying vec3 rfPoint;
-      uniform bool struck,geology,bankStone,tide,facies;
+      uniform bool struck,geology,bankStone,tide,facies,washEdge;
       uniform int rockView;
       uniform float stoneSpan,province;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
@@ -120,6 +120,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
         }
         if(tide){
           float edge=.14*sin(rfPoint.x*4.+rfPoint.z*1.3)+.09*sin(rfPoint.z*8.1);
+          if(washEdge)edge+=.32*sin(rfPoint.z*.19)+.23*cos(rfPoint.x*.93+rfPoint.z*.4);
           float wash=1.-smoothstep(.03,1.76,rfPoint.y+edge);
           diffuseColor.rgb*=1.-wash*(bankStone?.18:.33);
           roughnessFactor=mix(roughnessFactor,.135,wash);
@@ -138,7 +139,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   return {inspect(channel=0){
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
-  },update(on,blend=false,shore=false,layers=false){controls.facies.value=!!layers;controls.tide.value=!!shore;controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
+  },update(on,blend=false,shore=false,layers=false,ripple=false){controls.washEdge.value=!!ripple;controls.facies.value=!!layers;controls.tide.value=!!shore;controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
 }
 
 // A receding toe and uneven upper benches. Keep the submerged boundary in place.

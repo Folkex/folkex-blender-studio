@@ -73,6 +73,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.95.0](#v95) | Distance budgets and the 64-pair gallery | [Still](preview/mir-95.png) · [Movie](video/mir-95.mp4?raw=1) | 13.4 → 13.3 |
 | [0.96.0](#v96) | Side valleys and broken mountain profiles | [Still](preview/mir-96.png) · [Movie](video/mir-96.mp4?raw=1) | 10.1 → 13.3 |
 | [0.97.0](#v97) | Bedding, fresh faces and sediment | [Still](preview/mir-97.png) · [Movie](video/mir-97.mp4?raw=1) | 10.0 → 13.3 |
+| [0.98.0](#v98) | Slab footprints and sheltered gravel | [Still](preview/mir-98.png) · [Movie](video/mir-98.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -1846,3 +1847,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `facies` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check97 b5fdb3733427 0.97.0 6 facies`.
 
 ![Bedding, fresh faces and sediment at 6 s, 0.96.0 left and 0.97.0 right](preview/mir-97.png)
+
+<a id="v98"></a>
+
+## 0.98.0 · Slab footprints and sheltered gravel
+
+**[chase · 20 s comparison video](video/mir-98.mp4?raw=1)** · 0.97.0 → 0.98.0 · Still at 4.9 s.
+
+Near slabs follow the cut bank, with joint-dependent burial and longer fragments. Gravel spreads in sheltered pockets. The wet band varies with exposure. Inspect the broken wet edge and pale blocks along the turn. Four vertical probes per primary slab use the detailed mesh and the full-resolution cut bank, including pieces outside the camera. Signed distances below zero indicate burial. This does not cover every point on a block or the simplified distant terrain.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.97.0 | 6.7 | 10.0 | 1 / 2946 | 2,044,390 | 241 | 54.6% |
+| 0.98.0 | 6.7 | 10.0 | 0 / 2955 | 2,044,390 | 241 | 66.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 4.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Across 5,471 slabs, 21,884 finite footprint samples found 27 positive edge gaps above 1 mm and 0 completely unsupported slabs. Ranges in the 125 m ahead of the aircraft: 4.9 s (162 slabs, -5.19 to -0.19 m), 9.8 s (129 slabs, -6.13 to 0.21 m), 16.7 s (127 slabs, -5.22 to 0.15 m). Tested 16,652 rock pivots. Burial 0.0019–1.2470 m, 0 above the source surface, maximum vertical packing error 0.00000095 m.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.97.0 | 1 | 6.6 | 6.9 | 2 / 3371 | 41.7% |
+| 0.97.0 | 2 | 6.7 | 10.0 | 1 / 2946 | 54.6% |
+| 0.97.0 | 3 | 6.7 | 10.1 | 5 / 2716 | 64.8% |
+| 0.98.0 | 1 | 6.6 | 6.9 | 0 / 3321 | 29.1% |
+| 0.98.0 | 2 | 6.7 | 10.0 | 0 / 2955 | 66.1% |
+| 0.98.0 | 3 | 6.7 | 10.0 | 4 / 2771 | 72.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1076 frames) · Medium 6.7 ms (889 frames) · High 10.0 ms (566 frames) · Ultra 13.4 ms (516 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 1 late intervals in 2872. Tier counts {'high': 2872}.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `footprints` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check98 283d506d8762 0.98.0 4.9 footprints`.
+
+![Slab footprints and sheltered gravel at 4.9 s, 0.97.0 left and 0.98.0 right](preview/mir-98.png)

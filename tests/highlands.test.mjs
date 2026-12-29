@@ -147,3 +147,12 @@ test("visual spurs keep the river toe and both flight envelopes through the full
   }
   assert.ok(changed>5000);
 });
+
+import {soleDistance} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("Signed vertical contact checks every projected facet and excludes a miss",()=>{
+  const f=[0,-1,0,2,1,0,0,-1,2,0,2,0,2,2,0,0,2,2];
+  assert.equal(soleDistance(f,.5,0,.3),-.5);
+  assert.equal(soleDistance(f,.5,-1,.3),.5);
+  assert.equal(soleDistance(f,1,0,1),0);
+  assert.equal(soleDistance(f,2,0,1),Infinity);
+});

@@ -272,6 +272,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Bedding, fresh faces and sediment.** Pass a fourth true argument to `outcrop.update` for the valley. Reuse Rock Face 03 at 2.7 m, sRGB colour, linear normal and packed AO, roughness and height. At 1K the three RGBA8 chains need about 16 MiB with mipmaps. No extra sampler. Call `inspect(1|2|3)` for colour, world normals or roughness and reset to 0. [See 0.97.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v97).
 
+**Slab footprints and sheltered gravel.** Supply the same centreline to `scree(T,valley,519,bend)` as to the bed cut. Enable its last update argument when bedding and sorted debris are active. Sample the transformed underside against the final bank triangle. Check for missing support separately from edge overhangs. [See 0.98.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v98).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

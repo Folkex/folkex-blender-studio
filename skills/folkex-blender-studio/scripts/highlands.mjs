@@ -264,23 +264,39 @@ export function depositSite(h,d,side,primary,r,q,t){
   return {kind,scale:[size*(.81+.6*q),height,size*(kind===1?1.56:.84+.35*t)],
     burial:height*(.16+.13*worn),rotation:[tilt+.23*(q-.5),joint*.82+side*.41+t*.91,side*tilt]};
 }
-export function scree(T,valley,seed=519){
+// Vertical ray through the actual triangle soup. Negative distance means penetration.
+// Pass world-space vertices from a single transformed, non-indexed near rock.
+export function soleDistance(v,x,y,z){
+  let low=Infinity;
+  for(let i=0;i<v.length;i+=9){
+    const bx=v[i+3]-v[i],bz=v[i+5]-v[i+2],cx=v[i+6]-v[i],cz=v[i+8]-v[i+2];
+    const det=bx*cz-bz*cx;
+    if(Math.abs(det)<1e-12)continue;
+    const dx=x-v[i],dz=z-v[i+2],u=(dx*cz-dz*cx)/det,w=(dz*bx-dx*bz)/det;
+    if(u>=-1e-7&&w>=-1e-7&&u+w<=1.0000001)
+      low=Math.min(low,v[i+1]*(1-u-w)+u*v[i+4]+w*v[i+7]-y);
+  }
+  return low;
+}
+export function scree(T,valley,seed=519,bend=null){
   const noise=field(seed),shards=new T.Group(),groups=new Map();
   const sorted=new Map(),support={blocks:0,gaps:0,minimum:Infinity,maximum:0,maxError:0};
+  const feet=support.feet={slabs:0,tested:0,overhangs:0,unsupported:0,min:Infinity,max:-Infinity,stations:[]};
   const banks=valley.root.children.slice(0,2),old=valley.root.children[2];
   const material=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.84});
-  const damp={value:false},strand={value:false};
+  const damp={value:false},strand={value:false},washLine={value:false};
   material.onBeforeCompile=shader=>{
-    shader.uniforms.damp=damp;shader.uniforms.strand=strand;
+    shader.uniforms.washLine=washLine;shader.uniforms.damp=damp;shader.uniforms.strand=strand;
     shader.vertexShader="varying vec3 blockWorld;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nblockWorld=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;");
-    shader.fragmentShader="varying vec3 blockWorld; uniform bool damp,strand;\n"+shader.fragmentShader.replace(
+    shader.fragmentShader="varying vec3 blockWorld; uniform bool damp,strand,washLine;\n"+shader.fragmentShader.replace(
       "#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
       if(damp){
         float h=blockWorld.y+.32*sin(dot(blockWorld,vec3(2.1,4.,.37)));
         float wet=1.-smoothstep(.07,2.95,h);
         if(strand){
           float edge=.14*sin(blockWorld.x*4.+blockWorld.z*1.3)+.09*sin(blockWorld.z*8.1);
+          if(washLine)edge+=.32*sin(blockWorld.z*.19)+.23*cos(blockWorld.x*.93+blockWorld.z*.4);
           wet=1.-smoothstep(.03,1.76,blockWorld.y+edge);
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.21,.16),.42*(1.-smoothstep(.2,1.4,blockWorld.y)));
         }
@@ -321,14 +337,24 @@ export function scree(T,valley,seed=519){
         const spec=depositSite(h,-zz,side?1:-1,!j,scale,q,t);
         const bin=Math.floor(-zz/60),id=bin*3+spec.kind;
         if(!sorted.has(id))sorted.set(id,{shape:spec.kind,station:bin*60+30+12*(spec.kind-1),rocks:[]});
-        sorted.get(id).rocks.push([x,h,zz,scale,q,t,spec]);
+        let site;
+        if(bend){
+          const verts=[a,b,c].map(([bx,by,bz],u)=>{
+            const d=-bz,o=bend(d),up=Math.abs(g.attributes.normal.getY(ix[k+u]));
+            const [rx,ry]=bedSection(d,bx-o,by,up);
+            return [rx+o,ry,bz];
+          });
+          site={verts,root:scatterSite(...verts,q,t),side:side?1:-1};
+        }
+        sorted.get(id).rocks.push([x,h,zz,scale,q,t,spec,site]);
       }
     }
   });
   const pose=new T.Object3D(),color=new T.Color();
   for(const batch of [...groups.values(),...sorted.values()]){
     const mesh=batch.mesh=new T.InstancedMesh(variants[batch.shape],material,batch.rocks.length);
-    batch.rocks.forEach(([x,y,z,r,q,t,spec],i)=>{
+    if(bend&&batch.rocks[0][6])batch.buried=new Float32Array(16*batch.rocks.length);
+    batch.rocks.forEach(([x,y,z,r,q,t,spec,site],i)=>{
       pose.position.set(x,y-r*.1,z);pose.scale.set(r*(.75+.56*q),r*(.45+.7*t),r*(.7+.85*t));
       pose.rotation.set(.49*q,6.28*t,-.46+.82*q);
       if(spec){
@@ -342,9 +368,36 @@ export function scree(T,valley,seed=519){
         support.maximum=Math.max(support.maximum,distance);
         support.maxError=Math.max(support.maxError,Math.abs(distance-spec.burial));
         if(distance<0)support.gaps++;
+        if(site){
+          const {root,verts,side}=site,{joint,tilt}=rockUnit(-root[2],side);
+          const collect=Math.max(0,1-Math.abs(joint))*(1-Math.min(1,Math.abs(root[1]-1)/5));
+          pose.position.set(...root);
+          pose.position.y-=spec.burial*(1.13+.92*collect+.28*q);
+          pose.scale.x*=spec.kind?1+.31*joint:1+1.7*collect;
+          pose.scale.y*=spec.kind?1-.29*q:.68;
+          pose.scale.z*=spec.kind?1.16-.32*t:1+collect;
+          pose.rotation.y+=joint*.42;pose.rotation.z+=tilt-.19*q;
+          pose.updateMatrix();pose.matrix.toArray(batch.buried,i*16);
+          if(spec.kind){
+            const v=chipped[spec.kind].attributes.position.clone();
+            const matrix=new T.Matrix4().fromArray(batch.buried,i*16);
+            v.applyMatrix4(matrix);
+            const probes=[root,...verts.map(a=>{
+              const fraction=Math.min(.54,.48*spec.scale[1]/Math.max(.01,Math.hypot(a[0]-root[0],a[2]-root[2])));
+              return a.map((p,k)=>root[k]+(p-root[k])*fraction);
+            })];
+            const signed=probes.map(p=>soleDistance(v.array,...p)).filter(Number.isFinite);
+            feet.slabs++;feet.tested+=signed.length;
+            feet.overhangs+=signed.filter(h=>h>.001).length;
+            if(!signed.some(h=>h<=.001))feet.unsupported++;
+            feet.min=Math.min(feet.min,...signed);feet.max=Math.max(feet.max,...signed);
+            feet.stations.push([-root[2],Math.min(...signed),Math.max(...signed)]);
+          }
+        }
       }
       mesh.setColorAt(i,color.setHSL(.055+.05*q,.08+t*.14,.23+.27*q));
     });
+    if(batch.buried)batch.initial=mesh.instanceMatrix.array.slice();
     shards.add(mesh);
   }
   // Coalesce visible bands by family and detail without changing their independent switch points.
@@ -368,7 +421,7 @@ export function scree(T,valley,seed=519){
       const live=rows.filter(b=>b.mesh.visible&&b.mesh.geometry===mesh.geometry);
       if(!live.length)continue;
       mesh.visible=true;
-      const key=live.map(b=>b.station).join(",");
+      const key=Number(washLine.value)+":"+live.map(b=>b.station).join(",");
       if(pool.stamp!==key){
         pool.stamp=key;
         let offset=0;
@@ -386,7 +439,15 @@ export function scree(T,valley,seed=519){
       for(const b of live)b.mesh.visible=false;
     }
   }
-  return {root:shards,material,support,update(d,on,cover,detail=false,reach=385,sortedBank=false,limits=null){
+  return {root:shards,material,support,update(d,on,cover,detail=false,reach=385,sortedBank=false,limits=null,footprints=false){
+    const seated=!!(footprints&&bend&&sortedBank);
+    if(washLine.value!==seated){
+      washLine.value=seated;
+      for(const b of sorted.values()){
+        b.mesh.instanceMatrix.array.set(seated?b.buried:b.initial);
+        b.mesh.instanceMatrix.needsUpdate=true;b.mesh.boundingSphere=null;
+      }
+    }
     strand.value=!!sortedBank;
     damp.value=!!cover;shards.visible=!!on;old.visible=!on;
     for(const batches of [groups,sorted])for(const {mesh,station,shape} of batches.values()){

@@ -196,3 +196,11 @@ test("Combined stand buffers preserve active transforms, colour, depth and shado
   forest.dispose();
   assert.ok(!forest.root.children.some(m=>m.userData.pooled));
 });
+
+import {forestMargin} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("gully planting protects water, cliffs and the upper snow line",()=>{
+  for(const [x,h,u] of [[25,10,.8],[49,110,.9],[47,1,.85],[84,32,.5]])
+    assert.equal(forestMargin(x,h,100,u,.9),0);
+  const views=Array.from({length:450},(_,i)=>forestMargin(82,55,i,.81,.77));
+  assert.ok(views.includes(0)&&Math.max(...views)>.9);
+});

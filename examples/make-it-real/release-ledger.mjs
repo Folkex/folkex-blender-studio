@@ -6268,5 +6268,155 @@ export const releases=[
         "frames": 680
       }
     ]
+  },
+  {
+    "id": "118",
+    "topic": "Mountain pursuit",
+    "name": "Wooded gullies and exposed chutes",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.118.0",
+    "before": "0.117.0",
+    "after": "0.118.0",
+    "note": "Groups of tall pines and younger trees follow the shoulders of drainage paths between clear rocky slopes.",
+    "tip": "Watch the left shoulder at 2.6 s and the next turn at 6 s. The diagnostic counts the replacement grove layer in isolation against the bank, excluding the base forest.",
+    "base": "5393c862e324",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 7,
+        "frames": 2553
+      },
+      {
+        "medianMs": 9.8,
+        "p95Ms": 13.3,
+        "overBudget": 8,
+        "frames": 2330
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 2952,
+          "systemBusy": 67.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 7,
+          "frames": 2553,
+          "systemBusy": 69.5
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 14,
+          "frames": 2200,
+          "systemBusy": 79
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2340,
+          "systemBusy": 81.7
+        },
+        {
+          "medianMs": 9.8,
+          "p95Ms": 13.3,
+          "overBudget": 8,
+          "frames": 2330,
+          "systemBusy": 76.6
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 10,
+          "frames": 2239,
+          "systemBusy": 72.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 208,
+        "triangles": 2920710,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 206,
+        "triangles": 2712936,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2289
+      },
+      "intervals": 2289,
+      "median": 9.8,
+      "p95": 13.4,
+      "missed": 11
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 1209,
+        "peak": 2
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 766
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.9,
+        "frames": 685
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 420
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 394
+      }
+    ]
   }
 ];

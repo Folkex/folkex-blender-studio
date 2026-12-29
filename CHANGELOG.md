@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.118.0 · Wooded gullies and exposed chutes · 29 December 2026
+
+- Groups of tall pines and younger trees follow the shoulders of drainage paths between clear rocky slopes.
+- [Matched image, film and timings](docs/interactive.md#v118).
+
 ## 0.117.0 · Wheel spray and rear snow pickup · 29 December 2026
 
 - Left and right contact histories drive deposits on the rear body. Four wheel plumes rise and fall under gravity, with lateral drift and a load-dependent spread.

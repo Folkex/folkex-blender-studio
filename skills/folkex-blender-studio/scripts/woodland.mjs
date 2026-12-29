@@ -132,7 +132,7 @@ export function canopyBatches(T,root){
 export function remoteStand(x,limit){
   return Math.abs(x)>limit;
 }
-export function woodland(T,points,{snow=0,sideLimit=Infinity}={}){
+export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null}={}){
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
   const depth=new T.MeshDepthMaterial({side:T.DoubleSide,depthPacking:T.RGBADepthPacking});
@@ -194,7 +194,9 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity}={}){
         dst.set(src);
         for(let a=0;a<11;a++)dst[a]*=site.size;
         const q=noise(idx,batch.station),w=site.hue;
-        m.setColorAt(j,tint.setRGB(1.21-.62*w+.23*q,.71+.43*w+.18*q,.59+.33*w));
+        tint.setRGB(1.21-.62*w+.23*q,.71+.43*w+.18*q,.59+.33*w);
+        if(palette)palette(tint,src[12],src[13],-src[14]);
+        m.setColorAt(j,tint);
       });
       m.computeBoundingSphere();m.boundingSphere.radius+=10;
       root.add(m);children.push(m);
@@ -258,7 +260,12 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity}={}){
           if(sites)batch.eco.tints.forEach((w,i)=>{
             const v=.72+.41*noise(i,station);
             const r=1.48-.76*w,g=.83+.41*w,b=.46+.6*w;
-            mesh.instanceColor.setXYZ(i,v*r*(rich?1:.14),v*g*(rich?1:.21),v*b*(rich?1:.17));
+            tint.setRGB(v*r*(rich?1:.14),v*g*(rich?1:.21),v*b*(rich?1:.17));
+            if(palette){
+              const m=mesh.instanceMatrix.array.subarray(i*16);
+              palette(tint,m[12],m[13],-m[14]);
+            }
+            mesh.setColorAt(i,tint);
           });
           mesh.instanceColor.needsUpdate=true;
         }
@@ -684,7 +691,7 @@ export function ledgeSite(x,h,d,up,coast,patch,centre=0){
 }
 export function copses(T,banks,{coast=false,centre=()=>0,seed=9912}={}){
   const noise=field(seed),points=[],slope=new Map();
-  const key=(x,z)=>Math.round(x*8)+"/"+Math.round(z*8);
+  const key=(x,z)=>Math.round(Math.fround(x)*8)+"/"+Math.round(Math.fround(z)*8);
   for(const {geometry,areaFraction=1} of banks){
     const v=geometry.attributes.position,ix=geometry.index.array;
     const vertex=i=>[v.getX(i),v.getY(i),v.getZ(i)];
@@ -708,4 +715,46 @@ export function copses(T,banks,{coast=false,centre=()=>0,seed=9912}={}){
   }
   const group=woodland(T,points,{sideLimit:banks.some(b=>b.areaFraction<1)?181:Infinity});
   return {...group,count:points.length,grade:(x,z)=>slope.get(key(x,z))};
+}
+
+// Open chutes have bare centres and moist shoulders. Elevation is measured
+// above the local datum. This is a placement rule, independent of tree meshes.
+export function forestMargin(x,y,d,up,patch){
+  if(![x,y,d,up,patch].every(Number.isFinite)||Math.abs(x)<36||up<.62||y<4.2||y>103)return 0;
+  const chute=Math.abs(Math.sin(.025*d+.008*x+.013*y+.75*Math.cos(.008*d)));
+  if(chute<.16)return 0;
+  const spur=Math.exp(-(((chute-.47)/.28)**2));
+  const belt=Math.min(1,(y-4)/17,(105-y)/26);
+  return belt*Math.min(1,Math.max(0,1.24*patch+.74*spur+.35*up-.64));
+}
+export function montaneStands(T,banks,centre=()=>0,seed=582){
+  const noise=field(seed),points=[],grades=new Map();
+  const key=(x,z)=>Math.round(Math.fround(x)*8)+"/"+Math.round(Math.fround(z)*8);
+  for(const {geometry} of banks){
+    const v=geometry.attributes.position,ix=geometry.index.array;
+    const get=i=>[v.getX(i),v.getY(i),v.getZ(i)];
+    for(let j=0;j<ix.length;j+=3){
+      const i=ix[j],y=v.getY(i),d=-v.getZ(i),x=v.getX(i)-centre(d);
+      if(y<3||y>110||Math.abs(x)>410||Math.abs(x)<36)continue;
+      const a=get(i),b=get(ix[j+1]),c=get(ix[j+2]);
+      const ab=new T.Vector3(...b).sub(new T.Vector3(...a));
+      const up=Math.abs(ab.cross(new T.Vector3(...c).sub(new T.Vector3(...a))).normalize().y);
+      const cover=forestMargin(x,y,d,up,noise(x/47,d/87));
+      if(cover*.18<=noise(j,18))continue;
+      for(let k=0;k<1+Math.floor(3*cover);k++){
+        const [u,h,z]=scatterSite(a,b,c,noise(j,k+7),noise(j,k+33));
+        const m=forestMargin(u-centre(-z),h,-z,up,noise((u-centre(-z))/47,-z/87));
+        if(m<=.08)continue;
+        const size=(k===0?12.5:4.6)+(3+7*m)*noise(i,k+12);
+        points.push([u,h,-z,size,up]);
+        grades.set(key(u,z),up);
+      }
+    }
+  }
+  const palette=(c,x,y,d)=>{
+    const sun=noise(x/41,d/78);
+    c.r*=.59+.65*sun;c.g*=.78+.29*sun;c.b*=.63+.18*sun+.24*y/105;
+  };
+  const group=woodland(T,points,{sideLimit:154,palette});
+  return {...group,count:points.length,grade:(x,z)=>grades.get(key(x,z))};
 }

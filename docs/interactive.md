@@ -93,6 +93,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.115.0](#v115) | Contrasting headlands and coves | [Still](preview/mir-115.png) · [Movie](video/mir-115.mp4?raw=1) | 10.1 → 10.1 |
 | [0.116.0](#v116) | Frost breaks on clear ice | [Still](preview/mir-116.png) · [Movie](video/mir-116.mp4?raw=1) | 6.7 → 6.8 |
 | [0.117.0](#v117) | Wheel spray and rear snow pickup | [Still](preview/mir-117.png) · [Movie](video/mir-117.mp4?raw=1) | 10.0 → 10.1 |
+| [0.118.0](#v118) | Wooded gullies and exposed chutes | [Still](preview/mir-118.png) · [Movie](video/mir-118.mp4?raw=1) | 10.1 → 13.3 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2707,3 +2708,47 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `throwSnow` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check117 85236a6d0d25 0.117.0 12.8 throwSnow`.
 
 ![Wheel spray and rear snow pickup at 12.8 s, 0.116.0 left and 0.117.0 right](preview/mir-117.png)
+
+<a id="v118"></a>
+
+## 0.118.0 · Wooded gullies and exposed chutes
+
+**[chase · 20 s comparison video](video/mir-118.mp4?raw=1)** · 0.117.0 → 0.118.0 · Still at 6 s.
+
+Groups of tall pines and younger trees follow the shoulders of drainage paths between clear rocky slopes. Watch the left shoulder at 2.6 s and the next turn at 6 s. The diagnostic counts the replacement grove layer in isolation against the bank, excluding the base forest.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.117.0 | 6.7 | 10.1 | 7 / 2553 | 2,920,710 | 208 | 69.5% |
+| 0.118.0 | 9.8 | 13.3 | 8 / 2330 | 2,712,936 | 206 | 76.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 1209 changed channels (peak 2). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.117.0 | 1 | 6.7 | 10.0 | 0 / 2952 | 67.2% |
+| 0.117.0 | 2 | 6.7 | 10.1 | 7 / 2553 | 69.5% |
+| 0.117.0 | 3 | 9.9 | 13.4 | 14 / 2200 | 79.0% |
+| 0.118.0 | 1 | 9.9 | 10.1 | 1 / 2340 | 81.7% |
+| 0.118.0 | 2 | 9.8 | 13.3 | 8 / 2330 | 76.6% |
+| 0.118.0 | 3 | 9.9 | 13.4 | 10 / 2239 | 72.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (766 frames) · Medium 9.9 ms (685 frames) · High 13.4 ms (420 frames) · Ultra 13.4 ms (394 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 11 late intervals in 2289. Tier counts {'high': 2289}.
+
+Visible pixels in the isolated grove pass at 640 × 360, grouped by root height below 24 m, 24–56 m and above 56 m. These are stationary crowns with bank occlusion. The rest of the scene is excluded.
+
+| Time | Earlier | Updated |
+| --- | --- | --- |
+| 2.6 s | 9314 · 4212 · 99 | 18443 · 7988 · 287 |
+| 6 s | 3697 · 3533 · 1006 | 16799 · 2553 · 1779 |
+| 16.7 s | 13594 · 4081 · 465 | 14123 · 4488 · 1112 |
+
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `treeline` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check118 5393c862e324 0.118.0 6 treeline`.
+
+![Wooded gullies and exposed chutes at 6 s, 0.117.0 left and 0.118.0 right](preview/mir-118.png)

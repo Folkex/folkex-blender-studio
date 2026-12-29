@@ -41,7 +41,7 @@ function instrument(){
 function survey(T,renderer,game){
   // Attribute projected coverage to new stands only. Use the exact bank and camera,
   // pin branches at rest and count the opaque mask after depth rejection by that bank.
-  window.measureGroves=()=>{
+  window.measureGroves=(byHeight=false)=>{
     const [layer,bank,camera]=game.groveStudy(),scene=new T.Scene(),objects=[];
     const target=new T.WebGLRenderTarget(640,360),buffer=new Uint8Array(640*360*4);
     const black=new T.MeshBasicMaterial({color:0,side:T.DoubleSide});
@@ -64,9 +64,12 @@ function survey(T,renderer,game){
       const proxy=new T.InstancedMesh(o.geometry,id,o.count);
       for(let i=0;i<o.count;i++){
         o.getMatrixAt(i,matrix);proxy.setMatrixAt(i,matrix);
-        const up=layer.grade(matrix.elements[12],matrix.elements[14]);
-        if(!Number.isFinite(up))throw Error("Missing tree slope");
-        proxy.setColorAt(i,color.setRGB(up>.8?.8:.2,0,0));
+        // Heights are the actual packed root positions. Slope belongs to the
+        // independent grade study, whose lookup uses the source surface.
+        const sample=byHeight?matrix.elements[13]:layer.grade(matrix.elements[12],matrix.elements[14]);
+        if(!Number.isFinite(sample))throw Error(byHeight?"Missing root height":"Missing tree slope");
+        const code=byHeight?(sample<24?.2:sample<56?.5:.8):sample>.8?.8:.2;
+        proxy.setColorAt(i,color.setRGB(code,0,0));
       }
       proxy.matrix.copy(o.matrixWorld);proxy.matrixAutoUpdate=false;objects.push(proxy);scene.add(proxy);
     });
@@ -75,9 +78,9 @@ function survey(T,renderer,game){
     renderer.readRenderTargetPixels(target,0,0,640,360,buffer);
     renderer.setRenderTarget(prior);target.dispose();black.dispose();id.dispose();
     for(const proxy of objects)proxy.dispose();
-    const bins=[[0,0,0],[0,0,0]];
+    const bins=Array.from({length:byHeight?3:2},()=>[0,0,0]);
     for(let i=0;i<buffer.length;i+=4)if(buffer[i+2]>128)
-      bins[Number(buffer[i]>128)][buffer[i+1]<90?0:buffer[i+1]<170?1:2]++;
+      bins[byHeight?(buffer[i]<90?0:buffer[i]<170?1:2):Number(buffer[i]>128)][buffer[i+1]<90?0:buffer[i+1]<170?1:2]++;
     return {bins,planted:layer.count};
   };
   window.study=(mode,scene)=>{
@@ -250,6 +253,13 @@ async function run(){
       }
       const attenuation=await page.evaluate(()=>[.4,4.9,6,16.7].map(t=>[t,...demos[1].game.lightStudy(t)]));
       fs.writeFileSync(path.join(out,"sun.json"),JSON.stringify(attenuation));
+    }
+    if(effect==="treeline"){
+      const areas=await page.evaluate(scene=>(scene==="coast"?[.6,1.5,2.55,3.9]:[2.6,6,16.7]).map(t=>
+        [t,...demos.map((d,i)=>{
+          d.seek(false,t);return views[i].ownerDocument.defaultView.measureGroves(true);
+        })]),scene);
+      fs.writeFileSync(path.join(out,"heights.json"),JSON.stringify(areas));
     }
     if(effect==="groves"){
       const samples=await page.evaluate(scene=>(scene==="coast"?[.6,1.5]:[2.6,6]).map(t=>{

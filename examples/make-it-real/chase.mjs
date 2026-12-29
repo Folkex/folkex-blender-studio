@@ -12,7 +12,7 @@ import {alpineLight,daylight,cloudBanks} from "../../skills/folkex-blender-studi
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim,rigidBatches} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {jetTrim} from "./trim-data.mjs";
-import {woodland,understory,copses} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
+import {montaneStands,woodland,understory,copses} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {ridgeline,bedding,fractureBelts,highlands,mineralFinish,scree} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {wake,velocityPass} from "../../skills/folkex-blender-studio/scripts/speed.mjs";
 import {outdoorLayers} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
@@ -85,15 +85,18 @@ export function create(T,renderer){
     if(profile)rockBeds.update(true);
     const herbs=profile?understory(T,walls.root.children.slice(0,2),859,"river",true):null;
     const woods=profile?copses(T,walls.root.children.slice(0,2),{centre:bend}):null;
+    if(skyline)rockBeds.update(true,true);
+    const upland=skyline?montaneStands(T,walls.root.children.slice(0,2),bend):null;
+    if(upland)group.add(upland.root);
     if(profile){group.add(herbs.root,woods.root);rockBeds.update(false)}
     const stones=scree(T,walls,519,profile?bend:null);group.add(stones.root);
     const rockFinish=mineralFinish(T,walls.root.children[0].material);
     const granite=outcrop(T,walls.root.children[0].material,library.maps);
     const fallen=outcrop(T,stones.material,library.maps,{bank:true});
     const grove=woodland(T,walls.points,{sideLimit:skyline?174:Infinity});group.add(grove.root);
-    return {group,walls,woods,ground,herbs,thickets,ledges,rockBeds,stones,rockFinish,granite,fallen,grove,
+    return {group,walls,woods,upland,ground,herbs,thickets,ledges,rockBeds,stones,rockFinish,granite,fallen,grove,
       actors:[walls.root,stones.root,ground.root,ledges.root],
-      owned:[...(herbs?[herbs,woods]:[]),fallen,granite,ledges,ground,thickets,stones,rockFinish,rockBeds,grove,walls]};
+      owned:[...(upland?[upland]:[]),...(herbs?[herbs,woods]:[]),fallen,granite,ledges,ground,thickets,stones,rockFinish,rockBeds,grove,walls]};
   }
   const original=banks(false),sides=banks(true),cut=banks(true,ridgeline());
   for(const side of [-1,1]){
@@ -172,7 +175,10 @@ export function create(T,renderer){
     valley.root.visible=pines.visible=!!e.ridges&&!cliff;legacy.visible=trees.visible=!e.ridges;
     pine.update(p.t,d,!!(e.wood&&e.ridges&&e.forest&&!cliff),quality.trees);
     grove.update(e.wood?p.t:0,d,cliff&&!!e.forest,quality.trees,e.needles,e.habitat,e.families,e.windDetail,e.compact);
-    bank.woods?.update(e.wood?p.t:0,d,!!(cliff&&e.forest&&e.groves&&e.benches),
+    const montane=!!(e.treeline&&bank.upland&&e.faults);
+    bank.upland?.update(e.wood?p.t:0,d,!!(montane&&cliff&&e.forest&&e.groves&&e.benches),
+      quality.trees*.85,!!e.needles,!!e.habitat,!!e.families,!!e.windDetail,e.compact);
+    bank.woods?.update(e.wood?p.t:0,d,!!(!montane&&cliff&&e.forest&&e.groves&&e.benches),
       quality.trees*.85,!!e.needles,!!e.habitat,!!e.families,!!e.windDetail,e.compact);
     if(pine.root.visible)pines.visible=false;
     if(e.ridges)(cliff?walls:valley).update(d,tier,e.bands);
@@ -220,8 +226,8 @@ export function create(T,renderer){
   return {world,scene:"chase",lightView:i=>{lightReview=i;shade.inspect(i)},lightStudy:t=>{
       const d=player.pose(t).d*4.5;
       return [d+95,d+320].map(at=>shade.probe({x:bend(at)+52,y:17,z:-at},t));
-    },groveStudy:()=>[cut.woods,cut.walls.root.children.slice(0,2),camera],stoneView:i=>{cut.granite.inspect(i);cut.fallen.inspect(i)},support:cut.stones.support,roots:cut.herbs.audit,census:()=>cut.herbs.census(camera),ready:library.ready,owned:[shade,...original.owned,...sides.owned,...cut.owned,library,...chaseParts,layers,valley,pine,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["runoff","Water paths"],["iron","Mineral stains"],["polish","Damp surface response"],["growth","Lichen at wet margins"],["substrate","Rocky ground and fine gravel"],["faults","Cross joints and ledge breaks"],["crests","Overlapping ridgelines"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["groves","Sheltered groves"],["forms","Grass, shrubs and moss"],["optics","Engine collars and highlights"],["footprints","Bank exposure and footing"],["facies","Fracture, patina and silt"],["profile","Spurs and side valleys"],["range","Distance budgets"],["sunlight","Sky transfer"],["windDetail","Crown size transitions"],["colonies","Shore plant communities"],["families","Mixed crown ages"],["panels","Fitted panel wear"],["debris","Sorted shore debris"],["benches","Carved cliff beds"],["slabs","Stone across banks"],["depthSun","Valley sun and depth"],["habitat","Valley ecology"],["needles","Blender branches"],["lacquer","Enamel and glazing"],["talus","Broken boulders"],["stratum","Stone scale blend"],["fins","Fractured ridges"],["scan","Scanned stone"],["definition","Valley definition"],["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+    },groveStudy:()=>[cut.upland.root.visible?cut.upland:cut.woods,cut.walls.root.children.slice(0,2),camera],stoneView:i=>{cut.granite.inspect(i);cut.fallen.inspect(i)},support:cut.stones.support,roots:cut.herbs.audit,census:()=>cut.herbs.census(camera),ready:library.ready,owned:[shade,...original.owned,...sides.owned,...cut.owned,library,...chaseParts,layers,valley,pine,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
+    layers:[["treeline","Wooded gullies and open chutes"],["runoff","Water paths"],["iron","Mineral stains"],["polish","Damp surface response"],["growth","Lichen at wet margins"],["substrate","Rocky ground and fine gravel"],["faults","Cross joints and ledge breaks"],["crests","Overlapping ridgelines"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["groves","Sheltered groves"],["forms","Grass, shrubs and moss"],["optics","Engine collars and highlights"],["footprints","Bank exposure and footing"],["facies","Fracture, patina and silt"],["profile","Spurs and side valleys"],["range","Distance budgets"],["sunlight","Sky transfer"],["windDetail","Crown size transitions"],["colonies","Shore plant communities"],["families","Mixed crown ages"],["panels","Fitted panel wear"],["debris","Sorted shore debris"],["benches","Carved cliff beds"],["slabs","Stone across banks"],["depthSun","Valley sun and depth"],["habitat","Valley ecology"],["needles","Blender branches"],["lacquer","Enamel and glazing"],["talus","Broken boulders"],["stratum","Stone scale blend"],["fins","Fractured ridges"],["scan","Scanned stone"],["definition","Valley definition"],["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

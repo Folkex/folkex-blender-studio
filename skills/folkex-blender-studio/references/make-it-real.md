@@ -324,6 +324,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Wheel spray and rear snow pickup.** Supply the two side loads from wheelSnow to patina.update. Feed throwSnow a wheel-local position, a deterministic life fraction, speed, slip, contact load and lateral wind in metres per second. Render outside the body pass and preserve lamp materials. [See 0.117.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v117).
 
+**Wooded gullies and exposed chutes.** Pass the final banks and the route centre function to montaneStands. The replacement grove layer follows local slope, exposure and root elevation. Keep exposed channels open. Compare occluded masks by root height and include the host visibility range in the test. [See 0.118.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v118).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

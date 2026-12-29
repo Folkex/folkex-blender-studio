@@ -8370,5 +8370,155 @@ export const releases=[
         "frames": 538
       }
     ]
+  },
+  {
+    "id": "132",
+    "topic": "Port flight",
+    "name": "A sheltered landing before the city",
+    "demo": "coast",
+    "time": 1.5,
+    "release": "0.132.0",
+    "before": "0.131.0",
+    "after": "0.132.0",
+    "note": "Four low workshops, pitched roofs and planted edges lead from the wooded inlet into the quay. A stepped walk connects the landing to the old port promenade.",
+    "tip": "Follow the left edge into the port at 1.5 s. Look for the opening through the trees, alternating roof heights, pier posts and the lower walk leading to the first street.",
+    "base": "3def5acea009",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 23,
+        "frames": 2546
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.2,
+        "overBudget": 9,
+        "frames": 3048
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 100,
+          "frames": 1833,
+          "systemBusy": 99.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 27,
+          "frames": 2560,
+          "systemBusy": 83.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 23,
+          "frames": 2546,
+          "systemBusy": 82.9
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 48,
+          "frames": 1989,
+          "systemBusy": 99.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.2,
+          "overBudget": 9,
+          "frames": 3048,
+          "systemBusy": 77.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3818,
+          "systemBusy": 59.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 286,
+        "triangles": 2243362,
+        "estimatedImmutable2DMiB": 41.67
+      },
+      {
+        "draws": 292,
+        "triangles": 2248318,
+        "estimatedImmutable2DMiB": 42.0
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3000
+      },
+      "intervals": 3000,
+      "median": 6.6,
+      "p95": 13.3,
+      "missed": 29
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1185
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.9,
+        "frames": 800
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 625
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.6,
+        "frames": 414
+      }
+    ]
   }
 ];

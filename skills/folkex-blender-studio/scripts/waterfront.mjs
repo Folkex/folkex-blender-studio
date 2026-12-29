@@ -101,6 +101,49 @@ export function quayFeet(lots){
   }
   return {rims,beds,ties};
 }
+// Small waterfront workshops on the protected western side of the inlet.
+// Box rows are x, y, z, width, height, length, yaw, tint, roll.
+export function landingPlan(){
+  const parts=[],shrubs=[],doors=[];
+  const part=(x,y,z,w,h,l,color,roll=0)=>parts.push([x,y,z,w,h,l,0,color,roll]);
+  const wood=0x97684c,slate=0x394e54;
+  // A continuous pier with steps down to the old port sidewalk.
+  part(-54,3.69,-268,4.7,.62,48,0xb5906c);
+  for(let j=0;j<9;j++){
+    const d=244+j*5.9;
+    for(const x of [-52,-56])part(x,1.14,-d,.39,5.7,.45,slate);
+    part(-52,4.54,-d,.18,1.1,.18,wood);
+  }
+  part(-52,5.04,-268,.14,.15,47.8,wood);
+  for(let j=0;j<9;j++)part(-54.85,3.6-.16*j,-292.5-j,5.7,.48,1.03,0xa2a396);
+  part(-59,3.7,-246,8,.6,3.1,wood);
+  const plots=[[251,6.6,7.6,6.1],[261,8.6,9.9,8.4],[273.5,10.1,11.4,6.9],[286,7.5,9.4,7.7]];
+  for(const [i,[d,w,l,h]] of plots.entries()){
+    const x=-58.1-w/2,z=-d,top=4+h;
+    const roof=[0xba5935,0x515e68,0x99412a,0xcc7746][i];
+    part(x+.8,3.51,z,w+3.4,.98,l+1,0x76665a);
+    for(const s of [-1,1])for(const t of [-1,1])
+      part(x+s*w*.41,.82,z+t*l*.41,.63,5.5,.61,slate);
+    part(x,4+h*.5,z,w,h,l,i%2?0xc69b6b:0xf0d5ab);
+    for(const s of [-1,1]){
+      const pitch=.41+.055*(i%2);
+      part(x+s*w*.25,top+Math.tan(pitch)*w*.25,z,(w*.5+.75)/Math.cos(pitch),.48,l+1,roof,-s*pitch);
+      part(-58,top-1.92,z+s*l*.28,.25,1.45,1.7,slate);
+      part(x,top+.58,z+s*(l*.5-.1),w*.54,1.22,.24,wood);
+      part(x,top-2.3,z+s*(l*.5+.03),w*.47,1.9,.19,slate);
+    }
+    part(x-w*.19,top+1.32,z-1,.89,3.62,.93,slate);
+    part(-58,5.42,z,.22,2.84,1.85,wood);
+    part(-57.3,7,z,1.7,.16,2.76,roof,-.11);
+    doors.push([-58,4,z]);
+    for(let j=0;j<4;j++){
+      const u=-56.82+.35*Math.sin(j*4);
+      shrubs.push([u,4.57,z+l*.39+.25*Math.cos(j*3),.83,1+.44*Math.sin(j),.85,0,0x51793f]);
+    }
+    part(-56.86,4.23,z+l*.39,1.14,.48,1.68,slate);
+  }
+  return {parts,shrubs,doors};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -115,6 +158,13 @@ export function waterfront(T,lots){
     });
     parent.add(mesh);
     return mesh;
+  }
+  const landing=new T.Group();
+  if(lots[0]?.zone){
+    const {parts,shrubs}=landingPlan();
+    batch(landing,parts,0xffffff);
+    batch(landing,shrubs,0xffffff,false,new T.IcosahedronGeometry(1));
+    shore.add(landing);
   }
   const ribs=[],cornices=[],awnings=[],louvers=[],trees=[],stems=[],lamps=[],poles=[],berths=[];
   for(const {x,z,w,h,l,tone} of lots){
@@ -281,6 +331,7 @@ export function waterfront(T,lots){
       }
       shade.instanceMatrix.needsUpdate=tyres.instanceMatrix.needsUpdate=true;
     }
+    landing.visible=!!(e.hamlet&&e.inletShape&&e.localStone&&e.outcrops);
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;
     walk.visible=!!(e.streets&&lots[0]?.zone);basic.visible=!walk.visible;
     span.visible=walk.visible&&!!e.bridges;

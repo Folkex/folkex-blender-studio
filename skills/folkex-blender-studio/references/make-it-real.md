@@ -354,6 +354,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Weathered rock at the tide line.** Enable tideline together with the local stone and shaped inlet on the surface options passed to inlet.update. The example intersects the indexed bank with sea level at zero and reserves 43 m either side of the flight axis. Use tideSites only after calibrating those dimensions. The instanced rocks share the existing material and dispose with the inlet. [See 0.131.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v131).
 
+**A sheltered landing before the city.** Enable hamlet on the shaped inlet and the district waterfront. The sample uses two instanced batches from landingPlan. Fit their elevations and the end of the walk to the local tidal datum and pavement before reuse. The route and road lanes remain separate. Hide the landing to restore the previous harbour approach. [See 0.132.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v132).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

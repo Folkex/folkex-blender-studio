@@ -61,3 +61,16 @@ test("Shore contact geometry leaves the navigation lane open",()=>{
     assert.ok(Math.abs(x)-w/2>40&&Number.isFinite(y+z)&&w>0&&h>0&&l>0);
   }
 });
+
+import {landingPlan} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+test("pier, workshop doors and promenade join outside the channel and before the bridge",()=>{
+  const {parts,shrubs,doors}=landingPlan();
+  assert.equal(doors.length,4);
+  for(const [x,y,z,w,h,l] of [...parts,...shrubs]){
+    assert.ok(x+w/2< -49&&z-l/2> -303&&y+h/2<18);
+  }
+  for(const [x,y,z] of doors){
+    const deck=parts.find(([px,py,pz,w,h,l])=>pz===z&&py<4&&px+w/2>=-56.35&&px-w/2<x&&Math.abs(py+h/2-y)<.05);
+    assert.ok(deck);
+  }
+});

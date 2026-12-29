@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.132.0 · A sheltered landing before the city · 29 December 2026
+
+- Four low workshops, pitched roofs and planted edges lead from the wooded inlet into the quay. A stepped walk connects the landing to the old port promenade.
+- [Matched image, film and timings](docs/interactive.md#v132).
+
 ## 0.131.0 · Weathered rock at the tide line · 29 December 2026
 
 - Eroded projections emerge from the surveyed waterline below a broken salt band. Dark wet bases contrast with dry faces and the two shores have different profiles.

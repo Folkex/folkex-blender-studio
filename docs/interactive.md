@@ -107,6 +107,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.129.0](#v129) | Snow chutes and damp seams | [Still](preview/mir-129.png) · [Movie](video/mir-129.mp4?raw=1) | 13.3 → 13.3 |
 | [0.130.0](#v130) | Mixed-age stands and clearings | [Still](preview/mir-130.png) · [Movie](video/mir-130.mp4?raw=1) | 13.2 → 13.4 |
 | [0.131.0](#v131) | Weathered rock at the tide line | [Still](preview/mir-131.png) · [Movie](video/mir-131.mp4?raw=1) | 10.0 → 10.0 |
+| [0.132.0](#v132) | A sheltered landing before the city | [Still](preview/mir-132.png) · [Movie](video/mir-132.mp4?raw=1) | 13.3 → 10.2 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3468,3 +3469,44 @@ The seeded inlet has 134 placements on the left and 113 on the right. The conser
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `tideline` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check131 d84d8e849d1a 0.131.0 0.6 tideline`.
 
 ![Weathered rock at the tide line at 0.6 s, 0.130.0 left and 0.131.0 right](preview/mir-131.png)
+
+<a id="v132"></a>
+
+## 0.132.0 · A sheltered landing before the city
+
+**[coast · 20 s comparison video](video/mir-132.mp4?raw=1)** · 0.131.0 → 0.132.0 · Still at 1.5 s.
+
+Four low workshops, pitched roofs and planted edges lead from the wooded inlet into the quay. A stepped walk connects the landing to the old port promenade. Follow the left edge into the port at 1.5 s. Look for the opening through the trees, alternating roof heights, pier posts and the lower walk leading to the first street.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.131.0 | 6.7 | 13.3 | 23 / 2546 | 2,243,362 | 286 | 82.9% |
+| 0.132.0 | 6.6 | 10.2 | 9 / 3048 | 2,248,318 | 292 | 77.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 1.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.131.0 | 1 | 10.0 | 16.7 | 100 / 1833 | 99.4% |
+| 0.131.0 | 2 | 6.7 | 10.2 | 27 / 2560 | 83.7% |
+| 0.131.0 | 3 | 6.7 | 13.3 | 23 / 2546 | 82.9% |
+| 0.132.0 | 1 | 10.0 | 13.4 | 48 / 1989 | 99.3% |
+| 0.132.0 | 2 | 6.6 | 10.2 | 9 / 3048 | 77.2% |
+| 0.132.0 | 3 | 3.4 | 10.0 | 4 / 3818 | 59.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1185 frames) · Medium 9.9 ms (800 frames) · High 10.0 ms (625 frames) · Ultra 13.6 ms (414 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 29 late intervals in 3000. Tier counts {'high': 3000}.
+
+[0.6 s](preview/mir-132-at-0.6.png) · [2.55 s](preview/mir-132-at-2.55.png)
+
+At 1.5 s, 8,448 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The route passes the workshops on the left, leaving only a roof edge at the bottom of the 2.55 s frame. The landing check verifies that each door meets a supporting deck and the path remains before the bridge. No new collision or traffic surface is added. The sampled aircraft envelope test, `node examples/make-it-real/verify-channel.mjs`, returned positive clearance at all three crossings. Its smallest sampled vertical gap was 1.84 m at the central bridge. This sample does not cover every possible input.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `hamlet` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check132 3def5acea009 0.132.0 1.5 hamlet`.
+
+![A sheltered landing before the city at 1.5 s, 0.131.0 left and 0.132.0 right](preview/mir-132.png)

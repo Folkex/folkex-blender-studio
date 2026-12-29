@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
+import {carTrim} from "./trim-data.mjs";
 import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {CSM} from "three/addons/csm/CSM.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
@@ -11,7 +13,7 @@ export function create(T,renderer){
   const world=new T.Scene(),camera=new T.PerspectiveCamera(55,16/9,.25,650);
   const rand=random(197),sky=winterSky(T),track=treadMap(T),post=roadFinish(T,renderer,1280,720);
   const car=coupe(T),field=new T.Group();
-  world.add(car.root,field);
+  const kit=trim(T,car.root,carTrim);world.add(car.root,field);
   const sun=new T.DirectionalLight(0xffdfad,2.2);
   sun.position.set(40,29,-60);world.add(sun,new T.HemisphereLight(0xd1e8ff,0xa6c8e5,.86));
   world.fog=new T.FogExp2(0xf3e7dc,.0052);
@@ -186,6 +188,7 @@ export function create(T,renderer){
   function draw(p,e,before,tier="ultra"){
     forest(p.d,tier);
     const v=before?{}:e;
+    kit.root.visible=!!v.trim;
     const {x,d,t}=p;
     const here=center(d)+x;flags.lamps.value=!!v.beams;flags.origin.value.set(x,d);
     car.root.position.set(here,.015,-d);
@@ -217,7 +220,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,...driver(),adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:winterLayers,draw,
+  return {world,...driver(),adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

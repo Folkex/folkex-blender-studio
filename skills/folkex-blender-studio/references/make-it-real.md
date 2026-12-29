@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Blender vehicle details
+
+Use [trim.mjs](../scripts/trim.mjs). Pass indexed local meshes to `trim(T, parent, parts)` with `[finish, color, metalness, roughness, xyz, indices]` rows. Toggle `root.visible` or call `dispose()` to remove the kit. The parts share the vehicle pivot. Keep the source model and collision shapes intact. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v39).
+
 ### Wind in the pines
 
 Use [woodland.mjs](../scripts/woodland.mjs). Call `woodland(T, points)` with `[x, groundY, distance, height]` rows. Attach `root` and call `update(seconds, cameraDistance, enabled, range)` each frame with a positive range multiplier. The reference route follows negative Z. Branch tips respond to a shared world-space wind field. `dispose()` releases the owned meshes, geometry and material. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v38).

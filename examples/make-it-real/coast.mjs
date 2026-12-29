@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
+import {jetTrim} from "./trim-data.mjs";
 import {harbour,channelWater} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
 import {outdoorLayers} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
 import {surfacePass} from "../../skills/folkex-blender-studio/scripts/physical.mjs";
@@ -11,6 +13,7 @@ export function create(T,renderer){
   // Keep overlapping nozzle trim in a fixed draw order across material swaps.
   let order=0;
   jet.traverse(o=>{if(o.isMesh)o.renderOrder=++order});
+  const kit=trim(T,jet,jetTrim);
   const sun=new T.DirectionalLight(0xffc28d,3.2),direction=[.18,.25,-1];
   sun.position.fromArray(direction);
   const air=outdoorLayers(T,{direction,altitude:670,cover:.48,cloudSteps:48});
@@ -37,6 +40,7 @@ export function create(T,renderer){
     const e=before?{}:flags,t=p.t,z=-p.d*3.23,x=11*Math.sin(t*.91)+p.x*2.6;
     const y=39+7*Math.sin(.68*t)+Math.max(0,t-13)*7;
     jet.position.set(x,y,z);jet.rotation.set(.04,-.103*Math.cos(t*.91),.35*Math.sin(t*.91)-.2*p.steer);
+    kit.root.visible=!!e.trim;
     jet.userData.exhaust(t,!!e.exhaust);
     camera.position.set(x+6*Math.cos(t*.65),y+8,z+25);
     camera.lookAt(x*.77,y-2,z-22);
@@ -51,7 +55,7 @@ export function create(T,renderer){
     renderer.render(screen,ortho);
   }
   return {world,...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
-    layers:[["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
+    layers:[["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
       ["reflections","Water reflections"],["waves","Wave normals"],["clouds","Cloud volume"],["finish","Jet surfaces"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.23*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};

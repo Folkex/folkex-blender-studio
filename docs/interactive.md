@@ -12,6 +12,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | --- | --- | --- | ---: |
 | [0.37.0](#v37) | Alpine terrain | [Still](preview/mir-37.png) · [Movie](video/mir-37.mp4?raw=1) | 10.1 → 10.1 |
 | [0.38.0](#v38) | Wind in the pines | [Still](preview/mir-38.png) · [Movie](video/mir-38.mp4?raw=1) | 6.8 → 6.8 |
+| [0.39.0](#v39) | Blender vehicle details | [Still](preview/mir-39.png) · [Movie](video/mir-39.mp4?raw=1) | 9.9 → 6.9 |
 <!-- ledger -->
 
 ## Original studies
@@ -151,3 +152,20 @@ The left bank at 10 s shows the change from repeating narrow cones to broader, i
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `wood` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check38 af111772428b 0.38.0 10 wood`.
 
 ![Wind in the pines at 10 s, 0.37.0 on the left and 0.38.0 on the right](preview/mir-38.png)
+
+<a id="v39"></a>
+
+## 0.39.0 · Blender vehicle details
+
+**[rally · 20 s comparison video](video/mir-39.mp4?raw=1)** · 0.38.0 → 0.39.0 · Still at 6 s.
+
+At 6 s the coupe gains louvres, segmented tail lamps, a badge, diffuser fins and recessed tailpipes. The jet kit is available in both flight studies. The comparison measures the rally only. The kits add detail to existing bodies and retain their silhouettes.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.38.0 | 3.4 | 9.9 | 12 / 4318 |
+| 0.39.0 | 3.4 | 6.9 | 15 / 4290 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `trim` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `rally build/check39 51c5940a717c 0.39.0 6 trim`.
+
+![Blender vehicle details at 6 s, 0.38.0 on the left and 0.39.0 on the right](preview/mir-39.png)

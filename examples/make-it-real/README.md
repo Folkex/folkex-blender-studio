@@ -896,3 +896,7 @@ node examples/make-it-real/compare-release.cjs chase build/check37 2cbcdfcf8284 
 ```
 
 Check out the target revision to reproduce an earlier release. Arguments select the scene, output folder, previous commit, current label, still time and comma-separated switch names. Only the generated comparison PNG and MP4 belong in the evidence folders. Keep raw reports local. Inspect transitions and the full frame on a target device in addition to automated equality checks.
+
+## Vehicle authoring
+
+Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python examples/make-it-real/coachwork.py` in a scratch checkout with Blender 5.3. This regenerates `trim-data.mjs` and an editable `build/coachwork.blend`. The separated parts use metres. Only the local mesh vertices are exported. Check `tests/trim.test.mjs` before bundling.

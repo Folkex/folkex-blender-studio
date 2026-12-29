@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.39.0 · Blender vehicle details · 29 December 2026
+
+- Fit Blender-authored nozzle rings, hinges, lamp guards, slats and exhaust trim to the original jet and coupe.
+- See the [matched comparison and validation](docs/interactive.md#v39).
+
 ## 0.38.0 · Wind in the pines · 29 December 2026
 
 - Build instanced crowns with irregular branch sprays, wind and distance-based detail for the pursuit valley.

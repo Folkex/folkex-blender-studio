@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+[Blender vehicle details](references/make-it-real.md#blender-vehicle-details) · Fit Blender-authored nozzle rings, hinges, lamp guards, slats and exhaust trim to the original jet and coupe.
+
 [Wind in the pines](references/make-it-real.md#wind-in-the-pines) · Build instanced crowns with irregular branch sprays, wind and distance-based detail for the pursuit valley.
 
 [Alpine terrain](references/make-it-real.md#alpine-terrain) · Shape ridged terrain and river banks around a protected chase route.

@@ -65,3 +65,26 @@ test("Receiver lighting releases an inherited hook before a vehicle is repainted
   assert.equal(Object.hasOwn(jet.material,"customProgramCacheKey"),false);
   jet.geometry.dispose();jet.material.dispose();
 });
+
+test("receiver and water contrast follow the same switch and release cleanly",()=>{
+  const root=new T.Scene(),face=new T.Mesh(new T.BoxGeometry(),new T.MeshStandardMaterial());
+  root.add(face);
+  const source="vec2 p=vWorld.xz*vec2(.23,.65); grad*=uChop; peak*7.5+glitter*.42";
+  const water={fragmentShader:source,uniforms:{}};
+  const light=cloudBanks(T,root,null,{winter:true,direction:new T.Vector3(.3,.5,-.2),water});
+  light.update(3,true,.9,true);
+  const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <lights_fragment_end>"};
+  face.material.onBeforeCompile(shader);
+  assert.match(shader.fragmentShader,/directSpecular=shine/);
+  assert.match(water.fragmentShader,/p\+=drift/);
+  assert.equal(shader.uniforms.cloudRim,water.uniforms.cloudRim);
+  assert.equal(water.uniforms.cloudRim.value,true);
+  light.update(3,true,.9,false);
+  assert.equal(shader.uniforms.cloudRim.value,false);
+  light.update(3,false,1,true);
+  assert.equal(shader.uniforms.cloudRim.value,false);
+  light.dispose();
+  assert.equal(water.fragmentShader,source);
+  assert.equal(water.uniforms.cloudRim,undefined);
+  face.geometry.dispose();face.material.dispose();
+});

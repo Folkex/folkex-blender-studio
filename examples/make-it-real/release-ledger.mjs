@@ -7168,5 +7168,155 @@ export const releases=[
         "frames": 545
       }
     ]
+  },
+  {
+    "id": "124",
+    "topic": "Mountain pursuit",
+    "name": "Cloud shade and surface highlights",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.124.0",
+    "before": "0.123.0",
+    "after": "0.124.0",
+    "note": "Sunlit rock, shaded vegetation, glazing and snow receive a common contrast response. A shoulder on direct specular light reduces bright peaks. The port and river now vary chop across the surface.",
+    "tip": "Follow the sun patch across the river and the jet. Compare reflections off the quay and the shaded edge of the snow road in the two other films. Bright-pixel counts include the sky and water as well as the subject.",
+    "base": "32c37dd240b5",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.2,
+        "p95Ms": 16.7,
+        "overBudget": 135,
+        "frames": 1629
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 111,
+        "frames": 1551
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 37,
+          "frames": 1905,
+          "systemBusy": 85.8
+        },
+        {
+          "medianMs": 13.2,
+          "p95Ms": 16.7,
+          "overBudget": 135,
+          "frames": 1629,
+          "systemBusy": 90.5
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 17,
+          "overBudget": 162,
+          "frames": 1542,
+          "systemBusy": 92.8
+        }
+      ],
+      [
+        {
+          "medianMs": 13.2,
+          "p95Ms": 16.7,
+          "overBudget": 91,
+          "frames": 1665,
+          "systemBusy": 91.7
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 111,
+          "frames": 1551,
+          "systemBusy": 92.5
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.8,
+          "overBudget": 176,
+          "frames": 1460,
+          "systemBusy": 96.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 206,
+        "triangles": 2712936,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 206,
+        "triangles": 2712936,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1563
+      },
+      "intervals": 1563,
+      "median": 13.3,
+      "p95": 16.7,
+      "missed": 127
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 539
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 425
+      },
+      {
+        "level": "high",
+        "p95Ms": 20,
+        "frames": 255
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 23.1,
+        "frames": 249
+      }
+    ]
   }
 ];

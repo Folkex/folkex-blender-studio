@@ -131,15 +131,21 @@ export function cloudBanks(T,world,sky,{direction=null,water=null,winter=false}=
   sheet.minFilter=sheet.magFilter=T.LinearFilter;sheet.needsUpdate=true;
   const flow={value:new T.Vector4()},active={value:false},baseline={value:1};
   const cloudDebug={value:0};
-  const uniforms={cloudDebug,cloudTile:{value:sheet},cloudFlow:flow,cloudGain:baseline,cloudShade:active};
+  const contrast={value:false};
+  const uniforms={cloudRim:contrast,cloudDebug,cloudTile:{value:sheet},cloudFlow:flow,cloudGain:baseline,cloudShade:active};
   const code=`uniform int cloudDebug;
     uniform sampler2D cloudTile;
     uniform vec4 cloudFlow;
     uniform float cloudGain;
-    uniform bool cloudShade;
+    uniform bool cloudShade,cloudRim;
+    float cascadeLight(float sampleValue){
+      float edge=smoothstep(.68,.97,sampleValue);
+      return clamp(sampleValue*(.76+.26*edge),.48,1.);
+    }
     float cloudAt(vec3 point){
       vec2 uv=(point.xz-point.y*cloudFlow.xy+cloudFlow.zw)/vec2(${width}.0,${span}.0)+vec2(.5,.85);
-      return texture2D(cloudTile,clamp(uv,0.,1.)).r;
+      float base=texture2D(cloudTile,clamp(uv,0.,1.)).r;
+      return cloudRim?cascadeLight(base):base;
     }
   `;
   const records=new Map();
@@ -177,6 +183,14 @@ export function cloudBanks(T,world,sky,{direction=null,water=null,winter=false}=
             reflectedLight.directDiffuse*=k/cloudGain;
             reflectedLight.directSpecular*=k/cloudGain;
             reflectedLight.indirectDiffuse*=1.+.22*(cloudGain-k);
+            if(cloudRim){
+              float lee=clamp(1.-k,0.,1.);
+              reflectedLight.indirectDiffuse*=vec3(1.-.36*lee,1.-.1*lee,1.+.21*lee);
+              reflectedLight.directDiffuse*=vec3(1.02,.994,.955);
+              vec3 shine=reflectedLight.directSpecular;
+              float energy=max(shine.r,max(shine.g,shine.b));
+              reflectedLight.directSpecular=shine/(1.+.21*max(energy-1.12,0.));
+            }
           }
         `).replace("#include <opaque_fragment>",`
           if(cloudDebug==1)outgoingLight=reflectedLight.directDiffuse+reflectedLight.directSpecular;
@@ -193,14 +207,34 @@ export function cloudBanks(T,world,sky,{direction=null,water=null,winter=false}=
   const old=water?.fragmentShader;
   if(water){
     Object.assign(water.uniforms,uniforms);
-    water.fragmentShader=code+old.replace("peak*7.5+glitter*.42",
-      "(peak*7.5+glitter*.42)*(cloudShade?cloudAt(vWorld):1.)").replace(
+    const waves=old.replace("vec2 p=vWorld.xz*vec2(.23,.65);",`
+      vec2 p=vWorld.xz*vec2(.23,.65);
+      if(cloudRim){
+        vec2 drift=sin(vWorld.zx*vec2(.049,.087)+.49*cos(vWorld.xz*.126));
+        p+=drift*vec2(2.3,1.6);
+      }`).replace("grad*=uChop",`
+      if(cloudRim){
+        float reach=smoothstep(.14,.92,cloudAt(vWorld));
+        grad*=mix(.41,1.,reach)*(.82+.22*sin(vWorld.z*.063+vWorld.x*.14));
+      }
+      grad*=uChop`).replace("vec2 chop=wp.xz+.23*vec2(a,b);",`
+      vec2 chop=wp.xz+.23*vec2(a,b);
+      if(cloudRim){
+        vec2 crossSea=vec2(cos(.08*wp.z+.16*t),sin(.19*wp.x-.075*t));
+        chop+=crossSea*vec2(.91,1.27);
+        float shelter=smoothstep(23.,58.,abs(wp.x));
+        swellBand.yz*=1.-.46*shelter;
+        n.xz+=.023*crossSea*(1.-.68*shelter);
+      }`);
+    water.fragmentShader=code+waves.replace("peak*7.5+glitter*.42",
+      "(peak*(cloudRim?4.2:7.5)+glitter*.42)*(cloudShade?cloudAt(vWorld):1.)").replace(
       "water+glint*vec3","water+glint*(cloudShade?cloudAt(wp):1.)*vec3");
     water.needsUpdate=true;
   }
   return {bind:install,unbind:root=>root.traverse(o=>release(o.material)),
     inspect(mode=0){cloudDebug.value=mode},probe(p,t){return sample(...lightShift(p,dir,h,t))},
-    update(t,on,gain=1){
+    update(t,on,gain=1,soft=false){
+      contrast.value=!!(on&&soft&&(winter||sky.visible));
       if(!installed){install(world);installed=true}
       active.value=!!on&&(winter||sky.visible);baseline.value=gain;
       const [x,z]=lightShift({x:0,y:0,z:0},dir,h,t);

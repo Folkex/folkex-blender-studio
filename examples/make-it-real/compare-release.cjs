@@ -164,7 +164,7 @@ async function run(){
           ctx.fillText(d.state().hud,(i+1)*width-230,26);
         }
         if(states[0]!==states[1])throw Error("Simulation or camera drift at "+t);
-        if(!still&&["0.94.0","0.109.0"].includes(labels[1])){
+        if(!still&&["0.94.0","0.109.0","0.124.0"].includes(labels[1])){
           const pixels=ctx.getImageData(width,bar,width,h).data;
           let n=0,lum=0,white=0;
           for(let y=2;y<h;y+=6)for(let x=3;x<width;x+=6){
@@ -243,7 +243,18 @@ async function run(){
       assert.ok(Number.isFinite(closest)&&closest>=43);console.log("Closest bank vertex",closest);
       fs.writeFileSync(path.join(out,"inlet.json"),JSON.stringify({closest}));
     }
-    if(effect==="sheet"&&scene==="chase"){
+    if(effect==="lightBalance"&&scene!=="coast"){
+      const ungraded=await page.evaluate(({scene,time})=>{
+        const labels=scene==="rally"?["grade","blur"]:["film","motion"];
+        const boxes=views.flatMap(v=>labels.map(k=>v.ownerDocument.querySelector('#layers input[name="'+k+'"]')));
+        for(const b of boxes)b.click();
+        const rgb=drawPair(time,960,true);
+        for(const b of boxes)b.click();
+        return rgb;
+      },{scene,time});
+      fs.writeFileSync(path.join(out,"ungraded.png"),Buffer.from(ungraded,"base64"));
+    }
+    if(["sheet","lightBalance"].includes(effect)&&scene==="chase"){
       for(const [i,mode] of ["scene","direct","transmission","clear"].entries()){
         const data=await page.evaluate(i=>{
           const d=demos[1];d.game.lightView(i);d.seek(false,6);
@@ -523,7 +534,7 @@ async function run(){
     encoder.stdin.end();assert.equal((await done)[0],0);encoder=null;
     const log=cp.execFileSync(ff,["-v","error","-xerror","-i",movie,"-progress","pipe:1","-f","null","-"],{encoding:"utf8"});
     assert.match(log,/frame=480\s/);assert.match(log,/out_time=00:00:20\.000000/);
-    if(["0.94.0","0.109.0"].includes(version))fs.writeFileSync(path.join(out,"trace.json"),
+    if(["0.94.0","0.109.0","0.124.0"].includes(version))fs.writeFileSync(path.join(out,"trace.json"),
       JSON.stringify(await page.evaluate(()=>exposureTrace)));
     const input=await page.evaluate(()=>{
       const d=demos[1],p=d.game.player();d.game.reset();

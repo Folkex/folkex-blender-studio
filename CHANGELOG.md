@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.124.0 · Cloud shade and surface highlights · 29 December 2026
+
+- Sunlit rock, shaded vegetation, glazing and snow receive a common contrast response. A shoulder on direct specular light reduces bright peaks. The port and river now vary chop across the surface.
+- [Matched image, film and timings](docs/interactive.md#v124).
+
 ## 0.123.0 · Reflected traffic and grouped rooms · 29 December 2026
 
 - Near panes include moving vehicle sides, launch hulls and tree silhouettes. Lighting and blinds group by building use and floor.

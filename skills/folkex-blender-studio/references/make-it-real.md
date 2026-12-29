@@ -336,6 +336,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Reflected traffic and grouped rooms.** Use reflectedTrees with the same streetPlan and sample lane at the host replay time for both launches and vehicles. Keep water reflections independent. Limit proxy rays to the local street and fade into the off-screen skyline. The approximations omit occluders outside that set. [See 0.123.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v123).
 
+**Cloud shade and surface highlights.** Use the last cloudBanks.update flag for lightBalance with the spatial sheet enabled. Check the direct and transmission passes before grading. Keep the reflected environment in the water pass and attenuate its local highlight once. River shelter is estimated from the local field and port shelter from channel position. [See 0.124.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v124).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

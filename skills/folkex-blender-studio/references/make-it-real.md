@@ -362,6 +362,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Shop thresholds, awnings and service bays.** Use shopRows with the same measured waterfront lots as the district. The shops switch replaces the previous strips under the street layer. Leave the central entrance open, shorten canopies as the road approaches and verify both directions of traffic on the host street. [See 0.135.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v135).
 
+**Sheltered waves and reflected sunlight.** Enable fetchWaves with surf for both displacement and shading. Use negative Z down the inlet, in metres. Adapt the entrance and breakwater distances in shelterFactor and the CPU check fetchScale together. Keep the sky fallback when a screen-space ray misses. Turning the feature off restores the previous wave trains. [See 0.136.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v136).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

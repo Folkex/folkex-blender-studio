@@ -8970,5 +8970,155 @@ export const releases=[
         "frames": 486
       }
     ]
+  },
+  {
+    "id": "136",
+    "topic": "Port flight",
+    "name": "Sheltered waves and reflected sunlight",
+    "demo": "coast",
+    "time": 11.5,
+    "release": "0.136.0",
+    "before": "0.135.0",
+    "after": "0.136.0",
+    "note": "Different wave trains cross at sea and soften beside the quay. Each moving stern leaves a short turbulent center inside its longer wake. The sun streak spreads along the view and distant capillary detail fades with the pixel footprint. Reflections fade into the environment at the screen edge.",
+    "tip": "Follow the sunlight between 6.5 and 11.5 s, then inspect the water at 17 s. Compare the boat wake and the edge of the nearest building reflection. The low-frequency field uses analytic gravity-wave dispersion and a spatial envelope.",
+    "base": "12adb7ca7fb9",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.4,
+        "overBudget": 23,
+        "frames": 2409
+      },
+      {
+        "medianMs": 9.7,
+        "p95Ms": 13.4,
+        "overBudget": 28,
+        "frames": 2308
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 27,
+          "frames": 2210,
+          "systemBusy": 92
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 23,
+          "frames": 2409,
+          "systemBusy": 79.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 18,
+          "frames": 2553,
+          "systemBusy": 75
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 40,
+          "frames": 2133,
+          "systemBusy": 93.9
+        },
+        {
+          "medianMs": 9.7,
+          "p95Ms": 13.4,
+          "overBudget": 28,
+          "frames": 2308,
+          "systemBusy": 86.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13,
+          "overBudget": 6,
+          "frames": 2596,
+          "systemBusy": 73.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 242,
+        "triangles": 1050498,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 242,
+        "triangles": 1050498,
+        "estimatedImmutable2DMiB": 42.01
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2401
+      },
+      "intervals": 2401,
+      "median": 6.8,
+      "p95": 13.4,
+      "missed": 29
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 905
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 542
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 454
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 500
+      }
+    ]
   }
 ];

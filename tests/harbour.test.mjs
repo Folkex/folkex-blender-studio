@@ -298,3 +298,14 @@ test("waterfront buildings span both opaque and glazed finish families",()=>{
     for(const code of codes)assert.ok(skins.has(code));
   }
 });
+
+import {fetchScale} from "../skills/folkex-blender-studio/scripts/swell.mjs";
+test("waves shelter continuously through both quays and recover at sea",()=>{
+  assert.throws(()=>fetchScale(Infinity,-640));
+  assert.equal(fetchScale(48,-1600),1);
+  assert.ok(fetchScale(-52,-600)<fetchScale(0,-600));
+  for(let d=100;d<1570;d++){
+    const a=fetchScale(54,-d),b=fetchScale(-54,-d-1);
+    assert.ok(a>.18&&a<=1&&Math.abs(a-b)<.011);
+  }
+});

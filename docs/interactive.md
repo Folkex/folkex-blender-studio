@@ -111,6 +111,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.133.0](#v133) | Distinct plots and podiums by district | [Still](preview/mir-133.png) · [Movie](video/mir-133.mp4?raw=1) | 10.0 → 10.0 |
 | [0.134.0](#v134) | Blue glass, warm masonry and metal | [Still](preview/mir-134.png) · [Movie](video/mir-134.mp4?raw=1) | 10.0 → 10.0 |
 | [0.135.0](#v135) | Shop thresholds, awnings and service bays | [Still](preview/mir-135.png) · [Movie](video/mir-135.mp4?raw=1) | 16.6 → 16.6 |
+| [0.136.0](#v136) | Sheltered waves and reflected sunlight | [Still](preview/mir-136.png) · [Movie](video/mir-136.mp4?raw=1) | 13.4 → 13.4 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3642,3 +3643,46 @@ There are 114 storefront bays, including nine service shutters and 105 light str
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shops` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check135 0e9d795708da 0.135.0 6.5 shops`.
 
 ![Shop thresholds, awnings and service bays at 6.5 s, 0.134.0 left and 0.135.0 right](preview/mir-135.png)
+
+<a id="v136"></a>
+
+## 0.136.0 · Sheltered waves and reflected sunlight
+
+**[coast · 20 s comparison video](video/mir-136.mp4?raw=1)** · 0.135.0 → 0.136.0 · Still at 11.5 s.
+
+Different wave trains cross at sea and soften beside the quay. Each moving stern leaves a short turbulent center inside its longer wake. The sun streak spreads along the view and distant capillary detail fades with the pixel footprint. Reflections fade into the environment at the screen edge. Follow the sunlight between 6.5 and 11.5 s, then inspect the water at 17 s. Compare the boat wake and the edge of the nearest building reflection. The low-frequency field uses analytic gravity-wave dispersion and a spatial envelope.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.135.0 | 6.8 | 13.4 | 23 / 2409 | 1,050,498 | 242 | 79.4% |
+| 0.136.0 | 9.7 | 13.4 | 28 / 2308 | 1,050,498 | 242 | 86.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 11.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.135.0 | 1 | 9.9 | 13.4 | 27 / 2210 | 92.0% |
+| 0.135.0 | 2 | 6.8 | 13.4 | 23 / 2409 | 79.4% |
+| 0.135.0 | 3 | 6.7 | 13.3 | 18 / 2553 | 75.0% |
+| 0.136.0 | 1 | 9.9 | 13.4 | 40 / 2133 | 93.9% |
+| 0.136.0 | 2 | 9.7 | 13.4 | 28 / 2308 | 86.5% |
+| 0.136.0 | 3 | 6.7 | 13.0 | 6 / 2596 | 73.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (905 frames) · Medium 10.1 ms (542 frames) · High 13.4 ms (454 frames) · Ultra 13.3 ms (500 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 29 late intervals in 2401. Tier counts {'high': 2401}.
+
+[6.5 s](preview/mir-136-at-6.5.png) · [9.1 s](preview/mir-136-at-9.1.png) · [17 s](preview/mir-136-at-17.png)
+
+At 11.5 s, 199,213 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The water is a procedural surface. It does not model bathymetry, diffraction or off-screen objects. The fragment normal approximates local slopes and suppresses unresolved short waves.
+
+At 17 s, the strongest horizontal frequency accounts for 6.23% of the sampled power before and 2.40% after. An intermediate pass without the wave packets reached 7.39% and showed repeated rows. Use the open water at (522, 447) with width 292 and height 75 in each 960 × 540 half, excluding the header. Take luminance differences between adjacent horizontal pixels, apply a Hann window to each row, average the squared magnitudes of the real FFT, discard bins 0–4 and divide the largest remaining bin by their sum. This measures periodicity in one patch only.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fetchWaves` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check136 12adb7ca7fb9 0.136.0 11.5 fetchWaves`.
+
+![Sheltered waves and reflected sunlight at 11.5 s, 0.135.0 left and 0.136.0 right](preview/mir-136.png)

@@ -232,7 +232,7 @@ async function run(){
     },{effect,time});
     console.log(device,prior,version,proof);
     assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
-    const checkpoints={chase:[.4,2.6,4.9,6,9.8,16.7],rally:[5,8.1,9.5,10.4,12,12.8,16.7],coast:[.6,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5]};
+    const checkpoints={chase:[.4,2.6,4.9,6,9.8,16.7],rally:[5,8.1,9.5,10.4,12,12.8,16.7],coast:[.6,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5,17]};
     for(const t of checkpoints[scene]){
       if(t===time)continue;
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);

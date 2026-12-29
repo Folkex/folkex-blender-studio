@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
 import {lane,streetPlan} from "./waterfront.mjs";
-import {swell,crest,surfGrid} from "./swell.mjs";
+import {swell,crest,surfGrid,coastalSea} from "./swell.mjs";
 // Seeded waterfront layout in metres. Forward is -Z. Keep bridge decks below the flight.
 export function parcels(seed=73,half=54,blocks=18){
   if(!Number.isInteger(seed)||!Number.isFinite(half)||half<15||!Number.isInteger(blocks)||blocks<2||blocks>60)
@@ -1073,14 +1073,14 @@ export function channelWater(T,renderer,w,h){
   const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
   const u={contact:{value:false},wakes:{value:Array.from({length:6},()=>new T.Vector3())},
     t:{value:0},colour:{value:target.texture},depthMap:{value:target.depthTexture},
-    surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
+    fetchWaves:{value:false},surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
   const plane=new T.Mesh(flat,new T.ShaderMaterial({uniforms:u,
-    vertexShader:swell+`varying vec3 wp;void main(){
+    vertexShader:swell+coastalSea+`varying vec3 wp;void main(){
       wp=(modelMatrix*vec4(position,1.)).xyz;
-      if(surf)wp.y+=sea(wp.xz).x;
+      if(surf)wp.y+=shorelineSea(wp.xz).x;
       gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
     }`,
-    fragmentShader:swell+crest+`varying vec3 wp;
+    fragmentShader:swell+coastalSea+crest+`varying vec3 wp;
       uniform sampler2D depthMap,colour;uniform bool ripples,ssr,contact;
       uniform vec3 wakes[6];
       uniform vec2 clip;uniform mat4 projectionMatrix;
@@ -1091,11 +1091,26 @@ export function channelWater(T,renderer,w,h){
         vec3 n=normalize(vec3(.031*b,1.,.072*a)*float(ripples)+vec3(0.,.001,0.));
         vec3 swellBand=vec3(0.);
         if(surf){
-          swellBand=sea(wp.xz);
+          swellBand=shorelineSea(wp.xz);
           vec2 chop=wp.xz+.23*vec2(a,b);
-          swellBand+=train(chop,vec2(-.83,.69),2.6,.021);
-          swellBand+=train(chop,vec2(.1,1.),1.75,.011);
-          n=normalize(vec3(n.x*.83-swellBand.y*.76,1.,n.z*.75-swellBand.z*.74));
+          if(fetchWaves){
+            float footprint=max(length(dFdx(wp.xz)),length(dFdy(wp.xz)));
+            float breeze=1.-smoothstep(.38,2.7,footprint);
+            float fine=1.-smoothstep(.09,.61,footprint);
+            vec2 q=mat2(.86,-.51,.51,.86)*wp.xz;
+            vec2 drift=wavePacket(q*vec2(.39,.24)-vec2(.27,.41)*t);
+            vec2 knots=wavePacket(wp.xz*vec2(.69,.91)+vec2(.32,-.28)*t+drift);
+            vec2 flecks=wavePacket(mat2(.61,.79,-.79,.61)*q*vec2(1.74,2.4)-vec2(.62,.34)*t+knots);
+            vec3 cap=train(chop+2.3*drift,vec2(-.67,.81),3.07,.014)+
+              train(chop-1.7*knots,vec2(.65,.72),2.24,.008);
+            cap.yz+=drift*.061+knots*.122+fine*.183*flecks;
+            swellBand+=cap*breeze*(.54+.46*shelterFactor(wp.xz));
+            n=normalize(vec3(-swellBand.y,.99,-swellBand.z));
+          }else{
+            swellBand+=train(chop,vec2(-.83,.69),2.6,.021);
+            swellBand+=train(chop,vec2(.1,1.),1.75,.011);
+            n=normalize(vec3(n.x*.83-swellBand.y*.76,1.,n.z*.75-swellBand.z*.74));
+          }
         }
         float wash=0.,wall=0.;
         if(contact){
@@ -1111,7 +1126,11 @@ export function channelWater(T,renderer,w,h){
             float rear=p.y*wakes[j].z;
             float trail=smoothstep(1.8,5.,rear)*(1.-smoothstep(9.,32.,rear));
             float line=1.-smoothstep(.07,1.3,abs(abs(p.x)-.98-.23*rear));
-            wash+=trail*line*(.67+.33*cos(2.*rear+wp.x*5.));
+            if(fetchWaves){
+              float ring=cos(2.8*rear-1.4*t+4.3*swellBand.x);
+              float churn=(1.-smoothstep(.38,1.71+rear*.063,abs(p.x)))*(1.-smoothstep(6.,19.,rear));
+              wash+=trail*(line*(.68+.31*ring)+churn*(.44+.29*sin(6.*p.x+ring)));
+            }else wash+=trail*line*(.67+.33*cos(2.*rear+wp.x*5.));
           }
           n=normalize(n+vec3(a,0.,b)*(.06*wall+.093*wash));
         }
@@ -1130,7 +1149,9 @@ export function channelWater(T,renderer,w,h){
             float z=texture2D(depthMap,uv).x;
             float hit=-p.z-clip.x*clip.y/(clip.y-z*(clip.y-clip.x));
             if(hit>=0.&&hit<4.+fi*.86&&z<.99999){
-              reflected=mix(sky,texture2D(colour,uv).rgb,smoothstep(.0,.085,edge));break;
+              float blend=smoothstep(.0,fetchWaves?.133:.085,edge);
+              if(fetchWaves)blend*=1.-smoothstep(.58,1.,hit/(4.+fi*.86));
+              reflected=mix(sky,texture2D(colour,uv).rgb,blend);break;
             }
           }
         }
@@ -1141,7 +1162,11 @@ export function channelWater(T,renderer,w,h){
           vec3 scatter=mix(vec3(.012,.064,.098),vec3(.028,.191,.202),smoothstep(-.45,.51,swellBand.x));
           water=mix(scatter,reflected,.16+.84*fresnel);
           water=mix(water,vec3(.77,.865,.89),foam(wp,swellBand));
-          glint=glint*.49+.19*pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),92.);
+          if(fetchWaves){
+            vec3 h=normalize(normalize(vec3(.18,.25,-1.))-v);
+            vec2 spread=(n.xz-h.xz)*vec2(10.8,6.4);
+            glint=.58*exp(-dot(spread,spread))+.21*glint;
+          }else glint=glint*.49+.19*pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),92.);
         }
         if(contact){
           water*=1.-.38*wall;
@@ -1154,6 +1179,7 @@ export function channelWater(T,renderer,w,h){
       }`}));
   plane.rotation.x=-Math.PI/2;plane.position.z=-1200;
   return {plane,prepare(scene,camera,time,e,quality=2){
+    u.fetchWaves.value=!!(e.fetchWaves&&e.surf);
     u.contact.value=!!(e.contact&&e.life&&e.city);
     if(u.contact.value)u.wakes.value.forEach((p,i)=>{
       const [x,,z,dir]=lane(time,i,true);p.set(x,z,dir);

@@ -39,3 +39,40 @@ export const crest=`
     return clamp(band*(.37+.22*shear+.19*sin(w.z*.57+t))+breaker*.46,0.,.92);
   }
 `;
+
+// Analytic deep-water trains with two prevailing directions. Fade most of
+// the swell at sheltered quay walls. Positions are world metres along -Z.
+export function fetchScale(x,z){
+  if(![x,z].every(Number.isFinite))throw RangeError("Invalid wave sample");
+  const smooth=t=>{const k=Math.min(1,Math.max(0,t));return k*k*(3-2*k)};
+  const channel=smooth((-z-187)/129)*(1-smooth((-z-1210)/174));
+  return 1-channel*(.52+.29*smooth((Math.abs(x)-23)/31));
+}
+export const coastalSea=`
+  uniform bool fetchWaves;
+  float shelterFactor(vec2 q){
+    float inner=smoothstep(187.,316.,-q.y)*(1.-smoothstep(1210.,1384.,-q.y));
+    return 1.-inner*(.52+.29*smoothstep(23.,54.,abs(q.x)));
+  }
+  // Local wave packets bend the short trains. Interpolate both components
+  // continuously in world space to avoid a regular grid in the sun path.
+  vec2 waveSeed(vec2 p){
+    vec3 a=fract(p.xyx*vec3(.1031,.1177,.0973));
+    a+=dot(a,a.yzx+33.33);
+    return fract((a.xx+a.yz)*a.zy)-.5;
+  }
+  vec2 wavePacket(vec2 p){
+    vec2 b=floor(p),f=fract(p),w=f*f*(3.-2.*f);
+    return mix(mix(waveSeed(b),waveSeed(b+vec2(1.,0.)),w.x),
+               mix(waveSeed(b+vec2(0.,1.)),waveSeed(b+vec2(1.)),w.x),w.y);
+  }
+  vec3 shorelineSea(vec2 p){
+    if(!fetchWaves)return sea(p);
+    float zone=shelterFactor(p);
+    vec2 q=p+.79*vec2(sin(dot(p,vec2(.026,.083))-t*.38),cos(dot(p,vec2(.081,-.04))-t*.31));
+    float set=.82+.18*sin(dot(q,vec2(-.039,.028))-t*.37);
+    vec3 longWave=train(q,vec2(.56,.93),23.7,.227)+train(q,vec2(.11,.87),16.1,.116);
+    vec3 crossWave=train(q,vec2(-.91,.53),12.47,.103)+train(q,vec2(-.73,.82),6.8,.042);
+    return zone*(set*longWave+(1.58-set)*crossWave);
+  }
+`;

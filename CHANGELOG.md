@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.136.0 · Sheltered waves and reflected sunlight · 29 December 2026
+
+- Different wave trains cross at sea and soften beside the quay. Each moving stern leaves a short turbulent center inside its longer wake. The sun streak spreads along the view and distant capillary detail fades with the pixel footprint. Reflections fade into the environment at the screen edge.
+- [Matched image, film and timings](docs/interactive.md#v136).
+
 ## 0.135.0 · Shop thresholds, awnings and service bays · 29 December 2026
 
 - Working shops and service shutters sit behind a paved approach. Planted seating areas flank the entrances, leaving the center clear. Mooring hardware follows the existing landings.

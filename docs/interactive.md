@@ -4,7 +4,7 @@ These are original WebGL studies. Each pair uses one clock, one camera and the s
 
 ## Release comparisons
 
-[0.50 to 0.65 in three scenes](#from-050-to-065) · [Final quality levels and input tests](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
+[0.65 to 0.80 in three scenes](#from-065-to-080) · [0.80 performance and input tests](#080-desktop-and-input-checks) · [0.50 to 0.65](#from-050-to-065) · [0.65 measurements](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
 
 Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High tier applies wherever quality tiers are available. Timings measure browser animation intervals, including scheduling. Compare within a row. One run cannot distinguish small changes from normal variation. The target p95 is at most 16.67 ms.
 
@@ -55,7 +55,26 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.77.0](#v77) | Reflected banks and room blinds | [Still](preview/mir-77.png) · [Movie](video/mir-77.mp4?raw=1) | 13.4 → 13.4 |
 | [0.78.0](#v78) | Quay trees and bridge decks | [Still](preview/mir-78.png) · [Movie](video/mir-78.mp4?raw=1) | 10.2 → 13.3 |
 | [0.79.0](#v79) | Depth separation and steady sunlight | [Still](preview/mir-79.png) · [Movie](video/mir-79.mp4?raw=1) | 6.8 → 10.0 |
+| [0.80.0](#v80) | Harbour sunlight and route budgets | [Still](preview/mir-80.png) · [Movie](video/mir-80.mp4?raw=1) | 6.8 → 6.8 |
 <!-- ledger -->
+
+## From 0.65 to 0.80
+
+Same pose on both sides. The left side comes from [0.65.0](https://github.com/Folkex/folkex-blender-studio/commit/88299ec0b7828530ad49133a3f474e5a7d77a19a). The right side comes from 0.80.0. These stills are cumulative and use the enhanced High preset. Use the individual films above to isolate each change.
+
+**Mountain pursuit at 6 s.** Follow the right bank from the low boulders to the cliff. The close wall uses the [Rock Face 03 scan](https://polyhaven.com/a/rock_face_03) by Dario Barresi and Rico Cilliers under [CC0](https://polyhaven.com/license). Branches, cliff geometry and distribution are original. Near mist and distant scattering are controlled separately.
+
+![Mountain pursuit with matched flight state, 0.65 and 0.80](preview/mir-materials-chase.png)
+
+**Ice Run at 5 s.** Inspect the loose snow at the edge of the tyre tracks and the gaps below the canopy. The road shading follows wheel history. Physical steering, grip and collisions stay in the host simulation.
+
+![Ice Run with matched steering and camera, 0.65 and 0.80](preview/mir-materials-rally.png)
+
+**Port flight at 6.5 s.** Compare window frames, glass tints, roadside trees and the bridge. A two-row atlas models the opposite bank in glass. The room interiors are ray-box approximations and exclude moving vehicles from the reflected skyline.
+
+![Port flight over the bridge, 0.65 and 0.80](preview/mir-materials-coast.png)
+
+[Rebuild the cumulative comparisons](../examples/make-it-real/README.md#outdoor-materials-and-visibility) · [Run the four offline demos](../downloads/make-it-real-gallery.zip?raw=1)
 
 ## From 0.50 to 0.65
 
@@ -1080,3 +1099,55 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `depthSun` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check79 ece8d5fc94e4 0.79.0 6 depthSun`.
 
 ![Depth separation and steady sunlight at 6 s, 0.78.0 left and 0.79.0 right](preview/mir-79.png)
+
+<a id="v80"></a>
+
+## 0.80.0 · Harbour sunlight and route budgets
+
+**[coast · 20 s comparison video](video/mir-80.mp4?raw=1)** · 0.79.0 → 0.80.0 · Still at 5 s.
+
+Anchor the afternoon sun to the coast, reuse one shadow across the two views, batch rigid aircraft parts and limit expensive rock and tree geometry by range. Watch the lit and shaded sides of each block and the bridge. Low and Medium retain directional lighting without local port shadows while scaling is enabled. Timings include rigid batching and all enabled layers.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.79.0 | 6.6 | 6.8 | 1 / 3724 | 626,834 | 424 | 78.0% |
+| 0.80.0 | 3.4 | 6.8 | 7 / 4150 | 768,810 | 186 | 83.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1172 frames) · Medium 6.8 ms (830 frames) · Ultra 7.0 ms (686 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `portLight` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check80 bb9c96f46d99 0.80.0 5 portLight`.
+
+![Harbour sunlight and route budgets at 5 s, 0.79.0 left and 0.80.0 right](preview/mir-80.png)
+
+## 0.80 desktop and input checks
+
+The fifteen new releases have a still and a 20-second film each. The comparison runner checked 480 paired simulation, camera and HUD samples per film at 24 fps. FFmpeg decoded each film. The gallery stores 44 consecutive release pairs and five earlier studies. Film links open online. The four demos, 49 stills and saved reports work offline.
+
+These separate normal-speed runs used the extracted archive on Windows with Chrome, Three.js r180, an RTX 2080 Super and a 1280 × 720 drawing buffer. The order below is the order within each route. We measured each tier for 20 seconds after two seconds of warm-up, with video capture off. Geometry and draw counts include the passes at six seconds. CPU load covers all processes on the desktop.
+
+| Study | Tier | Median ms | p95 ms | Over 16.67 ms / intervals | Triangles | Draws | System CPU |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mountain pursuit | High | 6.7 | 10.1 | 32 / 2623 | 1,196,398 | 178 | 92.5% |
+| Mountain pursuit | Low | 3.4 | 6.7 | 23 / 4565 | 296,129 | 60 | 93.6% |
+| Mountain pursuit | Ultra | 6.8 | 13.3 | 29 / 2350 | 1,277,702 | 192 | 95.0% |
+| Mountain pursuit | Medium | 3.5 | 6.8 | 35 / 3749 | 677,306 | 114 | 95.1% |
+| Ice Run | High | 6.6 | 10.0 | 16 / 3235 | 2,631,084 | 305 | 87.9% |
+| Ice Run | Low | 3.4 | 6.7 | 9 / 4813 | 497,218 | 72 | 91.0% |
+| Ice Run | Ultra | 6.6 | 10.1 | 30 / 3082 | 3,112,204 | 305 | 88.7% |
+| Ice Run | Medium | 6.5 | 9.9 | 14 / 3755 | 1,613,990 | 242 | 86.0% |
+| Port flight | High | 6.7 | 10.0 | 20 / 2967 | 771,294 | 186 | 96.4% |
+| Port flight | Low | 3.3 | 6.6 | 3 / 5508 | 105,938 | 42 | 98.0% |
+| Port flight | Ultra | 6.6 | 10.0 | 15 / 3307 | 892,182 | 186 | 90.5% |
+| Port flight | Medium | 6.6 | 10.0 | 50 / 3342 | 447,626 | 128 | 96.5% |
+
+All twelve measured p95 values were below 16.67 ms. Browser callback intervals include scheduling and display effects. Individual late frames remain visible in the counts. The short accelerated checks in each release serve a different purpose and can give different numbers.
+
+The offline test opened all four demos, checked the comparison slider, movie targets and earlier reports, and exercised 81 layer switches across the three adaptive routes.
+
+Two checks in a shared browser reported different PNGs on return to 7 s, first on the coast and later in the rally. Individual replays of the unchanged archive recovered the exact images, including seven rally checks. The [return test](../examples/make-it-real/verify-scenes.cjs) now launches a fresh browser for each route and checks both the WebGL framebuffer and the PNG byte for byte. The first isolated run passed on all three routes, including seeks from 4.9, 13 and 16.7 s. In the second run, the coast differed by one intensity level in one 8-bit channel at one pixel after the 13 s seek. Sixteen additional PNG comparisons each for the coast and rally matched exactly, including repeated draws at 7 s. The third and fourth full isolated runs passed without changes to the archive or comparison criteria. The camera, game state and HUD remained matched. The cause of the intermittent pixel differences is unconfirmed. Retain the strict checks when testing on another device.
+
+Simulated touch at 360 × 800, 390 × 844 and 844 × 390 covered steering, release, HUD space and control layout on all three routes. A physical phone was unavailable. Mobile frame times, thermals and power consumption remain open.
+
+[Method and rebuild commands](../examples/make-it-real/README.md#quality-sweep) · [Skill workflow](../skills/folkex-blender-studio/references/make-it-real.md#materials-and-visibility)

@@ -12,7 +12,7 @@ Activate Folkex Studio in Claude Code or Codex. Describe the desired improvement
 | Architectural viewer | Make the windows reflect in the lake. Keep the camera controls. | Reversible visual changes with quality levels |
 | Live footage with a new object | Place this model on the moving desk and match the sunset. | Camera tracking, occlusion and compositing in the appropriate editor. Verify the insert through motion. |
 
-The left image is the baseline in every pair. Every frame here comes from original Folkex scenes. The public gallery uses original assets. The optional Cycles study below has separate local requirements.
+The left image is the baseline in every pair. Every frame here comes from original Folkex scenes. The public gallery pairs original models with the [CC0 rock scan](#calibrated-outdoor-materials). The optional Cycles study below has separate local requirements.
 
 ## North Passage
 
@@ -877,7 +877,7 @@ Run `node skills/folkex-blender-studio/scripts/project.mjs examples/make-it-real
 
 [Download the gallery](../../downloads/make-it-real-gallery.zip?raw=1), extract it and open `index.html`. Keep the preview and demo folders beside it. File previews inside a ZIP may not run scripts. Use a WebGL 2 browser for the demos.
 
-To rebuild from the repository, use the Node dependencies above and Python 3.11+. Pick new output folders. The builder includes the 14 release pairs and five earlier studies, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
+To rebuild from the repository, use the Node dependencies above and Python 3.11+. Pick new output folders. The builder includes the 44 release pairs and five earlier studies, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
 
 ```sh
 python examples/make-it-real/gallery.py build/gallery
@@ -917,7 +917,7 @@ Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 --pyth
 | High | 0.88 | 8 | 80% | 192 × 448 |
 | Ultra | 1.24 | 18 | 100% | 240 × 560 |
 
-These settings target the three interactive routes. The original glacial demo retains its existing controls. The 0.65 gallery stores 34 comparison images and reports offline. Each release video is available separately from GitHub.
+These settings target the three interactive routes. The original glacial demo retains its existing controls. The 0.80 gallery stores 49 comparison images and reports offline. Each release video is available separately from GitHub.
 
 For a summary still, run the comparison with a trusted base commit and append `--still`. Example command for the pursuit from 0.36 to 0.50 is `node examples/make-it-real/compare-release.cjs chase build/overall-chase 2cbcdfcf8284 0.50.0 10 balance --still`. This mode checks the matched state and switches, then exits before timing and movie export. Use `coast` at 6 seconds with `life` or `rally` at 5 seconds with `ruts` in separate folders.
 
@@ -930,7 +930,7 @@ From the repository root, run `node examples/make-it-real/measure-quality.cjs bu
 Open the [offline gallery](../../downloads/make-it-real-gallery.zip?raw=1) after extracting the whole archive. Choose a build to inspect its published comparison, then open a current demo. For a source integration follow the [environment modules](../../skills/folkex-blender-studio/references/make-it-real.md#environment-workflow). All study geometry is original. No private reference files are needed.
 
 1. **Valley.** At 6 s inspect the wall, water and lead aircraft. Turn off mist and velocity blur for a geometry check. Use Alpine ridges with Jointed cliffs before enabling Mineral relief, Bank boulders, Wet rock and snow, and Grass and shrubs. Compare the 3 s bend and 16.7 s riverbank. Inspect transitions at full speed.
-2. **Winter.** Use Snow relief and Surface planting together. Use Snowy escarpments for the enclosing range and rock clusters. Check tree bases with `node examples/make-it-real/verify-roots.mjs` and inspect the winter scene at 5 s. Use Conifer varieties for the weather and transition layers. Compare near and far silhouettes at 8 s. Ultra retains the full crowns.
+2. **Winter.** Use Snow relief and Surface planting together. Use Snowy escarpments for the enclosing range and rock clusters. Check tree bases with `node examples/make-it-real/verify-roots.mjs` and inspect the winter scene at 5 s. Use Conifer varieties for the weather and transition layers. Compare near and far silhouettes at 8 s. Frosted sprays reduce Ultra detail beyond 112 metres, with a blended handoff.
 3. **Port.** Use Tower blocks with Quay districts for parcel changes. Compare Distinct buildings at 5 s and Glass and rooms with Window lights at 6 s. Promenade detail needs Waterfront life. Compare the bridge at 6.5 s. Keep the old city under the bypass.
 4. **Recheck.** Inspect each level on the real target. If a route misses its budget, reduce the costly layer and measure again. Low also suppresses the lower-bank plants, deep windows and detailed promenade. Vehicle motion, steering and timing stay in the host.
 
@@ -947,3 +947,20 @@ From 0.66 the release runner also samples Low, Medium and Ultra after the High p
 ## Branch library
 
 Run `blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python examples/make-it-real/forest_kit.py` in a clean checkout to rebuild the four original meshes. The generator writes a local editable nursery into build, reopens it with scripts off, checks external links and stores the normalized +Y meshes as `crowns.mjs`. The browser reads packed positions and linear vertex colours, with no Blender dependency. Each pointed spray consists of multiple angled faces. These are flight-distance proxies, without individual botanical needles. Do not export third-party plants with the kit.
+
+## Outdoor materials and visibility
+
+The 0.80 gallery includes the full sequence from 0.65. Reproduce the [three summary stills](../../docs/interactive.md#from-065-to-080) at the repository root with the same review dependencies as the per-release comparisons. Select a fresh folder for each capture.
+
+```powershell
+node examples/make-it-real/compare-release.cjs chase build/all80chase 88299ec0b782 0.80.0 6 depthSun --still
+node examples/make-it-real/compare-release.cjs rally build/all80rally 88299ec0b782 0.80.0 5 powder --still
+node examples/make-it-real/compare-release.cjs coast build/all80coast 88299ec0b782 0.80.0 6.5 portLight --still
+```
+
+1. In pursuit, switch off Valley sun and depth to isolate the near mist. Inspect the right wall at 0.4 s, then the planted slopes at 4.9 s. Keep Scanned stone on for Stone scale blend.
+2. In Ice Run, compare Granular snow with Snow relief active at 5 s. Inspect Frosted sprays at 8.1 s with the conifer, wind and transition layers on. Check roots and steering after switching tiers.
+3. On the coast, use the district, shape and room layers with District finishes and Neighbour reflections. At 5.8 s inspect Window surrounds. At 6.5 s compare the alder foliage, bridge deck and afternoon shadow. Higher tiers add local shadows to the harbour.
+4. Run the quality sweep alone. Use a warm device, note the display refresh and renderer, and repeat any outlier. Retain the timestamp, tier, camera, HUD and overlay state for every comparison. A simulated touch layout cannot establish mobile GPU, battery or thermal performance.
+
+The extracted scene verification opens a new offline browser per route. It reads the default WebGL framebuffer and PNG for exact comparisons after layer changes and repeated seeks. These synchronous readbacks run outside the performance tests. Treat a changed channel as a failure and retain the failing route, timestamp, first byte and peak difference when investigating.

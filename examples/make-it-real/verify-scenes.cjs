@@ -1,19 +1,20 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-// Check the extracted 0.65 demos at each fixed tier before testing touch.
+// Check the extracted 0.80 demos at each fixed tier before testing touch.
 const {chromium}=require("playwright");
 const {pathToFileURL}=require("node:url");
 const {resolve}=require("node:path");
 const assert=require("node:assert/strict");
 async function main(){
-  const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});
-  try{
-    for(const scene of ["chase","rally","coast"]){
+  for(const scene of ["chase","rally","coast"]){
+    const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});
+    try{
       const page=await browser.newPage({offline:true,viewport:{width:1440,height:960}});
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
       page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
       await page.goto(pathToFileURL(resolve(process.argv[2],scene,"index.html")).href);
+      await page.waitForFunction(()=>!!window.demo);
       const report=await page.evaluate(()=>{
         const d=window.demo,stage=document.querySelector("canvas"),pick=document.getElementById("tier");
         const state=()=>JSON.stringify(d.state());
@@ -26,15 +27,42 @@ async function main(){
           const {triangles,calls}=d.stats();tiers.push([level,triangles,calls]);
         }
         pick.value="high";d.seek(false,7);
-        const before=stage.toDataURL();
+        // Read the completed default framebuffer outside the timing pass.
+        const gl=stage.getContext("webgl2");
+        function capture(){
+          if(gl.isContextLost()||gl.getParameter(gl.READ_FRAMEBUFFER_BINDING)!==null)
+            throw Error("Expected an active default framebuffer");
+          const bytes=new Uint8Array(stage.width*stage.height*4);
+          gl.readPixels(0,0,stage.width,stage.height,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
+          if(gl.getError()!==gl.NO_ERROR)throw Error("Could not read frame");
+          return {bytes,png:stage.toDataURL()};
+        }
+        const before=capture();
+        function compare(t){
+          const result=capture();
+          let count=0,max=0,first=-1;
+          for(let i=0;i<result.bytes.length;i++){
+            const delta=Math.abs(before.bytes[i]-result.bytes[i]);
+            if(delta){if(first<0)first=i;count++;max=Math.max(max,delta)}
+          }
+          if(count||result.png!==before.png)
+            throw Error("Return from "+t+" s changed "+count+" channels, peak "+max+
+              ", first byte "+first+", PNG equality "+(result.png===before.png));
+          return true;
+        }
         for(const box of switches){
           box.click();if(state()!==reference)throw Error(box.name+" changed the route");
           box.click();if(!box.checked||state()!==reference)throw Error(box.name+" could not restore");
         }
-        d.seek(true,7);const original=stage.toDataURL();
-        if(original===before||state()!==reference)throw Error("Invalid original");
+        d.seek(true,7);const original=capture();
+        if(original.png===before.png||state()!==reference)throw Error("Invalid original");
         d.seek(false,13);d.seek(false,7);
-        const restored=stage.toDataURL()===before;
+        const restored=compare(13);
+        for(const t of [4.9,13,16.7]){
+          d.seek(true,7);d.seek(false,t);d.seek(false,7);
+          compare(t);
+          if(state()!==reference)throw Error("Pose mismatch after returning from "+t+" s");
+        }
         const stats=d.inspect().stats;
         document.getElementById("audit").click();
         const audit=!document.getElementById("inspection").hidden;
@@ -44,7 +72,7 @@ async function main(){
       assert.equal(report.audit,true);
       assert.ok(report.meshes>0&&report.layers>5&&report.restored);
       assert.deepEqual(errors,[]);await page.close();
-    }
-  }finally{await browser.close()}
+    }finally{await browser.close()}
+  }
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

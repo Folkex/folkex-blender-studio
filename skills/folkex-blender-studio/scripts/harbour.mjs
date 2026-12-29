@@ -333,6 +333,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   };
   batch(root,base,0x9b9b9d);const roof=batch(buildings,trim,0xb2bdca);
   const forms=new T.Group(),relief=new T.Group();buildings.add(forms);forms.add(relief);
+  const streetDetail=[];
   let oldBands;
   if(districts){
     const shapes={box:[],round:[],taper:[]},bands=[],caps=[],rims=[],masts=[];
@@ -370,7 +371,27 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     for(const [name,tone,metal] of [["posts",0x475564,.59],["ledges",0xe2d7bc,.2],
       ["soffits",0x2b3845,.16],["plant",0x98a4a8,.4]]){
       const rows=shells.flatMap(f=>f[name]);
-      if(rows.length)batch(relief,rows,tone,metal);
+      if(!rows.length)continue;
+      rows.sort((a,b)=>b[2]-a[2]);
+      const inst=batch(relief,rows,tone,metal);
+      inst.computeBoundingSphere();
+      const original=inst.instanceMatrix.array.slice();
+      let key;
+      streetDetail.push((z,radius)=>{
+        const centre=Math.round(z/28)*28;
+        const stamp=centre+"/"+radius;
+        if(stamp===key)return;
+        key=stamp;
+        const bound=radius===Infinity?Infinity:89;
+        let first=0,end=rows.length;
+        while(first<end&&rows[first][2]>centre+bound)first++;
+        while(end>first&&rows[end-1][2]<centre-radius)end--;
+        inst.count=end-first;
+        if(inst.count){
+          inst.instanceMatrix.array.set(original.subarray(first*16,end*16));
+          inst.instanceMatrix.needsUpdate=true;
+        }
+      });
     }
     oldBands=batch(forms,bands,0xe1d6bd);batch(forms,caps,0x9ba6ac);
     batch(forms,rims,0xe0d6c4,.2,new T.CylinderGeometry(.5,.5,1,20));
@@ -405,7 +426,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     }
   }
   batch(bridges,deck,0xdc6942);batch(bridges,cable,0xfff1db);
-  return {root,lots,squares,update(e){
+  return {root,lots,squares,update(e,z=0,radius=Infinity){
+    if(e.reveals)for(const stage of streetDetail)stage(z,radius);
     grain.value=!!e.quays;
     relief.visible=!!e.reveals;
     if(oldBands)oldBands.visible=!relief.visible;

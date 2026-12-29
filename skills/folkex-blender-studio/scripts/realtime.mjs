@@ -13,12 +13,12 @@ export function policy(scene,level,flags){
   if(scene==="chase"){
     if(i===0){f.cover=false;f.light=false;f.river=false;f.mist=false}
     if(i===1)f.river=false;
-    return {...base,trees:[.32,.56,.88,1.24][i],wing:[.23,.5,.8,1][i],
+    return {...base,stoneReach:[90,133,192,254][i],trees:[.32,.56,.88,1.24][i],wing:[.23,.5,.8,1][i],
       fog:["low","low","medium","ultra"][i],strength:[0,.57,.72,.85][i],bloom:[0,0,.14,.19][i]};
   }
   if(scene==="coast"){
     if(i===0){f.reflections=false;f.life=false;f.rooms=false;f.streets=false}
-    return {...base,grid:i};
+    return {...base,grid:i,castPort:i>=2,frontage:[125,213,362,525][i]};
   }
   if(i===0){f.shadows=false;f.reflection=false;f.beams=false}
   if(i===1)f.reflection=false;

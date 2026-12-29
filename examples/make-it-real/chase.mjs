@@ -143,7 +143,7 @@ export function create(T,renderer){
     if(pine.root.visible)pines.visible=false;
     if(e.ridges)(cliff?walls:valley).update(d,tier,e.bands);
     ledges.update(d,e.fins&&cliff,quality.trees);
-    stones.update(d,e.scree&&cliff,e.deposits,e.talus);
+    stones.update(d,e.scree&&cliff,e.deposits,e.talus,quality.stoneReach);
     granite.update(e.scan&&cliff,e.stratum);
     rockFinish.update(e.minerals,e.deposits);
     strata.value=!!e.rock;layers.update(p.t);layers.sky.visible=!!e.clouds;forest.visible=!!e.forest;

@@ -1,22 +1,22 @@
-# Folkex Studio · candidate 0.79.0
+# Folkex Studio · candidate 0.80.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest [version 0.79.0](interactive.md#v79) · [Validation on three routes](interactive.md#final-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest [version 0.80.0](interactive.md#v80) · [Validation on three routes](interactive.md#080-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.79.0 adds an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [29 release comparisons](interactive.md#release-comparisons), three adaptive routes and a 34-pair offline gallery.** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.80.0 adds an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [44 release comparisons](interactive.md#release-comparisons), three adaptive routes and a 49-pair offline gallery.** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 106 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 111 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 111 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 108 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 113 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 113 |
 
 ## Interactive graphics
 
-See [release comparisons](interactive.md) for the current browser tests, costs and limits. The optional [comparison gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four working demos, five registered PNGs, a review page and two notices. It is distributed separately from all three install packages.
+See [release comparisons](interactive.md) for the current browser tests, costs and limits. The optional [comparison gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four working demos, 49 registered PNGs, a review page and two notices. It is distributed separately from all three install packages.
 
 For 0.36.0, 35 JavaScript tests passed. Of 154 Python cases, 147 passed in the default runtime. The dedicated camera suite passed 19 cases including the four camera skips. The media suite with the local depth runtime passed all 18 cases including the other three skips. The three install packages matched their source trees. Browser automation opened the extracted gallery offline and verified all five report downloads.
 

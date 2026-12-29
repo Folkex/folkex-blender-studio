@@ -31,3 +31,10 @@ test("low budgets omit optional small details without affecting other levels",()
   assert.ok(!policy("coast","low",original).flags.streets);
   assert.deepEqual(policy("coast","high",original).flags,original);
 });
+
+test("Stone radius scales in metres and only upper tiers cast local port shadows",()=>{
+  const tiers=["low","medium","high","ultra"];
+  assert.deepEqual(tiers.map(t=>policy("chase",t,{balance:true}).stoneReach),[90,133,192,254]);
+  assert.deepEqual(tiers.map(t=>policy("coast",t,{balance:true}).castPort),[false,false,true,true]);
+  assert.equal(policy("chase","high",{}).stoneReach,undefined);
+});

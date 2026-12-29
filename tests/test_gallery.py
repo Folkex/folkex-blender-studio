@@ -11,11 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 class GalleryTests(unittest.TestCase):
     def test_offline_release_uses_the_published_frames_and_only_expected_members(self):
         pairs = [f"preview/mir-{name}.png" for name in ("replay", "rally", "harbour", "pursuit", "forest")]
-        pairs.extend(f"preview/mir-{n}.png" for n in range(37, 66))
+        pairs.extend(f"preview/mir-{n}.png" for n in range(37, 81))
         pages = ["index.html"] + [name + "/index.html" for name in ("flight", "rally", "coast", "chase")]
         licenses = ["Folkex-MIT.txt", "Three-MIT.txt"]
         with zipfile.ZipFile(ROOT / "downloads/make-it-real-gallery.zip") as bundle:
             self.assertCountEqual(bundle.namelist(), pairs + pages + licenses)
+            self.assertIn(b"Rock Face 03", bundle.read("index.html"))
+            self.assertIn(b"0.80", bundle.read("index.html"))
             for name in pairs:
                 self.assertEqual(bundle.read(name), (ROOT / "docs" / name).read_bytes())
             for name in pages:
@@ -32,6 +34,7 @@ class GalleryTests(unittest.TestCase):
         docs = (ROOT / "docs/interactive.md").read_text(encoding="utf-8")
         last = json.loads((ROOT / "directory/plugin.json").read_text(encoding="utf-8"))["version"]
         self.assertEqual(ledger[-1]["release"], last)
+        self.assertEqual(len(ledger), int(last.split(".")[1])-36)
         for n, entry in enumerate(ledger, 37):
             with self.subTest(n=n):
                 self.assertEqual(entry["id"], str(n))

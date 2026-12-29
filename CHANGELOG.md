@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.80.0 · Harbour sunlight and route budgets · 29 December 2026
+
+- Anchor the afternoon sun to the coast, reuse one shadow across the two views, batch rigid aircraft parts and limit expensive rock and tree geometry by range.
+- [Matched image, film and timings](docs/interactive.md#v80).
+- Rebuild the 49-pair offline gallery with four demos, the CC0 rock attribution and [three cumulative checks](docs/interactive.md#from-065-to-080).
+
 ## 0.79.0 · Depth separation and steady sunlight · 29 December 2026
 
 - Open the river sightline, keep cooler scattering in distant valleys and stabilize the sun shadow against lateral motion.

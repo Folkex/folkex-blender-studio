@@ -21,6 +21,7 @@ async function main(){
     page.on("pageerror",e=>errors.push(e.message));
     page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
     await page.goto(pathToFileURL(resolve(process.argv[2],"index.html")).href);
+    await page.waitForFunction(()=>!!window.demo);
     let baseline;
     for(const level of ["high","low","ultra","medium"]){
       const [idle,total]=cpu();

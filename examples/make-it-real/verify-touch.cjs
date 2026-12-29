@@ -14,6 +14,7 @@ async function main(){
     page.on("pageerror",e=>problems.push(e.message));
     page.on("console",m=>{if(m.type()==="error")problems.push(m.text())});
     await page.goto(pathToFileURL(path.join(folder,"index.html")).href);
+    await page.waitForFunction(()=>!!window.demo);
     const session=await page.context().newCDPSession(page);
     const active=await page.evaluate(()=>window.demo.game.adaptive);
     if(active){

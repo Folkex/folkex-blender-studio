@@ -230,7 +230,7 @@ export function candidate(distance,simple,near,far){
   return simple?distance>near-21&&distance<far+32:distance<=near+21;
 }
 export function canopyDistances(tier,canopy){
-  return tier==="ultra"&&canopy?[148,640]:treeDistances(tier);
+  return tier==="ultra"&&canopy?[112,545]:treeDistances(tier);
 }
 export function winterBoughs(T,foliage){
   const canopy={value:false};

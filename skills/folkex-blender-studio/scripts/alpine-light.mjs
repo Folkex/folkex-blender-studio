@@ -34,7 +34,7 @@ export function anchorSun(T,axis,radius,size){
     .addScaledVector(right,snap(p.dot(right))).addScaledVector(up,snap(p.dot(up)));
 }
 // Fit a dedicated moving key light to a local volume around the vehicle.
-export function alpineLight(T,renderer,world,sun,fill,roots,{radius=119,size=1536}={}){
+export function alpineLight(T,renderer,world,sun,fill,roots,{radius=119,size=1536,singlePass=false}={}){
   const start=sun.position.clone(),dir=start.clone().normalize(),sky=horizon(T,dir);
   const anchor=anchorSun(T,dir,radius,size);
   const old={sun:sun.color.clone(),hemisphere:fill.color.clone(),ground:fill.groundColor.clone(),env:world.environment,gain:world.environmentIntensity,fill:fill.intensity,power:sun.intensity,
@@ -45,6 +45,8 @@ export function alpineLight(T,renderer,world,sun,fill,roots,{radius=119,size=153
     actors.push([o,o.castShadow,o.receiveShadow]);
   });
   shadow.mapSize.set(size,size);
+  // One host update may feed both a reflection target and the opaque pass.
+  if(singlePass)shadow.autoUpdate=false;
   Object.assign(shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:.5,far:radius*5});
   shadow.camera.updateProjectionMatrix();shadow.bias=-.00016;shadow.normalBias=.105;shadow.radius=1.7;
   world.add(target);
@@ -60,6 +62,7 @@ export function alpineLight(T,renderer,world,sun,fill,roots,{radius=119,size=153
     renderer.shadowMap.enabled=on||old.enabled;
     sun.castShadow=on||old.cast;sun.shadow=on?shadow:old.shadow;sun.target=on?target:old.target;
     if(on){
+      if(singlePass)shadow.needsUpdate=true;
       const step=2*radius/size;
       if(stable)anchor(target.position,p);
       else target.position.copy(p).multiplyScalar(1/step).round().multiplyScalar(step);

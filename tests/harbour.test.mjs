@@ -86,3 +86,16 @@ test("Reflection atlas differentiates both banks, leaves empty plazas open",()=>
   assert.ok(pixels[index]>0&&pixels[index+3]===255);
   assert.equal(pixels[index+4*32+3],0);
 });
+
+test("Nearby frames restore after a long seek and unbounded inspection",()=>{
+  const city=harbour(T,{districts:true}),state={city:true,shapes:true,reveals:true};
+  const sizes=()=>{
+    const rows=[];
+    city.root.traverseVisible(o=>{if(o.isInstancedMesh)rows.push(o.count)});
+    return rows;
+  };
+  city.update(state,-500,213);const near=sizes();
+  city.update(state,-2000,213);assert.notDeepEqual(sizes(),near);
+  city.update(state);assert.notDeepEqual(sizes(),near);
+  city.update(state,-500,213);assert.deepEqual(sizes(),near);city.dispose();
+});

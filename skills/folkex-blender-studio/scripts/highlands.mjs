@@ -294,11 +294,11 @@ export function scree(T,valley,seed=519){
     });
     shards.add(mesh);
   }
-  return {root:shards,update(d,on,cover,detail=false){
+  return {root:shards,update(d,on,cover,detail=false,reach=385){
     damp.value=!!cover;shards.visible=!!on;old.visible=!on;
     for(const {mesh,station,shape} of groups.values()){
       mesh.visible=station>d-220&&station<d+(shape?810:415);
-      const g=(detail&&station<d+385?chipped:variants)[shape];
+      const g=(detail&&station<d+reach&&station>d-Math.min(220,reach)?chipped:variants)[shape];
       if(mesh.geometry!==g){mesh.geometry=g;mesh.boundingSphere=null}
     }
   },dispose(){old.visible=true;shards.removeFromParent();for(const b of groups.values())b.mesh.dispose();

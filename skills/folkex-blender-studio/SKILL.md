@@ -44,6 +44,8 @@ For a Three.js game, first match camera, input, simulation time and HUD. Use [ad
 | Coastal flight | [Swell](references/make-it-real.md#coastal-swell) and [port traffic](references/make-it-real.md#port-traffic-and-skyline) |
 | Camera | [Subject motion](references/make-it-real.md#moving-aircraft-exposure) and [filmic highlights](references/make-it-real.md#filmic-highlights) |
 
+For stone, snow, branches, facade materials or local shadows follow [materials and visibility](references/make-it-real.md#materials-and-visibility). Check the asset scale, root contact, glazing and shadow transitions during movement. Document each stage with a matched still, motion clip and frame timings.
+
 For the review, use [comparison.mjs](scripts/comparison.mjs) with the [offline gallery](references/make-it-real.md#offline-comparison-gallery). Report recorded measurements and fresh device runs separately.
 
 Start a Three.js review with [project inspection](references/make-it-real.md#threejs-project-inspection). Use [project.mjs](scripts/project.mjs) for local text hints and [inspect.mjs](scripts/inspect.mjs) on a trusted running scene. Verify findings before edits.

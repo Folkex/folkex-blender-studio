@@ -1204,5 +1204,33 @@ export const releases=[
         "frames": 3298
       }
     ]
+  },
+  {
+    "id": "80",
+    "topic": "Port flight",
+    "name": "Harbour sunlight and route budgets",
+    "demo": "coast",
+    "time": 5,
+    "release": "0.80.0",
+    "before": "0.79.0",
+    "after": "0.80.0",
+    "note": "Anchor the afternoon sun to the coast, reuse one shadow across the two views, batch rigid aircraft parts and limit expensive rock and tree geometry by range.",
+    "tip": "Watch the lit and shaded sides of each block and the bridge. Low and Medium retain directional lighting without local port shadows while scaling is enabled. Timings include rigid batching and all enabled layers.",
+    "base": "bb9c96f46d99",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 1,
+        "frames": 3724
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 7,
+        "frames": 4150
+      }
+    ]
   }
 ];

@@ -140,6 +140,20 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Materials and visibility
+
+For Three.js, identify a host surface and one repeatable pose. Use the [0.80 scene checks](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#outdoor-materials-and-visibility) for an example. Check resource provenance, scale and dependencies before changing a scene. Keep an original bypass and a release-to-release comparison.
+
+| Subject | Start with | Review in motion |
+| --- | --- | --- |
+| Valley walls | [lithology](../scripts/lithology.mjs) and [highlands](../scripts/highlands.mjs) | Check metre scale, joint direction, coarse silhouette and broken banks before adding micro detail. Preserve collision geometry. |
+| Paint and snow | [patina](../scripts/patina.mjs) and [winter](../scripts/winter.mjs) | Follow the canopy highlight through a turn. Inspect track adhesion at the tyre exit and during slip. |
+| Vegetation | [woodland](../scripts/woodland.mjs) | Fit roots to triangles. Check thinning, sun-facing snow and the depth pass through the moving detail band. |
+| Port | [harbour](../scripts/harbour.mjs) and [waterfront](../scripts/waterfront.mjs) | Match bays to openings and reflected heights to opposing lots. Verify deck and wing clearance. |
+| Lighting and cost | [alpine-light](../scripts/alpine-light.mjs) and [realtime](../scripts/realtime.mjs) | Set the same sun direction across passes. Budget camera-visible detail by distance and run every tier on target hardware. |
+
+The skill ships original tree meshes. Host stone maps are supplied separately. The offline example includes [Rock Face 03](https://polyhaven.com/a/rock_face_03) under [CC0](https://polyhaven.com/license). Retain an asset record and avoid copying private source media into reports.
+
 ### Environment workflow
 
 Work in metres in the examples. Route station increases along negative Z. Supply a surface query when using a different terrain. Keep ownership of shared textures and simulation data in the host. Check each feature with an independent switch, then replay the combined view.
@@ -207,6 +221,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 **Quay trees and bridge decks.** Use `quays` with `streets`, `life`, `districts`, `roads` and `bridges`. Reuse the fourth crown from [woodland.mjs](../scripts/woodland.mjs) and `bridgeDeck` from [waterfront.mjs](../scripts/waterfront.mjs). Check bridge clearance before publishing a new flight path. [See 0.78.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v78).
 
 **Depth separation and steady sunlight.** In [alpine-light.mjs](../scripts/alpine-light.mjs) pass `true` for the third `update` parameter to snap the target in light space. Match sky and bounce to the key direction. Enable `longView` in [airlight.mjs](../scripts/airlight.mjs) and reduce the near mist independently of distant attenuation. [See 0.79.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v79).
+
+**Harbour sunlight and route budgets.** Apply [realtime.mjs](../scripts/realtime.mjs) before drawing each state. Pass `stoneReach` to `scree.update`. Winter Ultra now blends full crowns at 112 m and culls around 545 m when frosted sprays are on. For the port, `balance` enables rigid batching. Pass `singlePass:true` to `alpineLight` and update once before both renders. The High and Ultra tiers use a 1536 px shadow map. Keep physics, the HUD and time outside these passes. Pass the flight Z and `frontage` to district `update` to compact nearby surrounds, while keeping the main buildings visible. [See 0.80.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v80).
 
 <!-- environment-layers -->
 

@@ -152,6 +152,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Riverbank boulders and scree.** Use `scree(THREE, valley)` with the escarpment variant. Parent the returned root beside the banks, call `update(station, enabled)` and dispose the layer before the source valley. Pick barycentric surface points and bury each pivot slightly. Inspect steep faces in side light. Match the draw ranges to the route speed and sight distance. [See 0.54.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v54).
 
+**Wet stone and alpine deposits.** Use the second argument of `mineralFinish.update(relief, deposits)` and the third argument of `scree.update(station, enabled, deposits)` together. Recalibrate the height bands for the local water datum, climate and model scale. The masks describe static accumulation and wear. [See 0.55.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v55).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

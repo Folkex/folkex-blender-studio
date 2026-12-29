@@ -28,6 +28,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.52.0](#v52) | Jointed valley cliffs | [Still](preview/mir-52.png) · [Movie](video/mir-52.mp4?raw=1) | 6.8 → 13.3 |
 | [0.53.0](#v53) | Triplanar mineral relief | [Still](preview/mir-53.png) · [Movie](video/mir-53.mp4?raw=1) | 10.4 → 13.4 |
 | [0.54.0](#v54) | Riverbank boulders and scree | [Still](preview/mir-54.png) · [Movie](video/mir-54.mp4?raw=1) | 10.0 → 13.2 |
+| [0.55.0](#v55) | Wet stone and alpine deposits | [Still](preview/mir-55.png) · [Movie](video/mir-55.mp4?raw=1) | 16.8 → 20.0 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -490,3 +491,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `scree` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check54 5d72fc53886e 0.54.0 16.7 scree`.
 
 ![Riverbank boulders and scree at 16.7 s, 0.53.0 left and 0.54.0 right](preview/mir-54.png)
+
+<a id="v55"></a>
+
+## 0.55.0 · Wet stone and alpine deposits
+
+**[chase · 20 s comparison video](video/mir-55.mp4?raw=1)** · 0.54.0 → 0.55.0 · Still at 16.7 s.
+
+Carry a wet line from the channel onto the boulders and vary moss, erosion marks and snow across cliff shelves. Compare the darker foreground stones and green benches. The wetness assumes a river at zero elevation. Snow gathers on high upward faces, with visibility dependent on weather and camera elevation.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.54.0 | 13.4 | 16.8 | 271 / 1415 | 1,141,143 | 900 | 99.7% |
+| 0.55.0 | 16.6 | 20.0 | 514 / 1266 | 1,141,143 | 900 | 98.3% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 16.7 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `deposits` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check55 ccbd59ebfc9d 0.55.0 16.7 deposits`.
+
+![Wet stone and alpine deposits at 16.7 s, 0.54.0 left and 0.55.0 right](preview/mir-55.png)

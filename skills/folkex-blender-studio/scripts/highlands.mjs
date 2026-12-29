@@ -155,15 +155,15 @@ export function mineralFinish(T,material){
   const map=new T.DataTexture(mineralTile(),256,256);
   map.wrapS=map.wrapT=T.RepeatWrapping;map.generateMipmaps=true;
   map.minFilter=T.LinearMipmapLinearFilter;map.magFilter=T.LinearFilter;map.needsUpdate=true;
-  const control={value:false},prior=material.onBeforeCompile;
+  const control={value:false},deposits={value:false},prior=material.onBeforeCompile;
   material.onBeforeCompile=function(shader,renderer){
     prior.call(this,shader,renderer);
-    shader.uniforms.bedrock={value:map};shader.uniforms.bedrockOn=control;
+    shader.uniforms.bedrock={value:map};shader.uniforms.bedrockOn=control;shader.uniforms.deposits=deposits;
     shader.vertexShader="varying vec3 rockPos;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nrockPos=(modelMatrix*vec4(position,1.)).xyz;");
     shader.fragmentShader=`varying vec3 rockPos;
       uniform sampler2D bedrock;
-      uniform bool bedrockOn;
+      uniform bool bedrockOn,deposits;
       vec4 minerals(vec2 p){
         return texture2D(bedrock,p*.021)*.69+texture2D(bedrock,p*.125)*.31;
       }
@@ -180,10 +180,27 @@ export function mineralFinish(T,material){
         diffuseColor.rgb*=mix(vec3(1.),vec3(.91,.96,1.)*(.29+1.26*tile.b)*(1.-.76*tile.a),.45+.55*amount);
         roughnessFactor=clamp(.55+.41*tile.b+.18*tile.a,.45,.98);
       }
+      if(deposits){
+        vec3 nw=normalize(normal*mat3(viewMatrix));
+        float up=max(nw.y,0.);
+        vec2 uv=vec2(rockPos.x+rockPos.z*.83,rockPos.y+.21*rockPos.x);
+        float q=texture2D(bedrock,uv/78.).b;
+        float chips=texture2D(bedrock,uv/12.).b;
+        float ledge=smoothstep(.29,.86,up+.14*(chips-.5));
+        float wet=1.-smoothstep(.6,5.+q*4.,rockPos.y);
+        float frost=ledge*smoothstep(90.,142.,rockPos.y+66.*(q-.5));
+        float moss=ledge*(1.-smoothstep(38.,100.,rockPos.y))*smoothstep(.18,.58,q+.21*chips);
+        float cut=pow(1.-abs(2.*q-1.),4.)*(1.-ledge);
+        diffuseColor.rgb*=.65+.32*chips-.34*cut;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.075,.137,.038)*(.36+chips),moss*.8);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.79,.88)*(.68+.54*chips),frost);
+        diffuseColor.rgb*=1.-.51*wet;
+        roughnessFactor=mix(mix(roughnessFactor,.94,frost),.22+.15*chips,wet);
+      }
     `);
   };
   material.needsUpdate=true;
-  return {update(on){control.value=!!on},dispose(){material.onBeforeCompile=prior;material.needsUpdate=true;map.dispose()}};
+  return {update(on,cover){control.value=!!on;deposits.value=!!cover},dispose(){material.onBeforeCompile=prior;material.needsUpdate=true;map.dispose()}};
 }
 
 // Place a buried pivot on a triangle of the render mesh, including its row jitter.
@@ -195,6 +212,21 @@ export function scree(T,valley,seed=519){
   const noise=field(seed),shards=new T.Group(),groups=new Map();
   const banks=valley.root.children.slice(0,2),old=valley.root.children[2];
   const material=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.84});
+  const damp={value:false};
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.damp=damp;
+    shader.vertexShader="varying vec3 blockWorld;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\nblockWorld=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;");
+    shader.fragmentShader="varying vec3 blockWorld; uniform bool damp;\n"+shader.fragmentShader.replace(
+      "#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
+      if(damp){
+        float h=blockWorld.y+.32*sin(dot(blockWorld,vec3(2.1,4.,.37)));
+        float wet=1.-smoothstep(.07,2.95,h);
+        float seam=abs(sin(h*4.6+sin(blockWorld.z*1.2)));
+        diffuseColor.rgb*=vec3(.56,.58,.61)*(.52+.48*seam)*(1.-.53*wet);
+        roughnessFactor=mix(.87,.17,wet);
+      }`);
+  };
   const variants=[0,1,2].map(j=>{
     const g=new T.IcosahedronGeometry(1,j===0?0:1),p=g.attributes.position,colors=[];
     for(let i=0;i<p.count;i++){
@@ -236,8 +268,8 @@ export function scree(T,valley,seed=519){
     });
     shards.add(mesh);
   }
-  return {root:shards,update(d,on){
-    shards.visible=!!on;old.visible=!on;
+  return {root:shards,update(d,on,cover){
+    damp.value=!!cover;shards.visible=!!on;old.visible=!on;
     for(const {mesh,station,shape} of groups.values())mesh.visible=station>d-220&&station<d+(shape?810:415);
   },dispose(){old.visible=true;shards.removeFromParent();for(const b of groups.values())b.mesh.dispose();
     variants.forEach(g=>g.dispose());material.dispose()}};

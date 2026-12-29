@@ -53,3 +53,15 @@ test("rock pivots stay inside the source triangle and on its plane",()=>{
     assert.ok(Math.abs(y-(1+2*x+3*z))<1e-6);
   }
 });
+
+import {mineralFinish} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("weathering has a separate bypass and restores the previous material hook",()=>{
+  let freed=false;
+  const T={DataTexture:class{dispose(){freed=true}}};
+  const original=s=>s.modified=true,m={onBeforeCompile:original},kit=mineralFinish(T,m);
+  const sh={vertexShader:"",fragmentShader:"#include <normal_fragment_maps>",uniforms:{}};
+  m.onBeforeCompile(sh);assert.ok(sh.modified);
+  kit.update(false,true);assert.ok(sh.uniforms.deposits.value&&!sh.uniforms.bedrockOn.value);
+  kit.update(true,false);assert.ok(!sh.uniforms.deposits.value&&sh.uniforms.bedrockOn.value);
+  kit.dispose();assert.equal(m.onBeforeCompile,original);assert.ok(freed);
+});

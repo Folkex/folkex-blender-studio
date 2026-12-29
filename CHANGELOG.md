@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.55.0 · Wet stone and alpine deposits · 29 December 2026
+
+- Carry a wet line from the channel onto the boulders and vary moss, erosion marks and snow across cliff shelves.
+- [Matched image, film and timings](docs/interactive.md#v55).
+
 ## 0.54.0 · Riverbank boulders and scree · 29 December 2026
 
 - Anchor grouped stones, fractured blocks and smaller debris to the high resolution riverbanks.

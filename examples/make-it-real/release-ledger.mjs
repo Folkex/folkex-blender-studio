@@ -504,5 +504,33 @@ export const releases=[
         "frames": 2880
       }
     ]
+  },
+  {
+    "id": "55",
+    "topic": "Mountain pursuit",
+    "name": "Wet stone and alpine deposits",
+    "demo": "chase",
+    "time": 16.7,
+    "release": "0.55.0",
+    "before": "0.54.0",
+    "after": "0.55.0",
+    "note": "Carry a wet line from the channel onto the boulders and vary moss, erosion marks and snow across cliff shelves.",
+    "tip": "Compare the darker foreground stones and green benches. The wetness assumes a river at zero elevation. Snow gathers on high upward faces, with visibility dependent on weather and camera elevation.",
+    "base": "ccbd59ebfc9d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.4,
+        "p95Ms": 16.8,
+        "overBudget": 271,
+        "frames": 1415
+      },
+      {
+        "medianMs": 16.6,
+        "p95Ms": 20,
+        "overBudget": 514,
+        "frames": 1266
+      }
+    ]
   }
 ];

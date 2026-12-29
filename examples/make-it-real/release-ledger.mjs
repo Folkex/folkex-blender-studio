@@ -1120,5 +1120,33 @@ export const releases=[
         "frames": 2090
       }
     ]
+  },
+  {
+    "id": "77",
+    "topic": "Port flight",
+    "name": "Reflected banks and room blinds",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.77.0",
+    "before": "0.76.0",
+    "after": "0.77.0",
+    "note": "Trace the first two opposite rows in a compact height atlas, fade back to the sky above the skyline and vary the slatted blinds by room.",
+    "tip": "Follow the darker building shapes on the glass at a grazing angle. The two-row atlas captures heights, tints and setbacks. It omits moving traffic, detailed silhouettes and multiple reflections.",
+    "base": "a4ca021629e5",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 42,
+        "frames": 2212
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 32,
+        "frames": 2110
+      }
+    ]
   }
 ];

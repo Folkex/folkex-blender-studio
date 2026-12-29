@@ -52,6 +52,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.74.0](#v74) | Frosted branches and winter light | [Still](preview/mir-74.png) · [Movie](video/mir-74.mp4?raw=1) | 10.0 → 10.1 |
 | [0.75.0](#v75) | District facade materials | [Still](preview/mir-75.png) · [Movie](video/mir-75.mp4?raw=1) | 10.1 → 10.2 |
 | [0.76.0](#v76) | Window surrounds and roof plant | [Still](preview/mir-76.png) · [Movie](video/mir-76.mp4?raw=1) | 10.1 → 13.4 |
+| [0.77.0](#v77) | Reflected banks and room blinds | [Still](preview/mir-77.png) · [Movie](video/mir-77.mp4?raw=1) | 13.4 → 13.4 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -1014,3 +1015,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `reveals` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check76 9f3a1b87e77d 0.76.0 5.8 reveals`.
 
 ![Window surrounds and roof plant at 5.8 s, 0.75.0 left and 0.76.0 right](preview/mir-76.png)
+
+<a id="v77"></a>
+
+## 0.77.0 · Reflected banks and room blinds
+
+**[coast · 20 s comparison video](video/mir-77.mp4?raw=1)** · 0.76.0 → 0.77.0 · Still at 6.5 s.
+
+Trace the first two opposite rows in a compact height atlas, fade back to the sky above the skyline and vary the slatted blinds by room. Follow the darker building shapes on the glass at a grazing angle. The two-row atlas captures heights, tints and setbacks. It omits moving traffic, detailed silhouettes and multiple reflections.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.76.0 | 9.9 | 13.4 | 42 / 2212 | 508,922 | 416 | 100.0% |
+| 0.77.0 | 10.0 | 13.4 | 32 / 2110 | 508,922 | 416 | 100.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 9.9 ms (691 frames) · Medium 13.4 ms (417 frames) · Ultra 13.5 ms (384 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `glints` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check77 a4ca021629e5 0.77.0 6.5 glints`.
+
+![Reflected banks and room blinds at 6.5 s, 0.76.0 left and 0.77.0 right](preview/mir-77.png)

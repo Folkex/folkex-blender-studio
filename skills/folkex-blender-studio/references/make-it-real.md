@@ -202,6 +202,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Window surrounds and roof plant.** Pair `reveals` with `shapes` on district buildings. [harbour.mjs](../scripts/harbour.mjs) sizes `envelope(lot)` to the same bay and storey count as the box shader. Batch by finish, retire the old generic bands and keep the central flyway clear. [See 0.76.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v76).
 
+**Reflected banks and room blinds.** Enable `glints` with `rooms` in [harbour.mjs](../scripts/harbour.mjs). Rebuild `bankProfile` only when the parcels change. Use linear data and the same negative-Z coordinate system for the atlas and reflected ray. Dispose of the texture with the harbour. [See 0.77.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v77).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.77.0 · Reflected banks and room blinds · 29 December 2026
+
+- Trace the first two opposite rows in a compact height atlas, fade back to the sky above the skyline and vary the slatted blinds by room.
+- [Matched image, film and timings](docs/interactive.md#v77).
+
 ## 0.76.0 · Window surrounds and roof plant · 29 December 2026
 
 - Give the front rows projecting mullions, sills, balcony rails, dark soffits and rooftop service equipment.

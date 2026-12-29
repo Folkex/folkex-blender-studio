@@ -75,3 +75,14 @@ test("Quay reveals have volume and keep out of the flight corridor",()=>{
     }
   }
 });
+
+import {bankProfile} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("Reflection atlas differentiates both banks, leaves empty plazas open",()=>{
+  const lot=districtPlan().lots.find(l=>l.row===0&&l.x>0);
+  const {pixels,width}=bankProfile([lot],18,54);
+  assert.equal(pixels.length,16*width);
+  assert.ok(!pixels.subarray(0,width*8).some(Boolean));
+  const index=4*(width*2+Math.round((-lot.z-292)*64/56));
+  assert.ok(pixels[index]>0&&pixels[index+3]===255);
+  assert.equal(pixels[index+4*32+3],0);
+});

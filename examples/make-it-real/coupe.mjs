@@ -9,6 +9,7 @@ export function coupe(T){
   const rubber=new T.MeshStandardMaterial({color:0x11141c,roughness:.82});
   const glass=new T.MeshStandardMaterial({color:0x163554,metalness:.55,roughness:.12});
   const chrome=new T.MeshStandardMaterial({color:0x9aa5b6,metalness:.85,roughness:.2});
+  glass.name="Rally glazing";chrome.name="Rally chrome";
   const white=new T.MeshStandardMaterial({color:0xfaf4dd});
   const stop=new T.MeshBasicMaterial({color:new T.Color(4,.034,.009)});
   const lamp=new T.MeshBasicMaterial({color:new T.Color(3,2.4,1.45)});

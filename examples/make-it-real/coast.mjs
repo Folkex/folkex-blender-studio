@@ -54,8 +54,8 @@ export function create(T,renderer){
     if(e.finish&&!finish)finish=surfacePass(T,jet,{"Enamel white":"enamel","Enamel signal":"signal",
       Glass:"canopy","Aluminum rim":"alloy","Metal charcoal":"graphite"});
     else if(!e.finish&&finish){finish.restore();finish=null}
-    weather??=patina(T,jet,["Enamel white","Enamel signal","Aluminum rim","Metal charcoal","Trim steel"]);
-    weather.update(e.wear);const varied=!!(e.districts&&e.city);
+    weather??=patina(T,jet,["Enamel white","Enamel signal","Aluminum rim","Metal charcoal","Trim steel","Glass"]);
+    weather.update(e.wear,0,e.lacquer);const varied=!!(e.districts&&e.city);
     district.root.visible=varied;city.root.visible=!varied;
     if(varied){port.root.visible=false;district.update(e);promenade.update(t,e)}
     else{promenade.root.visible=false;city.update(e);port.update(t,e)}
@@ -66,7 +66,7 @@ export function create(T,renderer){
     renderer.render(screen,ortho);
   }
   return {world,scene:"coast",owned:[kit,city,port,district,promenade,air,water,plate,{dispose(){weather?.dispose();finish?.restore()}}],...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
-    layers:[["streets","Promenade detail"],["rooms","Glass and rooms"],["shapes","Distinct buildings"],["districts","Quay districts"],["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
+    layers:[["lacquer","Enamel and glazing"],["streets","Promenade detail"],["rooms","Glass and rooms"],["shapes","Distinct buildings"],["districts","Quay districts"],["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
       ["reflections","Water reflections"],["waves","Wave normals"],["clouds","Cloud volume"],["finish","Jet surfaces"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.23*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};

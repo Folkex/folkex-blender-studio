@@ -207,7 +207,7 @@ export function create(T,renderer){
     m.onBeforeCompile=function(shader,r){base.call(this,shader,r);hook.call(this,shader,r)};
     m.customProgramCacheKey=()=>m===snow?"road":m===firs.foliage?"winter-tree":"club";
   }
-  const weather=patina(T,car.root,["Rally enamel","Trim steel"]);
+  const weather=patina(T,car.root,["Rally enamel","Trim steel","Rally glazing","Rally chrome"]);
   const bg=new T.Color(0x9ec7ec);
   function draw(p,e,before,tier="ultra"){
     const planted=!before&&!!e.roots&&!!e.drifts,diverse=!before&&!!e.species;
@@ -217,7 +217,7 @@ export function create(T,renderer){
     const v=before?{}:e;
     ridges.update(v.talus);
     ridges.root.visible=!!(v.alpine&&v.drifts);hills.visible=!ridges.root.visible;
-    cuts.update(p,v.ruts);weather.update(v.wear,.85);kit.root.visible=!!v.trim;
+    cuts.update(p,v.ruts);weather.update(v.wear,.85,v.lacquer);kit.root.visible=!!v.trim;
     const {x,d,t}=p;
     const here=center(d)+x;flags.lamps.value=!!v.beams;flags.origin.value.set(x,d);
     car.root.position.set(here,.015,-d);
@@ -249,7 +249,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",owned:[ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",owned:[ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

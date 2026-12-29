@@ -45,6 +45,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.67.0](#v67) | Fractured valley ridges | [Still](preview/mir-67.png) · [Movie](video/mir-67.mp4?raw=1) | 10.1 → 10.1 |
 | [0.68.0](#v68) | Cross-grain mineral layers | [Still](preview/mir-68.png) · [Movie](video/mir-68.mp4?raw=1) | 10.1 → 10.1 |
 | [0.69.0](#v69) | Broken stone and snow caps | [Still](preview/mir-69.png) · [Movie](video/mir-69.mp4?raw=1) | 10.1 → 13.3 |
+| [0.70.0](#v70) | Enamel, glazing and exposed alloy | [Still](preview/mir-70.png) · [Movie](video/mir-70.mp4?raw=1) | 10.1 → 10.2 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -860,3 +861,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `talus` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check69 2162ce4ad56f 0.69.0 5.15 talus`.
 
 ![Broken stone and snow caps at 5.15 s, 0.68.0 left and 0.69.0 right](preview/mir-69.png)
+
+<a id="v70"></a>
+
+## 0.70.0 · Enamel, glazing and exposed alloy
+
+**[chase · 20 s comparison video](video/mir-70.mp4?raw=1)** · 0.69.0 → 0.70.0 · Still at 6 s.
+
+Separate the moving reflections of canopy glass, heated alloy and worn enamel. Accumulate coarse frost on low painted panels of the winter car. Follow changes in the wing panels, canopy and trim during the turn. Additional sky highlights use an analytic horizon. Frost is a position mask, without retained driving history.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.69.0 | 9.8 | 10.1 | 6 / 2360 | 1,350,736 | 178 | 85.6% |
+| 0.70.0 | 9.9 | 10.2 | 20 / 2236 | 1,350,736 | 178 | 78.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (866 frames) · Medium 9.9 ms (706 frames) · Ultra 13.3 ms (415 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `lacquer` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check70 3472fbefa32e 0.70.0 6 lacquer`.
+
+![Enamel, glazing and exposed alloy at 6 s, 0.69.0 left and 0.70.0 right](preview/mir-70.png)

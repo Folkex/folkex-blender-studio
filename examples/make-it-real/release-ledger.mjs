@@ -924,5 +924,33 @@ export const releases=[
         "frames": 2222
       }
     ]
+  },
+  {
+    "id": "70",
+    "topic": "Mountain pursuit",
+    "name": "Enamel, glazing and exposed alloy",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.70.0",
+    "before": "0.69.0",
+    "after": "0.70.0",
+    "note": "Separate the moving reflections of canopy glass, heated alloy and worn enamel. Accumulate coarse frost on low painted panels of the winter car.",
+    "tip": "Follow changes in the wing panels, canopy and trim during the turn. Additional sky highlights use an analytic horizon. Frost is a position mask, without retained driving history.",
+    "base": "3472fbefa32e",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.8,
+        "p95Ms": 10.1,
+        "overBudget": 6,
+        "frames": 2360
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 10.2,
+        "overBudget": 20,
+        "frames": 2236
+      }
+    ]
   }
 ];

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.70.0 · Enamel, glazing and exposed alloy · 29 December 2026
+
+- Separate the moving reflections of canopy glass, heated alloy and worn enamel. Accumulate coarse frost on low painted panels of the winter car.
+- [Matched image, film and timings](docs/interactive.md#v70).
+
 ## 0.69.0 · Broken stone and snow caps · 29 December 2026
 
 - Replace the closest rounded debris with layered, angular boulders and carry the same rock shaping to the snow course.

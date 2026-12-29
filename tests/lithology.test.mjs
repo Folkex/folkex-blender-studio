@@ -30,3 +30,11 @@ test("All projection layers share the bypass and retain the scan scale",()=>{
   assert.equal(sh.uniforms.struck.value,true);
   f.dispose();
 });
+
+import {coating} from "../skills/folkex-blender-studio/scripts/patina.mjs";
+test("Coating families protect marks, glowing jets and unknown finishes",()=>{
+  for(const n of ["Glass","Rally glazing"])assert.equal(coating(n),3);
+  for(const n of ["Aluminum rim","Rally chrome"])assert.equal(coating(n),2);
+  assert.equal(coating("Rally enamel"),1);
+  for(const n of ["Exhaust","Panel gap","Unassigned"])assert.equal(coating(n),0);
+});

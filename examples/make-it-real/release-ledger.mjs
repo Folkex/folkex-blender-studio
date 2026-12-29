@@ -8220,5 +8220,155 @@ export const releases=[
         "frames": 385
       }
     ]
+  },
+  {
+    "id": "131",
+    "topic": "Port flight",
+    "name": "Weathered rock at the tide line",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.131.0",
+    "before": "0.130.0",
+    "after": "0.131.0",
+    "note": "Eroded projections emerge from the surveyed waterline below a broken salt band. Dark wet bases contrast with dry faces and the two shores have different profiles.",
+    "tip": "Start at 0.6 s and follow the foot of the right cliff toward the channel. Compare the much lower broken rock on the left and the dry upper face at 1.5 s.",
+    "base": "d84d8e849d1a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 1,
+        "frames": 3468
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 6,
+        "frames": 3014
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.5,
+          "p95Ms": 9.9,
+          "overBudget": 0,
+          "frames": 3856,
+          "systemBusy": 69.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3468,
+          "systemBusy": 68.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 2837,
+          "systemBusy": 80.8
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 4035,
+          "systemBusy": 60.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 6,
+          "frames": 3014,
+          "systemBusy": 77.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 3088,
+          "systemBusy": 73.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 282,
+        "triangles": 2770611,
+        "estimatedImmutable2DMiB": 41.67
+      },
+      {
+        "draws": 286,
+        "triangles": 2810131,
+        "estimatedImmutable2DMiB": 42.0
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2881
+      },
+      "intervals": 2881,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 3
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.6,
+        "frames": 1090
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 689
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 604
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 538
+      }
+    ]
   }
 ];

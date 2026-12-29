@@ -352,6 +352,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Mixed-age stands and clearings.** Set the fifth argument of montaneStands to true on the finished, jointed banks. The age field and the color field share stable world positions. Retain the earlier stand for instant rollback or dispose it when no longer needed. In the sample the succession switch requires ribs and treeline. Inspect the root mask at the bend and check shadows in motion. [See 0.130.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v130).
 
+**Weathered rock at the tide line.** Enable tideline together with the local stone and shaped inlet on the surface options passed to inlet.update. The example intersects the indexed bank with sea level at zero and reserves 43 m either side of the flight axis. Use tideSites only after calibrating those dimensions. The instanced rocks share the existing material and dispose with the inlet. [See 0.131.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v131).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

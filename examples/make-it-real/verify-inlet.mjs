@@ -3,7 +3,7 @@
 // CPU check of both crown tiers in the seeded coastal demo. No renderer or GPU.
 import * as T from "three";
 import assert from "node:assert/strict";
-import {inletPoint,tidalMesh,inletBanks} from "../../skills/folkex-blender-studio/scripts/lithology.mjs";
+import {inletPoint,tidalMesh,inletBanks,tideSites} from "../../skills/folkex-blender-studio/scripts/lithology.mjs";
 import {shorelineCanopy} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {random} from "./track.mjs";
 const rand=random(73),banks=[];
@@ -18,6 +18,10 @@ for(const side of [-1,1]){
   }
   banks.push({geometry:inletBanks(T,tidalMesh(g)),areaFraction:.25});
 }
+const clusters=banks.map(b=>tideSites(b.geometry));
+const reach=clusters.flat().map(site=>Math.abs(site.x)-1.65*site.width);
+assert.ok(clusters.every(a=>a.length>0)&&Math.min(...reach)>=43);
+console.log({tidalGroups:clusters.map(c=>c.length),conservativeInsideEdge:Math.min(...reach)});
 const group=shorelineCanopy(T,banks),matrix=new T.Matrix4(),radii=new Map();
 let margin=Infinity,n=0;
 for(let station=0;station<425;station+=7){

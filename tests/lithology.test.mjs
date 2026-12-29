@@ -193,3 +193,18 @@ test("high snow follows runoff and can be removed independently of surface scale
   assert.equal(sh.uniforms.runoff.value,true);
   f.dispose();
 });
+
+import {tideSites} from "../skills/folkex-blender-studio/scripts/lithology.mjs";
+test("the tide samples the real water intersection and respects the fairway",()=>{
+  function triangle(x,low){
+    const position={getX:i=>i===0?x-2:x+2,getY:i=>i===0?low:2,getZ:i=>[-120,-95,-145][i]};
+    return {attributes:{position},index:{array:[0,1,2]}};
+  }
+  for(const side of [-1,1]){
+    const s=tideSites(triangle(side*56,-2));
+    assert.ok(s.length>0);
+    assert.ok(s.every(p=>p.x===side*56&&p.height>0&&Math.abs(p.x)-1.65*p.width>=43));
+    assert.deepEqual(tideSites(triangle(side*56,2)),[]);
+    assert.deepEqual(tideSites(triangle(side*38,-2)),[]);
+  }
+});

@@ -106,6 +106,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.128.0](#v128) | Aligned cliff and gravel materials | [Still](preview/mir-128.png) · [Movie](video/mir-128.mp4?raw=1) | 13.1 → 13.3 |
 | [0.129.0](#v129) | Snow chutes and damp seams | [Still](preview/mir-129.png) · [Movie](video/mir-129.mp4?raw=1) | 13.3 → 13.3 |
 | [0.130.0](#v130) | Mixed-age stands and clearings | [Still](preview/mir-130.png) · [Movie](video/mir-130.mp4?raw=1) | 13.2 → 13.4 |
+| [0.131.0](#v131) | Weathered rock at the tide line | [Still](preview/mir-131.png) · [Movie](video/mir-131.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3426,3 +3427,44 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `succession` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check130 2c98d2c59649 0.130.0 2.6 succession`.
 
 ![Mixed-age stands and clearings at 2.6 s, 0.129.0 left and 0.130.0 right](preview/mir-130.png)
+
+<a id="v131"></a>
+
+## 0.131.0 · Weathered rock at the tide line
+
+**[coast · 20 s comparison video](video/mir-131.mp4?raw=1)** · 0.130.0 → 0.131.0 · Still at 0.6 s.
+
+Eroded projections emerge from the surveyed waterline below a broken salt band. Dark wet bases contrast with dry faces and the two shores have different profiles. Start at 0.6 s and follow the foot of the right cliff toward the channel. Compare the much lower broken rock on the left and the dry upper face at 1.5 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.130.0 | 6.6 | 10.0 | 1 / 3468 | 2,770,611 | 282 | 68.4% |
+| 0.131.0 | 6.7 | 10.0 | 6 / 3014 | 2,810,131 | 286 | 77.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.130.0 | 1 | 3.5 | 9.9 | 0 / 3856 | 69.3% |
+| 0.130.0 | 2 | 6.6 | 10.0 | 1 / 3468 | 68.4% |
+| 0.130.0 | 3 | 6.7 | 10.1 | 5 / 2837 | 80.8% |
+| 0.131.0 | 1 | 3.4 | 10.0 | 1 / 4035 | 60.4% |
+| 0.131.0 | 2 | 6.7 | 10.0 | 6 / 3014 | 77.2% |
+| 0.131.0 | 3 | 6.6 | 10.1 | 5 / 3088 | 73.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.6 ms (1090 frames) · Medium 10.0 ms (689 frames) · High 10.1 ms (604 frames) · Ultra 13.3 ms (538 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 3 late intervals in 2881. Tier counts {'high': 2881}.
+
+[1.5 s](preview/mir-131-at-1.5.png) · [Coast base color](preview/mir-131-albedo-0.6.png) · [Wet base roughness](preview/mir-131-roughness-0.6.png)
+
+At 0.6 s, 19,617 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The seeded inlet has 134 placements on the left and 113 on the right. The conservative horizontal bound is 43.47 m or farther from the flight axis. Test the actual entry geometry and the crown envelopes with `node examples/make-it-real/verify-inlet.mjs`. The salt line references mean sea level, so a moving crest can temporarily cover it.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `tideline` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check131 d84d8e849d1a 0.131.0 0.6 tideline`.
+
+![Weathered rock at the tide line at 0.6 s, 0.130.0 left and 0.131.0 right](preview/mir-131.png)

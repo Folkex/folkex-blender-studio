@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.131.0 · Weathered rock at the tide line · 29 December 2026
+
+- Eroded projections emerge from the surveyed waterline below a broken salt band. Dark wet bases contrast with dry faces and the two shores have different profiles.
+- [Matched image, film and timings](docs/interactive.md#v131).
+
 ## 0.130.0 · Mixed-age stands and clearings · 29 December 2026
 
 - Low saplings and groups of mature crowns vary along sheltered shoulders. Warmer stands interrupt the long green bands and the rock chutes stay open.

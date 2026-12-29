@@ -39,7 +39,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   }
   const extra=maps.substrate;
   controls.groundCover={value:false};
-  controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
+  controls.tideline={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
   if(extra){
     controls.mapRate={value:extra.rates.map(rate=>rate/unitsPerMetre)};
@@ -63,7 +63,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform float stoneSpan,province,worldMetre;
-      uniform bool fabric,chutes;
+      uniform bool fabric,chutes,tideline;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
       ${extra?`uniform bool groundCover;
       uniform vec2 mapRate;
@@ -229,6 +229,16 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           diffuseColor.rgb*=1.-wash*(bankStone?.18:.33);
           roughnessFactor=mix(roughnessFactor,.135,wash);
         }
+        if(tideline&&province==2.){
+          float crest=.57*sin(site.z*.46+site.x*.31)+.28*sin(site.z*2.9+props.b);
+          float waterMark=site.y-crest-props.b*.81;
+          float wetZone=1.-smoothstep(.41,3.4,waterMark);
+          float salt=smoothstep(1.4,2.3,waterMark)*(1.-smoothstep(2.3,5.6,waterMark));
+          vec3 slate=mix(vec3(.042,.061,.058),granite*.43,.5+.44*props.b);
+          diffuseColor.rgb=mix(diffuseColor.rgb,slate,.87*wetZone);
+          diffuseColor.rgb+=vec3(.074,.069,.051)*salt*props.r;
+          roughnessFactor=mix(roughnessFactor,.21+.11*props.g,wetZone);
+        }
         if(runoff){
           // Use the same world-space path on the upper wall and its debris.
           vec3 m=rfPoint*(stoneSpan*2.7);
@@ -303,6 +313,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
   },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
+    controls.tideline.value=!!surface.tideline;
     controls.chutes.value=!!surface.chutes;
     controls.fabric.value=!!surface.fabric;
     controls.groundCover.value=!!ground;controls.washEdge.value=!!ripple;
@@ -391,6 +402,48 @@ export function inletBanks(T,source){
   out.setAttribute("position",new T.BufferAttribute(v,3));out.setIndex(indices);
   out.computeVertexNormals();out.computeBoundingSphere();return out;
 }
+// Locate exposed rock at the intersection of each triangle and sea level.
+// The existing bank and vegetation remain untouched.
+export function tideSites(g){
+  const pos=g.attributes.position,ix=g.index.array,sites=[];
+  for(let i=0;i<ix.length;i+=3){
+    const hits=[];
+    for(let j=0;j<3;j++){
+      const a=ix[i+j],b=ix[i+(j+1)%3],ha=pos.getY(a),hb=pos.getY(b);
+      if((ha<0)===(hb<0))continue;
+      const t=ha/(ha-hb);
+      hits.push([pos.getX(a)*(1-t)+pos.getX(b)*t,pos.getZ(a)*(1-t)+pos.getZ(b)*t]);
+    }
+    if(hits.length!==2)continue;
+    const [[u,v],[w,h]]=hits,len=Math.hypot(u-w,v-h);
+    const count=Math.ceil(len/2.6);
+    for(let k=0;k<count;k++){
+      const t=(k+.5)/count,x=u+(w-u)*t,z=v+(h-v)*t;
+      if(z>40||z< -264||Math.abs(x)<44||Math.abs(x)>174)continue;
+      const shelf=.5+.5*Math.sin(z*.158+Math.cos(.047*z)+Math.sign(x)*1.41);
+      if(shelf<.15)continue;
+      const teeth=x>0?1:.58;
+      const width=Math.min((Math.abs(x)-43)*.56,1.35+5.2*shelf*teeth);
+      sites.push({x,z,width,height:width*(x>0?1.12:.51)*(.75+.39*Math.cos(.83*z))});
+    }
+  }
+  return sites;
+}
+function tidalRocks(T,bank,mat){
+  const sites=tideSites(bank),g=new T.IcosahedronGeometry(1,1),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    const edge=1-.24*Math.abs(Math.sin(x*5+y*3+z*7));
+    p.setXYZ(i,x*edge+.22*y,Math.sign(y)*Math.abs(y)**.76*edge,z*edge);
+  }
+  g.computeVertexNormals();
+  const obj=new T.Object3D(),rocks=new T.InstancedMesh(g,mat,sites.length);
+  sites.forEach(({x,z,width,height},i)=>{
+    obj.position.set(x,0,z);obj.scale.set(width,height,width*.72);
+    obj.rotation.y=.21*z;obj.updateMatrix();rocks.setMatrixAt(i,obj.matrix);
+  });
+  rocks.visible=false;return rocks;
+}
 export function inlet(T,mesh,maps){
   const original=mesh.geometry,carved=original.clone(),pos=carved.attributes.position;
   for(let i=0;i<pos.count;i++){
@@ -400,8 +453,10 @@ export function inlet(T,mesh,maps){
   carved.computeVertexNormals();
   const reef=tidalMesh(carved),banks=inletBanks(T,reef);
   const stone=outcrop(T,mesh.material,maps,{climate:"coast"});
+  const rocks=tidalRocks(T,banks,mesh.material);mesh.add(rocks);
   return {geometry:carved,reef,banks,inspect:stone.inspect,update(active,local=false,ground=false,surface={}){
+    rocks.visible=!!(active&&local&&surface.inletShape&&surface.tideline);
     mesh.geometry=active?(local?(surface.inletShape?banks:reef):carved):original;stone.update(active,true,true,local,local,ground,surface);
   },
-    dispose(){mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose();banks.dispose()}};
+    dispose(){rocks.removeFromParent();rocks.geometry.dispose();rocks.dispose();mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose();banks.dispose()}};
 }

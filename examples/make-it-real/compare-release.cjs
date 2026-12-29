@@ -238,7 +238,7 @@ async function run(){
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
       fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
     }
-    if(effect==="inletShape"){
+    if(effect==="inletShape"||effect==="tideline"){
       const closest=await page.evaluate(()=>demos[1].game.closestBank);
       assert.ok(Number.isFinite(closest)&&closest>=43);console.log("Closest bank vertex",closest);
       fs.writeFileSync(path.join(out,"inlet.json"),JSON.stringify({closest}));
@@ -341,7 +341,7 @@ async function run(){
       },time);
       fs.writeFileSync(path.join(out,"crosslight.png"),Buffer.from(alternate,"base64"));
     }
-    if(["chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
+    if(["tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
       for(const t of new Set([.4,6,time]))for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.stoneView(i);d.seek(false,t);

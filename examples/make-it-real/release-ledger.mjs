@@ -5528,5 +5528,145 @@ export const releases=[
         "frames": 380
       }
     ]
+  },
+  {
+    "id": "113",
+    "topic": "Mountain pursuit",
+    "name": "Rocky ground and gravel on the banks",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.113.0",
+    "before": "0.112.0",
+    "after": "0.113.0",
+    "note": "Two additional CC0 scans distinguish mixed rocky ground from gravel beside the river and tidal inlet. The original cliff scan remains on the vertical faces.",
+    "tip": "Inspect the right shoulder above the wing and the gravel near the river. The channel views include lighting transforms and haze. The two extra sets add about 24 MiB of estimated uncompressed texture storage at High. [Source assets and repacking](../examples/make-it-real/README.md#outdoor-materials-and-visibility).",
+    "base": "8577bf48b502",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 20,
+        "frames": 1999
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 27,
+        "frames": 2050
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 11,
+          "frames": 2203,
+          "systemBusy": 81.4
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 13.5,
+          "overBudget": 30,
+          "frames": 1783,
+          "systemBusy": 87.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 20,
+          "frames": 1999,
+          "systemBusy": 77.6
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 21,
+          "frames": 2211,
+          "systemBusy": 75.2
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 27,
+          "frames": 2050,
+          "systemBusy": 75.7
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 60,
+          "frames": 2118,
+          "systemBusy": 60.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 220,
+        "triangles": 3700934,
+        "estimatedImmutable2DMiB": 20.3
+      },
+      {
+        "draws": 220,
+        "triangles": 3700934,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2150
+      },
+      "intervals": 2150,
+      "median": 10,
+      "p95": 13.4,
+      "missed": 62
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.9,
+        "frames": 868
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 682
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 408
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20.1,
+        "frames": 375
+      }
+    ]
   }
 ];

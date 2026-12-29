@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.113.0 · Rocky ground and gravel on the banks · 29 December 2026
+
+- Two additional CC0 scans distinguish mixed rocky ground from gravel beside the river and tidal inlet. The original cliff scan remains on the vertical faces.
+- [Matched image, film and timings](docs/interactive.md#v113).
+
 ## 0.112.0 · Cross joints and ledge breaks · 29 December 2026
 
 - Intersecting fractures cut recesses and projecting lips into steep faces. Distant stands across the mountainside use the simpler crown even when abeam of the aircraft.

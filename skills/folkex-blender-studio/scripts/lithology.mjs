@@ -16,6 +16,18 @@ export function stoneSet(T,urls){
   })));
   return {maps,ready,dispose(){Object.values(maps).forEach(t=>t.dispose())}};
 }
+// Keep loading and disposal under the control of the caller.
+export function strataSet(T,base,scans){
+  if(scans?.length!==2)throw TypeError("Supply rocky ground and gravel in order");
+  const rates=scans.map(s=>scaleOf(s.width));
+  for(const s of scans)for(const key of ["colour","relief","surface"]){
+    if(!s.maps?.[key])throw TypeError("Missing "+key+" for "+s.name);
+  }
+  const [face,rock,sand]=[base,...scans.map(s=>s.maps)].map(urls=>stoneSet(T,urls));
+  const sets=[face,rock,sand];
+  return {maps:{...face.maps,substrate:{rates,rock:rock.maps,sand:sand.maps}},
+    ready:Promise.all(sets.map(s=>s.ready)),dispose(){for(const s of sets)s.dispose()}};
+}
 // Install last on a static MeshStandardMaterial. The scan dimensions describe one repeat.
 export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="valley"}={}){
   const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
@@ -24,6 +36,16 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   for(const name of ["colour","relief","surface"]){
     if(!maps[name]?.isTexture)throw TypeError("Missing "+name);
     controls["rf_"+name]={value:maps[name]};
+  }
+  const extra=maps.substrate;
+  controls.groundCover={value:false};
+  if(extra){
+    controls.mapRate={value:extra.rates.map(rate=>rate/unitsPerMetre)};
+    for(const family of ["rock","sand"])for(const key of ["colour","relief","surface"]){
+      const tex=extra[family][key];
+      if(!tex?.isTexture)throw TypeError("Missing "+family+" "+key);
+      controls[family+"_"+key]={value:tex};
+    }
   }
   m.onBeforeCompile=function(sh,r){
     prior.call(this,sh,r);
@@ -40,6 +62,9 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform int rockView;
       uniform float stoneSpan,province;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
+      ${extra?`uniform bool groundCover;
+      uniform vec2 mapRate;
+      uniform sampler2D rock_colour,rock_relief,rock_surface,sand_colour,sand_relief,sand_surface;`:""}
     `+sh.fragmentShader.replace("#include <lights_physical_fragment>",`
       if(struck){
         vec3 axis=normalize(normal*mat3(viewMatrix));
@@ -118,6 +143,32 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           }
           if(!bankStone&&province==0.)exposed=max(exposed,(.82-.38*shelf)*smoothstep(.2,3.,metres.y));
         }
+        ${extra?`if(groundCover){
+          // A continuous xz projection on ledges. Drape the cliff onto zy on steep faces.
+          vec2 crag=vec2(rfPoint.z,rfPoint.y+.34*rfPoint.x)*mapRate.x;
+          vec2 bed=rfPoint.xz*mapRate.y;
+          vec3 macro=texture2D(rock_surface,crag).rgb;
+          vec3 grit=texture2D(sand_surface,bed).rgb;
+          vec3 coarse=texture2D(rock_colour,crag).rgb;
+          vec3 fine=texture2D(sand_colour,bed).rgb;
+          vec2 coarseN=texture2D(rock_relief,crag).rg*2.-1.;
+          vec2 fineN=texture2D(sand_relief,bed).rg*2.-1.;
+          float slope=abs(axis.y);
+          float fan=smoothstep(.47,.88,slope+.34*(grit.b-.45))*
+            (1.-smoothstep(7.,36.,rfPoint.y*stoneSpan*2.7));
+          float crags=smoothstep(.12,.62,macro.r*.47+macro.b*.72+.12*props.b);
+          float belt=1.-smoothstep(74.,130.,rfPoint.y*stoneSpan*2.7);
+          float cover=(bankStone?.27:.84)*belt*smoothstep(.12,2.2,rfPoint.y*stoneSpan*2.7);
+          float layer=cover*mix(.41+.49*crags,.95,fan);
+          vec3 ground=mix(coarse*vec3(1.33,1.25,1.17),fine*vec3(.91,.83,.74),fan);
+          float faded=1.-smoothstep(45.,240.,length(vViewPosition)*stoneSpan*2.7);
+          vec3 reliefN=mix(vec3(0.,coarseN.y,coarseN.x),vec3(fineN.x,0.,fineN.y),fan);
+          ridge=mix(ridge,reliefN*mix(.27,1.,faded),layer);
+          plateRough=mix(plateRough,mix(macro.g,grit.g,fan),layer);
+          cavity=mix(cavity,mix(macro.r,grit.r,fan),layer);
+          exposed=max(exposed,layer);
+          granite=mix(granite,ground,layer);
+        }`:""}
         diffuseColor.rgb=mix(diffuseColor.rgb,granite*cavity*(.56+1.8*diffuseColor.g)*mix(.32,1.,dry),exposed*.86);
         normal=normalize(normal+mat3(viewMatrix)*(ridge-axis*dot(ridge,axis))*exposed*1.42);
         roughnessFactor=mix(roughnessFactor,clamp(plateRough,.17,.98),exposed*dry);
@@ -140,12 +191,12 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       #include <opaque_fragment>
     `);
   };
-  m.customProgramCacheKey=()=>base+"|rock-face";
+  m.customProgramCacheKey=()=>base+"|rock-face"+(extra?"-substrate":"");
   m.needsUpdate=true;
   return {inspect(channel=0){
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
-  },update(on,blend=false,shore=false,layers=false,ripple=false){controls.washEdge.value=!!ripple;controls.facies.value=!!layers;controls.tide.value=!!shore;controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
+  },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false){controls.groundCover.value=!!ground;controls.washEdge.value=!!ripple;controls.facies.value=!!layers;controls.tide.value=!!shore;controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
 }
 
 // A receding toe and uneven upper benches. Keep the submerged boundary in place.
@@ -192,8 +243,8 @@ export function inlet(T,mesh,maps){
   carved.computeVertexNormals();
   const reef=tidalMesh(carved);
   const stone=outcrop(T,mesh.material,maps,{climate:"coast"});
-  return {geometry:carved,reef,update(active,local=false){
-    mesh.geometry=active?(local?reef:carved):original;stone.update(active,true,true,local,local);
+  return {geometry:carved,reef,inspect:stone.inspect,update(active,local=false,ground=false){
+    mesh.geometry=active?(local?reef:carved):original;stone.update(active,true,true,local,local,ground);
   },
     dispose(){mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose()}};
 }

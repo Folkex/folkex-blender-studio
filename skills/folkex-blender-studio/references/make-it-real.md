@@ -314,6 +314,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Cross joints and ledge breaks.** Pass true as the third argument of bedding on a steep bank and use update(active, faults). Keep root-bearing faces and the lowest 23 m protected. Use woodland sideLimit in host units only on a route whose lateral origin follows the valley. The example boundary is 174 m from world X zero. Check both sides of the transition. [See 0.112.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v112).
 
+**Rocky ground and gravel on the banks.** Call strataSet(T, face, scans) with the host colour, OpenGL normal and linear masks. Pass the returned maps into outcrop. Await ready before capture and dispose once per library. Supply scan widths in metres. Use the independent substrate control to judge the change at both banks. The ten original 1K JPEGs are verified by the example packer. [See 0.113.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v113).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

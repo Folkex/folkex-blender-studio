@@ -99,3 +99,14 @@ test("Tidal breaks retain the channel and lee caps do not cover the whole slab",
   }
   assert.equal(windStone(.2,-.4,.2).snow,0);assert.equal(windStone(.2,.8,.2).snow,1);
 });
+
+import {strataSet} from "../skills/folkex-blender-studio/scripts/lithology.mjs";
+import {scans} from "../examples/make-it-real/sediment.mjs";
+test("independent metric layers require complete licensed maps",()=>{
+  assert.throws(()=>strataSet(null,face,[scans[0]]));
+  assert.throws(()=>strataSet(null,face,[scans[0],{name:"missing",width:1,maps:{}}]));
+  assert.deepEqual(scans.map(s=>s.width),[90,2.53]);
+  for(const scan of scans)for(const url of Object.values(scan.maps)){
+    assert.equal(Buffer.from(url.split(",")[1],"base64").toString("ascii",8,12),"WEBP");
+  }
+});

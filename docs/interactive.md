@@ -88,6 +88,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.110.0](#v110) | Visible detail budgets and the 79-pair gallery | [Still](preview/mir-110.png) · [Movie](video/mir-110.mp4?raw=1) | 10.0 → 10.0 |
 | [0.111.0](#v111) | Overlapping ridges at the river bend | [Still](preview/mir-111.png) · [Movie](video/mir-111.mp4?raw=1) | 13.4 → 16.6 |
 | [0.112.0](#v112) | Cross joints and ledge breaks | [Still](preview/mir-112.png) · [Movie](video/mir-112.mp4?raw=1) | 13.5 → 13.4 |
+| [0.113.0](#v113) | Rocky ground and gravel on the banks | [Still](preview/mir-113.png) · [Movie](video/mir-113.mp4?raw=1) | 13.4 → 13.4 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2513,3 +2514,42 @@ Geometry checks at the same camera pose. [Clay 0.111.0](preview/mir-112-clay-a.p
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `faults` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check112 b35f3d41bc02 0.112.0 4.9 faults`.
 
 ![Cross joints and ledge breaks at 4.9 s, 0.111.0 left and 0.112.0 right](preview/mir-112.png)
+
+<a id="v113"></a>
+
+## 0.113.0 · Rocky ground and gravel on the banks
+
+**[chase · 20 s comparison video](video/mir-113.mp4?raw=1)** · 0.112.0 → 0.113.0 · Still at 0.4 s.
+
+Two additional CC0 scans distinguish mixed rocky ground from gravel beside the river and tidal inlet. The original cliff scan remains on the vertical faces. Inspect the right shoulder above the wing and the gravel near the river. The channel views include lighting transforms and haze. The two extra sets add about 24 MiB of estimated uncompressed texture storage at High. [Source assets and repacking](../examples/make-it-real/README.md#outdoor-materials-and-visibility).
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.112.0 | 10.0 | 13.4 | 20 / 1999 | 3,700,934 | 220 | 77.6% |
+| 0.113.0 | 10.0 | 13.4 | 27 / 2050 | 3,700,934 | 220 | 75.7% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.112.0 | 1 | 9.9 | 13.3 | 11 / 2203 | 81.4% |
+| 0.112.0 | 2 | 10.1 | 13.5 | 30 / 1783 | 87.9% |
+| 0.112.0 | 3 | 10.0 | 13.4 | 20 / 1999 | 77.6% |
+| 0.113.0 | 1 | 9.9 | 13.4 | 21 / 2211 | 75.2% |
+| 0.113.0 | 2 | 10.0 | 13.4 | 27 / 2050 | 75.7% |
+| 0.113.0 | 3 | 10.0 | 13.4 | 60 / 2118 | 60.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.9 ms (868 frames) · Medium 10.1 ms (682 frames) · High 16.7 ms (408 frames) · Ultra 20.1 ms (375 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 62 late intervals in 2150. Tier counts {'high': 2150}. · [Stone albedo](preview/mir-113-albedo.png) · [Stone normal](preview/mir-113-normal.png) · [Stone roughness](preview/mir-113-roughness.png)
+
+[Coast additional 480-frame comparison](video/mir-113-coast.mp4?raw=1)
+
+[Coast at 0.6 s](preview/mir-113-coast.png) · Additional route, accelerated p95 in ms. Low 6.3 · Medium 6.8 · High 10.0 · Ultra 10.0 · Auto 10.1 at normal speed. Pixel return drift from 4.9 s (1 channels, peak 1), 13 s (1 channels, peak 1).
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `substrate` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check113 8577bf48b502 0.113.0 0.4 substrate`.
+
+![Rocky ground and gravel on the banks at 0.4 s, 0.112.0 left and 0.113.0 right](preview/mir-113.png)

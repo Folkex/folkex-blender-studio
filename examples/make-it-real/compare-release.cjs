@@ -256,8 +256,8 @@ async function run(){
         fs.writeFileSync(path.join(out,mode+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="facies"){
-      for(const t of [.4,6])for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
+    if(["substrate","facies"].includes(effect)){
+      for(const t of new Set([.4,6,time]))for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.stoneView(i);d.seek(false,t);
           const frame=views[1].toDataURL().split(",")[1];d.game.stoneView(0);return frame;

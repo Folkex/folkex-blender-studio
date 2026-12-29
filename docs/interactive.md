@@ -98,6 +98,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.120.0](#v120) | Lower snow-laden boughs | [Still](preview/mir-120.png) · [Movie](video/mir-120.mp4?raw=1) | 10.0 → 10.0 |
 | [0.121.0](#v121) | Quay setbacks and a signal gallery | [Still](preview/mir-121.png) · [Movie](video/mir-121.mp4?raw=1) | 13.4 → 16.6 |
 | [0.122.0](#v122) | Physical reveals around curved windows | [Still](preview/mir-122.png) · [Movie](video/mir-122.mp4?raw=1) | 13.2 → 10.2 |
+| [0.123.0](#v123) | Reflected traffic and grouped rooms | [Still](preview/mir-123.png) · [Movie](video/mir-123.mp4?raw=1) | 16.5 → 16.6 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2928,3 +2929,42 @@ The first two rows contain 21 eligible curved sections with 406 jambs and 660 si
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `wraps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check122 9ac1240c1d33 0.122.0 9.1 wraps`.
 
 ![Physical reveals around curved windows at 9.1 s, 0.121.0 left and 0.122.0 right](preview/mir-122.png)
+
+<a id="v123"></a>
+
+## 0.123.0 · Reflected traffic and grouped rooms
+
+**[coast · 20 s comparison video](video/mir-123.mp4?raw=1)** · 0.122.0 → 0.123.0 · Still at 6.5 s.
+
+Near panes include moving vehicle sides, launch hulls and tree silhouettes. Lighting and blinds group by building use and floor. Compare room lighting and reflected light separately through the business district. Watch the nearest window groups pass at a grazing angle. The short rays approximate silhouettes and cannot match every reflected pixel.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.122.0 | 6.7 | 16.5 | 94 / 2478 | 1,048,842 | 236 | 85.4% |
+| 0.123.0 | 10.0 | 16.6 | 79 / 1982 | 1,048,842 | 236 | 95.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.122.0 | 1 | 6.9 | 13.2 | 16 / 2389 | 90.1% |
+| 0.122.0 | 2 | 10.0 | 16.6 | 86 / 1871 | 96.3% |
+| 0.122.0 | 3 | 6.7 | 16.5 | 94 / 2478 | 85.4% |
+| 0.123.0 | 1 | 10.0 | 16.6 | 79 / 1982 | 95.5% |
+| 0.123.0 | 2 | 10.0 | 16.6 | 80 / 1845 | 96.9% |
+| 0.123.0 | 3 | 6.6 | 10.1 | 3 / 3122 | 69.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1116 frames) · Medium 10.1 ms (543 frames) · High 13.3 ms (430 frames) · Ultra 10.2 ms (545 frames). The normal-speed High runs are above. · [Window rooms](preview/mir-123-rooms.png) · [Window glints](preview/mir-123-glints.png) Normal-speed Auto p95 was 13.3 ms with 13 late intervals in 2619. Tier counts {'high': 2619}.
+
+With the room groups fixed, disabling only the local proxies changed 25–775 pixels by more than one channel step across 34 High frames at 1280 × 720 between 5.8 and 9.1 s. The local reflections make a small contribution. The launches include the direction of travel and hull heave. The boxes omit roll.
+
+Run `node examples/make-it-real/verify-glass.mjs build/env123b/glass.json` on a fresh comparison. For car 14 at the left business frontage, block 8, section 1, the planar reference crosses bays 9 to 5. In a 17 × 17 window about the predicted point, 23 pixels changed at 6.5 s and 99 at 7.2 s. The centre moved from (14, 388) at 7.2 s to (−28, 400) at 7.3 s. The first window at 6.3 s had no changes over one step. A projection can fall on a frame or behind other geometry. These windows count all local proxy contributions without assigning an object ID to each pixel.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `movingGlass` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check123 5d618902f5fd 0.123.0 6.5 movingGlass`.
+
+![Reflected traffic and grouped rooms at 6.5 s, 0.122.0 left and 0.123.0 right](preview/mir-123.png)

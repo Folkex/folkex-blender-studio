@@ -259,3 +259,17 @@ test("recessed doors fit the marina podiums and face the channel",()=>{
   }
   assert.ok(doors>0);
 });
+
+import {reflectedTrees} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+import {streetPlan as streetMirror} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+test("reflected tree stations use live plan gaps and the correct side",()=>{
+  const map=reflectedTrees();
+  for(const side of [-1,1]){
+    const plan=streetMirror(side),base=side>0?98:0;
+    assert.equal(plan.trees.length,Array.from({length:98},(_,i)=>map[(i+base)*4+3]).reduce((a,b)=>a+b));
+    for(const [x,z,h] of plan.trees){
+      const p=4*(base+Math.round((-z-300)/10.1));
+      assert.ok(Math.abs(map[p]-x)<.001&&Math.abs(map[p+1]-z)<.001&&Math.abs(map[p+2]-1.12*h-1.23)<.001);
+    }
+  }
+});

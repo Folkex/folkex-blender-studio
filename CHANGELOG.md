@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.123.0 · Reflected traffic and grouped rooms · 29 December 2026
+
+- Near panes include moving vehicle sides, launch hulls and tree silhouettes. Lighting and blinds group by building use and floor.
+- [Matched image, film and timings](docs/interactive.md#v123).
+
 ## 0.122.0 · Physical reveals around curved windows · 29 December 2026
 
 - Tall metal jambs and projecting stone sills follow the curved marina facades. The nearest sections show physical returns as the jet passes. Double doors sit behind sheltered entrances on the quay side.

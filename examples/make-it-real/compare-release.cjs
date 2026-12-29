@@ -277,7 +277,31 @@ async function run(){
         fs.writeFileSync(path.join(out,"plants-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="closeGlass"){
+    if(effect==="movingGlass"){
+      const observations=await page.evaluate(()=>{
+        const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+        function read(t,i){
+          d.game.windowView(i);d.seek(false,t);
+          const rgba=new Uint8Array(w*h*4);
+          gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,rgba);
+          return rgba;
+        }
+        return Array.from({length:34},(_,i)=>{
+          const t=(58+i)/10;
+          const base=read(t,3),image=read(t,0);
+          let affected=0,peak=0;
+          for(let j=0;j<image.length;j+=4){
+            const gap=Math.max(...[0,1,2].map(k=>Math.abs(image[j+k]-base[j+k])));
+            if(gap>1)affected++;
+            peak=Math.max(gap,peak);
+          }
+          return {t,affected,peak,camera:d.state().camera};
+        });
+      });
+      assert.ok(observations.some(s=>s.affected>0));
+      fs.writeFileSync(path.join(out,"glass.json"),JSON.stringify(observations));
+    }
+    if(effect==="closeGlass"||effect==="movingGlass"){
       for(const t of [5.8,6.5,7.7])for(const [i,mode] of ["combined","rooms","glints"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.windowView(i);d.seek(false,t);

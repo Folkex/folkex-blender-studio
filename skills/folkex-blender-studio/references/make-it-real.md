@@ -334,6 +334,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Physical reveals around curved windows.** Use roundReveals on round sections built from the same twenty-sided mesh as wallGrid. The calculated arc locations keep jambs at integer bay edges. Cull them by station and dispose the instanced hardware with the building layer. Preserve the original optical recess behind the new outer frame. Use marinaEntry on the box podium under an oval terrace. [See 0.122.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v122).
 
+**Reflected traffic and grouped rooms.** Use reflectedTrees with the same streetPlan and sample lane at the host replay time for both launches and vehicles. Keep water reflections independent. Limit proxy rays to the local street and fade into the off-screen skyline. The approximations omit occluders outside that set. [See 0.123.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v123).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

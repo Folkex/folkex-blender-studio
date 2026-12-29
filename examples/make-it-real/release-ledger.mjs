@@ -7018,5 +7018,155 @@ export const releases=[
         "frames": 399
       }
     ]
+  },
+  {
+    "id": "123",
+    "topic": "Port flight",
+    "name": "Reflected traffic and grouped rooms",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.123.0",
+    "before": "0.122.0",
+    "after": "0.123.0",
+    "note": "Near panes include moving vehicle sides, launch hulls and tree silhouettes. Lighting and blinds group by building use and floor.",
+    "tip": "Compare room lighting and reflected light separately through the business district. Watch the nearest window groups pass at a grazing angle. The short rays approximate silhouettes and cannot match every reflected pixel.",
+    "base": "5d618902f5fd",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 16.5,
+        "overBudget": 94,
+        "frames": 2478
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 79,
+        "frames": 1982
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.9,
+          "p95Ms": 13.2,
+          "overBudget": 16,
+          "frames": 2389,
+          "systemBusy": 90.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 86,
+          "frames": 1871,
+          "systemBusy": 96.3
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 16.5,
+          "overBudget": 94,
+          "frames": 2478,
+          "systemBusy": 85.4
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 79,
+          "frames": 1982,
+          "systemBusy": 95.5
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 80,
+          "frames": 1845,
+          "systemBusy": 96.9
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 3,
+          "frames": 3122,
+          "systemBusy": 69.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 236,
+        "triangles": 1048842,
+        "estimatedImmutable2DMiB": 41.66
+      },
+      {
+        "draws": 236,
+        "triangles": 1048842,
+        "estimatedImmutable2DMiB": 42.0
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2619
+      },
+      "intervals": 2619,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 13
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1116
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 543
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 430
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.2,
+        "frames": 545
+      }
+    ]
   }
 ];

@@ -184,6 +184,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Fractured valley ridges.** Use `fractureBelts(THREE, valley, bend)` in [highlands.mjs](../scripts/highlands.mjs) with a static, metre-scale escarpment. Update from the same station as the camera. Include the group in the shadow pass. Check corridor clearance on the actual turns and keep the shared wall material alive until disposal. [See 0.67.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v67).
 
+**Cross-grain mineral layers.** Set the second argument of `outcrop.update(scan, blend)` to enable the relief mix. Preserve world coordinates. The 2.7 m photograph supplies native grain. Two enlarged samples at approximately 29 and 84 m are artistic variation, so avoid using those bands as measured geology. [See 0.68.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v68).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

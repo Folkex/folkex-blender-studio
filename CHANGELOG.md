@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.68.0 · Cross-grain mineral layers · 29 December 2026
+
+- Break up repeating rock with continuous deformation and two broader cross-grain deposits. Carry relief and roughness through the same blend.
+- [Matched image, film and timings](docs/interactive.md#v68).
+
 ## 0.67.0 · Fractured valley ridges · 29 December 2026
 
 - Grow broken rock ribs from steep terrain samples. Vary bedding angles, ledges and exposed end faces along both banks.

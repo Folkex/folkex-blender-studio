@@ -18,3 +18,15 @@ test("Outcrop keeps host hooks, validates all maps and returns the material",()=
   a.update(true);assert.match(m.customProgramCacheKey(),/rock-face/);
   a.dispose();assert.equal(m.onBeforeCompile,saved);assert.equal(m.customProgramCacheKey(),"rock");
 });
+
+test("All projection layers share the bypass and retain the scan scale",()=>{
+  const m={onBeforeCompile(){},customProgramCacheKey:()=>"base"};
+  const f=outcrop(null,m,Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}])));
+  const sh={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>"};
+  m.onBeforeCompile(sh,null);f.update(true,true);
+  assert.equal(sh.uniforms.geology.value,true);
+  assert.equal(sh.uniforms.stoneSpan.value,1/2.7);
+  f.update(true);assert.equal(sh.uniforms.geology.value,false);
+  assert.equal(sh.uniforms.struck.value,true);
+  f.dispose();
+});

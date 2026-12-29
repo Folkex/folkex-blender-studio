@@ -43,6 +43,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.65.0](#v65) | Valley clarity and environment gallery | [Still](preview/mir-65.png) · [Movie](video/mir-65.mp4?raw=1) · [Ice Run](#snowy-escarpments) | 10.0 → 6.8 |
 | [0.66.0](#v66) | Scanned stone at metre scale | [Still](preview/mir-66.png) · [Movie](video/mir-66.mp4?raw=1) | 10.0 → 10.1 |
 | [0.67.0](#v67) | Fractured valley ridges | [Still](preview/mir-67.png) · [Movie](video/mir-67.mp4?raw=1) | 10.1 → 10.1 |
+| [0.68.0](#v68) | Cross-grain mineral layers | [Still](preview/mir-68.png) · [Movie](video/mir-68.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -816,3 +817,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fins` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check67 98b3542fd44a 0.67.0 0.4 fins`.
 
 ![Fractured valley ridges at 0.4 s, 0.66.0 left and 0.67.0 right](preview/mir-67.png)
+
+<a id="v68"></a>
+
+## 0.68.0 · Cross-grain mineral layers
+
+**[chase · 20 s comparison video](video/mir-68.mp4?raw=1)** · 0.67.0 → 0.68.0 · Still at 0.4 s.
+
+Break up repeating rock with continuous deformation and two broader cross-grain deposits. Carry relief and roughness through the same blend. Compare the regular pattern near the right riverbank with clustered fissures on the same wall. Macro layers are an approximation and rely on the scanned stone switch.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.67.0 | 6.8 | 10.1 | 4 / 2436 | 1,479,691 | 188 | 79.8% |
+| 0.68.0 | 9.9 | 10.1 | 9 / 2339 | 1,479,691 | 188 | 79.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (905 frames) · Medium 6.8 ms (751 frames) · Ultra 10.4 ms (437 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `stratum` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check68 5b7ee30135c5 0.68.0 0.4 stratum`.
+
+![Cross-grain mineral layers at 0.4 s, 0.67.0 left and 0.68.0 right](preview/mir-68.png)

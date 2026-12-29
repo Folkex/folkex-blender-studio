@@ -868,5 +868,33 @@ export const releases=[
         "frames": 2330
       }
     ]
+  },
+  {
+    "id": "68",
+    "topic": "Mountain pursuit",
+    "name": "Cross-grain mineral layers",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.68.0",
+    "before": "0.67.0",
+    "after": "0.68.0",
+    "note": "Break up repeating rock with continuous deformation and two broader cross-grain deposits. Carry relief and roughness through the same blend.",
+    "tip": "Compare the regular pattern near the right riverbank with clustered fissures on the same wall. Macro layers are an approximation and rely on the scanned stone switch.",
+    "base": "5b7ee30135c5",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.8,
+        "p95Ms": 10.1,
+        "overBudget": 4,
+        "frames": 2436
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 10.1,
+        "overBudget": 9,
+        "frames": 2339
+      }
+    ]
   }
 ];

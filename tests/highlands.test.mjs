@@ -114,3 +114,18 @@ test("Bedding is continuous across mesh groups and protects low banks and root p
   }
   assert.ok(carved>200);
 });
+
+import {depositSite} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("Sorted debris sits inside its source triangle with finer stones near water",()=>{
+  const kinds=new Set();
+  for(const side of [-1,1])for(let d=0;d<3400;d+=7){
+    for(const main of [true,false]){
+      const wet=depositSite(.2,d,side,main,1,.61,.73),dry=depositSite(12,d,side,main,1,.61,.73);
+      if(!main)assert.ok(wet.scale[1]<dry.scale[1]);
+      kinds.add(wet.kind);
+      assert.ok(wet.burial>0&&wet.burial<wet.scale[1]*.3);
+      assert.ok(wet.rotation.every(Number.isFinite));
+    }
+  }
+  assert.equal(kinds.size,3);
+});

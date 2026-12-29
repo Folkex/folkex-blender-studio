@@ -161,12 +161,21 @@ async function run(){
     const returns=await page.evaluate(()=>{
       const d=demos[1],c=views[1];
       const get=()=>{d.seek(false,7);return [JSON.stringify(d.state()),c.toDataURL()]};
-      const [state,ref]=get();
+      const bytes=()=>{
+        const gl=c.getContext("webgl2"),v=new Uint8Array(c.width*c.height*4);
+        gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,v);
+        return v;
+      };
+      const [state,ref]=get(),first=bytes();
       return [4.9,13,16.7].map(t=>{
         d.seek(true,7);d.seek(false,t);
         const [next,px]=get();
         if(next!==state)throw Error("Return drift at "+t);
-        return {from:t,exact:px===ref};
+        const v=bytes();let count=0,peak=0;
+        for(let k=0;k<v.length;k++)if(v[k]!==first[k]){
+          count++;peak=Math.max(peak,Math.abs(v[k]-first[k]));
+        }
+        return {from:t,exact:px===ref&&!count,count,peak};
       });
     });
     console.log("Return to 7 s",returns);check();
@@ -233,7 +242,9 @@ async function run(){
       return rows;
     },time);
     check();
-    const report={returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
+    const support=await page.evaluate(()=>demos[1].game.support);
+    if(support){assert.equal(support.gaps,0);assert.ok(support.maxError<.00001&&support.blocks>0)}
+    const report={support,returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
     fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
     }
     const movie=path.join(out,"comparison.mp4");

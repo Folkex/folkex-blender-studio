@@ -19,7 +19,7 @@ export function stoneSet(T,urls){
 // Install last on a static MeshStandardMaterial. The scan dimensions describe one repeat.
 export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false}={}){
   const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
-  const controls={bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
+  const controls={tide:{value:false},bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
   for(const name of ["colour","relief","surface"]){
     if(!maps[name]?.isTexture)throw TypeError("Missing "+name);
     controls["rf_"+name]={value:maps[name]};
@@ -35,7 +35,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false}={}){
       #endif
       rfPoint=(modelMatrix*rfLocal).xyz;`);
     sh.fragmentShader=`varying vec3 rfPoint;
-      uniform bool struck,geology,bankStone;
+      uniform bool struck,geology,bankStone,tide;
       uniform float stoneSpan;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
     `+sh.fragmentShader.replace("#include <lights_physical_fragment>",`
@@ -86,11 +86,17 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false}={}){
         diffuseColor.rgb=mix(diffuseColor.rgb,granite*cavity*(.56+1.8*diffuseColor.g)*mix(.32,1.,dry),exposed*.86);
         normal=normalize(normal+mat3(viewMatrix)*(ridge-axis*dot(ridge,axis))*exposed*1.42);
         roughnessFactor=mix(roughnessFactor,clamp(props.g,.17,.98),exposed*dry);
+        if(tide){
+          float edge=.14*sin(rfPoint.x*4.+rfPoint.z*1.3)+.09*sin(rfPoint.z*8.1);
+          float wash=1.-smoothstep(.03,1.76,rfPoint.y+edge);
+          diffuseColor.rgb*=1.-wash*(bankStone?.18:.33);
+          roughnessFactor=mix(roughnessFactor,.135,wash);
+        }
       }
       #include <lights_physical_fragment>
     `);
   };
   m.customProgramCacheKey=()=>base+"|rock-face";
   m.needsUpdate=true;
-  return {update(on,blend=false){controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
+  return {update(on,blend=false,shore=false){controls.tide.value=!!shore;controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
 }

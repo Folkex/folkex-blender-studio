@@ -1288,5 +1288,33 @@ export const releases=[
         "frames": 2733
       }
     ]
+  },
+  {
+    "id": "83",
+    "topic": "Mountain pursuit",
+    "name": "Jointed slabs and river sediment",
+    "demo": "chase",
+    "time": 4.9,
+    "release": "0.83.0",
+    "before": "0.82.0",
+    "after": "0.83.0",
+    "note": "Bank debris follows regional bedding. Low fine stones, buried slabs and blocks share a wet line with the cliff.",
+    "tip": "Look for flattened stones below upright blocks and glints close to the river. The support audit measures pivots on source triangles. It does not prove contact for every exposed edge.",
+    "base": "ae65e8ce7500",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 1,
+        "frames": 2960
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 5,
+        "frames": 2959
+      }
+    ]
   }
 ];

@@ -228,6 +228,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Continuous cliff beds and notched crests.** Use `bedding(walls,bend)` on flat-shaded `highlands` scarps. Leave support normals and gameplay queries on the source mesh. Update only on a switch. Run the clay and outline probes in the release runner before tuning light. [See 0.82.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v82).
 
+**Jointed slabs and river sediment.** Pass the final sorted-bank switch to `scree.update`. Inspect `support` for pivot burial, gaps and transform error. The staggered 60 m batches replace simultaneous changes at 180 m intervals. Apply the shore mask to both outcrop materials. [See 0.83.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v83).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.83.0 · Jointed slabs and river sediment · 29 December 2026
+
+- Bank debris follows regional bedding. Low fine stones, buried slabs and blocks share a wet line with the cliff.
+- [Matched image, film and timings](docs/interactive.md#v83).
+
 ## 0.82.0 · Continuous cliff beds and notched crests · 29 December 2026
 
 - Regional bedding cuts shelves, rifts and uneven crests directly into the pursuit cliffs.

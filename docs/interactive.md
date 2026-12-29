@@ -58,6 +58,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.80.0](#v80) | Harbour sunlight and route budgets | [Still](preview/mir-80.png) · [Movie](video/mir-80.mp4?raw=1) | 6.8 → 6.8 |
 | [0.81.0](#v81) | Metric stone across both banks | [Still](preview/mir-81.png) · [Movie](video/mir-81.mp4?raw=1) | 10.0 → 10.0 |
 | [0.82.0](#v82) | Continuous cliff beds and notched crests | [Still](preview/mir-82.png) · [Movie](video/mir-82.mp4?raw=1) | 12.5 → 10.1 |
+| [0.83.0](#v83) | Jointed slabs and river sediment | [Still](preview/mir-83.png) · [Movie](video/mir-83.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1223,3 +1224,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `benches` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check82 aba28be4f4c7 0.82.0 0.4 benches`.
 
 ![Continuous cliff beds and notched crests at 0.4 s, 0.81.0 left and 0.82.0 right](preview/mir-82.png)
+
+<a id="v83"></a>
+
+## 0.83.0 · Jointed slabs and river sediment
+
+**[chase · 20 s comparison video](video/mir-83.mp4?raw=1)** · 0.82.0 → 0.83.0 · Still at 4.9 s.
+
+Bank debris follows regional bedding. Low fine stones, buried slabs and blocks share a wet line with the cliff. Look for flattened stones below upright blocks and glints close to the river. The support audit measures pivots on source triangles. It does not prove contact for every exposed edge.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.82.0 | 6.7 | 10.0 | 1 / 2960 | 1,403,548 | 184 | 54.8% |
+| 0.83.0 | 6.7 | 10.0 | 5 / 2959 | 1,390,528 | 256 | 70.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 4.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Tested 14,540 rock pivots. Burial 0.0019–1.2470 m, 0 above the source surface, maximum vertical packing error 0.00000095 m.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.82.0 | 1 | 6.6 | 9.9 | 1 / 3450 | 49.9% |
+| 0.82.0 | 2 | 6.7 | 10.0 | 1 / 2960 | 54.8% |
+| 0.82.0 | 3 | 6.7 | 10.0 | 3 / 2979 | 44.0% |
+| 0.83.0 | 1 | 6.6 | 10.0 | 4 / 3155 | 63.5% |
+| 0.83.0 | 2 | 6.7 | 10.0 | 5 / 2959 | 70.5% |
+| 0.83.0 | 3 | 6.7 | 10.0 | 5 / 2965 | 45.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1102 frames) · Medium 6.7 ms (915 frames) · Ultra 10.0 ms (555 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `debris` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check83 ae65e8ce7500 0.83.0 4.9 debris`.
+
+![Jointed slabs and river sediment at 4.9 s, 0.82.0 left and 0.83.0 right](preview/mir-83.png)

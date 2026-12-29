@@ -244,6 +244,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **District rooflines and three crossings.** Use the regional option on `skyline` and `envelope` together. Derive shadow casters and the reflection profile from the same version. Use `crossing` at the existing deck stations. Hide the old trusses when activating the local spans. [See 0.90.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v90).
 
+**Construction courses and service roofs.** Activate modules with measured bays and cladding. Keep a whole number of construction courses per bay. Use `plantRoom` on flat roof sections. Pass the real cap elevation and exclude pitched roofs and landmarks. [See 0.91.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v91).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

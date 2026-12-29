@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.91.0 · Construction courses and service roofs · 29 December 2026
+
+- Joints align with bays across brick, render, metal and ceramic. Runoff collects below edges, balconies gain railings and service boxes sit on roof curbs.
+- [Matched image, film and timings](docs/interactive.md#v91).
+
 ## 0.90.0 · District rooflines and three crossings · 29 December 2026
 
 - Port warehouses gain pitched roofs and a watchtower. The business core gains taller stepped towers and a crown. Marina terraces frame a lookout. Each fixed deck has a distinct structure.

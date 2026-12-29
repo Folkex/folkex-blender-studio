@@ -109,15 +109,23 @@ export function finishId(zone,tone){
   return tone<.36?3:1;
 }
 export const facingShader=`
-  uniform bool clad;
+  uniform bool clad,modules;
   varying float skin;
-  vec3 finishWall(vec3 world,vec2 key,vec3 n,out float rough){
+  vec3 finishWall(vec3 world,vec2 key,vec3 n,vec2 grid,out float rough){
     float u=dot(world.xz,vec2(n.z,-n.x));
     float brick=1.-step(.5,skin),metal=1.-step(.49,abs(skin-2.));
     float ceramic=step(2.5,skin);
     vec2 pitch=mix(vec2(2.65,1.22),vec2(.51,.241),brick);
     pitch=mix(pitch,vec2(.69,3.4),metal);
     vec2 tile=vec2(u,world.y)/pitch;
+    if(modules){
+      // Whole construction courses per bay keep joints registered at corners and over curves.
+      vec2 repeat=mix(vec2(2.,3.),vec2(7.,14.),brick);
+      repeat=mix(repeat,vec2(5.,1.),metal);
+      repeat=mix(repeat,vec2(4.,4.),ceramic);
+      tile=grid*repeat;
+      u=grid.x*3.4;
+    }
     tile.x+=.5*brick*mod(floor(tile.y),2.);
     float variation=fract(sin(dot(floor(tile)+key,vec2(8.93,17.13)))*1572.);
     vec2 joint=abs(fract(tile)-.5),fw=min(fwidth(tile),vec2(.5));
@@ -129,6 +137,18 @@ export const facingShader=`
     base=mix(base,vec3(.15,.242,.31),metal);
     base=mix(base,vec3(.79,.78,.65),ceramic);
     rough=mix(.81,.29,metal)-.24*ceramic+.06*(variation-.5)*lod;
+    if(modules){
+      vec2 q=fract(grid);
+      float course=min(q.x,1.-q.x);
+      float corner=1.-smoothstep(.015,.145,course);
+      float runoff=exp(-21.*abs(course-.143))*(1.-smoothstep(.33,.94,q.y));
+      float pores=fract(sin(dot(floor(tile*3.),vec2(9.48,52.3)))*537.);
+      float salts=.19*(1.-smoothstep(2.7,8.4,world.y))*(.44+.56*pores);
+      wash*=1.-(.245*corner+.31*runoff)*(.4+.6*lod)*(1.-.51*metal);
+      base=mix(base,vec3(.62,.61,.53),salts);
+      base*=1.+(.19*pores-.095)*lod;
+      rough=clamp(rough+.17*runoff+.11*corner-.15*metal*(1.-grout),.12,.96);
+    }
     return base*wash*(1.+.38*(variation-.5)*lod)*mix(1.,.46+.94*brick,grout);
   }
 `;
@@ -148,7 +168,22 @@ export function wallGrid(w,l,shape="box"){
   const length=arc[steps],wrap=bays(length);
   return {front,flank,wrap,arc:arc.map(x=>x/length*wrap)};
 }
-export function envelope(lot,measured=false,regional=false){
+export function plantRoom(lot,part){
+  const {x,z,w,l,y,h}=part,base=y+h/2+.31;
+  const plant=[],grilles=[];
+  // Keep pitched roofs and landmark supports clear. Fit even the narrowest wings.
+  if(lot.zone==="old port"||part.shape!=="box"||Math.min(w,l)<5)return {plant,grilles};
+  const width=Math.min(3.6,w*.32),depth=Math.min(5,l*.39);
+  const scale=lot.zone==="business"?1:.65;
+  for(const side of [-1,1]){
+    const cx=x+side*w*.24;
+    plant.push([cx,base+.11,z,width+.36,.22,depth+.38],
+      [cx,base+.22+scale,z,width,scale*2,depth]);
+    for(let i=-2;i<=2;i++)grilles.push([cx,base+.26+2*scale,z+depth*i*.18,width*.82,.08,depth*.083]);
+  }
+  return {plant,grilles};
+}
+export function envelope(lot,measured=false,regional=false,modules=false){
   const posts=[],ledges=[],soffits=[],plant=[];
   const {sections}=skyline(lot,regional);
   const roofHeight=Math.max(...sections.map(p=>p.y+p.h/2));
@@ -173,13 +208,28 @@ export function envelope(lot,measured=false,regional=false){
     }
     for(let i=1;i<=floors;i++){
       const v=y-h/2+i*h/floors;
-      const ledge=deep&&i%3===1?1.64:.64;
+      const balcony=deep&&i%3===1&&(!modules||i<floors);
+      const ledge=balcony?(modules?1.37+.68*lot.tone:1.64):.64;
       ledges.push([edge-side*ledge*.43,v,z,ledge,.24,l+.41]);
       soffits.push([edge-side*ledge*.4,v-.184,z,.86*ledge,.13,l]);
       if(lot.row===0)ledges.push([x,v,z+l*.5+.27,w+.6,.26,.76]);
-      if(ledge>1)posts.push([edge-side*1.42,v+.81,z,.1,.12,l]);
+      if(modules&&ledge>1){
+        // Continuous balustrade with uprights attached to the slab.
+        const rail=edge-side*(ledge*.90);
+        posts.push([rail,v+1.14,z,.11,.11,l]);
+        const rails=wallGrid(w,l).flank;
+        for(let j=0;j<=rails;j++)posts.push([rail,v+.59,z+l*(j/rails-.5),.086,1.09,.086]);
+        for(const s of [-1,1])posts.push([edge-side*ledge*.45,v+1.14,z+s*l*.5,ledge*.9,.11,.11]);
+      }else if(ledge>1)posts.push([edge-side*1.42,v+.81,z,.1,.12,l]);
     }
     if(y+h/2>=(regional?roofHeight-.04:lot.h+2.61)){
+      if(modules){
+        if(!skyline(lot,regional).landmark){
+          const kit=plantRoom(lot,part);
+          plant.push(...kit.plant);soffits.push(...kit.grilles);
+        }
+        continue;
+      }
       const top=y+h*.5;
       plant.push([x,top+1.36,z,w*.33,2.34,l*.37]);
       for(let i=-1;i<=1;i++){
@@ -315,12 +365,12 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   revised.needsUpdate=true;
   const activeProfile={value:profile};
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
-  const measured={value:false},arcRows=[new Float32Array(21)];
+  const modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
   const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
-    shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
+    shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
     shader.uniforms.neighbours=neighbours;
     shader.uniforms.riverSize={value:[half,blocks*56]};
     shader.uniforms.bankAtlas=activeProfile;
@@ -349,7 +399,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         vec3 interior=roomLight(floor(roomUV),local,roomRay,blockKey);
         float finishRough=.64;
         if(clad){
-          vec3 base=finishWall(tower,blockKey,wn,finishRough);
+          vec3 base=finishWall(tower,blockKey,wn,roomUV,finishRough);
           vec2 inset=skin<.5?vec2(.162,.18):skin<1.5?vec2(.095,.134):
             skin<2.5?vec2(.029,.067):vec2(.105,.15);
           vec2 opening=smoothstep(inset-filterSize,inset+filterSize,border);
@@ -462,11 +512,11 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       section.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(ids,1));
       section.material.dispose();section.material=mass.material;
     }
-    for(const fitting of [false,true]){
-    const shells=lots.map(lot=>envelope(lot,fitting,regional));
+    for(const [fitting,physical] of [[false,false],[true,false],[true,true]]){
+    const shells=lots.map(lot=>envelope(lot,fitting,regional,physical));
     for(const [name,tone,metal] of [["posts",0x475564,.59],["ledges",0xe2d7bc,.2],
       ["soffits",0x2b3845,.16],["plant",0x98a4a8,.4]]){
-      if(fitting&&name!=="posts")continue;
+      if(fitting&&!physical&&name!=="posts")continue;
       const rows=shells.flatMap(f=>f[name]);
       if(!rows.length)continue;
       rows.sort((a,b)=>b[2]-a[2]);
@@ -475,10 +525,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       const original=inst.instanceMatrix.array.slice();
       let key;
       streetDetail.push((z,radius)=>{
-        if(name==="posts"){
-          inst.visible=fitting===measured.value;
-          if(!inst.visible)return;
-        }
+        inst.visible=physical===modules.value&&(name!=="posts"||fitting===measured.value);
+        if(!inst.visible)return;
         const centre=Math.round(z/28)*28;
         const stamp=centre+"/"+radius;
         if(stamp===key)return;
@@ -541,6 +589,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   batch(local,designs.flatMap(b=>b.cables),0xe5cea6,.53);
   return {root,lots,squares,update(e,z=0,radius=Infinity){
     measured.value=!!(districts&&e.bays&&e.shapes);
+    modules.value=!!(e.facades&&measured.value&&e.cladding);
     const varied=!!(districts&&e.quarters&&e.shapes);
     activeProfile.value=varied?revised:profile;
     standard.visible=!varied;local.visible=varied;

@@ -136,3 +136,18 @@ test("Three landmarks and bridge profiles leave room for the low flight",()=>{
     assert.ok(Math.abs(x)<49&&z<0&&d>0);
   }
 });
+
+import {plantRoom} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("Services sit on the cap or curb, inside the actual roof and clear of gables",()=>{
+  let tested=0;
+  for(const lot of districtPlan().lots)for(const part of skyline(lot,true).sections){
+    const {plant,grilles}=plantRoom(lot,part),top=part.y+part.h/2+.31;
+    if(lot.zone==="old port")assert.equal(plant.length,0);
+    for(const [x,y,z,w,h,l] of [...plant,...grilles]){
+      assert.ok(y-h/2>=top-.00001&&Math.abs(x-part.x)+w/2<=part.w/2&&Math.abs(z-part.z)+l/2<=part.l/2);
+      tested++;
+    }
+    if(plant.length)assert.ok(Math.abs(plant[1][1]-plant[1][4]/2-plant[0][1]-plant[0][4]/2)<1e-5);
+  }
+  assert.ok(tested>200);
+});

@@ -66,6 +66,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.88.0](#v88) | Windward snow and a shorter shutter | [Still](preview/mir-88.png) · [Movie](video/mir-88.mp4?raw=1) | 10.0 → 10.0 |
 | [0.89.0](#v89) | Window bays by actual wall span | [Still](preview/mir-89.png) · [Movie](video/mir-89.mp4?raw=1) | 6.8 → 6.8 |
 | [0.90.0](#v90) | District rooflines and three crossings | [Still](preview/mir-90.png) · [Movie](video/mir-90.mp4?raw=1) | 6.7 → 6.7 |
+| [0.91.0](#v91) | Construction courses and service roofs | [Still](preview/mir-91.png) · [Movie](video/mir-91.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1521,3 +1522,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quarters` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check90 d090b9113f9e 0.90.0 9.1 quarters`.
 
 ![District rooflines and three crossings at 9.1 s, 0.89.0 left and 0.90.0 right](preview/mir-90.png)
+
+<a id="v91"></a>
+
+## 0.91.0 · Construction courses and service roofs
+
+**[coast · 20 s comparison video](video/mir-91.mp4?raw=1)** · 0.90.0 → 0.91.0 · Still at 5.8 s.
+
+Joints align with bays across brick, render, metal and ceramic. Runoff collects below edges, balconies gain railings and service boxes sit on roof curbs. Watch the grid across oblique walls and the setback above each balcony. Fine surface variation fades with distance.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.90.0 | 3.4 | 6.7 | 0 / 4131 | 853,230 | 189 | 66.7% |
+| 0.91.0 | 3.4 | 6.7 | 0 / 4353 | 855,426 | 189 | 34.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 17.6 → 17.9 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.90.0 | 1 | 3.4 | 6.7 | 0 / 4851 | 58.3% |
+| 0.90.0 | 2 | 3.4 | 6.7 | 0 / 4131 | 66.7% |
+| 0.90.0 | 3 | 3.5 | 6.8 | 1 / 3998 | 67.2% |
+| 0.91.0 | 1 | 3.4 | 6.7 | 0 / 4581 | 50.3% |
+| 0.91.0 | 2 | 3.4 | 6.7 | 0 / 4353 | 34.5% |
+| 0.91.0 | 3 | 3.4 | 6.7 | 0 / 4179 | 40.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1197 frames) · Medium 6.7 ms (899 frames) · High 6.8 ms (839 frames) · Ultra 6.8 ms (836 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `facades` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check91 a2ef639538cd 0.91.0 5.8 facades`.
+
+![Construction courses and service roofs at 5.8 s, 0.90.0 left and 0.91.0 right](preview/mir-91.png)

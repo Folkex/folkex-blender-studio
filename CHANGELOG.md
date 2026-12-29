@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.46.0 · Wingtip vapour · 29 December 2026
+
+- Trace the leading aircraft with wind-drifted GPU particles emitted from both wing tips along its recorded path.
+- See the [matched comparison and validation](docs/interactive.md#v46).
+
 ## 0.45.0 · Fresh snow tracks · 29 December 2026
 
 - Press four wheel paths into the road from live controls or recorded poses and vary the compacted snow with slip.

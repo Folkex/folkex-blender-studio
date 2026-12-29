@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Wingtip vapour
+
+Use [vortices.mjs](../scripts/vortices.mjs). Provide `vortices(T, sample)` with a function that places a scratch model at a requested age. Feed it history via `flightHistory(driver)` and forward live step and reset calls. Add `points` to the world and call `update(pose, enabled, budget)`. The budget scales particle count from zero to one. Call `dispose()` on exit. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v46).
+
 ### Fresh snow tracks
 
 Use [impressions.mjs](../scripts/impressions.mjs). Use `wheelSnow(T, driver, offsets, center, slope)` with the four wheel centres in vehicle space. Forward `step` and `reset` through this wrapper and pass the original pose to `update`. Bind the uniforms and `trackGLSL` to the road. The strip follows 28 metres behind the player. Dispose the data texture when unloading. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v45).

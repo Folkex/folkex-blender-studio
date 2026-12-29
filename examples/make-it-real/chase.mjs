@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {flightHistory,vortices} from "../../skills/folkex-blender-studio/scripts/vortices.mjs";
 import {mist} from "../../skills/folkex-blender-studio/scripts/mist.mjs";
 import {airlight} from "../../skills/folkex-blender-studio/scripts/airlight.mjs";
 import {alpineLight} from "../../skills/folkex-blender-studio/scripts/alpine-light.mjs";
@@ -21,6 +22,12 @@ export function create(T,renderer){
   const air=airlight(T,new T.Vector3(-.52,.58,-.7));
   const previous=camera.clone();
   const player=driver(),jet=aircraft(),lead=aircraft(),tail=wake(T),rand=random(452);
+  const history=flightHistory(player);
+  const vapor=vortices(T,(mesh,p,age)=>{
+    const q=history.previous(p,age);
+    flight(mesh,q.d*4.5+75,4*Math.sin(q.t),0);
+  });
+  world.add(vapor.points);
   tail.points.position.z=4.99;jet.add(tail.points);
   const kit=trim(T,jet,jetTrim);
   const weather=patina(T,jet,["Enamel white","Enamel signal","Aluminum rim","Metal charcoal","Trim steel"]);
@@ -108,6 +115,7 @@ export function create(T,renderer){
     flight(jet,d,offset,-.19*p.steer);flight(lead,d+75,4*Math.sin(p.t),0);
     weather.update(e.wear);kit.root.visible=!!e.trim;
     jet.userData.exhaust(p.t,false);lead.userData.exhaust(p.t,true);
+    vapor.update(p,!!e.vapor);
     tail.update(p.t,e.particles?4.5*p.speed:0);
     valley.root.visible=pines.visible=!!e.ridges;legacy.visible=trees.visible=!e.ridges;
     pine.update(p.t,d,!!(e.wood&&e.ridges&&e.forest));if(pine.root.visible)pines.visible=false;
@@ -117,8 +125,8 @@ export function create(T,renderer){
     light.update(jet.position,!!e.light);
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
-  return {world,...player,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+  return {world,...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
+    layers:[["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

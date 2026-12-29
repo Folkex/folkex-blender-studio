@@ -19,6 +19,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.43.0](#v43) | Low valley clouds | [Still](preview/mir-43.png) · [Movie](video/mir-43.mp4?raw=1) | 13.4 → 16.9 |
 | [0.44.0](#v44) | Coastal swell | [Still](preview/mir-44.png) · [Movie](video/mir-44.mp4?raw=1) | 10.1 → 10.1 |
 | [0.45.0](#v45) | Fresh snow tracks | [Still](preview/mir-45.png) · [Movie](video/mir-45.mp4?raw=1) | 10.0 → 10.0 |
+| [0.46.0](#v46) | Wingtip vapour | [Still](preview/mir-46.png) · [Movie](video/mir-46.mp4?raw=1) | 33.3 → 40.0 |
 <!-- ledger -->
 
 ## Original studies
@@ -277,3 +278,20 @@ Follow the grooves behind the rear wheels as the driver crosses the older parall
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `ruts` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `rally build/check45 3d920f5e681c 0.45.0 5 ruts`.
 
 ![Fresh snow tracks at 5 s, 0.44.0 on the left and 0.45.0 on the right](preview/mir-45.png)
+
+<a id="v46"></a>
+
+## 0.46.0 · Wingtip vapour
+
+**[chase · 20 s comparison video](video/mir-46.mp4?raw=1)** · 0.45.0 → 0.46.0 · Still at 4 s.
+
+Thin trails unroll behind the lead aircraft and follow the bank through a turn. Thirty-two historical samples per wing cover 0.64 seconds, with widening and drift on the GPU. This is a visual condensation model. It does not feed forces back into flight. The first run recorded p95 of 13.6 → 37.2 ms, with 56 / 1,717 → 214 / 1,212 intervals over budget. Because of the large change, the table below repeats the test on the same code, route and device. Both runs count when evaluating stability.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.45.0 | 13.1 | 33.3 | 188 / 1357 |
+| 0.46.0 | 13.3 | 40.0 | 293 / 1154 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `vapor` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check46 c60fcf91cbb7 0.46.0 4 vapor`.
+
+![Wingtip vapour at 4 s, 0.45.0 on the left and 0.46.0 on the right](preview/mir-46.png)

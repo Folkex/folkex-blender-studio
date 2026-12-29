@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.44.0 · Coastal swell · 29 December 2026
+
+- Displace the water surface with directional waves and blend slope, foam and angle-dependent reflections in the port flight.
+- See the [matched comparison and validation](docs/interactive.md#v44).
+
 ## 0.43.0 · Low valley clouds · 29 December 2026
 
 - Fly through drifting, sunlit cloud banks with depth-limited integration and a selectable weather budget.

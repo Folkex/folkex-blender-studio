@@ -17,6 +17,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.41.0](#v41) | Valley lighting | [Still](preview/mir-41.png) · [Movie](video/mir-41.mp4?raw=1) | 10.0 → 10.2 |
 | [0.42.0](#v42) | Atmospheric perspective | [Still](preview/mir-42.png) · [Movie](video/mir-42.mp4?raw=1) | 16.8 → 16.8 |
 | [0.43.0](#v43) | Low valley clouds | [Still](preview/mir-43.png) · [Movie](video/mir-43.mp4?raw=1) | 13.4 → 16.9 |
+| [0.44.0](#v44) | Coastal swell | [Still](preview/mir-44.png) · [Movie](video/mir-44.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## Original studies
@@ -241,3 +242,20 @@ Watch how the low cloud changes visibility along the water without washing out t
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `mist` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check43 f7fbb4efc4cb 0.43.0 6 mist`.
 
 ![Low valley clouds at 6 s, 0.42.0 on the left and 0.43.0 on the right](preview/mir-43.png)
+
+<a id="v44"></a>
+
+## 0.44.0 · Coastal swell
+
+**[coast · 20 s comparison video](video/mir-44.mp4?raw=1)** · 0.43.0 → 0.44.0 · Still at 6 s.
+
+The water now breaks up the tower reflections with travelling swells. Look for white caps and a thin line of foam where waves meet the quay. The grid follows the camera. The foam is procedural and off-screen reflection rays still fall back to the sky.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.43.0 | 6.7 | 10.1 | 27 / 2683 |
+| 0.44.0 | 6.7 | 10.1 | 30 / 2677 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `surf` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `coast build/check44 8d15b9e1bc8e 0.44.0 6 surf`.
+
+![Coastal swell at 6 s, 0.43.0 on the left and 0.44.0 on the right](preview/mir-44.png)

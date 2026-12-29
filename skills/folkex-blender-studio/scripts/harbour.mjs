@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {swell,crest,surfGrid} from "./swell.mjs";
 // Seeded waterfront layout in metres. Forward is -Z. Keep bridge decks below the flight.
 export function parcels(seed=73,half=54,blocks=18){
   if(!Number.isInteger(seed)||!Number.isFinite(half)||half<15||!Number.isInteger(blocks)||blocks<2||blocks>60)
@@ -81,19 +82,32 @@ export function harbour(T,{seed=73,half=54,blocks=18}={}){
 
 // Ray march the visible bank against its own opaque depth. Off-screen rays see sky.
 export function channelWater(T,renderer,w,h){
+  const grid=surfGrid(T),flat=new T.PlaneGeometry(5400,7000);
   const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
   const u={t:{value:0},colour:{value:target.texture},depthMap:{value:target.depthTexture},
-    ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
-  const plane=new T.Mesh(new T.PlaneGeometry(5400,7000),new T.ShaderMaterial({uniforms:u,
-    vertexShader:`varying vec3 wp;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
-    fragmentShader:`varying vec3 wp;
-      uniform sampler2D depthMap,colour;uniform float t;uniform bool ripples,ssr;
+    surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
+  const plane=new T.Mesh(flat,new T.ShaderMaterial({uniforms:u,
+    vertexShader:swell+`varying vec3 wp;void main(){
+      wp=(modelMatrix*vec4(position,1.)).xyz;
+      if(surf)wp.y+=sea(wp.xz).x;
+      gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
+    }`,
+    fragmentShader:swell+crest+`varying vec3 wp;
+      uniform sampler2D depthMap,colour;uniform bool ripples,ssr;
       uniform vec2 clip;uniform mat4 projectionMatrix;
       void main(){
         vec3 v=normalize(wp-cameraPosition);
         float a=sin(dot(wp.xz,vec2(.18,.56))+t*2.)+.29*sin(wp.z*3.4-t*3.);
         float b=sin(dot(wp.xz,vec2(.66,1.4))-t*1.4)+.42*sin(wp.x*2.+wp.z*5.+t);
         vec3 n=normalize(vec3(.031*b,1.,.072*a)*float(ripples)+vec3(0.,.001,0.));
+        vec3 swellBand=vec3(0.);
+        if(surf){
+          swellBand=sea(wp.xz);
+          vec2 chop=wp.xz+.23*vec2(a,b);
+          swellBand+=train(chop,vec2(-.83,.69),2.6,.021);
+          swellBand+=train(chop,vec2(.1,1.),1.75,.011);
+          n=normalize(vec3(n.x*.83-swellBand.y*.76,1.,n.z*.75-swellBand.z*.74));
+        }
         vec3 r=reflect(v,n);
         vec3 sky=mix(vec3(.34,.52,.8),vec3(1.2,.65,.32),pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),8.));
         vec3 reflected=sky;
@@ -115,6 +129,13 @@ export function channelWater(T,renderer,w,h){
         }
         float glint=pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),300.);
         vec3 water=mix(vec3(.023,.145,.19),reflected,.21+.65*pow(1.-max(.0,-dot(v,n)),3.));
+        if(surf){
+          float fresnel=.025+.975*pow(1.-clamp(dot(-v,n),0.,1.),5.);
+          vec3 scatter=mix(vec3(.012,.064,.098),vec3(.028,.191,.202),smoothstep(-.45,.51,swellBand.x));
+          water=mix(scatter,reflected,.16+.84*fresnel);
+          water=mix(water,vec3(.77,.865,.89),foam(wp,swellBand));
+          glint=glint*.49+.19*pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),92.);
+        }
         gl_FragColor=vec4(water+glint*vec3(2.,1.2,.53),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -122,10 +143,13 @@ export function channelWater(T,renderer,w,h){
   plane.rotation.x=-Math.PI/2;plane.position.z=-1200;
   return {plane,prepare(scene,camera,time,e){
     u.clip.value.set(camera.near,camera.far);u.t.value=time;
+    u.surf.value=!!e.surf;
+    plane.geometry=e.surf?grid:flat;
+    plane.position.z=e.surf?Math.round(camera.position.z/2)*2-110:-1200;
     u.ripples.value=!!e.waves;u.ssr.value=!!e.reflections;
     if(!u.ssr.value)return;
     const prev=renderer.getRenderTarget(),visible=plane.visible;
     try{plane.visible=false;renderer.setRenderTarget(target);renderer.render(scene,camera)}
     finally{renderer.setRenderTarget(prev);plane.visible=visible}
-  },dispose(){plane.removeFromParent();plane.geometry.dispose();plane.material.dispose();target.dispose()}};
+  },dispose(){plane.removeFromParent();flat.dispose();grid.dispose();plane.material.dispose();target.dispose()}};
 }

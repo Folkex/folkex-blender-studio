@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Coastal swell
+
+Use [swell.mjs](../scripts/swell.mjs). The `channelWater` layer uses `surfGrid`, `swell` and `crest` with the `surf` flag. Keep `waves` for smaller ripples and `reflections` for screen-space tracing. Match the foam mask to the quay location in metres. Reuse the existing reflection pass and dispose the water layer when unloading the port. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v44).
+
 ### Low valley clouds
 
 Use [mist.mjs](../scripts/mist.mjs). Share the outdoor sky’s `uVolume.value` with `mist(field)` and place the filter after `airlight`. Supply replay time, the switch, quality tier and optional density from zero to one. The filter reads 4 to 18 positions per ray and estimates light attenuation at a second point in each occupied region. Keep ownership of the texture with the sky. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v43).

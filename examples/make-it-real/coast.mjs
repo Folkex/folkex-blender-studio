@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {waterfront} from "../../skills/folkex-blender-studio/scripts/waterfront.mjs";
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {jetTrim} from "./trim-data.mjs";
@@ -14,6 +15,7 @@ export function create(T,renderer){
   // Keep overlapping nozzle trim in a fixed draw order across material swaps.
   let order=0;
   jet.traverse(o=>{if(o.isMesh)o.renderOrder=++order});
+  const port=waterfront(T,city.lots);world.add(port.root);
   const kit=trim(T,jet,jetTrim);
   const sun=new T.DirectionalLight(0xffc28d,3.2),direction=[.18,.25,-1];
   sun.position.fromArray(direction);
@@ -51,14 +53,14 @@ export function create(T,renderer){
       Glass:"canopy","Aluminum rim":"alloy","Metal charcoal":"graphite"});
     else if(!e.finish&&finish){finish.restore();finish=null}
     weather??=patina(T,jet,["Enamel white","Enamel signal","Aluminum rim","Metal charcoal","Trim steel"]);
-    weather.update(e.wear);city.update(e);air.sky.visible=!!e.clouds;air.update(t);
+    weather.update(e.wear);port.update(t,e);city.update(e);air.sky.visible=!!e.clouds;air.update(t);
     water.prepare(world,camera,t,e);
     renderer.setRenderTarget(plate);
     try{renderer.render(world,camera)}finally{renderer.setRenderTarget(null)}
     renderer.render(screen,ortho);
   }
   return {world,...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
-    layers:[["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
+    layers:[["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
       ["reflections","Water reflections"],["waves","Wave normals"],["clouds","Cloud volume"],["finish","Jet surfaces"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.23*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};

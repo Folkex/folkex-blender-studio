@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.48.0 · Port traffic and skyline · 29 December 2026
+
+- Add moving traffic and launches, planted promenades, piers and varied rooflines to the port flight.
+- See the [matched comparison and validation](docs/interactive.md#v48).
+
 ## 0.47.0 · Moving aircraft exposure · 29 December 2026
 
 - Reproject the lead aircraft from its own earlier transform and include steering and bank in the shutter interval.

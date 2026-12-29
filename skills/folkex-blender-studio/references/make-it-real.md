@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Port traffic and skyline
+
+Use [waterfront.mjs](../scripts/waterfront.mjs). Call `waterfront(T, city.lots)` on the default quay layout. Add `root` to the world and update it with absolute seconds and the `life`, `city` and `roads` flags before preparing reflections. `dispose()` releases the instanced geometry. For another layout, adapt lane widths, span and berth offsets first. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v48).
+
 ### Moving aircraft exposure
 
 Use [subject-motion.mjs](../scripts/subject-motion.mjs). Attach `subjectMotion(T, halfExtents)` to `velocityPass` as `subject`. Before drawing, call `update(current, prior, priorCamera, enabled)`. Supply a tight box in local space isolated from other geometry. In a crowded scene use an object ID surface. The near vehicle and HUD stay protected. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v47).

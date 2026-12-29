@@ -6,6 +6,15 @@ const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_pro
 const assert=require("node:assert/strict"),{once}=require("node:events");
 const {chromium}=require("playwright"),esbuild=require("esbuild");
 const [scene,folder,base,version,stamp="6",effect]=process.argv.slice(2);
+// Summarize whole-system load without recording processes, credentials or file paths.
+function cpu(){
+  let idle=0,total=0;
+  for(const {times} of require("node:os").cpus()){
+    idle+=times.idle;
+    total+=times.idle+times.user+times.sys+times.nice+times.irq;
+  }
+  return {idle,total};
+}
 const root=path.resolve(__dirname,"../.."),out=path.resolve(folder),time=Number(stamp);
 assert.ok(["coast","rally","chase"].includes(scene)&&/^[a-f0-9]{7,40}$/.test(base));
 assert.ok(/^0\.\d+\.0$/.test(version)&&time>=0&&time<20);
@@ -93,6 +102,7 @@ async function run(){
     assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
     const runs=[];
     for(const i of [0,1]){
+      const startCPU=cpu();
       const row=await page.evaluate(async i=>{
         const d=demos[i],tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
         let prev=await tick(),start=prev;
@@ -112,6 +122,8 @@ async function run(){
         return {intervals:n,median:(times[(n-1)>>1]+times[n>>1])/2,p95:times[Math.ceil(.95*n)-1],
           missed:times.filter(t=>t>1000/60).length};
       },i);
+      const endCPU=cpu(),duration=endCPU.total-startCPU.total;
+      if(duration>0)row.cpuBusyPct=Math.round(1000*(1-(endCPU.idle-startCPU.idle)/duration))/10;
       console.log(i?"after":"before",row);runs.push(row);check();
     }
     const report={scene,base,prior,version,time,browser:browser.version(),device,proof,runs};

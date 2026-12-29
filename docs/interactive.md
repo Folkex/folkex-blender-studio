@@ -21,6 +21,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.45.0](#v45) | Fresh snow tracks | [Still](preview/mir-45.png) · [Movie](video/mir-45.mp4?raw=1) | 10.0 → 10.0 |
 | [0.46.0](#v46) | Wingtip vapour | [Still](preview/mir-46.png) · [Movie](video/mir-46.mp4?raw=1) | 33.3 → 40.0 |
 | [0.47.0](#v47) | Moving aircraft exposure | [Still](preview/mir-47.png) · [Movie](video/mir-47.mp4?raw=1) | 13.4 → 13.5 |
+| [0.48.0](#v48) | Port traffic and skyline | [Still](preview/mir-48.png) · [Movie](video/mir-48.mp4?raw=1) | 9.9 → 9.9 |
 <!-- ledger -->
 
 ## Original studies
@@ -313,3 +314,22 @@ Look at the distant aircraft and the pine silhouettes at the sides of the frame.
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `rigid` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check47 c53d6ed36339 0.47.0 7 rigid`.
 
 ![Moving aircraft exposure at 7 s, 0.46.0 on the left and 0.47.0 on the right](preview/mir-47.png)
+
+<a id="v48"></a>
+
+## 0.48.0 · Port traffic and skyline
+
+**[coast · 20 s comparison video](video/mir-48.mp4?raw=1)** · 0.47.0 → 0.48.0 · Still at 9 s.
+
+Look at the roofline, horizontal floor bands, street lamps and boats below the bridges. Vehicles follow fixed lanes with deterministic time offsets. The animation supports scrubbing and uses the existing reflection pass. Traffic is decorative and has no collision response.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.47.0 | 6.6 | 9.9 | 4 / 3381 |
+| 0.48.0 | 6.6 | 9.9 | 6 / 3395 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `life` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `coast build/check48 fea86283f473 0.48.0 9 life`.
+
+Whole-system CPU occupancy during warm-up and playback was 84.0% → 81.1%. Other processes can contribute to this figure. It is separate from the browser timing above.
+
+![Port traffic and skyline at 9 s, 0.47.0 on the left and 0.48.0 on the right](preview/mir-48.png)

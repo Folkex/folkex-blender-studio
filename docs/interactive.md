@@ -96,6 +96,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.118.0](#v118) | Wooded gullies and exposed chutes | [Still](preview/mir-118.png) · [Movie](video/mir-118.mp4?raw=1) | 10.1 → 13.3 |
 | [0.119.0](#v119) | A wooded approach to the port | [Still](preview/mir-119.png) · [Movie](video/mir-119.mp4?raw=1) | 10.2 → 10.0 |
 | [0.120.0](#v120) | Lower snow-laden boughs | [Still](preview/mir-120.png) · [Movie](video/mir-120.mp4?raw=1) | 10.0 → 10.0 |
+| [0.121.0](#v121) | Quay setbacks and a signal gallery | [Still](preview/mir-121.png) · [Movie](video/mir-121.mp4?raw=1) | 13.4 → 16.6 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2840,3 +2841,52 @@ The table reports a complete repeat after variable timings on the first pass. In
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `skirts` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check120 887d0c855d00 0.120.0 8.1 skirts`.
 
 ![Lower snow-laden boughs at 8.1 s, 0.119.0 left and 0.120.0 right](preview/mir-120.png)
+
+<a id="v121"></a>
+
+## 0.121.0 · Quay setbacks and a signal gallery
+
+**[coast · 20 s comparison video](video/mir-121.mp4?raw=1)** · 0.120.0 → 0.121.0 · Still at 6.5 s.
+
+Shallower blocks open a sightline to a copper signal gallery over the twin tower. Different setbacks and roof heights separate the three harbour districts. Watch the business skyline at 2.55 s on approach, then compare the old port, central towers and marina in silhouette. The viewing deck is an original harbour feature.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.120.0 | 9.9 | 13.4 | 35 / 2203 | 1,070,226 | 234 | 94.7% |
+| 0.121.0 | 10.0 | 16.6 | 84 / 2016 | 1,048,842 | 236 | 95.7% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.120.0 | 1 | 6.8 | 12.9 | 24 / 2459 | 94.0% |
+| 0.120.0 | 2 | 10.0 | 23.3 | 174 / 1812 | 99.6% |
+| 0.120.0 | 3 | 9.9 | 13.4 | 35 / 2203 | 94.7% |
+| 0.121.0 | 1 | 10.0 | 16.6 | 84 / 2016 | 95.7% |
+| 0.121.0 | 2 | 10.0 | 19.9 | 153 / 1832 | 98.8% |
+| 0.121.0 | 3 | 9.9 | 13.4 | 26 / 2234 | 93.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (945 frames) · Medium 10.1 ms (556 frames) · High 13.3 ms (457 frames) · Ultra 13.3 ms (453 frames). The normal-speed High runs are above. · [Signal gallery on approach at 2.55 s](preview/mir-121-approach.png)
+
+[Review the three shuffled upper thirds](preview/mir-121-review.png) before reading the camera order. Match each view to the old port, marina or business district.
+
+<details><summary>Camera order</summary>
+
+A at 9.1 s, B at 2.55 s and C at 6.5 s. More than one district can appear along a sightline. No independent score was collected.
+
+</details> Normal-speed Auto p95 was 13.4 ms with 62 late intervals in 2009. Tier counts {'high': 2009}.
+
+Geometry checks at the same camera pose. [Clay 0.120.0](preview/mir-121-clay-a.png) · [Clay 0.121.0](preview/mir-121-clay-b.png) · [Outline 0.120.0](preview/mir-121-outline-a.png) · [Outline 0.121.0](preview/mir-121-outline-b.png)
+
+The new gallery separates most clearly against the sky at 2.55 s. The foreground towers still overlap the far marina at 6.5 s. In a 480-pose sweep, the aircraft box kept 47.36 m of lateral clearance to the building and gallery envelope and 22.42 m to the inlet limit. Each crossing had six overlapping samples. Minimum vertical gaps in route order were 19.23 m, 1.84 m and 31.87 m. The second bridge has the smallest margin. These are sampled bounds along the demonstration path.
+
+The High samples varied from 12.9 to 23.3 ms on the prior build and from 13.4 to 19.9 ms on the candidate under heavy CPU load. The middle observation meets the target. Both versions also crossed it. The change removes 21,384 triangles in the reference pose and adds two draws.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `beacon` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check121 6f49d4d217d3 0.121.0 6.5 beacon`.
+
+![Quay setbacks and a signal gallery at 6.5 s, 0.120.0 left and 0.121.0 right](preview/mir-121.png)

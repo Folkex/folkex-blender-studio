@@ -6718,5 +6718,155 @@ export const releases=[
         "frames": 599
       }
     ]
+  },
+  {
+    "id": "121",
+    "topic": "Port flight",
+    "name": "Quay setbacks and a signal gallery",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.121.0",
+    "before": "0.120.0",
+    "after": "0.121.0",
+    "note": "Shallower blocks open a sightline to a copper signal gallery over the twin tower. Different setbacks and roof heights separate the three harbour districts.",
+    "tip": "Watch the business skyline at 2.55 s on approach, then compare the old port, central towers and marina in silhouette. The viewing deck is an original harbour feature.",
+    "base": "6f49d4d217d3",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 35,
+        "frames": 2203
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 84,
+        "frames": 2016
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.8,
+          "p95Ms": 12.9,
+          "overBudget": 24,
+          "frames": 2459,
+          "systemBusy": 94
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 23.3,
+          "overBudget": 174,
+          "frames": 1812,
+          "systemBusy": 99.6
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 35,
+          "frames": 2203,
+          "systemBusy": 94.7
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 84,
+          "frames": 2016,
+          "systemBusy": 95.7
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 19.9,
+          "overBudget": 153,
+          "frames": 1832,
+          "systemBusy": 98.8
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 26,
+          "frames": 2234,
+          "systemBusy": 93.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 234,
+        "triangles": 1070226,
+        "estimatedImmutable2DMiB": 41.65
+      },
+      {
+        "draws": 236,
+        "triangles": 1048842,
+        "estimatedImmutable2DMiB": 42.04
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2009
+      },
+      "intervals": 2009,
+      "median": 10,
+      "p95": 13.4,
+      "missed": 62
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 945
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 556
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 457
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 453
+      }
+    ]
   }
 ];

@@ -7,12 +7,21 @@ import {aircraft} from "./plane.mjs";
 import {jetTrim} from "./trim-data.mjs";
 import {driver} from "./track.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
-import {skyline,districtPlan,crossing} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
+import {skyline,districtPlan,crossing,signalGallery} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
 
 const jet=aircraft();
 trim(T,jet,jetTrim);
 const {pose}=driver(),box=new T.Box3(),{lots}=districtPlan();
-const side=Math.min(...lots.flatMap(l=>skyline(l,"signature").sections.map(p=>Math.abs(p.x)-p.w/2)));
+const side=Math.min(...lots.flatMap(l=>{
+  const {sections,landmark}=skyline(l,"beacon");
+  const widths=sections.map(p=>Math.abs(p.x)-p.w/2);
+  if(landmark&&l.zone==="business"){
+    const {ribs,lantern}=signalGallery(sections[1]);
+    for(const [x,,,w,h,,a=0] of [...ribs,...lantern])
+      widths.push(Math.abs(x)-.5*(w*Math.abs(Math.cos(a))+h*Math.abs(Math.sin(a))));
+  }
+  return widths;
+}));
 const gates=[-404,-740,-1076].map((z,i)=>{
   const {frame,cables}=crossing(i,z);
   const upper=([,y,,w,h,,r=0])=>y+.5*(w*Math.abs(Math.sin(r))+h*Math.abs(Math.cos(r)));

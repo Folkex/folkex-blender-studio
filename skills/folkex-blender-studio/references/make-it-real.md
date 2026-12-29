@@ -330,6 +330,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Lower snow-laden boughs.** Rebuild the fourteen-tree nursery with forest_kit.py. Keep the three extra meshes on the near winter tier and give depth and colour the same vertex deformation. Inspect the low spray in a shutter-off pass and check the handoff to the simple crown. [See 0.120.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v120).
 
+**Quay setbacks and a signal gallery.** Use skyline(lot, 'beacon') with the matching bankProfile and setback calculations. Keep the gallery ribs on the tower and measure their envelope before a flight. Use the shuffled sheet to check recognition before reading the key. [See 0.121.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v121).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

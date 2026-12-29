@@ -207,3 +207,18 @@ test("Near glazing fades back into the fixed profile with one roof per traffic a
   assert.match(reflectionPass,/traffic\[46\]/);assert.match(reflectionPass,/smoothstep\(92\.,213\.,range\)/);
   assert.match(glazingRooms,/floor\(cell.x\/3\.\)/);
 });
+
+import {signalGallery,portProfile,districtPlan as quayPlan,skyline as facePlan} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("one supported harbour beacon, three landmarks and in-parcel setbacks",()=>{
+  let beacons=0,n=0;
+  for(const lot of quayPlan().lots){
+    const p=portProfile(lot),{landmark,sections}=facePlan(lot,"beacon");
+    assert.ok(Math.abs(p.x-lot.x)+p.w/2<=lot.w/2+.001&&p.h>0);
+    n+=landmark;
+    if(!landmark||lot.zone!=="business")continue;
+    const {ribs,lantern}=signalGallery(sections[1]);beacons++;
+    assert.equal(ribs.length,6);assert.equal(lantern.length,3);
+    for(const row of [...ribs,...lantern])assert.ok(row.every(Number.isFinite)&&Math.abs(row[0])-row[3]/2>54);
+  }
+  assert.equal(n,3);assert.equal(beacons,1);
+});

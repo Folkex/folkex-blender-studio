@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.121.0 · Quay setbacks and a signal gallery · 29 December 2026
+
+- Shallower blocks open a sightline to a copper signal gallery over the twin tower. Different setbacks and roof heights separate the three harbour districts.
+- [Matched image, film and timings](docs/interactive.md#v121).
+
 ## 0.120.0 · Lower snow-laden boughs · 29 December 2026
 
 - Three editable winter trees now carry broken lower whorls and forked tips with unequal snow loads. Trees keep their original roots, upper crown and silhouette at distance.

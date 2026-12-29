@@ -30,6 +30,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.54.0](#v54) | Riverbank boulders and scree | [Still](preview/mir-54.png) · [Movie](video/mir-54.mp4?raw=1) | 10.0 → 13.2 |
 | [0.55.0](#v55) | Wet stone and alpine deposits | [Still](preview/mir-55.png) · [Movie](video/mir-55.mp4?raw=1) | 16.8 → 20.0 |
 | [0.56.0](#v56) | Surface planting | [Still](preview/mir-56.png) · [Movie](video/mir-56.mp4?raw=1) | 10.0 → 10.0 |
+| [0.57.0](#v57) | Alpine conifer varieties | [Still](preview/mir-57.png) · [Movie](video/mir-57.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -532,3 +533,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `roots` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check56 1ba4a1a130f5 0.56.0 5 roots`.
 
 ![Surface planting at 5 s, 0.55.0 left and 0.56.0 right](preview/mir-56.png)
+
+<a id="v57"></a>
+
+## 0.57.0 · Alpine conifer varieties
+
+**[rally · 20 s comparison video](video/mir-57.mp4?raw=1)** · 0.56.0 → 0.57.0 · Still at 5 s.
+
+Grow three evergreen habits in juvenile and adult forms with separate stem profiles, drooping fans and sparse distant crowns. Compare the crown widths, lower branch spacing and snow gaps above the left markers. Faceted sprays remain visible up close. The distant representation is intentionally sparse.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.56.0 | 3.4 | 6.7 | 0 / 4852 | 1,054,964 | 275 | 84.0% |
+| 0.57.0 | 3.4 | 6.7 | 1 / 4572 | 1,763,794 | 298 | 77.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `species` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check57 3eedf5087193 0.57.0 5 species`.
+
+![Alpine conifer varieties at 5 s, 0.56.0 left and 0.57.0 right](preview/mir-57.png)

@@ -156,6 +156,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Surface planting.** Call `planting(trunks, position, center, columns)` in [woodland.mjs](../scripts/woodland.mjs) for the one-metre rally grid starting at station −30. Move every detail level with the same offsets. For another mesh use its own triangle diagonal and transform to terrain space before querying height. [See 0.56.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v56).
 
+**Alpine conifer varieties.** Use `conifer(kind, young, simple)` to obtain triangle positions and vertex colours. Supply the actual tree rows and shared surface offsets to `nursery(THREE, trunks, offsets, detail)`. Change the clustering seed independently of the route. Test the canopy at both driving distance and full stop. [See 0.57.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v57).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

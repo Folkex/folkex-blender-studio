@@ -560,5 +560,33 @@ export const releases=[
         "frames": 3201
       }
     ]
+  },
+  {
+    "id": "57",
+    "topic": "Ice Run",
+    "name": "Alpine conifer varieties",
+    "demo": "rally",
+    "time": 5,
+    "release": "0.57.0",
+    "before": "0.56.0",
+    "after": "0.57.0",
+    "note": "Grow three evergreen habits in juvenile and adult forms with separate stem profiles, drooping fans and sparse distant crowns.",
+    "tip": "Compare the crown widths, lower branch spacing and snow gaps above the left markers. Faceted sprays remain visible up close. The distant representation is intentionally sparse.",
+    "base": "3eedf5087193",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4852
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 1,
+        "frames": 4572
+      }
+    ]
   }
 ];

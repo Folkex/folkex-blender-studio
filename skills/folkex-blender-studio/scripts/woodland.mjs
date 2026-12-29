@@ -111,3 +111,82 @@ export function planting(trunks,terrain,center,columns=85){
     return [next-x,floor+.5*h-y-Math.max(.22,1.1*w)];
   });
 }
+
+// Unit-height evergreens. Each primary branch carries asymmetric drooping fans.
+export function conifer(kind,young=false,simple=false){
+  if(!Number.isInteger(kind)||kind<0||kind>2)throw RangeError("Unknown tree habit");
+  const n=field(816+kind*38+Number(young)),pos=[],colors=[];
+  const pt=(a,r,y)=>[r*Math.cos(a),y,r*Math.sin(a)];
+  const tri=(a,b,c,tone)=>{
+    pos.push(...a,...b,...c);for(let i=0;i<3;i++)colors.push(...tone);
+  };
+  const count=simple?4:7;
+  for(let j=0;j<count;j++){
+    const a=j*6.283/count,b=(j+1)*6.283/count;
+    tri(pt(a,.015,-.04),pt(b,.015,-.04),[0,1,0],[.085,.047,.023]);
+  }
+  const floors=(simple?6:13)-(young?2:0);
+  for(let row=0;row<floors;row++){
+    const branches=simple?5:7+(row%3),lift=(kind===2?.24:.105)+(young?0:.055);
+    for(let k=0;k<branches;k++){
+      const a=(k+n(row,2))*Math.PI*2/branches+.21*n(row,k);
+      const h=lift+(.945-lift)*(row+.48*n(k,row))/floors;
+      const r=[.215,.147,.26][kind]*(.56+.61*n(k+30,row))*Math.pow(1-h,.79);
+      const end=h-r*(.24+(.72-kind*.19)*n(row+6,k));
+      const base=[0,h+.036,0],tip=pt(a,r,end);
+      const left=pt(a-.42,r*.67,end-.025),right=pt(a+.48,r*.66,end+.012);
+      const green=(.7+n(k,row))*(.64+h*.32);
+      const needles=[.024*green,.088*green,.063*green];
+      const ice=.51+.32*n(k+2,row+7);
+      const upper=[ice*.84,ice*.93,ice];
+      if(simple){tri(base,left,right,needles);tri(base,tip,right,upper);continue}
+      const spine=pt(a,r*.6,h+.024);
+      tri(base,left,spine,upper);tri(base,spine,right,upper);
+      tri(spine,left,tip,needles);tri(spine,tip,right,needles);
+      for(const s of [-1,1]){
+        const out=pt(a+s*.33,r*.89,end-.038*n(k+4,row+9));
+        tri(spine,s<0?left:right,out,n(k,row+35)>.65?upper:needles);
+      }
+    }
+  }
+  return {pos,colors};
+}
+export function nursery(T,trunks,offsets,detail){
+  const root=new T.Group(),noise=field(1284),groups=[],pose=new T.Object3D(),tint=new T.Color();
+  const foliage=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.94,flatShading:true});
+  for(let kind=0;kind<3;kind++)for(const young of [true,false]){
+    const members=[];
+    trunks.forEach(([x,y,z,w,h],i)=>{
+      if(Math.min(2,Math.floor(noise(i,34)*3))!==kind||(h<4.8)!==young)return;
+      members.push({i,x,y:y-h*.5,z,h:h/.62,station:Math.floor(-z/42)*42+21});
+    });
+    for(const simple of [false,true]){
+      const {pos,colors}=conifer(kind,young,simple);
+      const geo=new T.BufferGeometry();
+      geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+      geo.setAttribute("color",new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
+      const mesh=new T.InstancedMesh(geo,foliage,members.length);
+      mesh.receiveShadow=true;mesh.castShadow=!simple;mesh.frustumCulled=false;
+      groups.push({mesh,members,simple});root.add(mesh);
+    }
+  }
+  let key="";
+  return {root,update(d,tier,enabled,bound){
+    root.visible=!!enabled;if(!enabled)return;
+    const stamp=[Math.floor(d/7),tier,bound].join("/");
+    if(key===stamp)return;key=stamp;
+    for(const {members,mesh,simple} of groups){
+      let j=0;
+      for(const {i,x,y,z,h,station} of members){
+        const mode=detail(tier,Math.max(0,Math.abs(station-7*Math.floor(d/7))-21));
+        if(mode!==(simple?"simple":"full"))continue;
+        const [dx,dy]=bound?offsets[i]:[0,0],q=noise(i,3);
+        pose.position.set(x+dx,y+dy,z);pose.rotation.set(.036*(q-.5),6.28*q,.07*(noise(i,1)-.5));
+        pose.scale.set(h*(.81+.44*q),h,h);pose.updateMatrix();mesh.setMatrixAt(j,pose.matrix);
+        mesh.setColorAt(j++,tint.setRGB(.74+.31*q,.83+.25*q,.92+.14*q));
+      }
+      mesh.count=j;mesh.visible=j>0;mesh.instanceMatrix.needsUpdate=true;
+      if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+    }
+  },dispose(){root.removeFromParent();foliage.dispose();for(const {mesh} of groups){mesh.geometry.dispose();mesh.dispose()}}};
+}

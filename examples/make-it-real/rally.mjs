@@ -4,7 +4,7 @@ import {wheelSnow,trackGLSL} from "../../skills/folkex-blender-studio/scripts/im
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {carTrim} from "./trim-data.mjs";
-import {planting} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
+import {planting,nursery} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {CSM} from "three/addons/csm/CSM.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
@@ -143,6 +143,7 @@ export function create(T,renderer){
       return {mesh,all:mesh.instanceMatrix.array.slice(),mode:i<3?"full":"simple",parts:i===1||i===2?6:1};
     });
   const plantedOffsets=planting(trunks,terrain[1].attributes.position,center);
+  const firs=nursery(T,trunks,plantedOffsets,detail);world.add(firs.root);
   for(const b of batches){
     b.bound=b.all.slice();
     for(let i=0;i<trunks.length;i++)for(let j=0;j<b.parts;j++){
@@ -206,7 +207,10 @@ export function create(T,renderer){
   const weather=patina(T,car.root,["Rally enamel","Trim steel"]);
   const bg=new T.Color(0x9ec7ec);
   function draw(p,e,before,tier="ultra"){
-    forest(p.d,tier,!before&&!!e.roots&&!!e.drifts);
+    const planted=!before&&!!e.roots&&!!e.drifts,diverse=!before&&!!e.species;
+    if(diverse){for(const b of batches)b.mesh.visible=false;lastTier=null}
+    else forest(p.d,tier,planted);
+    firs.update(p.d,tier,diverse,planted);
     const v=before?{}:e;
     cuts.update(p,v.ruts);weather.update(v.wear,.85);kit.root.visible=!!v.trim;
     const {x,d,t}=p;
@@ -240,7 +244,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",owned:[kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",owned:[firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

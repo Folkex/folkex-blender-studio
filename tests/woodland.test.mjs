@@ -17,3 +17,15 @@ test("root height uses actual triangles on a bent, unequal strip",()=>{
   assert.equal(bankHeight(pos,2,2.5,.5,0),4);
   assert.throws(()=>bankHeight(pos,2,8,.5,0));
 });
+
+import {conifer} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("three conifer habits and two ages have economical distant models",()=>{
+  const forms=new Set();
+  for(let i=0;i<3;i++)for(const age of [true,false]){
+    const a=conifer(i,age),b=conifer(i,age,true);
+    assert.ok(a.pos.length>4*b.pos.length&&a.colors.length===a.pos.length);
+    assert.ok(a.pos.every(Number.isFinite));
+    forms.add(JSON.stringify(a.pos));
+  }
+  assert.equal(forms.size,6);
+});

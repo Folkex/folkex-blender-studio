@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.57.0 · Alpine conifer varieties · 29 December 2026
+
+- Grow three evergreen habits in juvenile and adult forms with separate stem profiles, drooping fans and sparse distant crowns.
+- [Matched image, film and timings](docs/interactive.md#v57).
+
 ## 0.56.0 · Surface planting · 29 December 2026
 
 - Redistribute stands along the bends and anchor each trunk and crown to the actual triangulated snow bank.

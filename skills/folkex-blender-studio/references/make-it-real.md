@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Alpine terrain
+
+Use [highlands.mjs](../scripts/highlands.mjs). Call highlands(THREE, centreAtDistance) with the original route in metres along negative Z. Add its root and use its slope-filtered point list for trees. Keep collision data unchanged. The sampler combines six scales of ridged noise, channel cuts, rock benches and a slope-dependent snow line. Keep the bank outside the largest swept wing and review the full route before increasing amplitude. Call dispose on removal. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v37).
+
 ### Offline comparison gallery
 
 [Download the gallery](https://github.com/Folkex/folkex-blender-studio/raw/refs/heads/main/downloads/make-it-real-gallery.zip). Extract all files together and open the top-level index.html in a browser. Pick a study, drag the divider or focus the range with Tab and use the arrow keys. The end buttons isolate each view. Save desktop report exports recorded data. Open demo launches the matching scene. Use Measure or Compare Studio to record a new run. Keep local device reports private until reviewed.

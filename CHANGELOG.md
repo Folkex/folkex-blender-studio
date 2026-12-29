@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.37.0 · Alpine terrain · 29 December 2026
+
+- Shape ridged terrain and river banks around a protected chase route.
+- See the [matched comparison and validation](docs/interactive.md#v37).
+
 ## 0.36.0 · Offline comparison gallery · 29 December 2026
 
 - Compare five matched frames, export recorded performance and open four offline WebGL demos with local measurement tools.

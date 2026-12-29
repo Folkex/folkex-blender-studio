@@ -886,3 +886,13 @@ node examples/make-it-real/verify-gallery.cjs build/review-gallery
 ```
 
 [Validation and limits](../../docs/interactive.md#v36).
+
+### Release comparisons
+
+Use the dependencies under Interactive review plus an FFmpeg build with libx264 and MJPEG decoding on PATH or in `FFMPEG`. From the root run the command below against a trusted local checkout with the earlier commit in its history. Replace the arguments after the script name with those supplied for each [release](../../docs/interactive.md#release-comparisons). The earlier scene and its local imports are read from Git. Both views share the same installed Three.js version. Always use an unused output folder.
+
+```sh
+node examples/make-it-real/compare-release.cjs chase build/check37 2cbcdfcf8284 0.37.0 6 ridges
+```
+
+Check out the target revision to reproduce an earlier release. Arguments select the scene, output folder, previous commit, current label, still time and comma-separated switch names. Only the generated comparison PNG and MP4 belong in the evidence folders. Keep raw reports local. Inspect transitions and the full frame on a target device in addition to automated equality checks.

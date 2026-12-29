@@ -1,0 +1,141 @@
+// SPDX-FileCopyrightText: 2026 Folkex
+// SPDX-License-Identifier: MIT
+// Compare a trusted earlier Git revision against the current checkout, offline.
+// The timing passes never encode video. The capture pass seeks every frame independently.
+const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process");
+const assert=require("node:assert/strict"),{once}=require("node:events");
+const {chromium}=require("playwright"),esbuild=require("esbuild");
+const [scene,folder,base,version,stamp="6",effect]=process.argv.slice(2);
+const root=path.resolve(__dirname,"../.."),out=path.resolve(folder),time=Number(stamp);
+assert.ok(["coast","rally","chase"].includes(scene)&&/^[a-f0-9]{7,40}$/.test(base));
+assert.ok(/^0\.\d+\.0$/.test(version)&&time>=0&&time<20);
+const git=(...args)=>cp.execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:16e6});
+const read=filename=>git("show",base+":"+path.relative(root,filename).split(path.sep).join("/"));
+const prior=JSON.parse(read(path.join(root,"directory/plugin.json"))).version;
+async function bundle(old){
+  const result=await esbuild.build({stdin:{contents:'import {start} from "./play.mjs";import {create} from "./'+scene+'.mjs";start(create);',resolveDir:__dirname},
+    bundle:true,write:false,legalComments:"inline",plugins:old?[{name:"previous",setup(build){
+      build.onLoad({filter:/\.mjs$/},args=>{
+        if(!args.path.startsWith(root+path.sep)||args.path.includes("node_modules"))return;
+        return {contents:read(args.path),loader:"js",resolveDir:path.dirname(args.path)};
+      });
+    }}]:[]});
+  const template=path.join(__dirname,"play.html");
+  return (old?read(template):fs.readFileSync(template,"utf8")).replace("/* bundle */",
+    ()=>result.outputFiles[0].text.replace(/<\/script/gi,"<\\/script"));
+}
+async function run(){
+  fs.mkdirSync(path.dirname(out),{recursive:true});fs.mkdirSync(out);
+  const ff=process.env.FFMPEG||"ffmpeg";
+  cp.execFileSync(ff,["-version"]);
+  const pages=[await bundle(true),await bundle(false)];
+  fs.writeFileSync(path.join(out,"index.html"),pages[1]);
+  const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});
+  let encoder;
+  try{
+    const page=await browser.newPage({offline:true,viewport:{width:1440,height:970}});
+    const errors=[];
+    page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
+    page.on("console",m=>{if(m.type()==="error"){errors.push(m.text());console.error(m.text())}});
+    const check=()=>assert.deepEqual(errors,[]);
+    const device=await page.evaluate(async ({pages,labels})=>{
+      window.demos=[];window.views=[];
+      for(const html of pages){
+        const frame=document.createElement("iframe");frame.width=680;frame.height=760;
+        const ready=new Promise(resolve=>frame.onload=resolve);frame.srcdoc=html;
+        document.body.appendChild(frame);await ready;
+        const win=frame.contentWindow;
+        if(!win.demo)throw Error("Cannot start demo");
+        win.document.getElementById("tier").value="high";
+        win.demo.seek(false,6);demos.push(win.demo);views.push(win.document.querySelector("canvas"));
+      }
+      const gl=views[0].getContext("webgl2"),ext=gl.getExtension("WEBGL_debug_renderer_info");
+      window.drawPair=(t,width,still)=>{
+        const h=width*9/16,bar=40;
+        const surface=window.captureSurface??=document.createElement("canvas");
+        if(surface.width!==2*width){surface.width=2*width;surface.height=h+bar}
+        const ctx=surface.getContext("2d",{alpha:false});
+        ctx.fillStyle="#0a1723";ctx.fillRect(0,0,surface.width,bar);
+        const states=[];
+        for(const [i,d] of demos.entries()){
+          d.seek(false,t);states.push(JSON.stringify(d.state()));
+          ctx.drawImage(views[i],i*width,bar,width,h);
+          ctx.font="bold 15px system-ui";ctx.fillStyle=i?"#75efcf":"#cbd9e7";
+          ctx.fillText((i?"AFTER    ":"BEFORE    ")+labels[i],i*width+15,26);
+          ctx.font="14px system-ui";ctx.fillStyle="#f5fafe";
+          ctx.fillText(d.state().hud,(i+1)*width-230,26);
+        }
+        if(states[0]!==states[1])throw Error("Simulation or camera drift at "+t);
+        return surface.toDataURL(still?"image/png":"image/jpeg",.94).split(",")[1];
+      };
+      return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"WebGL2";
+    },{pages,labels:[prior,version]});
+    check();
+    const still=await page.evaluate(t=>drawPair(t,960,true),time);
+    fs.writeFileSync(path.join(out,"pair.png"),Buffer.from(still,"base64"));
+    const proof=await page.evaluate(({effect,time})=>{
+      const d=demos[1],c=views[1],state=JSON.stringify(d.state());
+      const controls=[...c.ownerDocument.querySelectorAll("#layers input")];
+      const frame=c.toDataURL(),diff=views[0].toDataURL()!==frame;
+      const tests=[];
+      for(const name of effect.split(",")){
+        const cb=controls.find(el=>el.name===name);
+        if(!cb)throw Error("Missing control "+name);
+        cb.click();const changed=c.toDataURL()!==frame;
+        if(JSON.stringify(d.state())!==state)throw Error("Control drift");
+        cb.click();tests.push([name,changed,c.toDataURL()===frame]);
+      }
+      d.seek(true,time);const baseline=c.toDataURL();
+      d.seek(false,time);d.seek(true,time);
+      return {diff,tests,restored:baseline===c.toDataURL()&&JSON.stringify(d.state())===state};
+    },{effect,time});
+    console.log(device,prior,version,proof);
+    assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
+    const runs=[];
+    for(const i of [0,1]){
+      const row=await page.evaluate(async i=>{
+        const d=demos[i],tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+        let prev=await tick(),start=prev;
+        const times=[];
+        for(const duration of [2000,20000]){
+          start=prev;
+          while(prev-start<duration){
+            if(document.hidden)throw Error("Page hidden");
+            d.seek(false,(prev-start)/1000);
+            const now=await tick();if(now<=prev)throw Error("Non-monotonic clock");
+            if(duration===20000)times.push(now-prev);
+            prev=now;
+          }
+        }
+        times.sort((a,b)=>a-b);
+        const n=times.length;
+        return {intervals:n,median:(times[(n-1)>>1]+times[n>>1])/2,p95:times[Math.ceil(.95*n)-1],
+          missed:times.filter(t=>t>1000/60).length};
+      },i);
+      console.log(i?"after":"before",row);runs.push(row);check();
+    }
+    const report={scene,base,prior,version,time,browser:browser.version(),device,proof,runs};
+    fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
+    const movie=path.join(out,"comparison.mp4");
+    encoder=cp.spawn(ff,["-loglevel","error","-f","image2pipe","-framerate","24","-c:v","mjpeg","-i","pipe:0",
+      "-an","-c:v","libx264","-preset","veryfast","-threads","4","-profile:v","high","-pix_fmt","yuv420p",
+      "-crf","20","-maxrate","2900k","-bufsize","4400k","-movflags","+faststart",movie],{stdio:["pipe","ignore","inherit"]});
+    const done=once(encoder,"close");
+    for(let i=0;i<480;i+=8){
+      const frames=await page.evaluate(i=>Array.from({length:8},(_,j)=>drawPair((i+j)/24,640,false)),i);
+      for(const f of frames)if(!encoder.stdin.write(Buffer.from(f,"base64")))await once(encoder.stdin,"drain");
+      check();
+    }
+    encoder.stdin.end();assert.equal((await done)[0],0);encoder=null;
+    const log=cp.execFileSync(ff,["-v","error","-xerror","-i",movie,"-progress","pipe:1","-f","null","-"],{encoding:"utf8"});
+    assert.match(log,/frame=480\s/);assert.match(log,/out_time=00:00:20\.000000/);
+    const input=await page.evaluate(()=>{
+      const d=demos[1],p=d.game.player();d.game.reset();
+      for(let i=0;i<30;i++)d.game.step(1/60,new Set(["ArrowRight"]));
+      return d.game.player().x>0&&p!==d.game.player();
+    });
+    assert.ok(input);check();console.log("480 matched frames, 20 s decoded",fs.statSync(movie).size);
+    fs.writeFileSync(path.join(out,"passed.txt"),"Verified\n");
+  }finally{encoder?.kill();await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

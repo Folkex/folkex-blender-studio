@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {highlands} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {wake,velocityPass} from "../../skills/folkex-blender-studio/scripts/speed.mjs";
 import {outdoorLayers} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
 import {aircraft} from "./plane.mjs";
@@ -19,6 +20,7 @@ export function create(T,renderer){
     direction:sun.position.toArray(),water:{span:6800,resolution:512,segments:128,focus:[0,-640],chop:.52}});
   const lake=new T.Mesh(new T.PlaneGeometry(6800,6800),new T.MeshBasicMaterial({color:0x338697}));
   lake.rotation.x=-Math.PI/2;
+  const valley=highlands(T,bend),legacy=new T.Group();world.add(valley.root,legacy);
   const forest=new T.Group(),points=[],strata={value:false};
   const stone=new T.MeshStandardMaterial({flatShading:true,side:T.DoubleSide,vertexColors:true});
   stone.onBeforeCompile=s=>{
@@ -43,6 +45,7 @@ export function create(T,renderer){
       }
     `);
   };
+  for(const o of valley.root.children)if(!o.isInstancedMesh)o.material.onBeforeCompile=stone.onBeforeCompile;
   for(const side of [-1,1]){
     const g=new T.PlaneGeometry(1,1,75,468),v=g.attributes.position;
     const colors=[],rock=new T.Color();
@@ -57,7 +60,7 @@ export function create(T,renderer){
       if(y>0&&y<100&&rand()<.65)points.push([x,y,d,3+9*rand()]);
     }
     g.setAttribute("color",new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
-    world.add(new T.Mesh(g,stone));
+    legacy.add(new T.Mesh(g,stone));
   }
   const trees=new T.InstancedMesh(new T.LatheGeometry([[1,-.5],[.49,-.18],[.78,-.22],[.32,.11],[.52,.06],[0,.5]].map(x=>new T.Vector2(...x)),7),new T.MeshStandardMaterial({color:0x184843,flatShading:true,side:T.DoubleSide}),points.length);
   const temp=new T.Object3D();
@@ -66,6 +69,12 @@ export function create(T,renderer){
     trees.setMatrixAt(i,temp.matrix);
   });
   forest.add(trees);
+  const pines=new T.InstancedMesh(trees.geometry,trees.material,valley.points.length);
+  valley.points.forEach(([x,y,d,h],i)=>{
+    temp.position.set(x,y+h*.38,-d);temp.scale.set(h*.17,h,h*.17);temp.updateMatrix();
+    pines.setMatrixAt(i,temp.matrix);
+  });
+  forest.add(pines);
   world.background=new T.Color(0x8bc1e2);world.fog=new T.FogExp2(0xffe7d1,.00235);
   world.add(layers.sky,layers.lake,lake,forest,jet,lead,sun,new T.HemisphereLight(0xddeeff,0xa4b2bb,1.55));
   function aim(cam,d,offset){
@@ -85,12 +94,13 @@ export function create(T,renderer){
     flight(jet,d,offset,-.19*p.steer);flight(lead,d+75,4*Math.sin(p.t),0);
     jet.userData.exhaust(p.t,false);lead.userData.exhaust(p.t,true);
     tail.update(p.t,e.particles?4.5*p.speed:0);
+    valley.root.visible=pines.visible=!!e.ridges;legacy.visible=trees.visible=!e.ridges;
     strata.value=!!e.rock;layers.update(p.t);layers.sky.visible=!!e.clouds;forest.visible=!!e.forest;
     lake.visible=!e.river;layers.lake.visible=!!e.river;
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
   return {world,...player,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+    layers:[["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

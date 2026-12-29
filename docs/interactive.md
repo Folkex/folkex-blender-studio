@@ -2,7 +2,20 @@
 
 These are original WebGL studies. Each pair uses one clock, one camera and the same simulation state. Images are shown at 960 × 540 per side. The performance figures below measure browser callback intervals on the specified desktop. They include scheduling and refresh effects. They cannot establish GPU time or phone performance.
 
-**[Download the offline gallery](../downloads/make-it-real-gallery.zip?raw=1)** · Extract everything and open the top-level `index.html`. Choose a tab to compare the same moment. Select **Open demo** for live rendering or **Save desktop report** for recorded measurements.
+## Release comparisons
+
+Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High forest tier applies to the rally. Timings measure browser animation intervals, including scheduling. Compare within a row. One run cannot distinguish small changes from normal variation. The target p95 is at most 16.67 ms.
+
+The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeking each simulation time. It checks vehicle transforms, camera, game state and HUD text before encoding. The 1280 × 400 silent MP4 places 640 × 360 views side by side with instrument readings above them. Download a movie if the browser cannot preview it. Videos demonstrate motion at a fixed capture rate. The timing tables measure real playback.
+
+| Build | Study | Evidence | p95 ms before → after |
+| --- | --- | --- | ---: |
+| [0.37.0](#v37) | Alpine terrain | [Still](preview/mir-37.png) · [Movie](video/mir-37.mp4?raw=1) | 10.1 → 10.1 |
+<!-- ledger -->
+
+## Original studies
+
+**[Download the 0.36 offline gallery](../downloads/make-it-real-gallery.zip?raw=1)** · Extract everything and open the top-level `index.html`. Choose a tab to compare the same moment. Select **Open demo** for live rendering or **Save desktop report** for recorded measurements.
 
 | Study | Original p95 | Enhanced p95 | Check |
 | --- | ---: | ---: | --- |
@@ -103,3 +116,20 @@ Before this release the five pairs were static figures with separate timing note
 After extraction, headless Chrome with networking disabled opened all four demos. Five image pairs decoded at 1920 × 584. All five reports matched the published p95 values. Tests checked clicks, dragging, keyboard endpoints, 25% touch placement and viewport fit at 360, 390 and 844 px. The package test compares the PNGs byte for byte with the published pairs and checks the complete membership list and both licenses. The gallery is a still comparison. Open a demo to judge movement and measure the current device.
 
 ![Offline gallery with the same registered flight on either side of the slider](preview/mir-gallery.png)
+
+<a id="v37"></a>
+
+## 0.37.0 · Alpine terrain
+
+**[chase · 20 s comparison video](video/mir-37.mp4?raw=1)** · 0.36.0 → 0.37.0 · Still at 6 s.
+
+The uniform valley walls gain varying setbacks, terraces, outcrops, scree and a high snow line. The planted areas follow surface normals. The 24 m minimum offset protects the original route. The erosion pattern is procedural. Peaks use the same topology at every distance. The second aircraft and the route stay fixed.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.36.0 | 6.7 | 10.1 | 25 / 2859 |
+| 0.37.0 | 6.7 | 10.1 | 13 / 2829 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `ridges` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check37 2cbcdfcf8284 0.37.0 6 ridges`.
+
+![Alpine terrain at 6 s, 0.36.0 on the left and 0.37.0 on the right](preview/mir-37.png)

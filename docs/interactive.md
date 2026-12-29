@@ -2,7 +2,17 @@
 
 These are original WebGL studies. Each pair uses one clock, one camera and the same simulation state. Images are shown at 960 × 540 per side. The performance figures below measure browser callback intervals on the specified desktop. They include scheduling and refresh effects. They cannot establish GPU time or phone performance.
 
-[Run the examples](../examples/make-it-real/README.md#interactive-review) · [Workflow](../skills/folkex-blender-studio/references/make-it-real.md#interactive-scenes-games-and-web-graphics)
+**[Download the offline gallery](../downloads/make-it-real-gallery.zip?raw=1)** · Extract everything and open the top-level `index.html`. Choose a tab to compare the same moment. Select **Open demo** for live rendering or **Save desktop report** for recorded measurements.
+
+| Study | Original p95 | Enhanced p95 | Check |
+| --- | ---: | ---: | --- |
+| [Glacial flight](#v30) | 3.4 ms | 13.4 ms | Cloud volume |
+| [Snow rally](#v31) | 6.7 ms | 16.7 ms | Contact and spray |
+| [Port flight](#v32) | 3.5 ms | 6.8 ms | Reflections |
+| [Mountain pursuit](#v33) | 6.8 ms | 10.0 ms | Camera velocity |
+| [Forest detail](#v34) | 6.7 ms (Ultra) | 6.7 ms (High) | Geometry budget |
+
+[Inspect a project](#v35) · [Gallery checks](#v36) · [Run the examples](../examples/make-it-real/README.md#interactive-review) · [Workflow](../skills/folkex-blender-studio/references/make-it-real.md#interactive-scenes-games-and-web-graphics)
 
 <a id="v30"></a>
 
@@ -82,4 +92,14 @@ Earlier demos only exposed effect switches and replay timing. Inspect scene now 
 | [Harbour](#v32) | 164 → 173 | 165 → 346 | 39,848 → 107,292 |
 | [Pursuit](#v33) | 325 → 327 | 326 → 496 | 181,292 → 1,580,186 |
 
-The rally’s environment and shadow lights removed two initial prompts. The higher triangle count triggered a distance review. Juniper already uses custom tiers, which the generic LOD check cannot recognize. The pursuit submitted 3,600 points from 1,800 seeds across the reflection and camera passes. Counters describe work submitted, not elapsed time. All 27 switches passed restoration and state checks.
+The rally’s environment and shadow lights removed two initial prompts. The higher triangle count triggered a distance review. Juniper already uses custom tiers, which the generic LOD check cannot recognize. The pursuit submitted 3,600 points from 1,800 seeds across the reflection and camera passes. Counters describe submitted work. Measure elapsed time separately. All 27 switches passed restoration and state checks.
+
+<a id="v36"></a>
+
+## 0.36.0 · Offline comparison gallery
+
+Before this release the five pairs were static figures with separate timing notes. The [offline gallery](../downloads/make-it-real-gallery.zip?raw=1) displays the same original shots at a shared scale, with a divider, labels and recorded desktop metrics. Each exported report retains the source version, treatment names and interval counts. The glacial study includes three extra isolation runs. The gallery ships independently of the personal and plugin ZIPs.
+
+After extraction, headless Chrome with networking disabled opened all four demos. Five image pairs decoded at 1920 × 584. All five reports matched the published p95 values. Tests checked clicks, dragging, keyboard endpoints, 25% touch placement and viewport fit at 360, 390 and 844 px. The package test compares the PNGs byte for byte with the published pairs and checks the complete membership list and both licenses. The gallery is a still comparison. Open a demo to judge movement and measure the current device.
+
+![Offline gallery with the same registered flight on either side of the slider](preview/mir-gallery.png)

@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For the review, use [comparison.mjs](scripts/comparison.mjs) with the [offline gallery](references/make-it-real.md#offline-comparison-gallery). Report recorded measurements and fresh device runs separately.
+
 Start a Three.js review with [project inspection](references/make-it-real.md#threejs-project-inspection). Use [project.mjs](scripts/project.mjs) for local text hints and [inspect.mjs](scripts/inspect.mjs) on a trusted running scene. Verify findings before edits.
 
 When frame intervals exceed the budget, use [budget.mjs](scripts/budget.mjs) to adjust scenery with [adaptive forest detail](references/make-it-real.md#adaptive-forest-detail). Lock each benchmark and separate emulation from device tests.

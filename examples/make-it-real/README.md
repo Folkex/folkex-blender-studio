@@ -872,3 +872,17 @@ Build a fresh rally. Select **High** and **Compare with Ultra** for the two lock
 ### Review another project
 
 Run `node skills/folkex-blender-studio/scripts/project.mjs examples/make-it-real` or specify a local source folder. In a current rally, coast or chase build pause at a reference time, choose **Inspect scene**, then **Save inspection**. Switch views and repeat. The snapshot includes no frame capture, filenames, URLs or object names. [Before and after](../../docs/interactive.md#v35).
+
+### Offline gallery
+
+[Download the gallery](../../downloads/make-it-real-gallery.zip?raw=1), extract it and open `index.html`. Keep the preview and demo folders beside it. File previews inside a ZIP may not run scripts. Use a WebGL 2 browser for the demos.
+
+To rebuild from the repository, use the Node dependencies above and Python 3.11+. Pick new output folders. The builder includes only the five published pairs, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
+
+```sh
+python examples/make-it-real/gallery.py build/gallery
+python -m zipfile -e build/gallery.zip build/review-gallery
+node examples/make-it-real/verify-gallery.cjs build/review-gallery
+```
+
+[Validation and limits](../../docs/interactive.md#v36).

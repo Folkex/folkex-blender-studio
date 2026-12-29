@@ -67,7 +67,7 @@ SPDX-License-Identifier: MIT
   scripts/dual_exposure.py, scripts/film_print.py, scripts/flight_negative.py,
   scripts/surface_motion.py, scripts/light_transport.py, scripts/linear_camera.py,
   scripts/summit_camera.py,
-  examples/make-it-real/bank_sdf.py, examples/make-it-real/bank_cache.py,
+  examples/make-it-real/gallery.py, examples/make-it-real/bank_sdf.py, examples/make-it-real/bank_cache.py,
   examples/make-it-real/skim_fields.py, examples/make-it-real/cinema_spray.py,
   examples/make-it-real/flow_fields.py,
   examples/make-it-real/valley_fields.py, examples/make-it-real/wind_view.py,
@@ -79,6 +79,7 @@ SPDX-License-Identifier: MIT
   scripts/budget.mjs,
   scripts/inspect.mjs,
   scripts/project.mjs,
+  scripts/comparison.mjs,
   scripts/make-real.mjs, scripts/outdoor.mjs, scripts/physical.mjs, scripts/flight-effects.mjs, scripts/airflow.mjs and the JavaScript examples,
   standalone tests and original Folkex artwork are available under MIT,
   subject to the exclusions below. Keep the copyright and permission notice.

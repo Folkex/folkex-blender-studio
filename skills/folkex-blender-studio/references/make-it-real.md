@@ -140,6 +140,12 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Offline comparison gallery
+
+[Download the gallery](https://github.com/Folkex/folkex-blender-studio/raw/refs/heads/main/downloads/make-it-real-gallery.zip). Extract all files together and open the top-level index.html in a browser. Pick a study, drag the divider or focus the range with Tab and use the arrow keys. The end buttons isolate each view. Save desktop report exports recorded data. Open demo launches the matching scene. Use Measure or Compare Studio to record a new run. Keep local device reports private until reviewed.
+
+For an approved comparison in another app, align two images of the same pose and dimensions in a fixed stage. Clip the before layer with `clip-path: inset(0 calc(100% - var(--split)) 0 0)`. Use a labelled range input. Call compare(stage,input,{initial:50}) from [comparison.mjs](../scripts/comparison.mjs), set(0) for after, set(100) for before and dispose() on removal. Keep the stage free of other interactive controls. See the [implementation](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/gallery.mjs).
+
 ### Three.js project inspection
 
 From the skill folder run `node scripts/project.mjs /path/to/project`. This local text scan reads JS, TS, JSX, TSX, Vue, Svelte and HTML sources. It skips links, hidden entries and common generated folders. Limits are 1 MiB per file, 24 MiB total, 1,500 files, 20,000 entries and 20 nested levels. Review partial results accordingly. Matches can include comments and miss aliases. It never imports project code, installs packages or prints source text. Check linked assets and their versions separately.

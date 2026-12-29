@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Inspect source hints and running Three.js scenes locally. Export a review plan with geometry, material and rendering counts.",
+    "release_notes": "Compare five matched frames, export recorded performance and open four offline WebGL demos with local measurement tools.",
     "countries": []
   }
 }

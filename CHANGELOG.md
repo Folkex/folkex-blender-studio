@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.36.0 · Offline comparison gallery · 29 December 2026
+
+- Compare five matched frames, export recorded performance and open four offline WebGL demos with local measurement tools.
+- See the [matched comparison and validation](docs/interactive.md#v36).
+
 ## 0.35.0 · Three.js project inspection · 29 December 2026
 
 - Inspect source hints and running Three.js scenes locally. Export a review plan with geometry, material and rendering counts.

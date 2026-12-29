@@ -340,3 +340,57 @@ export function winterRange(T,center,heightAt,seed=342){
   banks.castShadow=banks.receiveShadow=true;root.add(banks);
   return {root,dispose(){root.removeFromParent();root.children.forEach(o=>o.geometry.dispose());banks.dispose();stone.dispose();cliff.dispose()}};
 }
+
+// Fractured rock fins rooted in sampled, steep faces. All coordinates are in terrain space.
+export function buttress(side,offset,y,station,seed,bend){
+  if(![-1,1].includes(side)||offset<24||!Number.isFinite(y+station+offset))throw RangeError("Cliff site");
+  const n=field(seed),vertices=[],colors=[];
+  const thickness=2+9*n(1,1),width=3+11*n(1,4),rise=7+19*n(3,2);
+  const lean=(n(15,4)-.5)*.76,vein=(n(4,1)-.5)*.7;
+  const course=[-1,-.8,-.34,-.28,.13,.22,.68,.73,1].map((t,j)=>{
+    const ledge=j%2?.78:1,tip=j===0||j===8;
+    return Array.from({length:9},(_,i)=>{
+      const a=i*Math.PI*2/9+.17*n(i,1),dz=width*(Math.sin(a)*(.68+.47*n(3,i))+lean*t);
+      const d=station+dz;
+      const x=Math.max(25,offset+thickness*(.34+Math.cos(a)*ledge*(tip?.74:1.18)*(.8+.41*n(i,j))));
+      const light=(.48+.56*n(i,2))*(.67+.46*n(4,j))*(.85+.27*t);
+      return [[bend(d)+side*x,y+t*rise+vein*dz+1.2*n(i,j),-d],[light*.29,light*.257,light*.225]];
+    });
+  });
+  function face(a,b,c){
+    for(const [pos,col] of side===1?[a,b,c]:[a,c,b]){vertices.push(...pos);colors.push(...col)}
+  }
+  for(let k=1;k<course.length;k++){
+    const lo=course[k-1],hi=course[k];
+    for(let i=0;i<9;i++){
+      const j=(i+1)%9;
+      face(lo[i],lo[j],hi[i]);face(lo[j],hi[j],hi[i]);
+    }
+  }
+  for(let i=1;i<8;i++){face(course[0][0],course[0][i+1],course[0][i]);face(course[8][0],course[8][i],course[8][i+1])}
+  return {vertices,colors};
+}
+export function fractureBelts(T,valley,bend){
+  const root=new T.Group(),bins=new Map(),noise=field(453);
+  for(const bank of valley.root.children.slice(0,2)){
+    const {position:v,normal:n}=bank.geometry.attributes;
+    for(let i=0;i<v.count;i++){
+      const y=v.getY(i),d=-v.getZ(i),x=v.getX(i)-bend(d),r=Math.abs(x);
+      if(r<32||r>174||y<23||y>205||Math.abs(n.getY(i))>.41||noise(i,8)>.067)continue;
+      const block=buttress(Math.sign(x),r,y,d,823+i,bend),id=Math.floor(d/170);
+      if(!bins.has(id))bins.set(id,{p:[],c:[]});
+      const {p,c}=bins.get(id);p.push(...block.vertices);c.push(...block.colors);
+    }
+  }
+  for(const [id,{p,c}] of bins){
+    const g=new T.BufferGeometry();
+    g.setAttribute("position",new T.Float32BufferAttribute(p,3));
+    g.setAttribute("color",new T.Float32BufferAttribute(c,3));g.computeVertexNormals();
+    const mesh=new T.Mesh(g,valley.root.children[0].material);
+    mesh.userData.center=id*170+85;root.add(mesh);
+  }
+  return {root,update(d,active,range=1){
+    root.visible=!!active;
+    for(const m of root.children){const gap=m.userData.center-d;m.visible=gap>=-190&&gap<850*range+110}
+  },dispose(){root.removeFromParent();for(const m of root.children)m.geometry.dispose()}};
+}

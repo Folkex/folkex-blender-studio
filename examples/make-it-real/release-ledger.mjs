@@ -840,5 +840,33 @@ export const releases=[
         "frames": 2432
       }
     ]
+  },
+  {
+    "id": "67",
+    "topic": "Mountain pursuit",
+    "name": "Fractured valley ridges",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.67.0",
+    "before": "0.66.0",
+    "after": "0.67.0",
+    "note": "Grow broken rock ribs from steep terrain samples. Vary bedding angles, ledges and exposed end faces along both banks.",
+    "tip": "Look at the outline of the right cliff and the recessed transitions in side light. These fins are render geometry, with the original route and contact rules intact.",
+    "base": "98b3542fd44a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 3,
+        "frames": 2619
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 10.1,
+        "overBudget": 5,
+        "frames": 2330
+      }
+    ]
   }
 ];

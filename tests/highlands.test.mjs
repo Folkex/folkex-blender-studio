@@ -74,3 +74,15 @@ test("winter relief holds a protected corridor at every sampled station",()=>{
     for(let k=0;k<=20;k++)assert.ok(peak(d,k/20,side)[0]*side>=29);
   }
 });
+
+import {buttress} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("Layered fins never enter the flight corridor",()=>{
+  const bend=z=>26*Math.sin(z*.013);
+  for(const side of [-1,1])for(let seed=0;seed<24;seed++){
+    const a=buttress(side,34,55,410,seed,bend);
+    assert.equal(a.vertices.length,a.colors.length);
+    for(let i=0;i<a.vertices.length;i+=3)
+      assert.ok(side*(a.vertices[i]-bend(-a.vertices[i+2]))>=24.99);
+  }
+  assert.throws(()=>buttress(0,10,0,0,1,bend));
+});

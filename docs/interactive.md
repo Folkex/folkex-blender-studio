@@ -42,6 +42,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.64.0](#v64) | Bridge spans and promenades | [Still](preview/mir-64.png) · [Movie](video/mir-64.mp4?raw=1) | 6.7 → 6.7 |
 | [0.65.0](#v65) | Valley clarity and environment gallery | [Still](preview/mir-65.png) · [Movie](video/mir-65.mp4?raw=1) · [Ice Run](#snowy-escarpments) | 10.0 → 6.8 |
 | [0.66.0](#v66) | Scanned stone at metre scale | [Still](preview/mir-66.png) · [Movie](video/mir-66.mp4?raw=1) | 10.0 → 10.1 |
+| [0.67.0](#v67) | Fractured valley ridges | [Still](preview/mir-67.png) · [Movie](video/mir-67.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -794,3 +795,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `scan` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check66 88299ec0b782 0.66.0 0.4 scan`.
 
 ![Scanned stone at metre scale at 0.4 s, 0.65.0 left and 0.66.0 right](preview/mir-66.png)
+
+<a id="v67"></a>
+
+## 0.67.0 · Fractured valley ridges
+
+**[chase · 20 s comparison video](video/mir-67.mp4?raw=1)** · 0.66.0 → 0.67.0 · Still at 0.4 s.
+
+Grow broken rock ribs from steep terrain samples. Vary bedding angles, ledges and exposed end faces along both banks. Look at the outline of the right cliff and the recessed transitions in side light. These fins are render geometry, with the original route and contact rules intact.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.66.0 | 6.7 | 10.1 | 3 / 2619 | 1,400,533 | 172 | 73.4% |
+| 0.67.0 | 9.9 | 10.1 | 5 / 2330 | 1,479,691 | 188 | 78.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (912 frames) · Medium 7.0 ms (750 frames) · Ultra 13.3 ms (433 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fins` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check67 98b3542fd44a 0.67.0 0.4 fins`.
+
+![Fractured valley ridges at 0.4 s, 0.66.0 left and 0.67.0 right](preview/mir-67.png)

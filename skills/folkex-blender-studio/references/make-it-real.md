@@ -182,6 +182,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Scanned stone at metre scale.** Use [stoneSet and outcrop](../scripts/lithology.mjs) with your authorized colour, OpenGL normal and packed linear AO / roughness / height textures. Await the loader, attach to the final static material once and supply width in metres. Dispose the hook before its textures. Packed examples are separate from the installed skill. [See 0.66.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v66).
 
+**Fractured valley ridges.** Use `fractureBelts(THREE, valley, bend)` in [highlands.mjs](../scripts/highlands.mjs) with a static, metre-scale escarpment. Update from the same station as the camera. Include the group in the shadow pass. Check corridor clearance on the actual turns and keep the shared wall material alive until disposal. [See 0.67.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v67).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

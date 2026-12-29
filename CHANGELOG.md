@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.67.0 · Fractured valley ridges · 29 December 2026
+
+- Grow broken rock ribs from steep terrain samples. Vary bedding angles, ledges and exposed end faces along both banks.
+- [Matched image, film and timings](docs/interactive.md#v67).
+
 ## 0.66.0 · Scanned stone at metre scale · 29 December 2026
 
 - Project calibrated colour, relief, occlusion, roughness and height onto the pursuit cliffs. Keep surface maps fixed to the terrain as the aircraft banks.

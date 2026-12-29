@@ -98,3 +98,19 @@ test("Coherent fracture surfaces, buried roots and exposed snow caps",()=>{
   }
   assert.equal(crest.size,4);
 });
+
+import {bedSection,rockUnit} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("Bedding is continuous across mesh groups and protects low banks and root positions",()=>{
+  let carved=0;
+  for(const side of [-1,1])for(let d=-160;d<=4400;d+=5){
+    assert.ok(Math.abs(rockUnit(d,side).tilt-rockUnit(d+.01,side).tilt)<.001);
+    for(const h of [-1,7,19,72,164]){
+      const x=side*37,[r,y]=bedSection(d,x,h,.1);
+      assert.ok(r*side>=25&&Number.isFinite(y));
+      if(h<21)assert.deepEqual([r,y],[x,h]);
+      if(h<119)assert.deepEqual(bedSection(d,x,h,.62),[x,h]);
+      if(Math.abs(y-h)>4)carved++;
+    }
+  }
+  assert.ok(carved>200);
+});

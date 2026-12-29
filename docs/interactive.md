@@ -57,6 +57,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.79.0](#v79) | Depth separation and steady sunlight | [Still](preview/mir-79.png) · [Movie](video/mir-79.mp4?raw=1) | 6.8 → 10.0 |
 | [0.80.0](#v80) | Harbour sunlight and route budgets | [Still](preview/mir-80.png) · [Movie](video/mir-80.mp4?raw=1) | 6.8 → 6.8 |
 | [0.81.0](#v81) | Metric stone across both banks | [Still](preview/mir-81.png) · [Movie](video/mir-81.mp4?raw=1) | 10.0 → 10.0 |
+| [0.82.0](#v82) | Continuous cliff beds and notched crests | [Still](preview/mir-82.png) · [Movie](video/mir-82.mp4?raw=1) | 12.5 → 10.1 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1187,3 +1188,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `slabs` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check81 83652155b054 0.81.0 6 slabs`.
 
 ![Metric stone across both banks at 6 s, 0.80.0 left and 0.81.0 right](preview/mir-81.png)
+
+<a id="v82"></a>
+
+## 0.82.0 · Continuous cliff beds and notched crests
+
+**[chase · 20 s comparison video](video/mir-82.mp4?raw=1)** · 0.81.0 → 0.82.0 · Still at 0.4 s.
+
+Regional bedding cuts shelves, rifts and uneven crests directly into the pursuit cliffs. Compare the upper profile and alternating recesses. The first 21 m and plantable faces below 120 m retain their source vertices.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.81.0 | 9.7 | 12.5 | 11 / 2326 | 1,491,102 | 188 | 97.2% |
+| 0.82.0 | 6.7 | 10.1 | 14 / 2733 | 1,491,102 | 188 | 80.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 13, 16.7 s.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.81.0 | 1 | 6.6 | 6.8 | 2 / 3472 | 49.3% |
+| 0.81.0 | 2 | 9.9 | 13.4 | 60 / 2164 | 98.8% |
+| 0.81.0 | 3 | 9.7 | 12.5 | 11 / 2326 | 97.2% |
+| 0.82.0 | 1 | 6.6 | 9.9 | 2 / 3308 | 61.5% |
+| 0.82.0 | 2 | 6.7 | 10.1 | 14 / 2733 | 80.0% |
+| 0.82.0 | 3 | 6.8 | 13.0 | 31 / 2367 | 94.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (965 frames) · Medium 6.7 ms (954 frames) · Ultra 10.0 ms (577 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `benches` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check82 aba28be4f4c7 0.82.0 0.4 benches`.
+
+![Continuous cliff beds and notched crests at 0.4 s, 0.81.0 left and 0.82.0 right](preview/mir-82.png)

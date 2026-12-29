@@ -1260,5 +1260,33 @@ export const releases=[
         "frames": 3120
       }
     ]
+  },
+  {
+    "id": "82",
+    "topic": "Mountain pursuit",
+    "name": "Continuous cliff beds and notched crests",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.82.0",
+    "before": "0.81.0",
+    "after": "0.82.0",
+    "note": "Regional bedding cuts shelves, rifts and uneven crests directly into the pursuit cliffs.",
+    "tip": "Compare the upper profile and alternating recesses. The first 21 m and plantable faces below 120 m retain their source vertices.",
+    "base": "aba28be4f4c7",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.7,
+        "p95Ms": 12.5,
+        "overBudget": 11,
+        "frames": 2326
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 14,
+        "frames": 2733
+      }
+    ]
   }
 ];

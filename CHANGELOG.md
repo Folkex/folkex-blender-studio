@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.82.0 · Continuous cliff beds and notched crests · 29 December 2026
+
+- Regional bedding cuts shelves, rifts and uneven crests directly into the pursuit cliffs.
+- [Matched image, film and timings](docs/interactive.md#v82).
+
 ## 0.81.0 · Metric stone across both banks · 29 December 2026
 
 - Fallen blocks share the cliff scan, mineral scale and surface relief. Moisture keeps the shore darker and smoother.

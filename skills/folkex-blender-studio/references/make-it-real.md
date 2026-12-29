@@ -226,6 +226,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Metric stone across both banks.** Apply `outcrop` from `scripts/lithology.mjs` to static instanced stone with `{bank:true}`. Supply the actual scan width and host units per metre. Share the colour, normal and linear property maps with the cliff. Apply the damp layer first and release shared maps once. [See 0.81.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v81).
 
+**Continuous cliff beds and notched crests.** Use `bedding(walls,bend)` on flat-shaded `highlands` scarps. Leave support normals and gameplay queries on the source mesh. Update only on a switch. Run the clay and outline probes in the release runner before tuning light. [See 0.82.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v82).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

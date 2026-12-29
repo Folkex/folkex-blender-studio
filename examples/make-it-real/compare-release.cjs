@@ -37,8 +37,32 @@ function instrument(){
   api.deleteTexture=function(tex){allocated.delete(tex);return release.call(this,tex)};
   window.textureMiB=()=>[...allocated.values()].reduce((a,b)=>a+b,0)/1048576;
 }
+// Diagnostic geometry only. Source scenes remain intact. The colour pass never calls this function.
+function survey(T,renderer,game){
+  window.study=(mode,scene)=>{
+    const frame=new T.Scene(),camera=new T.PerspectiveCamera(scene==="chase"?52:49,16/9,scene==="chase"?.6:.8,2900);
+    camera.matrix.fromArray(window.demo.state().camera).decompose(camera.position,camera.quaternion,camera.scale);
+    const flat=mode==="outline",mat=flat?new T.MeshBasicMaterial({color:0x121926,side:T.DoubleSide}):
+      new T.MeshStandardMaterial({color:0xbababa,flatShading:true,side:T.DoubleSide});
+    frame.background=new T.Color(0xeeeeee);
+    const light=new T.DirectionalLight(0xffffff,3);light.position.set(-.65,.65,.4);
+    frame.add(light,new T.HemisphereLight(0xffffff,0xaaaacc,1.3));
+    game.world.traverseVisible(o=>{
+      if(!o.isMesh||o.material?.transparent||o.material?.isShaderMaterial||o.material?.isMeshBasicMaterial)return;
+      if(scene==="chase"&&(o.isInstancedMesh||o.geometry.attributes.position.count<800))return;
+      const mesh=o.isInstancedMesh?new T.InstancedMesh(o.geometry,mat,0):new T.Mesh(o.geometry,mat);
+      if(o.isInstancedMesh){mesh.instanceMatrix=o.instanceMatrix;mesh.count=o.count}
+      mesh.matrix.copy(o.matrixWorld);mesh.matrixAutoUpdate=false;frame.add(mesh);
+    });
+    renderer.setRenderTarget(null);renderer.render(frame,camera);
+    const data=renderer.domElement.toDataURL().split(",")[1];
+    for(const o of frame.children)if(o.isInstancedMesh)o.dispose();
+    mat.dispose();return data;
+  };
+  return game;
+}
 async function bundle(old){
-  const result=await esbuild.build({stdin:{contents:'import {start} from "./play.mjs";import {create} from "./'+scene+'.mjs";start(create);',resolveDir:__dirname},
+  const result=await esbuild.build({stdin:{contents:'import {start} from "./play.mjs";import {create} from "./'+scene+'.mjs";start((T,r)=>('+survey.toString()+')(T,r,create(T,r)));',resolveDir:__dirname},
     bundle:true,write:false,legalComments:"inline",plugins:old?[{name:"previous",setup(build){
       build.onLoad({filter:/\.mjs$/},args=>{
         if(!args.path.startsWith(root+path.sep)||args.path.includes("node_modules"))return;
@@ -123,6 +147,17 @@ async function run(){
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
       fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
     }
+    if(["benches","quarters"].includes(effect)){
+      const targets=scene==="chase"?[.4,6,16.7]:[2.55,6.5,9.1];
+      for(const t of targets)for(const mode of ["clay","outline"]){
+        for(const i of [0,1]){
+          const data=await page.evaluate(({i,t,mode,scene})=>{
+            demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study(mode,scene);
+          },{i,t,mode,scene});
+          fs.writeFileSync(path.join(out,mode+"-"+t+"-"+i+".png"),Buffer.from(data,"base64"));
+        }
+      }
+    }
     const returns=await page.evaluate(()=>{
       const d=demos[1],c=views[1];
       const get=()=>{d.seek(false,7);return [JSON.stringify(d.state()),c.toDataURL()]};
@@ -141,7 +176,7 @@ async function run(){
     }
     if(process.argv[8]!=="--motion"){
     const geometry=await page.evaluate(t=>demos.map((d,i)=>{
-      d.seek(false,t);
+      d.seek(true,t);d.seek(false,t);
       const {calls,triangles}=d.stats();return {calls,triangles,textureMiB:views[i].ownerDocument.defaultView.textureMiB()};
     }),time);
     console.log("Draws and geometry",geometry);

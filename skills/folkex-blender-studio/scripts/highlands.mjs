@@ -431,3 +431,42 @@ export function fractureBelts(T,valley,bend){
     for(const m of root.children){const gap=m.userData.center-d;m.visible=gap>=-190&&gap<850*range+110}
   },dispose(){root.removeFromParent();for(const m of root.children)m.geometry.dispose()}};
 }
+
+// Coordinates are measured from the signed valley centreline, in metres.
+// One regional tilt drives bedding and cross joints over neighbouring mesh rows.
+export function rockUnit(d,side){
+  const tilt=.105*Math.sin(d*.004+side)+side*.064;
+  return {tilt,bed:12+3*Math.cos(d*.006+side),joint:Math.sin(.087*d+side*.66)};
+}
+export function bedSection(d,x,h,up){
+  const side=Math.sign(x),r=Math.abs(x);
+  if(h<=21||r<25||(up>=.58&&h<120))return [x,h];
+  const {tilt,bed,joint}=rockUnit(d,side);
+  const wave=Math.sin(.019*d+.48*side);
+  const strength=Math.min(1,(h-21)/23,(r-25)/17);
+  const plane=(h+7*wave+r*tilt)/bed;
+  const step=plane-Math.floor(plane);
+  const cleft=Math.exp(-6*Math.abs(joint+.17*Math.sin(.11*h)));
+  const shelf=Math.sin(6.283*step)*(.77+.23*wave);
+  const rib=(.78+.22*Math.cos(d*.14+side))*Math.min(1,(h-21)/70);
+  const notch=Math.min(1,Math.max(0,(h-104)/65))*(19*wave-31*cleft+7*joint);
+  return [side*Math.max(25,r+strength*(5.7*cleft-3.6*shelf-6*rib)),h+strength*(notch-1.76*shelf)];
+}
+export function bedding(valley,bend){
+  const skins=valley.root.children.slice(0,2).map(({geometry:g})=>{
+    const {position:v,normal:n}=g.attributes;
+    const initial=v.array.slice(),cut=initial.slice();
+    for(let i=0;i<v.count;i++){
+      const d=-v.getZ(i),origin=bend(d);
+      const [x,h]=bedSection(d,v.getX(i)-origin,v.getY(i),Math.abs(n.getY(i)));
+      cut[i*3]=origin+x;cut[i*3+1]=h;
+    }
+    // Flat shading derives its normals from the final triangle. Keep planting normals untouched.
+    return active=>{
+      v.array.set(active?cut:initial);v.needsUpdate=true;g.computeBoundingSphere();
+    };
+  });
+  let last=false;
+  function update(active){if(last===!!active)return;last=!!active;skins.forEach(change=>change(last))}
+  return {update,dispose(){update(false)}};
+}

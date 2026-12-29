@@ -700,5 +700,33 @@ export const releases=[
         "frames": 4267
       }
     ]
+  },
+  {
+    "id": "62",
+    "topic": "Port flight",
+    "name": "Five architectural profiles",
+    "demo": "coast",
+    "time": 5,
+    "release": "0.62.0",
+    "before": "0.61.0",
+    "after": "0.62.0",
+    "note": "Give each block its own combination of occupied podiums, cylindrical balconies, stepped roofs, linked twin wings and tapered towers.",
+    "tip": "Watch the tapered side on the left and staggered waterfront facades on the right. Profiles reuse instanced cylinders, prisms and box sections. Balconies project past their supporting walls.",
+    "base": "1a7051dcf07c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 1,
+        "frames": 4233
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 1,
+        "frames": 3799
+      }
+    ]
   }
 ];

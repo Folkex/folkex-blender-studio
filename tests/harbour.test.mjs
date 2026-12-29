@@ -30,3 +30,18 @@ test("port districts reserve squares and respect street setbacks",()=>{
   }
   assert.deepEqual(districtPlan(),{lots,squares});
 });
+
+import {skyline} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("architectural profiles fit parcels and keep inhabited street levels",()=>{
+  const plans=districtPlan().lots.map(l=>{
+    const p=skyline(l);
+    for(const s of p.sections){
+      assert.ok(s.h>0&&s.y-s.h*.5>2.64);
+      assert.ok(Math.abs(s.x-l.x)+s.w/2<=l.w/2+.001);
+      assert.ok(Math.abs(s.z-l.z)+s.l/2<=l.l/2+.001);
+    }
+    return p;
+  });
+  assert.equal(new Set(plans.map(p=>p.form)).size,5);
+  assert.ok(plans.some(p=>p.landmark));
+});

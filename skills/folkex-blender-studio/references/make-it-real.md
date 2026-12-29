@@ -166,6 +166,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Waterfront districts.** Use `districtPlan(seed,half,blocks)` in [harbour.mjs](../scripts/harbour.mjs). With `harbour(THREE,{districts:true})`, pass its lots to the waterfront module so roofs and street fronts follow the same plan. Preserve the flight channel, traffic lanes and cross-street clearances. This example uses straight banks. [See 0.61.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v61).
 
+**Five architectural profiles.** Use `skyline(lot)` on the district plan. Preserve local heights and lot boundaries as you fit profiles. Keep round bands separate from box ledges and suppress the old hull trim while the replacement is visible. Verify bridge approach clearance, roof overlap and the reflection pass. [See 0.62.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v62).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

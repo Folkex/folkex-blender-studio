@@ -47,8 +47,9 @@ export function waterfront(T,lots){
     }
     if(j%21===2)berths.push([s*49,1.1,z,10,1.7,3.3],[s*44,1,z,2.8,1.5,28]);
   }
-  batch(shore,cornices,0x6b8293);batch(shore,ribs,0x9bb2bc);batch(shore,louvers,0x3c5264);
-  batch(shore,awnings,0xfda74e,true);batch(shore,poles,0x3e4049);batch(shore,lamps,0xffd27d,true);
+  const oldTrim=new T.Group();shore.add(oldTrim);
+  batch(oldTrim,cornices,0x6b8293);batch(oldTrim,ribs,0x9bb2bc);batch(oldTrim,louvers,0x3c5264);
+  batch(oldTrim,awnings,0xfda74e,true);batch(shore,poles,0x3e4049);batch(shore,lamps,0xffd27d,true);
   batch(shore,trees,0xffffff,false,new T.IcosahedronGeometry(1,1));
   batch(shore,stems,0x916548);batch(shore,berths,0xc0986a);
   function mobile(water,w,h,l,dy,dz,color,lit=false){
@@ -65,6 +66,7 @@ export function waterfront(T,lots){
   mobile(false,1.64,.19,.13,.05,-2.14,0xffdfa7,true);
   mobile(false,1.7,.18,.15,.05,2.14,0xc22a15,true);
   return {root,update(t,e){
+    oldTrim.visible=!(e.shapes&&lots[0]?.zone);
     root.visible=!!e.life;shore.visible=!!e.city;roads.visible=!!e.roads;
     if(!root.visible)return;
     for(const {mesh,water,w,h,l,dy,dz} of actors){

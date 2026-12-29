@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.62.0 · Five architectural profiles · 29 December 2026
+
+- Give each block its own combination of occupied podiums, cylindrical balconies, stepped roofs, linked twin wings and tapered towers.
+- [Matched image, film and timings](docs/interactive.md#v62).
+
 ## 0.61.0 · Waterfront districts · 29 December 2026
 
 - Lay out an old port, a business centre and a marina along the two banks, leaving eleven sites for small public squares.

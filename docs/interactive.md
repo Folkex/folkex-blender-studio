@@ -35,6 +35,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.59.0](#v59) | Snow-laden branches | [Still](preview/mir-59.png) · [Movie](video/mir-59.mp4?raw=1) | 6.7 → 6.8 |
 | [0.60.0](#v60) | Continuous tree transitions | [Still](preview/mir-60.png) · [Movie](video/mir-60.mp4?raw=1) | 6.7 → 6.7 |
 | [0.61.0](#v61) | Waterfront districts | [Still](preview/mir-61.png) · [Movie](video/mir-61.mp4?raw=1) | 6.7 → 6.8 |
+| [0.62.0](#v62) | Five architectural profiles | [Still](preview/mir-62.png) · [Movie](video/mir-62.mp4?raw=1) | 6.7 → 6.8 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -632,3 +633,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `districts` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check61 1747c398d094 0.61.0 6 districts`.
 
 ![Waterfront districts at 6 s, 0.60.0 left and 0.61.0 right](preview/mir-61.png)
+
+<a id="v62"></a>
+
+## 0.62.0 · Five architectural profiles
+
+**[coast · 20 s comparison video](video/mir-62.mp4?raw=1)** · 0.61.0 → 0.62.0 · Still at 5 s.
+
+Give each block its own combination of occupied podiums, cylindrical balconies, stepped roofs, linked twin wings and tapered towers. Watch the tapered side on the left and staggered waterfront facades on the right. Profiles reuse instanced cylinders, prisms and box sections. Balconies project past their supporting walls.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.61.0 | 3.4 | 6.7 | 1 / 4233 | 334,714 | 394 | 77.2% |
+| 0.62.0 | 6.6 | 6.8 | 1 / 3799 | 359,282 | 396 | 75.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shapes` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check62 1a7051dcf07c 0.62.0 5 shapes`.
+
+![Five architectural profiles at 5 s, 0.61.0 left and 0.62.0 right](preview/mir-62.png)

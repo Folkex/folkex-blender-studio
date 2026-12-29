@@ -9270,5 +9270,155 @@ export const releases=[
         "frames": 327
       }
     ]
+  },
+  {
+    "id": "138",
+    "topic": "Ice Run",
+    "name": "Compressed tracks and broken ice",
+    "demo": "rally",
+    "time": 10.4,
+    "release": "0.138.0",
+    "before": "0.137.0",
+    "after": "0.138.0",
+    "note": "Wheel pressure opens a polished path through the frost. Powder at the rut edge breaks the reflection, with a softer reflected footprint on scuffed ice.",
+    "tip": "At 9.5 s, trace one track from matte snow onto the ice. At 10.4 s, follow the red reflection and the powder on the raised edges. Track history stays in road coordinates.",
+    "base": "2675fff592ed",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.3,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 5245
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 1,
+        "frames": 4547
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.6,
+          "overBudget": 0,
+          "frames": 5559,
+          "systemBusy": 44
+        },
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5245,
+          "systemBusy": 41.1
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 4,
+          "frames": 4664,
+          "systemBusy": 53.5
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4648,
+          "systemBusy": 62.8
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 4547,
+          "systemBusy": 58.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 11,
+          "frames": 3941,
+          "systemBusy": 69.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 308,
+        "triangles": 2600286,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 308,
+        "triangles": 2600286,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 4282
+      },
+      "intervals": 4282,
+      "median": 3.4,
+      "p95": 10,
+      "missed": 5
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1097
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 851
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 816
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 795
+      }
+    ]
   }
 ];

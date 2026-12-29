@@ -86,6 +86,24 @@ function survey(T,renderer,game){
   window.study=(mode,scene)=>{
     const frame=new T.Scene(),camera=scene==="rally"?new T.PerspectiveCamera(55,16/9,.25,650):new T.PerspectiveCamera(scene==="chase"?52:49,16/9,scene==="chase"?.6:.8,2900);
     camera.matrix.fromArray(window.demo.state().camera).decompose(camera.position,camera.quaternion,camera.scale);
+    if(mode==="roughness"){
+      let road;
+      game.world.traverseVisible(o=>{if(o.isMesh&&o.geometry.hasAttribute("route"))road=o});
+      if(!road)throw Error("Road geometry missing");
+      const source=road.material,m=source.clone();
+      m.onBeforeCompile=shader=>{
+        source.onBeforeCompile(shader);
+        shader.uniforms.glass={value:false};
+        shader.fragmentShader=shader.fragmentShader.replace("#include <normal_fragment_maps>",
+          "gl_FragColor=vec4(vec3(roughnessFactor),1.);return;");
+      };
+      const bed=new T.Mesh(road.geometry,m);
+      bed.matrix.copy(road.matrixWorld);bed.matrixAutoUpdate=false;
+      frame.background=new T.Color(0x132033);frame.add(bed);
+      renderer.setRenderTarget(null);renderer.render(frame,camera);
+      m.dispose();
+      return;
+    }
     const depth=mode==="depth";
     const flat=mode==="outline",mat=depth?new T.ShaderMaterial({side:T.DoubleSide,
       vertexShader:"varying float z; void main(){vec4 p=modelViewMatrix*vec4(position,1.);z=-p.z;gl_Position=projectionMatrix*p;}",
@@ -148,7 +166,7 @@ async function run(){
         win.demo.seek(false,6);demos.push(win.demo);views.push(win.document.querySelector("canvas"));
       }
       const gl=views[0].getContext("webgl2"),ext=gl.getExtension("WEBGL_debug_renderer_info");
-      window.drawPair=(t,width,still)=>{
+      window.drawPair=(t,width,still,channel)=>{
         const h=width*9/16,bar=40;
         const surface=window.captureSurface??=document.createElement("canvas");
         if(surface.width!==2*width){surface.width=2*width;surface.height=h+bar}
@@ -157,6 +175,7 @@ async function run(){
         const states=[];
         for(const [i,d] of demos.entries()){
           d.seek(false,t);states.push(JSON.stringify(d.state()));
+          if(channel)views[i].ownerDocument.defaultView.study(channel,"rally");
           ctx.drawImage(views[i],i*width,bar,width,h);
           ctx.font="bold 15px system-ui";ctx.fillStyle=i?"#75efcf":"#cbd9e7";
           ctx.fillText((i?"AFTER    ":"BEFORE    ")+labels[i],i*width+15,26);
@@ -391,7 +410,14 @@ async function run(){
         fs.writeFileSync(path.join(out,"matte-"+t+".png"),Buffer.from(image,"base64"));
       }
     }
-    if(["snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
+    if(effect==="pressedIce"){
+      for(const t of [8.1,9.5,10.4]){
+        const channel=await page.evaluate(t=>drawPair(t,960,true,"roughness"),t);
+        fs.writeFileSync(path.join(out,"roughness-"+t+".png"),Buffer.from(channel,"base64"));
+      }
+      check();
+    }
+    if(["pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
       for(const t of scene==="chase"?[4.9,6]:[5,8.1,10.4,12]){
         const still=await page.evaluate(({scene,t})=>{
           const boxes=views.map(v=>v.ownerDocument.querySelector('#layers input[name="'+(scene==="rally"?"blur":"motion")+'"]'));

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.138.0 · Compressed tracks and broken ice · 29 December 2026
+
+- Wheel pressure opens a polished path through the frost. Powder at the rut edge breaks the reflection, with a softer reflected footprint on scuffed ice.
+- [Matched image, film and timings](docs/interactive.md#v138).
+
 ## 0.137.0 · Asymmetric snow loads on conifers · 29 December 2026
 
 - The same local snow load changes branch spread, droop and exposed needles on the winter tree kits. Nearby boughs break the roof of the snow bank at different heights.

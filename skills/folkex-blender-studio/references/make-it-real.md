@@ -366,6 +366,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Asymmetric snow loads on conifers.** Pass the final load switch to nursery.update along with the seasonal bough controls. The visible and shadow shaders share the vertex displacement. It vanishes at the root. The snow mass is a repeatable function of branch position, shelter and tree location. Disable snowLoad to use the original crowns. [See 0.137.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v137).
 
+**Compressed tracks and broken ice.** Enable pressedIce with blackIce, ruts, reflection and roughness. The reflection cutout and road shading share pressureGlass. Use rutFraction to verify the normalized inputs. The finite planar reflector still ends at the ice boundary. Disable pressedIce to restore the previous frost rule. [See 0.138.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v138).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

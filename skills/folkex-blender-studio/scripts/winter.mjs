@@ -182,10 +182,29 @@ export const iceCoverageGLSL=`
     float clear=extent*(.655+.70*(drift-.5))-.36*pressure.x-.48*pressure.y;
     float frost=.38+.41*grainValue;
     return smoothstep(frost-.19,frost+.12,clear);
+  }
+  // Coarse frost survives outside the compressed rut. Fresh displaced snow
+  // interrupts the specular patch along its rim.
+  float pressureGlass(float extent,float grainValue,float drift,vec2 pressure,float crust){
+    float pack=smoothstep(.12,.91,pressure.x);
+    float rim=clamp(pressure.y+.32*crust,0.,1.);
+    float exposed=extent*(.6+.76*(drift-.5)+.31*pack-.28*rim);
+    float threshold=.3+.37*grainValue+.27*crust;
+    return smoothstep(threshold-.21,threshold+.14,exposed);
   }`;
 export function glassFraction(extent,grain,drift,compression,ridge){
   if(![extent,grain,drift,compression,ridge].every(Number.isFinite))throw TypeError("Expected finite ice samples");
   const k=extent*(.655+.70*(drift-.5))-.36*compression-.48*ridge;
   const u=Math.max(0,Math.min(1,(k-(.38+.41*grain-.19))/.31));
   return u*u*(3-2*u);
+}
+
+// CPU counterpart of pressureGlass for reproducible threshold checks.
+export function rutFraction(extent,grain,drift,pressure,lip,crust){
+  const samples=[extent,grain,drift,pressure,lip,crust];
+  if(!samples.every(x=>Number.isFinite(x)&&x>=0&&x<=1))throw RangeError("Invalid compressed ice sample");
+  const smooth=u=>{const v=Math.max(0,Math.min(1,u));return v*v*(3-2*v)};
+  const rim=Math.min(1,lip+.32*crust),pack=smooth((pressure-.12)/.79);
+  const exposure=extent*(.6+.76*(drift-.5)+.31*pack-.28*rim);
+  return smooth((exposure-(.3+.37*grain+.27*crust)+.21)/.35);
 }

@@ -113,6 +113,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.135.0](#v135) | Shop thresholds, awnings and service bays | [Still](preview/mir-135.png) · [Movie](video/mir-135.mp4?raw=1) | 16.6 → 16.6 |
 | [0.136.0](#v136) | Sheltered waves and reflected sunlight | [Still](preview/mir-136.png) · [Movie](video/mir-136.mp4?raw=1) | 13.4 → 13.4 |
 | [0.137.0](#v137) | Asymmetric snow loads on conifers | [Still](preview/mir-137.png) · [Movie](video/mir-137.mp4?raw=1) | 13.3 → 13.3 |
+| [0.138.0](#v138) | Compressed tracks and broken ice | [Still](preview/mir-138.png) · [Movie](video/mir-138.mp4?raw=1) | 6.7 → 6.8 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3728,3 +3729,46 @@ The original editable winter kits are retained. The seasonal change is a runtime
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `snowLoad` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check137 b3c3d91d23e4 0.137.0 8.1 snowLoad`.
 
 ![Asymmetric snow loads on conifers at 8.1 s, 0.136.0 left and 0.137.0 right](preview/mir-137.png)
+
+<a id="v138"></a>
+
+## 0.138.0 · Compressed tracks and broken ice
+
+**[rally · 20 s comparison video](video/mir-138.mp4?raw=1)** · 0.137.0 → 0.138.0 · Still at 10.4 s.
+
+Wheel pressure opens a polished path through the frost. Powder at the rut edge breaks the reflection, with a softer reflected footprint on scuffed ice. At 9.5 s, trace one track from matte snow onto the ice. At 10.4 s, follow the red reflection and the powder on the raised edges. Track history stays in road coordinates.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.137.0 | 3.3 | 6.7 | 0 / 5245 | 2,600,286 | 308 | 41.1% |
+| 0.138.0 | 3.4 | 6.8 | 1 / 4547 | 2,600,286 | 308 | 58.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 10.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.137.0 | 1 | 3.3 | 6.6 | 0 / 5559 | 44.0% |
+| 0.137.0 | 2 | 3.3 | 6.7 | 0 / 5245 | 41.1% |
+| 0.137.0 | 3 | 3.4 | 6.7 | 4 / 4664 | 53.5% |
+| 0.138.0 | 1 | 3.4 | 6.7 | 1 / 4648 | 62.8% |
+| 0.138.0 | 2 | 3.4 | 6.8 | 1 / 4547 | 58.2% |
+| 0.138.0 | 3 | 3.4 | 10.0 | 11 / 3941 | 69.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1097 frames) · Medium 6.8 ms (851 frames) · High 10.0 ms (816 frames) · Ultra 10.0 ms (795 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 5 late intervals in 4282. Tier counts {'high': 4282}.
+
+[8.1 s](preview/mir-138-at-8.1.png) · [9.5 s](preview/mir-138-at-9.5.png) · [Ice with motion blur disabled](preview/mir-138-sharp-10.4.png) · [Road roughness at 8.1 s](preview/mir-138-roughness-8.1.png) · [Road roughness at 9.5 s](preview/mir-138-roughness-9.5.png) · [Road roughness at 10.4 s](preview/mir-138-roughness-10.4.png)
+
+At 10.4 s, 134,680 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The mirror uses four additional samples for its local softening pass. It cannot reproduce curved bank reflections away from the planar section. In the channel studies the isolated road writes the final material roughness to RGB before tone mapping. Darker values indicate smoother surfaces. The reflective cutout is disabled only on the diagnostic material copy.
+
+An early channel study exposed rectangular breaks at the cell edges. The revised noise uses the same integer corner positions on both sides of each edge. On the first run with that change, a strict pressedIce toggle comparison stopped at one RGBA channel value differing by one step. The earlier stationary redraw check also differed at two values on the new build. The reported run uses a fresh browser with the same strict checks. The intermittent discrepancy remains open.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `pressedIce` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check138 2675fff592ed 0.138.0 10.4 pressedIce`.
+
+![Compressed tracks and broken ice at 10.4 s, 0.137.0 left and 0.138.0 right](preview/mir-138.png)

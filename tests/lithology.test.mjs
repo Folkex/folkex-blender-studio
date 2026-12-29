@@ -208,3 +208,13 @@ test("the tide samples the real water intersection and respects the fairway",()=
     assert.deepEqual(tideSites(triangle(side*38,-2)),[]);
   }
 });
+
+import {rutFraction} from "../skills/folkex-blender-studio/scripts/winter.mjs";
+test("pressure polishes the strip and the lip and frost close it without leaking past the ice",()=>{
+  const sample=(p,l,c)=>rutFraction(.86,.6,.55,p,l,c);
+  assert.ok(sample(.92,0,.24)>sample(.05,0,.24));
+  assert.ok(sample(.85,.82,.24)<sample(.85,0,.24));
+  assert.ok(sample(.85,0,.94)<sample(.85,0,.24));
+  assert.equal(rutFraction(0,0,1,1,0,0),0);
+  assert.throws(()=>rutFraction(1,.1,2,.5,0,0));
+});

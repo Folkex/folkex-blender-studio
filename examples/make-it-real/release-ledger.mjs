@@ -448,5 +448,33 @@ export const releases=[
         "frames": 2781
       }
     ]
+  },
+  {
+    "id": "53",
+    "topic": "Mountain pursuit",
+    "name": "Triplanar mineral relief",
+    "demo": "chase",
+    "time": 14,
+    "release": "0.53.0",
+    "before": "0.52.0",
+    "after": "0.53.0",
+    "note": "Blend two scales of packed mineral relief across the three world axes for slope detail, veins and spatially varying roughness.",
+    "tip": "Check the shaded wall on the left for dark seams and rough highlights. The surface pass leaves the cliff profile and draw count intact.",
+    "base": "86ac5a3b0e7f",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.4,
+        "overBudget": 4,
+        "frames": 2877
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.4,
+        "overBudget": 15,
+        "frames": 2397
+      }
+    ]
   }
 ];

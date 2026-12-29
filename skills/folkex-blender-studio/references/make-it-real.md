@@ -148,6 +148,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Jointed valley cliffs.** Choose `highlands(THREE,bend,{scarps:true})` for a steep pass. Use its returned planting sites on the displaced surface. Recheck wing clearance in turns before accepting a different bend. Compare cliff shadows and the bare ridge with mist disabled. [See 0.52.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v52).
 
+**Triplanar mineral relief.** Attach `mineralFinish(THREE, material)` to a shared, static, world-aligned MeshStandardMaterial after installing its existing material hooks. Use `update(true)` to enable the tile. Its mipmaps and distance fade limit shimmer. Dispose it before releasing the material. [See 0.53.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v53).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

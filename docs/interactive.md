@@ -26,6 +26,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.50.0](#v50) | Adaptive scene controls | [Still](preview/mir-50.png) · [Movie](video/mir-50.mp4?raw=1) | 16.7 → 17.1 |
 | [0.51.0](#v51) | Terrain distance bands | [Still](preview/mir-51.png) · [Movie](video/mir-51.mp4?raw=1) | 10.0 → 10.0 |
 | [0.52.0](#v52) | Jointed valley cliffs | [Still](preview/mir-52.png) · [Movie](video/mir-52.mp4?raw=1) | 6.8 → 13.3 |
+| [0.53.0](#v53) | Triplanar mineral relief | [Still](preview/mir-53.png) · [Movie](video/mir-53.mp4?raw=1) | 10.4 → 13.4 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -450,3 +451,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `scarps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check52 7b640e87dd89 0.52.0 1.5 scarps`.
 
 ![Jointed valley cliffs at 1.5 s, 0.51.0 left and 0.52.0 right](preview/mir-52.png)
+
+<a id="v53"></a>
+
+## 0.53.0 · Triplanar mineral relief
+
+**[chase · 20 s comparison video](video/mir-53.mp4?raw=1)** · 0.52.0 → 0.53.0 · Still at 14 s.
+
+Blend two scales of packed mineral relief across the three world axes for slope detail, veins and spatially varying roughness. Check the shaded wall on the left for dark seams and rough highlights. The surface pass leaves the cliff profile and draw count intact.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.52.0 | 6.7 | 10.4 | 4 / 2877 | 946,481 | 863 | 68.4% |
+| 0.53.0 | 6.7 | 13.4 | 15 / 2397 | 946,481 | 863 | 66.3% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 14 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `minerals` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check53 86ac5a3b0e7f 0.53.0 14 minerals`.
+
+![Triplanar mineral relief at 14 s, 0.52.0 left and 0.53.0 right](preview/mir-53.png)

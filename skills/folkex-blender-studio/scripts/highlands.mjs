@@ -125,3 +125,63 @@ export function highlands(T,bend,{seed=85,scarps=false}={}){
     stone.dispose();bank.material.dispose();
   }};
 }
+
+// A seamless packed relief tile. Red and green are slopes, blue is height,
+// alpha marks mineral veins. Reuse the same samples for surface weathering.
+export function mineralTile(n=256){
+  if(!Number.isInteger(n)||n<16||n>1024)throw RangeError("Invalid rock resolution");
+  const index=(x,y)=>(y+n)%n*n+(x+n)%n;
+  const h=new Float32Array(n*n),pixels=new Uint8Array(n*n*4),f=field(673);
+  const tile=(u,v,r)=>((1-u)*f(u*r,v*r)+u*f((u-1)*r,v*r))*(1-v)
+    +v*((1-u)*f(u*r,(v-1)*r)+u*f((u-1)*r,(v-1)*r));
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const u=x/n,v=y/n,w=tile(u,v,5);
+    let z=.24*w;
+    for(let i=0;i<5;i++)z+=Math.abs(2*tile(u,v,6<<i)-1)*.43*.72**i;
+    const cut=Math.exp(-70*Math.abs(tile(u,v,7)+.13*w-.52));
+    h[index(x,y)]=Math.max(0,Math.min(1,z-.24*cut));
+    pixels[index(x,y)*4+3]=255*cut;
+  }
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const i=index(x,y);
+    const slope=v=>Math.min(255,Math.max(0,128+v*329));
+    pixels[i*4]=slope(h[index(x-1,y)]-h[index(x+1,y)]);
+    pixels[i*4+1]=slope(h[index(x,y-1)]-h[index(x,y+1)]);
+    pixels[i*4+2]=255*h[i];
+  }
+  return pixels;
+}
+export function mineralFinish(T,material){
+  const map=new T.DataTexture(mineralTile(),256,256);
+  map.wrapS=map.wrapT=T.RepeatWrapping;map.generateMipmaps=true;
+  map.minFilter=T.LinearMipmapLinearFilter;map.magFilter=T.LinearFilter;map.needsUpdate=true;
+  const control={value:false},prior=material.onBeforeCompile;
+  material.onBeforeCompile=function(shader,renderer){
+    prior.call(this,shader,renderer);
+    shader.uniforms.bedrock={value:map};shader.uniforms.bedrockOn=control;
+    shader.vertexShader="varying vec3 rockPos;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\nrockPos=(modelMatrix*vec4(position,1.)).xyz;");
+    shader.fragmentShader=`varying vec3 rockPos;
+      uniform sampler2D bedrock;
+      uniform bool bedrockOn;
+      vec4 minerals(vec2 p){
+        return texture2D(bedrock,p*.021)*.69+texture2D(bedrock,p*.125)*.31;
+      }
+    `+shader.fragmentShader.replace("#include <normal_fragment_maps>",`
+      #include <normal_fragment_maps>
+      if(bedrockOn){
+        vec3 wn=normalize(normal*mat3(viewMatrix));
+        vec3 w=pow(abs(wn),vec3(4.));w/=dot(w,vec3(1.));
+        vec4 a=minerals(rockPos.zy),b=minerals(rockPos.xz),c=minerals(rockPos.xy);
+        vec4 tile=a*w.x+b*w.y+c*w.z;
+        vec3 slope=vec3(0.,a.g-.5,a.r-.5)*w.x+vec3(b.r-.5,0.,b.g-.5)*w.y+vec3(c.r-.5,c.g-.5,0.)*w.z;
+        float amount=1.-smoothstep(120.,630.,length(vViewPosition));
+        normal=normalize(normal+mat3(viewMatrix)*(slope-wn*dot(wn,slope))*.87*amount);
+        diffuseColor.rgb*=mix(vec3(1.),vec3(.91,.96,1.)*(.29+1.26*tile.b)*(1.-.76*tile.a),.45+.55*amount);
+        roughnessFactor=clamp(.55+.41*tile.b+.18*tile.a,.45,.98);
+      }
+    `);
+  };
+  material.needsUpdate=true;
+  return {update(on){control.value=!!on},dispose(){material.onBeforeCompile=prior;material.needsUpdate=true;map.dispose()}};
+}

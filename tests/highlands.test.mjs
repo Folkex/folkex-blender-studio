@@ -36,3 +36,11 @@ test("scarps retain both water edges and lift rock above the bench",()=>{
   }
   assert.ok(faces>750);
 });
+
+import {mineralTile} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("mineral relief stores repeatable slopes and variable vein masks",()=>{
+  const data=mineralTile(64);assert.deepEqual(data,mineralTile(64));
+  assert.equal(data.length,64*64*4);
+  for(let c=0;c<4;c++)assert.ok(new Set(data.filter((_,i)=>i%4===c)).size>10);
+  assert.throws(()=>mineralTile(-2));
+});

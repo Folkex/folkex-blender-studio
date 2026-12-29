@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.53.0 · Triplanar mineral relief · 29 December 2026
+
+- Blend two scales of packed mineral relief across the three world axes for slope detail, veins and spatially varying roughness.
+- [Matched image, film and timings](docs/interactive.md#v53).
+
 ## 0.52.0 · Jointed valley cliffs · 29 December 2026
 
 - Lift broken rock walls above the river with exposed ledges, recessed joints and a stepped shoulder.

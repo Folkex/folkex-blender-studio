@@ -358,6 +358,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Distinct plots and podiums by district.** Use plotProfile on a copy of each planned lot. Select the plots option in skyline and match the quay kit, window reveals and reflection map to those same plots. The sample selects that edition with parcels and beacon. Switching parcels off restores the previous street and building layout. [See 0.133.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v133).
 
+**Blue glass, warm masonry and metal.** Turn on frontFinish after the cladding, room and window layers. The finish responds to the parcel skin and use code. It changes the reflection tint, grazing reflectance, frame width and weathering with no extra texture set. Toggle it off to recover the earlier finish. Use the room and reflection inspections separately. [See 0.134.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v134).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -289,3 +289,12 @@ test("parcel changes keep the three principal landmarks and every lot boundary",
   }
   assert.equal(anchors,3);assert.ok(altered>110);
 });
+
+import {finishId as frontage,districtPlan as swatches} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("waterfront buildings span both opaque and glazed finish families",()=>{
+  const lots=swatches().lots;
+  for(const [zone,codes] of [["business",[1,2]],["old port",[0,1]],["marina",[1,3]]]){
+    const skins=new Set(lots.filter(l=>l.zone===zone).map(l=>frontage(zone,l.tone)));
+    for(const code of codes)assert.ok(skins.has(code));
+  }
+});

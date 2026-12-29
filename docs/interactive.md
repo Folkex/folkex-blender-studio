@@ -109,6 +109,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.131.0](#v131) | Weathered rock at the tide line | [Still](preview/mir-131.png) · [Movie](video/mir-131.mp4?raw=1) | 10.0 → 10.0 |
 | [0.132.0](#v132) | A sheltered landing before the city | [Still](preview/mir-132.png) · [Movie](video/mir-132.mp4?raw=1) | 13.3 → 10.2 |
 | [0.133.0](#v133) | Distinct plots and podiums by district | [Still](preview/mir-133.png) · [Movie](video/mir-133.mp4?raw=1) | 10.0 → 10.0 |
+| [0.134.0](#v134) | Blue glass, warm masonry and metal | [Still](preview/mir-134.png) · [Movie](video/mir-134.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3558,3 +3559,44 @@ A is the marina exit at 9.1 s. B looks from the old port at 2.55 s. C crosses th
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `parcels` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check133 97eb8997a5ba 0.133.0 5.8 parcels`.
 
 ![Distinct plots and podiums by district at 5.8 s, 0.132.0 left and 0.133.0 right](preview/mir-133.png)
+
+<a id="v134"></a>
+
+## 0.134.0 · Blue glass, warm masonry and metal
+
+**[coast · 20 s comparison video](video/mir-134.mp4?raw=1)** · 0.133.0 → 0.134.0 · Still at 6.5 s.
+
+Cool curtain walls contrast with opaque warm walls. Mineral joints, sill shadows and alloy spandrels stay aligned to the existing floor grid. At 3.9 s compare the rounded blue tower on the left with its shorter warm neighbor. At 6.5 s watch how sky and warm rooms occupy different bays through the turn. The reflection uses the existing sky and district proxy, with the same limitations at occlusions.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.133.0 | 6.5 | 10.0 | 0 / 3786 | 1,041,842 | 244 | 59.9% |
+| 0.134.0 | 6.5 | 10.0 | 0 / 3662 | 1,041,842 | 244 | 62.3% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 19 changed channels (peak 1), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.133.0 | 1 | 3.4 | 10.0 | 0 / 3656 | 70.4% |
+| 0.133.0 | 2 | 6.5 | 10.0 | 0 / 3786 | 59.9% |
+| 0.133.0 | 3 | 6.6 | 10.0 | 2 / 3490 | 65.7% |
+| 0.134.0 | 1 | 3.4 | 10.0 | 0 / 3854 | 66.4% |
+| 0.134.0 | 2 | 6.5 | 10.0 | 0 / 3662 | 62.3% |
+| 0.134.0 | 3 | 6.6 | 10.0 | 1 / 3488 | 65.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1027 frames) · Medium 10.0 ms (690 frames) · High 10.0 ms (627 frames) · Ultra 10.1 ms (515 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 9 late intervals in 2935. Tier counts {'high': 2935}.
+
+[3.9 s](preview/mir-134-at-3.9.png) · [5.8 s](preview/mir-134-at-5.8.png) · [Room contribution](preview/mir-134-rooms-6.5.png) · [Reflection contribution](preview/mir-134-glints-6.5.png)
+
+At 6.5 s, 72,608 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Across 34 samples from 5.8 to 9.1 s, toggling the existing local reflection proxies in isolation changed 6 to 620 pixels per 1280 × 720 view by more than one channel step. The larger paired differences include the building finish and the response to the sky.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `frontFinish` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check134 765425bf56f0 0.134.0 6.5 frontFinish`.
+
+![Blue glass, warm masonry and metal at 6.5 s, 0.133.0 left and 0.134.0 right](preview/mir-134.png)

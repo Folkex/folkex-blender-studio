@@ -8670,5 +8670,155 @@ export const releases=[
         "frames": 694
       }
     ]
+  },
+  {
+    "id": "134",
+    "topic": "Port flight",
+    "name": "Blue glass, warm masonry and metal",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.134.0",
+    "before": "0.133.0",
+    "after": "0.134.0",
+    "note": "Cool curtain walls contrast with opaque warm walls. Mineral joints, sill shadows and alloy spandrels stay aligned to the existing floor grid.",
+    "tip": "At 3.9 s compare the rounded blue tower on the left with its shorter warm neighbor. At 6.5 s watch how sky and warm rooms occupy different bays through the turn. The reflection uses the existing sky and district proxy, with the same limitations at occlusions.",
+    "base": "765425bf56f0",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.5,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3786
+      },
+      {
+        "medianMs": 6.5,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3662
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3656,
+          "systemBusy": 70.4
+        },
+        {
+          "medianMs": 6.5,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3786,
+          "systemBusy": 59.9
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3490,
+          "systemBusy": 65.7
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3854,
+          "systemBusy": 66.4
+        },
+        {
+          "medianMs": 6.5,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3662,
+          "systemBusy": 62.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3488,
+          "systemBusy": 65.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 244,
+        "triangles": 1041842,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 244,
+        "triangles": 1041842,
+        "estimatedImmutable2DMiB": 42.01
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2935
+      },
+      "intervals": 2935,
+      "median": 6.7,
+      "p95": 10,
+      "missed": 9
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 19,
+        "peak": 1
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1027
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 690
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 627
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 515
+      }
+    ]
   }
 ];

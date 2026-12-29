@@ -216,7 +216,7 @@ export function finishId(zone,tone){
   return tone<.36?3:1;
 }
 export const facingShader=`
-  uniform bool clad,modules,deepBays;
+  uniform bool clad,modules,deepBays,frontFinish;
   varying float skin;
   vec3 finishWall(vec3 world,vec2 key,vec3 n,vec2 grid,out float rough){
     float u=dot(world.xz,vec2(n.z,-n.x));
@@ -678,13 +678,13 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const occupied={value:false},activeProfile={value:profile};
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
-  const deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
+  const frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
   const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
     shader.uniforms.inhabited=occupied;shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
-    shader.uniforms.deepBays=deepBays;
+    shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
     Object.assign(shader.uniforms,{glassView,closeGlass,streetCars,traffic,movingGlass,portActive,streetTrees,treeAtlas,launches});
     shader.uniforms.neighbours=neighbours;
     shader.uniforms.riverSize={value:[half,blocks*56]};
@@ -763,6 +763,34 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
             fresnel=coating+(.89-coating)*pow(1.-clamp(facing,0.,1.),4.);
           }
           roughnessFactor=mix(roughnessFactor,.102+.084*blindKey,pane);
+        }
+        // Keep the measured grid. Select a construction system per parcel,
+        // then carry it through bays, reflected sky, spandrels and service floors.
+        if(clad&&frontFinish){
+          float brick=1.-step(.5,skin);
+          float office=step(.5,buildingUse)*(1.-step(1.5,buildingUse));
+          float curtain=office*step(1.5,skin);
+          float enamel=step(2.5,skin);
+          float bayAge=.5+.5*sin(dot(blockKey,vec2(.091,.057)));
+          vec3 sandstone=mix(vec3(.35,.19,.105),vec3(.64,.47,.32),bayAge);
+          vec3 masonry=mix(sandstone,vec3(.48,.118,.046),brick);
+          masonry=mix(masonry,vec3(.67,.66,.53),enamel);
+          vec3 alloy=mix(vec3(.042,.098,.139),vec3(.14,.235,.34),bayAge);
+          float dirt=(1.-smoothstep(2.,14.,tower.y))*(.12+.14*bayAge);
+          vec3 wall=mix(masonry,alloy,curtain)*(1.-dirt);
+          diffuseColor.rgb=mix(diffuseColor.rgb,wall,.64);
+          float header=1.-smoothstep(.09-filterSize.y,.16+filterSize.y,border.y);
+          float jamb=1.-smoothstep(.09-filterSize.x,.145+filterSize.x,border.x);
+          float frame=max(header,jamb);
+          float solid=clamp(.54*brick+.27*(1.-curtain)+.24*office*(1.-curtain),0.,.88);
+          pane=mix(pane,pane*(1.-frame*.95),solid);
+          pane=mix(pane,pane*(1.-.25*header),curtain);
+          finishRough=mix(mix(.71,.89,brick),.32,curtain);
+          metalnessFactor=mix(mix(.035,.76,curtain),.075,pane);
+          fresnel=mix(fresnel,.4+.51*pow(1.-clamp(facing,0.,1.),4.),curtain);
+          sky*=mix(vec3(1.04,.91,.81),vec3(.49,.88,1.32),curtain);
+          interior*=mix(vec3(1.22,.97,.74),vec3(.47,.61,.74),curtain);
+          roughnessFactor=mix(roughnessFactor,.084+.074*bayAge,pane*curtain);
         }
         vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
         diffuseColor.rgb=mix(sill,vec3(.026,.064,.083),pane);
@@ -1031,7 +1059,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       relief.visible=!!e.reveals;oldBands.visible=!relief.visible;
     }
     grain.value=!!e.quays;
-    clad.value=!!e.cladding&&districts;
+    clad.value=!!e.cladding&&districts;frontFinish.value=!!e.frontFinish;
     neighbours.value=!!e.glints&&districts;
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;

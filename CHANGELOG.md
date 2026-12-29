@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.134.0 · Blue glass, warm masonry and metal · 29 December 2026
+
+- Cool curtain walls contrast with opaque warm walls. Mineral joints, sill shadows and alloy spandrels stay aligned to the existing floor grid.
+- [Matched image, film and timings](docs/interactive.md#v134).
+
 ## 0.133.0 · Distinct plots and podiums by district · 29 December 2026
 
 - The old port has narrower frontages, the business district mixes tall curved and rectangular buildings, and the marina has lower setbacks. The original three landmarks keep their dimensions.

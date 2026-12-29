@@ -288,7 +288,7 @@ async function run(){
         fs.writeFileSync(path.join(out,"plants-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="movingGlass"){
+    if(effect==="movingGlass"||effect==="frontFinish"){
       const observations=await page.evaluate(()=>{
         const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
         function read(t,i){
@@ -312,7 +312,7 @@ async function run(){
       assert.ok(observations.some(s=>s.affected>0));
       fs.writeFileSync(path.join(out,"glass.json"),JSON.stringify(observations));
     }
-    if(effect==="closeGlass"||effect==="movingGlass"){
+    if(["closeGlass","movingGlass","frontFinish"].includes(effect)){
       for(const t of [5.8,6.5,7.7])for(const [i,mode] of ["combined","rooms","glints"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.windowView(i);d.seek(false,t);

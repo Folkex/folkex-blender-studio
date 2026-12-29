@@ -1596,5 +1596,33 @@ export const releases=[
         "frames": 4161
       }
     ]
+  },
+  {
+    "id": "94",
+    "topic": "Mountain pursuit",
+    "name": "Shared sky light and snow in the beams",
+    "demo": "chase",
+    "time": 4.9,
+    "release": "0.94.0",
+    "before": "0.93.0",
+    "after": "0.94.0",
+    "note": "Sun and bounce respond to the outdoor cloud field. Pursuit mist preserves the far gap. The winter panorama follows the cascade axis and moving snow catches both headlights.",
+    "tip": "Review the far aircraft, illuminated bank, snowy turn and quay glass. The light probe is local to the vehicle. The beam particles are a visual layer and leave tyre and steering state intact.",
+    "base": "afa04a7f8db9",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 33,
+        "frames": 2455
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 8,
+        "frames": 2804
+      }
+    ]
   }
 ];

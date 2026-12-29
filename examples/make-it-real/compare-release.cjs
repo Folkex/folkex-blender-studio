@@ -88,7 +88,7 @@ async function run(){
     page.on("console",m=>{if(m.type()==="error"){errors.push(m.text());console.error(m.text())}});
     const check=()=>assert.deepEqual(errors,[]);
     const device=await page.evaluate(async ({pages,labels})=>{
-      window.demos=[];window.views=[];
+      window.demos=[];window.views=[];window.exposureTrace=[];
       for(const html of pages){
         const frame=document.createElement("iframe");frame.width=680;frame.height=760;
         const ready=new Promise(resolve=>frame.onload=resolve);frame.srcdoc=html;
@@ -116,6 +116,15 @@ async function run(){
           ctx.fillText(d.state().hud,(i+1)*width-230,26);
         }
         if(states[0]!==states[1])throw Error("Simulation or camera drift at "+t);
+        if(!still&&labels[1]==="0.94.0"){
+          const pixels=ctx.getImageData(width,bar,width,h).data;
+          let n=0,lum=0,white=0;
+          for(let y=2;y<h;y+=6)for(let x=3;x<width;x+=6){
+            const k=(width*y+x)*4,l=.21*pixels[k]+.72*pixels[k+1]+.07*pixels[k+2];
+            n++;lum+=l;if(l>=249)white++;
+          }
+          exposureTrace.push({t,mean:lum/n,hot:100*white/n});
+        }
         return surface.toDataURL(still?"image/png":"image/jpeg",.94).split(",")[1];
       };
       return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"WebGL2";
@@ -275,6 +284,8 @@ async function run(){
     encoder.stdin.end();assert.equal((await done)[0],0);encoder=null;
     const log=cp.execFileSync(ff,["-v","error","-xerror","-i",movie,"-progress","pipe:1","-f","null","-"],{encoding:"utf8"});
     assert.match(log,/frame=480\s/);assert.match(log,/out_time=00:00:20\.000000/);
+    if(version==="0.94.0")fs.writeFileSync(path.join(out,"trace.json"),
+      JSON.stringify(await page.evaluate(()=>exposureTrace)));
     const input=await page.evaluate(()=>{
       const d=demos[1],p=d.game.player();d.game.reset();
       for(let i=0;i<30;i++)d.game.step(1/60,new Set(["ArrowRight"]));

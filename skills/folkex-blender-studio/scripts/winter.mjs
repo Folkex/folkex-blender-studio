@@ -11,11 +11,13 @@ export function sprayRate(speed,slip){
   if(![speed,slip].every(Number.isFinite))throw new TypeError("Check wheel speed and slip");
   return Math.min(1,Math.abs(speed)/16)*(.28+.72*Math.min(1,Math.abs(slip)));
 }
-export function winterSky(T){
+export function winterSky(T,direction=null){
   const w=512,h=256,pixels=new Float32Array(w*h*4);
+  const axis=direction?.clone().normalize();
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const a=(x/w-.5)*2*Math.PI,e=(y/h-.5)*Math.PI,k=Math.max(0,Math.sin(e));
-    const d=Math.acos(Math.min(1,Math.sin(e)*.21+Math.cos(e)*Math.sqrt(1-.21**2)*Math.cos(a+1.83)));
+    const d=axis?Math.acos(Math.max(-1,Math.min(1,Math.sin(e)*axis.y+
+      Math.cos(e)*(Math.cos(a)*axis.x+Math.sin(a)*axis.z)))):Math.acos(Math.min(1,Math.sin(e)*.21+Math.cos(e)*Math.sqrt(1-.21**2)*Math.cos(a+1.83)));
     const sun=24*Math.exp(-d*d*2300)+1.45*Math.exp(-d*d*9);
     const air=Math.exp(-k*3.8);
     pixels.set([.14+.98*air+sun,.36+.69*air+sun*.68,.69+.33*air+sun*.32,1],4*(y*w+x));
@@ -148,4 +150,27 @@ export const pressureSnow=`
 export function iceMargin(d,x){
   if(!Number.isFinite(d+x))throw RangeError("Invalid road coordinates");
   return Math.max(0,Math.min(1,(d-260)/11,(370-d)/11,(5.15-Math.abs(x))/1.42));
+}
+
+// Original drifting snow near the twin beams, in the moving car frame.
+export function snowBeams(T){
+  const g=new T.BufferGeometry(),count=580,points=new Float32Array(count*3),colour=new Float32Array(count*3);
+  const xyz=new T.BufferAttribute(points,3),rgb=new T.BufferAttribute(colour,3);
+  g.setAttribute("position",xyz);g.setAttribute("color",rgb);
+  const m=new T.PointsMaterial({size:.041,vertexColors:true,opacity:.61,transparent:true,blending:T.AdditiveBlending,depthWrite:false});
+  const root=new T.Points(g,m);root.frustumCulled=false;
+  const frac=x=>x-Math.floor(x);
+  return {root,update(on,t,d){
+    root.visible=!!on;if(!on)return;
+    for(let i=0;i<count;i++){
+      const ahead=2+17*frac(i*.618033989-d/17);
+      const y=2.3*frac(i*.76134-.58*t);
+      const side=(i%2?1:-1)*.74;
+      const x=side+3.5*(frac(i*.13977+t*.017)-.5)+.22*Math.sin(i+t*1.77);
+      const radius=.1+.2*ahead;
+      const light=Math.exp(-((x-side)**2+(y-.67)**2)/radius)*Math.min(1,(ahead-2)*.61,(19-ahead)/6);
+      xyz.setXYZ(i,x,y,-ahead);rgb.setXYZ(i,1.53*light,.93*light,.41*light);
+    }
+    xyz.needsUpdate=rgb.needsUpdate=true;
+  },dispose(){root.removeFromParent();g.dispose();m.dispose()}};
 }

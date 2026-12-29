@@ -69,6 +69,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.91.0](#v91) | Construction courses and service roofs | [Still](preview/mir-91.png) · [Movie](video/mir-91.mp4?raw=1) | 6.7 → 6.7 |
 | [0.92.0](#v92) | Glazing and occupied rooms | [Still](preview/mir-92.png) · [Movie](video/mir-92.mp4?raw=1) | 6.7 → 6.7 |
 | [0.93.0](#v93) | Doorsteps and quay waterlines | [Still](preview/mir-93.png) · [Movie](video/mir-93.mp4?raw=1) | 6.7 → 6.7 |
+| [0.94.0](#v94) | Shared sky light and snow in the beams | [Still](preview/mir-94.png) · [Movie](video/mir-94.mp4?raw=1) | 13.3 → 10.1 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1629,3 +1630,42 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quay` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check93 c005b0d48146 0.93.0 3.9 quay`.
 
 ![Doorsteps and quay waterlines at 3.9 s, 0.92.0 left and 0.93.0 right](preview/mir-93.png)
+
+<a id="v94"></a>
+
+## 0.94.0 · Shared sky light and snow in the beams
+
+**[chase · 20 s comparison video](video/mir-94.mp4?raw=1)** · 0.93.0 → 0.94.0 · Still at 4.9 s.
+
+Sun and bounce respond to the outdoor cloud field. Pursuit mist preserves the far gap. The winter panorama follows the cascade axis and moving snow catches both headlights. Review the far aircraft, illuminated bank, snowy turn and quay glass. The light probe is local to the vehicle. The beam particles are a visual layer and leave tyre and steering state intact.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.93.0 | 6.7 | 13.3 | 33 / 2455 | 1,445,772 | 328 | 78.7% |
+| 0.94.0 | 6.7 | 10.1 | 8 / 2804 | 1,445,772 | 328 | 77.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 4.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. In the 480 pursuit frames the largest successive change in sampled mean display luma was 2.20/255 at 17.04 s. Samples at 249/255 or higher peaked at 1.06% at 5.71 s. These screen-space probes include water and camera motion. Small local shadow jumps can escape the mean.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.93.0 | 1 | 6.7 | 10.0 | 7 / 3030 | 66.6% |
+| 0.93.0 | 2 | 6.7 | 13.3 | 33 / 2455 | 78.7% |
+| 0.93.0 | 3 | 9.9 | 13.3 | 37 / 2279 | 81.7% |
+| 0.94.0 | 1 | 6.7 | 10.1 | 8 / 2804 | 77.6% |
+| 0.94.0 | 2 | 6.7 | 10.0 | 4 / 3022 | 60.7% |
+| 0.94.0 | 3 | 10.0 | 13.4 | 32 / 2144 | 84.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (894 frames) · Medium 10.0 ms (645 frames) · High 13.4 ms (362 frames) · Ultra 13.3 ms (471 frames). The normal-speed High runs are above.
+
+[Coast at 6.5 s](preview/mir-94-coast.png) · Additional route, accelerated p95 in ms. Low 6.7 · Medium 10.0 · High 10.2 · Ultra 10.0. Three exact returns.
+
+[Rally at 8.1 s](preview/mir-94-rally.png) · Additional route, accelerated p95 in ms. Low 6.7 · Medium 10.1 · High 13.3 · Ultra 10.0. Three exact returns.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `sunlight` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check94 afa04a7f8db9 0.94.0 4.9 sunlight`.
+
+![Shared sky light and snow in the beams at 4.9 s, 0.93.0 left and 0.94.0 right](preview/mir-94.png)

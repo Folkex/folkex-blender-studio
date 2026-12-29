@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.94.0 · Shared sky light and snow in the beams · 29 December 2026
+
+- Sun and bounce respond to the outdoor cloud field. Pursuit mist preserves the far gap. The winter panorama follows the cascade axis and moving snow catches both headlights.
+- [Matched image, film and timings](docs/interactive.md#v94).
+
 ## 0.93.0 · Doorsteps and quay waterlines · 29 December 2026
 
 - Recessed shop entrances, sills, tree surrounds and warm canopy lights meet the promenade. Segmented stone, timber piles and bridge footings carry the tide mark into the harbour.

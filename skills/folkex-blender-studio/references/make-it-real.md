@@ -250,6 +250,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Doorsteps and quay waterlines.** Generate `quayKit` from district lots. Tie entry sills to the quay datum, mooring heads to existing landings and footings to the crossing axis. Apply the same wet colour and roughness response above and below reflected views. [See 0.93.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v93).
 
+**Shared sky light and snow in the beams.** Call `daylight` after resetting light and fog values for each new frame. Use the same sun, clock, density field and cloud altitude as `outdoorLayers`. `snowBeams` takes route distance and time. The four cloud samples estimate local direct-light loss. They do not create a full terrain shadow texture. [See 0.94.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v94).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

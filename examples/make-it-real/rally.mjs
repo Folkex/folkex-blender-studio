@@ -11,7 +11,7 @@ import {planting,nursery,bankHeight} from "../../skills/folkex-blender-studio/sc
 import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {CSM} from "three/addons/csm/CSM.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
-import {pressureSnow,compaction,winterLayers,treadMap,sprayRate,winterSky,roadFinish} from "../../skills/folkex-blender-studio/scripts/winter.mjs";
+import {pressureSnow,compaction,snowBeams,winterLayers,treadMap,sprayRate,winterSky,roadFinish} from "../../skills/folkex-blender-studio/scripts/winter.mjs";
 import {driver,random,center,slope,clamp} from "./track.mjs";
 import {coupe} from "./coupe.mjs";
 
@@ -19,10 +19,13 @@ export function create(T,renderer){
   const world=new T.Scene(),camera=new T.PerspectiveCamera(55,16/9,.25,650);
   const rand=random(197),sky=winterSky(T),track=treadMap(T),post=roadFinish(T,renderer,1280,720);
   const car=coupe(T),field=new T.Group(),player=driver();
+  const direction=new T.Vector3(.83,.52,-.38).normalize();
+  const winterSun=winterSky(T,direction),snowAir=snowBeams(T);car.root.add(snowAir.root);
   const cuts=wheelSnow(T,player,car.wheels.map(o=>o.position),center,slope);
   const kit=trim(T,car.root,carTrim);world.add(car.root,field);
   const sun=new T.DirectionalLight(0xffdfad,2.2);
-  sun.position.set(40,29,-60);world.add(sun,new T.HemisphereLight(0xd1e8ff,0xa6c8e5,.86));
+  const bounce=new T.HemisphereLight(0xd1e8ff,0xa6c8e5,.86);
+  sun.position.set(40,29,-60);world.add(sun,bounce);
   world.fog=new T.FogExp2(0xf3e7dc,.0052);
   const csm=new CSM({camera,parent:world,cascades:3,maxFar:128,shadowMapSize:1024,
     lightDirection:new T.Vector3(-.83,-.52,.38).normalize(),lightIntensity:3.1,shadowBias:-.00012});
@@ -261,7 +264,12 @@ export function create(T,renderer){
     const ice=!!v.reflection&&d>120&&d<380;
     flags.glass.value=mirror.visible=ice;
     snow.normalScale.setScalar(v.tracks?1.12:0);
-    world.background=v.sky?sky:bg;world.environment=v.sky?sky:null;
+    const dome=v.sunlight?winterSun:sky;
+    world.background=v.sky?dome:bg;world.environment=v.sky?dome:null;
+    bounce.intensity=v.sunlight?.96:.86;
+    world.fog.density=v.sunlight?.00435:.0052;
+    if(v.sunlight)sun.position.copy(direction);else sun.position.set(40,29,-60);
+    snowAir.update(v.sunlight&&v.beams&&v.spray,t,d);
     sun.visible=!v.shadows;
     for(const l of csm.lights)l.visible=!!v.shadows;
     renderer.shadowMap.enabled=!!v.shadows;
@@ -281,7 +289,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",ready:library.ready,owned:[library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",ready:library.ready,owned:[snowAir,winterSun,library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["sunlight","Snow in headlight beams"],["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

@@ -18,3 +18,20 @@ test("Snap lateral movement in light space, retain depth on the sun axis",()=>{
   assert.ok(out.clone().cross(dir).length()<1e-6&&Math.abs(out.dot(dir)-p.dot(dir))<1e-6);
   assert.throws(()=>anchorSun(T,new T.Vector3(),1,1));
 });
+
+import {skyTransmission} from "../skills/folkex-blender-studio/scripts/alpine-light.mjs";
+import {snowBeams} from "../skills/folkex-blender-studio/scripts/winter.mjs";
+test("Direct light tracks the cloud texture and headlights restore seeded flake positions",()=>{
+  const data=new Uint8Array(64);
+  const sky={visible:true,material:{uniforms:{uSun:{value:new T.Vector3(1,1,1).normalize()},
+    uTime:{value:3},uAltitude:{value:700},uCloudCover:{value:.52},uVolume:{value:{image:{width:4,data}}}}}};
+  const pt=new T.Vector3(0,40,-100);
+  assert.equal(skyTransmission(sky,pt),1);data.fill(255);
+  assert.ok(Math.abs(skyTransmission(sky,pt)-.648)<1e-6);
+  sky.visible=false;assert.equal(skyTransmission(sky,pt),1);
+  const beam=snowBeams(T);beam.update(true,5,160);
+  const g=beam.root.geometry.attributes,sample=g.position.array.slice();
+  assert.ok(g.color.array.some(v=>v>.51));
+  beam.update(true,10,330);beam.update(true,5,160);assert.deepEqual(g.position.array,sample);
+  beam.update(false,0,0);assert.equal(beam.root.visible,false);beam.dispose();
+});

@@ -71,3 +71,41 @@ export function alpineLight(T,renderer,world,sun,fill,roots,{radius=119,size=153
   }
   return {update,dispose(){update(start,false);target.removeFromParent();sky.dispose();shadow.dispose()}};
 }
+
+// One local irradiance sample along the same moving cloud layer as the outdoor sky.
+// Continuous trilinear lookup avoids a new full-screen or shadow-map pass.
+export function skyTransmission(sky,p){
+  const {uSun,uVolume,uTime,uAltitude,uCloudCover}=sky.material.uniforms;
+  if(!uVolume||uCloudCover.value<=0||!sky.visible)return 1;
+  const {data,width:n}=uVolume.value.image,dir=uSun.value,h=uAltitude.value;
+  if(dir.y<=.01||!Number.isFinite(h)||h<=0)return 1;
+  const lookup=(x,y,z)=>{
+    const a=x*n-.5,b=y*n-.5,c=z*n-.5;
+    const i=Math.floor(a),j=Math.floor(b),k=Math.floor(c);
+    const wrap=x=>(x%n+n)%n;
+    let v=0;
+    for(let dx=0;dx<2;dx++)for(let dy=0;dy<2;dy++)for(let dz=0;dz<2;dz++){
+      const index=wrap(i+dx)+n*(wrap(j+dy)+n*wrap(k+dz));
+      v+=data[index]*(1-Math.abs(a-i-dx))*(1-Math.abs(b-j-dy))*(1-Math.abs(c-k-dz));
+    }
+    return v/255;
+  };
+  let occlusion=0;
+  for(const v of [.13,.29,.48,.64]){
+    const reach=(h*(1+.72*v)-p.y)/dir.y;
+    const x=.217+(p.x+reach*dir.x)*.207/h-.0028*uTime.value;
+    const y=.39+v*.345,z=.79+(p.z+reach*dir.z)*.207/h+.00063*uTime.value;
+    const mass=lookup(x,y,z)+.35*(lookup(x*3.73+.17,y*3.73+.74,z*3.73+.41)-.5);
+    const a=Math.min(1,Math.max(0,(mass-.795+.47*uCloudCover.value)/.142));
+    occlusion+=a*a*(3-2*a);
+  }
+  return 1-.088*occlusion;
+}
+export function daylight(sun,fill,world,sky,point){
+  const k=skyTransmission(sky,point);
+  sun.intensity*=k;
+  fill.intensity*=1.06+.52*(1-k);
+  world.environmentIntensity*=.87+.13*k;
+  world.fog.density*=.84+.41*(1-k);
+  return k;
+}

@@ -119,3 +119,20 @@ test("All four sides of each quay wing use the same counts in posts and windows"
   assert.equal(sections,77);assert.equal(wallGrid(7,37).flank,11);
   assert.throws(()=>wallGrid(0,4));
 });
+
+import {crossing} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("Three landmarks and bridge profiles leave room for the low flight",()=>{
+  const ids=[];
+  for(const lot of districtPlan().lots){
+    const {sections,landmark}=skyline(lot,true);
+    if(landmark)ids.push(lot.zone);
+    for(const p of sections)assert.ok(Math.abs(p.x)-p.w/2>65&&p.h>0);
+  }
+  assert.deepEqual(ids.sort(),["business","marina","old port"]);
+  const plans=[-404,-740,-1076].map((z,i)=>crossing(i,z));
+  assert.equal(new Set(plans.map(p=>p.cables.length)).size,3);
+  for(const p of plans)for(const [x,y,z,w,h,d,r=0] of [...p.cables,...p.frame]){
+    assert.ok(y+Math.abs(Math.sin(r))*w/2+h/2<30.2);
+    assert.ok(Math.abs(x)<49&&z<0&&d>0);
+  }
+});

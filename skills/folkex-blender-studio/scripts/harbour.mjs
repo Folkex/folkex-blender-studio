@@ -36,9 +36,11 @@ export function districtPlan(seed=73,half=54,blocks=18){
   return {lots,squares};
 }
 // Each section remains inside its parcel, with an occupied podium at street level.
-export function skyline(lot){
+export function skyline(lot,regional=false){
   const {x,z,w,l,h,row,block,zone}=lot;
-  const form=(block+2*row+(x>0?1:3))%5;
+  const original=(block+2*row+(x>0?1:3))%5;
+  const form=!regional?original:zone==="old port"?[4,1,2,4,1][original]:
+    zone==="business"?[3,1,4,2,1][original]:[0,3,0,4,0][original];
   const sections=[],base=Math.min(10,h*.24);
   function place(shape,low,high,width,depth,dx=0,dz=0){
     sections.push({shape,x:x+dx,z:z+dz,y:2.65+(low+high)/2,h:high-low,w:width,l:depth});
@@ -62,7 +64,20 @@ export function skyline(lot){
     place("box",base,h,w*.64,l*.89,-Math.sign(x)*w*.13);
     place("box",base,h*.63,w*.28,l*.73,Math.sign(x)*w*.31);
   }
-  const landmark=zone==="business"&&row===1&&form===3;
+  if(regional){
+    const ratio=zone==="old port"?.85:zone==="marina"?.73:1.17;
+    for(const part of sections){
+      const delta=(part.y-2.65)-part.h/2;
+      if(delta<.01)continue;
+      part.y=2.65+base+(delta-base)*ratio+part.h*ratio*.5;
+      part.h*=ratio;
+      if(zone==="marina"){part.w*=.88;part.l*=.91}
+      if(zone==="business"&&delta>h*.58)part.w*=.84;
+    }
+  }
+  const landmark=regional?row===0&&((block===2&&x<0&&zone==="old port")||
+    (block===8&&x>0&&zone==="business")||(block===13&&x>0&&zone==="marina")):
+    zone==="business"&&row===1&&form===3;
   return {form,sections,landmark};
 }
 // Intersect the view ray from the window with a unit interior. Window cell
@@ -133,9 +148,10 @@ export function wallGrid(w,l,shape="box"){
   const length=arc[steps],wrap=bays(length);
   return {front,flank,wrap,arc:arc.map(x=>x/length*wrap)};
 }
-export function envelope(lot,measured=false){
+export function envelope(lot,measured=false,regional=false){
   const posts=[],ledges=[],soffits=[],plant=[];
-  const {sections}=skyline(lot);
+  const {sections}=skyline(lot,regional);
+  const roofHeight=Math.max(...sections.map(p=>p.y+p.h/2));
   const side=Math.sign(lot.x);
   for(const part of sections){
     if(part.shape!=="box"||lot.row>1)continue;
@@ -163,7 +179,7 @@ export function envelope(lot,measured=false){
       if(lot.row===0)ledges.push([x,v,z+l*.5+.27,w+.6,.26,.76]);
       if(ledge>1)posts.push([edge-side*1.42,v+.81,z,.1,.12,l]);
     }
-    if(y+h/2>=lot.h+2.61){
+    if(y+h/2>=(regional?roofHeight-.04:lot.h+2.61)){
       const top=y+h*.5;
       plant.push([x,top+1.36,z,w*.33,2.34,l*.37]);
       for(let i=-1;i<=1;i++){
@@ -175,12 +191,12 @@ export function envelope(lot,measured=false){
   return {posts,ledges,soffits,plant};
 }
 // Orthographic height strips for the first two rows on each bank.
-export function bankProfile(lots,blocks,half){
+export function bankProfile(lots,blocks,half,regional=false){
   const width=blocks*64,pixels=new Uint8Array(width*4*4);
   for(const lot of lots){
     if(lot.row===undefined||lot.row>1)continue;
     const row=(lot.x<0?0:2)+lot.row;
-    for(const {x,y,z,h,l,w} of skyline(lot).sections){
+    for(const {x,y,z,h,l,w} of skyline(lot,regional).sections){
       const start=Math.max(0,Math.ceil((-z-l*.5-292)*64/56));
       const end=Math.min(width,Math.ceil((-z+l*.5-292)*64/56));
       for(let u=start;u<end;u++){
@@ -224,6 +240,32 @@ export const quayReflection=`
     return sky;
   }
 `;
+export function crossing(index,z,half=54){
+  if(!Number.isInteger(index)||index<0||!Number.isFinite(z)||half<15)throw RangeError("Bridge location");
+  const frame=[],cables=[],foot=half-12,style=index%3;
+  const beam=(x,y,u,v,at,depth)=>cables.push([(x+u)/2,(y+v)/2,at,Math.hypot(u-x,v-y),depth,depth,Math.atan2(v-y,u-x)]);
+  for(const s of [-1,1]){
+    frame.push([s*foot,2.3,z,4,9.4,4]);
+    for(const face of [-1,1]){
+      const at=z+face*4.93;
+      if(style===0){
+        for(let i=0;i<12;i++){
+          const a=i/12,b=(i+1)/12;
+          const lift=t=>7.15+10.85*(1-t*t);
+          beam(s*foot*a,lift(a),s*foot*b,lift(b),at,.75);
+          if(i&&i%2===0)beam(s*foot*a,7.1,s*foot*a,lift(a),at,.21);
+        }
+      }else if(style===1){
+        frame.push([s*foot,18.2,at,1.85,22.4,1.5]);
+        for(let i=1;i<=6;i++)beam(s*foot,28.8,s*foot*(1-i/7),7.18,at,.235);
+      }else{
+        beam(0,11.8,s*foot,11.8,at,.59);
+        for(let i=0;i<7;i++)beam(s*foot*i/7,i%2?11.8:7.1,s*foot*(i+1)/7,i%2?7.1:11.8,at,.4);
+      }
+    }
+  }
+  return {frame,cables};
+}
 export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const {lots,squares}=districts?districtPlan(seed,half,blocks):{lots:parcels(seed,half,blocks),squares:[]};
   const root=new T.Group(),buildings=new T.Group(),roads=new T.Group(),bridges=new T.Group();
@@ -269,6 +311,9 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const {width,pixels}=bankProfile(lots,blocks,half);
   const profile=new T.DataTexture(pixels,width,4);
   profile.needsUpdate=true;
+  const revised=new T.DataTexture(bankProfile(lots,blocks,half,true).pixels,width,4);
+  revised.needsUpdate=true;
+  const activeProfile={value:profile};
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   const measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
@@ -278,7 +323,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
     shader.uniforms.neighbours=neighbours;
     shader.uniforms.riverSize={value:[half,blocks*56]};
-    shader.uniforms.bankAtlas={value:profile};
+    shader.uniforms.bankAtlas=activeProfile;
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
     shader.vertexShader="uniform bool useBays;uniform highp sampler2D arcTable;attribute vec4 wallCount;attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nskin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));if(useBays){if(wallCount.z>0.){int column=int(round(uv.x*wallCount.z/3.));roomUV.x=texelFetch(arcTable,ivec2(column,int(wallCount.w)),0).r;}else roomUV.x=uv.x*(abs(normal.x)>.5?wallCount.y:wallCount.x);}tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
@@ -359,13 +404,14 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       }`);
   };
   batch(root,base,0x9b9b9d);const roof=batch(buildings,trim,0xb2bdca);
-  const forms=new T.Group(),relief=new T.Group();buildings.add(forms);forms.add(relief);
-  const streetDetail=[];
-  let oldBands;
-  if(districts){
+  const forms=new T.Group(),panes=[];buildings.add(forms);
+  if(districts)for(const regional of [false,true]){
+    const edition=new T.Group(),relief=new T.Group(),streetDetail=[],roofs=[],tiles=[];
+    forms.add(edition);edition.add(relief);
+    let oldBands;
     const shapes={box:[],round:[],taper:[]},bands=[],caps=[],rims=[],masts=[];
     for(const lot of lots){
-      const {form,sections,landmark}=skyline(lot);
+      const {form,sections,landmark}=skyline(lot,regional);
       const finish=new T.Color().setHSL([.55,.066,.59,.52,.103][form],.12+.18*lot.tone,.28+.33*lot.tone);
       for(const part of sections){
         const {shape,x,y,z,w,h,l}=part;
@@ -378,7 +424,21 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
           for(let j=3.5;j<h;j+=3.9)rims.push([x,y-h/2+j,z,w+2.5,.48,l+2.5]);
         }
       }
-      if(landmark){
+      if(regional){
+        const p=sections.reduce((a,b)=>a.y+a.h/2>b.y+b.h/2?a:b);
+        const {x,z,w,l}=p,top=p.y+p.h/2;
+        if(lot.zone==="old port"){
+          // Paired pitched ridges made of two seated planes per roof.
+          const angle=Math.atan2(2.2,w*.5);
+          for(const side of [-1,1])tiles.push([x+side*w*.25,top+1.17,z,Math.hypot(w/2,2.2)+.19,.36,l+.28,-side*angle]);
+          if(landmark)roofs.push([x,top+8,z,5.8,15,5.8],[x,top+17,z,7.5,4,7.5],[x,top+20,z,3.1,2.1,3.1]);
+        }else if(landmark&&lot.zone==="business"){
+          for(const side of [-1,1])roofs.push([x+side*w*.28,top+11,z,2,22,2.1]);
+          roofs.push([x,top+20,z,w*.56,1.22,1.84]);
+        }else if(landmark){
+          roofs.push([x,top+5,z,3,10,3],[x,top+10,z,w*.71,1.2,l*.62],[x,top+14,z,1.2,8,1.2]);
+        }
+      }else if(landmark){
         const {x,z,h,w,l}=lot;
         masts.push([x,h+16,z,1.7,25,1.7],[x,h+7,z,w*.34,8,l*.34]);
       }
@@ -389,7 +449,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         const uv=profiles[shape].attributes.uv;
         for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*3);
       }
-      const section=batch(forms,shapes[shape],0xffffff,.32,profiles[shape]);
+      const section=batch(edition,shapes[shape],0xffffff,.32,profiles[shape]);
       const ids=Float32Array.from(shapes[shape],row=>row[8]);
       const counts=shapes[shape].flatMap(row=>{
         const g=wallGrid(row[3],row[5],shape);
@@ -403,7 +463,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       section.material.dispose();section.material=mass.material;
     }
     for(const fitting of [false,true]){
-    const shells=lots.map(lot=>envelope(lot,fitting));
+    const shells=lots.map(lot=>envelope(lot,fitting,regional));
     for(const [name,tone,metal] of [["posts",0x475564,.59],["ledges",0xe2d7bc,.2],
       ["soffits",0x2b3845,.16],["plant",0x98a4a8,.4]]){
       if(fitting&&name!=="posts")continue;
@@ -435,9 +495,12 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       });
     }
     }
-    oldBands=batch(forms,bands,0xe1d6bd);batch(forms,caps,0x9ba6ac);
-    batch(forms,rims,0xe0d6c4,.2,new T.CylinderGeometry(.5,.5,1,20));
-    batch(forms,masts,0xb7cdd3,.61);
+    oldBands=batch(edition,bands,0xe1d6bd);batch(edition,caps,0x9ba6ac);
+    batch(edition,rims,0xe0d6c4,.2,new T.CylinderGeometry(.5,.5,1,20));
+    if(masts.length)batch(edition,masts,0xb7cdd3,.61);
+    if(roofs.length)batch(edition,roofs,0xe8dac1,.49);
+    if(tiles.length)batch(edition,tiles,0x985840);
+    panes.push({regional,edition,relief,oldBands,streetDetail});
   }
   const atlas=new T.DataTexture(Float32Array.from(arcRows.flatMap(a=>[...a])),21,arcRows.length,T.RedFormat,T.FloatType);
   table.value=atlas;atlas.needsUpdate=true;
@@ -469,19 +532,31 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       }
     }
   }
-  batch(bridges,deck,0xdc6942);batch(bridges,cable,0xfff1db);
+  const standard=new T.Group(),local=new T.Group();
+  bridges.add(standard,local);
+  batch(standard,deck,0xdc6942);batch(standard,cable,0xfff1db);
+  const decks=deck.filter(r=>r[0]===0),designs=decks.map((r,i)=>crossing(i,r[2],half));
+  batch(local,decks,0xbb6643);
+  batch(local,designs.flatMap(b=>b.frame),0x934531);
+  batch(local,designs.flatMap(b=>b.cables),0xe5cea6,.53);
   return {root,lots,squares,update(e,z=0,radius=Infinity){
     measured.value=!!(districts&&e.bays&&e.shapes);
-    if(e.reveals)for(const stage of streetDetail)stage(z,radius);
+    const varied=!!(districts&&e.quarters&&e.shapes);
+    activeProfile.value=varied?revised:profile;
+    standard.visible=!varied;local.visible=varied;
+    for(const {edition,regional,relief,oldBands,streetDetail} of panes){
+      edition.visible=regional===varied;
+      if(!edition.visible)continue;
+      if(e.reveals)for(const stage of streetDetail)stage(z,radius);
+      relief.visible=!!e.reveals;oldBands.visible=!relief.visible;
+    }
     grain.value=!!e.quays;
-    relief.visible=!!e.reveals;
-    if(oldBands)oldBands.visible=!relief.visible;
     clad.value=!!e.cladding&&districts;
     neighbours.value=!!e.glints&&districts;
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;
     buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;facade.value=!!e.life;
-  },dispose(){atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})}};
+  },dispose(){revised.dispose();atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})}};
 }
 
 // Ray march the visible bank against its own opaque depth. Off-screen rays see sky.

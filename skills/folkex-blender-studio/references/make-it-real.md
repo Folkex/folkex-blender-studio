@@ -242,6 +242,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Window bays by actual wall span.** Call `wallGrid` with width and depth in metres. Send its front and flank counts to the vertex shader and `envelope` with measured frames. For curves store cumulative segment lengths in one floating point strip. A tapered shell uses its middle perimeter so columns stay vertical. [See 0.89.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v89).
 
+**District rooflines and three crossings.** Use the regional option on `skyline` and `envelope` together. Derive shadow casters and the reflection profile from the same version. Use `crossing` at the existing deck stations. Hide the old trusses when activating the local spans. [See 0.90.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v90).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

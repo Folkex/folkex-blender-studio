@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.90.0 · District rooflines and three crossings · 29 December 2026
+
+- Port warehouses gain pitched roofs and a watchtower. The business core gains taller stepped towers and a crown. Marina terraces frame a lookout. Each fixed deck has a distinct structure.
+- [Matched image, film and timings](docs/interactive.md#v90).
+
 ## 0.89.0 · Window bays by actual wall span · 29 December 2026
 
 - Every rectangular wall now uses its own span for the room grid and vertical frames. Curved facades follow the length of each polygon edge.

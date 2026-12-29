@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Every rectangular wall now uses its own span for the room grid and vertical frames. Curved facades follow the length of each polygon edge.",
+    "release_notes": "Port warehouses gain pitched roofs and a watchtower. The business core gains taller stepped towers and a crown. Marina terraces frame a lookout. Each fixed deck has a distinct structure.",
     "countries": []
   }
 }

@@ -157,7 +157,7 @@ export function waterfront(T,lots){
     batch(decking,spans.flatMap(d=>d.rails),0xabbac3);
     batch(decking,spans.flatMap(d=>d.surface),0x353f43);
     batch(decking,spans.flatMap(d=>d.joints),0xf6bf5b);
-    batch(span,beams,0x963a27);batch(span,lanes,0xe9d4af);
+    const priorSpan=batch(span,beams,0x963a27);priorSpan.name="Legacy bridge truss";batch(span,lanes,0xe9d4af);
   }
   function mobile(water,w,h,l,dy,dz,color,lit=false){
     const rows=Array.from({length:water?6:46},(_,i)=>[0,0,0,w,h,l,0,
@@ -176,6 +176,8 @@ export function waterfront(T,lots){
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;
     walk.visible=!!(e.streets&&lots[0]?.zone);basic.visible=!walk.visible;
     span.visible=walk.visible&&!!e.bridges;
+    const oldFrame=span.getObjectByName("Legacy bridge truss");
+    if(oldFrame)oldFrame.visible=!(e.quarters&&e.shapes&&e.districts);
     oldTrim.visible=!(e.shapes&&lots[0]?.zone);
     root.visible=!!e.life;shore.visible=!!e.city;roads.visible=!!e.roads;
     if(!root.visible)return;

@@ -48,7 +48,7 @@ export function wake(T,{count=1800,seed=18,spacing=.96}={}){
 
 // Reproject the depth of a rigid world into the earlier view.
 // Render the HUD separately. Near chase vehicles stay sharp inside protectedMetres.
-export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filters=[]}={}){
+export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filters=[],subject=null}={}){
   if(![width,height].every(n=>Number.isInteger(n)&&n>0&&n<=8192)||
       !(Number.isFinite(protectedMetres)&&protectedMetres>=0&&maxPixels>0&&maxPixels<=64))
     throw new RangeError("Invalid pass dimensions or limits");
@@ -57,6 +57,7 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filt
     size:{value:new T.Vector2(width,height)},protect:{value:protectedMetres},cap:{value:maxPixels},
     history:{value:new T.Matrix4()},nearFar:{value:new T.Vector2()},enabled:{value:false}};
   u.clipToWorld={value:new T.Matrix4()};u.eye={value:new T.Vector3()};
+  if(subject)Object.assign(u,subject.uniforms);
   for(const filter of filters)Object.assign(u,filter.uniforms);
   const m=new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 tex;void main(){tex=uv;gl_Position=vec4(position.xy,0.,1.);}`,
@@ -66,6 +67,7 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filt
       uniform vec2 size,nearFar;
       uniform mat4 history,clipToWorld;
       uniform vec3 eye;
+      ${subject?.shader||""}
       ${filters.map(f=>f.shader).join("\n")}
       uniform float cap,protect;
       uniform bool enabled;
@@ -75,16 +77,24 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filt
         if(!enabled)return base;
         float z=texture2D(zMap,tex).x,dist=depth(z);
         if(dist<=protect||z>=1.)return base;
-        vec4 prior=history*vec4(vec3(tex,z)*2.-1.,1.);
+        vec4 clip=vec4(vec3(tex,z)*2.-1.,1.);
+        vec4 prior=history*clip;
+        ${subject?"prior=rigidPrevious(clip,prior);":""}
         if(prior.w<=0.)return base;
         vec2 delta=(prior.xy/prior.w*.5+.5-tex)*size;
         delta*=smoothstep(protect,protect+6.,dist)*min(1.,cap/max(.001,length(delta)))/size;
+        bool limitStreak=${subject?"moving":"false"};
+        if(limitStreak){
+          float extent=length(delta*size);
+          delta*=min(.83,15./max(.01,extent));
+        }
         float n=1.;
         for(int i=1;i<=8;i++){
           vec2 sampleUV=clamp(tex+delta*(float(i)/8.-.5625),vec2(0.),vec2(1.));
           float other=depth(texture2D(zMap,sampleUV).x);
           if(other>protect&&abs(other-dist)<dist*.11){
-            base+=texture2D(source,sampleUV).rgb;n+=1.;
+            float w=limitStreak?(1.-abs(float(i)-4.5)*.185)*(1.-smoothstep(.035,.11,abs(other-dist)/dist)):1.;
+            base+=texture2D(source,sampleUV).rgb*w;n+=w;
           }
         }
         return base/n;

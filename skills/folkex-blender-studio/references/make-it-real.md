@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Moving aircraft exposure
+
+Use [subject-motion.mjs](../scripts/subject-motion.mjs). Attach `subjectMotion(T, halfExtents)` to `velocityPass` as `subject`. Before drawing, call `update(current, prior, priorCamera, enabled)`. Supply a tight box in local space isolated from other geometry. In a crowded scene use an object ID surface. The near vehicle and HUD stay protected. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v47).
+
 ### Wingtip vapour
 
 Use [vortices.mjs](../scripts/vortices.mjs). Provide `vortices(T, sample)` with a function that places a scratch model at a requested age. Feed it history via `flightHistory(driver)` and forward live step and reset calls. Add `points` to the world and call `update(pose, enabled, budget)`. The budget scales particle count from zero to one. Call `dispose()` on exit. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v46).

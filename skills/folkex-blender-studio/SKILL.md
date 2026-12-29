@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+[Moving aircraft exposure](references/make-it-real.md#moving-aircraft-exposure) · Reproject the lead aircraft from its own earlier transform and include steering and bank in the shutter interval.
+
 [Wingtip vapour](references/make-it-real.md#wingtip-vapour) · Trace the leading aircraft with wind-drifted GPU particles emitted from both wing tips along its recorded path.
 
 [Fresh snow tracks](references/make-it-real.md#fresh-snow-tracks) · Press four wheel paths into the road from live controls or recorded poses and vary the compacted snow with slip.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.47.0 · Moving aircraft exposure · 29 December 2026
+
+- Reproject the lead aircraft from its own earlier transform and include steering and bank in the shutter interval.
+- See the [matched comparison and validation](docs/interactive.md#v47).
+
 ## 0.46.0 · Wingtip vapour · 29 December 2026
 
 - Trace the leading aircraft with wind-drifted GPU particles emitted from both wing tips along its recorded path.

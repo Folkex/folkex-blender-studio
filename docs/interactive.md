@@ -20,6 +20,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.44.0](#v44) | Coastal swell | [Still](preview/mir-44.png) · [Movie](video/mir-44.mp4?raw=1) | 10.1 → 10.1 |
 | [0.45.0](#v45) | Fresh snow tracks | [Still](preview/mir-45.png) · [Movie](video/mir-45.mp4?raw=1) | 10.0 → 10.0 |
 | [0.46.0](#v46) | Wingtip vapour | [Still](preview/mir-46.png) · [Movie](video/mir-46.mp4?raw=1) | 33.3 → 40.0 |
+| [0.47.0](#v47) | Moving aircraft exposure | [Still](preview/mir-47.png) · [Movie](video/mir-47.mp4?raw=1) | 13.4 → 13.5 |
 <!-- ledger -->
 
 ## Original studies
@@ -295,3 +296,20 @@ Thin trails unroll behind the lead aircraft and follow the bank through a turn. 
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `vapor` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check46 c60fcf91cbb7 0.46.0 4 vapor`.
 
 ![Wingtip vapour at 4 s, 0.45.0 on the left and 0.46.0 on the right](preview/mir-46.png)
+
+<a id="v47"></a>
+
+## 0.47.0 · Moving aircraft exposure
+
+**[chase · 20 s comparison video](video/mir-47.mp4?raw=1)** · 0.46.0 → 0.47.0 · Still at 7 s.
+
+Look at the distant aircraft and the pine silhouettes at the sides of the frame. A 1/30 s recorded pose and a 15-pixel streak cap retain more edge detail in the turn. Occlusion rejection uses the current depth buffer. Thin or transparent objects do not carry independent velocity. Six consecutive five-second system samples during launch and playback ranged from 78.9% to 84.9% CPU usage. This partial observation cannot apportion cost by version.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.46.0 | 10.0 | 13.4 | 27 / 1979 |
+| 0.47.0 | 10.0 | 13.5 | 48 / 1872 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `rigid` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check47 c53d6ed36339 0.47.0 7 rigid`.
+
+![Moving aircraft exposure at 7 s, 0.46.0 on the left and 0.47.0 on the right](preview/mir-47.png)

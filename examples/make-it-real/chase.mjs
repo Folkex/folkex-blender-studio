@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {subjectMotion} from "../../skills/folkex-blender-studio/scripts/subject-motion.mjs";
 import {flightHistory,vortices} from "../../skills/folkex-blender-studio/scripts/vortices.mjs";
 import {mist} from "../../skills/folkex-blender-studio/scripts/mist.mjs";
 import {airlight} from "../../skills/folkex-blender-studio/scripts/airlight.mjs";
@@ -20,7 +21,7 @@ const yaw=d=>-.22*Math.cos(d*.011)-.1664*Math.cos(d*.0052);
 export function create(T,renderer){
   const world=new T.Scene(),camera=new T.PerspectiveCamera(52,16/9,.6,2900);
   const air=airlight(T,new T.Vector3(-.52,.58,-.7));
-  const previous=camera.clone();
+  const previous=camera.clone(),priorLead=new T.Object3D(),subject=subjectMotion(T,[7,3.2,8]);
   const player=driver(),jet=aircraft(),lead=aircraft(),tail=wake(T),rand=random(452);
   const history=flightHistory(player);
   const vapor=vortices(T,(mesh,p,age)=>{
@@ -36,7 +37,7 @@ export function create(T,renderer){
   const layers=outdoorLayers(T,{cloudSteps:48,cover:.51,altitude:1250,Reflector,
     direction:sun.position.toArray(),water:{span:6800,resolution:512,segments:128,focus:[0,-640],chop:.52}});
   const fog=mist(layers.sky.material.uniforms.uVolume.value);
-  const pass=velocityPass(T,1280,720,{protectedMetres:34,maxPixels:26,filters:[air,fog]});
+  const pass=velocityPass(T,1280,720,{protectedMetres:34,maxPixels:26,filters:[air,fog],subject});
   const lake=new T.Mesh(new T.PlaneGeometry(6800,6800),new T.MeshBasicMaterial({color:0x338697}));
   lake.rotation.x=-Math.PI/2;
   const valley=highlands(T,bend),legacy=new T.Group();world.add(valley.root,legacy);
@@ -110,9 +111,13 @@ export function create(T,renderer){
   function draw(p,flags,before,tier="high"){
     const e=before?{}:flags,d=p.d*4.5,offset=p.x*1.9;
     aim(camera,d,offset);
-    // A constant 1/35 s shutter interval remains reproducible at any refresh rate.
-    aim(previous,Math.max(0,d-4.5*p.speed/35),offset);
+    // Include steering, acceleration and roll from the same short exposure.
+    const q=history.previous(p,1/30);
+    if(e.rigid)aim(previous,q.d*4.5,q.x*1.9);
+    else aim(previous,Math.max(0,d-4.5*p.speed/35),offset);
+    flight(priorLead,q.d*4.5+75,4*Math.sin(q.t),0);
     flight(jet,d,offset,-.19*p.steer);flight(lead,d+75,4*Math.sin(p.t),0);
+    subject.update(lead,priorLead,previous,!!e.rigid);
     weather.update(e.wear);kit.root.visible=!!e.trim;
     jet.userData.exhaust(p.t,false);lead.userData.exhaust(p.t,true);
     vapor.update(p,!!e.vapor);
@@ -126,7 +131,7 @@ export function create(T,renderer){
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
   return {world,...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+    layers:[["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

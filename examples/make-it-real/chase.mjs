@@ -9,7 +9,7 @@ import {alpineLight} from "../../skills/folkex-blender-studio/scripts/alpine-lig
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {jetTrim} from "./trim-data.mjs";
-import {woodland} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
+import {woodland,understory} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {highlands,mineralFinish,scree} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {wake,velocityPass} from "../../skills/folkex-blender-studio/scripts/speed.mjs";
 import {outdoorLayers} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
@@ -68,6 +68,7 @@ export function create(T,renderer){
     `);
   };
   for(const o of [...valley.root.children,...walls.root.children])if(!o.isInstancedMesh)o.material.onBeforeCompile=stone.onBeforeCompile;
+  const ground=understory(T,walls.root.children.slice(0,2));world.add(ground.root);
   const stones=scree(T,walls);world.add(stones.root);
   const rockFinish=mineralFinish(T,walls.root.children[0].material);
   for(const side of [-1,1]){
@@ -102,7 +103,7 @@ export function create(T,renderer){
   world.background=new T.Color(0x8bc1e2);world.fog=new T.FogExp2(0xffe7d1,.00235);
   const fill=new T.HemisphereLight(0xddeeff,0xa4b2bb,1.55);
   world.add(layers.sky,layers.lake,lake,forest,jet,lead,sun,fill);
-  const light=alpineLight(T,renderer,world,sun,fill,[jet,lead,valley.root,walls.root,stones.root]);
+  const light=alpineLight(T,renderer,world,sun,fill,[jet,lead,valley.root,walls.root,stones.root,ground.root]);
   function aim(cam,d,offset){
     cam.position.set(bend(d-23)+offset,rise(d)+6.9,-d+23);
     cam.lookAt(bend(d+16)+offset*.8,rise(d)+.2,-d-16);
@@ -140,10 +141,11 @@ export function create(T,renderer){
     fog.update(p.t,e.mist,quality.fog||tier,quality.strength);air.update(e.air);world.fog.density=e.air ? .00055:.00235;
     finish.update(e.film,0,quality.bloom);
     light.update(jet.position,!!e.light);
+    ground.update(d,cliff&&e.cover,quality.trees);
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
-  return {world,scene:"chase",owned:[stones,rockFinish,layers,valley,walls,pine,grove,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+  return {world,scene:"chase",owned:[ground,stones,rockFinish,layers,valley,walls,pine,grove,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
+    layers:[["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

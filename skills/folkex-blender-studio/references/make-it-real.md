@@ -158,6 +158,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Alpine conifer varieties.** Use `conifer(kind, young, simple)` to obtain triangle positions and vertex colours. Supply the actual tree rows and shared surface offsets to `nursery(THREE, trunks, offsets, detail)`. Change the clustering seed independently of the route. Test the canopy at both driving distance and full stop. [See 0.57.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v57).
 
+**Riparian shrubs and grasses.** Build `understory(THREE, banks)` with the two full resolution indexed meshes before reducing terrain detail. Update it after lighting with station, switch and view range. Exclude water and cliff faces using `habitat`. Check for ground contact before extending the planting radius. [See 0.58.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v58).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

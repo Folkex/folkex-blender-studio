@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.58.0 · Riparian shrubs and grasses · 29 December 2026
+
+- Grow patchy grasses and broad shrubs between trees on the lower valley banks.
+- [Matched image, film and timings](docs/interactive.md#v58).
+
 ## 0.57.0 · Alpine conifer varieties · 29 December 2026
 
 - Grow three evergreen habits in juvenile and adult forms with separate stem profiles, drooping fans and sparse distant crowns.

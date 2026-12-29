@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-import {field} from "./highlands.mjs";
+import {field,scatterSite} from "./highlands.mjs";
 // One reusable evergreen crown with a pinned trunk and layered needle sprays.
 export function crown(T,detail=true){
   const n=field(184),pos=[],rgb=[];
@@ -189,4 +189,68 @@ export function nursery(T,trunks,offsets,detail){
       if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
     }
   },dispose(){root.removeFromParent();foliage.dispose();for(const {mesh} of groups){mesh.geometry.dispose();mesh.dispose()}}};
+}
+
+export function habitat(up,y,patch){
+  if(![up,y,patch].every(Number.isFinite)||up<.52||y<.6||y>65)return 0;
+  const moisture=.57+.43*Math.exp(-y/21);
+  return Math.max(0,Math.min(1,(patch-.28)*2.3*moisture*(up-.37)*1.7));
+}
+// Derive roots from the undivided terrain before its dynamic index is installed.
+export function understory(T,banks,seed=859){
+  const noise=field(seed),stands=new Map(),root=new T.Group();
+  for(const {geometry} of banks){
+    const v=geometry.attributes.position,ix=geometry.index.array;
+    const at=i=>[v.getX(i),v.getY(i),v.getZ(i)];
+    for(let i=0;i<ix.length;i+=3){
+      const j=ix[i],y=v.getY(j);
+      if(y<-.2||y>69)continue;
+      const a=at(j),b=at(ix[i+1]),c=at(ix[i+2]);
+      const ab=new T.Vector3(...b).sub(new T.Vector3(...a));
+      const normal=ab.cross(new T.Vector3(...c).sub(new T.Vector3(...a))).normalize();
+      const patch=noise(a[0]/26,a[2]/31);
+      const chance=habitat(Math.abs(normal.y),y,patch);
+      if(chance<noise(j,4))continue;
+      for(let q=0;q<1+Math.floor(chance*4);q++){
+        const [x,h,z]=scatterSite(a,b,c,noise(i,q),noise(i,q+7));
+        if(h<.57||h>65)continue;
+        const k=Math.floor(-z/80);
+        if(!stands.has(k))stands.set(k,[]);
+        const shrub=noise(x/7,z/6)>.52;
+        stands.get(k).push([x,h,z,shrub,noise(i+q,j)]);
+      }
+    }
+  }
+  const geom=new T.BufferGeometry(),vertices=[],rgb=[];
+  for(let i=0;i<12;i++){
+    const a=i*2.39996,u=Math.sin(a),v=Math.cos(a),r=.26+.74*noise(i,3);
+    const h=.39+noise(i,56)*.81-.33*r,w=.073+.121*noise(i,97);
+    vertices.push(.1*u,-.14,.1*v,u*r*.49-w*v,h*.6,v*r*.49+w*u,u*r,h,v*r,
+      .1*u,-.14,.1*v,u*r,h,v*r,u*r*.54+w*v,h*.47,v*r*.54-w*u);
+    rgb.push(.19,.23,.14,.62,.74,.44,1,.95,.69,.13,.15,.08,1,.95,.63,.49,.71,.34);
+  }
+  geom.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
+  geom.setAttribute("color",new T.Float32BufferAttribute(rgb,3));geom.computeVertexNormals();
+  const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.88});
+  const pose=new T.Object3D(),tint=new T.Color();
+  for(const [k,items] of stands){
+    const mesh=new T.InstancedMesh(geom,mat,items.length);
+    mesh.userData.station=k*80+40;
+    items.forEach(([x,h,z,shrub,r],i)=>{
+      const size=shrub?1.47+r*2.11:.52+r*.77;
+      pose.position.set(x,h-.05,z);pose.rotation.y=6.28*r;
+      pose.scale.set(size,shrub?size*.81:size*1.15,size);pose.updateMatrix();
+      mesh.setMatrixAt(i,pose.matrix);
+      mesh.setColorAt(i,tint.setHSL(shrub?.166+.116*r:.081+.11*r,.49,.19+.18*r));
+    });
+    root.add(mesh);
+  }
+  return {root,update(d,on,range=1){
+    root.visible=!!on;
+    for(const mesh of root.children){
+      const gap=mesh.userData.station-d;
+      mesh.castShadow=gap<96&&mesh.receiveShadow;
+      mesh.visible=gap>=-100&&gap<227*range+40;
+    }
+  },dispose(){root.removeFromParent();for(const m of root.children)m.dispose();geom.dispose();mat.dispose()}};
 }

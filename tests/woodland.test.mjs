@@ -29,3 +29,12 @@ test("three conifer habits and two ages have economical distant models",()=>{
   }
   assert.equal(forms.size,6);
 });
+
+import {habitat} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("river ground cover avoids water, bare cliffs and high rocks",()=>{
+  assert.equal(habitat(.92,.12,.9),0);
+  assert.equal(habitat(.24,8,.9),0);
+  assert.equal(habitat(.88,80,.9),0);
+  assert.equal(habitat(.88,4,.1),0);
+  assert.ok(habitat(.9,3,.6)>habitat(.9,48,.6));
+});

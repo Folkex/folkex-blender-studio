@@ -31,6 +31,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.55.0](#v55) | Wet stone and alpine deposits | [Still](preview/mir-55.png) · [Movie](video/mir-55.mp4?raw=1) | 16.8 → 20.0 |
 | [0.56.0](#v56) | Surface planting | [Still](preview/mir-56.png) · [Movie](video/mir-56.mp4?raw=1) | 10.0 → 10.0 |
 | [0.57.0](#v57) | Alpine conifer varieties | [Still](preview/mir-57.png) · [Movie](video/mir-57.mp4?raw=1) | 6.7 → 6.7 |
+| [0.58.0](#v58) | Riparian shrubs and grasses | [Still](preview/mir-58.png) · [Movie](video/mir-58.mp4?raw=1) | 16.5 → 16.8 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -552,3 +553,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `species` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check57 3eedf5087193 0.57.0 5 species`.
 
 ![Alpine conifer varieties at 5 s, 0.56.0 left and 0.57.0 right](preview/mir-57.png)
+
+<a id="v58"></a>
+
+## 0.58.0 · Riparian shrubs and grasses
+
+**[chase · 20 s comparison video](video/mir-58.mp4?raw=1)** · 0.57.0 → 0.58.0 · Still at 3 s.
+
+Grow patchy grasses and broad shrubs between trees on the lower valley banks. Inspect the low green clumps along the left waterline. An earlier 23-blade design took p95 from 16.6 to 16.9 ms with 428,076 extra submitted triangles at 16.7 s. The published pass uses twelve broader blades, a shorter range and local shadows. Timings span the same route.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.57.0 | 10.1 | 16.5 | 56 / 1729 | 1,466,843 | 900 | 87.2% |
+| 0.58.0 | 13.3 | 16.8 | 222 / 1561 | 1,569,947 | 911 | 87.0% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 3 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `cover` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check58 b8dff9ed76be 0.58.0 3 cover`.
+
+![Riparian shrubs and grasses at 3 s, 0.57.0 left and 0.58.0 right](preview/mir-58.png)

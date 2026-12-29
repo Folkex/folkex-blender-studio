@@ -588,5 +588,33 @@ export const releases=[
         "frames": 4572
       }
     ]
+  },
+  {
+    "id": "58",
+    "topic": "Mountain pursuit",
+    "name": "Riparian shrubs and grasses",
+    "demo": "chase",
+    "time": 3,
+    "release": "0.58.0",
+    "before": "0.57.0",
+    "after": "0.58.0",
+    "note": "Grow patchy grasses and broad shrubs between trees on the lower valley banks.",
+    "tip": "Inspect the low green clumps along the left waterline. An earlier 23-blade design took p95 from 16.6 to 16.9 ms with 428,076 extra submitted triangles at 16.7 s. The published pass uses twelve broader blades, a shorter range and local shadows. Timings span the same route.",
+    "base": "b8dff9ed76be",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10.1,
+        "p95Ms": 16.5,
+        "overBudget": 56,
+        "frames": 1729
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.8,
+        "overBudget": 222,
+        "frames": 1561
+      }
+    ]
   }
 ];

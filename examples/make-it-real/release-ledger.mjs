@@ -7769,5 +7769,155 @@ export const releases=[
         "frames": 394
       }
     ]
+  },
+  {
+    "id": "128",
+    "topic": "Mountain pursuit",
+    "name": "Aligned cliff and gravel materials",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.128.0",
+    "before": "0.127.0",
+    "after": "0.128.0",
+    "note": "Bedding, fractured rock and gravel share a world-space projection. The near bank shows a finer scale, with exposed ledges blending into gravel on the shallower margins.",
+    "tip": "Inspect the right shoulder above the wing at 0.4 s and the passing bank at 9.8 s. Track a slab edge against its surrounding gravel in motion. Channel views still include the scene color transform, atmosphere and other visible layers.",
+    "base": "33ce8289f5b5",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.1,
+        "overBudget": 33,
+        "frames": 2408
+      },
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.3,
+        "overBudget": 43,
+        "frames": 2413
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 7,
+          "frames": 2655,
+          "systemBusy": 64.5
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.1,
+          "overBudget": 33,
+          "frames": 2408,
+          "systemBusy": 48.4
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 43,
+          "frames": 2417,
+          "systemBusy": 49.1
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 17,
+          "frames": 2061,
+          "systemBusy": 83
+        },
+        {
+          "medianMs": 9.6,
+          "p95Ms": 13.2,
+          "overBudget": 21,
+          "frames": 2345,
+          "systemBusy": 64.4
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 43,
+          "frames": 2413,
+          "systemBusy": 43.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 218,
+        "triangles": 3148841,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 218,
+        "triangles": 3148841,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2349
+      },
+      "intervals": 2349,
+      "median": 7,
+      "p95": 13.3,
+      "missed": 47
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 964
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 811
+      },
+      {
+        "level": "high",
+        "p95Ms": 23.3,
+        "frames": 472
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20,
+        "frames": 402
+      }
+    ]
   }
 ];

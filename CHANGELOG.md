@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.128.0 · Aligned cliff and gravel materials · 29 December 2026
+
+- Bedding, fractured rock and gravel share a world-space projection. The near bank shows a finer scale, with exposed ledges blending into gravel on the shallower margins.
+- [Matched image, film and timings](docs/interactive.md#v128).
+
 ## 0.127.0 · Rockfall fans along the banks · 29 December 2026
 
 - The existing stones now grade from coarse inland blocks into finer debris at the river. Gaps between fans expose the bank, with occasional upright stones at the waterline.

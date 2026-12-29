@@ -346,6 +346,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Rockfall fans along the banks.** Pass a centreline and true as the fifth argument of scree to prepare a second matrix set. Enable the final fans argument of update with sorted deposits and footprints. The shapes share the current bank anchors and the pool key includes the selected set. The sample envelope assumes a maximum horizontal bend rate of 0.39. Check clearance on your own route and leave collision geometry unchanged. [See 0.127.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v127).
 
+**Aligned cliff and gravel materials.** Set fabric on the surface options of outcrop.update. Pass unitsPerMetre to outcrop and the measured width in metres for each scan. Use the same coordinates for color, normal and packed properties. Transform the sampled slopes back into world axes before combining them with the surface normal. Disable fabric to restore the original mapping without reloading textures. [See 0.128.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v128).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

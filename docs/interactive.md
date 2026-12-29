@@ -103,6 +103,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.125.0](#v125) | Projected detail and the 94-pair gallery | [Still](preview/mir-125.png) · [Movie](video/mir-125.mp4?raw=1) | 16.7 → 13.4 |
 | [0.126.0](#v126) | Recessed walls above the river | [Still](preview/mir-126.png) · [Movie](video/mir-126.mp4?raw=1) | 13.4 → 13.5 |
 | [0.127.0](#v127) | Rockfall fans along the banks | [Still](preview/mir-127.png) · [Movie](video/mir-127.mp4?raw=1) | 13.3 → 13.3 |
+| [0.128.0](#v128) | Aligned cliff and gravel materials | [Still](preview/mir-128.png) · [Movie](video/mir-128.mp4?raw=1) | 13.1 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3263,3 +3264,55 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fans` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check127 98e105a47bb1 0.127.0 9.8 fans`.
 
 ![Rockfall fans along the banks at 9.8 s, 0.126.0 left and 0.127.0 right](preview/mir-127.png)
+
+<a id="v128"></a>
+
+## 0.128.0 · Aligned cliff and gravel materials
+
+**[chase · 20 s comparison video](video/mir-128.mp4?raw=1)** · 0.127.0 → 0.128.0 · Still at 0.4 s.
+
+Bedding, fractured rock and gravel share a world-space projection. The near bank shows a finer scale, with exposed ledges blending into gravel on the shallower margins. Inspect the right shoulder above the wing at 0.4 s and the passing bank at 9.8 s. Track a slab edge against its surrounding gravel in motion. Channel views still include the scene color transform, atmosphere and other visible layers.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.127.0 | 6.8 | 13.1 | 33 / 2408 | 3,148,841 | 218 | 48.4% |
+| 0.128.0 | 6.8 | 13.3 | 43 / 2413 | 3,148,841 | 218 | 43.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.127.0 | 1 | 6.7 | 10.1 | 7 / 2655 | 64.5% |
+| 0.127.0 | 2 | 6.8 | 13.1 | 33 / 2408 | 48.4% |
+| 0.127.0 | 3 | 6.8 | 13.3 | 43 / 2417 | 49.1% |
+| 0.128.0 | 1 | 10.0 | 13.4 | 17 / 2061 | 83.0% |
+| 0.128.0 | 2 | 9.6 | 13.2 | 21 / 2345 | 64.4% |
+| 0.128.0 | 3 | 6.8 | 13.3 | 43 / 2413 | 43.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (964 frames) · Medium 10.0 ms (811 frames) · High 23.3 ms (472 frames) · Ultra 20.0 ms (402 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 47 late intervals in 2349. Tier counts {'high': 2349}.
+
+[4.9 s](preview/mir-128-at-4.9.png) · [9.8 s](preview/mir-128-at-9.8.png) · [Base color](preview/mir-128-albedo-0.4.png) · [World normals](preview/mir-128-normal-0.4.png) · [Roughness](preview/mir-128-roughness-0.4.png)
+
+At 0.4 s, 160,598 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The same fifteen source maps are used for the three CC0 material sets. The shader reuses the existing texture reads. It changes the projection and how the channels contribute to the surface. Fine detail is reduced with viewing distance. Some low-angle close passes are softened by motion blur.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.2 | 23 / 2580 | high 2580 | 58,165,748 |
+| 40 | 13.2 | 42 / 2465 | high 2465 | 58,165,748 |
+| 60 | 13.2 | 60 / 2367 | high 2367 | 58,165,748 |
+| 80 | 13.3 | 70 / 2289 | high 2289 | 58,165,748 |
+| 100 | 13.3 | 82 / 2284 | high 2284 | 58,165,748 |
+| 120 | 13.3 | 71 / 2292 | high 2292 | 58,165,748 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fabric` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check128 33ce8289f5b5 0.128.0 0.4 fabric`.
+
+![Aligned cliff and gravel materials at 0.4 s, 0.127.0 left and 0.128.0 right](preview/mir-128.png)

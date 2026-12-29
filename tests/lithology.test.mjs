@@ -164,3 +164,17 @@ test("headlands share edge samples and never bend the submerged part",()=>{
   assert.equal(a.getX(5),-79);assert.equal(a.getZ(5),-80);
   assert.equal(source.attributes.position.getY(3),21);
 });
+
+test("a centimetre host aligns the bedding coordinates and preserves independent fallback",()=>{
+  const m={onBeforeCompile(){},customProgramCacheKey:()=>"aligned"};
+  const f=outcrop(null,m,Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}])),{width:3.8,unitsPerMetre:100});
+  const sh={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>"};
+  m.onBeforeCompile(sh,null);
+  f.update(true,true,true,true,true,true,{fabric:true});
+  assert.equal(sh.uniforms.worldMetre.value,.01);
+  assert.ok(Math.abs(sh.uniforms.stoneSpan.value/sh.uniforms.worldMetre.value-1/3.8)<1e-8);
+  assert.equal(sh.uniforms.fabric.value,true);
+  f.update(true);
+  assert.equal(sh.uniforms.fabric.value,false);
+  f.dispose();
+});

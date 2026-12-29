@@ -39,6 +39,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   }
   const extra=maps.substrate;
   controls.groundCover={value:false};
+  controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
   if(extra){
     controls.mapRate={value:extra.rates.map(rate=>rate/unitsPerMetre)};
@@ -61,7 +62,8 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     sh.fragmentShader=`varying vec3 rfPoint;
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
-      uniform float stoneSpan,province;
+      uniform float stoneSpan,province,worldMetre;
+      uniform bool fabric;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
       ${extra?`uniform bool groundCover;
       uniform vec2 mapRate;
@@ -77,6 +79,19 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           vec3 flex=sin(big.yzx*2.1+sin(big.zxy*1.3));
           big+=.115*flex;
           p+=flex*1.19+sin(rfPoint.yzx*.84+flex)*.108;
+        }
+        // The same continuous coordinate field drives all three plates.
+        vec3 site=rfPoint*worldMetre;
+        mat2 rake=mat2(.96,.28,-.28,.96);
+        if(fabric){
+          vec3 strata=site;
+          strata.xz=rake*site.xz;
+          strata.y+=.105*strata.x-.14*strata.z;
+          vec3 fold=sin(strata.yzx*vec3(.049,.092,.068)+.54*sin(strata.zxy*.023));
+          p=(strata+fold*1.73)*(stoneSpan/worldMetre);
+          big=(strata+fold*3.9)*vec3(.029,.044,.026);
+          axis.xz=rake*axis.xz;
+          weights=pow(abs(axis),vec3(6.));weights/=max(.001,dot(weights,vec3(1.)));
         }
         vec2 x=p.zy,y=p.xz,z=p.xy;
         vec3 pigment=texture2D(rf_colour,x).rgb*weights.x+texture2D(rf_colour,y).rgb*weights.y+texture2D(rf_colour,z).rgb*weights.z;
@@ -94,6 +109,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           vec3 farRock=texture2D(rf_colour,r).rgb;
           vec3 domains=mix(mid,farRock,w*.81);
           float grain=mix(.31,.1,smoothstep(18.,125.,length(vViewPosition)));
+          if(fabric)grain=.54-.41*smoothstep(9.,96.,length(vViewPosition)*worldMetre);
           pigment=mix(domains,pigment,grain);
           props=mix(mix(seam,cover,w*.81),props,grain);
           vec2 rough=texture2D(rf_relief,q).rg*2.-1.;
@@ -102,6 +118,12 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           ridge=mix(vec3(.64*f.x+.33*f.y,f.y,f.x-.23*f.y),ridge,grain);
           float notch=smoothstep(.04,.42,seam.b*cover.r);
           pigment*=mix(.37,1.35,notch)*(.61+.64*cover.r);
+        }
+        if(fabric){
+          // Transform normal slopes back through the shear and the rotation.
+          ridge.xz+=vec2(.105,-.14)*ridge.y;
+          ridge.xz=transpose(rake)*ridge.xz;
+          axis=normalize(normal*mat3(viewMatrix));
         }
         float steep=1.-smoothstep(.49,.89,abs(axis.y));
         float exposed=steep*(1.-smoothstep(.33,.62,diffuseColor.g))*smoothstep(-2.,6.,rfPoint.y);
@@ -148,12 +170,24 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           // A continuous xz projection on ledges. Drape the cliff onto zy on steep faces.
           vec2 crag=vec2(rfPoint.z,rfPoint.y+.34*rfPoint.x)*mapRate.x;
           vec2 bed=rfPoint.xz*mapRate.y;
+          if(fabric){
+            vec2 fold=sin(site.zx*.057+sin(site.xz*.117+site.y*.09));
+            crag+=vec2(.11*site.x, -.18*site.z)*mapRate.x/worldMetre+fold*.049;
+            bed=rake*bed+fold*.46;
+          }
           vec3 macro=texture2D(rock_surface,crag).rgb;
           vec3 grit=texture2D(sand_surface,bed).rgb;
           vec3 coarse=texture2D(rock_colour,crag).rgb;
           vec3 fine=texture2D(sand_colour,bed).rgb;
           vec2 coarseN=texture2D(rock_relief,crag).rg*2.-1.;
           vec2 fineN=texture2D(sand_relief,bed).rg*2.-1.;
+          if(fabric){
+            fineN=transpose(rake)*fineN;
+            // The exposure of a scan follows its relief, never the view.
+            float ridgeTop=smoothstep(.18,.75,macro.b*.72+.31*macro.r);
+            coarse*=mix(vec3(.48,.51,.56),vec3(1.23,1.14,1.02),ridgeTop);
+            fine*=.66+.52*smoothstep(.18,.88,grit.b);
+          }
           float slope=abs(axis.y);
           float fan=smoothstep(.47,.88,slope+.34*(grit.b-.45))*
             (1.-smoothstep(7.,36.,rfPoint.y*stoneSpan*2.7));
@@ -161,10 +195,21 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           float belt=1.-smoothstep(74.,130.,rfPoint.y*stoneSpan*2.7);
           float cover=(bankStone?.27:.84)*belt*smoothstep(.12,2.2,rfPoint.y*stoneSpan*2.7);
           float layer=cover*mix(.41+.49*crags,.95,fan);
+          if(fabric){
+            float bank=smoothstep(-.38,1.7,site.y)*(1.-smoothstep(8.,29.,site.y));
+            float gravel=bank*smoothstep(.13,.83,slope+grit.b*.51-.33*macro.b);
+            fan=clamp(.55*fan+.7*gravel,0.,1.);
+            float skin=mix(.24,.98,1.-smoothstep(102.,171.,site.y));
+            layer=clamp((bankStone?.21:skin)*(.55+.43*crags+.12*fan),0.,1.);
+          }
           if(runoff&&province==2.)layer*=mix(.38,.85,fan);
           vec3 ground=mix(coarse*vec3(1.33,1.25,1.17),fine*vec3(.91,.83,.74),fan);
           float faded=1.-smoothstep(45.,240.,length(vViewPosition)*stoneSpan*2.7);
           vec3 reliefN=mix(vec3(0.,coarseN.y,coarseN.x),vec3(fineN.x,0.,fineN.y),fan);
+          if(fabric){
+            vec3 faceN=vec3(.11*coarseN.x+.34*coarseN.y,coarseN.y,coarseN.x-.18*coarseN.y);
+            reliefN=mix(faceN,vec3(fineN.x,0.,fineN.y),fan);
+          }
           ridge=mix(ridge,reliefN*mix(.27,1.,faded),layer);
           plateRough=mix(plateRough,mix(macro.g,grit.g,fan),layer);
           cavity=mix(cavity,mix(macro.r,grit.r,fan),layer);
@@ -232,6 +277,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
   },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
+    controls.fabric.value=!!surface.fabric;
     controls.groundCover.value=!!ground;controls.washEdge.value=!!ripple;
     controls.facies.value=!!layers;controls.tide.value=!!shore;
     controls.struck.value=!!on;controls.geology.value=!!blend;

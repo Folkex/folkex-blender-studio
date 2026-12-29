@@ -74,6 +74,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.96.0](#v96) | Side valleys and broken mountain profiles | [Still](preview/mir-96.png) · [Movie](video/mir-96.mp4?raw=1) | 10.1 → 13.3 |
 | [0.97.0](#v97) | Bedding, fresh faces and sediment | [Still](preview/mir-97.png) · [Movie](video/mir-97.mp4?raw=1) | 10.0 → 13.3 |
 | [0.98.0](#v98) | Slab footprints and sheltered gravel | [Still](preview/mir-98.png) · [Movie](video/mir-98.mp4?raw=1) | 10.0 → 10.0 |
+| [0.99.0](#v99) | Sea ledges and wind-cut snow caps | [Still](preview/mir-99.png) · [Movie](video/mir-99.mp4?raw=1) | 10.1 → 6.7 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -1882,3 +1883,42 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `footprints` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check98 283d506d8762 0.98.0 4.9 footprints`.
 
 ![Slab footprints and sheltered gravel at 4.9 s, 0.97.0 left and 0.98.0 right](preview/mir-98.png)
+
+<a id="v99"></a>
+
+## 0.99.0 · Sea ledges and wind-cut snow caps
+
+**[coast · 20 s comparison video](video/mir-99.mp4?raw=1)** · 0.98.0 → 0.99.0 · Still at 0.6 s.
+
+Deep inlets break the coastal slope above a fixed waterline. Slabs beside the winter road carry partial snow caps. Inspect the horizontal breaks above the water, then the blue-grey faces directly beside the snow road. Broad folds remain on the distant range. Only the existing coastal mesh is reshaped. The minimum lateral vertex offset was 6.10 m over 307,200 transformed vertices from 320 snow rocks on the example centreline. This covers rock vertices, not triangles between them. Under grazing light a regular band remains visible on the left slope.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.98.0 | 6.7 | 10.1 | 16 / 2904 | 818,410 | 219 | 90.6% |
+| 0.99.0 | 3.4 | 6.7 | 4 / 4484 | 818,074 | 219 | 46.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 17.6 → 18.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.98.0 | 1 | 3.4 | 6.7 | 0 / 4943 | 63.7% |
+| 0.98.0 | 2 | 6.7 | 10.1 | 16 / 2904 | 90.6% |
+| 0.98.0 | 3 | 6.7 | 10.3 | 26 / 2666 | 93.1% |
+| 0.99.0 | 1 | 3.4 | 6.7 | 1 / 4880 | 54.3% |
+| 0.99.0 | 2 | 3.4 | 6.7 | 4 / 4484 | 46.2% |
+| 0.99.0 | 3 | 6.7 | 10.2 | 26 / 2707 | 95.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1068 frames) · Medium 7.0 ms (677 frames) · High 13.3 ms (452 frames) · Ultra 13.4 ms (448 frames). The normal-speed High runs are above. · [Snow rocks on the turn at 8.1 s](preview/mir-99-rally-turn.png) Normal-speed Auto p95 was 13.4 ms with 52 late intervals in 2246. Tier counts {'high': 2246}.
+
+[Rally additional 480-frame comparison](video/mir-99-rally.mp4?raw=1)
+
+[Rally at 5 s](preview/mir-99-rally.png) · Additional route, accelerated p95 in ms. Low 6.7 · Medium 10.0 · High 13.4 · Ultra 16.6 · Auto 10.1 at normal speed. Three exact returns.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `localStone` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check99 a604b50dbb3c 0.99.0 0.6 localStone`.
+
+![Sea ledges and wind-cut snow caps at 0.6 s, 0.98.0 left and 0.99.0 right](preview/mir-99.png)

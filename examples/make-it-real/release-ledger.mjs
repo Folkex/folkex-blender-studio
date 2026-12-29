@@ -3565,5 +3565,145 @@ export const releases=[
         "frames": 516
       }
     ]
+  },
+  {
+    "id": "99",
+    "topic": "Port flight",
+    "name": "Sea ledges and wind-cut snow caps",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.99.0",
+    "before": "0.98.0",
+    "after": "0.99.0",
+    "note": "Deep inlets break the coastal slope above a fixed waterline. Slabs beside the winter road carry partial snow caps.",
+    "tip": "Inspect the horizontal breaks above the water, then the blue-grey faces directly beside the snow road. Broad folds remain on the distant range. Only the existing coastal mesh is reshaped. The minimum lateral vertex offset was 6.10 m over 307,200 transformed vertices from 320 snow rocks on the example centreline. This covers rock vertices, not triangles between them. Under grazing light a regular band remains visible on the left slope.",
+    "base": "a604b50dbb3c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 16,
+        "frames": 2904
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 4,
+        "frames": 4484
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4943,
+          "systemBusy": 63.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 16,
+          "frames": 2904,
+          "systemBusy": 90.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.3,
+          "overBudget": 26,
+          "frames": 2666,
+          "systemBusy": 93.1
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4880,
+          "systemBusy": 54.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 4,
+          "frames": 4484,
+          "systemBusy": 46.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 26,
+          "frames": 2707,
+          "systemBusy": 95.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 219,
+        "triangles": 818410,
+        "estimatedImmutable2DMiB": 17.63
+      },
+      {
+        "draws": 219,
+        "triangles": 818074,
+        "estimatedImmutable2DMiB": 17.96
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2246
+      },
+      "intervals": 2246,
+      "median": 9.4,
+      "p95": 13.4,
+      "missed": 52
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1068
+      },
+      {
+        "level": "medium",
+        "p95Ms": 7,
+        "frames": 677
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 452
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 448
+      }
+    ]
   }
 ];

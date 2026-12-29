@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.99.0 · Sea ledges and wind-cut snow caps · 29 December 2026
+
+- Deep inlets break the coastal slope above a fixed waterline. Slabs beside the winter road carry partial snow caps.
+- [Matched image, film and timings](docs/interactive.md#v99).
+
 ## 0.98.0 · Slab footprints and sheltered gravel · 29 December 2026
 
 - Near slabs follow the cut bank, with joint-dependent burial and longer fragments. Gravel spreads in sheltered pockets. The wet band varies with exposure.

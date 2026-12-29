@@ -478,6 +478,15 @@ export function winterFold(seed=342){
     return [side*depth,y,-d];
   };
 }
+// Freeze-thaw sheeting breaks the windward edge. Snow remains above a local sloping cap.
+export function windStone(x,y,z){
+  const ledge=.26*Math.floor(y*4+.5);
+  const fault=Math.abs(Math.sin(4*x-2.5*z+1.9*y));
+  const level=.62*y+.38*ledge+.17*x-.066*z;
+  const snow=Math.min(1,Math.max(0,(level-.38+.21*z-.12*fault)*8));
+  const k=.68+.18*fault;
+  return {pos:[x*k+.12*ledge,level*1.15,z*(.88-.16*fault)],snow};
+}
 export function winterRange(T,center,heightAt,seed=342){
   const f=field(seed+3),peak=winterFold(seed),root=new T.Group();
   const cliff=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false});
@@ -526,12 +535,39 @@ export function winterRange(T,center,heightAt,seed=342){
   }
   banks.castShadow=banks.receiveShadow=true;root.add(banks);
   const cap=talusMesh(T,3);
-  return {root,stone,update(active){
-    const choice=active?cap:g;
+  const split=cap.clone(),v=split.attributes.position,c=split.attributes.color;
+  for(let i=0;i<v.count;i++){
+    const {pos,snow}=windStone(v.getX(i),v.getY(i),v.getZ(i));
+    const shade=.046+.047*(pos[1]+1);
+    v.setXYZ(i,...pos);c.setXYZ(i,shade+.77*snow,shade*1.14+.81*snow,shade*1.24+.86*snow);
+  }
+  split.computeVertexNormals();split.computeBoundingSphere();
+  // Clip projected vertices in local scale, keeping their anchors and all distant ridges.
+  const oldMatrices=banks.instanceMatrix.array.slice(),packed=oldMatrices.slice();
+  const pt=new T.Vector3(),mx=new T.Matrix4();
+  for(let i=0;i<banks.count;i++){
+    mx.fromArray(oldMatrices,i*16);
+    const x=mx.elements[12],d=-mx.elements[14],side=Math.sign(x-center(d));
+    for(let n=0;n<12;n++){
+      let clear=true;
+      for(let j=0;j<v.count;j++){
+        pt.fromBufferAttribute(v,j).applyMatrix4(mx);
+        if((pt.x-center(-pt.z))*side<5.6){clear=false;break}
+      }
+      if(clear)break;
+      mx.scale(new T.Vector3(.9,.95,.9));
+    }
+    mx.toArray(packed,i*16);
+  }
+  return {root,stone,update(active,local=false){
+    const choice=active?(local?split:cap):g;
+    if(choice!==banks.geometry){
+      banks.instanceMatrix.array.set(choice===split?packed:oldMatrices);banks.instanceMatrix.needsUpdate=true;
+    }
     if(choice!==banks.geometry){banks.geometry=choice;banks.boundingSphere=null}
   },dispose(){
     root.removeFromParent();for(const o of root.children)if(o!==banks)o.geometry.dispose();
-    g.dispose();cap.dispose();banks.dispose();stone.dispose();cliff.dispose();
+    g.dispose();cap.dispose();split.dispose();banks.dispose();stone.dispose();cliff.dispose();
   }};
 }
 

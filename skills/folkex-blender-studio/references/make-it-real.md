@@ -274,6 +274,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Slab footprints and sheltered gravel.** Supply the same centreline to `scree(T,valley,519,bend)` as to the bed cut. Enable its last update argument when bedding and sorted debris are active. Sample the transformed underside against the final bank triangle. Check for missing support separately from edge overhangs. [See 0.98.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v98).
 
+**Sea ledges and wind-cut snow caps.** Use `inlet.update(true,true)` with `inlet.reef` as the planting surface. Hold all triangles intersecting sea level. Call `winterRange.update(true,true)` to select wind-cut blocks and retain the low-cost far ridge. Check the road margin with the host centreline. [See 0.99.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v99).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -89,3 +89,13 @@ test("Field masks use the transformed instance point, with reversible material d
     assert.throws(()=>a.inspect(4));a.update(true);assert.equal(sh.uniforms.facies.value,false);a.dispose();
   }
 });
+
+import {coastalCut} from "../skills/folkex-blender-studio/scripts/lithology.mjs";
+import {windStone} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("Tidal breaks retain the channel and lee caps do not cover the whole slab",()=>{
+  for(const s of [-1,1])for(let d=0;d<310;d+=6){
+    assert.deepEqual(coastalCut(s*49,-2,d),[s*49,-2]);
+    for(const h of [1,4,9,26,82]){const [x,y]=coastalCut(s*49,h,d);assert.ok(x*s>=43&&y>0)}
+  }
+  assert.equal(windStone(.2,-.4,.2).snow,0);assert.equal(windStone(.2,.8,.2).snow,1);
+});

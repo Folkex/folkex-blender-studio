@@ -165,8 +165,8 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["benches","quarters","profile","districtForm"].includes(effect)){
-      const targets=scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
+    if(["benches","quarters","profile","districtForm","localStone"].includes(effect)){
+      const targets=effect==="localStone"?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       for(const t of targets)for(const mode of ["clay","outline"]){
         for(const i of [0,1]){
           const data=await page.evaluate(({i,t,mode,scene})=>{
@@ -315,9 +315,13 @@ async function run(){
       });
       assert.ok(Object.keys(auto.levels).every(k=>["high","medium","low"].includes(k)));
       check();console.log(auto);
+      await page.evaluate(()=>{
+        const menu=views[1].ownerDocument.getElementById("tier");
+        menu.value="high";menu.dispatchEvent(new Event("change"));
+      });
     const report={auto,roots,support,returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
     fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
-    if(process.argv[8]==="--secondary")return;
+    if(process.argv[8]==="--secondary"&&Number(version.split(".")[1])<99)return;
     }
     const movie=path.join(out,"comparison.mp4");
     encoder=cp.spawn(ff,["-loglevel","error","-f","image2pipe","-framerate","24","-c:v","mjpeg","-i","pipe:0",

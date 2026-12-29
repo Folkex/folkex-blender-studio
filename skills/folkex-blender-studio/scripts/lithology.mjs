@@ -110,7 +110,12 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           granite=mix(mix(rind,chip,fresh),vec3(.215,.156,.093)*(.68+.48*props.r),silt);
           ridge*=1.12+.34*fresh-.79*silt;
           plateRough=mix(props.g*.83+.146,.94,silt)-.19*fresh-.075*drain;
-          if(!bankStone)exposed=max(exposed,(.82-.38*shelf)*smoothstep(.2,3.,metres.y));
+          if(province==2.){
+            float seam=abs(sin(metres.y*.64+metres.z*.058+props.b*.97));
+            float chalk=(1.-smoothstep(.09,.49,seam))*smoothstep(.2,.74,props.r)*steep;
+            granite=mix(granite*vec3(.89,.96,1.05),vec3(.39,.31,.22),chalk*.64);
+          }
+          if(!bankStone&&province==0.)exposed=max(exposed,(.82-.38*shelf)*smoothstep(.2,3.,metres.y));
         }
         diffuseColor.rgb=mix(diffuseColor.rgb,granite*cavity*(.56+1.8*diffuseColor.g)*mix(.32,1.,dry),exposed*.86);
         normal=normalize(normal+mat3(viewMatrix)*(ridge-axis*dot(ridge,axis))*exposed*1.42);
@@ -151,6 +156,32 @@ export function inletPoint(x,h,d){
   const scallop=5*Math.exp(-Math.abs(h-3)*.18)+2.3*ledge+3.4*joint;
   return [x+side*cut*scallop,h+cut*(1.85*ledge+Math.min(1,h/60)*9*joint)];
 }
+// Erode the headlands above the tide. Lock all vertices of triangles crossing the water.
+export function coastalCut(x,y,d){
+  if(y<=0||d>275)return [x,y];
+  const side=Math.sign(x),joint=Math.sin(d*.089+side*.9+.028*y);
+  const s=Math.min(1,y/24)*Math.min(1,(275-d)/31);
+  const layer=(y+.12*d+5*joint)/17.5;
+  const fraction=layer-Math.floor(layer);
+  const ledge=Math.tanh((fraction-.54)*8)-2*(fraction-.5);
+  const cave=Math.exp(-Math.abs(y-18-4*joint)*.055);
+  const gate=.5+.5*Math.sin(.039*d-.71*side);
+  const recess=22*gate*gate*cave+11*joint+7*ledge;
+  return [side*Math.max(43,Math.abs(x)+s*recess),y+s*(6*ledge+Math.min(1,y/68)*(13*joint-6*gate))];
+}
+export function tidalMesh(geometry){
+  const g=geometry.clone(),v=g.attributes.position,ix=g.index.array;
+  const keep=new Uint8Array(v.count);
+  for(let i=0;i<ix.length;i+=3){
+    const [a,b,c]=[ix[i],ix[i+1],ix[i+2]];
+    if(Math.min(v.getY(a),v.getY(b),v.getY(c))<=0)keep[a]=keep[b]=keep[c]=1;
+  }
+  for(let i=0;i<v.count;i++)if(!keep[i]){
+    const z=v.getZ(i),[x,h]=coastalCut(v.getX(i),v.getY(i),-z);
+    v.setXYZ(i,x,h,z);
+  }
+  g.computeVertexNormals();g.computeBoundingSphere();return g;
+}
 export function inlet(T,mesh,maps){
   const original=mesh.geometry,carved=original.clone(),pos=carved.attributes.position;
   for(let i=0;i<pos.count;i++){
@@ -158,7 +189,10 @@ export function inlet(T,mesh,maps){
     pos.setXYZ(i,x,h,z);
   }
   carved.computeVertexNormals();
+  const reef=tidalMesh(carved);
   const stone=outcrop(T,mesh.material,maps,{climate:"coast"});
-  return {geometry:carved,update(active){mesh.geometry=active?carved:original;stone.update(active,true,true)},
-    dispose(){mesh.geometry=original;stone.dispose();carved.dispose()}};
+  return {geometry:carved,reef,update(active,local=false){
+    mesh.geometry=active?(local?reef:carved):original;stone.update(active,true,true,local,local);
+  },
+    dispose(){mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose()}};
 }

@@ -176,6 +176,12 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Winter ridges.** Create `winterRange(THREE, center, heightAt)` on a 790 m course using the actual terrain query for the roadside stones. Move the closing ridge beyond the finish for longer routes. Keep clearance behind the treeline and check the side view for clipping. [Ice Run](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#snowy-escarpments).
 
+### Surface and habitat checks
+
+The worked routes use metres. Keep effect state independent of the input tape. Compare a sharp close view, a bank or turn and a distant shot. Treat scans as assets with their own permissions. The host supplies texture maps and retains ownership unless the loader below created them. Record source, nominal width, resampling, working colour space and memory cost.
+
+**Scanned stone at metre scale.** Use [stoneSet and outcrop](../scripts/lithology.mjs) with your authorized colour, OpenGL normal and packed linear AO / roughness / height textures. Await the loader, attach to the final static material once and supply width in metres. Dispose the hook before its textures. Packed examples are separate from the installed skill. [See 0.66.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v66).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

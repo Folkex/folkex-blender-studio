@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.66.0 · Scanned stone at metre scale · 29 December 2026
+
+- Project calibrated colour, relief, occlusion, roughness and height onto the pursuit cliffs. Keep surface maps fixed to the terrain as the aircraft banks.
+- [Matched image, film and timings](docs/interactive.md#v66).
+
 ## 0.65.0 · Valley clarity and environment gallery · 29 December 2026
 
 - Reveal near cliffs and river plants through lighter mist, tune sunlight and cap chase streaks at ten pixels. Batch the two aircraft by material and refresh all three routes in the gallery.

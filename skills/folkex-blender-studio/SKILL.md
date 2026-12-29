@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+For calibrated rock, vegetation or architecture in Three.js follow [surface and habitat checks](references/make-it-real.md#surface-and-habitat-checks). Verify source rights and physical scale. Inspect roughness under moving highlights and check the silhouette at play speed before applying finishing effects.
+
 For editable WebGL landscapes and cities use the [environment workflow](references/make-it-real.md#environment-workflow). Verify the host units and asset permissions first. Preserve the host route and collision geometry. Compare native silhouettes before turning on haze and speed blur.
 
 For a Three.js game, first match camera, input, simulation time and HUD. Use [adaptive controls](references/make-it-real.md#adaptive-scene-controls) to change rendering only. Keep manual switches, one original view and a fixed tier for testing. Measure the same input tape again after each layer.

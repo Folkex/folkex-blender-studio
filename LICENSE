@@ -1,8 +1,15 @@
 Folkex Studio for Blender
 Copyright (c) 2026 Folkex
 
-Each file is offered under the applicable terms below. The two licenses
-apply to different components. Choose the terms for the file you use.
+Each file is offered under the applicable terms below.
+
+CC0-1.0 assets in the example only
+  examples/make-it-real/rock-face.mjs contains resampled and repacked
+  Rock Face 03 maps by Dario Barresi and Rico Cilliers, Poly Haven.
+  https://polyhaven.com/a/rock_face_03 · https://polyhaven.com/license
+  https://creativecommons.org/publicdomain/zero/1.0/
+  The maps retain CC0 in the offline demos and are separate from the
+  authored example code, including examples/make-it-real/pack-stone.cjs (MIT).
 
 In the repository, the skill folder is skills/folkex-blender-studio.
 In the single-skill ZIP, it is the folder containing SKILL.md.
@@ -81,6 +88,7 @@ SPDX-License-Identifier: MIT
   scripts/inspect.mjs,
   scripts/project.mjs,
   scripts/comparison.mjs,
+  scripts/lithology.mjs,
   scripts/highlands.mjs,
   scripts/woodland.mjs,
   scripts/trim.mjs,

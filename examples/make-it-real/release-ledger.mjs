@@ -812,5 +812,33 @@ export const releases=[
         "frames": 3452
       }
     ]
+  },
+  {
+    "id": "66",
+    "topic": "Mountain pursuit",
+    "name": "Scanned stone at metre scale",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.66.0",
+    "before": "0.65.0",
+    "after": "0.66.0",
+    "note": "Project calibrated colour, relief, occlusion, roughness and height onto the pursuit cliffs. Keep surface maps fixed to the terrain as the aircraft banks.",
+    "tip": "Inspect the right wall. The example uses [Rock Face 03](https://polyhaven.com/a/rock_face_03) by Dario Barresi and Rico Cilliers under [CC0](https://polyhaven.com/license), 2.7 m per repeat. Height darkens recesses. Mip filtering averages very small details at flight distance. Regular repeats are visible on the near bank. Keep this view as a stress test for tile blending.",
+    "base": "88299ec0b782",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 8,
+        "frames": 2807
+      },
+      {
+        "medianMs": 6.8,
+        "p95Ms": 10.1,
+        "overBudget": 5,
+        "frames": 2432
+      }
+    ]
   }
 ];

@@ -935,3 +935,11 @@ Open the [offline gallery](../../downloads/make-it-real-gallery.zip?raw=1) after
 4. **Recheck.** Inspect each level on the real target. If a route misses its budget, reduce the costly layer and measure again. Low also suppresses the lower-bank plants, deep windows and detailed promenade. Vehicle motion, steering and timing stay in the host.
 
 To regenerate the [cumulative stills](../../docs/interactive.md#from-050-to-065), run `compare-release.cjs` from the 0.65 checkout using base `fa41777b93cc`, label `0.65.0` and `--still`. Use a new output folder for each of `chase 6 definition`, `rally 5 boughs`, and `coast 6.5 rooms`. Use the [argument order](#release-comparisons) above.
+
+## Calibrated outdoor materials
+
+Use the same Three.js r180 and local dependencies as the release comparisons. The gallery embeds compressed copies. No network is needed for playback. The skill accepts maps from the host, independent of the example.
+
+[Rock Face 03](https://polyhaven.com/a/rock_face_03) by Dario Barresi and Rico Cilliers is [CC0](https://polyhaven.com/license). To repack, save the 1K JPEG files named in the [published manifest](https://api.polyhaven.com/files/rock_face_03) under build as stone66-Diffuse.jpg, stone66-nor_gl.jpg, stone66-AO.jpg, stone66-Rough.jpg and stone66-Displacement.jpg. With sharp available, run `node examples/make-it-real/pack-stone.cjs build`. The packer checks the five publisher checksums before converting to WebP. Colour (sRGB) and OpenGL normals use 1024 square pixels. AO, roughness and height share a 512 square linear RGB map. Uncompressed RGBA8 with mipmaps costs about 12 MiB. The unscaled scan covers 2.7 metres. The right wall is visible in side light at 0.4 s and during the bank at 6 s.
+
+From 0.66 the release runner also samples Low, Medium and Ultra after the High pair, one second of warm-up and four seconds accelerated per secondary setting. Compare like with like. The accelerated observations screen for tier failures. Use the full normal-speed quality sweep for planning.

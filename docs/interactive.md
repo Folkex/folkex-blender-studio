@@ -41,6 +41,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.63.0](#v63) | Parallax rooms and glazing | [Still](preview/mir-63.png) · [Movie](video/mir-63.mp4?raw=1) | 6.8 → 10.0 |
 | [0.64.0](#v64) | Bridge spans and promenades | [Still](preview/mir-64.png) · [Movie](video/mir-64.mp4?raw=1) | 6.7 → 6.7 |
 | [0.65.0](#v65) | Valley clarity and environment gallery | [Still](preview/mir-65.png) · [Movie](video/mir-65.mp4?raw=1) · [Ice Run](#snowy-escarpments) | 10.0 → 6.8 |
+| [0.66.0](#v66) | Scanned stone at metre scale | [Still](preview/mir-66.png) · [Movie](video/mir-66.mp4?raw=1) | 10.0 → 10.1 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -772,3 +773,24 @@ These are browser animation intervals. System CPU includes other processes and v
 The offline archive contained 41 files. All four demos loaded without external requests. Checked 29 successive comparisons, movie destinations, keyboard and pointer controls, five earlier examples, and 63 effect switches across the three adaptive routes. Switching to the original, seeking and returning recovered the enhanced pixels. Simulated touch input at 360 × 800, 390 × 844 and 844 × 390 passed steering, release, control size and HUD checks on each route. Physical mobile performance, battery life and thermal behaviour remain unmeasured.
 
 The release checks passed 69 Node tests. Python ran 154 tests in the primary suite with four optional camera skips. All 19 cases in the camera suites passed in the local OpenCV environment, including those four. The additional release-ledger check and the archive test also passed. The personal skill and both plugin packages matched their sources.
+
+<a id="v66"></a>
+
+## 0.66.0 · Scanned stone at metre scale
+
+**[chase · 20 s comparison video](video/mir-66.mp4?raw=1)** · 0.65.0 → 0.66.0 · Still at 0.4 s.
+
+Project calibrated colour, relief, occlusion, roughness and height onto the pursuit cliffs. Keep surface maps fixed to the terrain as the aircraft banks. Inspect the right wall. The example uses [Rock Face 03](https://polyhaven.com/a/rock_face_03) by Dario Barresi and Rico Cilliers under [CC0](https://polyhaven.com/license), 2.7 m per repeat. Height darkens recesses. Mip filtering averages very small details at flight distance. Regular repeats are visible on the near bank. Keep this view as a stress test for tile blending.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.65.0 | 6.7 | 10.0 | 8 / 2807 | 1,400,533 | 172 | 83.6% |
+| 0.66.0 | 6.8 | 10.1 | 5 / 2432 | 1,400,533 | 172 | 81.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (916 frames) · Medium 6.8 ms (815 frames) · Ultra 10.1 ms (495 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `scan` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check66 88299ec0b782 0.66.0 0.4 scan`.
+
+![Scanned stone at metre scale at 0.4 s, 0.65.0 left and 0.66.0 right](preview/mir-66.png)

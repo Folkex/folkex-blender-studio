@@ -55,6 +55,7 @@ async function run(){
         document.body.appendChild(frame);await ready;
         const win=frame.contentWindow;
         if(!win.demo)throw Error("Cannot start demo");
+        await win.demo.game.ready;
         win.document.getElementById("tier").value="high";
         win.demo.seek(false,6);demos.push(win.demo);views.push(win.document.querySelector("canvas"));
       }
@@ -135,7 +136,33 @@ async function run(){
       if(duration>0)row.cpuBusyPct=Math.round(1000*(1-(endCPU.idle-startCPU.idle)/duration))/10;
       console.log(i?"after":"before",row);runs.push(row);check();
     }
-    const report={scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
+    // Keep the primary timing pair isolated. Exercise every other tier along the full route.
+    const tiers=await page.evaluate(async time=>{
+      const d=demos[1],doc=views[1].ownerDocument,select=doc.getElementById("tier"),rows=[];
+      const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+      d.seek(false,time);const reference=JSON.stringify(d.state());
+      for(const level of ["low","medium","ultra"]){
+        select.value=level;d.seek(false,time);
+        if(JSON.stringify(d.state())!==reference)throw Error("Preset changed state");
+        const {calls,triangles}=d.stats(),values=[];
+        let prev=await tick();
+        for(const span of [1000,4000]){
+          const begin=prev;
+          while(prev-begin<span){
+            d.seek(false,20*(prev-begin)/span);
+            const next=await tick();
+            if(span===4000)values.push(next-prev);
+            prev=next;
+          }
+        }
+        values.sort((a,b)=>a-b);
+        rows.push({level,calls,triangles,frames:values.length,p95:values[Math.ceil(.95*values.length)-1]});
+      }
+      select.value="high";d.seek(false,time);
+      return rows;
+    },time);
+    check();
+    const report={tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
     fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
     const movie=path.join(out,"comparison.mp4");
     encoder=cp.spawn(ff,["-loglevel","error","-f","image2pipe","-framerate","24","-c:v","mjpeg","-i","pipe:0",

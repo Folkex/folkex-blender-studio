@@ -38,3 +38,30 @@ test("Deposits follow fresh contact distance and slip, decay on ice and rewind c
   assert.ok(load(.1,30)<load(.8,30));assert.ok(load(.2,30)>load(.2,290));
   assert.ok(Math.abs(load(.3,30)-load(.3,30,20,120))<.01);
 });
+
+import {throwSnow as wheelArc,snowLoad as sideLoad} from "../skills/folkex-blender-studio/scripts/impressions.mjs";
+test("deposits distinguish left and right contact, reset and replay",()=>{
+  const wheels=[{x:-1,z:1},{x:1,z:1},{x:-1,z:-1},{x:1,z:-1}],sides=[0,0];
+  const p=t=>({t,d:280+t*24,x:3.7,steer:0,slip:.43});
+  const run=()=>sideLoad([p(0),p(.5),p(1)],p(1),wheels,()=>0,()=>0,sides);
+  run();assert.ok(sides[1]>sides[0]);const prior=sides.slice();
+  sideLoad([p(0)],p(0),wheels,()=>0,()=>0,sides);assert.deepEqual(sides,[0,0]);
+  run();assert.deepEqual(sides,prior);
+  const pos=[0,0,0];
+  wheelArc(pos,0,wheels[1],.5,.5,.85,25,.6,.82);assert.ok(pos[0]>1&&pos[1]>.12&&pos[2]>1);
+  wheelArc(pos,0,wheels[1],1,.5,.85,25,.6,.82);assert.ok(pos[1]<1e-6);
+});
+
+import {sprayProfile} from "../skills/folkex-blender-studio/scripts/impressions.mjs";
+test("soft wheel plumes share one seed per particle and restore hooks",()=>{
+  const t={BufferAttribute:class{constructor(array){this.array=array}}};
+  const m={onBeforeCompile(){},customProgramCacheKey:()=>"flake"};
+  const g={attributes:{position:{count:1}},setAttribute(k,v){this.attributes[k]=v},deleteAttribute(k){delete this.attributes[k]}};
+  const points={material:m,geometry:g};
+  assert.throws(()=>sprayProfile(t,points,[]));
+  const layer=sprayProfile(t,points,[[.1,.2,.3]]);
+  const sh={uniforms:{},vertexShader:"gl_PointSize = size;",fragmentShader:"#include <map_particle_fragment>"};
+  m.onBeforeCompile(sh);layer.update(true);
+  assert.ok(sh.uniforms.splitSpray.value&&sh.fragmentShader.includes("gl_PointCoord"));
+  layer.dispose();assert.equal(m.customProgramCacheKey(),"flake");assert.ok(!g.attributes.flakeSeed);
+});

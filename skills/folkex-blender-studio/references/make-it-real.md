@@ -322,6 +322,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Frost breaks on clear ice.** Share iceCoverageGLSL between the planar opening, colour, roughness and normal strength. Supply filtered grain and the pressure pair in road space. Keep the finite reflector inside the road surface. The glassFraction helper tests the same transition. Leave grip and braking with the host. [See 0.116.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v116).
 
+**Wheel spray and rear snow pickup.** Supply the two side loads from wheelSnow to patina.update. Feed throwSnow a wheel-local position, a deterministic life fraction, speed, slip, contact load and lateral wind in metres per second. Render outside the body pass and preserve lamp materials. [See 0.117.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v117).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

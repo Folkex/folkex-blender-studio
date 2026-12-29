@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.117.0 · Wheel spray and rear snow pickup · 29 December 2026
+
+- Left and right contact histories drive deposits on the rear body. Four wheel plumes rise and fall under gravity, with lateral drift and a load-dependent spread.
+- [Matched image, film and timings](docs/interactive.md#v117).
+
 ## 0.116.0 · Frost breaks on clear ice · 29 December 2026
 
 - Wheel pressure, frost grain and a broad drift field now cut through the road reflection. Glaze and loose powder take separate roughness and relief.

@@ -92,6 +92,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.114.0](#v114) | Runoff, mineral stains and lichen | [Still](preview/mir-114.png) · [Movie](video/mir-114.mp4?raw=1) | 13.4 → 13.4 |
 | [0.115.0](#v115) | Contrasting headlands and coves | [Still](preview/mir-115.png) · [Movie](video/mir-115.mp4?raw=1) | 10.1 → 10.1 |
 | [0.116.0](#v116) | Frost breaks on clear ice | [Still](preview/mir-116.png) · [Movie](video/mir-116.mp4?raw=1) | 6.7 → 6.8 |
+| [0.117.0](#v117) | Wheel spray and rear snow pickup | [Still](preview/mir-117.png) · [Movie](video/mir-117.mp4?raw=1) | 10.0 → 10.1 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2671,3 +2672,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `blackIce` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check116 a046802e6880 0.116.0 10.4 blackIce`.
 
 ![Frost breaks on clear ice at 10.4 s, 0.115.0 left and 0.116.0 right](preview/mir-116.png)
+
+<a id="v117"></a>
+
+## 0.117.0 · Wheel spray and rear snow pickup
+
+**[rally · 20 s comparison video](video/mir-117.mp4?raw=1)** · 0.116.0 → 0.117.0 · Still at 12.8 s.
+
+Left and right contact histories drive deposits on the rear body. Four wheel plumes rise and fall under gravity, with lateral drift and a load-dependent spread. Compare the rear arches at 5 and 12.8 s with the ice crossing at 10.4 s. The two-sided history uses 2.25 seconds of contact. The spray is a local ballistic approximation and does not alter wheel forces.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.116.0 | 6.6 | 10.0 | 7 / 3435 | 2,005,770 | 243 | 79.4% |
+| 0.117.0 | 6.6 | 10.1 | 6 / 3091 | 2,005,770 | 243 | 85.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 12.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.116.0 | 1 | 3.4 | 10.0 | 5 / 3921 | 76.4% |
+| 0.116.0 | 2 | 6.6 | 10.0 | 7 / 3435 | 79.4% |
+| 0.116.0 | 3 | 6.7 | 10.1 | 14 / 2886 | 94.2% |
+| 0.117.0 | 1 | 6.6 | 10.1 | 12 / 3064 | 86.6% |
+| 0.117.0 | 2 | 6.6 | 10.1 | 6 / 3091 | 85.0% |
+| 0.117.0 | 3 | 6.6 | 10.1 | 8 / 3280 | 81.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (899 frames) · Medium 10.0 ms (622 frames) · High 13.3 ms (547 frames) · Ultra 10.1 ms (680 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 1 late intervals in 3541. Tier counts {'high': 3541}.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `throwSnow` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check117 85236a6d0d25 0.117.0 12.8 throwSnow`.
+
+![Wheel spray and rear snow pickup at 12.8 s, 0.116.0 left and 0.117.0 right](preview/mir-117.png)

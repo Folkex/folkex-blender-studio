@@ -6118,5 +6118,155 @@ export const releases=[
         "frames": 497
       }
     ]
+  },
+  {
+    "id": "117",
+    "topic": "Ice Run",
+    "name": "Wheel spray and rear snow pickup",
+    "demo": "rally",
+    "time": 12.8,
+    "release": "0.117.0",
+    "before": "0.116.0",
+    "after": "0.117.0",
+    "note": "Left and right contact histories drive deposits on the rear body. Four wheel plumes rise and fall under gravity, with lateral drift and a load-dependent spread.",
+    "tip": "Compare the rear arches at 5 and 12.8 s with the ice crossing at 10.4 s. The two-sided history uses 2.25 seconds of contact. The spray is a local ballistic approximation and does not alter wheel forces.",
+    "base": "85236a6d0d25",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 7,
+        "frames": 3435
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 6,
+        "frames": 3091
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 3921,
+          "systemBusy": 76.4
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 3435,
+          "systemBusy": 79.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 14,
+          "frames": 2886,
+          "systemBusy": 94.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 12,
+          "frames": 3064,
+          "systemBusy": 86.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 6,
+          "frames": 3091,
+          "systemBusy": 85
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 8,
+          "frames": 3280,
+          "systemBusy": 81
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 243,
+        "triangles": 2005770,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 243,
+        "triangles": 2005770,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3541
+      },
+      "intervals": 3541,
+      "median": 6.6,
+      "p95": 10,
+      "missed": 1
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 899
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 622
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 547
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 680
+      }
+    ]
   }
 ];

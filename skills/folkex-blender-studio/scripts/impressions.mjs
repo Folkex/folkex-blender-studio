@@ -36,9 +36,9 @@ export function impressions(wheels,center,slope){
 }
 
 // Integrate distance, not rendered frames. The fitted sample car stays in ground contact.
-export function snowLoad(history,now,wheels,center,slope){
+export function snowLoad(history,now,wheels,center,slope,sides=null){
   if(wheels.length!==4)throw RangeError("Four contact points required");
-  let load=0,last=null;
+  let load=0,last=null,left=0,right=0;
   for(const p of history){
     const age=now.t-p.t;
     if(age<0||age>2.25)continue;
@@ -48,12 +48,16 @@ export function snowLoad(history,now,wheels,center,slope){
       for(const w of wheels){
         const [x,d]=wheelAt(p,w,center,slope);
         const ice=Math.max(0,Math.min(1,(d-260)/11,(370-d)/11,(5.15-Math.abs(x))/1.42));
-        pickup+=(1-.75*ice)*(.52+.31*Math.min(1,Math.abs(x)/4)+p.slip*1.73);
+        const amount=(1-.75*ice)*(.52+.31*Math.min(1,Math.abs(x)/4)+p.slip*1.73);
+        pickup+=amount;
+        const weight=distance*amount*.5*Math.exp(-age*.85);
+        if(w.x<0)left+=weight;else right+=weight;
       }
       load+=distance*pickup*.25*Math.exp(-age*.85);
     }
     last=p;
   }
+  if(sides){sides[0]=1-Math.exp(-left/21);sides[1]=1-Math.exp(-right/21)}
   return 1-Math.exp(-load/21);
 }
 export function wheelSnow(T,driver,wheels,center,slope){
@@ -63,12 +67,14 @@ export function wheelSnow(T,driver,wheels,center,slope){
   const step=driver.step,reset=driver.reset;
   function restart(){live.length=0;live.push({...driver.player()})}
   restart();
-  return {uniforms,reset(){reset();restart()},step(dt,keys){
+  const sides=new Float32Array(2);
+  return {uniforms,sides,reset(){sides.fill(0);reset();restart()},step(dt,keys){
     step(dt,keys);
     live.push({...driver.player()});
     if(live.length>512)live.shift();
   },update(p,on,deposit=false){
     uniforms.compression.value=on ? .79+.21*p.slip:0;
+    if(!deposit)sides.fill(0);
     if(!on&&!deposit)return 0;
     let history=live;
     if(p!==driver.player()){
@@ -79,7 +85,7 @@ export function wheelSnow(T,driver,wheels,center,slope){
       uniforms.stripStart.value=track.stamp(history,p);
       map.needsUpdate=true;
     }
-    return deposit?snowLoad(history,p,wheels,center,slope):0;
+    return deposit?snowLoad(history,p,wheels,center,slope,sides):0;
   },dispose(){map.dispose()}};
 }
 
@@ -98,3 +104,46 @@ export const trackGLSL=`
     return vec2(groove,lip);
   }
 `;
+
+// Ballistic arcs start at the wheel patch. Age is a deterministic phase,
+// wind is lateral metres per second, and gravity uses seconds.
+export function throwSnow(buffer,k,wheel,age,b,c,speed,slip,load,wind=0){
+  const sign=Math.sign(wheel.x),up=(.78+2.89*c)*(.38+.51*load+.37*Math.abs(slip));
+  const t=age*(up+Math.sqrt(up*up+2*9.81*.082))/9.81;
+  buffer[k]=wheel.x+sign*(b-.5)*.18+(wind+sign*(.41+2.8*b))*t;
+  buffer[k+1]=Math.max(0,.082+up*t-4.905*t*t);
+  buffer[k+2]=wheel.z+.12+t*speed*(.24+.38*b);
+}
+
+// Retain the particle positions, but break up their silhouettes and feather
+// the edges in the point shader. Keep a uniform bypass for the original view.
+export function sprayProfile(T,points,offsets){
+  const enabled={value:false},m=points.material,g=points.geometry;
+  if(g.attributes.position.count!==offsets.length)throw RangeError("Expected one seed per snow particle");
+  const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
+  g.setAttribute("flakeSeed",new T.BufferAttribute(Float32Array.from(offsets,v=>v[1]),1));
+  m.onBeforeCompile=function(shader,renderer){
+    prior.call(this,shader,renderer);
+    shader.uniforms.splitSpray=enabled;
+    const glsl="uniform bool splitSpray; varying float particle;\n";
+    shader.vertexShader=glsl+"attribute float flakeSeed;\n"+shader.vertexShader.replace("gl_PointSize = size;",`
+      particle=flakeSeed;
+      gl_PointSize=size*(splitSpray?.37+1.22*fract(32.4*flakeSeed):1.);`);
+    shader.fragmentShader=glsl+shader.fragmentShader.replace("#include <map_particle_fragment>",`
+      #include <map_particle_fragment>
+      if(splitSpray){
+        vec2 p=2.*gl_PointCoord-1.;
+        float a=6.283*particle;
+        p=mat2(cos(a),sin(a),-sin(a),cos(a))*p;
+        p.x*=1.+.74*fract(14.6*particle);
+        float r=length(p)+.085*sin(p.x*8.+a)*cos(p.y*11.);
+        if(r>=1.)discard;
+        diffuseColor.a*=(1.-smoothstep(.14,1.,r))*(.58+.42*particle);
+      }`);
+    if(!shader.vertexShader.includes("particle=flakeSeed"))throw Error("Incompatible point shader");
+  };
+  m.customProgramCacheKey=()=>base+"|snow-grains";m.needsUpdate=true;
+  return {update(state){enabled.value=!!state},dispose(){
+    m.onBeforeCompile=prior;m.customProgramCacheKey=key;g.deleteAttribute("flakeSeed");m.needsUpdate=true;
+  }};
+}

@@ -140,6 +140,18 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Moving scene procedure
+
+1. Establish metres per unit and preserve the collision sampler. Shape one visual bank. Check wing clearance, its neutral silhouette and the water boundary before adding surface detail.
+2. Sample the final triangles for planting and slab supports. Separate overhangs from unsupported rocks. Check colour, normals and roughness on the same patch. Attach moving wear in the vehicle frame.
+3. Group native vegetation by slope and shelter. Count active instances separately from projected roots. Use an occluded mask to estimate canopy coverage. Keep identical depth and colour deformation.
+4. Plan building footprints, useful voids and heights before setting the bay count. Derive both the wall returns and the reflection profile from the same masses. Check room light and reflected light separately. Share lane positions with wakes and glass.
+5. Project cloud attenuation in world coordinates. Combine batches only when mesh, material, depth and shadow state agree. Exercise the budget policy at full speed without recording. Measure sustained performance again on every target platform.
+
+Keep the cold return test. On an exact-image mismatch, report the affected channel count, peak delta and pose equality. Use a stationary redraw series before blaming a feature switch. Compare with a separate warmed run at the same pose. See the [reproduction commands](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#cold-and-warmed-pixel-checks).
+
+[Review the three cumulative comparisons and per-version switches](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-095-to-0110). The [editable examples](https://github.com/Folkex/folkex-blender-studio/tree/main/examples/make-it-real) include the Blender generator and the offline reproduction commands.
+
 ### Route review
 
 Ask which camera, gameplay state and display budget define a successful upgrade. Keep one input tape with identical weather, seed, colour transform and UI. Run an untouched original and a reference build with separate, disposable visual layers. The [three 0.80 to 0.95 studies](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-080-to-095) illustrate this workflow.
@@ -148,7 +160,7 @@ Ask which camera, gameplay state and display budget define a successful upgrade.
 | --- | --- | --- |
 | Material scale | [Stone projections](../scripts/lithology.mjs) and [vehicle panels](../scripts/patina.mjs) | Use measured repeats in the terrain frame and a rigid local frame on moving panels. Check one doubled instance, one banked subject, the roughness channel and the wet line. |
 | Cliffs and talus | [Bank geometry](../scripts/highlands.mjs) | Inspect a neutral outline from the near turn and a far bend. Check burial, edge contacts and flight clearance separately. Keep surface queries authoritative. |
-| Vegetation | [Root selection and crowns](../scripts/woodland.mjs) | Anchor on the actual triangles. Group by root and moisture, screen out road and water, then check projected-size transitions and depth motion. The Blender source bakes eight original crowns. |
+| Vegetation | [Root selection and crowns](../scripts/woodland.mjs) | Anchor on the actual triangles. Group by root and moisture, screen out road and water, then check projected-size transitions and depth motion. The Blender source bakes eleven original crowns, including three wind-damaged variants. |
 | Buildings | [Wall grids and rooms](../scripts/harbour.mjs) and [quay fixtures](../scripts/waterfront.mjs) | Measure width and depth separately. Check actual arc lengths, canopy seats, door heights, interior stability, glass beyond the image edge and reflected pier contact. |
 | Light and route cost | [Shared daylight](../scripts/alpine-light.mjs), [winter response](../scripts/winter.mjs) and [distance controls](../scripts/realtime.mjs) | Align environment and shadow directions. Check fog and blur separately. Compare High in AB, BA, AB order with warm-up, then test manual presets, Auto and real devices. |
 
@@ -295,6 +307,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 **Street contact and launch wakes.** Use `quayFeet` with the same lots as the waterfront. Run `channelWater.prepare` with the same replay seconds and six launch lanes. Set the contact flag independently of the water and glazing reflection flags. Retain the sky fallback when the ray leaves the frame. [See 0.108.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v108).
 
 **Sun transmission across the landscape.** Use `cloudBanks` on a fixed sun direction. The 96 × 192 R8 sheet takes 18 KiB and scrolls with replay seconds. Pass the current daylight gain to avoid double attenuation. The reflected view uses world coordinates. Keep emissive lamps and display overlays independent. Rebuild the sheet when changing the light direction or cloud density. Call `unbind(vehicle)` before replacing its material and `bind(vehicle)` after the new finish is ready. [See 0.109.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v109).
+
+**Visible detail budgets and the 79-pair gallery.** Enable `compact` with the tier policy to group tree batches by geometry, material and shadow state. Change the distance scales only for visual objects. Read live texture and buffer usage again after exercising the comparison switches. Time each target device separately. The sample batches coloured trees in a common local space after each source has updated its visibility and instance attributes. [See 0.110.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v110).
 
 <!-- environment-layers -->
 

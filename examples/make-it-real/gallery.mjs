@@ -24,7 +24,7 @@ function show(i){
   $("release").value=revision?s.id:"";
   $("film").hidden=!revision;
   if(revision)$("film").href="https://github.com/Folkex/folkex-blender-studio/raw/refs/heads/main/docs/video/mir-"+s.id+".mp4";
-  const source="preview/mir-"+s.id+".png";
+  const source="preview/mir-"+s.id+".webp";
   $("original").src=$("enhanced").src=source;
   $("stage").setAttribute("aria-label",s.topic+" at "+s.time+" seconds. "+s.note);
   $("name").textContent=s.name;

@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Folkex
 # SPDX-License-Identifier: MIT
+from io import BytesIO
 import json
 from pathlib import Path
 import unittest
@@ -10,16 +11,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class GalleryTests(unittest.TestCase):
     def test_offline_release_uses_the_published_frames_and_only_expected_members(self):
-        pairs = [f"preview/mir-{name}.png" for name in ("replay", "rally", "harbour", "pursuit", "forest")]
-        pairs.extend(f"preview/mir-{n}.png" for n in range(37, 96))
+        from PIL import Image
+        pairs = [f"preview/mir-{name}.webp" for name in ("replay", "rally", "harbour", "pursuit", "forest")]
+        pairs.extend(f"preview/mir-{n}.webp" for n in range(37, 111))
         pages = ["index.html"] + [name + "/index.html" for name in ("flight", "rally", "coast", "chase")]
         licenses = ["Folkex-MIT.txt", "Three-MIT.txt"]
         with zipfile.ZipFile(ROOT / "downloads/make-it-real-gallery.zip") as bundle:
             self.assertCountEqual(bundle.namelist(), pairs + pages + licenses)
             self.assertIn(b"Rock Face 03", bundle.read("index.html"))
-            self.assertIn(b"0.95", bundle.read("index.html"))
+            self.assertIn(b"0.110", bundle.read("index.html"))
             for name in pairs:
-                self.assertEqual(bundle.read(name), (ROOT / "docs" / name).read_bytes())
+                original = (ROOT / "docs" / name).with_suffix(".png")
+                with Image.open(original) as a, Image.open(BytesIO(bundle.read(name))) as b:
+                    self.assertEqual(a.size, b.size, name)
+                    self.assertTrue(a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes(), name)
             for name in pages:
                 data = bundle.read(name).decode("utf-8")
                 self.assertIn("<script>", data)
@@ -53,6 +58,10 @@ class GalleryTests(unittest.TestCase):
         docs = (ROOT / "docs/interactive.md").read_text(encoding="utf-8")
         for route in ("chase", "coast", "rally"):
             for folder, suffix, sig in (("preview", "png", b"PNG"), ("video", "mp4", b"ftyp")):
+                current = f"{folder}/mir-95-110-{route}.{suffix}"
+                self.assertIn(current, docs)
+                with (ROOT / "docs" / current).open("rb") as src:
+                    self.assertIn(sig, src.read(16))
                 name = f"{folder}/mir-80-95-{route}.{suffix}"
                 self.assertIn(name, docs)
                 with (ROOT / "docs" / name).open("rb") as src:

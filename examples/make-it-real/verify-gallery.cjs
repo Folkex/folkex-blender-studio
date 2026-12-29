@@ -20,7 +20,7 @@ async function main(){
     assert.equal(await tabs.count(),5);
     await page.evaluate(async()=>{await Promise.all([...document.images].map(im=>im.decode()))});
     const newest=Number(await page.locator("#release").inputValue());
-    assert.ok(Number.isSafeInteger(newest)&&newest>=95);
+    assert.ok(Number.isSafeInteger(newest)&&newest>=110);
     await page.screenshot({path:path.join(dir,"comparison-"+newest+".png"),fullPage:true});
     for(let n=37;n<=newest;n++){
       await page.selectOption("#release",String(n));

@@ -17,7 +17,7 @@ async function main(){
     page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
     await page.goto(pathToFileURL(resolve(folder,route,"index.html")).href);
     await page.waitForFunction(()=>!!window.demo);
-    const result=await page.evaluate(async()=>{
+    const result=await page.evaluate(async staticOnly=>{
       const d=window.demo,c=document.querySelector("canvas"),gl=c.getContext("webgl2");
       const pick=document.getElementById("tier");
       await d.game.ready;
@@ -51,10 +51,11 @@ async function main(){
         }
         if(count)differences.push({label,peak,count,first,channel:"RGBA"[first%4],bounds});
       }
-      for(let i=0;i<3;i++){
+      for(let i=0;i<(staticOnly?64:3);i++){
         d.seek(false,7);
         compare("static "+i);
       }
+      if(staticOnly)return {checks,changedFrames:differences.length,differences};
       const layers=document.querySelectorAll("#layers input");
       if(!layers.length)throw Error("No layers to test");
       for(const box of layers){
@@ -70,7 +71,7 @@ async function main(){
         compare("return "+i+"/"+t);
       }
       return {checks,changedFrames:differences.length,differences};
-    });
+    },process.argv.includes("--static"));
     if(errors.length)throw Error(errors.join(" / "));
     console.log(JSON.stringify({route,...result}));
   }finally{

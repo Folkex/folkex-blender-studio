@@ -174,3 +174,25 @@ test("Three winter forms have forked endpoints, bark and pinned roots",()=>{
     assert.equal(pos.length,colors.length);
   }
 });
+
+test("Combined stand buffers preserve active transforms, colour, depth and shadow participation",()=>{
+  const points=Array.from({length:1640},(_,i)=>[12+i%47,4+i%30,i*.37,3+i%11,.87]);
+  const forest=woodland(T,points);
+  function records(at,compact){
+    forest.update(2,at,true,.76,true,true,true,true,compact);
+    const meshes=forest.root.children.filter(m=>m.visible&&m.count);
+    const entries=meshes.flatMap(m=>Array.from({length:m.count},(_,i)=>[
+      m.geometry.id,m.material.id,m.customDepthMaterial.id,+m.castShadow,+m.receiveShadow,
+      ...m.instanceMatrix.array.subarray(16*i,16*(i+1)),...m.instanceColor.array.subarray(3*i,3*(i+1))
+    ].join(","))).sort();
+    return {draws:meshes.length,entries};
+  }
+  const full=records(0,false),near=records(0,true);
+  assert.ok(near.draws<full.draws);assert.deepEqual(near.entries,full.entries);
+  const mid=records(255,true);
+  assert.deepEqual(records(255,false).entries,mid.entries);
+  assert.deepEqual(records(0,true).entries,full.entries);
+  assert.deepEqual(records(0,false),full);
+  forest.dispose();
+  assert.ok(!forest.root.children.some(m=>m.userData.pooled));
+});

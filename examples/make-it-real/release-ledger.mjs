@@ -5108,5 +5108,145 @@ export const releases=[
         "frames": 446
       }
     ]
+  },
+  {
+    "id": "110",
+    "topic": "Mountain pursuit",
+    "name": "Visible detail budgets and the 79-pair gallery",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.110.0",
+    "before": "0.109.0",
+    "after": "0.110.0",
+    "note": "Visible tree clusters share instance buffers. The three routes spend less on distant foliage, stone and facade details. The gallery packages 79 lossless comparisons and four demos.",
+    "tip": "Inspect the main bend for canopy density and the distant verge for signs of switching. Instanced buffers reserve spare capacity. Fewer draw calls do not guarantee a faster frame. Automatic quality can fall below High under load. At 8.1 s the snow study dropped from 2,757,366 to 2,620,568 triangles at 307 calls. At 0.6 s the coastal pass went from 353 to 276 calls with 2,657,838 and 2,643,086 triangles. The 11.5 s offshore still was unchanged. The inlet strata still look regularly spaced in places.",
+    "base": "0a9812e7e9a4",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 3,
+        "frames": 2902
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 11,
+        "frames": 3005
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.9,
+          "overBudget": 2,
+          "frames": 3231,
+          "systemBusy": 40.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 2902,
+          "systemBusy": 31.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 8,
+          "frames": 2730,
+          "systemBusy": 51.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 9.9,
+          "overBudget": 3,
+          "frames": 3181,
+          "systemBusy": 33.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 11,
+          "frames": 3005,
+          "systemBusy": 36.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 6,
+          "frames": 2860,
+          "systemBusy": 54.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 345,
+        "triangles": 3001873,
+        "estimatedImmutable2DMiB": 20.3
+      },
+      {
+        "draws": 219,
+        "triangles": 2921259,
+        "estimatedImmutable2DMiB": 20.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2805
+      },
+      "intervals": 2805,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 10
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1114
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 938
+      },
+      {
+        "level": "high",
+        "p95Ms": 20.1,
+        "frames": 556
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20,
+        "frames": 510
+      }
+    ]
   }
 ];

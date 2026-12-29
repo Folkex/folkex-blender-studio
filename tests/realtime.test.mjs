@@ -49,3 +49,13 @@ test("Distance budgets preserve host choices and retain far rocks at Ultra",()=>
   assert.equal(policy("coast","high",flags).frontage,306);
   assert.equal(policy("chase","high",{...flags,balance:false}).rockBands,undefined);
 });
+
+test("Compact detail retains the full Ultra budget and respects manual choices",()=>{
+  const layers=Object.freeze({range:true,balance:true,compact:true,light:false});
+  for(const tier of ["low","medium","high"]){
+    const a=policy("chase",tier,layers),b=policy("chase",tier,{...layers,compact:false});
+    assert.ok(a.trees<b.trees&&a.stoneReach<b.stoneReach);assert.equal(a.flags.light,false);
+    assert.ok(policy("coast",tier,layers).frontage<policy("coast",tier,{...layers,compact:false}).frontage);
+  }
+  assert.equal(policy("chase","ultra",layers).stoneReach,254);
+});

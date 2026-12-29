@@ -81,6 +81,54 @@ export function familyAt(x,d,h,wet){
   if(q<.23)return 5;
   return q<.43?0:q<.64?1:2;
 }
+// Merge identical geometry within the current station window. Shadow participation is a key.
+// Original pools own all geometry and materials. Keep instance uploads stable between station changes.
+export function canopyBatches(T,root){
+  const bins=new Map();
+  return {update(enabled){
+    for(const pool of bins.values())pool.mesh.visible=false;
+    if(!enabled||!root.visible)return;
+    const rows=new Map();
+    for(const m of root.children)if(m.visible&&m.isInstancedMesh&&m.count&&!m.userData.pooled){
+      const key=[m.geometry.id,m.material.id,m.customDepthMaterial?.id,+m.castShadow,+m.receiveShadow].join("/");
+      if(!rows.has(key))rows.set(key,[]);
+      rows.get(key).push(m);
+    }
+    for(const [key,group] of rows){
+      if(group.length<2)continue;
+      const count=group.reduce((n,m)=>n+m.count,0),a=group[0];
+      let bin=bins.get(key);
+      if(!bin||bin.mesh.instanceMatrix.count<count){
+        if(bin){bin.mesh.removeFromParent();bin.mesh.dispose()}
+        const size=2**Math.ceil(Math.log2(count));
+        const mesh=new T.InstancedMesh(a.geometry,a.material,size);
+        mesh.castShadow=a.castShadow;mesh.receiveShadow=a.receiveShadow;mesh.customDepthMaterial=a.customDepthMaterial;
+        mesh.userData.pooled=true;
+        mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(size*3),3);
+        bin={mesh,stamp:""};bins.set(key,bin);root.add(mesh);
+      }
+      const stamp=group.map(m=>[m.id,m.count,m.instanceMatrix.version,m.instanceColor.version].join("~")).join("/");
+      const {mesh}=bin;
+      if(bin.stamp!==stamp){
+        let start=0;
+        for(const m of group){
+          for(const field of ["instanceMatrix","instanceColor"]){
+            const view=m[field],n=view.itemSize;
+            mesh[field].array.set(view.array.subarray(0,m.count*n),start*n);
+          }
+          start+=m.count;
+        }
+        mesh.count=count;
+        for(const attribute of [mesh.instanceMatrix,mesh.instanceColor]){
+          attribute.clearUpdateRanges();attribute.addUpdateRange(0,attribute.itemSize*count);attribute.needsUpdate=true;
+        }
+        mesh.computeBoundingSphere();mesh.boundingSphere.radius+=12;bin.stamp=stamp;
+      }
+      for(const m of group)m.visible=false;
+      mesh.visible=true;
+    }
+  },dispose(){for(const {mesh} of bins.values()){mesh.removeFromParent();mesh.dispose()}bins.clear()}};
+}
 export function woodland(T,points,{snow=0}={}){
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
@@ -168,7 +216,8 @@ export function woodland(T,points,{snow=0}={}){
     root.add(mesh);batches.push({mesh,station:k*55+27.5,legacy,summer,
       trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
-  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false){
+  const packs=canopyBatches(T,root);
+  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false){
     const blend=transition&&sites&&families&&needles;
     projected.value=[d,165*range,blend?1:0];
     root.visible=enabled;time.value=seconds;
@@ -211,7 +260,8 @@ export function woodland(T,points,{snow=0}={}){
       }
       mesh.castShadow=mesh.receiveShadow=gap<110;
     }
-  },dispose(){root.removeFromParent();for(const b of batches)b.mesh.dispose();
+    packs.update(compact);
+  },dispose(){packs.dispose();root.removeFromParent();for(const b of batches)b.mesh.dispose();
     for(const list of all.values())for(const m of list)m.dispose();
     depth.dispose();leaf.dispose();[...shapes,...detailed].forEach(g=>g?.dispose())}};
 }
@@ -292,7 +342,10 @@ export function conifer(kind,young=false,simple=false){
 export function candidate(distance,simple,near,far){
   return simple?distance>near-21&&distance<far+32:distance<=near+21;
 }
-export function canopyDistances(tier,canopy){
+export function canopyDistances(tier,canopy,trim=false){
+  if(trim&&canopy&&tier!=="ultra"){
+    const [near,far]=treeDistances(tier);return [near*.88,far*.92];
+  }
   return tier==="ultra"&&canopy?[112,545]:treeDistances(tier);
 }
 export function winterBoughs(T,foliage){
@@ -393,11 +446,11 @@ export function winterBoughs(T,foliage){
         totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
       }`);
   };
-  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false){
+  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false,compact=false){
     tips.value=!!split;lee.value=!!drift;
     canopy.value=!!enhanced;
     clock.value=t;active.value=!!enabled;
-    const [near,far]=canopyDistances(tier,enhanced);
+    const [near,far]=canopyDistances(tier,enhanced,compact);
     view.value=[d,Math.min(near,1e5),Math.min(far,1e5),fade?1:0];
   },dispose(){depth.dispose()}};
 }
@@ -428,11 +481,11 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false){
-    frost.update(t,snow,d,tier,fade,canopy,drift,split);
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false){
+    frost.update(t,snow,d,tier,fade,canopy,drift,split,compact);
     root.visible=!!enabled;if(!enabled)return;
-    const [near,far]=canopyDistances(tier,canopy);
-    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split].join("/");
+    const [near,far]=canopyDistances(tier,canopy,compact);
+    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split,compact].join("/");
     if(key===stamp)return;key=stamp;
     for(const {members,mesh,simple,geo,kind} of groups){
       mesh.geometry=canopy&&!simple?fans[kind+(split?3:0)]:geo;

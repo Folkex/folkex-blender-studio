@@ -1,12 +1,12 @@
-# Folkex Studio · candidate 0.109.0
+# Folkex Studio · candidate 0.110.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest [version 0.109.0](interactive.md#v109) · [Validation on three routes](interactive.md#095-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest [version 0.110.0](interactive.md#v110) · [Validation on three routes](interactive.md#0110-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.109.0 adds an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [73 release comparisons](interactive.md#release-comparisons), three adaptive routes and a 64-pair offline gallery.** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.110.0 adds an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [74 release comparisons](interactive.md#release-comparisons), three adaptive routes and a 79-pair offline gallery.** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
@@ -16,7 +16,7 @@ Latest [version 0.109.0](interactive.md#v109) · [Validation on three routes](in
 
 ## Interactive graphics
 
-See [release comparisons](interactive.md) for the current browser tests, costs and limits. The optional [comparison gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four working demos, 64 registered PNGs, a review page and two notices. It is distributed separately from all three install packages.
+See [release comparisons](interactive.md) for the current browser tests, costs and limits. The optional [comparison gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four working demos, 79 lossless WebP pairs with identical RGBA values to the source PNGs, a review page and two notices. It is distributed separately from all three install packages.
 
 For 0.36.0, 35 JavaScript tests passed. Of 154 Python cases, 147 passed in the default runtime. The dedicated camera suite passed 19 cases including the four camera skips. The media suite with the local depth runtime passed all 18 cases including the other three skips. The three install packages matched their source trees. Browser automation opened the extracted gallery offline and verified all five report downloads.
 

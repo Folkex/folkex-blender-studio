@@ -123,6 +123,16 @@ export function start(create){
   };
   window.addEventListener("pagehide",e=>{if(!e.persisted){playing=false;auto.dispose();renderer.dispose()}});
   if(game.ready)game.ready.then(()=>{if(!live&&!playing)draw()});
-  window.demo={seek,state:snapshot,measure,game,inspect,stats:()=>({...renderer.info.render})};
+  function resources(){
+    // Count typed arrays on the world including inactive batches. Three tracks textures by count.
+    const arrays=new Set();
+    game.world.traverse(o=>{
+      if(!o.isInstancedMesh)return;
+      for(const a of [o.instanceMatrix,o.instanceColor])if(a?.array)arrays.add(a.array.buffer);
+    });
+    const instanceBytes=Array.from(arrays).reduce((bytes,a)=>bytes+a.byteLength,0);
+    return {...renderer.info.memory,instanceBytes};
+  }
+  window.demo={seek,state:snapshot,measure,game,inspect,resources,stats:()=>({...renderer.info.render})};
   draw();requestAnimationFrame(frame);
 }

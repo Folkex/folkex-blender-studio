@@ -4,7 +4,7 @@ These are original WebGL studies. Each pair uses one clock, one camera and the s
 
 ## Release comparisons
 
-[0.80 to 0.95 with films](#from-080-to-095) · [0.95 performance and input](#095-desktop-and-input-checks) · [0.65 to 0.80](#from-065-to-080) · [0.80 performance and input tests](#080-desktop-and-input-checks) · [0.50 to 0.65](#from-050-to-065) · [0.65 measurements](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
+[0.95 to 0.110 with films](#from-095-to-0110) · [0.110 performance and input](#0110-desktop-and-input-checks) · [0.80 to 0.95 with films](#from-080-to-095) · [0.95 performance and input](#095-desktop-and-input-checks) · [0.65 to 0.80](#from-065-to-080) · [0.80 performance and input tests](#080-desktop-and-input-checks) · [0.50 to 0.65](#from-050-to-065) · [0.65 measurements](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
 
 Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High tier applies wherever quality tiers are available. Timings measure browser animation intervals, including scheduling. Compare within a row. Through 0.80 each row uses one pair. From 0.81 the summary shows the median-p95 run for each side across three alternating pairs. Small differences can still reflect scheduling noise. The target p95 is at most 16.67 ms.
 
@@ -85,7 +85,32 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.107.0](#v107) | Rooms by floor and moving reflections | [Still](preview/mir-107.png) · [Movie](video/mir-107.mp4?raw=1) | 10.0 → 9.9 |
 | [0.108.0](#v108) | Street contact and launch wakes | [Still](preview/mir-108.png) · [Movie](video/mir-108.mp4?raw=1) | 6.9 → 10.0 |
 | [0.109.0](#v109) | Sun transmission across the landscape | [Still](preview/mir-109.png) · [Movie](video/mir-109.mp4?raw=1) | 10.0 → 10.1 |
+| [0.110.0](#v110) | Visible detail budgets and the 79-pair gallery | [Still](preview/mir-110.png) · [Movie](video/mir-110.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
+
+## From 0.95 to 0.110
+
+The left side uses [0.95.0](https://github.com/Folkex/folkex-blender-studio/commit/c0ee9280730a794a2dbc27d5510ef73d5cb36710). The right side uses 0.110.0 at the same High preset. Every 20-second film compares 480 simulation states, camera transforms and interface readings. The release ledger above separates individual changes. The desktop sweep below measures playback independently of recording.
+
+### Side valleys and exposed stone
+
+[Watch mountain pursuit](video/mir-95-110-chase.mp4?raw=1). Follow the river toe, openings between the spurs and groups of trees. The geometry study at [0.96](#v96) separates relief from the [material views](#v97). Check the transition to the far bank at speed. The footprint probes cover the detailed slabs.
+
+![Valley approach at six seconds](preview/mir-95-110-chase.png)
+
+### Snow on the trees, road and car
+
+[Watch Ice Run](video/mir-95-110-rally.mp4?raw=1). Compare chipped rock, windward gaps in branches and wheel deposits as the car crosses the icy stretch. Use the [sharp view](#v103) to distinguish moving branches from the shutter.
+
+![Rally surface at 10.4 seconds](preview/mir-95-110-rally.png)
+
+### Waterfront scale
+
+[Watch port flight](video/mir-95-110-coast.mp4?raw=1). Inspect the inlet, the roofline through the bridge, window returns and small wakes. The [facade study](#v106) separates actual fins and sills from the [glazing approximation](#v107). The reflection lookup omits small objects and does not trace every surface.
+
+![Port skyline at 6.5 seconds](preview/mir-95-110-coast.png)
+
+All frames come from the project examples. The terrain uses [Rock Face 03](https://polyhaven.com/a/rock_face_03) by Dario Barresi and Rico Cilliers under [CC0](https://polyhaven.com/license). [Reproduce the studies](../examples/make-it-real/README.md#terrain-habitats-and-the-working-port).
 
 ## From 0.80 to 0.95
 
@@ -2311,3 +2336,102 @@ Valley transmission at two right-bank probes, 95 and 320 m ahead and 17 m above 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `sheet` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check109 ebb3f2c9a24f 0.109.0 6 sheet`.
 
 ![Sun transmission across the landscape at 6 s, 0.108.0 left and 0.109.0 right](preview/mir-109.png)
+
+<a id="v110"></a>
+
+## 0.110.0 · Visible detail budgets and the 79-pair gallery
+
+**[chase · 20 s comparison video](video/mir-110.mp4?raw=1)** · 0.109.0 → 0.110.0 · Still at 6 s.
+
+Visible tree clusters share instance buffers. The three routes spend less on distant foliage, stone and facade details. The gallery packages 79 lossless comparisons and four demos. Inspect the main bend for canopy density and the distant verge for signs of switching. Instanced buffers reserve spare capacity. Fewer draw calls do not guarantee a faster frame. Automatic quality can fall below High under load. At 8.1 s the snow study dropped from 2,757,366 to 2,620,568 triangles at 307 calls. At 0.6 s the coastal pass went from 353 to 276 calls with 2,657,838 and 2,643,086 triangles. The 11.5 s offshore still was unchanged. The inlet strata still look regularly spaced in places.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.109.0 | 6.7 | 10.0 | 3 / 2902 | 3,001,873 | 345 | 31.7% |
+| 0.110.0 | 6.7 | 10.0 | 11 / 3005 | 2,921,259 | 219 | 36.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.109.0 | 1 | 6.6 | 6.9 | 2 / 3231 | 40.2% |
+| 0.109.0 | 2 | 6.7 | 10.0 | 3 / 2902 | 31.7% |
+| 0.109.0 | 3 | 6.7 | 10.2 | 8 / 2730 | 51.2% |
+| 0.110.0 | 1 | 6.7 | 9.9 | 3 / 3181 | 33.6% |
+| 0.110.0 | 2 | 6.7 | 10.0 | 11 / 3005 | 36.6% |
+| 0.110.0 | 3 | 6.7 | 10.0 | 6 / 2860 | 54.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1114 frames) · Medium 6.8 ms (938 frames) · High 20.1 ms (556 frames) · Ultra 20.0 ms (510 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 10 late intervals in 2805. Tier counts {'high': 2805}.
+
+[Coast additional 480-frame comparison](video/mir-110-coast.mp4?raw=1)
+
+[Coast at 0.6 s](preview/mir-110-coast.png) · Additional route, accelerated p95 in ms. Low 3.4 · Medium 6.7 · High 6.7 · Ultra 6.7 · Auto 6.7 at normal speed. Three exact returns.
+
+[Rally additional 480-frame comparison](video/mir-110-rally.mp4?raw=1)
+
+[Rally at 8.1 s](preview/mir-110-rally.png) · Additional route, accelerated p95 in ms. Low 3.4 · Medium 6.7 · High 6.7 · Ultra 6.7 · Auto 6.7 at normal speed. Three exact returns.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `compact` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check110 0a9812e7e9a4 0.110.0 6 compact`.
+
+![Visible detail budgets and the 79-pair gallery at 6 s, 0.109.0 left and 0.110.0 right](preview/mir-110.png)
+
+## 0.110 desktop and input checks
+
+Fifteen releases include fifteen primary films, eight additional route films and the three cumulative comparisons. All 26 films passed a full decode and 12,480 matched frame checks in total. The extracted offline gallery contains 74 release pairs, five earlier studies and four playable demos. It retains the six High samples and the return checks per new release in the downloadable report. Videos open on GitHub.
+
+The separate sweep used Windows, headless Chrome, Three.js r180 and an RTX 2080 Super at 1280 × 720. Each run sampled 20 seconds after a two-second warm-up with encoding disabled. Calls and geometry include every pass at six seconds. System CPU includes other processes. Presets ran in the order shown per route.
+
+| Study | Preset | Median ms | p95 ms | Late / intervals | Triangles | Draws | System CPU |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chase | High | 6.6 | 10.0 | 2 / 3,246 | 2,921,259 | 219 | 36.2% |
+| Chase | Low | 3.3 | 3.4 | 0 / 6,000 | 670,725 | 64 | 35.7% |
+| Chase | Ultra | 6.7 | 10.0 | 1 / 2,866 | 3,574,494 | 229 | 27.3% |
+| Chase | Medium | 3.3 | 6.7 | 0 / 5,089 | 1,692,567 | 146 | 36.8% |
+| Rally | High | 3.4 | 6.7 | 0 / 4,972 | 2,592,284 | 307 | 49.9% |
+| Rally | Low | 3.3 | 3.4 | 0 / 5,997 | 489,068 | 72 | 32.1% |
+| Rally | Ultra | 3.3 | 6.7 | 0 / 5,447 | 3,317,134 | 307 | 34.9% |
+| Rally | Medium | 3.3 | 3.4 | 0 / 5,901 | 1,581,266 | 243 | 35.1% |
+| Coast | High | 3.4 | 6.7 | 0 / 4,482 | 945,942 | 234 | 42.0% |
+| Coast | Low | 3.3 | 3.4 | 0 / 5,911 | 114,482 | 47 | 44.3% |
+| Coast | Ultra | 3.4 | 6.7 | 0 / 4,212 | 1,129,902 | 234 | 40.8% |
+| Coast | Medium | 3.4 | 6.7 | 1 / 4,507 | 539,842 | 160 | 36.6% |
+
+12 of 12 fixed runs met the 16.67 ms p95 goal based on the displayed tenths. Late counts use the original intervals. The following High runs on the new builds exceeded the target across the fifteen release comparisons. 0.101 pair 2 (16.7 ms). Frame scheduling, display cadence and background load affect results.
+
+The automatic test runs the visible replay with the governor sampling actual frame intervals. The tier column counts intervals spent at each selected level.
+
+| Study | Tier intervals | Median ms | p95 ms | Late / intervals |
+| --- | --- | ---: | ---: | ---: |
+| Chase | High 2,778 | 6.7 | 10.1 | 8 / 2,778 |
+| Rally | High 5,291 | 3.3 | 6.7 | 0 / 5,291 |
+| Coast | High 4,210 | 3.4 | 6.7 | 0 / 4,210 |
+
+### Two minutes of continuous Auto playback
+
+Pursuit ran in one visible offline browser context for 120 s after a two-second warm-up. Every row describes the preceding 20 s. Geometry and texture columns are Three.js allocation counts. Instance storage includes typed arrays for transformations and colours on inactive batches. It excludes render targets, image data and driver allocation overhead. Returning to the original view and back to 6 s preserved the pose.
+
+| End s | p95 ms | Late / intervals | Tier intervals | Geometries | Textures | Instance MiB |
+| ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| 20 | 10.0 | 1 / 3,083 | High 3,083 | 93 | 16 | 31.04 |
+| 40 | 10.0 | 18 / 2,901 | High 2,901 | 93 | 16 | 31.04 |
+| 60 | 10.1 | 11 / 2,719 | High 2,719 | 93 | 16 | 31.04 |
+| 80 | 10.1 | 18 / 2,833 | High 2,833 | 93 | 16 | 31.04 |
+| 100 | 10.0 | 21 / 2,804 | High 2,804 | 93 | 16 | 31.04 |
+| 120 | 10.0 | 13 / 2,782 | High 2,782 | 93 | 16 | 31.04 |
+
+The initial 6 s view registered 77 geometries, 16 textures and 30.05 MiB of instance arrays. Opening the original view and returning after the session raised renderer allocation counts to 406 geometries and 18 textures. Instance arrays then totalled 31.04 MiB. Hosts that retain both visual sets should budget for both.
+
+### Recovery and input
+
+The primary release checks retained the same pose on return to 7 s. Pixel discrepancies occurred at 0.97 from 16.7 s (64 channels, peak 1), 0.101 from 4.9 s (1509 channels, peak 1), 0.101 from 13 s (1509 channels, peak 1), 0.101 from 16.7 s (1573 channels, peak 1). These observations are separate from the final archive checks. The cold archive test stopped on pursuit when returning from 13 s. In separate and shared contexts 1,459 channels changed by at most one 8-bit step. Repeats changed 1,535 and 1,536 channels respectively. The state and camera matched. A diagnostic found differences in 59 of 61 comparisons, including a static redraw. Two 64-frame stationary series found 63 and 64 differing frames. Both ended with 1,459 one-step channel differences from the initial image. This also occurs with all switches untouched. The cause is unresolved. A separate cold check passed on rally. The coast return from 13 s first differed in 28 channels by one step, then passed on repeat. In a separate stationary coast series 57 of 64 frames differed by one step in 166 channels.
+
+Both [warmed runs](../examples/make-it-real/README.md#cold-and-warmed-pixel-checks) passed exact RGBA and PNG return checks on all three routes after 40 stationary draws, in separate browser processes and a shared context. They exercised 49 pursuit switches, 35 rally switches and 44 coast switches. Cold-start pixel equality remains open. The three cumulative comparison captures had exact returns at all nine checkpoints.
+
+All nine touch checks covered steering, release, HUD bounds and control sizes across three emulated viewports per route. Inspect the [coast at 360 × 800](preview/mir-110-touch-coast.png), [pursuit at 390 × 844](preview/mir-110-touch-chase.png) and [rally at 844 × 390](preview/mir-110-touch-rally.png). No authorized Android device was attached. Phone performance, sustained heat and battery consumption remain unmeasured.
+
+[Method](../examples/make-it-real/README.md#terrain-habitats-and-the-working-port) · [Skill guide](../skills/folkex-blender-studio/references/make-it-real.md#route-review)

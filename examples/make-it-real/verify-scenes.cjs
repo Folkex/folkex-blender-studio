@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-// Check the extracted 0.95 demos at each fixed tier before testing touch.
+// Check the extracted 0.110 demos at each fixed tier before testing touch.
 const {chromium}=require("playwright");
 const {pathToFileURL}=require("node:url");
 const {resolve}=require("node:path");
@@ -21,7 +21,7 @@ async function main(){
       await page.goto(pathToFileURL(resolve(process.argv[2],scene,"index.html")).href);
       await page.waitForFunction(()=>!!window.demo);
       await page.evaluate(async()=>{await window.demo.game.ready});
-      const report=await page.evaluate(()=>{
+      const report=await page.evaluate(warmup=>{
         const d=window.demo,stage=document.querySelector("canvas"),pick=document.getElementById("tier");
         const state=()=>JSON.stringify(d.state());
         const switches=[...document.querySelectorAll("#layers input")];
@@ -43,6 +43,12 @@ async function main(){
           if(gl.getError()!==gl.NO_ERROR)throw Error("Could not read frame");
           return {bytes,png:stage.toDataURL()};
         }
+        // The default run keeps the first reference. A separate run exercises a warmed renderer.
+        for(let i=0;i<warmup;i++){
+          d.seek(false,7);
+          if(state()!==reference)throw Error("Warm-up changed the pose");
+          capture();
+        }
         const before=capture();
         function compare(t){
           const result=capture();
@@ -56,6 +62,7 @@ async function main(){
               ", first byte "+first+", PNG equality "+(result.png===before.png));
           return true;
         }
+        if(warmup){d.seek(false,7);compare("one static redraw at 7")}
         for(const box of switches){
           box.click();if(state()!==reference)throw Error(box.name+" changed the route");
           box.click();if(!box.checked||state()!==reference)throw Error(box.name+" could not restore");
@@ -72,8 +79,8 @@ async function main(){
         const stats=d.inspect().stats;
         document.getElementById("audit").click();
         const audit=!document.getElementById("inspection").hidden;
-        return {tierCounts:tiers,layers:switches.length,restored,audit,meshes:stats.meshes};
-      });
+        return {warmup,tierCounts:tiers,layers:switches.length,restored,audit,meshes:stats.meshes};
+      },process.argv.includes("--warmup")?40:0);
       console.log(scene,report);
       assert.equal(report.audit,true);
       assert.ok(report.meshes>0&&report.layers>5&&report.restored);

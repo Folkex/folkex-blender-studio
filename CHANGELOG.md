@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.110.0 · Visible detail budgets and the 79-pair gallery · 29 December 2026
+
+- Visible tree clusters share instance buffers. The three routes spend less on distant foliage, stone and facade details. The gallery packages 79 lossless comparisons and four demos.
+- [Matched image, film and timings](docs/interactive.md#v110).
+- Ship a [79-pair gallery](downloads/make-it-real-gallery.zip) with four playable demos, [cumulative films](docs/interactive.md#from-095-to-0110) and [device checks](docs/interactive.md#0110-desktop-and-input-checks).
+
 ## 0.109.0 · Sun transmission across the landscape · 29 December 2026
 
 - A projected cloud sheet modulates opaque materials and water highlights across the valley and port. The winter course uses a softer overcast field.

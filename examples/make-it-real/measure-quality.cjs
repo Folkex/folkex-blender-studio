@@ -23,6 +23,42 @@ async function main(){
     await page.goto(pathToFileURL(resolve(process.argv[2],"index.html")).href);
     await page.waitForFunction(()=>!!window.demo);
     await page.evaluate(async()=>{await window.demo.game.ready});
+    if(process.argv.includes("--sustained")){
+      const report=await page.evaluate(async()=>{
+        const d=window.demo,select=document.getElementById("tier"),play=document.getElementById("play");
+        select.value="auto";select.dispatchEvent(new Event("change"));d.seek(false,6);
+        const pose=d.state(),initial=d.resources(),windows=[];
+        const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+        const first=await tick();play.click();
+        let last=first;
+        while(last-first<2000)last=await tick();
+        const start=last;
+        for(let i=1;i<=6;i++){
+          const levels={},ms=[];
+          while(last-start<20000*i){
+            if(document.hidden)throw Error("Sustained replay lost focus");
+            const now=await tick();
+            const tier=document.getElementById("mode").textContent.split(" · ").at(-1);
+            levels[tier]=(levels[tier]||0)+1;
+            ms.push(now-last);last=now;
+          }
+          ms.sort((a,b)=>a-b);
+          const intervals=ms.length;
+          windows.push({end:20*i,intervals,levels,p95:+ms[Math.ceil(.95*intervals)-1].toFixed(1),
+            missed:ms.filter(v=>v>1000/60).length,...d.resources()});
+        }
+        play.click();d.seek(true,6);d.seek(false,6);
+        if(JSON.stringify(d.state())!==JSON.stringify(pose))throw Error("Sustained replay changed the return pose");
+        return {initial,windows,recovered:d.resources()};
+      });
+      assert.deepEqual(errors,[]);
+      for(const row of report.windows){
+        assert.ok(row.intervals>0&&Number.isFinite(row.p95)&&row.textures>0&&row.instanceBytes>0);
+        assert.ok(Object.keys(row.levels).every(k=>["high","medium","low"].includes(k)));
+      }
+      fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+"\n",{flag:"wx"});
+      console.log("Checked 120 seconds of adaptive replay and the return pose");return;
+    }
     let baseline;
     for(const level of ["high","low","ultra","medium"]){
       const [idle,total]=cpu();

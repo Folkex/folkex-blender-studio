@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Build the offline review from the current ledger and four fresh example bundles."""
 from pathlib import Path
+from io import BytesIO
 import json
 import re
 import subprocess
@@ -33,6 +34,7 @@ process.stdout.write(source.outputFiles[0].text);
 
 
 def build(folder):
+    from PIL import Image
     folder.mkdir(parents=True)
     (folder / "preview").mkdir()
     files = ["index.html", "Folkex-MIT.txt", "Three-MIT.txt"]
@@ -44,9 +46,16 @@ def build(folder):
     template = (HERE / "gallery.html").read_text(encoding="utf-8")
     (folder / "index.html").write_text(template.replace("/* bundle */", code).replace("{{current}}", "0." + REVISIONS[-1]), encoding="utf-8", newline="\n")
     for name in PAIRS:
-        rel = f"preview/mir-{name}.png"
+        rel = f"preview/mir-{name}.webp"
         files.append(rel)
-        (folder / rel).write_bytes((ROOT / "docs" / rel).read_bytes())
+        source = ROOT / "docs" / "preview" / f"mir-{name}.png"
+        with Image.open(source) as original:
+            packed = BytesIO()
+            original.save(packed, format="WEBP", lossless=True, quality=70, method=3, exact=True)
+            with Image.open(packed) as result:
+                if original.size != result.size or original.convert("RGBA").tobytes() != result.convert("RGBA").tobytes():
+                    raise ValueError(f"Changed pixels in {name}")
+            (folder / rel).write_bytes(packed.getvalue())
     for demo in DEMOS:
         files.append(f"{demo}/index.html")
         args = ["flight.cjs"] if demo == "flight" else ["play.cjs", demo]
@@ -62,6 +71,8 @@ def build(folder):
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    if package.stat().st_size >= 100 * 1024 * 1024:
+        raise ValueError("Split the offline review before publishing")
     print(f"{len(files)} offline files, {package.stat().st_size} bytes")
 
 

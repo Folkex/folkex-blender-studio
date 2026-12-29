@@ -877,7 +877,7 @@ Run `node skills/folkex-blender-studio/scripts/project.mjs examples/make-it-real
 
 [Download the gallery](../../downloads/make-it-real-gallery.zip?raw=1), extract it and open `index.html`. Keep the preview and demo folders beside it. File previews inside a ZIP may not run scripts. Use a WebGL 2 browser for the demos.
 
-To rebuild from the repository, use the Node dependencies above and Python 3.11+. Pick new output folders. The builder includes the 59 release pairs and five earlier studies, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
+To rebuild from the repository, use the Node dependencies above and Python 3.11+ and Pillow with WebP support (tested with Pillow 13.0.0). Pick new output folders. The builder includes the 74 release pairs and five earlier studies, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
 
 ```sh
 python examples/make-it-real/gallery.py build/gallery
@@ -917,7 +917,7 @@ Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 --pyth
 | High | 0.88 | 8 | 80% | 192 × 448 |
 | Ultra | 1.24 | 18 | 100% | 240 × 560 |
 
-These settings target the three interactive routes. The original glacial demo retains its existing controls. The 0.95 gallery stores 64 comparison images and reports offline. Each release video is available separately from GitHub.
+These settings target the three interactive routes. The original glacial demo retains its existing controls. The 0.110 gallery stores 79 lossless WebP comparison images and reports offline. Each release video is available separately from GitHub.
 
 For a summary still, run the comparison with a trusted base commit and append `--still`. Example command for the pursuit from 0.36 to 0.50 is `node examples/make-it-real/compare-release.cjs chase build/overall-chase 2cbcdfcf8284 0.50.0 10 balance --still`. This mode checks the matched state and switches, then exits before timing and movie export. Use `coast` at 6 seconds with `life` or `rally` at 5 seconds with `ruts` in separate folders.
 
@@ -992,3 +992,34 @@ node examples/make-it-real/measure-quality.cjs build/review-gallery/chase build/
 ```
 
 For a pixel discrepancy, run `node examples/make-it-real/diagnose-pixels.cjs build/review-gallery chase`. This separate report compares raw channels at seven seconds on three static frames, every layer disabled and restored individually, and nine returns. The first changed byte is zero-based in the WebGL buffer. Bounds are inclusive pixel coordinates from the top left. Review `changedFrames` and `differences` even when the command completes. Any game state drift or capture error stops the command. Keep `verify-scenes.cjs` as the strict equality test.
+
+## Terrain, habitats and the working port
+
+At 0.110.0, reproduce the [three cumulative pairs](../../docs/interactive.md#from-095-to-0110) using the same offline procedure and a checkout with 0.95.0 in its history. Leave each destination absent until the command creates it.
+
+```sh
+node examples/make-it-real/compare-release.cjs chase build/all110chase c0ee9280730a 0.110.0 6 profile --motion
+node examples/make-it-real/compare-release.cjs rally build/all110rally c0ee9280730a 0.110.0 10.4 glaze --motion
+node examples/make-it-real/compare-release.cjs coast build/all110coast c0ee9280730a 0.110.0 6.5 districtForm --motion
+```
+
+Omit `--motion` for paired performance testing. The primary study measures each version three times on High, in AB, BA, AB order. Per-route preset checks seek the whole route in four seconds per tier. The independent Auto run uses normal playback with a two-second warm-up. The `--secondary` option skips the six primary samples. From 0.99 onward it also records a 480-frame comparison. All video capture is separate from measurement.
+
+For an uninterrupted two-minute Auto session on the pursuit route, run `node examples/make-it-real/measure-quality.cjs build/play110/chase build/soak110.json --sustained` on the extracted gallery. The report uses six consecutive 20 s windows after warm-up. Instance storage counts the backing arrays for transforms and colours, including inactive pools. Renderer texture and geometry counts exclude browser overhead. They do not estimate total GPU memory.
+
+The offline builder verifies the decoded dimensions and RGBA bytes of every WebP against the tracked PNG. It stores four local scenes, the ledger and all 79 pairs without the video files. The archive needs no network connection to open. Use the separate film links when online. Presets, state comparisons and touch checks use the same commands as in the previous section.
+
+### Cold and warmed pixel checks
+
+Keep the initial-frame tests and the warmed tests separate. These commands use the same 0.110 gallery extracted to `build/play110`. Each verifier starts its own browser process. The shared mode keeps one context across the three routes. The default runs retain their strict failure status even if a subsequent warm-up passes.
+
+```sh
+node examples/make-it-real/verify-scenes.cjs build/play110
+node examples/make-it-real/verify-scenes.cjs build/play110 --shared
+node examples/make-it-real/diagnose-pixels.cjs build/play110 chase --static
+node examples/make-it-real/diagnose-pixels.cjs build/play110 chase
+node examples/make-it-real/verify-scenes.cjs build/play110 --warmup
+node examples/make-it-real/verify-scenes.cjs build/play110 --shared --warmup
+```
+
+The static diagnostic compares 64 redraws with the initial High framebuffer at 7 s, without changing any controls. A peak of one means one step in an 8-bit colour channel. The optional warm-up renders and reads 40 frames at that same pose before establishing its own reference and testing a further static redraw. Both verifiers still require identical RGBA bytes and PNG data on return. The diagnostic reports changed values without certifying a pass. Run these checks outside timing and video capture.

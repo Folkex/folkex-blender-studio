@@ -79,6 +79,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.101.0](#v101) | Grass, brush and low moss | [Still](preview/mir-101.png) · [Movie](video/mir-101.mp4?raw=1) | 16.4 → 13.5 |
 | [0.102.0](#v102) | Sheltered groves and saplings | [Still](preview/mir-102.png) · [Movie](video/mir-102.mp4?raw=1) | 10.1 → 10.2 |
 | [0.103.0](#v103) | Forked winter crowns and snow load | [Still](preview/mir-103.png) · [Movie](video/mir-103.mp4?raw=1) | 13.4 → 13.3 |
+| [0.104.0](#v104) | Glaze, tread and rear deposits | [Still](preview/mir-104.png) · [Movie](video/mir-104.mp4?raw=1) | 10.2 → 13.3 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -2080,3 +2081,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `tips` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check103 7817740c939a 0.103.0 8.1 tips`.
 
 ![Forked winter crowns and snow load at 8.1 s, 0.102.0 left and 0.103.0 right](preview/mir-103.png)
+
+<a id="v104"></a>
+
+## 0.104.0 · Glaze, tread and rear deposits
+
+**[rally · 20 s comparison video](video/mir-104.mp4?raw=1)** · 0.103.0 → 0.104.0 · Still at 10.4 s.
+
+Snow pickup on the rear body follows wheel contact, recent slip and distance on ice. Ruts and ridges interrupt the road reflection. Compare the clean start with the rear body at entry, mid-patch and exit. The tape is sampled at 60 Hz for the existing replay. The reflection stays separate from body deposits. The normalized deposit factor rose from zero to 0.69233 at 240.4 m, fell to 0.42669 at 312.3 m, and rose to 0.66323 at 387.6 m. Seeking back to 312.3 m produced 0.42669 again. These are visual coefficients.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.103.0 | 6.6 | 10.2 | 36 / 3153 | 2,815,494 | 308 | 86.3% |
+| 0.104.0 | 6.7 | 13.3 | 49 / 2580 | 2,815,494 | 308 | 95.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 10.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.103.0 | 1 | 6.6 | 10.0 | 8 / 3443 | 87.6% |
+| 0.103.0 | 2 | 6.6 | 10.2 | 36 / 3153 | 86.3% |
+| 0.103.0 | 3 | 6.7 | 10.2 | 31 / 2867 | 90.4% |
+| 0.104.0 | 1 | 6.7 | 13.3 | 49 / 2580 | 95.1% |
+| 0.104.0 | 2 | 6.7 | 13.3 | 42 / 2712 | 94.5% |
+| 0.104.0 | 3 | 3.4 | 6.8 | 2 / 4514 | 60.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1119 frames) · Medium 6.7 ms (995 frames) · High 10.0 ms (810 frames) · Ultra 9.9 ms (836 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.8 ms with 2 late intervals in 4493. Tier counts {'high': 4493}.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `glaze` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check104 46e33ba9c590 0.104.0 10.4 glaze`.
+
+![Glaze, tread and rear deposits at 10.4 s, 0.103.0 left and 0.104.0 right](preview/mir-104.png)

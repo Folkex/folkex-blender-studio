@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Three new editable Blender crowns add split tips, snapped limbs and irregular snow load, with matching colour and depth deformation.",
+    "release_notes": "Snow pickup on the rear body follows wheel contact, recent slip and distance on ice. Ruts and ridges interrupt the road reflection.",
     "countries": []
   }
 }

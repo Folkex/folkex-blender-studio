@@ -4268,5 +4268,145 @@ export const releases=[
         "frames": 407
       }
     ]
+  },
+  {
+    "id": "104",
+    "topic": "Ice Run",
+    "name": "Glaze, tread and rear deposits",
+    "demo": "rally",
+    "time": 10.4,
+    "release": "0.104.0",
+    "before": "0.103.0",
+    "after": "0.104.0",
+    "note": "Snow pickup on the rear body follows wheel contact, recent slip and distance on ice. Ruts and ridges interrupt the road reflection.",
+    "tip": "Compare the clean start with the rear body at entry, mid-patch and exit. The tape is sampled at 60 Hz for the existing replay. The reflection stays separate from body deposits. The normalized deposit factor rose from zero to 0.69233 at 240.4 m, fell to 0.42669 at 312.3 m, and rose to 0.66323 at 387.6 m. Seeking back to 312.3 m produced 0.42669 again. These are visual coefficients.",
+    "base": "46e33ba9c590",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.2,
+        "overBudget": 36,
+        "frames": 3153
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 49,
+        "frames": 2580
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 8,
+          "frames": 3443,
+          "systemBusy": 87.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.2,
+          "overBudget": 36,
+          "frames": 3153,
+          "systemBusy": 86.3
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 31,
+          "frames": 2867,
+          "systemBusy": 90.4
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 49,
+          "frames": 2580,
+          "systemBusy": 95.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 42,
+          "frames": 2712,
+          "systemBusy": 94.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 2,
+          "frames": 4514,
+          "systemBusy": 60.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 308,
+        "triangles": 2815494,
+        "estimatedImmutable2DMiB": 18.19
+      },
+      {
+        "draws": 308,
+        "triangles": 2815494,
+        "estimatedImmutable2DMiB": 18.19
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 4493
+      },
+      "intervals": 4493,
+      "median": 3.4,
+      "p95": 6.8,
+      "missed": 2
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1119
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 995
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 810
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 9.9,
+        "frames": 836
+      }
+    ]
   }
 ];

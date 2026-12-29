@@ -284,6 +284,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Forked winter crowns and snow load.** Build `forest_kit.py` in a blank Blender session with auto-execution disabled. Reopen the self-contained nursery before packing. Use the eleventh `nursery.update` argument for the three winter forms. Colour and depth share the wind, load and size-dependent fade. Keep the low-detail mesh beyond the transition. [See 0.103.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v103).
 
+**Glaze, tread and rear deposits.** Use the third `wheelSnow.update` argument and pass its returned load to `patina.update`. Supply four wheel offsets and a 2.25 s contact history. The sample assumes four grounded wheels, a 260–370 m ice patch and route distance in metres. Filter airborne contacts in hosts with suspension. [See 0.104.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v104).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

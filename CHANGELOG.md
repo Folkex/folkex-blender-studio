@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.104.0 · Glaze, tread and rear deposits · 29 December 2026
+
+- Snow pickup on the rear body follows wheel contact, recent slip and distance on ice. Ruts and ridges interrupt the road reflection.
+- [Matched image, film and timings](docs/interactive.md#v104).
+
 ## 0.103.0 · Forked winter crowns and snow load · 29 December 2026
 
 - Three new editable Blender crowns add split tips, snapped limbs and irregular snow load, with matching colour and depth deformation.

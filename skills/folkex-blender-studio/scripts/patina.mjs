@@ -71,7 +71,7 @@ export function patina(T,root,names){
     m.customProgramCacheKey=()=>cache+"|weathered-plate-v1";
     m.onBeforeCompile=function(s,r){
       hook.call(this,s,r);
-      Object.assign(s.uniforms,{flightSkin:optics,fitted:panels,wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
+      Object.assign(s.uniforms,{carShell:{value:m.name.startsWith("Rally")||m.name==="Trim steel"&&names.includes("Rally enamel")},flightSkin:optics,fitted:panels,wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
       s.vertexShader="attribute vec3 bodyLocal; uniform bool fitted; varying vec3 surfaceP;\n"+s.vertexShader.replace("#include <begin_vertex>",`
         #include <begin_vertex>
         surfaceP=fitted?bodyLocal:position;
@@ -79,7 +79,7 @@ export function patina(T,root,names){
       s.fragmentShader=`varying vec3 surfaceP;
         uniform sampler2D wearTile;
         uniform float wearAmount,roadSalt,coatFamily;
-        uniform bool outerSkin,fitted,flightSkin;
+        uniform bool outerSkin,fitted,flightSkin,carShell;
       `+s.fragmentShader.replace("#include <color_fragment>",`
         #include <color_fragment>
         vec2 surfaceUV=vec2(surfaceP.x+surfaceP.y*.41,surfaceP.z+surfaceP.y*.8);
@@ -133,7 +133,7 @@ export function patina(T,root,names){
             float control=min(abs(chord-.73),abs(chord-.824));
             float seam=min(rib*6.22,control*max(.6,5.92-4.81*span));
             float along=rib*6.22<control?surfaceP.z:surfaceP.x;
-            if(roadSalt>0.){
+            if(carShell){
               seam=min(abs(surfaceP.y-.97),min(abs(surfaceP.z+.74),abs(surfaceP.z-1.36)));
               seam=min(seam,abs(abs(surfaceP.x)-.79));
               along=surfaceP.x+surfaceP.y;
@@ -166,7 +166,7 @@ export function patina(T,root,names){
           }else if(coatFamily>1.5){
             float stain=smoothstep(.1,.8,plate.b);
             diffuseColor.rgb*=mix(vec3(.64,.78,1.),vec3(1.,.77,.51),stain);
-            if(fitted&&roadSalt==0.){
+            if(fitted&&!carShell){
               float heat=smoothstep(2.98,4.72,surfaceP.z)*(1.-smoothstep(.6,.92,abs(abs(surfaceP.x)-.96)));
               diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.67,.42,.24),vec3(.25,.34,.63),stain),heat);
               stain=mix(stain,.79,heat);

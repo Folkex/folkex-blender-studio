@@ -24,3 +24,17 @@ test("wheel trails follow the driven line without leaking future turns",()=>{
   const first=cuts.data.slice();cuts.stamp(frames,frames[2]);cuts.stamp(frames,p);
   assert.deepEqual(first,cuts.data);
 });
+
+import {snowLoad} from "../skills/folkex-blender-studio/scripts/impressions.mjs";
+test("Deposits follow fresh contact distance and slip, decay on ice and rewind cleanly",()=>{
+  const tyres=[-1,1].flatMap(x=>[-1,1].map(z=>({x,z})));
+  const load=(slip,d,v=20,hz=60)=>{
+    const poses=Array.from({length:2*hz+1},(_,i)=>({slip,x:0,d:d+i*v/hz,t:i/hz,steer:0}));
+    const at=now=>snowLoad(poses,now,tyres,()=>0,()=>0);
+    const a=at(poses.at(-1));assert.equal(at(poses[0]),0);
+    assert.equal(at(poses.at(-1)),a);return a;
+  };
+  assert.equal(load(1,20,0),0);
+  assert.ok(load(.1,30)<load(.8,30));assert.ok(load(.2,30)>load(.2,290));
+  assert.ok(Math.abs(load(.3,30)-load(.3,30,20,120))<.01);
+});

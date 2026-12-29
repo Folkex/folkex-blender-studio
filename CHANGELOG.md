@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.122.0 · Physical reveals around curved windows · 29 December 2026
+
+- Tall metal jambs and projecting stone sills follow the curved marina facades. The nearest sections show physical returns as the jet passes. Double doors sit behind sheltered entrances on the quay side.
+- [Matched image, film and timings](docs/interactive.md#v122).
+
 ## 0.121.0 · Quay setbacks and a signal gallery · 29 December 2026
 
 - Shallower blocks open a sightline to a copper signal gallery over the twin tower. Different setbacks and roof heights separate the three harbour districts.

@@ -255,6 +255,50 @@ export function wallGrid(w,l,shape="box"){
   const length=arc[steps],wrap=bays(length);
   return {front,flank,wrap,arc:arc.map(x=>x/length*wrap)};
 }
+// Locate the exact edge of the 20-sided facade at each registered pane.
+// Box dimensions follow the horizontal tangent, vertical and outward normal.
+export function marinaEntry(part){
+  if(part.shape!=="box"||part.h<2.7||part.l<4.5)return {piers:[],rails:[],glass:[]};
+  const {x,z,w,h,y}=part,base=y-h/2,side=Math.sign(x);
+  const face=x-side*w*.5,door=Math.min(h-.39,2.57);
+  const piers=[],rails=[],glass=[];
+  // A sheltered double entrance on the quay side of the podium, 1.08 m
+  // behind the fascia. Keep the sill within a step of the pavement.
+  for(const sign of [-1,1]){
+    rails.push([face-side*.62,base+.5*door,z+sign*1.54,1.31,door,.29]);
+    glass.push([face-side*.13,base+.5*door,z+sign*.67,.16,door-.06,1.27]);
+    piers.push([face-side*.24,base+1.14,z+sign*.17,.082,.64,.065]);
+  }
+  rails.push([face-side*.72,base+door+.15,z,1.57,.30,3.71]);
+  piers.push([face-side*.18,base+.5*door,z,.11,door,.074]);
+  return {piers,rails,glass};
+}
+export function roundReveals(part){
+  const {w,l,h,x,y,z}=part,{arc,wrap}=wallGrid(w,l,"round");
+  if(![h,x,y,z].every(Number.isFinite)||h<=0)throw RangeError("Invalid curved facade");
+  const rails=[],piers=[],offsets=[];
+  const steps=arc.length-1,tau=Math.PI*2;
+  for(let k=0,i=0;k<wrap;k++){
+    while(i<steps-1&&k>arc[i+1])i++;
+    const a=i*tau/steps,b=(i+1)*tau/steps;
+    const dx=w*.5*(Math.sin(b)-Math.sin(a)),dz=l*.5*(Math.cos(b)-Math.cos(a));
+    const s=(k-arc[i])/(arc[i+1]-arc[i]);
+    const yaw=Math.atan2(-dz,dx),nx=Math.sin(yaw),nz=Math.cos(yaw);
+    const u=x+w*.5*Math.sin(a)+s*dx,v=z+l*.5*Math.cos(a)+s*dz;
+    offsets.push([u,v]);
+    piers.push([u+nx*.34,y,v+nz*.34,.19,h,.88,0,null,{yaw}]);
+  }
+  const floors=Math.max(1,Math.floor(h*.284)),pitch=h/floors;
+  for(let i=0;i<steps;i++){
+    const a=tau*i/steps,b=tau*(i+1)/steps;
+    const dx=w*.5*(Math.sin(b)-Math.sin(a)),dz=l*.5*(Math.cos(b)-Math.cos(a));
+    const yaw=Math.atan2(-dz,dx),nx=Math.sin(yaw),nz=Math.cos(yaw);
+    const u=x+w*.5*Math.sin(a)+dx*.5,v=z+l*.5*Math.cos(a)+dz*.5;
+    for(let j=0;j<floors;j++)rails.push([u+nx*.31,y-.5*h+pitch*(j+.19),v+nz*.31,
+      Math.hypot(dx,dz)+.25,.21,.93,0,null,{yaw}]);
+  }
+  return {piers,rails,offsets};
+}
 export function plantRoom(lot,part){
   const {x,z,w,l,y,h}=part,base=y+h/2+.31;
   const plant=[],grilles=[];
@@ -485,8 +529,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   function batch(parent,rows,color,metalness=.12,geometry=new T.BoxGeometry()){
     const material=new T.MeshStandardMaterial({color,roughness:.34,metalness});
     const mesh=new T.InstancedMesh(geometry,material,rows.length);
-    rows.forEach(([x,y,z,w,h,d,r=0,tint],i)=>{
-      pose.position.set(x,y,z);pose.scale.set(w,h,d);pose.rotation.z=r;pose.updateMatrix();
+    rows.forEach(([x,y,z,w,h,d,r=0,tint,turn],i)=>{
+      pose.position.set(x,y,z);pose.scale.set(w,h,d);pose.rotation.set(0,turn?.yaw??0,r);pose.updateMatrix();
       mesh.setMatrixAt(i,pose.matrix);
       if(tint)mesh.setColorAt(i,tint);
     });
@@ -776,6 +820,35 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         });
       }
     }
+    if(regional==="beacon"){
+      const wraps=lots.filter(a=>a.row<=1).flatMap(lot=>skyline(lot,regional).sections)
+        .filter(p=>p.shape==="round"&&p.h>3).map(roundReveals);
+      const entries=lots.filter(l=>l.row===0&&l.zone==="marina").map(l=>skyline(l,regional))
+        .filter(a=>a.sections.some(p=>p.shape==="round")).map(a=>marinaEntry(a.sections[0]));
+      for(const [field,tone,metal,roughness] of [["glass",0x1e3846,.54,.13],["piers",0x657c81,.77,.24],["rails",0xd4c4aa,.09,.72]]){
+        const rows=wraps.concat(entries).flatMap(r=>r[field]||[]).sort((a,b)=>b[2]-a[2]);
+        if(!rows.length)continue;
+        const mesh=batch(relief,rows,tone,metal);
+        mesh.material.roughness=roughness;
+        const initial=mesh.instanceMatrix.array.slice();
+        mesh.computeBoundingSphere();
+        let key="";
+        streetDetail.push((z,radius,options)=>{
+          const centre=Math.round(z/18)*18,reach=Math.min(radius,231);
+          mesh.visible=!!(options.wraps&&deepBays.value);
+          if(!mesh.visible||key===centre+"/"+reach)return;
+          key=centre+"/"+reach;
+          let a=0,b=rows.length;
+          while(a<b&&rows[a][2]>centre+64)a++;
+          while(b>a&&rows[b-1][2]<centre-reach)b--;
+          mesh.count=b-a;
+          if(mesh.count){
+            mesh.instanceMatrix.array.set(initial.subarray(16*a,16*b));
+            mesh.instanceMatrix.needsUpdate=true;
+          }
+        });
+      }
+    }
     oldBands=batch(edition,bands,0xe1d6bd);batch(edition,caps,0x9ba6ac);
     batch(edition,rims,0xe0d6c4,.2,new T.CylinderGeometry(.5,.5,1,20));
     if(masts.length)batch(edition,masts,0xb7cdd3,.61);
@@ -842,7 +915,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     for(const {edition,regional,relief,oldBands,streetDetail} of panes){
       edition.visible=regional===editionKey;
       if(!edition.visible)continue;
-      if(e.reveals)for(const stage of streetDetail)stage(z,radius);
+      if(e.reveals)for(const stage of streetDetail)stage(z,radius,e);
       relief.visible=!!e.reveals;oldBands.visible=!relief.visible;
     }
     grain.value=!!e.quays;

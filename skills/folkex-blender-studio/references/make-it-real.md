@@ -332,6 +332,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Quay setbacks and a signal gallery.** Use skyline(lot, 'beacon') with the matching bankProfile and setback calculations. Keep the gallery ribs on the tower and measure their envelope before a flight. Use the shuffled sheet to check recognition before reading the key. [See 0.121.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v121).
 
+**Physical reveals around curved windows.** Use roundReveals on round sections built from the same twenty-sided mesh as wallGrid. The calculated arc locations keep jambs at integer bay edges. Cull them by station and dispose the instanced hardware with the building layer. Preserve the original optical recess behind the new outer frame. Use marinaEntry on the box podium under an oval terrace. [See 0.122.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v122).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

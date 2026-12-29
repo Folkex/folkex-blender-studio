@@ -222,3 +222,40 @@ test("one supported harbour beacon, three landmarks and in-parcel setbacks",()=>
   }
   assert.equal(n,3);assert.equal(beacons,1);
 });
+
+import {roundReveals,wallGrid as openingGrid} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("the jambs close one full arc and the sills follow actual facets",()=>{
+  let bays=0;
+  for(const lot of quayPlan().lots.filter(l=>l.row<=1)){
+    for(const p of facePlan(lot,"beacon").sections)if(p.shape==="round"&&p.h>3){
+      const r=roundReveals(p);
+      assert.equal(r.piers.length,openingGrid(p.w,p.l,"round").wrap);
+      assert.equal(new Set(r.offsets.map(v=>v.join("/"))).size,r.piers.length);
+      assert.equal(r.rails.length,20*Math.max(1,Math.floor(p.h*.284)));
+      for(const a of [...r.piers,...r.rails]){
+        assert.ok(a.slice(0,7).every(Number.isFinite)&&Number.isFinite(a[8].yaw));
+        assert.ok(Math.abs(a[0])-a[3]/2>54);
+      }
+      bays+=r.piers.length;
+    }
+  }
+  assert.ok(bays>10);
+});
+
+import {marinaEntry} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("recessed doors fit the marina podiums and face the channel",()=>{
+  let doors=0;
+  for(const lot of quayPlan().lots.filter(l=>l.row===0&&l.zone==="marina")){
+    const p=facePlan(lot,"beacon").sections[0],e=marinaEntry(p);
+    if(!e.glass.length)continue;
+    doors++;
+    assert.equal(e.glass.length,2);
+    const g=e.glass[0],s=e.rails[0];
+    assert.ok(Math.abs(g[0])-g[3]/2-(Math.abs(s[0])-s[3]/2)>1);
+    for(const [x,y,z,w,h,l] of [...e.piers,...e.glass,...e.rails]){
+      assert.ok(Math.abs(x)-w/2>54&&Math.abs(z-p.z)+l/2<=p.l/2);
+      assert.ok(Math.abs(y-p.y)+h/2<p.h/2+.001);
+    }
+  }
+  assert.ok(doors>0);
+});

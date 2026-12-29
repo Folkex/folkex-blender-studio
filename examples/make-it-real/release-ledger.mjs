@@ -6868,5 +6868,155 @@ export const releases=[
         "frames": 453
       }
     ]
+  },
+  {
+    "id": "122",
+    "topic": "Port flight",
+    "name": "Physical reveals around curved windows",
+    "demo": "coast",
+    "time": 9.1,
+    "release": "0.122.0",
+    "before": "0.121.0",
+    "after": "0.122.0",
+    "note": "Tall metal jambs and projecting stone sills follow the curved marina facades. The nearest sections show physical returns as the jet passes. Double doors sit behind sheltered entrances on the quay side.",
+    "tip": "Follow the edge of the nearest oval terrace. The window recess is implied by projecting physical frames around the existing glass surface. Compare metal and stone at grazing angles.",
+    "base": "9ac1240c1d33",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.2,
+        "overBudget": 6,
+        "frames": 2424
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.2,
+        "overBudget": 4,
+        "frames": 2563
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2901,
+          "systemBusy": 82.9
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.2,
+          "overBudget": 6,
+          "frames": 2424,
+          "systemBusy": 88.2
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 13,
+          "frames": 2367,
+          "systemBusy": 90.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 4,
+          "frames": 2563,
+          "systemBusy": 87
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 2613,
+          "systemBusy": 84.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.9,
+          "overBudget": 6,
+          "frames": 2613,
+          "systemBusy": 83.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 234,
+        "triangles": 1004262,
+        "estimatedImmutable2DMiB": 41.66
+      },
+      {
+        "draws": 243,
+        "triangles": 1030722,
+        "estimatedImmutable2DMiB": 42.0
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2274
+      },
+      "intervals": 2274,
+      "median": 9.9,
+      "p95": 13.4,
+      "missed": 18
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1059
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 535
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 468
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 399
+      }
+    ]
   }
 ];

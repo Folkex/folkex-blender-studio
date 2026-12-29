@@ -97,6 +97,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.119.0](#v119) | A wooded approach to the port | [Still](preview/mir-119.png) · [Movie](video/mir-119.mp4?raw=1) | 10.2 → 10.0 |
 | [0.120.0](#v120) | Lower snow-laden boughs | [Still](preview/mir-120.png) · [Movie](video/mir-120.mp4?raw=1) | 10.0 → 10.0 |
 | [0.121.0](#v121) | Quay setbacks and a signal gallery | [Still](preview/mir-121.png) · [Movie](video/mir-121.mp4?raw=1) | 13.4 → 16.6 |
+| [0.122.0](#v122) | Physical reveals around curved windows | [Still](preview/mir-122.png) · [Movie](video/mir-122.mp4?raw=1) | 13.2 → 10.2 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2890,3 +2891,40 @@ The High samples varied from 12.9 to 23.3 ms on the prior build and from 13.4 to
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `beacon` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check121 6f49d4d217d3 0.121.0 6.5 beacon`.
 
 ![Quay setbacks and a signal gallery at 6.5 s, 0.120.0 left and 0.121.0 right](preview/mir-121.png)
+
+<a id="v122"></a>
+
+## 0.122.0 · Physical reveals around curved windows
+
+**[coast · 20 s comparison video](video/mir-122.mp4?raw=1)** · 0.121.0 → 0.122.0 · Still at 9.1 s.
+
+Tall metal jambs and projecting stone sills follow the curved marina facades. The nearest sections show physical returns as the jet passes. Double doors sit behind sheltered entrances on the quay side. Follow the edge of the nearest oval terrace. The window recess is implied by projecting physical frames around the existing glass surface. Compare metal and stone at grazing angles.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.121.0 | 6.8 | 13.2 | 6 / 2424 | 1,004,262 | 234 | 88.2% |
+| 0.122.0 | 6.7 | 10.2 | 4 / 2563 | 1,030,722 | 243 | 87.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.121.0 | 1 | 6.7 | 10.1 | 1 / 2901 | 82.9% |
+| 0.121.0 | 2 | 6.8 | 13.2 | 6 / 2424 | 88.2% |
+| 0.121.0 | 3 | 6.8 | 13.3 | 13 / 2367 | 90.2% |
+| 0.122.0 | 1 | 6.7 | 10.2 | 4 / 2563 | 87.0% |
+| 0.122.0 | 2 | 6.7 | 10.1 | 5 / 2613 | 84.4% |
+| 0.122.0 | 3 | 6.7 | 10.9 | 6 / 2613 | 83.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1059 frames) · Medium 10.1 ms (535 frames) · High 13.3 ms (468 frames) · Ultra 13.4 ms (399 frames). The normal-speed High runs are above. · [Earlier view of the marina at 7.7 s](preview/mir-122-side.png) Normal-speed Auto p95 was 13.4 ms with 18 late intervals in 2274. Tier counts {'high': 2274}.
+
+The first two rows contain 21 eligible curved sections with 406 jambs and 660 sill segments before range culling. Nine podiums receive a sheltered doorway. Check the left bank at 7.7 s and 9.1 s. The door on the nearest oval block and the jambs against the sky are easiest to see at 9.1 s. The glazing remains a twenty-sided wrap. The measured sample adds nine draws across all passes. The test does not measure per-fragment overdraw.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `wraps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check122 9ac1240c1d33 0.122.0 9.1 wraps`.
+
+![Physical reveals around curved windows at 9.1 s, 0.121.0 left and 0.122.0 right](preview/mir-122.png)

@@ -71,6 +71,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.93.0](#v93) | Doorsteps and quay waterlines | [Still](preview/mir-93.png) · [Movie](video/mir-93.mp4?raw=1) | 6.7 → 6.7 |
 | [0.94.0](#v94) | Shared sky light and snow in the beams | [Still](preview/mir-94.png) · [Movie](video/mir-94.mp4?raw=1) | 13.3 → 10.1 |
 | [0.95.0](#v95) | Distance budgets and the 64-pair gallery | [Still](preview/mir-95.png) · [Movie](video/mir-95.mp4?raw=1) | 13.4 → 13.3 |
+| [0.96.0](#v96) | Side valleys and broken mountain profiles | [Still](preview/mir-96.png) · [Movie](video/mir-96.mp4?raw=1) | 10.1 → 13.3 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -1772,3 +1773,40 @@ The governor stayed at High for all three automatic sweeps. System load during t
 Emulated touch at 360 × 800, 390 × 844 and 844 × 390 covers steering, release, HUD space and layout. No authorized Android device was attached. Phone performance, sustained heat and battery consumption remain unmeasured.
 
 [Method](../examples/make-it-real/README.md#surface-scale-vegetation-and-architecture) · [Skill guide](../skills/folkex-blender-studio/references/make-it-real.md#route-review)
+
+<a id="v96"></a>
+
+## 0.96.0 · Side valleys and broken mountain profiles
+
+**[chase · 20 s comparison video](video/mir-96.mp4?raw=1)** · 0.95.0 → 0.96.0 · Still at 6 s.
+
+A sequence of side valleys opens the pursuit route between high buttresses and lower forested shoulders. The new visual bank has its own planting and debris samples. Look past the right wing at the lower shelf and follow the trees around the left bend. The sampled terrain check covers both aircraft paths at all 480 replay poses on 105 points per bank. It checks a lateral envelope and the river toe. It does not simulate wing collisions.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.95.0 | 9.8 | 10.1 | 2 / 2369 | 1,270,614 | 217 | 79.4% |
+| 0.96.0 | 9.9 | 13.3 | 10 / 2221 | 2,566,768 | 229 | 86.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.6 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.95.0 | 1 | 6.7 | 10.1 | 6 / 2565 | 87.0% |
+| 0.95.0 | 2 | 9.7 | 10.2 | 7 / 2367 | 84.5% |
+| 0.95.0 | 3 | 9.8 | 10.1 | 2 / 2369 | 79.4% |
+| 0.96.0 | 1 | 9.9 | 13.3 | 10 / 2221 | 86.1% |
+| 0.96.0 | 2 | 9.9 | 13.2 | 2 / 2240 | 81.2% |
+| 0.96.0 | 3 | 10.0 | 13.3 | 13 / 2104 | 79.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.9 ms (740 frames) · Medium 10.1 ms (568 frames) · High 13.4 ms (387 frames) · Ultra 16.7 ms (377 frames). The normal-speed High runs are above.
+
+Geometry checks at the same camera pose. [Clay 0.95.0](preview/mir-96-clay-a.png) · [Clay 0.96.0](preview/mir-96-clay-b.png) · [Outline 0.95.0](preview/mir-96-outline-a.png) · [Outline 0.96.0](preview/mir-96-outline-b.png)
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `profile` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check96 c0ee9280730a 0.96.0 6 profile`.
+
+![Side valleys and broken mountain profiles at 6 s, 0.95.0 left and 0.96.0 right](preview/mir-96.png)

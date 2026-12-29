@@ -82,7 +82,26 @@ export function escarpment(seed=85){
     return [side*(Math.abs(x)-Math.min(u*.69,shelf)),h,t];
   };
 }
-export function highlands(T,bend,{seed=85,scarps=false}={}){
+// Reshape only the visual bank. Keep the toe, route and original host sampler untouched.
+export function spurSection(d,x,h){
+  if(h<=6)return [x,h];
+  const s=Math.sign(x),r=Math.abs(x);
+  const ramp=t=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
+  const pulse=(t,w)=>Math.exp(-((t/w)**2));
+  const along=d+(.33*r+62)*s+31*Math.sin(.013*d+s);
+  const cut=Math.max(pulse(along-232,111),pulse(along-932,157),
+    pulse(along-1780,198),pulse(along-2550,139),pulse(along-3320,119));
+  const relief=ramp((h-6)/52),back=ramp((r-310)/275);
+  const fold=.5+.5*Math.sin(along*.017+1.8*s+.47*Math.sin(r*.053));
+  const face=.84+.31*fold-.87*cut;
+  const shoulder=28+.18*r+17*fold;
+  const open=Math.max(8,Math.min(h*face,shoulder+.26*h*fold)+.08*h);
+  const near=h*face*(1-cut)+open*cut;
+  const crown=h*.91+74*Math.sin(along*.024+s*1.1)+125*fold;
+  const crest=near*(1-back)+Math.max(60,crown)*back;
+  return [s*(r+relief*(1-back)*(14+cut*119+12*fold)),h+(crest-h)*relief];
+}
+export function highlands(T,bend,{seed=85,scarps=false,profile=false}={}){
   const sample=scarps?escarpment(seed):relief(seed),noise=field(seed+2),root=new T.Group(),points=[],stones=[];
   const stone=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.87});
   const w=104,h=920,updates=[];
@@ -92,7 +111,8 @@ export function highlands(T,bend,{seed=85,scarps=false}={}){
     for(let i=0;i<v.count;i++){
       const row=Math.floor(i/(w+1)),col=i%(w+1);
       const d=-160+row*5+(noise(i,side)-.5)*2.4;
-      const [x,y]=sample(d,col/w,side);
+      const raw=sample(d,col/w,side);
+      const [x,y]=profile?spurSection(d,raw[0],raw[1]):raw;
       v.setXYZ(i,bend(d)+x,y,-d);
     }
     geo.computeVertexNormals();

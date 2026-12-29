@@ -129,3 +129,21 @@ test("Sorted debris sits inside its source triangle with finer stones near water
   }
   assert.equal(kinds.size,3);
 });
+
+import {spurSection} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+import {tape as replay} from "../examples/make-it-real/track.mjs";
+test("visual spurs keep the river toe and both flight envelopes through the full replay",()=>{
+  const pose=replay(),wall=escarpment();
+  let changed=0;
+  for(let i=0;i<480;i++){
+    const p=pose(i/24);
+    for(const [d,dx] of [[p.d*4.5,p.x*1.9],[p.d*4.5+75,4*Math.sin(p.t)]])
+      for(const side of [-1,1])for(let j=0;j<=104;j++){
+        const [x,h]=wall(d,j/104,side),[xx,y]=spurSection(d,x,h);
+        assert.ok(Number.isFinite(y)&&xx*side>=Math.abs(x)&&Math.abs(xx-dx)>14);
+        if(h<=6)assert.deepEqual([xx,y],[x,h]);
+        if(h-y>50)changed++;
+      }
+  }
+  assert.ok(changed>5000);
+});

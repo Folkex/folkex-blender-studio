@@ -28,10 +28,20 @@ class GalleryTests(unittest.TestCase):
             for name in licenses:
                 self.assertIn(b"Permission is hereby granted", bundle.read(name))
 
+    def test_gallery_numeric_order_across_three_digits(self):
+        import runpy
+        builder = runpy.run_path(str(ROOT / "examples/make-it-real/gallery.py"))
+        series = [{"id": str(n), "before": f"0.{n-1}.0", "after": f"0.{n}.0"} for n in range(37, 111)]
+        ids = builder["successive"](series)
+        self.assertEqual(ids[62:64], ("99", "100"))
+        self.assertEqual(ids[-1], "110")
+        with self.assertRaises(ValueError):
+            builder["successive"](sorted(series, key=lambda v: v["id"]))
+
     def test_route_comparisons_and_repeated_samples(self):
         script = (ROOT / "examples/make-it-real/release-ledger.mjs").read_text(encoding="utf-8")
         ledger = json.loads(script.split("export const releases=", 1)[1].strip().removesuffix(";"))
-        for n in range(81, 96):
+        for n in range(81, len(ledger)+37):
             entry = ledger[n-37]
             self.assertEqual(entry["id"], str(n))
             self.assertEqual([len(g) for g in entry["highPairs"]], [3, 3])

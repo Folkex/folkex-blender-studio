@@ -3155,5 +3155,135 @@ export const releases=[
         "frames": 372
       }
     ]
+  },
+  {
+    "id": "96",
+    "topic": "Mountain pursuit",
+    "name": "Side valleys and broken mountain profiles",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.96.0",
+    "before": "0.95.0",
+    "after": "0.96.0",
+    "note": "A sequence of side valleys opens the pursuit route between high buttresses and lower forested shoulders. The new visual bank has its own planting and debris samples.",
+    "tip": "Look past the right wing at the lower shelf and follow the trees around the left bend. The sampled terrain check covers both aircraft paths at all 480 replay poses on 105 points per bank. It checks a lateral envelope and the river toe. It does not simulate wing collisions.",
+    "base": "c0ee9280730a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.8,
+        "p95Ms": 10.1,
+        "overBudget": 2,
+        "frames": 2369
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.3,
+        "overBudget": 10,
+        "frames": 2221
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 6,
+          "frames": 2565,
+          "systemBusy": 87
+        },
+        {
+          "medianMs": 9.7,
+          "p95Ms": 10.2,
+          "overBudget": 7,
+          "frames": 2367,
+          "systemBusy": 84.5
+        },
+        {
+          "medianMs": 9.8,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2369,
+          "systemBusy": 79.4
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 10,
+          "frames": 2221,
+          "systemBusy": 86.1
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.2,
+          "overBudget": 2,
+          "frames": 2240,
+          "systemBusy": 81.2
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.3,
+          "overBudget": 13,
+          "frames": 2104,
+          "systemBusy": 79.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 217,
+        "triangles": 1270614,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 229,
+        "triangles": 2566768,
+        "estimatedImmutable2DMiB": 20.62
+      }
+    ],
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.9,
+        "frames": 740
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 568
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 387
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 377
+      }
+    ]
   }
 ];

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.96.0 · Side valleys and broken mountain profiles · 29 December 2026
+
+- A sequence of side valleys opens the pursuit route between high buttresses and lower forested shoulders. The new visual bank has its own planting and debris samples.
+- [Matched image, film and timings](docs/interactive.md#v96).
+
 ## 0.95.0 · Distance budgets and the 64-pair gallery · 29 December 2026
 
 - Visible rock groups share instance buffers, projected tree sizes trim redundant winter geometry and facade detail scales with quality. New shore plants receive terrain shadows. The refreshed gallery contains 59 release pairs and five earlier studies.

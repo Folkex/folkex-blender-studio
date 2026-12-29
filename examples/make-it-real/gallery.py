@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Folkex
 # SPDX-License-Identifier: MIT
-"""Build the offline review from sixty-four published pairs and four fresh example bundles."""
+"""Build the offline review from the current ledger and four fresh example bundles."""
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
@@ -9,7 +10,18 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PAIRS = ("replay", "rally", "harbour", "pursuit", "forest") + tuple(map(str, range(37, 96)))
+def successive(entries):
+    ids = []
+    for n, study in enumerate(entries, 37):
+        if (study["id"], study["before"], study["after"]) != (str(n), f"0.{n-1}.0", f"0.{n}.0"):
+            raise ValueError(f"Broken comparison chain at {n}")
+        ids.append(str(n))
+    return tuple(ids)
+
+
+source = (HERE / "release-ledger.mjs").read_text(encoding="utf-8")
+REVISIONS = successive(json.loads(source.split("export const releases=", 1)[1].strip().rstrip(";")))
+PAIRS = ("replay", "rally", "harbour", "pursuit", "forest") + REVISIONS
 DEMOS = ("flight", "rally", "coast", "chase")
 BUNDLE = """
 const esbuild=require("esbuild"), path=require("node:path"), fs=require("node:fs");
@@ -30,7 +42,7 @@ def build(folder):
                             cwd=HERE, check=True, stdout=subprocess.PIPE)
     code = result.stdout.decode("utf-8").replace("</script", r"<\/script")
     template = (HERE / "gallery.html").read_text(encoding="utf-8")
-    (folder / "index.html").write_text(template.replace("/* bundle */", code), encoding="utf-8", newline="\n")
+    (folder / "index.html").write_text(template.replace("/* bundle */", code).replace("{{current}}", "0." + REVISIONS[-1]), encoding="utf-8", newline="\n")
     for name in PAIRS:
         rel = f"preview/mir-{name}.png"
         files.append(rel)

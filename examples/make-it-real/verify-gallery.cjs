@@ -19,8 +19,10 @@ async function main(){
     const tabs=page.locator("#tabs button"),range=page.locator("#divider");
     assert.equal(await tabs.count(),5);
     await page.evaluate(async()=>{await Promise.all([...document.images].map(im=>im.decode()))});
-    await page.screenshot({path:path.join(dir,"comparison-95.png"),fullPage:true});
-    for(let n=37;n<=95;n++){
+    const newest=Number(await page.locator("#release").inputValue());
+    assert.ok(Number.isSafeInteger(newest)&&newest>=95);
+    await page.screenshot({path:path.join(dir,"comparison-"+newest+".png"),fullPage:true});
+    for(let n=37;n<=newest;n++){
       await page.selectOption("#release",String(n));
       await page.evaluate(()=>Promise.all([...document.images].map(im=>im.decode())));
       assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth===1920&&im.naturalHeight===580)));
@@ -34,7 +36,7 @@ async function main(){
       }
       assert.equal(await range.inputValue(),"50");
     }
-    console.log("Verified 59 successive release pairs and movie destinations");
+    console.log("Verified",newest-36,"successive release pairs and movie destinations");
     const expected=[[3.4,13.4],[6.7,16.7],[3.5,6.8],[6.8,10],[6.7,6.7]];
     for(let i=0;i<5;i++){
       await tabs.nth(i).click();

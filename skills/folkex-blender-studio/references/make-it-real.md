@@ -268,6 +268,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Distance budgets and the 64-pair gallery.** Use `range` with `balance` in the example policy. Pool only visible groups with the same geometry and detail. Keep the family and distance boundaries independent. Reserve the close scan for higher tiers and test the original, fixed and automatic modes. [See 0.95.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v95).
 
+**Side valleys and broken mountain profiles.** Use `highlands(T,bend,{scarps:true,profile:true})` and keep the host collision sampler unchanged. Build the grove and debris from that bank. The demonstration retains both bank sets for a reversible switch, increasing setup memory. [See 0.96.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v96).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

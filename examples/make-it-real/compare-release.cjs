@@ -156,8 +156,8 @@ async function run(){
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
       fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
     }
-    if(["benches","quarters"].includes(effect)){
-      const targets=scene==="chase"?[.4,6,16.7]:[2.55,6.5,9.1];
+    if(["benches","quarters","profile","districtForm"].includes(effect)){
+      const targets=scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       for(const t of targets)for(const mode of ["clay","outline"]){
         for(const i of [0,1]){
           const data=await page.evaluate(({i,t,mode,scene})=>{

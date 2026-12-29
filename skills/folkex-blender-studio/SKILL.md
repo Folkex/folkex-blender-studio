@@ -124,6 +124,8 @@ Reopen the resulting Blender file and inspect the matching PNG. For motion, play
 
 ## Animation, shots and physical effects
 
+When contact slides, a turn flips or a loop catches, use [Motion review](references/motion-review.md). Track a named point in the support space. Compare evaluated joints and skin at and between keys, check the repeat interval, then verify the exported result. For a held pose check the load and silhouette from the shot camera.
+
 Use [Creature shots](references/creature-shots.md) for jaw clearance, scale stamps, retopology, UDIM paint, Rigify controls, facial weights, planted feet and light group reconstruction. For a missed glance, a shivering hold or a lost breath after baking, compare the relevant curves with the evaluated pose. For production previews [plan full-speed checks](references/creature-shots.md#a-quick-preview-misses-a-pop) around contacts, swaps and endpoints with [shot_review.py](scripts/shot_review.py). Keep complete lesson review and final delivery checks separate.
 
 For inactive corrective drivers, eyelid clearance, mirrored limbs, IK or inherited motion, trace [rigging](references/rigging.md) before interpreting the action. For shot continuity, approach timing, camera travel, transitions, sound or grading, read [shot planning](references/shot-planning.md). For rigid or soft bodies, cloth, fluid, dynamic paint, particles, force fields and missing caches, read [physics](references/physics.md). Distinguish the configuration, the observed result and any untested production proposal.

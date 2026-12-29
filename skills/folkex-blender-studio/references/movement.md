@@ -2,6 +2,12 @@
 
 Read a reference in two coordinate systems. World space reveals slipping and support. Body space reveals the swing arc and local joint timing. Record the reference frame rate, camera direction and any cuts before measuring. Save observations separately from proposed timing.
 
+## Read the pose before the curves
+
+Keep the shot camera beside the working view. In a spare solid viewport, use flat lighting, a uniform color and a contrasting background. Read the figure at delivery size. Look for an accidental tangent between the jaw and a paw, a lost thumb or a tail that continues the outline of a leg. Leave a small opening where the shape should be identifiable. Check the lit version again after each change.
+
+For a walk, follow the displacement of the chest relative to the body across the descent. A change in the spacing between poses can suggest a delayed response even when both minima share a frame. Track the elbow, wrist and closest part of the paw separately. Test both passes near the flank, including the inner digits. Compare left and right with the expected phase offset. [Measure contact and the repeat](motion-review.md) before changing the cycle length.
+
 ## Recover the walk
 
 1. Mark the first load-bearing contact, full support, toe roll, last contact and swing apex for each paw. A lifted heel does not mean the toe has left the ground. Mark an occluded event as uncertain.

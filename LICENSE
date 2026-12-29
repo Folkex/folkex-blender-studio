@@ -49,6 +49,45 @@ SPDX-License-Identifier: GPL-3.0-or-later
     examples/make-it-real/forest_kit.py
     examples/make-it-real/coachwork.py
     tests/check_animation.py
+    tests/motion/active_weights.py
+    tests/motion/bake_contact.py
+    tests/motion/bendy_export.py
+    tests/motion/component_shift.py
+    tests/motion/cut.py
+    tests/motion/cycle_seam.py
+    tests/motion/edge_contact.py
+    tests/motion/facets.py
+    tests/motion/four_limit.py
+    tests/motion/framing.py
+    tests/motion/hold.py
+    tests/motion/idle_corrective.py
+    tests/motion/join_keys.py
+    tests/motion/libraries.py
+    tests/motion/nla.py
+    tests/motion/ownership.py
+    tests/motion/paired_link.py
+    tests/motion/panel_routes.py
+    tests/motion/partial_turn.py
+    tests/motion/path_rate.py
+    tests/motion/placement.py
+    tests/motion/planted.py
+    tests/motion/roll_distance.py
+    tests/motion/roll_parity.py
+    tests/motion/root_motion.py
+    tests/motion/route_names.py
+    tests/motion/sightline.py
+    tests/motion/spacing.py
+    tests/motion/stack.py
+    tests/motion/stance.py
+    tests/motion/strip_edges.py
+    tests/motion/subframe.py
+    tests/motion/support_change.py
+    tests/motion/surface_ray.py
+    tests/motion/target_blend.py
+    tests/motion/transfer.py
+    tests/motion/turn_cadence.py
+    tests/motion/turn_path.py
+    tests/motion/two_inputs.py
     tests/check_dependencies.py
     tests/check_scene.py
     tests/check_studio.py

@@ -194,10 +194,11 @@ class Distribution(unittest.TestCase):
                     "examples/make-it-real/radiance_edit.py",
                     "examples/make-it-real/summit.py", "examples/make-it-real/coachwork.py",
                     "examples/make-it-real/forest_kit.py"}
+        expected.update(path.relative_to(ROOT).as_posix() for path in (ROOT / "tests/motion").glob("*.py"))
         listed = {line.strip() for line in files["LICENSE"].decode().splitlines()
                   if line.strip().endswith(".py")}
         self.assertEqual(listed, expected)
-        for path in (sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "tools").glob("*.py"))
+        for path in (sorted((ROOT / "tests").rglob("*.py")) + sorted((ROOT / "tools").glob("*.py"))
                      + sorted((ROOT / "examples").rglob("*.py"))):
             files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
         for path in ("scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", "scripts/airflow.mjs", "scripts/valley.mjs", "scripts/radiance.mjs", "scripts/ray_water.mjs", "scripts/spray.mjs", "scripts/cfd.cu", "scripts/path_light.cu", "scripts/shore_flip.cu", "scripts/caustic.cu"):

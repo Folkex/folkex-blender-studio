@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.119.1 · Contact, pose and motion checks · 29 December 2026
+
+- Follow a point from a keyed pose through constraints, skinning, baking and export with the [motion review guide](skills/folkex-blender-studio/references/motion-review.md). Check support changes, apparent reversals, loop timing and camera visibility.
+- Run 39 [independent Blender experiments](docs/workflows.md#verification) against generated fixtures, together or by name. The install archives include the guide and keep the experiments in the source checkout.
+- Keep the [gallery from 0.119.0](docs/interactive.md#v119). Check the exact archive and timing ledger for this patch alongside the existing comparisons.
+
 ## 0.119.0 · A wooded approach to the port · 29 December 2026
 
 - A sheltered grove moves across the old port on approach. Broader crowns and clustered colour follow the slope. The exposed bank retains larger gaps.

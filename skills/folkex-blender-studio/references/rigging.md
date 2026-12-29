@@ -680,6 +680,12 @@ For overlapping plates, follow just part of the adjacent joint's local motion on
 
 Inspect the active slot, channel paths and the recipient's rotation mode. A location curve on a matching name can work while keyed Euler components are inactive on a quaternion recipient. Check the actual keyed channels on both sides before converting anything. On a disposable copy, match the source mode, sample a keyed turn and its midpoint, then return to the original setup. For a production conversion, preserve the evaluated motion and verify it again after export.
 
+## Verify a handoff at three levels
+
+Keep one pose with a twist, one with a bend and a third with both. First check local bone axes and the evaluated endpoints. Next compare the surface through the bend. Finally reimport the export in a clean session, inspect its joint hierarchy and compare those same points in a common space. A visible match at the roots can hide a change at a finger, and a matching surface can hide a different set of roots.
+
+When an engine limits bone influences, test the target limit on a copy. Find the vertex with the largest change under relative rotation and record the weights it lost. If a corrective child disturbs the rest of the motion at zero input, check whether its initial share came from a bone with a different transform. See [Motion review](motion-review.md#rig-changes-alter-the-result) for isolated checks.
+
 ## Transfer between families
 
 Describe intent with semantic actions and landmarks. Keep rig bindings, local axes, useful ranges, contact offsets and timing adjustments in a separate mapping for each body plan. An absent ear, extra tail or folded wing changes the available cues. Do not require an animal to have a particular bone for an intent to exist. Carry the shared action revision with the binding. Changes to a shared action require review of all affected bindings, including existing characters.

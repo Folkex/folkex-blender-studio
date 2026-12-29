@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Folkex
 # SPDX-License-Identifier: MIT
+from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
@@ -72,7 +73,16 @@ class GalleryTests(unittest.TestCase):
         ledger = json.loads(script.split("export const releases=", 1)[1].strip().removesuffix(";"))
         docs = (ROOT / "docs/interactive.md").read_text(encoding="utf-8")
         last = json.loads((ROOT / "directory/plugin.json").read_text(encoding="utf-8"))["version"]
-        self.assertEqual(ledger[-1]["release"], last)
+        # A skill-only patch must preserve its parent gallery and measurement history.
+        if last == "0.119.1":
+            self.assertEqual(ledger[-1]["release"], "0.119.0")
+            self.assertEqual(sha256(script.encode("utf-8")).hexdigest(),
+                             "c11ea144f552176f74370918a5bedac321992f145982b43b251a7e9c6eaa1dbf")
+            self.assertEqual(sha256((ROOT / "downloads/make-it-real-gallery.zip").read_bytes()).hexdigest(),
+                             "28d725f7a3b81e31b34ae1c95126c43e51cfe6b6ba5ea6a9ce9eae09fbb832cf")
+            self.assertIn("## " + last + " · ", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+        else:
+            self.assertEqual(ledger[-1]["release"], last)
         self.assertEqual(len(ledger), int(last.split(".")[1])-36)
         for n, entry in enumerate(ledger, 37):
             with self.subTest(n=n):

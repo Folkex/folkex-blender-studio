@@ -10,7 +10,7 @@ Bring a character to life. Give a product convincing materials. Match light acro
   &nbsp; · &nbsp; <a href="#install">Install</a>
   &nbsp; · &nbsp; <a href="#studio-gallery">Gallery</a>
   &nbsp; · &nbsp; <a href="#make-it-real">Make It Real</a>
-  &nbsp; · &nbsp; <a href="docs/workflows.md#choose-a-guide">18 field guides</a>
+  &nbsp; · &nbsp; <a href="docs/workflows.md#choose-a-guide">20 field guides</a>
 </p>
 
 ## Make It Real
@@ -205,6 +205,8 @@ Trace the path to the teal door as trees, flowers and a cottage fill the little 
 
 All six studies share a camera, three lights and a linen floor. The bundled scripts create editable scenes and matching previews in Blender 5.3. [Rebuild the six studies](docs/workflows.md#rebuild-the-gallery) · [Explore the portrait garden](docs/workflows.md#portrait-garden)
 
+[Trace a motion problem](skills/folkex-blender-studio/references/motion-review.md) from a sliding toe, a flipped turn or a rough loop to the first place the motion changes. The [source checkout](docs/workflows.md#verification) includes 39 independent Blender experiments.
+
 [Diagnose a creature shot](skills/folkex-blender-studio/references/creature-shots.md) when a blink pulls the forehead, an animation layer stops the breathing or a preview skips a contact. The [frame planner](skills/folkex-blender-studio/references/creature-shots.md#a-quick-preview-misses-a-pop) gives you short ranges to inspect at full speed.
 
 ### Seasonal landscapes
@@ -266,6 +268,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.119.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.119.1 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

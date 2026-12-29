@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {jetTrim} from "./trim-data.mjs";
 import {woodland} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
@@ -18,6 +19,7 @@ export function create(T,renderer){
   const player=driver(),jet=aircraft(),lead=aircraft(),tail=wake(T),rand=random(452);
   tail.points.position.z=4.99;jet.add(tail.points);
   const kit=trim(T,jet,jetTrim);
+  const weather=patina(T,jet,["Enamel white","Enamel signal","Aluminum rim","Metal charcoal","Trim steel"]);
   const sun=new T.DirectionalLight(0xffdeae,2.65);
   sun.position.set(-.52,.58,-.7);
   const layers=outdoorLayers(T,{cloudSteps:48,cover:.51,altitude:1250,Reflector,
@@ -96,7 +98,7 @@ export function create(T,renderer){
     // A constant 1/35 s shutter interval remains reproducible at any refresh rate.
     aim(previous,Math.max(0,d-4.5*p.speed/35),offset);
     flight(jet,d,offset,-.19*p.steer);flight(lead,d+75,4*Math.sin(p.t),0);
-    kit.root.visible=!!e.trim;
+    weather.update(e.wear);kit.root.visible=!!e.trim;
     jet.userData.exhaust(p.t,false);lead.userData.exhaust(p.t,true);
     tail.update(p.t,e.particles?4.5*p.speed:0);
     valley.root.visible=pines.visible=!!e.ridges;legacy.visible=trees.visible=!e.ridges;
@@ -106,7 +108,7 @@ export function create(T,renderer){
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
   return {world,...player,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+    layers:[["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

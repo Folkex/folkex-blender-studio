@@ -4,6 +4,7 @@
 export function coupe(T){
   const root=new T.Group(),wheels=[],lamps=[];
   const paint=new T.MeshStandardMaterial({color:0xff4c16,metalness:.25,roughness:.27});
+  paint.name="Rally enamel";
   const dark=new T.MeshStandardMaterial({color:0x112034,roughness:.38});
   const rubber=new T.MeshStandardMaterial({color:0x11141c,roughness:.82});
   const glass=new T.MeshStandardMaterial({color:0x163554,metalness:.55,roughness:.12});

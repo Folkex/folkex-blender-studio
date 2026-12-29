@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {jetTrim} from "./trim-data.mjs";
 import {harbour,channelWater} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
@@ -35,7 +36,7 @@ export function create(T,renderer){
   const plate=new T.WebGLRenderTarget(1280,720,{type:T.HalfFloatType,samples:0});
   const screen=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
   screen.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:plate.texture,depthTest:false})));
-  let finish;
+  let finish,weather;
   function draw(p,flags,before){
     const e=before?{}:flags,t=p.t,z=-p.d*3.23,x=11*Math.sin(t*.91)+p.x*2.6;
     const y=39+7*Math.sin(.68*t)+Math.max(0,t-13)*7;
@@ -45,17 +46,19 @@ export function create(T,renderer){
     camera.position.set(x+6*Math.cos(t*.65),y+8,z+25);
     camera.lookAt(x*.77,y-2,z-22);
     camera.rotateZ(.052*Math.sin(t*.91));
+    if(Boolean(e.finish)!==Boolean(finish)){weather?.dispose();weather=null}
     if(e.finish&&!finish)finish=surfacePass(T,jet,{"Enamel white":"enamel","Enamel signal":"signal",
       Glass:"canopy","Aluminum rim":"alloy","Metal charcoal":"graphite"});
     else if(!e.finish&&finish){finish.restore();finish=null}
-    city.update(e);air.sky.visible=!!e.clouds;air.update(t);
+    weather??=patina(T,jet,["Enamel white","Enamel signal","Aluminum rim","Metal charcoal","Trim steel"]);
+    weather.update(e.wear);city.update(e);air.sky.visible=!!e.clouds;air.update(t);
     water.prepare(world,camera,t,e);
     renderer.setRenderTarget(plate);
     try{renderer.render(world,camera)}finally{renderer.setRenderTarget(null)}
     renderer.render(screen,ortho);
   }
   return {world,...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
-    layers:[["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
+    layers:[["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
       ["reflections","Water reflections"],["waves","Wave normals"],["clouds","Cloud volume"],["finish","Jet surfaces"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.23*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};

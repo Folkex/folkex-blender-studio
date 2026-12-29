@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+[Weathered vehicle finishes](references/make-it-real.md#weathered-vehicle-finishes) · Layer scored metal, varied surface roughness and road residue over the named finishes of both vehicles.
+
 [Blender vehicle details](references/make-it-real.md#blender-vehicle-details) · Fit Blender-authored nozzle rings, hinges, lamp guards, slats and exhaust trim to the original jet and coupe.
 
 [Wind in the pines](references/make-it-real.md#wind-in-the-pines) · Build instanced crowns with irregular branch sprays, wind and distance-based detail for the pursuit valley.

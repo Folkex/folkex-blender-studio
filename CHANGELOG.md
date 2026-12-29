@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.40.0 · Weathered vehicle finishes · 29 December 2026
+
+- Layer scored metal, varied surface roughness and road residue over the named finishes of both vehicles.
+- See the [matched comparison and validation](docs/interactive.md#v40).
+
 ## 0.39.0 · Blender vehicle details · 29 December 2026
 
 - Fit Blender-authored nozzle rings, hinges, lamp guards, slats and exhaust trim to the original jet and coupe.

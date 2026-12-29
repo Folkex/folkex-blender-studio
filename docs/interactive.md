@@ -13,6 +13,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.37.0](#v37) | Alpine terrain | [Still](preview/mir-37.png) · [Movie](video/mir-37.mp4?raw=1) | 10.1 → 10.1 |
 | [0.38.0](#v38) | Wind in the pines | [Still](preview/mir-38.png) · [Movie](video/mir-38.mp4?raw=1) | 6.8 → 6.8 |
 | [0.39.0](#v39) | Blender vehicle details | [Still](preview/mir-39.png) · [Movie](video/mir-39.mp4?raw=1) | 9.9 → 6.9 |
+| [0.40.0](#v40) | Weathered vehicle finishes | [Still](preview/mir-40.png) · [Movie](video/mir-40.mp4?raw=1) | 10.0 → 9.9 |
 <!-- ledger -->
 
 ## Original studies
@@ -169,3 +170,20 @@ At 6 s the coupe gains louvres, segmented tail lamps, a badge, diffuser fins and
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `trim` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `rally build/check39 51c5940a717c 0.39.0 6 trim`.
 
 ![Blender vehicle details at 6 s, 0.38.0 on the left and 0.39.0 on the right](preview/mir-39.png)
+
+<a id="v40"></a>
+
+## 0.40.0 · Weathered vehicle finishes
+
+**[chase · 20 s comparison video](video/mir-40.mp4?raw=1)** · 0.39.0 → 0.40.0 · Still at 4 s.
+
+Look along the engine panels, leading edges and enamel during a bank. Variation in reflectivity and local scratches breaks up the continuous painted surfaces. The tile uses a fixed local projection, so expect some stretching on curved areas. The car adds salt residue near the lower body.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.39.0 | 6.6 | 10.0 | 0 / 3360 |
+| 0.40.0 | 6.6 | 9.9 | 1 / 3482 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `wear` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check40 677806db9d87 0.40.0 4 wear`.
+
+![Weathered vehicle finishes at 4 s, 0.39.0 on the left and 0.40.0 on the right](preview/mir-40.png)

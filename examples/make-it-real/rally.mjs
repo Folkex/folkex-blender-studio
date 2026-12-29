@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {carTrim} from "./trim-data.mjs";
 import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
@@ -184,11 +185,12 @@ export function create(T,renderer){
     m.onBeforeCompile=function(shader,r){base.call(this,shader,r);hook.call(this,shader,r)};
     m.customProgramCacheKey=()=>m===snow?"road":"club";
   }
+  const weather=patina(T,car.root,["Rally enamel","Trim steel"]);
   const bg=new T.Color(0x9ec7ec);
   function draw(p,e,before,tier="ultra"){
     forest(p.d,tier);
     const v=before?{}:e;
-    kit.root.visible=!!v.trim;
+    weather.update(v.wear,.85);kit.root.visible=!!v.trim;
     const {x,d,t}=p;
     const here=center(d)+x;flags.lamps.value=!!v.beams;flags.origin.value.set(x,d);
     car.root.position.set(here,.015,-d);
@@ -220,7 +222,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,...driver(),adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["trim","Coachwork"],...winterLayers],draw,
+  return {world,...driver(),adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

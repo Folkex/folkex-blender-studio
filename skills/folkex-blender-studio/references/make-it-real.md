@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Weathered vehicle finishes
+
+Use [patina.mjs](../scripts/patina.mjs). After any material replacement, use `patina(T, root, names)` on explicitly named standard or physical materials. Call `update(enabled, residue)` with residue between zero and one. `dispose()` restores the original compiler hooks. The tile uses object-space coordinates in metres. Use separate material instances if only one of several shared objects should change. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v40).
+
 ### Blender vehicle details
 
 Use [trim.mjs](../scripts/trim.mjs). Pass indexed local meshes to `trim(T, parent, parts)` with `[finish, color, metalness, roughness, xyz, indices]` rows. Toggle `root.visible` or call `dispose()` to remove the kit. The parts share the vehicle pivot. Keep the source model and collision shapes intact. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v39).

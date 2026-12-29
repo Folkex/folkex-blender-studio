@@ -392,5 +392,33 @@ export const releases=[
         "frames": 1474
       }
     ]
+  },
+  {
+    "id": "51",
+    "topic": "Mountain pursuit",
+    "name": "Terrain distance bands",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.51.0",
+    "before": "0.50.0",
+    "after": "0.51.0",
+    "note": "Keep continuous riverbank seams while thinning distant terrain and skipping the valley behind the camera.",
+    "tip": "Compare the distant ridge above the lead jet. The near banks retain their original samples. Check the draw table for the reduction in submitted geometry.",
+    "base": "fa41777b93cc",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3489
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3142
+      }
+    ]
   }
 ];

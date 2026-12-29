@@ -104,6 +104,11 @@ async function run(){
       console.log("Verified still only",scene,time);
       return;
     }
+    const geometry=await page.evaluate(t=>demos.map(d=>{
+      d.seek(false,t);
+      const {calls,triangles}=d.stats();return {calls,triangles};
+    }),time);
+    console.log("Draws and geometry",geometry);
     const runs=[];
     for(const i of [0,1]){
       const startCPU=cpu();
@@ -130,7 +135,7 @@ async function run(){
       if(duration>0)row.cpuBusyPct=Math.round(1000*(1-(endCPU.idle-startCPU.idle)/duration))/10;
       console.log(i?"after":"before",row);runs.push(row);check();
     }
-    const report={scene,base,prior,version,time,browser:browser.version(),device,proof,runs};
+    const report={scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
     fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
     const movie=path.join(out,"comparison.mp4");
     encoder=cp.spawn(ff,["-loglevel","error","-f","image2pipe","-framerate","24","-c:v","mjpeg","-i","pipe:0",

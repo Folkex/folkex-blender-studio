@@ -24,6 +24,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.48.0](#v48) | Port traffic and skyline | [Still](preview/mir-48.png) · [Movie](video/mir-48.mp4?raw=1) | 9.9 → 9.9 |
 | [0.49.0](#v49) | Filmic highlights | [Still](preview/mir-49.png) · [Movie](video/mir-49.mp4?raw=1) | 13.4 → 16.7 |
 | [0.50.0](#v50) | Adaptive scene controls | [Still](preview/mir-50.png) · [Movie](video/mir-50.mp4?raw=1) | 16.7 → 17.1 |
+| [0.51.0](#v51) | Terrain distance bands | [Still](preview/mir-51.png) · [Movie](video/mir-51.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -410,3 +411,22 @@ The extracted archive opened all four demos without network requests. The review
 Chromium touch emulation at 360 × 800, 390 × 844 and 844 × 390 checked steering and release, HUD separation and button size on all three routes. Physical phone performance, thermal stability and battery use remain unmeasured. The capture scripts and gallery use original scenes and assets.
 
 The release check passed 52 Node tests. Python ran 154 tests with 150 passes and four camera-runtime skips. The dedicated camera environment then passed all 19 tests in those suites, including the four skipped by the first interpreter. The personal ZIP and both plugin packages passed archive verification.
+
+<a id="v51"></a>
+
+## 0.51.0 · Terrain distance bands
+
+**[chase · 20 s comparison video](video/mir-51.mp4?raw=1)** · 0.50.0 → 0.51.0 · Still at 6 s.
+
+Keep continuous riverbank seams while thinning distant terrain and skipping the valley behind the camera. Compare the distant ridge above the lead jet. The near banks retain their original samples. Check the draw table for the reduction in submitted geometry.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.50.0 | 6.6 | 10.0 | 0 / 3489 | 2,557,938 | 862 | 56.5% |
+| 0.51.0 | 6.7 | 10.0 | 0 / 3142 | 1,742,994 | 862 | 55.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bands` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check51 fa41777b93cc 0.51.0 6 bands`.
+
+![Terrain distance bands at 6 s, 0.50.0 left and 0.51.0 right](preview/mir-51.png)

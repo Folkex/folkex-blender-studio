@@ -126,6 +126,7 @@ export function create(T,renderer){
     tail.update(p.t,e.particles?4.5*p.speed:0);
     valley.root.visible=pines.visible=!!e.ridges;legacy.visible=trees.visible=!e.ridges;
     pine.update(p.t,d,!!(e.wood&&e.ridges&&e.forest),quality.trees);if(pine.root.visible)pines.visible=false;
+    valley.update(d,tier,e.bands&&e.ridges);
     strata.value=!!e.rock;layers.update(p.t);layers.sky.visible=!!e.clouds;forest.visible=!!e.forest;
     lake.visible=!e.river;layers.lake.visible=!!e.river;
     fog.update(p.t,e.mist,quality.fog||tier,quality.strength);air.update(e.air);world.fog.density=e.air ? .00055:.00235;
@@ -134,7 +135,7 @@ export function create(T,renderer){
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
   return {world,scene:"chase",owned:[layers,valley,pine,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+    layers:[["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

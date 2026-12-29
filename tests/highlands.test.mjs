@@ -12,3 +12,12 @@ test("both seeded banks leave room for wings and retain submerged edges",()=>{
     assert.ok(f(d,0,s)[0]*s>=24&&f(d,1,s)[1]>90);
   }
 });
+
+import {bands} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("terrain retains the camera and a full shadow margin",()=>{
+  for(const tier of ["low","medium","high","ultra"])for(let d=0;d<3100;d+=19){
+    const [back,near,mid,end]=bands(d,tier);
+    assert.ok(back<=d-300&&near>d+120&&mid>near&&end>=d+2900);
+  }
+  assert.throws(()=>bands(NaN,"high"));assert.throws(()=>bands(0,"max"));
+});

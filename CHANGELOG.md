@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.51.0 · Terrain distance bands · 29 December 2026
+
+- Keep continuous riverbank seams while thinning distant terrain and skipping the valley behind the camera.
+- [Matched image, film and timings](docs/interactive.md#v51).
+
 ## 0.50.0 · Adaptive scene controls · 29 December 2026
 
 - Coordinate live effect budgets, scene inspection and reversible playback across the pursuit, ice run and port flight.

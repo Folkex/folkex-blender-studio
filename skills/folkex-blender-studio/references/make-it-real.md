@@ -140,6 +140,14 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Environment workflow
+
+Work in metres in the examples. Route station increases along negative Z. Supply a surface query when using a different terrain. Keep ownership of shared textures and simulation data in the host. Check each feature with an independent switch, then replay the combined view.
+
+**Terrain distance bands.** Use [highlands.mjs](../scripts/highlands.mjs) with your route centre function. Call `update(station,tier,enabled)` before drawing. Shared rows retain all bank vertices at transitions. Inspect the far skyline while crossing a 200 m boundary. Widen the rear margin for reverse views. [See 0.51.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v51).
+
+<!-- environment-layers -->
+
 ### Adaptive scene controls
 
 Use [realtime.mjs](../scripts/realtime.mjs). Create `realTime({scene, world, renderer, draw})` with `scene` set to `chase`, `rally` or `coast`. The adapter supplies `draw(pose, flags, original, tier, quality)` with a fresh set of flags. Read `quality` for the tree range, vapour budget, mist, bloom and ocean grid. Use `render(pose, { ...effects, balance: true })`, and pass `true` as the third argument for the original. Only feed `sample(ms)` while the page is visible and playing. Lock a tier for matched timing. `inspect(p95Ms)` produces a scene report without copying scene content. Register only layers the adapter owns via `own(layer)` and call `dispose()` on shutdown. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v50).

@@ -32,10 +32,41 @@ export function relief(seed=85){
     return [side*x,h,n(u/45,z/52)];
   };
 }
+// Change only the index buffer. Adjacent bands always share a complete row.
+export function bands(at,level){
+  const scale={low:.44,medium:.68,high:1,ultra:1.45}[level];
+  if(!scale||!Number.isFinite(at))throw RangeError("Invalid terrain view");
+  const near=200*Math.floor(at/200);
+  return [near-400,near+200+300*scale,near+200+760*scale,near+3200];
+}
+function strips(T,g,w,h){
+  const original=g.index,indices=new T.BufferAttribute(new Uint32Array(original.count),1).setUsage(T.DynamicDrawUsage);
+  let prior="";
+  return (station,tier,enabled)=>{
+    if(!enabled){g.setIndex(original);g.setDrawRange(0,Infinity);prior="";return}
+    const bounds=bands(station,tier),key=bounds.join(",");
+    if(key===prior)return;
+    prior=key;
+    let n=0;
+    for(let y=0;y<h;){
+      const z=y*5-160;
+      if(z<bounds[0]){y++;continue}
+      if(z>=bounds[3])break;
+      const next=Math.min(h,y+(z<bounds[1]?1:z<bounds[2]?3:8));
+      for(let x=0;x<w;x++){
+        const a=y*(w+1)+x,b=next*(w+1)+x;
+        indices.array.set([a,b,a+1,b,b+1,a+1],n);n+=6;
+      }
+      y=next;
+    }
+    indices.clearUpdateRanges();indices.addUpdateRange(0,n);indices.needsUpdate=true;
+    g.setIndex(indices);g.setDrawRange(0,n);
+  };
+}
 export function highlands(T,bend,{seed=85}={}){
   const sample=relief(seed),noise=field(seed+2),root=new T.Group(),points=[],stones=[];
   const stone=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.87});
-  const w=104,h=920;
+  const w=104,h=920,updates=[];
   for(const side of [-1,1]){
     const geo=new T.PlaneGeometry(1,1,w,h),v=geo.attributes.position;
     const colors=new Float32Array(v.count*3),rock=new T.Color(),tree=new T.Color(0x42643c),snow=new T.Color(0xe5eef5);
@@ -59,7 +90,7 @@ export function highlands(T,bend,{seed=85}={}){
       if(y>-.5&&y<6&&q<.46)stones.push([x,y,d,a,q]);
     }
     geo.setAttribute("color",new T.BufferAttribute(colors,3));
-    root.add(new T.Mesh(geo,stone));
+    root.add(new T.Mesh(geo,stone));updates.push(strips(T,geo,w,h));
   }
   const bank=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),
     new T.MeshStandardMaterial({color:0x756e65,flatShading:true}),stones.length);
@@ -69,7 +100,7 @@ export function highlands(T,bend,{seed=85}={}){
     temp.rotation.set(a,q*7,a*.5);temp.updateMatrix();bank.setMatrixAt(i,temp.matrix);
   });
   root.add(bank);
-  return {root,points,dispose(){
+  return {root,points,update(d,tier,active){for(const f of updates)f(d,tier,active)},dispose(){
     root.removeFromParent();root.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose()});
     stone.dispose();bank.material.dispose();
   }};

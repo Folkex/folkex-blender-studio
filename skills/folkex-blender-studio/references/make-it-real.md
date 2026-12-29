@@ -290,6 +290,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Deep window returns and service floors.** Use `revealSet` for straight fronts beside the channel. Match the wall grid and the signed view ray to the frame width. Curved glass uses the measured arc and a shader recess. Skip extra hardware beyond the frontage radius. [See 0.106.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v106).
 
+**Rooms by floor and moving reflections.** Advance `harbour.update` with replay seconds as the fourth argument. Feed the same 46 vehicle positions to the glass and street. The 46 vec4 values add 736 bytes of uniform payload and no new texture or render pass. The local contribution fades between 92 and 213 m. Inspect 1 for interior fill, 2 for reflection and 0 for both. [See 0.107.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v107).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

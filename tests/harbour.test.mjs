@@ -201,3 +201,9 @@ test("Measured returns fit all new straight and curved sections and preserve cle
   }
   assert.equal(old,308);assert.ok(walls>old);
 });
+
+import {quayReflection as reflectionPass,roomShader as glazingRooms} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("Near glazing fades back into the fixed profile with one roof per traffic actor",()=>{
+  assert.match(reflectionPass,/traffic\[46\]/);assert.match(reflectionPass,/smoothstep\(92\.,213\.,range\)/);
+  assert.match(glazingRooms,/floor\(cell.x\/3\.\)/);
+});

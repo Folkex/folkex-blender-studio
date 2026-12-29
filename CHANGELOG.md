@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.107.0 · Rooms by floor and moving reflections · 29 December 2026
+
+- Nearby glazing follows the traffic lanes and shades under projecting edges. Blinds and lamps form groups of three bays per floor.
+- [Matched image, film and timings](docs/interactive.md#v107).
+
 ## 0.106.0 · Deep window returns and service floors · 29 December 2026
 
 - Masonry sills, facade fins, balcony partitions and screened service floors change the shadows on the nearest waterfront buildings.

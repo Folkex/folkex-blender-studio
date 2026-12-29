@@ -82,6 +82,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.104.0](#v104) | Glaze, tread and rear deposits | [Still](preview/mir-104.png) · [Movie](video/mir-104.mp4?raw=1) | 10.2 → 13.3 |
 | [0.105.0](#v105) | Three distinct waterfront profiles | [Still](preview/mir-105.png) · [Movie](video/mir-105.mp4?raw=1) | 10.1 → 10.0 |
 | [0.106.0](#v106) | Deep window returns and service floors | [Still](preview/mir-106.png) · [Movie](video/mir-106.mp4?raw=1) | 10.0 → 10.1 |
+| [0.107.0](#v107) | Rooms by floor and moving reflections | [Still](preview/mir-107.png) · [Movie](video/mir-107.mp4?raw=1) | 10.0 → 9.9 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -2198,3 +2199,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `depthBays` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check106 7dfeee15229f 0.106.0 5.8 depthBays`.
 
 ![Deep window returns and service floors at 5.8 s, 0.105.0 left and 0.106.0 right](preview/mir-106.png)
+
+<a id="v107"></a>
+
+## 0.107.0 · Rooms by floor and moving reflections
+
+**[coast · 20 s comparison video](video/mir-107.mp4?raw=1)** · 0.106.0 → 0.107.0 · Still at 6.5 s.
+
+Nearby glazing follows the traffic lanes and shades under projecting edges. Blinds and lamps form groups of three bays per floor. Track the same bay as it leaves the frame. Moving reflections approximate vehicle roofs on a plane. Small trees, boats and the sides of vehicles are absent from this lookup. The bank atlas supplies off-screen building masses. Diagnostic views isolate the two light contributions within panes, leaving the substrate lit. The grouping is easiest to see on the right of the crossing at 6.5 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.106.0 | 6.6 | 10.0 | 4 / 3367 | 917,526 | 222 | 79.8% |
+| 0.107.0 | 6.6 | 9.9 | 0 / 3712 | 917,526 | 222 | 74.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 17.6 → 18.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.106.0 | 1 | 6.6 | 10.0 | 7 / 3336 | 89.2% |
+| 0.106.0 | 2 | 6.6 | 10.0 | 4 / 3367 | 79.8% |
+| 0.106.0 | 3 | 6.6 | 10.0 | 9 / 3291 | 77.1% |
+| 0.107.0 | 1 | 6.6 | 9.9 | 0 / 3712 | 74.0% |
+| 0.107.0 | 2 | 6.6 | 10.0 | 2 / 3573 | 70.5% |
+| 0.107.0 | 3 | 3.4 | 6.8 | 4 / 3937 | 60.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1158 frames) · Medium 6.7 ms (888 frames) · High 6.8 ms (795 frames) · Ultra 6.8 ms (790 frames). The normal-speed High runs are above. · [Window rooms](preview/mir-107-rooms.png) · [Window glints](preview/mir-107-glints.png) Normal-speed Auto p95 was 9.9 ms with 1 late intervals in 3748. Tier counts {'high': 3748}.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `closeGlass` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check107 1b1260108c92 0.107.0 6.5 closeGlass`.
+
+![Rooms by floor and moving reflections at 6.5 s, 0.106.0 left and 0.107.0 right](preview/mir-107.png)

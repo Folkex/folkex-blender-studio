@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {lane} from "./waterfront.mjs";
 import {swell,crest,surfGrid} from "./swell.mjs";
 // Seeded waterfront layout in metres. Forward is -Z. Keep bridge decks below the flight.
 export function parcels(seed=73,half=54,blocks=18){
@@ -139,6 +140,15 @@ export const roomShader=`
       tone=mix(vec3(1.,.53,.24),vec3(.71,.84,1.),office*.83+.12*seed);
       float mullion=1.-smoothstep(.01,.043,abs(q.x-.5));
       cabinet=max(cabinet,.63*office*mullion*wall);
+      if(closeGlass){
+        float bay=fract(sin(dot(floor(key)+vec2(floor(cell.x/3.),cell.y),vec2(42.13,8.7)))*1761.);
+        float occupancy=.54*floorSeed+.32*bay+.14*seed;
+        lamp=step(mix(.53,.47,office),occupancy);
+        float shadeTop=.29+.55*bay+.09*floorSeed;
+        blind=smoothstep(shadeTop,shadeTop+.043,p.y)*step(.23,floorSeed);
+        cabinet=max(cabinet,wall*step(q.y,.33)*step(.48,fract(q.x*3.+bay)));
+        tone*=mix(vec3(.93,.94,1.1),vec3(1.08,1.,.84),floorSeed);
+      }
     }
     return tone*(.07+lamp*.91)*mix(.37,.76,wall)*floorShade*(1.-cabinet*.68)*(1.-blind*.82)
       +lamp*ceiling*vec3(.42,.327,.218);
@@ -339,7 +349,31 @@ export function bankProfile(lots,blocks,half,regional=false,depth=2){
   return {width,pixels};
 }
 export const quayReflection=`
-  uniform bool neighbours,inhabited;
+  uniform bool neighbours,inhabited,closeGlass,streetCars;
+  uniform int glassView;
+  uniform vec4 traffic[46];
+  // Analytic reflections of sill returns and moving roofs, fading into the bank atlas.
+  vec3 shortRay(vec3 p,vec3 r,vec3 sky,vec2 local,float range){
+    float fade=1.-smoothstep(92.,213.,range);
+    if(fade<=0.)return sky;
+    float hood=smoothstep(.74,.98,local.y)*smoothstep(.04,.46,r.y);
+    vec3 value=mix(sky,vec3(.043,.059,.071),.81*hood);
+    if(streetCars&&r.y<-.045&&p.y<47.){
+      float t=(4.17-p.y)/r.y;
+      vec2 hit=p.xz+t*r.xz;
+      if(t>.02&&t<157.&&abs(abs(hit.x)-64.)<3.3){
+        for(int j=0;j<46;j++){
+          vec4 car=traffic[j];
+          vec2 delta=abs(hit-car.xy);
+          float weight=1.-smoothstep(.75,1.06,max(delta.x/1.02,delta.y/2.1));
+          vec3 paint=car.z<.5?vec3(.49,.061,.027):car.z<1.5?vec3(.05,.102,.18):
+            car.z<2.5?vec3(.64,.63,.56):vec3(.61,.37,.083);
+          value=mix(value,paint,weight*(1.-smoothstep(72.,157.,t)));
+        }
+      }
+    }
+    return mix(sky,value,fade);
+  }
   varying float buildingUse;
   uniform sampler2D bankAtlas;
   uniform vec2 riverSize;
@@ -461,6 +495,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const harbourMap=new T.DataTexture(bankProfile(lots,blocks,half,"signature",5).pixels,width,10);
   const frontageMap=new T.DataTexture(bankProfile(lots,blocks,half,"signature").pixels,width,4);
   harbourMap.needsUpdate=frontageMap.needsUpdate=true;
+  const glassView={value:0},closeGlass={value:false},streetCars={value:false};
+  const traffic={value:Array.from({length:46},()=>new T.Vector4())};
   const occupied={value:false},activeProfile={value:profile};
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
@@ -470,7 +506,9 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
     shader.uniforms.inhabited=occupied;shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
-    shader.uniforms.deepBays=deepBays;shader.uniforms.neighbours=neighbours;
+    shader.uniforms.deepBays=deepBays;
+    Object.assign(shader.uniforms,{glassView,closeGlass,streetCars,traffic});
+    shader.uniforms.neighbours=neighbours;
     shader.uniforms.riverSize={value:[half,blocks*56]};
     shader.uniforms.bankAtlas=activeProfile;
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
@@ -522,6 +560,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         if(neighbours){
           vec2 cell=floor(roomUV);
           float blindKey=fract(sin(dot(cell+blockKey,vec2(76.2,14.8)))*1224.);
+          if(closeGlass)blindKey=fract(sin(dot(vec2(floor(cell.x/3.),cell.y)+floor(blockKey),vec2(42.13,8.7)))*1761.);
           float slat=smoothstep(.52,.91,fract(8.*local.y+blindKey));
           float shades=smoothstep(.61,.64,blindKey)*smoothstep(.34,.38,local.y)*fade;
           vec3 drape=mix(vec3(.052,.061,.064),vec3(.252,.198,.13),slat);
@@ -532,6 +571,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
             sky=mix(sky,vec3(.96,.63,.36),.21*exp(-17.*abs(r.y)));
           }
           sky=districtRay(tower,r,sky);
+          if(closeGlass)sky=shortRay(tower,r,sky,local,length(vViewPosition));
           fresnel=.32+.59*pow(1.-clamp(facing,0.,1.),3.);
           if(inhabited){
             float coating=buildingUse<.5?.119:buildingUse<1.5?.265:.174;
@@ -542,7 +582,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
         diffuseColor.rgb=mix(sill,vec3(.026,.064,.083),pane);
         roughnessFactor=mix(finishRough,neighbours?roughnessFactor:.148,pane);
-        totalEmissiveRadiance+=pane*(sky*fresnel+mix(vec3(.088,.077,.062),interior,fade)*(1.-fresnel));
+        vec3 glassLight=sky*fresnel,roomFill=mix(vec3(.088,.077,.062),interior,fade)*(1.-fresnel);
+        totalEmissiveRadiance+=pane*(glassView==1?roomFill:glassView==2?glassLight:glassLight+roomFill);
       }else if(windowsOn&&roomDepth){
         diffuseColor.rgb*=.77;
       }else if(windowsOn&&facade){
@@ -735,7 +776,15 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   batch(local,decks,0xbb6643);
   batch(local,designs.flatMap(b=>b.frame),0x934531);
   batch(local,designs.flatMap(b=>b.cables),0xe5cea6,.53);
-  return {root,lots,squares,update(e,z=0,radius=Infinity){
+  return {root,lots,squares,inspect(mode=0){
+    if(![0,1,2].includes(mode))throw RangeError("Glazing mode");
+    glassView.value=mode;
+  },update(e,z=0,radius=Infinity,time=0){
+    closeGlass.value=!!(e.closeGlass&&e.interiors&&e.glints&&e.rooms);
+    streetCars.value=!!(e.life&&e.roads);
+    if(closeGlass.value&&streetCars.value)traffic.value.forEach((p,i)=>{
+      const [x,,station]=lane(time,i);p.set(x,station,i%4,1);
+    });
     measured.value=!!(districts&&e.bays&&e.shapes);
     modules.value=!!(e.facades&&measured.value&&e.cladding);
     deepBays.value=!!(modules.value&&e.depthBays&&e.reveals);

@@ -4688,5 +4688,145 @@ export const releases=[
         "frames": 429
       }
     ]
+  },
+  {
+    "id": "107",
+    "topic": "Port flight",
+    "name": "Rooms by floor and moving reflections",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.107.0",
+    "before": "0.106.0",
+    "after": "0.107.0",
+    "note": "Nearby glazing follows the traffic lanes and shades under projecting edges. Blinds and lamps form groups of three bays per floor.",
+    "tip": "Track the same bay as it leaves the frame. Moving reflections approximate vehicle roofs on a plane. Small trees, boats and the sides of vehicles are absent from this lookup. The bank atlas supplies off-screen building masses. Diagnostic views isolate the two light contributions within panes, leaving the substrate lit. The grouping is easiest to see on the right of the crossing at 6.5 s.",
+    "base": "1b1260108c92",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 4,
+        "frames": 3367
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 9.9,
+        "overBudget": 0,
+        "frames": 3712
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 3336,
+          "systemBusy": 89.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3367,
+          "systemBusy": 79.8
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 9,
+          "frames": 3291,
+          "systemBusy": 77.1
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 0,
+          "frames": 3712,
+          "systemBusy": 74
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3573,
+          "systemBusy": 70.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 4,
+          "frames": 3937,
+          "systemBusy": 60.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 222,
+        "triangles": 917526,
+        "estimatedImmutable2DMiB": 17.64
+      },
+      {
+        "draws": 222,
+        "triangles": 917526,
+        "estimatedImmutable2DMiB": 17.97
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3748
+      },
+      "intervals": 3748,
+      "median": 6.6,
+      "p95": 9.9,
+      "missed": 1
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1158
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 888
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 795
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 790
+      }
+    ]
   }
 ];

@@ -214,6 +214,15 @@ async function run(){
         fs.writeFileSync(path.join(out,"plants-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
+    if(effect==="closeGlass"){
+      for(const t of [5.8,6.5,7.7])for(const [i,mode] of ["combined","rooms","glints"].entries()){
+        const data=await page.evaluate(({i,t})=>{
+          const d=demos[1];d.game.windowView(i);d.seek(false,t);
+          const frame=views[1].toDataURL().split(",")[1];d.game.windowView(0);return frame;
+        },{i,t});
+        fs.writeFileSync(path.join(out,mode+"-"+t+".png"),Buffer.from(data,"base64"));
+      }
+    }
     if(effect==="facies"){
       for(const t of [.4,6])for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{

@@ -192,6 +192,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Granular snow and compacted ruts.** Use `pressureSnow` from [winter.mjs](../scripts/winter.mjs) with metre-scale road coordinates and a wheel history mask. Combine `compaction(slip, load)` with current impressions. Calculate the height gradient before divergent fragment discards. Retain the host ice mask and test near a bend. [See 0.71.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v71).
 
+**Blender branch library.** Use `branchMesh(THREE, kind)` in [woodland.mjs](../scripts/woodland.mjs) for fir, spruce, larch and alder (0 to 3). Scale the one-unit crown to real height. Keep the root collar buried and check branches against the sky. Pass the fifth argument to `woodland.update` for near trees. [See 0.72.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v72).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

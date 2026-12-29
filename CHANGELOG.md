@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.72.0 · Blender branch library · 29 December 2026
+
+- Give nearby pursuit trees open tiers of branches, marked bark and varied sprays from a four-tree Blender kit.
+- [Matched image, film and timings](docs/interactive.md#v72).
+
 ## 0.71.0 · Granular snow and compacted ruts · 29 December 2026
 
 - Resolve irregular packed grooves, granular shoulders and chipped tread beneath each wheel. Soften the crystal detail with distance.

@@ -47,6 +47,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.69.0](#v69) | Broken stone and snow caps | [Still](preview/mir-69.png) · [Movie](video/mir-69.mp4?raw=1) | 10.1 → 13.3 |
 | [0.70.0](#v70) | Enamel, glazing and exposed alloy | [Still](preview/mir-70.png) · [Movie](video/mir-70.mp4?raw=1) | 10.1 → 10.2 |
 | [0.71.0](#v71) | Granular snow and compacted ruts | [Still](preview/mir-71.png) · [Movie](video/mir-71.mp4?raw=1) | 10.0 → 10.3 |
+| [0.72.0](#v72) | Blender branch library | [Still](preview/mir-72.png) · [Movie](video/mir-72.mp4?raw=1) | 6.9 → 10.0 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -904,3 +905,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `powder` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check71 c1bfdac0d1a7 0.71.0 5 powder`.
 
 ![Granular snow and compacted ruts at 5 s, 0.70.0 left and 0.71.0 right](preview/mir-71.png)
+
+<a id="v72"></a>
+
+## 0.72.0 · Blender branch library
+
+**[chase · 20 s comparison video](video/mir-72.mp4?raw=1)** · 0.71.0 → 0.72.0 · Still at 4.9 s.
+
+Give nearby pursuit trees open tiers of branches, marked bark and varied sprays from a four-tree Blender kit. Look at the gaps between sprays beside the river. The near library uses folded needle groups. Distant stands keep the simpler canopy. The fourth tree is for broadleaf streets.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.71.0 | 6.6 | 6.9 | 3 / 3334 | 1,511,736 | 184 | 76.3% |
+| 0.72.0 | 6.7 | 10.0 | 9 / 3072 | 1,912,446 | 184 | 65.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 4.9 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1134 frames) · Medium 6.7 ms (1000 frames) · Ultra 10.0 ms (548 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `needles` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check72 901a219edf86 0.72.0 4.9 needles`.
+
+![Blender branch library at 4.9 s, 0.71.0 left and 0.72.0 right](preview/mir-72.png)

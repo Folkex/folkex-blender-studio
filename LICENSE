@@ -46,6 +46,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     examples/make-it-real/latitude.py
     examples/make-it-real/radiance_edit.py
     examples/make-it-real/summit.py
+    examples/make-it-real/forest_kit.py
     examples/make-it-real/coachwork.py
     tests/check_animation.py
     tests/check_dependencies.py
@@ -90,6 +91,7 @@ SPDX-License-Identifier: MIT
   scripts/comparison.mjs,
   scripts/lithology.mjs,
   scripts/highlands.mjs,
+  scripts/crowns.mjs,
   scripts/woodland.mjs,
   scripts/trim.mjs,
   scripts/patina.mjs,

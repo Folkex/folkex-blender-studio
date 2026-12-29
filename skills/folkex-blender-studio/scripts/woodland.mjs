@@ -1,7 +1,27 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {crowns} from "./crowns.mjs";
 import {treeDistances} from "./budget.mjs";
 import {field,scatterSite} from "./highlands.mjs";
+// A Blender kit baked in a shared +Y-up frame. No scene data is loaded at runtime.
+export function branchData(kind){
+  if(!Number.isInteger(kind)||kind<0||kind>=crowns.length)throw RangeError("Unknown canopy");
+  const bytes=Uint8Array.from(atob(crowns[kind]),c=>c.charCodeAt(0));
+  if(!bytes.length||bytes.length%27)throw Error("Incomplete triangles");
+  const src=new DataView(bytes.buffer),pos=[],colors=[];
+  for(let i=0;i<bytes.length;i+=9)for(let j=0;j<3;j++){
+    pos.push(src.getInt16(i+j*2,true)/24000);
+    colors.push(bytes[i+6+j]/255);
+  }
+  return {pos,colors};
+}
+export function branchMesh(T,kind){
+  const {pos,colors}=branchData(kind),g=new T.BufferGeometry();
+  g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+  g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+  g.computeVertexNormals();g.computeBoundingSphere();
+  return g;
+}
 // One reusable evergreen crown with a pinned trunk and layered needle sprays.
 export function crown(T,detail=true){
   const n=field(184),pos=[],rgb=[];
@@ -56,6 +76,7 @@ export function woodland(T,points,{snow=0}={}){
     if(!chunks.has(k))chunks.set(k,[]);
     chunks.get(k).push(p);
   }
+  const detailed=[0,1,2].map(k=>branchMesh(T,k));
   const batches=[];
   for(const [k,trees] of chunks){
     const mesh=new T.InstancedMesh(shapes[0],leaf,trees.length);
@@ -66,19 +87,33 @@ export function woodland(T,points,{snow=0}={}){
       tint.setRGB(.092+a*.093,.13+.17*a,.15+.088*a);mesh.setColorAt(i,tint);
     });
     mesh.computeBoundingSphere();mesh.boundingSphere.radius+=3;
-    root.add(mesh);batches.push({mesh,station:k*55+27.5});
+    const legacy=mesh.instanceColor.clone(),summer=legacy.clone();
+    for(let i=0;i<trees.length;i++){
+      const a=noise(k,i);
+      summer.setXYZ(i,.72+.6*a,.77+.53*a,.72+.4*a);
+    }
+    root.add(mesh);batches.push({mesh,station:k*55+27.5,legacy,summer,kind:Math.floor(noise(k,75)*2.72)});
   }
-  return {root,update(seconds,d,enabled=true,range=1){
+  return {root,update(seconds,d,enabled=true,range=1,needles=false){
     root.visible=enabled;time.value=seconds;
-    for(const {mesh,station} of batches){
+    for(const {mesh,station,legacy,summer,kind} of batches){
       const gap=station-d;
       const level=visibility(gap,range);
       mesh.visible=enabled&&level!==-1;
-      if(mesh.visible)mesh.geometry=shapes[level];
+      const rich=needles&&level===0;
+      if(mesh.visible){
+        const nextGeo=rich?detailed[kind]:shapes[level];
+        if(nextGeo===mesh.geometry){mesh.castShadow=mesh.receiveShadow=gap<110;continue}
+        mesh.geometry=nextGeo;
+        const next=rich?summer:legacy;
+        if(next!==mesh.instanceColor){
+          mesh.instanceColor.array.set(next.array);mesh.instanceColor.needsUpdate=true;
+        }
+      }
       mesh.castShadow=mesh.receiveShadow=gap<110;
     }
   },dispose(){root.removeFromParent();for(const b of batches)b.mesh.dispose();
-    leaf.dispose();shapes.forEach(g=>g.dispose())}};
+    leaf.dispose();[...shapes,...detailed].forEach(g=>g.dispose())}};
 }
 
 // Uniform route stations with irregular horizontal spacing. Query both

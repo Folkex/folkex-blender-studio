@@ -980,5 +980,33 @@ export const releases=[
         "frames": 2969
       }
     ]
+  },
+  {
+    "id": "72",
+    "topic": "Mountain pursuit",
+    "name": "Blender branch library",
+    "demo": "chase",
+    "time": 4.9,
+    "release": "0.72.0",
+    "before": "0.71.0",
+    "after": "0.72.0",
+    "note": "Give nearby pursuit trees open tiers of branches, marked bark and varied sprays from a four-tree Blender kit.",
+    "tip": "Look at the gaps between sprays beside the river. The near library uses folded needle groups. Distant stands keep the simpler canopy. The fourth tree is for broadleaf streets.",
+    "base": "901a219edf86",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.9,
+        "overBudget": 3,
+        "frames": 3334
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 9,
+        "frames": 3072
+      }
+    ]
   }
 ];

@@ -62,3 +62,15 @@ test("tree batches cannot vanish inside a transition, even across cache boundari
   }
   assert.ok(!candidate(500,true,...treeDistances("ultra")));
 });
+
+import {branchData} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("Baked branches have embedded bases, crowns, bark and finite triangle data",()=>{
+  assert.throws(()=>branchData(4));
+  for(let i=0;i<4;i++){
+    const {pos,colors}=branchData(i),y=pos.filter((_,j)=>j%3===1);
+    assert.equal(pos.length%9,0);assert.ok(pos.length>=4500);
+    assert.equal(colors.length,pos.length);
+    assert.ok(Math.min(...y)<0&&Math.max(...y)>.94);
+    assert.ok(colors.every(v=>v>=0&&v<=1));
+  }
+});

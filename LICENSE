@@ -92,6 +92,7 @@ SPDX-License-Identifier: MIT
   scripts/lithology.mjs,
   scripts/highlands.mjs,
   scripts/crowns.mjs,
+  scripts/winter-crowns.mjs,
   scripts/woodland.mjs,
   scripts/trim.mjs,
   scripts/patina.mjs,

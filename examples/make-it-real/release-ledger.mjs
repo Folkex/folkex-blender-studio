@@ -4127,5 +4127,146 @@ export const releases=[
         "frames": 290
       }
     ]
+  },
+  {
+    "id": "103",
+    "topic": "Ice Run",
+    "name": "Forked winter crowns and snow load",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.103.0",
+    "before": "0.102.0",
+    "after": "0.103.0",
+    "note": "Three new editable Blender crowns add split tips, snapped limbs and irregular snow load, with matching colour and depth deformation.",
+    "tip": "Track the boughs at the right edge on approach. Compare the sharp image with the shuttered view at 8.1 s. Fine sprays can still alias at distance.",
+    "base": "7817740c939a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.4,
+        "overBudget": 64,
+        "frames": 2441
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 41,
+        "frames": 2543
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 33,
+          "frames": 2710,
+          "systemBusy": 99.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 64,
+          "frames": 2441,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 57,
+          "frames": 2461,
+          "systemBusy": 100
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 40,
+          "frames": 2689,
+          "systemBusy": 99.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 41,
+          "frames": 2543,
+          "systemBusy": 99.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 72,
+          "frames": 2432,
+          "systemBusy": 100
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 307,
+        "triangles": 2608036,
+        "estimatedImmutable2DMiB": 18.19
+      },
+      {
+        "draws": 307,
+        "triangles": 2757366,
+        "estimatedImmutable2DMiB": 18.19
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2400,
+        "medium": 108
+      },
+      "intervals": 2508,
+      "median": 6.7,
+      "p95": 13.4,
+      "missed": 55
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.3,
+        "frames": 613
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 483
+      },
+      {
+        "level": "high",
+        "p95Ms": 20,
+        "frames": 375
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.8,
+        "frames": 407
+      }
+    ]
   }
 ];

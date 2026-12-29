@@ -1,8 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-import {crowns} from "./crowns.mjs";
+import {crowns as originalCrowns} from "./crowns.mjs";
+import {winterCrowns} from "./winter-crowns.mjs";
 import {treeDistances} from "./budget.mjs";
 import {field,scatterSite} from "./highlands.mjs";
+const crowns=[...originalCrowns,...winterCrowns];
 // A Blender kit baked in a shared +Y-up frame. No scene data is loaded at runtime.
 export function branchData(kind){
   if(!Number.isInteger(kind)||kind<0||kind>=crowns.length)throw RangeError("Unknown canopy");
@@ -294,12 +296,12 @@ export function canopyDistances(tier,canopy){
   return tier==="ultra"&&canopy?[112,545]:treeDistances(tier);
 }
 export function winterBoughs(T,foliage){
-  const canopy={value:false},lee={value:false};
+  const canopy={value:false},lee={value:false},tips={value:false};
   const active={value:false},clock={value:0},view={value:[0,0,0,0]};
   const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
   const motion=shader=>{
-    shader.uniforms.snowLee=lee;shader.uniforms.iceFans=canopy;shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
-    shader.vertexShader=`uniform bool firWeather,iceFans,snowLee;
+    shader.uniforms.torn=tips;shader.uniforms.snowLee=lee;shader.uniforms.iceFans=canopy;shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
+    shader.vertexShader=`uniform bool firWeather,iceFans,snowLee,torn;
       uniform float firTime;
       uniform vec4 forestView;
       attribute float simpleCrown;
@@ -321,6 +323,10 @@ export function winterBoughs(T,foliage){
         load=clamp(load-.37*dot(branch.xz,vec2(.81,-.58))/max(.01,length(branch.xz)),.18,1.);
       }
       float extent=length(position.xz);
+      if(torn){
+        float leeSide=dot(mat3(instanceMatrix)*vec3(position.x,0.,position.z),vec3(-.66,0.,.74));
+        load=clamp(load+.17*tanh(leeSide*1.6)+.12*cos(37.*position.y+phase),.12,1.);
+      }
       exposure=vec2(load,phase);
       if(firWeather){
         float gust=sin(1.62*firTime+phase)+.38*sin(3.7*firTime+.56*phase);
@@ -329,6 +335,11 @@ export function winterBoughs(T,foliage){
           float eddy=sin(dot(pineBase,vec2(.39,.02))+firTime*3.8+6.*position.y);
           transformed.xz+=vec2(.011,.027)*eddy*extent*(.72-.42*load)*root;
           transformed.y-=extent*load*.095*root;
+        }
+        if(torn){
+          float sway=sin(2.74*firTime+phase+.33*position.y);
+          transformed.xz+=vec2(.041,.024)*sway*extent*root*(1.-.54*load);
+          transformed.y-=extent*.083*load*load;
         }
         transformed.xz+=vec2(.015,.008)*root*root*gust;
         transformed.y-=extent*load*(.168+.037*sin(firTime*2.6+phase+root*7.));
@@ -345,7 +356,7 @@ export function winterBoughs(T,foliage){
   depth.onBeforeCompile=motion;
   foliage.onBeforeCompile=shader=>{
     motion(shader);
-    shader.fragmentShader=`uniform bool firWeather,iceFans;
+    shader.fragmentShader=`uniform bool firWeather,iceFans,torn;
       varying vec3 sprig;
       varying vec2 exposure;
     `+shader.fragmentShader.replace("#include <normal_fragment_maps>",`
@@ -366,6 +377,14 @@ export function winterBoughs(T,foliage){
           float frost=smoothstep(-.24,.61,wn.y+.27*flake+.25*exposure.x-.17);
           float carry=frost*(.66+.34*exposure.x);
           vec3 green=vec3(.026,.099,.071)*(.7+.45*flake+.34*sprig.y);
+          if(torn){
+            float fibre=sin(atan(sprig.z,sprig.x)*15.+4.*sin(sprig.y*7.));
+            float wood=1.-smoothstep(.012,.031,length(sprig.xz));
+            green=mix(green*vec3(.83,1.16,.71),vec3(.095,.049,.019)*(.77+.28*fibre),wood);
+            carry=clamp(carry*(.62+.51*exposure.x)+.1*flake,0.,1.)*(1.-.62*wood);
+            float thin=(1.-wood)*(1.-carry)*smoothstep(.025,.16,length(sprig.xz));
+            totalEmissiveRadiance+=thin*vec3(.16,.26,.072)*(.18+.82*light)*(.43+.57*rim);
+          }
           diffuseColor.rgb=mix(green,snow,carry);
           float scatter=(.18+.82*light)*max(0.,dot(-wn,solar))*(1.-carry);
           totalEmissiveRadiance+=vec3(.148,.236,.077)*scatter+
@@ -374,8 +393,8 @@ export function winterBoughs(T,foliage){
         totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
       }`);
   };
-  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false){
-    lee.value=!!drift;
+  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false){
+    tips.value=!!split;lee.value=!!drift;
     canopy.value=!!enhanced;
     clock.value=t;active.value=!!enabled;
     const [near,far]=canopyDistances(tier,enhanced);
@@ -386,7 +405,7 @@ export function nursery(T,trunks,offsets,detail){
   const root=new T.Group(),noise=field(1284),groups=[],pose=new T.Object3D(),tint=new T.Color();
   const foliage=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.94,flatShading:true});
   const frost=winterBoughs(T,foliage);
-  const fans=[0,1,2].map(kind=>{
+  const fans=[0,1,2,8,9,10].map(kind=>{
     const geo=branchMesh(T,kind);
     geo.setAttribute("simpleCrown",new T.BufferAttribute(new Float32Array(geo.attributes.position.count),1));
     return geo;
@@ -409,14 +428,14 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false){
-    frost.update(t,snow,d,tier,fade,canopy,drift);
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false){
+    frost.update(t,snow,d,tier,fade,canopy,drift,split);
     root.visible=!!enabled;if(!enabled)return;
     const [near,far]=canopyDistances(tier,canopy);
-    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim].join("/");
+    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split].join("/");
     if(key===stamp)return;key=stamp;
     for(const {members,mesh,simple,geo,kind} of groups){
-      mesh.geometry=canopy&&!simple?fans[kind]:geo;
+      mesh.geometry=canopy&&!simple?fans[kind+(split?3:0)]:geo;
       let j=0;
       for(const {i,x,y,z,h,station} of members){
         const mode=detail(tier,Math.max(0,Math.abs(station-7*Math.floor(d/7))-21));

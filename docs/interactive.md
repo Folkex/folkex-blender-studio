@@ -78,6 +78,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.100.0](#v100) | Aircraft paint, glazing and exhaust collars | [Still](preview/mir-100.png) · [Movie](video/mir-100.mp4?raw=1) | 10.0 → 10.0 |
 | [0.101.0](#v101) | Grass, brush and low moss | [Still](preview/mir-101.png) · [Movie](video/mir-101.mp4?raw=1) | 16.4 → 13.5 |
 | [0.102.0](#v102) | Sheltered groves and saplings | [Still](preview/mir-102.png) · [Movie](video/mir-102.mp4?raw=1) | 10.1 → 10.2 |
+| [0.103.0](#v103) | Forked winter crowns and snow load | [Still](preview/mir-103.png) · [Movie](video/mir-103.mp4?raw=1) | 13.4 → 13.3 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -2044,3 +2045,38 @@ Added trees on a 640 × 360 mask. Counts within each slope class cover distances
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `groves` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check102 1d276cbe5dcf 0.102.0 6 groves`.
 
 ![Sheltered groves and saplings at 6 s, 0.101.0 left and 0.102.0 right](preview/mir-102.png)
+
+<a id="v103"></a>
+
+## 0.103.0 · Forked winter crowns and snow load
+
+**[rally · 20 s comparison video](video/mir-103.mp4?raw=1)** · 0.102.0 → 0.103.0 · Still at 8.1 s.
+
+Three new editable Blender crowns add split tips, snapped limbs and irregular snow load, with matching colour and depth deformation. Track the boughs at the right edge on approach. Compare the sharp image with the shuttered view at 8.1 s. Fine sprays can still alias at distance.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.102.0 | 6.7 | 13.4 | 64 / 2441 | 2,608,036 | 307 | 100.0% |
+| 0.103.0 | 6.7 | 13.3 | 41 / 2543 | 2,757,366 | 307 | 99.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.102.0 | 1 | 6.7 | 13.3 | 33 / 2710 | 99.8% |
+| 0.102.0 | 2 | 6.7 | 13.4 | 64 / 2441 | 100.0% |
+| 0.102.0 | 3 | 6.7 | 13.4 | 57 / 2461 | 100.0% |
+| 0.103.0 | 1 | 6.7 | 13.3 | 40 / 2689 | 99.1% |
+| 0.103.0 | 2 | 6.7 | 13.3 | 41 / 2543 | 99.9% |
+| 0.103.0 | 3 | 6.7 | 13.4 | 72 / 2432 | 100.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.3 ms (613 frames) · Medium 13.3 ms (483 frames) · High 20.0 ms (375 frames) · Ultra 16.8 ms (407 frames). The normal-speed High runs are above. · [Without the shutter at 8.1 s](preview/mir-103-sharp.png) Normal-speed Auto p95 was 13.4 ms with 55 late intervals in 2508. Tier counts {'high': 2400, 'medium': 108}.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `tips` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check103 7817740c939a 0.103.0 8.1 tips`.
+
+![Forked winter crowns and snow load at 8.1 s, 0.102.0 left and 0.103.0 right](preview/mir-103.png)

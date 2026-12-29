@@ -282,6 +282,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Sheltered groves and saplings.** Call `copses(T,banks,{centre})` on the final bank mesh, or set `coast:true` for a port approach. Keep the same seeded blend through LOD changes. Give the port clear parcel and channel limits. Preserve the original host forest. [See 0.102.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v102).
 
+**Forked winter crowns and snow load.** Build `forest_kit.py` in a blank Blender session with auto-execution disabled. Reopen the self-contained nursery before packing. Use the eleventh `nursery.update` argument for the three winter forms. Colour and depth share the wind, load and size-dependent fade. Keep the low-detail mesh beyond the transition. [See 0.103.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v103).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

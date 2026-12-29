@@ -20,12 +20,15 @@ def radial(a, radius, height):
     return Vector((radius*math.cos(a), radius*math.sin(a), height))
 
 
-def tree(kind, name):
+def tree(kind, name, winter=False):
     rnd = random.Random(227 + kind*701)
     points, rgb = [], []
     habit = (0, 1, 2, 3, 0, 1, 2, 0)[kind]
     age = (1., 1., 1., 1., .52, 1.31, .66, 1.52)[kind]
     missing = (0., 0., 0., 0., .06, .21, .09, .23)[kind]
+    if winter:
+        missing = (.17, .11, .22)[kind]
+        age = (1.37, 1.25, 1.14)[kind]
     bark = Vector((.155, .069, .026)) * (1.46 - .46*age)
     needles = Vector(((.041, .156, .064), (.033, .093, .078), (.181, .277, .073),
                       (.097, .254, .035))[habit]) * (1.42 - .42*age)
@@ -59,6 +62,15 @@ def tree(kind, name):
             if kind == 7 and math.cos(a) < -.18:
                 length *= .47
             stem, tip = Vector((0, 0, z)), radial(a, length, z+length*slope)
+            if winter:
+                tip.z -= length * (.07 + .13*math.cos(a+.67))
+                # Storm scars keep a splintered stub. The uppermost leader survives.
+                if row < 8 and rnd.random() < .12:
+                    stub = stem.lerp(tip, .37)
+                    splinter = stub + Vector((.002, -.003, .022))
+                    triangle(stem, splinter, stub+Vector((.005, .004, -.013)), bark*1.45)
+                    triangle(stem, stub, stem+Vector((.01, .007, .02)), bark)
+                    continue
             triangle(stem, tip, stem+Vector((.002, .004, .009)), bark)
             tangent = radial(a+math.pi/2, length, 0)
             for k in range(4):
@@ -75,6 +87,12 @@ def tree(kind, name):
                 tone = needles*rnd.uniform(.61, 1.52)*(.7+.41*z)
                 triangle(start, left, end, tone)
                 triangle(start, end, right, tone)
+                if winter and k in (1, 3):
+                    # Fork the outer end into unequal needle sprays with gaps between tips.
+                    neck = middle.lerp(end, .38)
+                    split = (tip-stem)*rnd.uniform(.09, .21)
+                    triangle(neck, end+split+tangent*.066, left.lerp(end,.76), tone*1.08)
+                    triangle(neck, right.lerp(end,.7), end+split*.64-tangent*.081, tone*.87)
             triangle(stem, stem.lerp(tip, .51)+Vector((0, 0, .036)), tip, needles)
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(points, [], [(i,i+1,i+2) for i in range(0,len(points),3)])
@@ -90,7 +108,7 @@ def tree(kind, name):
     mat.node_tree.links.new(attr.outputs["Color"], bsdf.inputs["Base Color"])
     mesh.materials.append(mat)
     obj = bpy.data.objects.new(name, mesh)
-    obj.location.x = kind*1.2
+    obj.location.x = (kind + (8 if winter else 0))*1.2
     scene.collection.objects.link(obj)
     buf = bytearray()
     for i, vertex in enumerate(mesh.vertices):
@@ -103,14 +121,18 @@ def tree(kind, name):
 for k, title in enumerate(["Mountain fir", "Veil spruce", "Golden larch", "Quay alder",
                           "Fir sapling", "Old spruce", "Young larch", "Storm fir"]):
     tree(k, title)
-path = root / "build" / "nursery86.blend"
+for k, title in enumerate(["Split fir", "Leeward spruce", "Broken larch"]):
+    tree(k, title, winter=True)
+path = root / "build" / "nursery103.blend"
 path.parent.mkdir(exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
 bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
-assert len(bpy.data.scenes["Ridgeline nursery"].objects) == 8
+assert len(bpy.data.scenes["Ridgeline nursery"].objects) == 11
 assert not bpy.data.libraries and all(i.source != "FILE" for i in bpy.data.images)
 header = ("// SPDX-FileCopyrightText: 2026 Folkex\n// SPDX-License-Identifier: MIT\n"
           "// Blender forest_kit.py. Little-endian XYZ x 24000 and linear RGB8 per vertex.\n")
 target = root / "skills/folkex-blender-studio/scripts/crowns.mjs"
-target.write_text(header+"export const crowns="+json.dumps(encoded,indent=2)+";\n",encoding="utf-8")
-print("Eight original tree meshes reopened", [len(s)//36 for s in encoded])
+target.write_text(header+"export const crowns="+json.dumps(encoded[:8],indent=2)+";\n",encoding="utf-8")
+target = target.with_name("winter-crowns.mjs")
+target.write_text(header+"export const winterCrowns="+json.dumps(encoded[8:],indent=2)+";\n",encoding="utf-8")
+print("Eleven original tree meshes reopened", [len(s)//36 for s in encoded])

@@ -65,7 +65,7 @@ test("tree batches cannot vanish inside a transition, even across cache boundari
 
 import {branchData} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
 test("Baked branches have embedded bases, crowns, bark and finite triangle data",()=>{
-  assert.throws(()=>branchData(8));
+  assert.throws(()=>branchData(11));
   for(let i=0;i<8;i++){
     const {pos,colors}=branchData(i),y=pos.filter((_,j)=>j%3===1);
     assert.equal(pos.length%9,0);assert.ok(pos.length>=4500);
@@ -163,4 +163,14 @@ test("Groves leave the channel, exposed cliffs and port parcels clear",()=>{
   for(const row of [[44,15,21,.8],[82,15,274,.81],[88,14,71,.34],[90,2,77,.7]])
     assert.equal(ledgeSite(...row,true,.91),false);
   assert.equal(ledgeSite(52,19,304,.9,false,.97,28),false);
+});
+
+test("Three winter forms have forked endpoints, bark and pinned roots",()=>{
+  for(let i=0;i<3;i++){
+    const {pos,colors}=branchData(8+i);
+    assert.ok(pos.every(Number.isFinite));assert.equal(pos.length%9,0);
+    assert.notEqual(pos.length,branchData(i).pos.length);
+    assert.ok(Math.min(...pos.filter((_,i)=>i%3===1))<0);
+    assert.equal(pos.length,colors.length);
+  }
 });

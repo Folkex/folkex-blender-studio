@@ -946,7 +946,7 @@ From 0.66 the release runner also samples Low, Medium and Ultra after the High p
 
 ## Branch library
 
-Run `blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python examples/make-it-real/forest_kit.py` in a clean checkout to rebuild the eight original meshes. The 0.86 source writes `build/nursery86.blend`, keeping the previous nursery separate. The generator writes a local editable nursery into build, reopens it with scripts off, checks external links and stores the normalized +Y meshes as `crowns.mjs`. The browser reads packed positions and linear vertex colours, with no Blender dependency. Each pointed spray consists of multiple angled faces. These are flight-distance proxies, without individual botanical needles. Do not export third-party plants with the kit.
+Run `blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python examples/make-it-real/forest_kit.py` in a clean checkout to rebuild the eight original meshes and three broken winter crowns. Version 0.103 writes `build/nursery103.blend` separately from `build/nursery86.blend`. The original eight packed vertex streams match 0.102 byte for byte. The generator writes a local editable nursery into build, reopens it with scripts off, checks external links and stores the normalized +Y meshes as `crowns.mjs` and `winter-crowns.mjs`. The browser reads packed positions and linear vertex colours, with no Blender dependency. Each pointed spray consists of multiple angled faces. These are flight-distance proxies, without individual botanical needles. Do not export third-party plants with the kit.
 
 ## Outdoor materials and visibility
 

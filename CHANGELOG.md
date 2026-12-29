@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.103.0 · Forked winter crowns and snow load · 29 December 2026
+
+- Three new editable Blender crowns add split tips, snapped limbs and irregular snow load, with matching colour and depth deformation.
+- [Matched image, film and timings](docs/interactive.md#v103).
+
 ## 0.102.0 · Sheltered groves and saplings · 29 December 2026
 
 - Small, seeded groups of mature trees and saplings occupy sheltered ledges and selected coastal terraces. Local folds interrupt the regular coastal bands.

@@ -60,3 +60,19 @@ test("Bank grains keep metric pitch across both orientations and scaled instance
   }
   f.update(false);assert.equal(sh.uniforms.struck.value,false);f.dispose();
 });
+
+import {inletPoint} from "../skills/folkex-blender-studio/scripts/lithology.mjs";
+test("Exposed stone retains the waterline, winter caps and distinct coastal coverage",()=>{
+  for(let d=-300;d<1700;d+=8)for(const x of [-51,51]){
+    for(const h of [-8,0])assert.deepEqual(inletPoint(x,h,d),[x,h]);
+    assert.ok(Math.abs(inletPoint(x,12,d)[0])>39);
+  }
+  const m={onBeforeCompile(){},customProgramCacheKey:()=>"zone"};
+  const maps=Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}]));
+  assert.throws(()=>outcrop(null,m,maps,{climate:"elsewhere"}));
+  for(const [climate,n] of [["winter",1],["coast",2]]){
+    const controller=outcrop(null,m,maps,{climate});
+    const sh={uniforms:{},vertexShader:"",fragmentShader:"#include <lights_physical_fragment>"};
+    m.onBeforeCompile(sh);assert.equal(sh.uniforms.province.value,n);controller.dispose();
+  }
+});

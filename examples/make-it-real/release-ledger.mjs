@@ -1316,5 +1316,33 @@ export const releases=[
         "frames": 2959
       }
     ]
+  },
+  {
+    "id": "84",
+    "topic": "Port flight",
+    "name": "Coastal rock and winter caps",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.84.0",
+    "before": "0.83.0",
+    "after": "0.84.0",
+    "note": "The coastal inlet gains eroded ledges and tide staining. The rally reuses the measured stone where foreground caps leave rock exposed.",
+    "tip": "Check the inlet at 0.6 and 1.5 s and the rally at 5 and 8.1 s. Each additional route carries three 1K maps, about 16 MiB with mipmaps.",
+    "base": "6a1879542574",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.5,
+        "p95Ms": 6.9,
+        "overBudget": 13,
+        "frames": 3764
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 2,
+        "frames": 4259
+      }
+    ]
   }
 ];

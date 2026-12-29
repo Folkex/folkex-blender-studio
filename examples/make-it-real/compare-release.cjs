@@ -190,7 +190,7 @@ async function run(){
     }),time);
     console.log("Draws and geometry",geometry);
     const samples=[[],[]];
-    for(const i of [0,1,1,0,0,1]){
+    for(const i of process.argv[8]==="--secondary"?[]:[0,1,1,0,0,1]){
       const startCPU=cpu();
       const row=await page.evaluate(async i=>{
         const d=demos[i],tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
@@ -221,7 +221,7 @@ async function run(){
       const d=demos[1],doc=views[1].ownerDocument,select=doc.getElementById("tier"),rows=[];
       const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
       d.seek(false,time);const reference=JSON.stringify(d.state());
-      for(const level of ["low","medium","ultra"]){
+      for(const level of ["low","medium","high","ultra"]){
         select.value=level;d.seek(false,time);
         if(JSON.stringify(d.state())!==reference)throw Error("Preset changed state");
         const {calls,triangles}=d.stats(),values=[];
@@ -246,6 +246,7 @@ async function run(){
     if(support){assert.equal(support.gaps,0);assert.ok(support.maxError<.00001&&support.blocks>0)}
     const report={support,returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
     fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
+    if(process.argv[8]==="--secondary")return;
     }
     const movie=path.join(out,"comparison.mp4");
     encoder=cp.spawn(ff,["-loglevel","error","-f","image2pipe","-framerate","24","-c:v","mjpeg","-i","pipe:0",

@@ -968,3 +968,5 @@ The extracted scene verification opens a new offline browser per route. It reads
 ### Repeated timing from 0.81
 
 Capture High in order AB, BA, AB with two seconds of warm-up for each 20 second run. The ledger uses the observation with the middle p95 on each side. Inspect all six rows in the release details. The browser hook totals live immutable 2D texture levels, assuming four bytes per pixel for unknown formats. Mutable allocations, cubes, multisampling, buffers, driver overhead and decoded source images are outside that estimate. Timing excludes encoding. The runner writes additional route stills locally and compares the return to seven seconds from three other poses. State mismatches fail. Record pixel-only drift separately. Append `--still` for checks without timing or film, or `--motion` to include the film without timing.
+
+For a second changed route, `--secondary` records the matched stills and four accelerated tier checks, without encoding or the six normal-speed runs. From 0.84 the accelerated sweep includes High so it can be compared across routes under that protocol.

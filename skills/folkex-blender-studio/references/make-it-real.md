@@ -230,6 +230,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Jointed slabs and river sediment.** Pass the final sorted-bank switch to `scree.update`. Inspect `support` for pivot burial, gaps and transform error. The staggered 60 m batches replace simultaneous changes at 180 m intervals. Apply the shore mask to both outcrop materials. [See 0.83.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v83).
 
+**Coastal rock and winter caps.** Load the shared `stoneSet` once per scene. Use `inlet` on static coastal meshes and `outcrop` with the winter climate on capped roadside stones. Exclude the low-cost distant range. Wait for the plates before capturing. [See 0.84.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v84).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

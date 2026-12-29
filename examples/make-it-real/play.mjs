@@ -122,6 +122,7 @@ export function start(create){
     link.hidden=false;
   };
   window.addEventListener("pagehide",e=>{if(!e.persisted){playing=false;auto.dispose();renderer.dispose()}});
+  if(game.ready)game.ready.then(()=>{if(!live&&!playing)draw()});
   window.demo={seek,state:snapshot,measure,game,inspect,stats:()=>({...renderer.info.render})};
   draw();requestAnimationFrame(frame);
 }

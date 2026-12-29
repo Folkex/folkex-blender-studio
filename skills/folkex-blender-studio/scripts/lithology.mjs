@@ -17,9 +17,10 @@ export function stoneSet(T,urls){
   return {maps,ready,dispose(){Object.values(maps).forEach(t=>t.dispose())}};
 }
 // Install last on a static MeshStandardMaterial. The scan dimensions describe one repeat.
-export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false}={}){
+export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="valley"}={}){
   const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
-  const controls={tide:{value:false},bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
+  if(!["valley","winter","coast"].includes(climate))throw RangeError("Stone climate");
+  const controls={province:{value:climate==="winter"?1:climate==="coast"?2:0},tide:{value:false},bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
   for(const name of ["colour","relief","surface"]){
     if(!maps[name]?.isTexture)throw TypeError("Missing "+name);
     controls["rf_"+name]={value:maps[name]};
@@ -36,7 +37,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false}={}){
       rfPoint=(modelMatrix*rfLocal).xyz;`);
     sh.fragmentShader=`varying vec3 rfPoint;
       uniform bool struck,geology,bankStone,tide;
-      uniform float stoneSpan;
+      uniform float stoneSpan,province;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
     `+sh.fragmentShader.replace("#include <lights_physical_fragment>",`
       if(struck){
@@ -80,12 +81,23 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false}={}){
         // The wet bank finish has already set linear roughness and darkened the albedo.
         float dry=bankStone?smoothstep(.17,.84,roughnessFactor):1.;
         if(bankStone)exposed=.96;
+        if(province==1.){
+          float cap=smoothstep(.22,.59,diffuseColor.g+.12*max(0.,axis.y));
+          exposed=(1.-cap)*(1.-smoothstep(70.,205.,length(vViewPosition)));
+        }else if(province==2.){
+          float ledge=smoothstep(.29,.8,abs(axis.y));
+          exposed=(.92-.32*ledge)*(1.-smoothstep(185.,575.,length(vViewPosition)));
+          pigment*=mix(vec3(.66,.87,.99),vec3(1.09,1.02,.89),smoothstep(.5,11.,rfPoint.y));
+        }
         float luma=dot(pigment,vec3(.28,.6,.12));
         vec3 granite=mix(vec3(luma),pigment,.42)*vec3(.95,1.06,1.16);
         float cavity=mix(.22,1.,props.r)*(.68+.58*props.b);
         diffuseColor.rgb=mix(diffuseColor.rgb,granite*cavity*(.56+1.8*diffuseColor.g)*mix(.32,1.,dry),exposed*.86);
         normal=normalize(normal+mat3(viewMatrix)*(ridge-axis*dot(ridge,axis))*exposed*1.42);
         roughnessFactor=mix(roughnessFactor,clamp(props.g,.17,.98),exposed*dry);
+        if(province==2.){
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.023,.081,.064),.52*smoothstep(.38,.89,axis.y)*props.b);
+        }
         if(tide){
           float edge=.14*sin(rfPoint.x*4.+rfPoint.z*1.3)+.09*sin(rfPoint.z*8.1);
           float wash=1.-smoothstep(.03,1.76,rfPoint.y+edge);
@@ -99,4 +111,25 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false}={}){
   m.customProgramCacheKey=()=>base+"|rock-face";
   m.needsUpdate=true;
   return {update(on,blend=false,shore=false){controls.tide.value=!!shore;controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
+}
+
+// A receding toe and uneven upper benches. Keep the submerged boundary in place.
+export function inletPoint(x,h,d){
+  if(h<=0)return [x,h];
+  const side=Math.sign(x),cut=Math.min(1,h/8);
+  const joint=Math.sin(.067*d+side+.011*h);
+  const ledge=Math.sin(.23*h+.028*d);
+  const scallop=5*Math.exp(-Math.abs(h-3)*.18)+2.3*ledge+3.4*joint;
+  return [x+side*cut*scallop,h+cut*(1.85*ledge+Math.min(1,h/60)*9*joint)];
+}
+export function inlet(T,mesh,maps){
+  const original=mesh.geometry,carved=original.clone(),pos=carved.attributes.position;
+  for(let i=0;i<pos.count;i++){
+    const z=pos.getZ(i),[x,h]=inletPoint(pos.getX(i),pos.getY(i),-z);
+    pos.setXYZ(i,x,h,z);
+  }
+  carved.computeVertexNormals();
+  const stone=outcrop(T,mesh.material,maps,{climate:"coast"});
+  return {update(active){mesh.geometry=active?carved:original;stone.update(active,true,true)},
+    dispose(){mesh.geometry=original;stone.dispose();carved.dispose()}};
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.84.0 · Coastal rock and winter caps · 29 December 2026
+
+- The coastal inlet gains eroded ledges and tide staining. The rally reuses the measured stone where foreground caps leave rock exposed.
+- [Matched image, film and timings](docs/interactive.md#v84).
+
 ## 0.83.0 · Jointed slabs and river sediment · 29 December 2026
 
 - Bank debris follows regional bedding. Low fine stones, buried slabs and blocks share a wet line with the cliff.

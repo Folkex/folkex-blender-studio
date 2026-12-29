@@ -59,6 +59,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.81.0](#v81) | Metric stone across both banks | [Still](preview/mir-81.png) · [Movie](video/mir-81.mp4?raw=1) | 10.0 → 10.0 |
 | [0.82.0](#v82) | Continuous cliff beds and notched crests | [Still](preview/mir-82.png) · [Movie](video/mir-82.mp4?raw=1) | 12.5 → 10.1 |
 | [0.83.0](#v83) | Jointed slabs and river sediment | [Still](preview/mir-83.png) · [Movie](video/mir-83.mp4?raw=1) | 10.0 → 10.0 |
+| [0.84.0](#v84) | Coastal rock and winter caps | [Still](preview/mir-84.png) · [Movie](video/mir-84.mp4?raw=1) | 6.9 → 6.7 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1259,3 +1260,40 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `debris` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check83 ae65e8ce7500 0.83.0 4.9 debris`.
 
 ![Jointed slabs and river sediment at 4.9 s, 0.82.0 left and 0.83.0 right](preview/mir-83.png)
+
+<a id="v84"></a>
+
+## 0.84.0 · Coastal rock and winter caps
+
+**[coast · 20 s comparison video](video/mir-84.mp4?raw=1)** · 0.83.0 → 0.84.0 · Still at 0.6 s.
+
+The coastal inlet gains eroded ledges and tide staining. The rally reuses the measured stone where foreground caps leave rock exposed. Check the inlet at 0.6 and 1.5 s and the rally at 5 and 8.1 s. Each additional route carries three 1K maps, about 16 MiB with mipmaps.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.83.0 | 6.5 | 6.9 | 13 / 3764 | 701,478 | 185 | 65.4% |
+| 0.84.0 | 3.4 | 6.7 | 2 / 4259 | 701,478 | 185 | 50.3% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 5.6 → 17.9 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.83.0 | 1 | 3.4 | 6.7 | 2 / 4917 | 55.9% |
+| 0.83.0 | 2 | 6.5 | 6.9 | 13 / 3764 | 65.4% |
+| 0.83.0 | 3 | 6.6 | 10.0 | 10 / 3182 | 91.2% |
+| 0.84.0 | 1 | 3.4 | 6.7 | 1 / 4573 | 51.6% |
+| 0.84.0 | 2 | 3.4 | 6.7 | 2 / 4259 | 50.3% |
+| 0.84.0 | 3 | 6.6 | 7.0 | 0 / 3427 | 85.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1172 frames) · Medium 6.8 ms (762 frames) · High 6.8 ms (685 frames) · Ultra 9.7 ms (664 frames). The normal-speed High runs are above.
+
+[Rally at 5 s](preview/mir-84-rally.png) · Additional route, accelerated p95 in ms. Low 6.7 · Medium 10.0 · High 16.6 · Ultra 16.7. Three exact returns.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `outcrops` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check84 6a1879542574 0.84.0 0.6 outcrops`.
+
+![Coastal rock and winter caps at 0.6 s, 0.83.0 left and 0.84.0 right](preview/mir-84.png)

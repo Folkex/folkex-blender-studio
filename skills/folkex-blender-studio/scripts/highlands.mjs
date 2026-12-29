@@ -404,7 +404,7 @@ export function winterRange(T,center,heightAt,seed=342){
   }
   banks.castShadow=banks.receiveShadow=true;root.add(banks);
   const cap=talusMesh(T,3);
-  return {root,update(active){
+  return {root,stone,update(active){
     const choice=active?cap:g;
     if(choice!==banks.geometry){banks.geometry=choice;banks.boundingSphere=null}
   },dispose(){

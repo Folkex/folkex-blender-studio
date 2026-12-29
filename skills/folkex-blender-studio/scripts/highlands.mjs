@@ -294,7 +294,7 @@ export function scree(T,valley,seed=519){
     });
     shards.add(mesh);
   }
-  return {root:shards,update(d,on,cover,detail=false,reach=385){
+  return {root:shards,material,update(d,on,cover,detail=false,reach=385){
     damp.value=!!cover;shards.visible=!!on;old.visible=!on;
     for(const {mesh,station,shape} of groups.values()){
       mesh.visible=station>d-220&&station<d+(shape?810:415);

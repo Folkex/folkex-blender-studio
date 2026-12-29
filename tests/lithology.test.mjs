@@ -45,3 +45,18 @@ test("Tyre load holds the road, slip loosens the deposit",()=>{
   assert.ok(compaction(1,1)<compaction(.2,1));
   assert.throws(()=>compaction(NaN,0));
 });
+
+test("Bank grains keep metric pitch across both orientations and scaled instances",()=>{
+  const m={onBeforeCompile(){},customProgramCacheKey:()=>"bank"};
+  const f=outcrop(null,m,Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}])),{bank:true});
+  const sh={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>"};
+  m.onBeforeCompile(sh);f.update(true,true);
+  assert.equal(sh.uniforms.bankStone.value,true);
+  assert.match(sh.vertexShader,/instanceMatrix\*rfLocal[^]*modelMatrix\*rfLocal/);
+  assert.match(sh.fragmentShader,/exposed\*dry/);
+  for(const side of [-1,1])for(const scale of [1,2]){
+    const pitch=x=>side*scale*x*sh.uniforms.stoneSpan.value;
+    assert.equal(Math.abs(pitch(2.7/scale)-pitch(0)),1);
+  }
+  f.update(false);assert.equal(sh.uniforms.struck.value,false);f.dispose();
+});

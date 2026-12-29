@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.81.0 · Metric stone across both banks · 29 December 2026
+
+- Fallen blocks share the cliff scan, mineral scale and surface relief. Moisture keeps the shore darker and smoother.
+- [Matched image, film and timings](docs/interactive.md#v81).
+
 ## 0.80.0 · Harbour sunlight and route budgets · 29 December 2026
 
 - Anchor the afternoon sun to the coast, reuse one shadow across the two views, batch rigid aircraft parts and limit expensive rock and tree geometry by range.

@@ -21,6 +21,22 @@ assert.ok(/^0\.\d+\.0$/.test(version)&&time>=0&&time<20);
 const git=(...args)=>cp.execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:16e6});
 const read=filename=>git("show",base+":"+path.relative(root,filename).split(path.sep).join("/"));
 const prior=JSON.parse(read(path.join(root,"directory/plugin.json"))).version;
+// Estimate immutable 2D texture storage only. Uncompressed levels, no multisample or driver padding.
+function instrument(){
+  const api=WebGL2RenderingContext.prototype,allocated=new Map();
+  const allocate=api.texStorage2D,release=api.deleteTexture;
+  api.texStorage2D=function(target,levels,fmt,w,h){
+    allocate.call(this,target,levels,fmt,w,h);
+    if(target!==this.TEXTURE_2D)return;
+    const bytes=fmt===this.R8?1:[this.RG8,this.R16F,this.DEPTH_COMPONENT16].includes(fmt)?2:
+      fmt===this.RGBA16F?8:fmt===this.RGBA32F?16:4;
+    let total=0;
+    for(let i=0;i<levels;i++){total+=w*h*bytes;w=Math.max(1,w>>1);h=Math.max(1,h>>1)}
+    allocated.set(this.getParameter(this.TEXTURE_BINDING_2D),total);
+  };
+  api.deleteTexture=function(tex){allocated.delete(tex);return release.call(this,tex)};
+  window.textureMiB=()=>[...allocated.values()].reduce((a,b)=>a+b,0)/1048576;
+}
 async function bundle(old){
   const result=await esbuild.build({stdin:{contents:'import {start} from "./play.mjs";import {create} from "./'+scene+'.mjs";start(create);',resolveDir:__dirname},
     bundle:true,write:false,legalComments:"inline",plugins:old?[{name:"previous",setup(build){
@@ -30,7 +46,7 @@ async function bundle(old){
       });
     }}]:[]});
   const template=path.join(__dirname,"play.html");
-  return (old?read(template):fs.readFileSync(template,"utf8")).replace("/* bundle */",
+  return (old?read(template):fs.readFileSync(template,"utf8")).replace("<title>","<script>("+instrument.toString()+")()</script><title>").replace("/* bundle */",
     ()=>result.outputFiles[0].text.replace(/<\/script/gi,"<\\/script"));
 }
 async function run(){
@@ -101,17 +117,36 @@ async function run(){
     },{effect,time});
     console.log(device,prior,version,proof);
     assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
+    const checkpoints={chase:[.4,4.9,6,16.7],rally:[5,8.1,12],coast:[.6,1.5,2.55,3.9,5.8,6.5,9.1,11.5]};
+    for(const t of checkpoints[scene]){
+      if(t===time)continue;
+      const frame=await page.evaluate(t=>drawPair(t,960,true),t);
+      fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
+    }
+    const returns=await page.evaluate(()=>{
+      const d=demos[1],c=views[1];
+      const get=()=>{d.seek(false,7);return [JSON.stringify(d.state()),c.toDataURL()]};
+      const [state,ref]=get();
+      return [4.9,13,16.7].map(t=>{
+        d.seek(true,7);d.seek(false,t);
+        const [next,px]=get();
+        if(next!==state)throw Error("Return drift at "+t);
+        return {from:t,exact:px===ref};
+      });
+    });
+    console.log("Return to 7 s",returns);check();
     if(process.argv[8]==="--still"){
       console.log("Verified still only",scene,time);
       return;
     }
-    const geometry=await page.evaluate(t=>demos.map(d=>{
+    if(process.argv[8]!=="--motion"){
+    const geometry=await page.evaluate(t=>demos.map((d,i)=>{
       d.seek(false,t);
-      const {calls,triangles}=d.stats();return {calls,triangles};
+      const {calls,triangles}=d.stats();return {calls,triangles,textureMiB:views[i].ownerDocument.defaultView.textureMiB()};
     }),time);
     console.log("Draws and geometry",geometry);
-    const runs=[];
-    for(const i of [0,1]){
+    const samples=[[],[]];
+    for(const i of [0,1,1,0,0,1]){
       const startCPU=cpu();
       const row=await page.evaluate(async i=>{
         const d=demos[i],tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
@@ -134,9 +169,10 @@ async function run(){
       },i);
       const endCPU=cpu(),duration=endCPU.total-startCPU.total;
       if(duration>0)row.cpuBusyPct=Math.round(1000*(1-(endCPU.idle-startCPU.idle)/duration))/10;
-      console.log(i?"after":"before",row);runs.push(row);check();
+      console.log(i?"after":"before",row);samples[i].push(row);check();
     }
-    // Keep the primary timing pair isolated. Exercise every other tier along the full route.
+    const runs=samples.map(group=>[...group].sort((a,b)=>a.p95-b.p95)[1]);
+    // Keep the primary timing pairs isolated. Exercise every other tier along the full route.
     const tiers=await page.evaluate(async time=>{
       const d=demos[1],doc=views[1].ownerDocument,select=doc.getElementById("tier"),rows=[];
       const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
@@ -162,8 +198,9 @@ async function run(){
       return rows;
     },time);
     check();
-    const report={tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
+    const report={returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
     fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
+    }
     const movie=path.join(out,"comparison.mp4");
     encoder=cp.spawn(ff,["-loglevel","error","-f","image2pipe","-framerate","24","-c:v","mjpeg","-i","pipe:0",
       "-an","-c:v","libx264","-preset","veryfast","-threads","4","-profile:v","high","-pix_fmt","yuv420p",

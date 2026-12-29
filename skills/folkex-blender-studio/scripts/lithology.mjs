@@ -17,9 +17,9 @@ export function stoneSet(T,urls){
   return {maps,ready,dispose(){Object.values(maps).forEach(t=>t.dispose())}};
 }
 // Install last on a static MeshStandardMaterial. The scan dimensions describe one repeat.
-export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1}={}){
+export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false}={}){
   const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
-  const controls={geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
+  const controls={bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
   for(const name of ["colour","relief","surface"]){
     if(!maps[name]?.isTexture)throw TypeError("Missing "+name);
     controls["rf_"+name]={value:maps[name]};
@@ -28,9 +28,14 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1}={}){
     prior.call(this,sh,r);
     Object.assign(sh.uniforms,controls);
     sh.vertexShader="varying vec3 rfPoint;\n"+sh.vertexShader.replace("#include <begin_vertex>",
-      "#include <begin_vertex>\nrfPoint=(modelMatrix*vec4(position,1.)).xyz;");
+      `#include <begin_vertex>
+      vec4 rfLocal=vec4(position,1.);
+      #ifdef USE_INSTANCING
+        rfLocal=instanceMatrix*rfLocal;
+      #endif
+      rfPoint=(modelMatrix*rfLocal).xyz;`);
     sh.fragmentShader=`varying vec3 rfPoint;
-      uniform bool struck,geology;
+      uniform bool struck,geology,bankStone;
       uniform float stoneSpan;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
     `+sh.fragmentShader.replace("#include <lights_physical_fragment>",`
@@ -72,12 +77,15 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1}={}){
         }
         float steep=1.-smoothstep(.49,.89,abs(axis.y));
         float exposed=steep*(1.-smoothstep(.33,.62,diffuseColor.g))*smoothstep(-2.,6.,rfPoint.y);
+        // The wet bank finish has already set linear roughness and darkened the albedo.
+        float dry=bankStone?smoothstep(.17,.84,roughnessFactor):1.;
+        if(bankStone)exposed=.96;
         float luma=dot(pigment,vec3(.28,.6,.12));
         vec3 granite=mix(vec3(luma),pigment,.42)*vec3(.95,1.06,1.16);
         float cavity=mix(.22,1.,props.r)*(.68+.58*props.b);
-        diffuseColor.rgb=mix(diffuseColor.rgb,granite*cavity*(.56+1.8*diffuseColor.g),exposed*.86);
+        diffuseColor.rgb=mix(diffuseColor.rgb,granite*cavity*(.56+1.8*diffuseColor.g)*mix(.32,1.,dry),exposed*.86);
         normal=normalize(normal+mat3(viewMatrix)*(ridge-axis*dot(ridge,axis))*exposed*1.42);
-        roughnessFactor=mix(roughnessFactor,clamp(props.g,.17,.98),exposed);
+        roughnessFactor=mix(roughnessFactor,clamp(props.g,.17,.98),exposed*dry);
       }
       #include <lights_physical_fragment>
     `);

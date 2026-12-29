@@ -1232,5 +1232,33 @@ export const releases=[
         "frames": 4150
       }
     ]
+  },
+  {
+    "id": "81",
+    "topic": "Mountain pursuit",
+    "name": "Metric stone across both banks",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.81.0",
+    "before": "0.80.0",
+    "after": "0.81.0",
+    "note": "Fallen blocks share the cliff scan, mineral scale and surface relief. Moisture keeps the shore darker and smoother.",
+    "tip": "Follow broken rock at the river edge. The meshes and mist are unchanged. The three 1K plates already loaded in 0.80 occupy about 16 MiB including mipmaps.",
+    "base": "83652155b054",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 14,
+        "frames": 3015
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 2,
+        "frames": 3120
+      }
+    ]
   }
 ];

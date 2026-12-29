@@ -6,7 +6,7 @@ These are original WebGL studies. Each pair uses one clock, one camera and the s
 
 [0.65 to 0.80 in three scenes](#from-065-to-080) · [0.80 performance and input tests](#080-desktop-and-input-checks) · [0.50 to 0.65](#from-050-to-065) · [0.65 measurements](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
 
-Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High tier applies wherever quality tiers are available. Timings measure browser animation intervals, including scheduling. Compare within a row. One run cannot distinguish small changes from normal variation. The target p95 is at most 16.67 ms.
+Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High tier applies wherever quality tiers are available. Timings measure browser animation intervals, including scheduling. Compare within a row. Through 0.80 each row uses one pair. From 0.81 the summary shows the median-p95 run for each side across three alternating pairs. Small differences can still reflect scheduling noise. The target p95 is at most 16.67 ms.
 
 The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeking each simulation time. It checks vehicle transforms, camera, game state and HUD text before encoding. The 1280 × 400 silent MP4 places 640 × 360 views side by side with instrument readings above them. Download a movie if the browser cannot preview it. Videos demonstrate motion at a fixed capture rate. The timing tables measure real playback.
 
@@ -56,6 +56,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.78.0](#v78) | Quay trees and bridge decks | [Still](preview/mir-78.png) · [Movie](video/mir-78.mp4?raw=1) | 10.2 → 13.3 |
 | [0.79.0](#v79) | Depth separation and steady sunlight | [Still](preview/mir-79.png) · [Movie](video/mir-79.mp4?raw=1) | 6.8 → 10.0 |
 | [0.80.0](#v80) | Harbour sunlight and route budgets | [Still](preview/mir-80.png) · [Movie](video/mir-80.mp4?raw=1) | 6.8 → 6.8 |
+| [0.81.0](#v81) | Metric stone across both banks | [Still](preview/mir-81.png) · [Movie](video/mir-81.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1151,3 +1152,38 @@ Two checks in a shared browser reported different PNGs on return to 7 s, first o
 Simulated touch at 360 × 800, 390 × 844 and 844 × 390 covered steering, release, HUD space and control layout on all three routes. A physical phone was unavailable. Mobile frame times, thermals and power consumption remain open.
 
 [Method and rebuild commands](../examples/make-it-real/README.md#quality-sweep) · [Skill workflow](../skills/folkex-blender-studio/references/make-it-real.md#materials-and-visibility)
+
+<a id="v81"></a>
+
+## 0.81.0 · Metric stone across both banks
+
+**[chase · 20 s comparison video](video/mir-81.mp4?raw=1)** · 0.80.0 → 0.81.0 · Still at 6 s.
+
+Fallen blocks share the cliff scan, mineral scale and surface relief. Moisture keeps the shore darker and smoother. Follow broken rock at the river edge. The meshes and mist are unchanged. The three 1K plates already loaded in 0.80 occupy about 16 MiB including mipmaps.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.80.0 | 6.7 | 10.0 | 14 / 3015 | 1,196,398 | 178 | 47.8% |
+| 0.81.0 | 6.7 | 10.0 | 2 / 3120 | 1,196,398 | 178 | 41.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 16.8 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.80.0 | 1 | 6.6 | 10.0 | 4 / 3286 | 37.9% |
+| 0.80.0 | 2 | 6.7 | 10.0 | 14 / 3015 | 47.8% |
+| 0.80.0 | 3 | 6.7 | 10.0 | 4 / 2919 | 68.8% |
+| 0.81.0 | 1 | 6.6 | 10.0 | 33 / 3222 | 42.9% |
+| 0.81.0 | 2 | 6.7 | 10.0 | 2 / 3120 | 41.9% |
+| 0.81.0 | 3 | 6.7 | 10.0 | 1 / 2889 | 49.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1069 frames) · Medium 6.7 ms (941 frames) · Ultra 10.0 ms (551 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `slabs` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check81 83652155b054 0.81.0 6 slabs`.
+
+![Metric stone across both banks at 6 s, 0.80.0 left and 0.81.0 right](preview/mir-81.png)

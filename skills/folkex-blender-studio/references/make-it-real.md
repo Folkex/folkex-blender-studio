@@ -224,6 +224,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Harbour sunlight and route budgets.** Apply [realtime.mjs](../scripts/realtime.mjs) before drawing each state. Pass `stoneReach` to `scree.update`. Winter Ultra now blends full crowns at 112 m and culls around 545 m when frosted sprays are on. For the port, `balance` enables rigid batching. Pass `singlePass:true` to `alpineLight` and update once before both renders. The High and Ultra tiers use a 1536 px shadow map. Keep physics, the HUD and time outside these passes. Pass the flight Z and `frontage` to district `update` to compact nearby surrounds, while keeping the main buildings visible. [See 0.80.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v80).
 
+**Metric stone across both banks.** Apply `outcrop` from `scripts/lithology.mjs` to static instanced stone with `{bank:true}`. Supply the actual scan width and host units per metre. Share the colour, normal and linear property maps with the cliff. Apply the damp layer first and release shared maps once. [See 0.81.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v81).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

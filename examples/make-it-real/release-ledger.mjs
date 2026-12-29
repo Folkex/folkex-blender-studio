@@ -3285,5 +3285,145 @@ export const releases=[
         "frames": 377
       }
     ]
+  },
+  {
+    "id": "97",
+    "topic": "Mountain pursuit",
+    "name": "Bedding, fresh faces and sediment",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.97.0",
+    "before": "0.96.0",
+    "after": "0.97.0",
+    "note": "Fracture edges, weathered seams and sheltered silt respond separately to light on valley walls and loose blocks.",
+    "tip": "Follow the warm rind beside the pale bands on the approach to the right bank. Stone diagnostics retain the surrounding scene, fog and display transform. They illustrate the response and are unsuitable for extracting numeric map values. Two separate 55-check pixel diagnostics reported changes in 52 and 54 frames, including static redraws. The difference reached one 8-bit level. State checks passed. Exact repeated pixel recovery remains open.",
+    "base": "b5fdb3733427",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 4,
+        "frames": 2791
+      },
+      {
+        "medianMs": 9.8,
+        "p95Ms": 13.3,
+        "overBudget": 15,
+        "frames": 2364
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 12,
+          "frames": 2036,
+          "systemBusy": 93.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 9,
+          "frames": 2849,
+          "systemBusy": 66.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 2791,
+          "systemBusy": 65.5
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 18,
+          "frames": 2000,
+          "systemBusy": 93.9
+        },
+        {
+          "medianMs": 9.8,
+          "p95Ms": 13.3,
+          "overBudget": 15,
+          "frames": 2364,
+          "systemBusy": 84.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2728,
+          "systemBusy": 62
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 229,
+        "triangles": 2566768,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 229,
+        "triangles": 2566768,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3281
+      },
+      "intervals": 3281,
+      "median": 6.6,
+      "p95": 6.8,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 64,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1030
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 884
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 575
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.5,
+        "frames": 499
+      }
+    ]
   }
 ];

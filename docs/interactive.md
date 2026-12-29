@@ -72,6 +72,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.94.0](#v94) | Shared sky light and snow in the beams | [Still](preview/mir-94.png) · [Movie](video/mir-94.mp4?raw=1) | 13.3 → 10.1 |
 | [0.95.0](#v95) | Distance budgets and the 64-pair gallery | [Still](preview/mir-95.png) · [Movie](video/mir-95.mp4?raw=1) | 13.4 → 13.3 |
 | [0.96.0](#v96) | Side valleys and broken mountain profiles | [Still](preview/mir-96.png) · [Movie](video/mir-96.mp4?raw=1) | 10.1 → 13.3 |
+| [0.97.0](#v97) | Bedding, fresh faces and sediment | [Still](preview/mir-97.png) · [Movie](video/mir-97.mp4?raw=1) | 10.0 → 13.3 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -1810,3 +1811,38 @@ Geometry checks at the same camera pose. [Clay 0.95.0](preview/mir-96-clay-a.png
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `profile` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check96 c0ee9280730a 0.96.0 6 profile`.
 
 ![Side valleys and broken mountain profiles at 6 s, 0.95.0 left and 0.96.0 right](preview/mir-96.png)
+
+<a id="v97"></a>
+
+## 0.97.0 · Bedding, fresh faces and sediment
+
+**[chase · 20 s comparison video](video/mir-97.mp4?raw=1)** · 0.96.0 → 0.97.0 · Still at 6 s.
+
+Fracture edges, weathered seams and sheltered silt respond separately to light on valley walls and loose blocks. Follow the warm rind beside the pale bands on the approach to the right bank. Stone diagnostics retain the surrounding scene, fog and display transform. They illustrate the response and are unsuitable for extracting numeric map values. Two separate 55-check pixel diagnostics reported changes in 52 and 54 frames, including static redraws. The difference reached one 8-bit level. State checks passed. Exact repeated pixel recovery remains open.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.96.0 | 6.7 | 10.0 | 4 / 2791 | 2,566,768 | 229 | 65.5% |
+| 0.97.0 | 9.8 | 13.3 | 15 / 2364 | 2,566,768 | 229 | 84.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 16.7 (64 channels, peak 1) s.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.96.0 | 1 | 10.0 | 13.4 | 12 / 2036 | 93.1% |
+| 0.96.0 | 2 | 6.7 | 10.0 | 9 / 2849 | 66.4% |
+| 0.96.0 | 3 | 6.7 | 10.0 | 4 / 2791 | 65.5% |
+| 0.97.0 | 1 | 10.0 | 13.4 | 18 / 2000 | 93.9% |
+| 0.97.0 | 2 | 9.8 | 13.3 | 15 / 2364 | 84.2% |
+| 0.97.0 | 3 | 6.7 | 10.1 | 2 / 2728 | 62.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1030 frames) · Medium 6.7 ms (884 frames) · High 10.0 ms (575 frames) · Ultra 16.5 ms (499 frames). The normal-speed High runs are above. The independently tested 0.96 automatic mode had a 9.9 ms p95. Normal-speed Auto p95 was 6.8 ms with 0 late intervals in 3281. Tier counts {'high': 3281}. · [Stone albedo](preview/mir-97-albedo.png) · [Stone normal](preview/mir-97-normal.png) · [Stone roughness](preview/mir-97-roughness.png)
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `facies` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check97 b5fdb3733427 0.97.0 6 facies`.
+
+![Bedding, fresh faces and sediment at 6 s, 0.96.0 left and 0.97.0 right](preview/mir-97.png)

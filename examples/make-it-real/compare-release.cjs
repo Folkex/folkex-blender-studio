@@ -150,11 +150,20 @@ async function run(){
     },{effect,time});
     console.log(device,prior,version,proof);
     assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
-    const checkpoints={chase:[.4,4.9,6,16.7],rally:[5,8.1,12],coast:[.6,1.5,2.55,3.9,5.8,6.5,9.1,11.5]};
+    const checkpoints={chase:[.4,2.6,4.9,6,9.8,16.7],rally:[5,8.1,10.4,12,12.8],coast:[.6,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5]};
     for(const t of checkpoints[scene]){
       if(t===time)continue;
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
       fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
+    }
+    if(effect==="facies"){
+      for(const t of [.4,6])for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
+        const data=await page.evaluate(({i,t})=>{
+          const d=demos[1];d.game.stoneView(i);d.seek(false,t);
+          const frame=views[1].toDataURL().split(",")[1];d.game.stoneView(0);return frame;
+        },{i,t});
+        fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
+      }
     }
     if(["benches","quarters","profile","districtForm"].includes(effect)){
       const targets=scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];

@@ -20,7 +20,7 @@ export function stoneSet(T,urls){
 export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="valley"}={}){
   const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
   if(!["valley","winter","coast"].includes(climate))throw RangeError("Stone climate");
-  const controls={province:{value:climate==="winter"?1:climate==="coast"?2:0},tide:{value:false},bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
+  const controls={facies:{value:false},rockView:{value:0},province:{value:climate==="winter"?1:climate==="coast"?2:0},tide:{value:false},bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
   for(const name of ["colour","relief","surface"]){
     if(!maps[name]?.isTexture)throw TypeError("Missing "+name);
     controls["rf_"+name]={value:maps[name]};
@@ -36,7 +36,8 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       #endif
       rfPoint=(modelMatrix*rfLocal).xyz;`);
     sh.fragmentShader=`varying vec3 rfPoint;
-      uniform bool struck,geology,bankStone,tide;
+      uniform bool struck,geology,bankStone,tide,facies;
+      uniform int rockView;
       uniform float stoneSpan,province;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
     `+sh.fragmentShader.replace("#include <lights_physical_fragment>",`
@@ -92,9 +93,28 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
         float luma=dot(pigment,vec3(.28,.6,.12));
         vec3 granite=mix(vec3(luma),pigment,.42)*vec3(.95,1.06,1.16);
         float cavity=mix(.22,1.,props.r)*(.68+.58*props.b);
+        float plateRough=props.g;
+        if(facies){
+          // Bedding dips across both banks. Height and ambient occlusion modulate the eroded joints.
+          vec3 metres=rfPoint*(stoneSpan*2.7);
+          float bed=dot(metres,vec3(.078,.83,-.137))+.68*sin(dot(metres.xz,vec2(.04,.123)))+props.b*.86;
+          float joint=smoothstep(.45,.93,cos(bed*1.34));
+          float cleft=smoothstep(.09,.54,1.-props.r);
+          float channels=sin(dot(metres.xz,vec2(.47,.36))+.72*sin(bed*.35)+props.b);
+          float drain=smoothstep(.28,.96,channels)*steep;
+          float shelf=smoothstep(.1,.74,axis.y);
+          float silt=clamp((.63*cleft+.64*joint+.25)*(shelf+.31*drain),0.,1.);
+          float fresh=(1.-joint)*(1.-silt)*smoothstep(.14,.65,props.b+.22*steep-.27*cleft);
+          vec3 rind=granite*vec3(1.28,.88,.64)*(.98-.31*drain);
+          vec3 chip=granite*vec3(1.19,1.32,1.4);
+          granite=mix(mix(rind,chip,fresh),vec3(.215,.156,.093)*(.68+.48*props.r),silt);
+          ridge*=1.12+.34*fresh-.79*silt;
+          plateRough=mix(props.g*.83+.146,.94,silt)-.19*fresh-.075*drain;
+          if(!bankStone)exposed=max(exposed,(.82-.38*shelf)*smoothstep(.2,3.,metres.y));
+        }
         diffuseColor.rgb=mix(diffuseColor.rgb,granite*cavity*(.56+1.8*diffuseColor.g)*mix(.32,1.,dry),exposed*.86);
         normal=normalize(normal+mat3(viewMatrix)*(ridge-axis*dot(ridge,axis))*exposed*1.42);
-        roughnessFactor=mix(roughnessFactor,clamp(props.g,.17,.98),exposed*dry);
+        roughnessFactor=mix(roughnessFactor,clamp(plateRough,.17,.98),exposed*dry);
         if(province==2.){
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.023,.081,.064),.52*smoothstep(.38,.89,axis.y)*props.b);
         }
@@ -106,11 +126,19 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
         }
       }
       #include <lights_physical_fragment>
+    `).replace("#include <opaque_fragment>",`
+      if(rockView==1)outgoingLight=diffuseColor.rgb;
+      if(rockView==2)outgoingLight=normalize(normal*mat3(viewMatrix))*.5+.5;
+      if(rockView==3)outgoingLight=vec3(roughnessFactor);
+      #include <opaque_fragment>
     `);
   };
   m.customProgramCacheKey=()=>base+"|rock-face";
   m.needsUpdate=true;
-  return {update(on,blend=false,shore=false){controls.tide.value=!!shore;controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
+  return {inspect(channel=0){
+    if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
+    controls.rockView.value=channel;
+  },update(on,blend=false,shore=false,layers=false){controls.facies.value=!!layers;controls.tide.value=!!shore;controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
 }
 
 // A receding toe and uneven upper benches. Keep the submerged boundary in place.

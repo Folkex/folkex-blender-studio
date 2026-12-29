@@ -76,3 +76,16 @@ test("Exposed stone retains the waterline, winter caps and distinct coastal cove
     m.onBeforeCompile(sh);assert.equal(sh.uniforms.province.value,n);controller.dispose();
   }
 });
+
+test("Field masks use the transformed instance point, with reversible material diagnostics",()=>{
+  for(const span of [2.7,5.4]){
+    const m={onBeforeCompile(){},customProgramCacheKey:()=>"rock"};
+    const a=outcrop(null,m,Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}])),{width:span});
+    const sh={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>\n#include <opaque_fragment>"};
+    m.onBeforeCompile(sh);a.update(true,true,true,true);
+    assert.equal(sh.uniforms.facies.value,true);assert.equal(sh.uniforms.stoneSpan.value,1/span);
+    assert.match(sh.vertexShader,/modelMatrix\*rfLocal/);assert.match(sh.vertexShader,/instanceMatrix\*rfLocal/);
+    for(const v of [1,2,3,0]){a.inspect(v);assert.equal(sh.uniforms.rockView.value,v)}
+    assert.throws(()=>a.inspect(4));a.update(true);assert.equal(sh.uniforms.facies.value,false);a.dispose();
+  }
+});

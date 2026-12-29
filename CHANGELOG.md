@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.97.0 · Bedding, fresh faces and sediment · 29 December 2026
+
+- Fracture edges, weathered seams and sheltered silt respond separately to light on valley walls and loose blocks.
+- [Matched image, film and timings](docs/interactive.md#v97).
+
 ## 0.96.0 · Side valleys and broken mountain profiles · 29 December 2026
 
 - A sequence of side valleys opens the pursuit route between high buttresses and lower forested shoulders. The new visual bank has its own planting and debris samples.

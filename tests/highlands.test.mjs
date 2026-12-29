@@ -44,3 +44,12 @@ test("mineral relief stores repeatable slopes and variable vein masks",()=>{
   for(let c=0;c<4;c++)assert.ok(new Set(data.filter((_,i)=>i%4===c)).size>10);
   assert.throws(()=>mineralTile(-2));
 });
+
+import {scatterSite} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("rock pivots stay inside the source triangle and on its plane",()=>{
+  for(const u of [0,.1,.9,1])for(const v of [0,.5,1]){
+    const [x,y,z]=scatterSite([0,1,0],[2,5,0],[0,4,1],u,v);
+    assert.ok(x>=0&&z>=0&&x/2+z<=1.000001);
+    assert.ok(Math.abs(y-(1+2*x+3*z))<1e-6);
+  }
+});

@@ -185,3 +185,60 @@ export function mineralFinish(T,material){
   material.needsUpdate=true;
   return {update(on){control.value=!!on},dispose(){material.onBeforeCompile=prior;material.needsUpdate=true;map.dispose()}};
 }
+
+// Place a buried pivot on a triangle of the render mesh, including its row jitter.
+export function scatterSite(a,b,c,u,v){
+  const x=Math.sqrt(Math.max(0,Math.min(1,u))),w=Math.max(0,Math.min(1,v));
+  return a.map((q,i)=>(1-x)*q+x*((1-w)*b[i]+w*c[i]));
+}
+export function scree(T,valley,seed=519){
+  const noise=field(seed),shards=new T.Group(),groups=new Map();
+  const banks=valley.root.children.slice(0,2),old=valley.root.children[2];
+  const material=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.84});
+  const variants=[0,1,2].map(j=>{
+    const g=new T.IcosahedronGeometry(1,j===0?0:1),p=g.attributes.position,colors=[];
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),y=p.getY(i),z=p.getZ(i),grain=noise(x*7+z*3,j*10+y*4);
+      const size=.72+.49*grain;
+      p.setXYZ(i,x*size+.13*y,Math.min(.64,y*size)+x*.12,z*size);
+      const light=(.66+.38*grain)*(.68+.29*y);
+      colors.push(light,light*.97,light*.93);
+    }
+    g.setAttribute("color",new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g;
+  });
+  banks.forEach(({geometry:g},side)=>{
+    const pos=g.attributes.position,ix=g.index.array;
+    const at=i=>[pos.getX(i),pos.getY(i),pos.getZ(i)];
+    for(let k=0;k<ix.length;k+=3){
+      const y=pos.getY(ix[k]);if(y<-.6||y>18)continue;
+      const z=pos.getZ(ix[k]),cluster=noise(z/34,side*9+3);
+      if(noise(k,side)>.065+cluster*.29)continue;
+      const a=at(ix[k]),b=at(ix[k+1]),c=at(ix[k+2]);
+      const r=noise(k+1,side),count=r>.64?5:2;
+      for(let j=0;j<count;j++){
+        const q=noise(k+13,j+4),t=noise(k+j,side+10);
+        const [x,h,zz]=scatterSite(a,b,c,q,t);
+        if(h<-.52||h>19)continue;
+        const scale=j?(.12+.95*q):(.95+4.2*cluster*r);
+        const shape=j?0:1+side,key=Math.floor(-zz/180)*3+shape;
+        if(!groups.has(key))groups.set(key,{shape,station:-zz,rocks:[]});
+        groups.get(key).rocks.push([x,h,zz,scale,q,t]);
+      }
+    }
+  });
+  const pose=new T.Object3D(),color=new T.Color();
+  for(const batch of groups.values()){
+    const mesh=batch.mesh=new T.InstancedMesh(variants[batch.shape],material,batch.rocks.length);
+    batch.rocks.forEach(([x,y,z,r,q,t],i)=>{
+      pose.position.set(x,y-r*.1,z);pose.scale.set(r*(.75+.56*q),r*(.45+.7*t),r*(.7+.85*t));
+      pose.rotation.set(.49*q,6.28*t,-.46+.82*q);pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix);
+      mesh.setColorAt(i,color.setHSL(.055+.05*q,.08+t*.14,.23+.27*q));
+    });
+    shards.add(mesh);
+  }
+  return {root:shards,update(d,on){
+    shards.visible=!!on;old.visible=!on;
+    for(const {mesh,station,shape} of groups.values())mesh.visible=station>d-220&&station<d+(shape?810:415);
+  },dispose(){old.visible=true;shards.removeFromParent();for(const b of groups.values())b.mesh.dispose();
+    variants.forEach(g=>g.dispose());material.dispose()}};
+}

@@ -150,6 +150,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Triplanar mineral relief.** Attach `mineralFinish(THREE, material)` to a shared, static, world-aligned MeshStandardMaterial after installing its existing material hooks. Use `update(true)` to enable the tile. Its mipmaps and distance fade limit shimmer. Dispose it before releasing the material. [See 0.53.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v53).
 
+**Riverbank boulders and scree.** Use `scree(THREE, valley)` with the escarpment variant. Parent the returned root beside the banks, call `update(station, enabled)` and dispose the layer before the source valley. Pick barycentric surface points and bury each pivot slightly. Inspect steep faces in side light. Match the draw ranges to the route speed and sight distance. [See 0.54.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v54).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

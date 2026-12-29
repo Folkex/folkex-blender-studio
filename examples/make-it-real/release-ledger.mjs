@@ -476,5 +476,33 @@ export const releases=[
         "frames": 2397
       }
     ]
+  },
+  {
+    "id": "54",
+    "topic": "Mountain pursuit",
+    "name": "Riverbank boulders and scree",
+    "demo": "chase",
+    "time": 16.7,
+    "release": "0.54.0",
+    "before": "0.53.0",
+    "after": "0.54.0",
+    "note": "Anchor grouped stones, fractured blocks and smaller debris to the high resolution riverbanks.",
+    "tip": "Look at the outcrops below the right pine stand and the exposed left wall. Instancing groups separate small fragments from blocks. Steep attachments remain exposed and distant terrain simplification can shift the contact point.",
+    "base": "5d72fc53886e",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3320
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.2,
+        "overBudget": 4,
+        "frames": 2880
+      }
+    ]
   }
 ];

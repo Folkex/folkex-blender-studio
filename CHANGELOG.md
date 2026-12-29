@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.54.0 · Riverbank boulders and scree · 29 December 2026
+
+- Anchor grouped stones, fractured blocks and smaller debris to the high resolution riverbanks.
+- [Matched image, film and timings](docs/interactive.md#v54).
+
 ## 0.53.0 · Triplanar mineral relief · 29 December 2026
 
 - Blend two scales of packed mineral relief across the three world axes for slope detail, veins and spatially varying roughness.

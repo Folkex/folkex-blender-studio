@@ -82,14 +82,25 @@ export function familyAt(x,d,h,wet){
 export function woodland(T,points,{snow=0}={}){
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
-  leaf.onBeforeCompile=s=>{
+  const depth=new T.MeshDepthMaterial({side:T.DoubleSide,depthPacking:T.RGBADepthPacking});
+  const projected={value:[0,0,0]};
+  leaf.onBeforeCompile=depth.onBeforeCompile=s=>{
+    s.uniforms.pineView=projected;
     s.uniforms.pineClock=time;
-    s.vertexShader="uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
+    s.vertexShader="uniform vec3 pineView; attribute float farCrown; varying vec2 treeBlend; uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
       #include <begin_vertex>
       vec2 base=instanceMatrix[3].xz;
       float gust=sin(dot(base,vec2(.13,.037))+pineClock*1.61);
       transformed.xz+=vec2(.011,.006)*gust*pow(max(position.y,0.),2.);
+      float threshold=pineView.y*clamp(length(instanceMatrix[1].xyz)/10.,.75,1.21);
+      treeBlend=vec2(farCrown,pineView.z>0.?smoothstep(threshold-18.,threshold+18.,-base.y-pineView.x):-1.);
     `);
+    s.fragmentShader="varying vec2 treeBlend;\n"+s.fragmentShader.replace("#include <clipping_planes_fragment>",`
+      #include <clipping_planes_fragment>
+      if(treeBlend.y>=0.){
+        float sampleKey=fract(52.982*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));
+        if((treeBlend.x>.5)!=(sampleKey<treeBlend.y))discard;
+      }`);
   };
   const shapes=[crown(T),crown(T,false)];
   for(const g of shapes){
@@ -106,6 +117,8 @@ export function woodland(T,points,{snow=0}={}){
     chunks.get(k).push(p);
   }
   const detailed=[0,1,2,3,4,5,6,7].map(k=>k===3?null:branchMesh(T,k));
+  for(const g of [...shapes,...detailed])if(g)g.setAttribute("farCrown",new T.BufferAttribute(
+    new Float32Array(g.attributes.position.count).fill(+(g===shapes[1])),1));
   const all=new Map();
   function plant(batch){
     const kits=new Map();
@@ -120,7 +133,7 @@ export function woodland(T,points,{snow=0}={}){
     const children=[];
     for(const [kind,trees] of kits){
       const m=new T.InstancedMesh(detailed[kind],leaf,trees.length);
-      m.userData.crown=kind;
+      m.userData.crown=kind;m.customDepthMaterial=depth;
       trees.forEach(([idx,site],j)=>{
         const src=batch.original.array.subarray(16*idx,16*idx+16);
         const dst=m.instanceMatrix.array.subarray(j*16,j*16+16);
@@ -137,7 +150,7 @@ export function woodland(T,points,{snow=0}={}){
   }
   const batches=[];
   for(const [k,trees] of chunks){
-    const mesh=new T.InstancedMesh(shapes[0],leaf,trees.length);
+    const mesh=new T.InstancedMesh(shapes[0],leaf,trees.length);mesh.customDepthMaterial=depth;
     trees.forEach(([x,y,d,h],i)=>{
       const a=noise(x,d),scale=h*(.71+.55*a);
       pose.position.set(x,y,-d);pose.scale.set(scale*(.78+.65*a),scale,scale);pose.rotation.y=17*a;
@@ -153,20 +166,24 @@ export function woodland(T,points,{snow=0}={}){
     root.add(mesh);batches.push({mesh,station:k*55+27.5,legacy,summer,
       trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
-  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false){
+  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false){
+    const blend=transition&&sites&&families&&needles;
+    projected.value=[d,165*range,blend?1:0];
     root.visible=enabled;time.value=seconds;
     for(const batch of batches){
       const {mesh,station,legacy,summer,kind}=batch;
       const gap=station-d;
-      const level=visibility(gap,range);
+      const baseLevel=visibility(gap,range);
+      const level=blend&&baseLevel>=0?1:baseLevel;
       mesh.visible=enabled&&level!==-1;
       const rich=needles&&level===0;
-      const mixed=enabled&&rich&&level===0&&sites&&families;
+      const mixed=enabled&&sites&&families&&(blend?
+        baseLevel>=0&&gap<=165*range*1.21+47:rich);
       const children=all.get(batch)||(mixed?plant(batch):[]);
       for(const tree of children){
         tree.visible=!!mixed;tree.castShadow=tree.receiveShadow=gap<110;
       }
-      if(mixed){mesh.visible=false;continue}
+      if(mixed&&(!blend||gap<165*range*.75-47)){mesh.visible=false;continue}
       if(mesh.visible){
         const nextGeo=rich?detailed[kind]:shapes[level];
         const change=batch.planted!==!!sites;
@@ -194,7 +211,7 @@ export function woodland(T,points,{snow=0}={}){
     }
   },dispose(){root.removeFromParent();for(const b of batches)b.mesh.dispose();
     for(const list of all.values())for(const m of list)m.dispose();
-    leaf.dispose();[...shapes,...detailed].forEach(g=>g?.dispose())}};
+    depth.dispose();leaf.dispose();[...shapes,...detailed].forEach(g=>g?.dispose())}};
 }
 
 // Uniform route stations with irregular horizontal spacing. Query both
@@ -277,12 +294,12 @@ export function canopyDistances(tier,canopy){
   return tier==="ultra"&&canopy?[112,545]:treeDistances(tier);
 }
 export function winterBoughs(T,foliage){
-  const canopy={value:false};
+  const canopy={value:false},lee={value:false};
   const active={value:false},clock={value:0},view={value:[0,0,0,0]};
   const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
   const motion=shader=>{
-    shader.uniforms.iceFans=canopy;shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
-    shader.vertexShader=`uniform bool firWeather,iceFans;
+    shader.uniforms.snowLee=lee;shader.uniforms.iceFans=canopy;shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
+    shader.vertexShader=`uniform bool firWeather,iceFans,snowLee;
       uniform float firTime;
       uniform vec4 forestView;
       attribute float simpleCrown;
@@ -294,10 +311,15 @@ export function winterBoughs(T,foliage){
       sprig=position;
       vec2 pineBase=instanceMatrix[3].xz;
       float distanceToTree=abs(-pineBase.y-forestView.x);
-      forestBlend=vec3(simpleCrown,smoothstep(forestView.y-13.,forestView.y+13.,distanceToTree),
+      float limit=forestView.y*(snowLee?clamp(length(instanceMatrix[1].xyz)/9.,.77,1.18):1.);
+      forestBlend=vec3(simpleCrown,smoothstep(limit-13.,limit+13.,distanceToTree),
         smoothstep(forestView.z-24.,forestView.z+24.,distanceToTree));
       float phase=dot(pineBase,vec2(.13,.063));
       float load=.62+.32*cos(phase*3.3);
+      if(snowLee){
+        vec3 branch=mat3(instanceMatrix)*vec3(position.x,0.,position.z);
+        load=clamp(load-.37*dot(branch.xz,vec2(.81,-.58))/max(.01,length(branch.xz)),.18,1.);
+      }
       float extent=length(position.xz);
       exposure=vec2(load,phase);
       if(firWeather){
@@ -352,7 +374,8 @@ export function winterBoughs(T,foliage){
         totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
       }`);
   };
-  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false){
+  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false){
+    lee.value=!!drift;
     canopy.value=!!enhanced;
     clock.value=t;active.value=!!enabled;
     const [near,far]=canopyDistances(tier,enhanced);
@@ -386,18 +409,18 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false){
-    frost.update(t,snow,d,tier,fade,canopy);
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false){
+    frost.update(t,snow,d,tier,fade,canopy,drift);
     root.visible=!!enabled;if(!enabled)return;
     const [near,far]=canopyDistances(tier,canopy);
-    const stamp=[Math.floor(d/7),tier,bound,fade,canopy].join("/");
+    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift].join("/");
     if(key===stamp)return;key=stamp;
     for(const {members,mesh,simple,geo,kind} of groups){
       mesh.geometry=canopy&&!simple?fans[kind]:geo;
       let j=0;
       for(const {i,x,y,z,h,station} of members){
         const mode=detail(tier,Math.max(0,Math.abs(station-7*Math.floor(d/7))-21));
-        if(fade?!candidate(Math.abs(-z-7*Math.floor(d/7)),simple,near,far):mode!==(simple?"simple":"full"))continue;
+        if(fade?!candidate(Math.abs(-z-7*Math.floor(d/7)),simple,drift?near*(simple?.77:1.18):near,far):mode!==(simple?"simple":"full"))continue;
         const [dx,dy]=bound?offsets[i]:[0,0],q=noise(i,3);
         pose.position.set(x+dx,y+dy,z);pose.rotation.set(.036*(q-.5),6.28*q,.07*(noise(i,1)-.5));
         pose.scale.set(h*(.81+.44*q),h,h);pose.updateMatrix();mesh.setMatrixAt(j,pose.matrix);

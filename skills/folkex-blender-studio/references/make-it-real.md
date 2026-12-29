@@ -238,6 +238,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Sheltered brush and tidal grass.** Use `understory` with the river or coast option on full-resolution terrain triangles. In the inlet sample the carved surface before distance reduction. Keep quay lots, roads and water excluded from the source. Audit accepted roots with the returned counters. [See 0.87.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v87).
 
+**Windward snow and a shorter shutter.** Enable the transition option on a mixed woodland and the final drift option on a winter nursery. Keep the same clock for depth and colour. Reduce the shutter near distant trees, reject depth breaks and restrict the reflector to the 260–370 m reach. [See 0.88.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v88).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

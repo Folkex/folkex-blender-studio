@@ -63,6 +63,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.85.0](#v85) | Fitted airframe and rally finishes | [Still](preview/mir-85.png) · [Movie](video/mir-85.mp4?raw=1) | 10.1 → 10.1 |
 | [0.86.0](#v86) | Mixed ages in the mountain forest | [Still](preview/mir-86.png) · [Movie](video/mir-86.mp4?raw=1) | 10.1 → 10.3 |
 | [0.87.0](#v87) | Sheltered brush and tidal grass | [Still](preview/mir-87.png) · [Movie](video/mir-87.mp4?raw=1) | 10.1 → 10.1 |
+| [0.88.0](#v88) | Windward snow and a shorter shutter | [Still](preview/mir-88.png) · [Movie](video/mir-88.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1411,3 +1412,40 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `colonies` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check87 feedfd33ec73 0.87.0 6 colonies`.
 
 ![Sheltered brush and tidal grass at 6 s, 0.86.0 left and 0.87.0 right](preview/mir-87.png)
+
+<a id="v88"></a>
+
+## 0.88.0 · Windward snow and a shorter shutter
+
+**[rally · 20 s comparison video](video/mir-88.mp4?raw=1)** · 0.87.0 → 0.88.0 · Still at 8.1 s.
+
+Tree detail follows apparent size. Wind and snow load share the shadow deformation, the ice thins near its edges and the road blur respects depth. Compare the roadside at 5, 8.1 and 12 s. The old radial pass could smear edges by more than 24 pixels. The revised pass caps travel at nine pixels. Dithered branches can still shimmer in motion.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.87.0 | 6.5 | 10.0 | 16 / 3614 | 2,656,460 | 305 | 81.9% |
+| 0.88.0 | 6.6 | 10.0 | 19 / 3398 | 2,917,740 | 305 | 82.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.87.0 | 1 | 3.4 | 6.7 | 2 / 4735 | 70.2% |
+| 0.87.0 | 2 | 6.7 | 10.1 | 28 / 2916 | 95.9% |
+| 0.87.0 | 3 | 6.5 | 10.0 | 16 / 3614 | 81.9% |
+| 0.88.0 | 1 | 3.4 | 6.9 | 1 / 4147 | 75.1% |
+| 0.88.0 | 2 | 6.6 | 10.1 | 19 / 3397 | 85.7% |
+| 0.88.0 | 3 | 6.6 | 10.0 | 19 / 3398 | 82.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1026 frames) · Medium 9.8 ms (802 frames) · High 13.3 ms (600 frames) · Ultra 16.4 ms (503 frames). The normal-speed High runs are above.
+
+[Chase at 4.9 s](preview/mir-88-chase.png) · Additional route, accelerated p95 in ms. Low 6.7 · Medium 6.8 · High 10.1 · Ultra 10.2. Three exact returns.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `spindrift` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check88 baeddffb69e2 0.88.0 8.1 spindrift`.
+
+![Windward snow and a shorter shutter at 8.1 s, 0.87.0 left and 0.88.0 right](preview/mir-88.png)

@@ -50,14 +50,14 @@ export function roadFinish(T,renderer,w,h){
   const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
   const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const u={image:{value:target.texture},zTex:{value:target.depthTexture},clip:{value:new T.Vector2()},
-    strength:{value:0},ao:{value:false},grade:{value:false}};
+    limited:{value:false},strength:{value:0},ao:{value:false},grade:{value:false}};
   const mat=new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
     fragmentShader:`varying vec2 v;
     uniform sampler2D image,zTex;
     uniform vec2 clip;
     uniform float strength;
-    uniform bool ao,grade;
+    uniform bool ao,grade,limited;
     float depth(vec2 p){float z=texture2D(zTex,p).r;return clip.x*clip.y/(clip.y-z*(clip.y-clip.x));}
     void main(){
       float d=depth(v);
@@ -76,8 +76,22 @@ export function roadFinish(T,renderer,w,h){
       float mask=smoothstep(.2,.47,length(delta*vec2(1.65,.76)))*smoothstep(.132,.225,abs(v.x-.5)+max(0.,v.y-.52));
       if(strength>0.&&mask>0.){
         vec3 sum=col;
-        for(int i=1;i<8;i++)sum+=texture2D(image,v-delta*(float(i)*.006*mask*strength)).rgb;
-        col=sum*.125;
+        if(limited){
+          vec2 pixels=vec2(textureSize(image,0));
+          float span=min(9.,length(delta*pixels)*.021*mask*strength)*(1.-smoothstep(18.,85.,d));
+          vec2 direction=normalize(delta*pixels)/pixels;
+          float count=1.;
+          for(int i=1;i<6;i++){
+            vec2 q=v-direction*(span*float(i)*.2);
+            float weight=1.-smoothstep(.018,.09,abs(depth(q)-d)/max(.1,d));
+            sum+=texture2D(image,q).rgb*weight;
+            count+=weight;
+          }
+          col=sum/count;
+        }else{
+          for(int i=1;i<8;i++)sum+=texture2D(image,v-delta*(float(i)*.006*mask*strength)).rgb;
+          col=sum*.125;
+        }
       }
       if(grade){
         float lum=dot(col,vec3(.21,.72,.07));
@@ -91,6 +105,7 @@ export function roadFinish(T,renderer,w,h){
   return {render(world,camera,e,speed){
     const prior=renderer.getRenderTarget();
     u.clip.value.set(camera.near,camera.far);
+    u.limited.value=!!e.spindrift;
     u.strength.value=e.blur?Math.min(1.3,Math.abs(speed)/32):0;
     u.ao.value=!!e.occlusion;u.grade.value=!!e.grade;
     try{renderer.setRenderTarget(target);renderer.render(world,camera)}
@@ -128,3 +143,9 @@ export const pressureSnow=`
     return vec3(height,packed,flake*.47+speck*.33+wav*.2);
   }
 `;
+
+// Keep reflector samples inside the ice reach and away from fresh tracks.
+export function iceMargin(d,x){
+  if(!Number.isFinite(d+x))throw RangeError("Invalid road coordinates");
+  return Math.max(0,Math.min(1,(d-260)/11,(370-d)/11,(5.15-Math.abs(x))/1.42));
+}

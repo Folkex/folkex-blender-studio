@@ -15,7 +15,7 @@ Bring a character to life. Give a product convincing materials. Match light acro
 
 ## Make It Real
 
-[Release comparisons · photos, video and timing](docs/interactive.md#release-comparisons) · [Latest study](docs/interactive.md#v87) · [0.80 performance](docs/interactive.md#080-desktop-and-input-checks) · [0.65 to 0.80 in three scenes](docs/interactive.md#from-065-to-080) · [All three routes from 0.50 to 0.65](docs/interactive.md#from-050-to-065) · [0.36 to 0.50](docs/interactive.md#from-036-to-050)
+[Release comparisons · photos, video and timing](docs/interactive.md#release-comparisons) · [Latest study](docs/interactive.md#v88) · [0.80 performance](docs/interactive.md#080-desktop-and-input-checks) · [0.65 to 0.80 in three scenes](docs/interactive.md#from-065-to-080) · [All three routes from 0.50 to 0.65](docs/interactive.md#from-050-to-065) · [0.36 to 0.50](docs/interactive.md#from-036-to-050)
 
 **[Download the 0.80 offline comparison gallery](downloads/make-it-real-gallery.zip?raw=1)** · Extract the full ZIP and open `index.html`. Choose any of 44 release comparisons or five earlier studies. Drag across the same frame, read the timing and open one of four WebGL demos. The videos are hosted separately on GitHub.
 
@@ -266,6 +266,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.87.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.88.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

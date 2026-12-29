@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.88.0 · Windward snow and a shorter shutter · 29 December 2026
+
+- Tree detail follows apparent size. Wind and snow load share the shadow deformation, the ice thins near its edges and the road blur respects depth.
+- [Matched image, film and timings](docs/interactive.md#v88).
+
 ## 0.87.0 · Sheltered brush and tidal grass · 29 December 2026
 
 - Mixed shore communities replace uniformly spaced sprays. Shelter, elevation, surface slope and proximity to water control patch size and species.

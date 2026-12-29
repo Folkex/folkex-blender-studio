@@ -1428,5 +1428,33 @@ export const releases=[
         "frames": 2592
       }
     ]
+  },
+  {
+    "id": "88",
+    "topic": "Ice Run",
+    "name": "Windward snow and a shorter shutter",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.88.0",
+    "before": "0.87.0",
+    "after": "0.88.0",
+    "note": "Tree detail follows apparent size. Wind and snow load share the shadow deformation, the ice thins near its edges and the road blur respects depth.",
+    "tip": "Compare the roadside at 5, 8.1 and 12 s. The old radial pass could smear edges by more than 24 pixels. The revised pass caps travel at nine pixels. Dithered branches can still shimmer in motion.",
+    "base": "baeddffb69e2",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.5,
+        "p95Ms": 10,
+        "overBudget": 16,
+        "frames": 3614
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 19,
+        "frames": 3398
+      }
+    ]
   }
 ];

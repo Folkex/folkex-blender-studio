@@ -158,6 +158,18 @@ async function run(){
         }
       }
     }
+    if(["windDetail","spindrift"].includes(effect)){
+      for(const t of scene==="chase"?[4.9,6]:[5,8.1,10.4,12]){
+        const still=await page.evaluate(({scene,t})=>{
+          const boxes=views.map(v=>v.ownerDocument.querySelector('#layers input[name="'+(scene==="rally"?"blur":"motion")+'"]'));
+          for(const b of boxes)b.click();
+          const image=drawPair(t,960,true);
+          for(const b of boxes)b.click();
+          return image;
+        },{scene,t});
+        fs.writeFileSync(path.join(out,"sharp-"+t+".png"),Buffer.from(still,"base64"));
+      }
+    }
     const returns=await page.evaluate(()=>{
       const d=demos[1],c=views[1];
       const get=()=>{d.seek(false,7);return [JSON.stringify(d.state()),c.toDataURL()]};

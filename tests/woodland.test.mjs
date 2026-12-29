@@ -118,3 +118,12 @@ test("Shore populations respond to soil moisture, salt exposure and shelter",()=
   assert.equal(community(.94,6,.08,.1).plant,"grass");
   assert.ok(community(.89,6,.73,.8,true).density<community(.89,6,.73,.8).density);
 });
+
+import {iceMargin} from "../skills/folkex-blender-studio/scripts/winter.mjs";
+test("The ice margin tapers before the reflector ends and never reaches the banks",()=>{
+  for(let d=220;d<410;d+=.25)for(let x=-6;x<=6;x+=.25){
+    const w=iceMargin(d,x);assert.ok(w>=0&&w<=1);
+    if(d<=260||d>=370||Math.abs(x)>=5.15)assert.equal(w,0);
+  }
+  assert.equal(iceMargin(310,0),1);assert.ok(iceMargin(366,2)<.5);
+});

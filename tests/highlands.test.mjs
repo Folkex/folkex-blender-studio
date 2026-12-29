@@ -156,3 +156,22 @@ test("Signed vertical contact checks every projected facet and excludes a miss",
   assert.equal(soleDistance(f,1,0,1),0);
   assert.equal(soleDistance(f,2,0,1),Infinity);
 });
+
+import {ridgeline} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("paired ridges keep the low river and both replay aircraft clear",()=>{
+  assert.throws(()=>ridgeline({setback:67}),RangeError);
+  const reshape=ridgeline(),wall=escarpment(),pose=replay();
+  let openings=0;
+  for(let i=0;i<480;i++){
+    const p=pose(i/24);
+    for(const [d,dx] of [[p.d*4.5,p.x*1.9],[p.d*4.5+75,4*Math.sin(p.t)]])
+      for(const side of [-1,1])for(let j=0;j<=104;j++){
+        const [a,b]=wall(d,j/104,side),[x,h]=spurSection(d,a,b);
+        const [u,v]=reshape(d,x,h);
+        assert.ok(Math.abs(u)>=Math.abs(x)&&Math.abs(u-dx)>14&&Number.isFinite(v));
+        if(h<=18||Math.abs(x)<=32)assert.deepEqual([u,v],[x,h]);
+        if(h-v>110)openings++;
+      }
+  }
+  assert.ok(openings>10000);
+});

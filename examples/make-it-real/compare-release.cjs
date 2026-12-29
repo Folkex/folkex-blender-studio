@@ -83,7 +83,10 @@ function survey(T,renderer,game){
   window.study=(mode,scene)=>{
     const frame=new T.Scene(),camera=scene==="rally"?new T.PerspectiveCamera(55,16/9,.25,650):new T.PerspectiveCamera(scene==="chase"?52:49,16/9,scene==="chase"?.6:.8,2900);
     camera.matrix.fromArray(window.demo.state().camera).decompose(camera.position,camera.quaternion,camera.scale);
-    const flat=mode==="outline",mat=flat?new T.MeshBasicMaterial({color:0x121926,side:T.DoubleSide}):
+    const depth=mode==="depth";
+    const flat=mode==="outline",mat=depth?new T.ShaderMaterial({side:T.DoubleSide,
+      vertexShader:"varying float z; void main(){vec4 p=modelViewMatrix*vec4(position,1.);z=-p.z;gl_Position=projectionMatrix*p;}",
+      fragmentShader:"varying float z; void main(){gl_FragColor=vec4(mix(vec3(.09,.17,.21),vec3(.71,.84,.89),smoothstep(40.,1250.,z)),1.);}"}):flat?new T.MeshBasicMaterial({color:0x121926,side:T.DoubleSide}):
       new T.MeshStandardMaterial({color:0xbababa,flatShading:true,side:T.DoubleSide});
     frame.background=new T.Color(0xeeeeee);
     const light=new T.DirectionalLight(0xffffff,3);light.position.set(-.65,.65,.4);
@@ -262,9 +265,10 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["benches","quarters","profile","districtForm","localStone"].includes(effect)){
+    if(["crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=effect==="localStone"?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
-      for(const t of targets)for(const mode of ["clay","outline"]){
+      if(effect==="crests")targets.push(5.75,6.25);
+      for(const t of targets)for(const mode of effect==="crests"?["clay","outline","depth"]:["clay","outline"]){
         for(const i of [0,1]){
           const data=await page.evaluate(({i,t,mode,scene})=>{
             demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study(mode,scene);

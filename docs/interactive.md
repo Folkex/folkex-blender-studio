@@ -86,6 +86,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.108.0](#v108) | Street contact and launch wakes | [Still](preview/mir-108.png) · [Movie](video/mir-108.mp4?raw=1) | 6.9 → 10.0 |
 | [0.109.0](#v109) | Sun transmission across the landscape | [Still](preview/mir-109.png) · [Movie](video/mir-109.mp4?raw=1) | 10.0 → 10.1 |
 | [0.110.0](#v110) | Visible detail budgets and the 79-pair gallery | [Still](preview/mir-110.png) · [Movie](video/mir-110.mp4?raw=1) | 10.0 → 10.0 |
+| [0.111.0](#v111) | Overlapping ridges at the river bend | [Still](preview/mir-111.png) · [Movie](video/mir-111.mp4?raw=1) | 13.4 → 16.6 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2435,3 +2436,42 @@ Both [warmed runs](../examples/make-it-real/README.md#cold-and-warmed-pixel-chec
 All nine touch checks covered steering, release, HUD bounds and control sizes across three emulated viewports per route. Inspect the [coast at 360 × 800](preview/mir-110-touch-coast.png), [pursuit at 390 × 844](preview/mir-110-touch-chase.png) and [rally at 844 × 390](preview/mir-110-touch-rally.png). No authorized Android device was attached. Phone performance, sustained heat and battery consumption remain unmeasured.
 
 [Method](../examples/make-it-real/README.md#terrain-habitats-and-the-working-port) · [Skill guide](../skills/folkex-blender-studio/references/make-it-real.md#route-review)
+
+<a id="v111"></a>
+
+## 0.111.0 · Overlapping ridges at the river bend
+
+**[chase · 20 s comparison video](video/mir-111.mp4?raw=1)** · 0.110.0 → 0.111.0 · Still at 6 s.
+
+Two offset ridgelines and a lower saddle expose the next reach of the valley. The river toe and aircraft trajectories stay fixed. Follow the left ridge behind the lead aircraft from 5.75 to 6.25 s. More exposed slopes admit more trees. The second High pair reached 20.0 ms on the new build under 96.1% system CPU load. Inspect all three samples before using the summary.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.110.0 | 10.0 | 13.4 | 30 / 1856 | 2,921,259 | 219 | 92.1% |
+| 0.111.0 | 10.1 | 16.6 | 68 / 1714 | 4,138,901 | 208 | 85.4% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.6 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.110.0 | 1 | 6.8 | 10.3 | 29 / 2406 | 73.3% |
+| 0.110.0 | 2 | 10.0 | 13.4 | 30 / 1856 | 92.1% |
+| 0.110.0 | 3 | 10.0 | 13.6 | 53 / 1860 | 84.4% |
+| 0.111.0 | 1 | 10.0 | 13.4 | 32 / 2009 | 81.9% |
+| 0.111.0 | 2 | 13.2 | 20.0 | 153 / 1520 | 96.1% |
+| 0.111.0 | 3 | 10.1 | 16.6 | 68 / 1714 | 85.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.3 ms (686 frames) · Medium 13.3 ms (544 frames) · High 26.6 ms (322 frames) · Ultra 16.8 ms (286 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.6 ms with 80 late intervals in 1603. Tier counts {'high': 1603}.
+
+Geometry checks at the same camera pose. [Clay 0.110.0](preview/mir-111-clay-a.png) · [Clay 0.111.0](preview/mir-111-clay-b.png) · [Outline 0.110.0](preview/mir-111-outline-a.png) · [Outline 0.111.0](preview/mir-111-outline-b.png)    Depth along the turn. [5.75 s](preview/mir-111-depth-5.75.png) · [6 s](preview/mir-111-depth-6.png) · [6.25 s](preview/mir-111-depth-6.25.png) · [16.7 s](preview/mir-111-depth-16.7.png)
+
+The light background in the top 240 rows of the 1280 px outline, counting green values of at least 128, occupies 0.4 s (9.01% → 42.45%), 4.9 s (9.41% → 38.43%), 6 s (10.97% → 47.14%), 16.7 s (8.02% → 37.73%). The depth study shades distant surfaces a lighter blue over the 40–1250 m range. These diagnostic views exclude instanced trees, small meshes and transparent or shader-based materials.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `crests` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check111 9a163e005f66 0.111.0 6 crests`.
+
+![Overlapping ridges at the river bend at 6 s, 0.110.0 left and 0.111.0 right](preview/mir-111.png)

@@ -101,7 +101,31 @@ export function spurSection(d,x,h){
   const crest=near*(1-back)+Math.max(60,crown)*back;
   return [s*(r+relief*(1-back)*(14+cut*119+12*fold)),h+(crest-h)*relief];
 }
-export function highlands(T,bend,{seed=85,scarps=false,profile=false}={}){
+// Lower a saddle between two offset ridges. Heights refer to the river datum.
+// The protected toe has no horizontal or vertical displacement.
+export function ridgeline({height=238,setback=355,protectedWidth=32,seed=607}={}){
+  if(![height,setback,protectedWidth].every(x=>Number.isFinite(x)&&x>0)||
+     setback<protectedWidth+60)throw RangeError("Invalid ridge envelope");
+  const noise=field(seed),ramp=t=>{const v=Math.min(1,Math.max(0,t));return v*v*(3-2*v)};
+  return (d,x,y)=>{
+    const r=Math.abs(x),side=Math.sign(x);
+    if(y<=18||r<=protectedWidth)return [x,y];
+    const station=d+side*(.36*r+91)+55*(noise(d/210,side)-.5);
+    const spine=noise(station/234,side+19),notch=noise(station/77,r/128);
+    const fin=1-Math.abs(2*noise(station/135,side+41)-1);
+    const w=ramp((y-18)/46)*ramp((r-protectedWidth)/42);
+    const u=r/setback;
+    const shoulder=.14+.27*spine+.16*notch+.085*fin*fin;
+    const rise=Math.exp(-(((u-1.03-.15*spine)/.31)**2));
+    const rim=Math.exp(-(((u-2.06+.19*notch)/.39)**2));
+    const back=noise((d-.27*r*side)/298,side+5);
+    const crest=height*(shoulder+rise*(.09+.46*spine+.33*fin**3)+rim*(.38+.71*back+.31*notch));
+    const relief=crest*(1-Math.exp(-y/crest))+.047*y;
+    const offset=w*setback*(.036+.23*(1-spine)**2+.045*notch);
+    return [side*(r+offset),y+(relief-y)*w];
+  };
+}
+export function highlands(T,bend,{seed=85,scarps=false,profile=false,skyline=null}={}){
   const sample=scarps?escarpment(seed):relief(seed),noise=field(seed+2),root=new T.Group(),points=[],stones=[];
   const stone=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.87});
   const w=104,h=920,updates=[];
@@ -112,7 +136,8 @@ export function highlands(T,bend,{seed=85,scarps=false,profile=false}={}){
       const row=Math.floor(i/(w+1)),col=i%(w+1);
       const d=-160+row*5+(noise(i,side)-.5)*2.4;
       const raw=sample(d,col/w,side);
-      const [x,y]=profile?spurSection(d,raw[0],raw[1]):raw;
+      const base=profile?spurSection(d,raw[0],raw[1]):raw;
+      const [x,y]=skyline?skyline(d,base[0],base[1]):base;
       v.setXYZ(i,bend(d)+x,y,-d);
     }
     geo.computeVertexNormals();

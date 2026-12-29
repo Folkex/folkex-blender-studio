@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.111.0 · Overlapping ridges at the river bend · 29 December 2026
+
+- Two offset ridgelines and a lower saddle expose the next reach of the valley. The river toe and aircraft trajectories stay fixed.
+- [Matched image, film and timings](docs/interactive.md#v111).
+
 ## 0.110.0 · Visible detail budgets and the 79-pair gallery · 29 December 2026
 
 - Visible tree clusters share instance buffers. The three routes spend less on distant foliage, stone and facade details. The gallery packages 79 lossless comparisons and four demos.

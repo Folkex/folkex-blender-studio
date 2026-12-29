@@ -5248,5 +5248,145 @@ export const releases=[
         "frames": 510
       }
     ]
+  },
+  {
+    "id": "111",
+    "topic": "Mountain pursuit",
+    "name": "Overlapping ridges at the river bend",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.111.0",
+    "before": "0.110.0",
+    "after": "0.111.0",
+    "note": "Two offset ridgelines and a lower saddle expose the next reach of the valley. The river toe and aircraft trajectories stay fixed.",
+    "tip": "Follow the left ridge behind the lead aircraft from 5.75 to 6.25 s. More exposed slopes admit more trees. The second High pair reached 20.0 ms on the new build under 96.1% system CPU load. Inspect all three samples before using the summary.",
+    "base": "9a163e005f66",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 30,
+        "frames": 1856
+      },
+      {
+        "medianMs": 10.1,
+        "p95Ms": 16.6,
+        "overBudget": 68,
+        "frames": 1714
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.8,
+          "p95Ms": 10.3,
+          "overBudget": 29,
+          "frames": 2406,
+          "systemBusy": 73.3
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 30,
+          "frames": 1856,
+          "systemBusy": 92.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.6,
+          "overBudget": 53,
+          "frames": 1860,
+          "systemBusy": 84.4
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 32,
+          "frames": 2009,
+          "systemBusy": 81.9
+        },
+        {
+          "medianMs": 13.2,
+          "p95Ms": 20,
+          "overBudget": 153,
+          "frames": 1520,
+          "systemBusy": 96.1
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.6,
+          "overBudget": 68,
+          "frames": 1714,
+          "systemBusy": 85.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 219,
+        "triangles": 2921259,
+        "estimatedImmutable2DMiB": 20.3
+      },
+      {
+        "draws": 208,
+        "triangles": 4138901,
+        "estimatedImmutable2DMiB": 20.63
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1603
+      },
+      "intervals": 1603,
+      "median": 13.3,
+      "p95": 16.6,
+      "missed": 80
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.3,
+        "frames": 686
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 544
+      },
+      {
+        "level": "high",
+        "p95Ms": 26.6,
+        "frames": 322
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.8,
+        "frames": 286
+      }
+    ]
   }
 ];

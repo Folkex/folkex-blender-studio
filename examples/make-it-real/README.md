@@ -868,3 +868,7 @@ Run `node examples/make-it-real/play.cjs chase build/chase` followed by `node ex
 ### Adaptive detail and phone checks
 
 Build a fresh rally. Select **High** and **Compare with Ultra** for the two locked treatments. Run `node examples/make-it-real/verify-web.cjs build/rally --tune --measure` and `node examples/make-it-real/verify-touch.cjs build/rally` separately. The second command emulates held touch and release in Chromium at three viewport sizes. It makes no phone performance measurement. For the device check, open the offline build in a WebGL 2 browser on the handset. Repeat the comparison at least twice, save reports and check the controls after rotating the phone. [Results](../../docs/interactive.md#v34).
+
+### Review another project
+
+Run `node skills/folkex-blender-studio/scripts/project.mjs examples/make-it-real` or specify a local source folder. In a current rally, coast or chase build pause at a reference time, choose **Inspect scene**, then **Save inspection**. Switch views and repeat. The snapshot includes no frame capture, filenames, URLs or object names. [Before and after](../../docs/interactive.md#v35).

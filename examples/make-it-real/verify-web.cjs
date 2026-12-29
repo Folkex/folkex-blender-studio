@@ -68,6 +68,23 @@ async function verify(){
     write("pair.png",Buffer.from(pair,"base64"));
     console.log("Matched poses and pixel-exact restoration at",time);
     if(!flight){
+      const inspection=await page.evaluate(()=>{
+        const output=[],canvas=document.querySelector("canvas");
+        for(const original of [true,false]){
+          window.demo.seek(original,6);
+          const pixels=canvas.toDataURL(),state=JSON.stringify(window.demo.state());
+          document.getElementById("audit").click();
+          const {stats,actions}=window.demo.inspect();
+          if(canvas.toDataURL()!==pixels||state!==JSON.stringify(window.demo.state())||
+              document.getElementById("actions").children.length!==actions.length||
+              document.getElementById("saveAudit").hidden)throw new Error("Inspection altered the view or missed the report");
+          output.push({original,stats,hints:actions.map(x=>x.id)});
+        }
+        document.getElementById("inspection").hidden=true;
+        return output;
+      });
+      console.log("Inspection",JSON.stringify(inspection));
+      write("inspection.json",JSON.stringify(inspection,null,2));
       const check=await page.evaluate(()=>{
         const {game,seek,state}=window.demo, canvas=document.querySelector("canvas");
         const rows=[];

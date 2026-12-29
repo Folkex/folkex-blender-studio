@@ -140,6 +140,12 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Three.js project inspection
+
+From the skill folder run `node scripts/project.mjs /path/to/project`. This local text scan reads JS, TS, JSX, TSX, Vue, Svelte and HTML sources. It skips links, hidden entries and common generated folders. Limits are 1 MiB per file, 24 MiB total, 1,500 files, 20,000 entries and 20 nested levels. Review partial results accordingly. Matches can include comments and miss aliases. It never imports project code, installs packages or prints source text. Check linked assets and their versions separately.
+
+In a trusted app import inspectScene from [inspect.mjs](../scripts/inspect.mjs). Call inspectScene(scene,{renderer,p95Ms,budgetMs}) just after drawing. Omit p95Ms if unknown. The traversal follows visibility flags, including off-camera meshes. Counters reflect the renderer’s reset policy. For multi-pass measurements reset once per complete frame. Validate UV and asset problems first. Check recommendations against intentional unlit surfaces, baked lighting, custom LOD and picking. Make one authorized change on a copy, replay and export the matched pair. See [browser integration](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/play.mjs).
+
 ### Adaptive forest detail
 
 Use governor({target:60,start:"high",ceiling:"high"}) from [budget.mjs](../scripts/budget.mjs). Feed sample(ms) positive animation intervals only during visible playback. Use get() for the current tier. After a pause or mode change call reset() to discard the window history. The default window spans 60 callbacks. Reduce one step after two windows with p95 over 108% of the target interval. Allow five below 80% for recovery, with a two-window hold after a change. A display refresh limit can prevent promotion.

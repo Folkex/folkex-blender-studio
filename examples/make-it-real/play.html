@@ -26,5 +26,6 @@ footer{border-top:1px solid #2a3747;padding:14px 0;color:#c1d0df}#keys{display:f
 <option value="auto">Auto</option><option value="ultra">Ultra</option><option value="high">High</option>
 <option value="medium">Medium</option><option value="low">Low</option></select></label>
 <label id="tuneBox" hidden><input type="checkbox" id="tune"> Compare with Ultra</label>
-<button id="measure">Measure</button><label><input type="checkbox" id="full"> Isolate each layer</label><span id="result" aria-live="polite">20 s per view after warm-up · keep this window visible</span><a id="json" download="replay.json" hidden>Save report</a></footer>
+<button id="measure">Measure</button><label><input type="checkbox" id="full"> Isolate each layer</label><span id="result" aria-live="polite">20 s per view after warm-up · keep this window visible</span><a id="json" download="replay.json" hidden>Save report</a><button id="audit">Inspect scene</button><a id="saveAudit" download="scene-report.json" hidden>Save inspection</a></footer>
+<section id="inspection" hidden aria-live="polite"><h2 id="auditTitle"></h2><ol id="actions"></ol></section>
 </main><script>/* bundle */</script></html>

@@ -69,3 +69,17 @@ A first implementation submitted 352 calls on High and p95 rose to 10.0 ms. Repa
 All twelve switches passed again. Chromium touch emulation at 360 × 800, 390 × 844 and 844 × 390 verified press, steering, release, 44 px keys, viewport fit and HUD separation. Governor tests exercised overload, recovery, ceilings and pauses. No physical phone was available. Thermals, mobile frame timing and real touch latency remain unverified.
 
 ![At the same corner Ultra draws every branch and High reduces detail on trees in the distance](preview/mir-forest.png)
+
+<a id="v35"></a>
+
+## 0.35.0 · Three.js project inspection
+
+Earlier demos only exposed effect switches and replay timing. Inspect scene now produces a local summary with checks for lighting, UVs, transparency, repeated meshes and render load. The source scan found seven categories across 27 example files at this revision. It executed none of them. Browser checks on the original and enhanced views at 6 s produced identical pixels and state before and after each inspection. The table compares the two visual treatments, counting all submitted passes.
+
+| Scene | Visible meshes before → after | Draws before → after | Triangles before → after |
+| --- | ---: | ---: | ---: |
+| [Rally · High](#v31) | 54 → 59 | 55 → 268 | 232,349 → 1,040,344 |
+| [Harbour](#v32) | 164 → 173 | 165 → 346 | 39,848 → 107,292 |
+| [Pursuit](#v33) | 325 → 327 | 326 → 496 | 181,292 → 1,580,186 |
+
+The rally’s environment and shadow lights removed two initial prompts. The higher triangle count triggered a distance review. Juniper already uses custom tiers, which the generic LOD check cannot recognize. The pursuit submitted 3,600 points from 1,800 seeds across the reflection and camera passes. Counters describe work submitted, not elapsed time. All 27 switches passed restoration and state checks.

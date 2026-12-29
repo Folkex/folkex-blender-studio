@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.35.0 · Three.js project inspection · 29 December 2026
+
+- Inspect source hints and running Three.js scenes locally. Export a review plan with geometry, material and rendering counts.
+- See the [matched comparison and validation](docs/interactive.md#v35).
+
 ## 0.34.0 · Adaptive forest detail · 29 December 2026
 
 - Adjust scenery detail from measured frame intervals. Lock replay quality and check touch controls in both orientations.

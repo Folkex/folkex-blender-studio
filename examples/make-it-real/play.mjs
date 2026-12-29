@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
 import * as T from "three";
+import {inspectScene} from "../../skills/folkex-blender-studio/scripts/inspect.mjs";
 import {governor} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {controls,replay} from "../../skills/folkex-blender-studio/scripts/replay.mjs";
 
@@ -106,6 +107,18 @@ export function start(create){
     }catch(e){$("result").textContent=e.message}
     finally{controller=null;$("measure").textContent="Measure"}
   };
-  window.demo={seek,state:snapshot,measure,game,stats:()=>({...renderer.info.render})};
+  const inspect=()=>inspectScene(game.world,{renderer});
+  $("audit").onclick=()=>{
+    const report=inspect(),s=report.stats;
+    $("inspection").hidden=false;
+    $("auditTitle").textContent=$("mode").textContent+" · "+time.toFixed(2)+" s · "+s.calls+" draws · "+s.triangles.toLocaleString("en")+" triangles";
+    $("actions").replaceChildren(...report.actions.map(a=>{
+      const item=document.createElement("li");item.textContent=a.why+" "+a.check;return item;
+    }));
+    const link=$("saveAudit");if(link.href)URL.revokeObjectURL(link.href);
+    link.href=URL.createObjectURL(new Blob([JSON.stringify({...report,time,view:$("mode").textContent},null,2)],{type:"application/json"}));
+    link.hidden=false;
+  };
+  window.demo={seek,state:snapshot,measure,game,inspect,stats:()=>({...renderer.info.render})};
   draw();requestAnimationFrame(frame);
 }

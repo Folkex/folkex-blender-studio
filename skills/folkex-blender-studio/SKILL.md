@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+Start a Three.js review with [project inspection](references/make-it-real.md#threejs-project-inspection). Use [project.mjs](scripts/project.mjs) for local text hints and [inspect.mjs](scripts/inspect.mjs) on a trusted running scene. Verify findings before edits.
+
 When frame intervals exceed the budget, use [budget.mjs](scripts/budget.mjs) to adjust scenery with [adaptive forest detail](references/make-it-real.md#adaptive-forest-detail). Lock each benchmark and separate emulation from device tests.
 
 For motion through a rigid landscape, use [speed.mjs](scripts/speed.mjs) and the [mountain pursuit](references/make-it-real.md#mountain-pursuit) procedure. Keep instruments outside the effect.

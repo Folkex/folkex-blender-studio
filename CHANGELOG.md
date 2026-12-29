@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.41.0 · Valley lighting · 29 December 2026
+
+- Follow the jet with a shadow volume and light vehicle surfaces from a high dynamic range sky and ground probe.
+- See the [matched comparison and validation](docs/interactive.md#v41).
+
 ## 0.40.0 · Weathered vehicle finishes · 29 December 2026
 
 - Layer scored metal, varied surface roughness and road residue over the named finishes of both vehicles.

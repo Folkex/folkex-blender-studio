@@ -14,6 +14,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.38.0](#v38) | Wind in the pines | [Still](preview/mir-38.png) · [Movie](video/mir-38.mp4?raw=1) | 6.8 → 6.8 |
 | [0.39.0](#v39) | Blender vehicle details | [Still](preview/mir-39.png) · [Movie](video/mir-39.mp4?raw=1) | 9.9 → 6.9 |
 | [0.40.0](#v40) | Weathered vehicle finishes | [Still](preview/mir-40.png) · [Movie](video/mir-40.mp4?raw=1) | 10.0 → 9.9 |
+| [0.41.0](#v41) | Valley lighting | [Still](preview/mir-41.png) · [Movie](video/mir-41.mp4?raw=1) | 10.0 → 10.2 |
 <!-- ledger -->
 
 ## Original studies
@@ -187,3 +188,20 @@ Look along the engine panels, leading edges and enamel during a bank. Variation 
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `wear` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check40 677806db9d87 0.40.0 4 wear`.
 
 ![Weathered vehicle finishes at 4 s, 0.39.0 on the left and 0.40.0 on the right](preview/mir-40.png)
+
+<a id="v41"></a>
+
+## 0.41.0 · Valley lighting
+
+**[chase · 20 s comparison video](video/mir-41.mp4?raw=1)** · 0.40.0 → 0.41.0 · Still at 7 s.
+
+Check the shaded river bank and engine rims during the bank. A moving shadow box adds tree and terrain occlusion, and the analytic environment gives cool highlights on exposed metal. The probe approximates sky and ground bounce. Distant cliffs fall outside the local shadow map.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.40.0 | 6.7 | 10.0 | 10 / 2864 |
+| 0.41.0 | 6.7 | 10.2 | 2 / 2589 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `light` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check41 77534ddd53dc 0.41.0 7 light`.
+
+![Valley lighting at 7 s, 0.40.0 on the left and 0.41.0 on the right](preview/mir-41.png)

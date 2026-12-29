@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Valley lighting
+
+Use [alpine-light.mjs](../scripts/alpine-light.mjs). Use `alpineLight(T, renderer, world, sun, fill, roots)` on a directional light and hemisphere fill dedicated to the scene. Update with the subject position and enabled flag. Install after assigning the sky, keep the shadow radius close to the action and call `dispose()` before releasing the scene. The moving light target leaves the camera and vehicle untouched. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v41).
+
 ### Weathered vehicle finishes
 
 Use [patina.mjs](../scripts/patina.mjs). After any material replacement, use `patina(T, root, names)` on explicitly named standard or physical materials. Call `update(enabled, residue)` with residue between zero and one. `dispose()` restores the original compiler hooks. The tile uses object-space coordinates in metres. Use separate material instances if only one of several shared objects should change. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v40).

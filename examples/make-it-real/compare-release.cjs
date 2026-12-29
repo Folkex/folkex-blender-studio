@@ -49,7 +49,8 @@ function survey(T,renderer,game){
     frame.add(light,new T.HemisphereLight(0xffffff,0xaaaacc,1.3));
     game.world.traverseVisible(o=>{
       if(!o.isMesh||o.material?.transparent||o.material?.isShaderMaterial||o.material?.isMeshBasicMaterial)return;
-      if(scene==="chase"&&(o.isInstancedMesh||o.geometry.attributes.position.count<800))return;
+      if(mode==="plants"&&!o.userData.habit)return;
+      if(mode!=="plants"&&scene==="chase"&&(o.isInstancedMesh||o.geometry.attributes.position.count<800))return;
       const mesh=o.isInstancedMesh?new T.InstancedMesh(o.geometry,mat,0):new T.Mesh(o.geometry,mat);
       if(o.isInstancedMesh){mesh.instanceMatrix=o.instanceMatrix;mesh.count=o.count}
       mesh.matrix.copy(o.matrixWorld);mesh.matrixAutoUpdate=false;frame.add(mesh);
@@ -155,6 +156,14 @@ async function run(){
       if(t===time)continue;
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
       fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
+    }
+    if(effect==="forms"){
+      for(const t of scene==="chase"?[6,16.7]:[.6,1.5]){
+        const data=await page.evaluate(({t,scene})=>{
+          demos[1].seek(false,t);return views[1].ownerDocument.defaultView.study("plants",scene);
+        },{t,scene});
+        fs.writeFileSync(path.join(out,"plants-"+t+".png"),Buffer.from(data,"base64"));
+      }
     }
     if(effect==="facies"){
       for(const t of [.4,6])for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
@@ -284,7 +293,11 @@ async function run(){
       delete f.stations;
     }
     if(support){assert.equal(support.gaps,0);assert.ok(support.maxError<.00001&&support.blocks>0)}
-    const roots=await page.evaluate(()=>demos[1].game.roots);
+    const roots=await page.evaluate(t=>{
+      const d=demos[1];d.seek(false,t);
+      if(d.game.census)return {...d.game.roots,...d.game.census()};
+      return d.game.roots;
+    },time);
     if(roots){assert.equal(roots.water+roots.steep+roots.road,0);assert.ok(roots.grass+roots.brush+roots.moss>0)}
       const auto=await page.evaluate(async()=>{
         const window=views[1].ownerDocument.defaultView,document=window.document;

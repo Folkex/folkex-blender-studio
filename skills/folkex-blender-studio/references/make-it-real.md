@@ -278,6 +278,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Aircraft paint, glazing and exhaust collars.** Pass a fifth true argument to `patina.update` on the fitted aircraft. Match the example collar radius, 0.16 pitch and paired centres to the host mesh. Local panel coordinates hold the wear in place during banking. The sky tint remains an approximation. [See 0.100.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v100).
 
+**Grass, brush and low moss.** Pass `true` as the last argument of `understory(T,banks,seed,habitat,true)` after all terrain cuts. Instanced shapes share a material and darken towards the soil. Call `census(camera)` after drawing to count active instances and projected roots. [See 0.101.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v101).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

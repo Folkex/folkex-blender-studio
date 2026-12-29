@@ -3845,5 +3845,145 @@ export const releases=[
         "frames": 509
       }
     ]
+  },
+  {
+    "id": "101",
+    "topic": "Mountain pursuit",
+    "name": "Grass, brush and low moss",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.101.0",
+    "before": "0.100.0",
+    "after": "0.101.0",
+    "note": "Tapered blades, branching woody shrubs and low pads take separate shapes on the final valley and coastal surfaces.",
+    "tip": "Compare the verge near the right wing and the upper coastal terraces. Unlit colour is removed from the separate geometry study. The census counts roots inside the camera frustum, including roots behind rocks.",
+    "base": "e2938893fb07",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 16.4,
+        "overBudget": 62,
+        "frames": 1773
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.5,
+        "overBudget": 57,
+        "frames": 1772
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 9,
+          "frames": 2544,
+          "systemBusy": 87.8
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.4,
+          "overBudget": 62,
+          "frames": 1773,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 87,
+          "frames": 1762,
+          "systemBusy": 99.5
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.3,
+          "overBudget": 30,
+          "frames": 1978,
+          "systemBusy": 95.4
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.7,
+          "overBudget": 107,
+          "frames": 1671,
+          "systemBusy": 99.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 57,
+          "frames": 1772,
+          "systemBusy": 99.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 229,
+        "triangles": 2566768,
+        "estimatedImmutable2DMiB": 20.28
+      },
+      {
+        "draws": 249,
+        "triangles": 2563014,
+        "estimatedImmutable2DMiB": 20.28
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1833
+      },
+      "intervals": 1833,
+      "median": 10,
+      "p95": 13.4,
+      "missed": 30
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 1509,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 1509,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 1573,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.4,
+        "frames": 527
+      },
+      {
+        "level": "medium",
+        "p95Ms": 16.4,
+        "frames": 449
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 327
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 326
+      }
+    ]
   }
 ];

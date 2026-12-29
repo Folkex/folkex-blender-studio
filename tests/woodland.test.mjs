@@ -144,3 +144,15 @@ test("Habitat groups receive the local slope shadow and release it on bypass",()
   }
   group.dispose();ground.dispose();
 });
+
+import {groundHabit} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("Separate plant silhouettes have contact below grade and matched colour arrays",()=>{
+  const counts=new Set();
+  for(const habit of ["grass","brush","moss"]){
+    const {vertices,rgb}=groundHabit(habit);
+    const h=vertices.filter((_,i)=>i%3===1);
+    assert.ok(Math.min(...h)<0&&Math.max(...h)>0);
+    assert.equal(rgb.length,vertices.length);assert.ok(vertices.every(Number.isFinite));counts.add(vertices.length);
+  }
+  assert.equal(counts.size,3);
+});

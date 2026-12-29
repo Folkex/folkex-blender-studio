@@ -76,6 +76,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.98.0](#v98) | Slab footprints and sheltered gravel | [Still](preview/mir-98.png) · [Movie](video/mir-98.mp4?raw=1) | 10.0 → 10.0 |
 | [0.99.0](#v99) | Sea ledges and wind-cut snow caps | [Still](preview/mir-99.png) · [Movie](video/mir-99.mp4?raw=1) | 10.1 → 6.7 |
 | [0.100.0](#v100) | Aircraft paint, glazing and exhaust collars | [Still](preview/mir-100.png) · [Movie](video/mir-100.mp4?raw=1) | 10.0 → 10.0 |
+| [0.101.0](#v101) | Grass, brush and low moss | [Still](preview/mir-101.png) · [Movie](video/mir-101.mp4?raw=1) | 16.4 → 13.5 |
 <!-- ledger -->
 
 ## From 0.80 to 0.95
@@ -1962,3 +1963,42 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `optics` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check100 fbaa67ff72c3 0.100.0 6 optics`.
 
 ![Aircraft paint, glazing and exhaust collars at 6 s, 0.99.0 left and 0.100.0 right](preview/mir-100.png)
+
+<a id="v101"></a>
+
+## 0.101.0 · Grass, brush and low moss
+
+**[chase · 20 s comparison video](video/mir-101.mp4?raw=1)** · 0.100.0 → 0.101.0 · Still at 6 s.
+
+Tapered blades, branching woody shrubs and low pads take separate shapes on the final valley and coastal surfaces. Compare the verge near the right wing and the upper coastal terraces. Unlit colour is removed from the separate geometry study. The census counts roots inside the camera frustum, including roots behind rocks.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.100.0 | 10.0 | 16.4 | 62 / 1773 | 2,566,768 | 229 | 100.0% |
+| 0.101.0 | 10.0 | 13.5 | 57 / 1772 | 2,563,014 | 249 | 99.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (1509 channels, peak 1), 13 (1509 channels, peak 1), 16.7 (1573 channels, peak 1) s. Chase root counts by type at 6 s, active {'grass': 1587, 'brush': 2314, 'moss': 235}, in the frustum {'grass': 748, 'brush': 930, 'moss': 171}. Chase generated 23,738 grasses, 32,060 shrubs and 5,358 moss patches. Water / steep face / road exclusions violated by 0 / 0 / 0 accepted roots. Coast root counts by type at 0.6 s, active {'grass': 365, 'brush': 783, 'moss': 16}, in the frustum {'grass': 104, 'brush': 189, 'moss': 6}. Coast generated 721 grasses, 1,049 shrubs and 31 moss patches. Water / steep face / road exclusions violated by 0 / 0 / 0 accepted roots.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.100.0 | 1 | 6.7 | 10.1 | 9 / 2544 | 87.8% |
+| 0.100.0 | 2 | 10.0 | 16.4 | 62 / 1773 | 100.0% |
+| 0.100.0 | 3 | 10.0 | 16.6 | 87 / 1762 | 99.5% |
+| 0.101.0 | 1 | 10.0 | 13.3 | 30 / 1978 | 95.4% |
+| 0.101.0 | 2 | 10.1 | 16.7 | 107 / 1671 | 99.9% |
+| 0.101.0 | 3 | 10.0 | 13.5 | 57 / 1772 | 99.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.4 ms (527 frames) · Medium 16.4 ms (449 frames) · High 16.7 ms (327 frames) · Ultra 16.7 ms (326 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 30 late intervals in 1833. Tier counts {'high': 1833}.
+
+[Coast additional 480-frame comparison](video/mir-101-coast.mp4?raw=1)
+
+[Coast at 0.6 s](preview/mir-101-coast.png) · Additional route, accelerated p95 in ms. Low 9.9 · Medium 10.1 · High 13.2 · Ultra 13.2 · Auto 10.0 at normal speed. Three exact returns. · [Chase neutral vegetation](preview/mir-101-plants.png) · [Coast neutral vegetation](preview/mir-101-coast-plants.png)
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `forms` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check101 e2938893fb07 0.101.0 6 forms`.
+
+![Grass, brush and low moss at 6 s, 0.100.0 left and 0.101.0 right](preview/mir-101.png)

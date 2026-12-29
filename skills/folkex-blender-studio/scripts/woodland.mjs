@@ -449,7 +449,40 @@ export function community(up,h,shade,patch,coastal=false){
   const plant=moisture>.69&&up<.76?"moss":shelter>.52&&h>2?"brush":"grass";
   return {density,plant,moisture};
 }
-export function understory(T,banks,seed=859,habits="legacy"){
+// Vertex colours carry the darker root contact. The local +Y axis follows the slope on moss.
+export function groundHabit(kind){
+  const vertices=[],rgb=[];
+  const tri=(a,b,c,tone)=>{vertices.push(...a,...b,...c);rgb.push(...tone)};
+  const rim=(a,r,y)=>[r*Math.sin(a),y,r*Math.cos(a)];
+  const leaf=[.16,.2,.083,.54,.74,.35,1,.97,.76],bark=[.08,.06,.03,.32,.19,.09,.44,.28,.17];
+  if(kind==="grass"){
+    for(let i=0;i<8;i++){
+      const a=2.39996*i,r=.26+.57*(i%5)/4,h=.55+.47*Math.sin(i*2.3)*.6;
+      const toe=rim(a,.07,-.12),tip=rim(a+.25,r,h);
+      const left=rim(a-.19,r*.58,h*.7),right=rim(a+.19,r*.58,h*.69);
+      tri(toe,left,tip,leaf);tri(toe,right,tip,leaf);
+    }
+  }else if(kind==="brush"){
+    for(let i=0;i<6;i++){
+      const a=2.4*i,h=.48+.092*i,wood=rim(a,.39,h*.64);
+      tri([-.056,-.11,.01],[.071,-.11,-.07],wood,bark);
+      for(const s of [-1,1]){
+        const tip=rim(a+s*.31,.53+.054*i,h+.16*s);
+        const base=rim(a+s*.41,.32,.16*h);
+        tri(wood,rim(a+s*.61,.66,h*.63),tip,leaf);
+        tri(base,rim(a+s*.61,.66,h*.63),tip,leaf);
+      }
+    }
+  }else if(kind==="moss"){
+    const pad=i=>rim(i*Math.PI/5,.68+.19*Math.cos(3*i*Math.PI/5),-.16);
+    for(let i=0;i<10;i++){
+      const l=.44+.12*Math.cos(i);
+      tri(pad(i),pad(i+1),[.07,.71,-.06],[.1,.17,.09,l,l+.19,.28,.75,.89,.43]);
+    }
+  }else throw RangeError("Ground cover type");
+  return {vertices,rgb};
+}
+export function understory(T,banks,seed=859,habits="legacy",forms=false){
   const mixed=habits!=="legacy",coastal=habits==="coast";
   const audit={water:0,steep:0,road:0,grass:0,brush:0,moss:0};
   const noise=field(seed),stands=new Map(),root=new T.Group();
@@ -478,7 +511,7 @@ export function understory(T,banks,seed=859,habits="legacy"){
           if(up<.52)audit.steep++;
           if(coastal&&-z>=270)audit.road++;
         }
-        const k=Math.floor(-z/80);
+        const k=forms&&site?Math.floor(-z/80)+":"+site.plant:Math.floor(-z/80);
         if(!stands.has(k))stands.set(k,[]);
         const shrub=noise(x/7,z/6)>.52;
         stands.get(k).push([x,h,z,shrub,noise(i+q,j),site,normal]);
@@ -497,9 +530,16 @@ export function understory(T,banks,seed=859,habits="legacy"){
   geom.setAttribute("color",new T.Float32BufferAttribute(rgb,3));geom.computeVertexNormals();
   const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.88});
   const pose=new T.Object3D(),tint=new T.Color();
+  const shapes=new Map();
   for(const [k,items] of stands){
-    const mesh=new T.InstancedMesh(geom,mat,items.length);
-    mesh.userData.station=k*80+40;
+    const [station,kind]=String(k).split(":");
+    if(kind&&!shapes.has(kind)){
+      const {vertices,rgb}=groundHabit(kind),g=new T.BufferGeometry();
+      g.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
+      g.setAttribute("color",new T.Float32BufferAttribute(rgb,3));g.computeVertexNormals();shapes.set(kind,g);
+    }
+    const mesh=new T.InstancedMesh(kind?shapes.get(kind):geom,mat,items.length);
+    mesh.userData.station=Number(station)*80+40;mesh.userData.habit=kind;
     items.forEach(([x,h,z,shrub,r,site,normal],i)=>{
       const size=shrub?1.47+r*2.11:.52+r*.77;
       pose.position.set(x,h-.05,z);pose.rotation.set(0,6.28*r,0);
@@ -509,6 +549,15 @@ export function understory(T,banks,seed=859,habits="legacy"){
         const radius=(coastal?1.56:1)*(moss?1.6+2.6*r:bush?1.08+r*2.57:.34+r*.78);
         pose.scale.set(radius,radius*(moss?.09:bush?.71:1.34),radius);
         pose.position.y=h-(moss?.015:.05);
+        if(forms){
+          const wet=.64+.48*w;
+          pose.scale.multiplyScalar((moss?1.03:bush?1.19:.9)*wet);
+          if(!moss){
+            const n=normal.clone().multiplyScalar(normal.y<0?-1:1);
+            const up=new T.Vector3(0,1,0);
+            pose.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(up,up.clone().lerp(n,.39).normalize()));
+          }
+        }
         if(moss){
           const n=normal.clone().multiplyScalar(normal.y<0?-1:1);
           pose.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),n);
@@ -521,7 +570,21 @@ export function understory(T,banks,seed=859,habits="legacy"){
     root.add(mesh);
   }
   let receives=false;
-  return {root,audit,shadow(enabled){
+  return {root,audit,census(camera){
+    const active={grass:0,brush:0,moss:0},inFrame={...active};
+    const projection=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+    const frustum=new T.Frustum().setFromProjectionMatrix(projection);
+    const point=new T.Vector3(),mx=new T.Matrix4();
+    for(const mesh of root.children)if(mesh.visible&&root.visible&&mesh.userData.habit){
+      const k=mesh.userData.habit;
+      active[k]+=mesh.count;
+      for(let i=0;i<mesh.count;i++){
+        mesh.getMatrixAt(i,mx);point.setFromMatrixPosition(mx).applyMatrix4(mesh.matrixWorld);
+        if(frustum.containsPoint(point))inFrame[k]++;
+      }
+    }
+    return {active,inFrame};
+  },shadow(enabled){
     if(receives===!!enabled)return;
     receives=!!enabled;
     for(const mesh of root.children)mesh.receiveShadow=receives;
@@ -533,5 +596,5 @@ export function understory(T,banks,seed=859,habits="legacy"){
       mesh.castShadow=gap<96&&mesh.receiveShadow;
       mesh.visible=gap>=-100&&gap<227*range+40;
     }
-  },dispose(){root.removeFromParent();for(const m of root.children)m.dispose();geom.dispose();mat.dispose()}};
+  },dispose(){root.removeFromParent();for(const m of root.children)m.dispose();geom.dispose();for(const g of shapes.values())g.dispose();mat.dispose()}};
 }

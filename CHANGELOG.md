@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.101.0 · Grass, brush and low moss · 29 December 2026
+
+- Tapered blades, branching woody shrubs and low pads take separate shapes on the final valley and coastal surfaces.
+- [Matched image, film and timings](docs/interactive.md#v101).
+
 ## 0.100.0 · Aircraft paint, glazing and exhaust collars · 29 December 2026
 
 - Paint, exposed edges and the six collars on each nozzle carry different highlights. A lower glass rim keeps the sky reflection controlled.

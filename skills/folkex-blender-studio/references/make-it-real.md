@@ -206,6 +206,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Quay trees and bridge decks.** Use `quays` with `streets`, `life`, `districts`, `roads` and `bridges`. Reuse the fourth crown from [woodland.mjs](../scripts/woodland.mjs) and `bridgeDeck` from [waterfront.mjs](../scripts/waterfront.mjs). Check bridge clearance before publishing a new flight path. [See 0.78.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v78).
 
+**Depth separation and steady sunlight.** In [alpine-light.mjs](../scripts/alpine-light.mjs) pass `true` for the third `update` parameter to snap the target in light space. Match sky and bounce to the key direction. Enable `longView` in [airlight.mjs](../scripts/airlight.mjs) and reduce the near mist independently of distant attenuation. [See 0.79.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v79).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

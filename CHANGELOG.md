@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.79.0 · Depth separation and steady sunlight · 29 December 2026
+
+- Open the river sightline, keep cooler scattering in distant valleys and stabilize the sun shadow against lateral motion.
+- [Matched image, film and timings](docs/interactive.md#v79).
+
 ## 0.78.0 · Quay trees and bridge decks · 29 December 2026
 
 - Integrate alder meshes, tree grates, zebra crossings, asphalt wear, deck beams and safety rails with the existing street and bridge plan.

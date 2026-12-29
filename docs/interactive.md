@@ -54,6 +54,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.76.0](#v76) | Window surrounds and roof plant | [Still](preview/mir-76.png) · [Movie](video/mir-76.mp4?raw=1) | 10.1 → 13.4 |
 | [0.77.0](#v77) | Reflected banks and room blinds | [Still](preview/mir-77.png) · [Movie](video/mir-77.mp4?raw=1) | 13.4 → 13.4 |
 | [0.78.0](#v78) | Quay trees and bridge decks | [Still](preview/mir-78.png) · [Movie](video/mir-78.mp4?raw=1) | 10.2 → 13.3 |
+| [0.79.0](#v79) | Depth separation and steady sunlight | [Still](preview/mir-79.png) · [Movie](video/mir-79.mp4?raw=1) | 6.8 → 10.0 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -1058,3 +1059,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quays` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check78 5c65d41fcbfd 0.78.0 6.5 quays`.
 
 ![Quay trees and bridge decks at 6.5 s, 0.77.0 left and 0.78.0 right](preview/mir-78.png)
+
+<a id="v79"></a>
+
+## 0.79.0 · Depth separation and steady sunlight
+
+**[chase · 20 s comparison video](video/mir-79.mp4?raw=1)** · 0.78.0 → 0.79.0 · Still at 6 s.
+
+Open the river sightline, keep cooler scattering in distant valleys and stabilize the sun shadow against lateral motion. Compare the rock and branches on both banks with the background ridges. Shadow snapping reduces movement in the light plane. It cannot remove every alias at the moving edge of the shadow camera.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.78.0 | 6.6 | 6.8 | 6 / 3549 | 1,243,498 | 178 | 70.6% |
+| 0.79.0 | 6.6 | 10.0 | 2 / 3298 | 1,243,498 | 178 | 75.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1112 frames) · Medium 6.7 ms (946 frames) · Ultra 10.0 ms (580 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `depthSun` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check79 ece8d5fc94e4 0.79.0 6 depthSun`.
+
+![Depth separation and steady sunlight at 6 s, 0.78.0 left and 0.79.0 right](preview/mir-79.png)

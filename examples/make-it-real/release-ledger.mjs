@@ -1176,5 +1176,33 @@ export const releases=[
         "frames": 2238
       }
     ]
+  },
+  {
+    "id": "79",
+    "topic": "Mountain pursuit",
+    "name": "Depth separation and steady sunlight",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.79.0",
+    "before": "0.78.0",
+    "after": "0.79.0",
+    "note": "Open the river sightline, keep cooler scattering in distant valleys and stabilize the sun shadow against lateral motion.",
+    "tip": "Compare the rock and branches on both banks with the background ridges. Shadow snapping reduces movement in the light plane. It cannot remove every alias at the moving edge of the shadow camera.",
+    "base": "ece8d5fc94e4",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 6,
+        "frames": 3549
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 2,
+        "frames": 3298
+      }
+    ]
   }
 ];

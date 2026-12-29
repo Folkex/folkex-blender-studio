@@ -21,10 +21,23 @@ function horizon(T,direction){
   map.minFilter=map.magFilter=T.LinearFilter;map.needsUpdate=true;
   return map;
 }
+// Quantize the two coordinates that actually move the shadow in the light plane.
+export function anchorSun(T,axis,radius,size){
+  if(!axis.lengthSq()||radius<=0||size<1)throw RangeError("Shadow volume");
+  const dir=axis.clone().normalize(),step=2*radius/size;
+  const right=new T.Vector3(0,1,0);
+  if(Math.abs(dir.y)>.995)right.set(1,0,0);
+  right.cross(dir).normalize();
+  const up=dir.clone().cross(right).normalize();
+  const snap=x=>Math.round(x/step)*step;
+  return (out,p)=>out.copy(dir).multiplyScalar(p.dot(dir))
+    .addScaledVector(right,snap(p.dot(right))).addScaledVector(up,snap(p.dot(up)));
+}
 // Fit a dedicated moving key light to a local volume around the vehicle.
 export function alpineLight(T,renderer,world,sun,fill,roots,{radius=119,size=1536}={}){
   const start=sun.position.clone(),dir=start.clone().normalize(),sky=horizon(T,dir);
-  const old={env:world.environment,gain:world.environmentIntensity,fill:fill.intensity,power:sun.intensity,
+  const anchor=anchorSun(T,dir,radius,size);
+  const old={sun:sun.color.clone(),hemisphere:fill.color.clone(),ground:fill.groundColor.clone(),env:world.environment,gain:world.environmentIntensity,fill:fill.intensity,power:sun.intensity,
     enabled:renderer.shadowMap.enabled,target:sun.target,cast:sun.castShadow,shadow:sun.shadow};
   const target=new T.Object3D(),shadow=sun.shadow.clone(),actors=[];
   for(const root of roots)root.traverse(o=>{
@@ -35,7 +48,12 @@ export function alpineLight(T,renderer,world,sun,fill,roots,{radius=119,size=153
   Object.assign(shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:.5,far:radius*5});
   shadow.camera.updateProjectionMatrix();shadow.bias=-.00016;shadow.normalBias=.105;shadow.radius=1.7;
   world.add(target);
-  function update(p,on=true){
+  function update(p,on=true,stable=false){
+    if(on&&stable){
+      sun.color.set(0xffe4c4);fill.color.set(0xbad8ff);fill.groundColor.set(0x777f83);
+    }else{
+      sun.color.copy(old.sun);fill.color.copy(old.hemisphere);fill.groundColor.copy(old.ground);
+    }
     for(const [o,c,r] of actors){o.castShadow=on||c;o.receiveShadow=on||r}
     fill.intensity=on ? .68:old.fill;sun.intensity=on?3.65:old.power;
     world.environment=on?sky:old.env;world.environmentIntensity=on ? .68:old.gain;
@@ -43,7 +61,8 @@ export function alpineLight(T,renderer,world,sun,fill,roots,{radius=119,size=153
     sun.castShadow=on||old.cast;sun.shadow=on?shadow:old.shadow;sun.target=on?target:old.target;
     if(on){
       const step=2*radius/size;
-      target.position.copy(p).multiplyScalar(1/step).round().multiplyScalar(step);
+      if(stable)anchor(target.position,p);
+      else target.position.copy(p).multiplyScalar(1/step).round().multiplyScalar(step);
       sun.position.copy(target.position).addScaledVector(dir,radius*2.45);
     }else sun.position.copy(start);
   }

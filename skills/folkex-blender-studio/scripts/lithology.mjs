@@ -39,6 +39,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   }
   const extra=maps.substrate;
   controls.groundCover={value:false};
+  for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
   if(extra){
     controls.mapRate={value:extra.rates.map(rate=>rate/unitsPerMetre)};
     for(const family of ["rock","sand"])for(const key of ["colour","relief","surface"]){
@@ -58,7 +59,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       #endif
       rfPoint=(modelMatrix*rfLocal).xyz;`);
     sh.fragmentShader=`varying vec3 rfPoint;
-      uniform bool struck,geology,bankStone,tide,facies,washEdge;
+      uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform float stoneSpan,province;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
@@ -160,6 +161,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           float belt=1.-smoothstep(74.,130.,rfPoint.y*stoneSpan*2.7);
           float cover=(bankStone?.27:.84)*belt*smoothstep(.12,2.2,rfPoint.y*stoneSpan*2.7);
           float layer=cover*mix(.41+.49*crags,.95,fan);
+          if(runoff&&province==2.)layer*=mix(.38,.85,fan);
           vec3 ground=mix(coarse*vec3(1.33,1.25,1.17),fine*vec3(.91,.83,.74),fan);
           float faded=1.-smoothstep(45.,240.,length(vViewPosition)*stoneSpan*2.7);
           vec3 reliefN=mix(vec3(0.,coarseN.y,coarseN.x),vec3(fineN.x,0.,fineN.y),fan);
@@ -182,6 +184,39 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           diffuseColor.rgb*=1.-wash*(bankStone?.18:.33);
           roughnessFactor=mix(roughnessFactor,.135,wash);
         }
+        if(runoff){
+          // Use the same world-space path on the upper wall and its debris.
+          vec3 m=rfPoint*(stoneSpan*2.7);
+          float fall=m.z+.38*m.x+.19*m.y;
+          float catchment=sin(fall*.104+1.42*sin(.051*m.y+.015*m.x)+.6*cos(m.z*.14));
+          float vein=sin(.39*fall+1.7*catchment+.078*m.x);
+          float channel=1.-smoothstep(.09,.56,abs(catchment+.17*vein+.09*(props.b-.5)));
+          float shelter=smoothstep(.28,.85,1.-props.r+.37*props.b);
+          float damper=1.-smoothstep(7.,115.,m.y);
+          float line=.56+1.14*channel+.7*sin(.09*m.z)+.27*cos(m.x*.56);
+          float pool=1.-smoothstep(line,line+1.6,m.y);
+          float flow=clamp(pool+.77*channel*(.47+.53*steep)*(.37+.63*damper)+.42*shelter*damper,0.,1.);
+          float exposedRock=1.-smoothstep(82.,139.,m.y);
+          float wet=flow*exposedRock;
+          float margin=smoothstep(.16,.52,flow)*(1.-smoothstep(.6,.89,flow));
+          float pad=margin*smoothstep(.21,.68,abs(axis.y))*smoothstep(.19,.53,props.b)*exposedRock;
+          if(iron){
+            vec3 oxide=vec3(1.28,.91,.66)*(.88+.2*props.r);
+            diffuseColor.rgb*=mix(vec3(1.),oxide,margin*.81*exposedRock);
+            diffuseColor.rgb*=mix(vec3(1.),vec3(.34,.47,.56),wet);
+          }
+          if(growth){
+            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.091,.126,.041)*(.55+.64*props.r),pad*.84);
+          }
+          if(polish){
+            roughnessFactor=mix(roughnessFactor,.16+.12*props.g,wet);
+            if(growth)roughnessFactor=mix(roughnessFactor,.9,pad);
+            // Attenuate grain at grazing and minified footprints.
+            float detail=1.-smoothstep(.055,.44,max(length(dFdx(m)),length(dFdy(m))));
+            vec3 perturb=ridge-axis*dot(ridge,axis);
+            normal=normalize(normal+mat3(viewMatrix)*perturb*(.27*pad-.35*wet)*detail);
+          }
+        }
       }
       #include <lights_physical_fragment>
     `).replace("#include <opaque_fragment>",`
@@ -196,7 +231,12 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   return {inspect(channel=0){
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
-  },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false){controls.groundCover.value=!!ground;controls.washEdge.value=!!ripple;controls.facies.value=!!layers;controls.tide.value=!!shore;controls.struck.value=!!on;controls.geology.value=!!blend},dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
+  },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
+    controls.groundCover.value=!!ground;controls.washEdge.value=!!ripple;
+    controls.facies.value=!!layers;controls.tide.value=!!shore;
+    controls.struck.value=!!on;controls.geology.value=!!blend;
+    for(const key of ["runoff","iron","polish","growth"])controls[key].value=!!surface[key];
+  },dispose(){m.onBeforeCompile=prior;m.customProgramCacheKey=key;m.needsUpdate=true}};
 }
 
 // A receding toe and uneven upper benches. Keep the submerged boundary in place.
@@ -243,8 +283,8 @@ export function inlet(T,mesh,maps){
   carved.computeVertexNormals();
   const reef=tidalMesh(carved);
   const stone=outcrop(T,mesh.material,maps,{climate:"coast"});
-  return {geometry:carved,reef,inspect:stone.inspect,update(active,local=false,ground=false){
-    mesh.geometry=active?(local?reef:carved):original;stone.update(active,true,true,local,local,ground);
+  return {geometry:carved,reef,inspect:stone.inspect,update(active,local=false,ground=false,surface={}){
+    mesh.geometry=active?(local?reef:carved):original;stone.update(active,true,true,local,local,ground,surface);
   },
     dispose(){mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose()}};
 }

@@ -110,3 +110,18 @@ test("independent metric layers require complete licensed maps",()=>{
     assert.equal(Buffer.from(url.split(",")[1],"base64").toString("ascii",8,12),"WEBP");
   }
 });
+
+test("a shared drainage field can isolate colour, wet highlights and growth",()=>{
+  const mat={onBeforeCompile(){},customProgramCacheKey:()=>"test"};
+  const rock=outcrop(null,mat,Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}])));
+  const s={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>"};
+  mat.onBeforeCompile(s);
+  for(const k of ["iron","polish","growth"]){
+    rock.update(true,true,true,true,true,false,{runoff:true,[k]:true});
+    for(const j of ["iron","polish","growth"])assert.equal(s.uniforms[j].value,j===k);
+    assert.equal(s.uniforms.runoff.value,true);
+  }
+  rock.update(false);
+  assert.equal(s.uniforms.runoff.value,false);
+  assert.match(s.fragmentShader,/float catchment/);
+});

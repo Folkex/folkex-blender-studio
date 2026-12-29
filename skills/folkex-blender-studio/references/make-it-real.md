@@ -316,6 +316,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Rocky ground and gravel on the banks.** Call strataSet(T, face, scans) with the host colour, OpenGL normal and linear masks. Pass the returned maps into outcrop. Await ready before capture and dispose once per library. Supply scan widths in metres. Use the independent substrate control to judge the change at both banks. The ten original 1K JPEGs are verified by the example packer. [See 0.113.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v113).
 
+**Runoff, mineral stains and lichen.** Pass a surface settings object as the last argument to outcrop.update. Toggle runoff for the field, iron for pigment, polish for wet roughness and growth for lichen. The field is anchored in metres. It estimates drainage from relief and exposure without running a fluid simulation. Verify the waterline with each response isolated. [See 0.114.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v114).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

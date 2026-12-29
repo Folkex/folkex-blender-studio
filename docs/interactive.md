@@ -89,6 +89,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.111.0](#v111) | Overlapping ridges at the river bend | [Still](preview/mir-111.png) · [Movie](video/mir-111.mp4?raw=1) | 13.4 → 16.6 |
 | [0.112.0](#v112) | Cross joints and ledge breaks | [Still](preview/mir-112.png) · [Movie](video/mir-112.mp4?raw=1) | 13.5 → 13.4 |
 | [0.113.0](#v113) | Rocky ground and gravel on the banks | [Still](preview/mir-113.png) · [Movie](video/mir-113.mp4?raw=1) | 13.4 → 13.4 |
+| [0.114.0](#v114) | Runoff, mineral stains and lichen | [Still](preview/mir-114.png) · [Movie](video/mir-114.mp4?raw=1) | 13.4 → 13.4 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2553,3 +2554,44 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `substrate` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check113 8577bf48b502 0.113.0 0.4 substrate`.
 
 ![Rocky ground and gravel on the banks at 0.4 s, 0.112.0 left and 0.113.0 right](preview/mir-113.png)
+
+<a id="v114"></a>
+
+## 0.114.0 · Runoff, mineral stains and lichen
+
+**[chase · 20 s comparison video](video/mir-114.mp4?raw=1)** · 0.113.0 → 0.114.0 · Still at 6 s.
+
+Irregular water paths now connect exposed joints, damp shelves and the dark edge of loose stone. Thin patches of lichen follow the sheltered margins. Watch for seams that remain attached to the rock as the jet turns. Compare the roughness view to the colour and normal views on the bend and inspect the inlet in the additional film.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.113.0 | 9.9 | 13.4 | 30 / 2202 | 2,920,710 | 208 | 68.9% |
+| 0.114.0 | 9.9 | 13.4 | 43 / 2223 | 2,920,710 | 208 | 60.4% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.113.0 | 1 | 6.8 | 10.3 | 10 / 2441 | 69.6% |
+| 0.113.0 | 2 | 9.9 | 13.4 | 30 / 2202 | 68.9% |
+| 0.113.0 | 3 | 10.0 | 13.4 | 49 / 2132 | 70.0% |
+| 0.114.0 | 1 | 9.8 | 13.3 | 31 / 2288 | 70.8% |
+| 0.114.0 | 2 | 9.9 | 13.4 | 43 / 2223 | 60.4% |
+| 0.114.0 | 3 | 9.9 | 13.4 | 50 / 2148 | 62.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (730 frames) · Medium 10.0 ms (591 frames) · High 16.6 ms (346 frames) · Ultra 16.7 ms (281 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.7 ms with 52 late intervals in 1820. Tier counts {'high': 1820}. · [Stone albedo](preview/mir-114-albedo.png) · [Stone normal](preview/mir-114-normal.png) · [Stone roughness](preview/mir-114-roughness.png)
+
+[Coast additional 480-frame comparison](video/mir-114-coast.mp4?raw=1)
+
+[Coast at 0.6 s](preview/mir-114-coast.png) · Additional route, accelerated p95 in ms. Low 6.6 · Medium 10.1 · High 13.3 · Ultra 10.1 · Auto 10.1 at normal speed. Three exact returns. Stationary old/new channel changes after 40 redraws 0 (peak 0), 0 (peak 0).
+
+The initial unwarmed control test at 6 s failed exact recovery for stains, polish and growth. Each comparison differed in 359 colour channels with a peak of two 8-bit steps. This run was held. The comparison tool now records a stationary readback before and after 40 identical draws on each side and tests exact switch recovery on warmed frames. The warm-up isolates one source of variation. It does not resolve cold-start drift.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `runoff,iron,polish,growth` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check114 5d73429caa2e 0.114.0 6 runoff,iron,polish,growth`.
+
+![Runoff, mineral stains and lichen at 6 s, 0.113.0 left and 0.114.0 right](preview/mir-114.png)

@@ -175,6 +175,21 @@ async function run(){
       return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"WebGL2";
     },{pages,labels:[prior,version]});
     check();
+    // Keep an independent pre-warm result. Shader compilation and stationary
+    // redraw drift must not be confused with an irreversible control change.
+    const cold=await page.evaluate(t=>demos.map((d,i)=>{
+      const c=views[i],gl=c.getContext("webgl2"),n=c.width*c.height*4;
+      const bytes=()=>{const v=new Uint8Array(n);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,v);return v};
+      d.seek(false,t);
+      const first=bytes(),pose=JSON.stringify(d.state());
+      for(let k=0;k<40;k++)d.seek(false,t);
+      const last=bytes();
+      if(JSON.stringify(d.state())!==pose)throw Error("Stationary replay changed state");
+      let count=0,peak=0;
+      for(let k=0;k<n;k++)if(first[k]!==last[k]){count++;peak=Math.max(peak,Math.abs(first[k]-last[k]))}
+      return {count,peak};
+    }),time);
+    console.log("Stationary before and after 40 redraws",cold);
     const still=await page.evaluate(t=>drawPair(t,960,true),time);
     fs.writeFileSync(path.join(out,"pair.png"),Buffer.from(still,"base64"));
     const proof=await page.evaluate(({effect,time})=>{
@@ -256,7 +271,7 @@ async function run(){
         fs.writeFileSync(path.join(out,mode+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["substrate","facies"].includes(effect)){
+    if(["substrate","facies","runoff"].includes(effect.split(",")[0])){
       for(const t of new Set([.4,6,time]))for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.stoneView(i);d.seek(false,t);
@@ -442,7 +457,7 @@ async function run(){
         const menu=views[1].ownerDocument.getElementById("tier");
         menu.value="high";menu.dispatchEvent(new Event("change"));
       });
-    const report={auto,roots,support,returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
+    const report={cold,auto,roots,support,returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
     fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
     if(process.argv[8]==="--secondary"&&Number(version.split(".")[1])<99)return;
     }

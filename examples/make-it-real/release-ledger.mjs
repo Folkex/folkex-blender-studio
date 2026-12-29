@@ -5668,5 +5668,155 @@ export const releases=[
         "frames": 375
       }
     ]
+  },
+  {
+    "id": "114",
+    "topic": "Mountain pursuit",
+    "name": "Runoff, mineral stains and lichen",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.114.0",
+    "before": "0.113.0",
+    "after": "0.114.0",
+    "note": "Irregular water paths now connect exposed joints, damp shelves and the dark edge of loose stone. Thin patches of lichen follow the sheltered margins.",
+    "tip": "Watch for seams that remain attached to the rock as the jet turns. Compare the roughness view to the colour and normal views on the bend and inspect the inlet in the additional film.",
+    "base": "5d73429caa2e",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 30,
+        "frames": 2202
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 43,
+        "frames": 2223
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.8,
+          "p95Ms": 10.3,
+          "overBudget": 10,
+          "frames": 2441,
+          "systemBusy": 69.6
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 30,
+          "frames": 2202,
+          "systemBusy": 68.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 49,
+          "frames": 2132,
+          "systemBusy": 70
+        }
+      ],
+      [
+        {
+          "medianMs": 9.8,
+          "p95Ms": 13.3,
+          "overBudget": 31,
+          "frames": 2288,
+          "systemBusy": 70.8
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 43,
+          "frames": 2223,
+          "systemBusy": 60.4
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 50,
+          "frames": 2148,
+          "systemBusy": 62.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 208,
+        "triangles": 2920710,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 208,
+        "triangles": 2920710,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1820
+      },
+      "intervals": 1820,
+      "median": 10,
+      "p95": 13.7,
+      "missed": 52
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 730
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 591
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 346
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 281
+      }
+    ]
   }
 ];

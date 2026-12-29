@@ -56,3 +56,9 @@ test("room shader follows the glass switch and preserves opaque roof caps",()=>{
   assert.match(sh.fragmentShader,/roomLight/);
   city.update({city:true});assert.equal(sh.uniforms.roomDepth.value,false);city.dispose();
 });
+
+import {finishId} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("Brick, render, anodized panels and ceramic stay attached to their lots",()=>{
+  assert.deepEqual(["old port","business","marina"].map(z=>finishId(z,.29)),[0,2,3]);
+  assert.equal(finishId("marina",.7),1);assert.throws(()=>finishId("business",NaN));
+});

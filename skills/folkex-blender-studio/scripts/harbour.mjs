@@ -86,6 +86,37 @@ export const roomShader=`
       +lamp*ceiling*vec3(.42,.327,.218);
   }
 `;
+// Select a finish per parcel, independent of the section or the view ray.
+export function finishId(zone,tone){
+  if(!Number.isFinite(tone)||tone<0||tone>1)throw RangeError("Invalid finish");
+  if(zone==="business")return tone<.74?2:1;
+  if(zone==="old port")return tone<.78?0:1;
+  return tone<.36?3:1;
+}
+export const facingShader=`
+  uniform bool clad;
+  varying float skin;
+  vec3 finishWall(vec3 world,vec2 key,vec3 n,out float rough){
+    float u=dot(world.xz,vec2(n.z,-n.x));
+    float brick=1.-step(.5,skin),metal=1.-step(.49,abs(skin-2.));
+    float ceramic=step(2.5,skin);
+    vec2 pitch=mix(vec2(2.65,1.22),vec2(.51,.241),brick);
+    pitch=mix(pitch,vec2(.69,3.4),metal);
+    vec2 tile=vec2(u,world.y)/pitch;
+    tile.x+=.5*brick*mod(floor(tile.y),2.);
+    float variation=fract(sin(dot(floor(tile)+key,vec2(8.93,17.13)))*1572.);
+    vec2 joint=abs(fract(tile)-.5),fw=min(fwidth(tile),vec2(.5));
+    vec2 seam=smoothstep(.47-fw,.5+fw,joint);
+    float lod=1.-smoothstep(.24,.88,length(fw));
+    float grout=max(seam.x,seam.y)*lod;
+    float wash=(.63+.37*smoothstep(1.,14.,world.y))*(.9+.1*cos(u*1.53+sin(u*.91)));
+    vec3 base=mix(vec3(.63,.53,.38),vec3(.42,.119,.061),brick);
+    base=mix(base,vec3(.15,.242,.31),metal);
+    base=mix(base,vec3(.79,.78,.65),ceramic);
+    rough=mix(.81,.29,metal)-.24*ceramic+.06*(variation-.5)*lod;
+    return base*wash*(1.+.38*(variation-.5)*lod)*mix(1.,.46+.94*brick,grout);
+  }
+`;
 export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const {lots,squares}=districts?districtPlan(seed,half,blocks):{lots:parcels(seed,half,blocks),squares:[]};
   const root=new T.Group(),buildings=new T.Group(),roads=new T.Group(),bridges=new T.Group();
@@ -127,12 +158,14 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     batch(buildings,walks,0xc4ad91);batch(buildings,planters,0x516a39);batch(buildings,seats,0x926847);
   }
   const mass=batch(buildings,items,0xffffff,.32);
+  const clad={value:false};
+  mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
-    shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
-    shader.vertexShader="varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
-      "#include <begin_vertex>\nroomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
-    shader.fragmentShader=roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
+    shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
+    shader.vertexShader="attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\nskin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
+    shader.fragmentShader=facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
       if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
         vec3 eye=normalize(vViewPosition)*mat3(viewMatrix);
@@ -152,9 +185,20 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         sky=mix(vec3(.064,.116,.158),sky,smoothstep(-.26,.1,r.y+.0018*tower.y));
         sky+=vec3(3.,1.76,.71)*glint;
         vec3 interior=roomLight(floor(roomUV),local,roomRay,blockKey);
+        float finishRough=.64;
+        if(clad){
+          vec3 base=finishWall(tower,blockKey,wn,finishRough);
+          vec2 inset=skin<.5?vec2(.162,.18):skin<1.5?vec2(.095,.134):
+            skin<2.5?vec2(.029,.067):vec2(.105,.15);
+          vec2 opening=smoothstep(inset-filterSize,inset+filterSize,border);
+          pane=opening.x*opening.y;
+          diffuseColor.rgb=base;
+          metalnessFactor=mix(skin>1.5&&skin<2.5?.67:.028,.19,pane);
+          sky*=skin>1.5&&skin<2.5?vec3(.83,1.,1.13):vec3(1.07,.91,.77);
+        }
         vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
         diffuseColor.rgb=mix(sill,vec3(.026,.064,.083),pane);
-        roughnessFactor=mix(.64,.148,pane);
+        roughnessFactor=mix(finishRough,.148,pane);
         totalEmissiveRadiance+=pane*(sky*fresnel+mix(vec3(.088,.077,.062),interior,fade)*(1.-fresnel));
       }else if(windowsOn&&roomDepth){
         diffuseColor.rgb*=.77;
@@ -195,7 +239,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       const finish=new T.Color().setHSL([.55,.066,.59,.52,.103][form],.12+.18*lot.tone,.28+.33*lot.tone);
       for(const part of sections){
         const {shape,x,y,z,w,h,l}=part;
-        shapes[shape].push([x,y,z,w,h,l,0,finish]);
+        shapes[shape].push([x,y,z,w,h,l,0,finish,finishId(lot.zone,lot.tone)]);
         const top=y+h/2;
         if(shape==="box"){
           caps.push([x,top,z,w+.45,.62,l+.45]);
@@ -216,6 +260,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*3);
       }
       const section=batch(forms,shapes[shape],0xffffff,.32,profiles[shape]);
+      const ids=Float32Array.from(shapes[shape],row=>row[8]);
+      section.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(ids,1));
       section.material.dispose();section.material=mass.material;
     }
     batch(forms,bands,0xe1d6bd);batch(forms,caps,0x9ba6ac);
@@ -237,6 +283,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   }
   batch(bridges,deck,0xdc6942);batch(bridges,cable,0xfff1db);
   return {root,lots,squares,update(e){
+    clad.value=!!e.cladding&&districts;
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;
     buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;facade.value=!!e.life;

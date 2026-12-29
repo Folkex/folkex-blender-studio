@@ -1064,5 +1064,33 @@ export const releases=[
         "frames": 2859
       }
     ]
+  },
+  {
+    "id": "75",
+    "topic": "Port flight",
+    "name": "District facade materials",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.75.0",
+    "before": "0.74.0",
+    "after": "0.75.0",
+    "note": "Separate fired brick, mineral render, metal rain screens and light tiles by urban zone. Filter mortar and panel seams at distance.",
+    "tip": "Watch the density of glass and width of masonry at the sides of the frame. The materials are generated in the shader. Round sections use local tangents, with reduced seam accuracy on bends.",
+    "base": "cce97e8942c3",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 4,
+        "frames": 2625
+      },
+      {
+        "medianMs": 6.8,
+        "p95Ms": 10.2,
+        "overBudget": 9,
+        "frames": 2385
+      }
+    ]
   }
 ];

@@ -198,6 +198,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Frosted branches and winter light.** Pass the final `canopy` switch to `nursery.update` in [woodland.mjs](../scripts/woodland.mjs). Keep bough motion and dither enabled. Use the same wind time for colour and depth and transition detail at 148 m on Ultra, with a 640 m outer range. [See 0.74.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v74).
 
+**District facade materials.** Enable `districts`, `shapes`, `windows`, `rooms` and `cladding` in [harbour.mjs](../scripts/harbour.mjs). Assign `finishId(zone, tone)` once per lot. Scale modules in metres and keep the finish constant across setbacks. [See 0.75.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v75).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

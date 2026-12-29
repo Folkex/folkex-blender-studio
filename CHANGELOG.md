@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.75.0 · District facade materials · 29 December 2026
+
+- Separate fired brick, mineral render, metal rain screens and light tiles by urban zone. Filter mortar and panel seams at distance.
+- [Matched image, film and timings](docs/interactive.md#v75).
+
 ## 0.74.0 · Frosted branches and winter light · 29 December 2026
 
 - Fit the Blender tree set to the rally, bend loaded tips in wind and let light filter through exposed foliage.

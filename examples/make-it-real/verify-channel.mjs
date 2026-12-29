@@ -18,16 +18,21 @@ const gates=[-404,-740,-1076].map((z,i)=>{
   const upper=([,y,,w,h,,r=0])=>y+.5*(w*Math.abs(Math.sin(r))+h*Math.abs(Math.cos(r)));
   return {z,top:Math.max(7,...[...frame,...cables].map(upper)),seen:0,min:Infinity};
 });
+// The conditioned bank stays outside the 43 m channel on the approach.
+// Compare the full aircraft box against that limit as well as the buildings.
+let inletGap=Infinity;
 let gap=Infinity;
 for(let i=0;i<480;i++){
   const p=pose(i/24),{t}=p;
   jet.position.set(11*Math.sin(t*.91)+p.x*2.6,39+7*Math.sin(.68*t)+Math.max(0,t-13)*7,-p.d*3.23);
   jet.rotation.set(.04,-.103*Math.cos(t*.91),.35*Math.sin(t*.91)-.2*p.steer);
   box.setFromObject(jet,true);
+  if(box.max.z>=-275)inletGap=Math.min(inletGap,43-Math.max(-box.min.x,box.max.x));
   gap=Math.min(gap,side-Math.max(-box.min.x,box.max.x));
   for(const b of gates)if(box.min.z<=b.z+6&&box.max.z>=b.z-6){
     b.seen++;b.min=Math.min(b.min,box.min.y-b.top);
   }
 }
+assert.ok(inletGap>0&&Number.isFinite(inletGap));
 assert.ok(gap>0&&gates.every(b=>b.seen&&b.min>0));
-console.log({gap,gates});
+console.log({gap,inletGap,gates});

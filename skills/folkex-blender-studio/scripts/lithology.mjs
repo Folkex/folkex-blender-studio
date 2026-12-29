@@ -274,6 +274,50 @@ export function tidalMesh(geometry){
   }
   g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
+// Split every source triangle into four using shared edge samples. Keep triangles
+// intersecting the sea exactly in their original plane, including their boundary.
+export function promontory(x,y,d){
+  if(y<=0||d>=275||d<=-100)return [x,y,-d];
+  const s=Math.sign(x),r=Math.abs(x),side=s<0;
+  const w=Math.min(1,y/14,(275-d)/46,(d+100)/52,Math.max(0,(455-r)/120));
+  const cove=Math.exp(-(((d-(side?168:73))/(side?52:31))**2));
+  const tilt=side?-.37:.29;
+  const bed=Math.sin(.147*(y+d*tilt)+.78*Math.cos(.041*x));
+  const fault=Math.abs(Math.sin(d*.112+y*.044+.073*x+1.41*s));
+  const angular=Math.abs(Math.sin(.084*d-.078*r+1.77*s));
+  const spall=12*Math.max(0,1-2.5*fault)-3.2*bed+9*(angular-.62);
+  const cut=side?38*cove-9*bed+spall:19*cove+spall+7*Math.sin((y+d)*.083);
+  const h=side?y*(.72+.28*cove)+7*bed-6*fault:y*(1.12+.24*fault)+5*bed-8*cove;
+  return [s*Math.max(43,r+w*cut),Math.max(.1,y+w*(h-y)),-d+w*(side?2.8:-3.6)*bed];
+}
+export function inletBanks(T,source){
+  const src=source.attributes.position,ix=source.index.array;
+  const vertices=Array.from({length:src.count},(_,j)=>[src.getX(j),src.getY(j),src.getZ(j)]);
+  const edges=new Map(),locked=new Set(),indices=[];
+  const mid=(a,b)=>{
+    const id=Math.min(a,b)*src.count+Math.max(a,b);
+    if(!edges.has(id)){
+      const p=vertices[a].map((v,i)=>(v+vertices[b][i])*.5);
+      edges.set(id,vertices.push(p)-1);
+    }
+    return edges.get(id);
+  };
+  for(let j=0;j<ix.length;j+=3){
+    const a=ix[j],b=ix[j+1],c=ix[j+2],ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);
+    indices.push(a,ab,ca,ab,b,bc,ca,bc,c,ab,bc,ca);
+  }
+  // Preserve only the new triangles actually touching the sea.
+  for(let j=0;j<indices.length;j+=3){
+    const a=indices[j],b=indices[j+1],c=indices[j+2];
+    if(Math.min(vertices[a][1],vertices[b][1],vertices[c][1])<=0){
+      locked.add(a);locked.add(b);locked.add(c);
+    }
+  }
+  const out=new T.BufferGeometry(),v=new Float32Array(vertices.length*3);
+  vertices.forEach(([x,y,z],i)=>v.set(locked.has(i)?[x,y,z]:promontory(x,y,-z),3*i));
+  out.setAttribute("position",new T.BufferAttribute(v,3));out.setIndex(indices);
+  out.computeVertexNormals();out.computeBoundingSphere();return out;
+}
 export function inlet(T,mesh,maps){
   const original=mesh.geometry,carved=original.clone(),pos=carved.attributes.position;
   for(let i=0;i<pos.count;i++){
@@ -281,10 +325,10 @@ export function inlet(T,mesh,maps){
     pos.setXYZ(i,x,h,z);
   }
   carved.computeVertexNormals();
-  const reef=tidalMesh(carved);
+  const reef=tidalMesh(carved),banks=inletBanks(T,reef);
   const stone=outcrop(T,mesh.material,maps,{climate:"coast"});
-  return {geometry:carved,reef,inspect:stone.inspect,update(active,local=false,ground=false,surface={}){
-    mesh.geometry=active?(local?reef:carved):original;stone.update(active,true,true,local,local,ground,surface);
+  return {geometry:carved,reef,banks,inspect:stone.inspect,update(active,local=false,ground=false,surface={}){
+    mesh.geometry=active?(local?(surface.inletShape?banks:reef):carved):original;stone.update(active,true,true,local,local,ground,surface);
   },
-    dispose(){mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose()}};
+    dispose(){mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose();banks.dispose()}};
 }

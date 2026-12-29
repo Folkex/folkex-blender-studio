@@ -5818,5 +5818,155 @@ export const releases=[
         "frames": 281
       }
     ]
+  },
+  {
+    "id": "115",
+    "topic": "Port flight",
+    "name": "Contrasting headlands and coves",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.115.0",
+    "before": "0.114.0",
+    "after": "0.115.0",
+    "note": "A recessed headland and a steeper exposed bank break the matching flights of steps at the harbour entrance. Trees and ground cover use the new triangles.",
+    "tip": "Compare the left recess to the steeper right bank between 0.6 and 1.5 s. The measured aircraft envelope covers the example replay. Host collisions still require a separate check.",
+    "base": "d9c76314e689",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 6,
+        "frames": 2655
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 7,
+        "frames": 2974
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 2766,
+          "systemBusy": 86.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 6,
+          "frames": 2655,
+          "systemBusy": 80
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.4,
+          "overBudget": 17,
+          "frames": 2619,
+          "systemBusy": 82.4
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 13,
+          "frames": 2810,
+          "systemBusy": 80.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 7,
+          "frames": 2974,
+          "systemBusy": 71.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 2856,
+          "systemBusy": 79.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 276,
+        "triangles": 2643086,
+        "estimatedImmutable2DMiB": 41.65
+      },
+      {
+        "draws": 281,
+        "triangles": 1880233,
+        "estimatedImmutable2DMiB": 41.99
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2924
+      },
+      "intervals": 2924,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 3
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1094
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.8,
+        "frames": 704
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 604
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 611
+      }
+    ]
   }
 ];

@@ -235,6 +235,11 @@ async function run(){
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
       fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
     }
+    if(effect==="inletShape"){
+      const closest=await page.evaluate(()=>demos[1].game.closestBank);
+      assert.ok(Number.isFinite(closest)&&closest>=43);console.log("Closest bank vertex",closest);
+      fs.writeFileSync(path.join(out,"inlet.json"),JSON.stringify({closest}));
+    }
     if(effect==="sheet"&&scene==="chase"){
       for(const [i,mode] of ["scene","direct","transmission","clear"].entries()){
         const data=await page.evaluate(i=>{
@@ -280,8 +285,8 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
-      const targets=effect==="localStone"?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
+    if(["inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+      const targets=["inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="crests")targets.push(5.75,6.25);
       for(const t of targets)for(const mode of effect==="crests"?["clay","outline","depth"]:["clay","outline"]){
         for(const i of [0,1]){

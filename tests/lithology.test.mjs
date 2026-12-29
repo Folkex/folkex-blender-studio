@@ -125,3 +125,42 @@ test("a shared drainage field can isolate colour, wet highlights and growth",()=
   assert.equal(s.uniforms.runoff.value,false);
   assert.match(s.fragmentShader,/float catchment/);
 });
+
+import {promontory} from "../skills/folkex-blender-studio/scripts/lithology.mjs";
+test("asymmetric erosion preserves the sea, port limit and channel",()=>{
+  for(let d=-100;d<=300;d+=2){
+    for(const x of [-68,68]){
+      assert.deepEqual(promontory(x,-2,d),[x,-2,-d]);
+      const p=promontory(x,48,d);
+      assert.ok(p[0]*Math.sign(x)>=43&&p[1]>0&&p.every(Number.isFinite));
+      if(d>=275)assert.deepEqual(p,[x,48,-d]);
+    }
+  }
+  assert.notEqual(promontory(-77,60,166)[1],promontory(77,60,166)[1]);
+});
+
+import {inletBanks} from "../skills/folkex-blender-studio/scripts/lithology.mjs";
+test("headlands share edge samples and never bend the submerged part",()=>{
+  class Attribute{
+    constructor(array){this.xyz=array;this.count=array.length/3}
+    getX(i){return this.xyz[i*3]}
+    getY(i){return this.xyz[i*3+1]}
+    getZ(i){return this.xyz[i*3+2]}
+  }
+  class Geometry{
+    setAttribute(k,v){this.attributes={[k]:v}}
+    setIndex(v){this.index={array:v}}
+    computeBoundingSphere(){}
+    computeVertexNormals(){}
+  }
+  const source=new Geometry();
+  source.setAttribute("position",new Attribute([-71,-7,-70,-72,-7,-90,-86,19,-70,-89,21,-90]));
+  source.setIndex([0,1,2,1,3,2]);
+  const result=inletBanks({BufferAttribute:Attribute,BufferGeometry:Geometry},source);
+  const a=result.attributes.position;
+  assert.equal(a.count,9);assert.equal(result.index.array.length,24);
+  assert.equal(a.getY(0),-7);assert.equal(a.getY(1),-7);
+  assert.equal(a.getY(5),6);assert.equal(a.getY(6),6);
+  assert.equal(a.getX(5),-79);assert.equal(a.getZ(5),-80);
+  assert.equal(source.attributes.position.getY(3),21);
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.115.0 · Contrasting headlands and coves · 29 December 2026
+
+- A recessed headland and a steeper exposed bank break the matching flights of steps at the harbour entrance. Trees and ground cover use the new triangles.
+- [Matched image, film and timings](docs/interactive.md#v115).
+
 ## 0.114.0 · Runoff, mineral stains and lichen · 29 December 2026
 
 - Irregular water paths now connect exposed joints, damp shelves and the dark edge of loose stone. Thin patches of lichen follow the sheltered margins.

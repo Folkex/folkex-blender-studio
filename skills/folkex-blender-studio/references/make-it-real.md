@@ -318,6 +318,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Runoff, mineral stains and lichen.** Pass a surface settings object as the last argument to outcrop.update. Toggle runoff for the field, iron for pigment, polish for wet roughness and growth for lichen. The field is anchored in metres. It estimates drainage from relief and exposure without running a fluid simulation. Verify the waterline with each response isolated. [See 0.114.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v114).
 
+**Contrasting headlands and coves.** Use inletBanks on the indexed shore, retain the original survey mesh and place roots on the returned geometry. Shared midpoints divide each triangle into four. Water-crossing triangles retain their plane. Verify longitudinal limits in the host and use the inletShape switch to return to the old shore. Use areaFraction 0.25 on the four children of a uniformly divided triangle to keep planting density independent of tessellation. [See 0.115.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v115).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

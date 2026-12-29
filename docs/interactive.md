@@ -90,6 +90,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.112.0](#v112) | Cross joints and ledge breaks | [Still](preview/mir-112.png) · [Movie](video/mir-112.mp4?raw=1) | 13.5 → 13.4 |
 | [0.113.0](#v113) | Rocky ground and gravel on the banks | [Still](preview/mir-113.png) · [Movie](video/mir-113.mp4?raw=1) | 13.4 → 13.4 |
 | [0.114.0](#v114) | Runoff, mineral stains and lichen | [Still](preview/mir-114.png) · [Movie](video/mir-114.mp4?raw=1) | 13.4 → 13.4 |
+| [0.115.0](#v115) | Contrasting headlands and coves | [Still](preview/mir-115.png) · [Movie](video/mir-115.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2595,3 +2596,42 @@ The initial unwarmed control test at 6 s failed exact recovery for stains, polis
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `runoff,iron,polish,growth` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check114 5d73429caa2e 0.114.0 6 runoff,iron,polish,growth`.
 
 ![Runoff, mineral stains and lichen at 6 s, 0.113.0 left and 0.114.0 right](preview/mir-114.png)
+
+<a id="v115"></a>
+
+## 0.115.0 · Contrasting headlands and coves
+
+**[coast · 20 s comparison video](video/mir-115.mp4?raw=1)** · 0.114.0 → 0.115.0 · Still at 0.6 s.
+
+A recessed headland and a steeper exposed bank break the matching flights of steps at the harbour entrance. Trees and ground cover use the new triangles. Compare the left recess to the steeper right bank between 0.6 and 1.5 s. The measured aircraft envelope covers the example replay. Host collisions still require a separate check.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.114.0 | 6.7 | 10.1 | 6 / 2655 | 2,643,086 | 276 | 80.0% |
+| 0.115.0 | 6.7 | 10.1 | 7 / 2974 | 1,880,233 | 281 | 71.4% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.114.0 | 1 | 6.7 | 10.1 | 5 / 2766 | 86.5% |
+| 0.114.0 | 2 | 6.7 | 10.1 | 6 / 2655 | 80.0% |
+| 0.114.0 | 3 | 6.7 | 10.4 | 17 / 2619 | 82.4% |
+| 0.115.0 | 1 | 6.7 | 10.1 | 13 / 2810 | 80.9% |
+| 0.115.0 | 2 | 6.7 | 10.1 | 7 / 2974 | 71.4% |
+| 0.115.0 | 3 | 6.7 | 10.1 | 5 / 2856 | 79.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1094 frames) · Medium 9.8 ms (704 frames) · High 10.1 ms (604 frames) · Ultra 10.1 ms (611 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 3 late intervals in 2924. Tier counts {'high': 2924}.
+
+Geometry checks at the same camera pose. [Clay 0.114.0](preview/mir-115-clay-a.png) · [Clay 0.115.0](preview/mir-115-clay-b.png) · [Outline 0.114.0](preview/mir-115-outline-a.png) · [Outline 0.115.0](preview/mir-115-outline-b.png)
+
+An earlier unshipped subdivision created too many tree candidates and drew 8,952,244 triangles at the same entrance pose. Weighting candidates by the child triangle area and assigning distant crowns by lateral position brought the measured count down to 1,880,233. Fine bands remain visible near the water. The nearest bank vertex is 45.16 m from the centre. The 480-pose aircraft box stayed 22.42 m inside the conservative 43 m inlet limit. Minimum clearance at the three crossings was 1.84 m.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `inletShape` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check115 d9c76314e689 0.115.0 0.6 inletShape`.
+
+![Contrasting headlands and coves at 0.6 s, 0.114.0 left and 0.115.0 right](preview/mir-115.png)

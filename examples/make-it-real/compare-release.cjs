@@ -321,7 +321,27 @@ async function run(){
         fs.writeFileSync(path.join(out,mode+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
+    if(effect==="chutes"){
+      // Change the direct key alone. Keep environment, sky and replay time fixed.
+      const alternate=await page.evaluate(t=>{
+        const restore=[];
+        for(const d of demos){
+          const world=d.game.world,old=world.onBeforeRender;
+          const key=world.children.find(o=>o.isDirectionalLight);
+          const start=key.position.clone();
+          world.onBeforeRender=function(...args){
+            old.apply(this,args);
+            key.position.copy(key.target.position).add(start.clone()
+              .set(1,.46,-.29).normalize().multiplyScalar(start.distanceTo(key.target.position)));
+            key.updateMatrixWorld();
+          };
+          restore.push(()=>{world.onBeforeRender=old;key.position.copy(start);key.updateMatrixWorld()});
+        }
+        try{return drawPair(t,960,true)}finally{for(const undo of restore)undo()}
+      },time);
+      fs.writeFileSync(path.join(out,"crosslight.png"),Buffer.from(alternate,"base64"));
+    }
+    if(["chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
       for(const t of new Set([.4,6,time]))for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.stoneView(i);d.seek(false,t);

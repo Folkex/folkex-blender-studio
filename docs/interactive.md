@@ -104,6 +104,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.126.0](#v126) | Recessed walls above the river | [Still](preview/mir-126.png) · [Movie](video/mir-126.mp4?raw=1) | 13.4 → 13.5 |
 | [0.127.0](#v127) | Rockfall fans along the banks | [Still](preview/mir-127.png) · [Movie](video/mir-127.mp4?raw=1) | 13.3 → 13.3 |
 | [0.128.0](#v128) | Aligned cliff and gravel materials | [Still](preview/mir-128.png) · [Movie](video/mir-128.mp4?raw=1) | 13.1 → 13.3 |
+| [0.129.0](#v129) | Snow chutes and damp seams | [Still](preview/mir-129.png) · [Movie](video/mir-129.mp4?raw=1) | 13.3 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -3316,3 +3317,57 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fabric` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check128 33ce8289f5b5 0.128.0 0.4 fabric`.
 
 ![Aligned cliff and gravel materials at 0.4 s, 0.127.0 left and 0.128.0 right](preview/mir-128.png)
+
+<a id="v129"></a>
+
+## 0.129.0 · Snow chutes and damp seams
+
+**[chase · 20 s comparison video](video/mir-129.mp4?raw=1)** · 0.128.0 → 0.129.0 · Still at 16.7 s.
+
+Broken snow ribbons follow sheltered channels down the mountain. Exposed spurs show bare stone, with darker damp seams at the foot. Trace the upper right slope at 16.7 s and compare the gaps at 4.9 s. Check the brightness of the snow and the darker seams in the roughness and cross-light views.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.128.0 | 6.7 | 13.3 | 23 / 2474 | 2,794,137 | 224 | 57.5% |
+| 0.129.0 | 6.7 | 13.3 | 11 / 2414 | 2,794,137 | 224 | 60.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 16.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 16.7 (1220 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.128.0 | 1 | 9.9 | 13.3 | 10 / 2310 | 80.9% |
+| 0.128.0 | 2 | 6.7 | 13.3 | 23 / 2474 | 57.5% |
+| 0.128.0 | 3 | 6.8 | 13.4 | 14 / 2340 | 66.9% |
+| 0.129.0 | 1 | 6.7 | 13.3 | 15 / 2505 | 62.2% |
+| 0.129.0 | 2 | 9.8 | 13.4 | 17 / 2299 | 69.4% |
+| 0.129.0 | 3 | 6.7 | 13.3 | 11 / 2414 | 60.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (843 frames) · Medium 10.3 ms (567 frames) · High 20.0 ms (268 frames) · Ultra 23.3 ms (255 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.6 ms with 51 late intervals in 2075. Tier counts {'high': 2075}.
+
+[4.9 s](preview/mir-129-at-4.9.png) · [6 s](preview/mir-129-at-6.png) · [Alternate key direction](preview/mir-129-crosslight.png) · [Base color](preview/mir-129-albedo-16.7.png) · [Roughness](preview/mir-129-roughness-16.7.png)
+
+At 16.7 s, 22,420 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The alternate lighting study changes the direct key only. Environment lighting, the sky and cloud direction remain locked. This is a material response check. The drainage field is an approximation and does not simulate melting or erosion. An early preview showed 1,220 channel differences of one 8-bit step when returning from 16.7 to 7 s. The final run is recorded separately above. The final run reproduced the same count on that return. The frame state and other two returns matched. Its stationary 16.7 s frame and the layer toggle also recovered exactly. The remaining one-step discrepancy at 7 s is unresolved.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 112 / 1645 | high 1645 | 58,165,748 |
+| 40 | 13.4 | 51 / 2195 | high 2195 | 58,165,748 |
+| 60 | 13.3 | 17 / 2455 | high 2455 | 58,165,748 |
+| 80 | 13.4 | 29 / 2415 | high 2415 | 58,165,748 |
+| 100 | 13.4 | 35 / 2149 | high 2149 | 58,165,748 |
+| 120 | 13.4 | 37 / 2062 | high 2062 | 58,165,748 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `chutes` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check129 22856def11fe 0.129.0 16.7 chutes`.
+
+![Snow chutes and damp seams at 16.7 s, 0.128.0 left and 0.129.0 right](preview/mir-129.png)

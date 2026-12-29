@@ -7919,5 +7919,155 @@ export const releases=[
         "frames": 402
       }
     ]
+  },
+  {
+    "id": "129",
+    "topic": "Mountain pursuit",
+    "name": "Snow chutes and damp seams",
+    "demo": "chase",
+    "time": 16.7,
+    "release": "0.129.0",
+    "before": "0.128.0",
+    "after": "0.129.0",
+    "note": "Broken snow ribbons follow sheltered channels down the mountain. Exposed spurs show bare stone, with darker damp seams at the foot.",
+    "tip": "Trace the upper right slope at 16.7 s and compare the gaps at 4.9 s. Check the brightness of the snow and the darker seams in the roughness and cross-light views.",
+    "base": "22856def11fe",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 23,
+        "frames": 2474
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 11,
+        "frames": 2414
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 10,
+          "frames": 2310,
+          "systemBusy": 80.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 23,
+          "frames": 2474,
+          "systemBusy": 57.5
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 14,
+          "frames": 2340,
+          "systemBusy": 66.9
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 15,
+          "frames": 2505,
+          "systemBusy": 62.2
+        },
+        {
+          "medianMs": 9.8,
+          "p95Ms": 13.4,
+          "overBudget": 17,
+          "frames": 2299,
+          "systemBusy": 69.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 11,
+          "frames": 2414,
+          "systemBusy": 60.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 224,
+        "triangles": 2794137,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 224,
+        "triangles": 2794137,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2075
+      },
+      "intervals": 2075,
+      "median": 10,
+      "p95": 13.6,
+      "missed": 51
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 1220,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 843
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.3,
+        "frames": 567
+      },
+      {
+        "level": "high",
+        "p95Ms": 20,
+        "frames": 268
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 23.3,
+        "frames": 255
+      }
+    ]
   }
 ];

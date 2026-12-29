@@ -39,7 +39,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   }
   const extra=maps.substrate;
   controls.groundCover={value:false};
-  controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
+  controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
   if(extra){
     controls.mapRate={value:extra.rates.map(rate=>rate/unitsPerMetre)};
@@ -63,7 +63,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform float stoneSpan,province,worldMetre;
-      uniform bool fabric;
+      uniform bool fabric,chutes;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
       ${extra?`uniform bool groundCover;
       uniform vec2 mapRate;
@@ -243,6 +243,32 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           float flow=clamp(pool+.77*channel*(.47+.53*steep)*(.37+.63*damper)+.42*shelter*damper,0.,1.);
           float exposedRock=1.-smoothstep(82.,139.,m.y);
           float wet=flow*exposedRock;
+          if(chutes&&province==0.&&!bankStone){
+            // Keep the crest, snow chute and wet toe on one drainage field.
+            float altitude=site.y+12.*sin(.027*site.z+.014*site.x)+8.*(props.b-.5);
+            float upper=smoothstep(67.,132.,altitude);
+            float high=smoothstep(163.,222.,altitude);
+            float shelf=smoothstep(.18,.84,abs(axis.y));
+            // Break the channel rhythm with the actual scanned crevices.
+            // Snow mostly rests on ledges. A vertical seam holds only small pockets.
+            vec2 offsets=vec2(site.z+.42*site.x,site.y-.11*site.z)*vec2(.012,.019);
+            vec3 pockets=texture2D(rf_surface,offsets+vec2(.14,.21)*props.b).rgb;
+            float hollow=clamp((1.-pockets.r)*1.37+.51*pockets.b+.28*shelter,0.,1.);
+            float aspect=.5+.5*dot(axis,normalize(vec3(.49,.46,.82)));
+            float lip=smoothstep(.09,.73,abs(axis.y)+.16*(props.b-.5));
+            float flake=upper*(.1+.58*lip+.33*hollow+.13*aspect+.18*props.b)+.21*high;
+            float ribbon=channel*channel*(.14+.44*hollow)*(.34+.66*lip);
+            float snow=smoothstep(.68,1.22,flake+upper*ribbon)*(.42+.58*lip);
+            float wetToe=channel*smoothstep(1.,8.,site.y)*(1.-smoothstep(72.,149.,altitude));
+            wet=max(wet,.76*wetToe);
+            vec3 spurs=mix(granite,vec3(.16,.144,.132),.22)*(.48+.52*props.r);
+            diffuseColor.rgb=mix(diffuseColor.rgb,spurs,upper*(1.-shelf*.45)*(1.-snow)*.51);
+            vec3 powder=vec3(.62,.706,.79)*(.46+.29*props.r+.25*pockets.r+.07*props.b);
+            diffuseColor.rgb=mix(diffuseColor.rgb,powder,snow);
+            roughnessFactor=mix(roughnessFactor,.91,snow);
+            normal=normalize(mix(normal,normalize(mat3(viewMatrix)*axis),snow*.79));
+            wet*=1.-snow;
+          }
           float margin=smoothstep(.16,.52,flow)*(1.-smoothstep(.6,.89,flow));
           float pad=margin*smoothstep(.21,.68,abs(axis.y))*smoothstep(.19,.53,props.b)*exposedRock;
           if(iron){
@@ -277,6 +303,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
   },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
+    controls.chutes.value=!!surface.chutes;
     controls.fabric.value=!!surface.fabric;
     controls.groundCover.value=!!ground;controls.washEdge.value=!!ripple;
     controls.facies.value=!!layers;controls.tide.value=!!shore;

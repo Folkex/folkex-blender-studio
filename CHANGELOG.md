@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.129.0 · Snow chutes and damp seams · 29 December 2026
+
+- Broken snow ribbons follow sheltered channels down the mountain. Exposed spurs show bare stone, with darker damp seams at the foot.
+- [Matched image, film and timings](docs/interactive.md#v129).
+
 ## 0.128.0 · Aligned cliff and gravel materials · 29 December 2026
 
 - Bedding, fractured rock and gravel share a world-space projection. The near bank shows a finer scale, with exposed ledges blending into gravel on the shallower margins.

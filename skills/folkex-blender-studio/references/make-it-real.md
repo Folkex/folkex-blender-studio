@@ -348,6 +348,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Aligned cliff and gravel materials.** Set fabric on the surface options of outcrop.update. Pass unitsPerMetre to outcrop and the measured width in metres for each scan. Use the same coordinates for color, normal and packed properties. Transform the sampled slopes back into world axes before combining them with the surface normal. Disable fabric to restore the original mapping without reloading textures. [See 0.128.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v128).
 
+**Snow chutes and damp seams.** Pass chutes and runoff together to the surface options of outcrop.update for a valley wall. The field uses altitude, mapped cavities, the existing drainage path and the surface slope. It retains the parent normal on the softest snow. Keep this layer disabled on loose stones. Toggle chutes off to isolate the earlier wetness treatment. [See 0.129.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v129).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

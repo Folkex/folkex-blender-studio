@@ -178,3 +178,18 @@ test("a centimetre host aligns the bedding coordinates and preserves independent
   assert.equal(sh.uniforms.fabric.value,false);
   f.dispose();
 });
+
+test("high snow follows runoff and can be removed independently of surface scale",()=>{
+  const m={onBeforeCompile(){},customProgramCacheKey:()=>"snow"};
+  const f=outcrop(null,m,Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}])));
+  const sh={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>"};
+  m.onBeforeCompile(sh,null);
+  f.update(true,true,true,true,true,false,{fabric:true,chutes:true,runoff:true});
+  assert.equal(sh.uniforms.chutes.value,true);
+  assert.equal(sh.uniforms.runoff.value,true);
+  f.update(true,true,true,true,true,false,{fabric:true,runoff:true});
+  assert.equal(sh.uniforms.chutes.value,false);
+  assert.equal(sh.uniforms.fabric.value,true);
+  assert.equal(sh.uniforms.runoff.value,true);
+  f.dispose();
+});

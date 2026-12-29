@@ -1456,5 +1456,33 @@ export const releases=[
         "frames": 3398
       }
     ]
+  },
+  {
+    "id": "89",
+    "topic": "Port flight",
+    "name": "Window bays by actual wall span",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.89.0",
+    "before": "0.88.0",
+    "after": "0.89.0",
+    "note": "Every rectangular wall now uses its own span for the room grid and vertical frames. Curved facades follow the length of each polygon edge.",
+    "tip": "Check the narrow wings. Wide entrance openings are separate from the repeated upper window grid. On the 77 rectangular waterfront sections the flank pitch changed from 1.75–12.43 m to 3.00–3.86 m. Flanks over 5 m fell from 25 to zero. All 308 wall pitches are within 2.97–3.88 m.",
+    "base": "65197dbee0b7",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 1,
+        "frames": 3540
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 3543
+      }
+    ]
   }
 ];

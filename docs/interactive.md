@@ -64,6 +64,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.86.0](#v86) | Mixed ages in the mountain forest | [Still](preview/mir-86.png) · [Movie](video/mir-86.mp4?raw=1) | 10.1 → 10.3 |
 | [0.87.0](#v87) | Sheltered brush and tidal grass | [Still](preview/mir-87.png) · [Movie](video/mir-87.mp4?raw=1) | 10.1 → 10.1 |
 | [0.88.0](#v88) | Windward snow and a shorter shutter | [Still](preview/mir-88.png) · [Movie](video/mir-88.mp4?raw=1) | 10.0 → 10.0 |
+| [0.89.0](#v89) | Window bays by actual wall span | [Still](preview/mir-89.png) · [Movie](video/mir-89.mp4?raw=1) | 6.8 → 6.8 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1449,3 +1450,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `spindrift` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check88 baeddffb69e2 0.88.0 8.1 spindrift`.
 
 ![Windward snow and a shorter shutter at 8.1 s, 0.87.0 left and 0.88.0 right](preview/mir-88.png)
+
+<a id="v89"></a>
+
+## 0.89.0 · Window bays by actual wall span
+
+**[coast · 20 s comparison video](video/mir-89.mp4?raw=1)** · 0.88.0 → 0.89.0 · Still at 6.5 s.
+
+Every rectangular wall now uses its own span for the room grid and vertical frames. Curved facades follow the length of each polygon edge. Check the narrow wings. Wide entrance openings are separate from the repeated upper window grid. On the 77 rectangular waterfront sections the flank pitch changed from 1.75–12.43 m to 3.00–3.86 m. Flanks over 5 m fell from 25 to zero. All 308 wall pitches are within 2.97–3.88 m.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.88.0 | 6.6 | 6.8 | 1 / 3540 | 776,298 | 186 | 73.4% |
+| 0.89.0 | 6.6 | 6.8 | 0 / 3543 | 832,854 | 186 | 65.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 17.6 → 17.9 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.88.0 | 1 | 3.6 | 6.8 | 1 / 3986 | 75.6% |
+| 0.88.0 | 2 | 6.6 | 6.8 | 1 / 3540 | 73.4% |
+| 0.88.0 | 3 | 6.6 | 10.0 | 7 / 3122 | 93.9% |
+| 0.89.0 | 1 | 6.6 | 6.8 | 1 / 3667 | 68.5% |
+| 0.89.0 | 2 | 6.6 | 6.8 | 0 / 3543 | 65.2% |
+| 0.89.0 | 3 | 6.7 | 10.0 | 11 / 3066 | 88.1% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1134 frames) · Medium 6.8 ms (714 frames) · High 10.0 ms (662 frames) · Ultra 10.0 ms (611 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bays` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check89 65197dbee0b7 0.89.0 6.5 bays`.
+
+![Window bays by actual wall span at 6.5 s, 0.88.0 left and 0.89.0 right](preview/mir-89.png)

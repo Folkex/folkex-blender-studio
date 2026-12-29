@@ -118,7 +118,22 @@ export const facingShader=`
   }
 `;
 // Match the two UV axes used by the box window material.
-export function envelope(lot){
+export function wallGrid(w,l,shape="box"){
+  if(![w,l].every(x=>Number.isFinite(x)&&x>0))throw RangeError("Wall dimensions");
+  const bays=span=>Math.max(1,Math.round(span/3.4));
+  const front=bays(w),flank=bays(l);
+  if(shape==="box")return {front,flank,arc:[],wrap:0};
+  // Match the actual edges of CylinderGeometry. One integer wrap closes the seam.
+  const steps=shape==="taper"?8:20;
+  const arc=[0],r=shape==="taper"?.395:.5;
+  for(let j=1;j<=steps;j++){
+    const a=2*Math.PI*(j-1)/steps,b=2*Math.PI*j/steps;
+    arc.push(arc[j-1]+r*Math.hypot(w*(Math.sin(b)-Math.sin(a)),l*(Math.cos(b)-Math.cos(a))));
+  }
+  const length=arc[steps],wrap=bays(length);
+  return {front,flank,wrap,arc:arc.map(x=>x/length*wrap)};
+}
+export function envelope(lot,measured=false){
   const posts=[],ledges=[],soffits=[],plant=[];
   const {sections}=skyline(lot);
   const side=Math.sign(lot.x);
@@ -127,7 +142,15 @@ export function envelope(lot){
     const {x,y,z,w,h,l}=part,edge=x-side*w*.5;
     const cols=Math.max(1,Math.floor(w*.296)),floors=Math.max(1,Math.floor(h*.284));
     const deep=lot.zone!=="business"&&lot.row===0;
-    for(let i=0;i<=cols;i++){
+    if(measured===true){
+      const grid=wallGrid(w,l);
+      for(const face of [-1,1]){
+        for(let i=0;i<=grid.flank;i++)
+          posts.push([x+face*(w*.5+.21),y,z+(i/grid.flank-.5)*l,.56,h,.29]);
+        for(let i=0;i<=grid.front;i++)
+          posts.push([x+(i/grid.front-.5)*w,y,z+face*(l*.5+.15),.29,h,.44]);
+      }
+    }else for(let i=0;i<=cols;i++){
       const q=i/cols-.5;
       posts.push([edge-side*.21,y,z+q*l,.56,h,.29]);
       if(lot.row===0)posts.push([x+q*w,y,z+l/2+.15,.29,h,.44]);
@@ -247,14 +270,18 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const profile=new T.DataTexture(pixels,width,4);
   profile.needsUpdate=true;
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
+  const measured={value:false},arcRows=[new Float32Array(21)];
+  const table={value:null};
+  mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
   const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
+    shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
     shader.uniforms.neighbours=neighbours;
     shader.uniforms.riverSize={value:[half,blocks*56]};
     shader.uniforms.bankAtlas={value:profile};
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
-    shader.vertexShader="attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
-      "#include <begin_vertex>\nskin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
+    shader.vertexShader="uniform bool useBays;uniform highp sampler2D arcTable;attribute vec4 wallCount;attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\nskin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));if(useBays){if(wallCount.z>0.){int column=int(round(uv.x*wallCount.z/3.));roomUV.x=texelFetch(arcTable,ivec2(column,int(wallCount.w)),0).r;}else roomUV.x=uv.x*(abs(normal.x)>.5?wallCount.y:wallCount.x);}tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
     shader.fragmentShader=quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
       if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
@@ -364,12 +391,22 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       }
       const section=batch(forms,shapes[shape],0xffffff,.32,profiles[shape]);
       const ids=Float32Array.from(shapes[shape],row=>row[8]);
+      const counts=shapes[shape].flatMap(row=>{
+        const g=wallGrid(row[3],row[5],shape);
+        if(!g.arc.length)return [g.front,g.flank,0,0];
+        const samples=new Float32Array(21);samples.set(g.arc);
+        const index=arcRows.push(samples)-1;
+        return [g.front,g.flank,g.arc.length-1,index];
+      });
+      section.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(counts),4));
       section.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(ids,1));
       section.material.dispose();section.material=mass.material;
     }
-    const shells=lots.map(envelope);
+    for(const fitting of [false,true]){
+    const shells=lots.map(lot=>envelope(lot,fitting));
     for(const [name,tone,metal] of [["posts",0x475564,.59],["ledges",0xe2d7bc,.2],
       ["soffits",0x2b3845,.16],["plant",0x98a4a8,.4]]){
+      if(fitting&&name!=="posts")continue;
       const rows=shells.flatMap(f=>f[name]);
       if(!rows.length)continue;
       rows.sort((a,b)=>b[2]-a[2]);
@@ -378,6 +415,10 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       const original=inst.instanceMatrix.array.slice();
       let key;
       streetDetail.push((z,radius)=>{
+        if(name==="posts"){
+          inst.visible=fitting===measured.value;
+          if(!inst.visible)return;
+        }
         const centre=Math.round(z/28)*28;
         const stamp=centre+"/"+radius;
         if(stamp===key)return;
@@ -393,10 +434,13 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         }
       });
     }
+    }
     oldBands=batch(forms,bands,0xe1d6bd);batch(forms,caps,0x9ba6ac);
     batch(forms,rims,0xe0d6c4,.2,new T.CylinderGeometry(.5,.5,1,20));
     batch(forms,masts,0xb7cdd3,.61);
   }
+  const atlas=new T.DataTexture(Float32Array.from(arcRows.flatMap(a=>[...a])),21,arcRows.length,T.RedFormat,T.FloatType);
+  table.value=atlas;atlas.needsUpdate=true;
   const asphalt=batch(roads,streets,0x26394c),grain={value:false};
   batch(roads,marks,0xffdd82);
   asphalt.material.onBeforeCompile=shader=>{
@@ -427,6 +471,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   }
   batch(bridges,deck,0xdc6942);batch(bridges,cable,0xfff1db);
   return {root,lots,squares,update(e,z=0,radius=Infinity){
+    measured.value=!!(districts&&e.bays&&e.shapes);
     if(e.reveals)for(const stage of streetDetail)stage(z,radius);
     grain.value=!!e.quays;
     relief.visible=!!e.reveals;
@@ -436,7 +481,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;
     buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;facade.value=!!e.life;
-  },dispose(){profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})}};
+  },dispose(){atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})}};
 }
 
 // Ray march the visible bank against its own opaque depth. Off-screen rays see sky.

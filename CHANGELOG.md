@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.89.0 · Window bays by actual wall span · 29 December 2026
+
+- Every rectangular wall now uses its own span for the room grid and vertical frames. Curved facades follow the length of each polygon edge.
+- [Matched image, film and timings](docs/interactive.md#v89).
+
 ## 0.88.0 · Windward snow and a shorter shutter · 29 December 2026
 
 - Tree detail follows apparent size. Wind and snow load share the shadow deformation, the ice thins near its edges and the road blur respects depth.

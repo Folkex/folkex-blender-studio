@@ -240,6 +240,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Windward snow and a shorter shutter.** Enable the transition option on a mixed woodland and the final drift option on a winter nursery. Keep the same clock for depth and colour. Reduce the shutter near distant trees, reject depth breaks and restrict the reflector to the 260–370 m reach. [See 0.88.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v88).
 
+**Window bays by actual wall span.** Call `wallGrid` with width and depth in metres. Send its front and flank counts to the vertex shader and `envelope` with measured frames. For curves store cumulative segment lengths in one floating point strip. A tapered shell uses its middle perimeter so columns stay vertical. [See 0.89.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v89).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

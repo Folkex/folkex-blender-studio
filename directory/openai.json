@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Tree detail follows apparent size. Wind and snow load share the shadow deformation, the ice thins near its edges and the road blur respects depth.",
+    "release_notes": "Every rectangular wall now uses its own span for the room grid and vertical frames. Curved facades follow the length of each polygon edge.",
     "countries": []
   }
 }

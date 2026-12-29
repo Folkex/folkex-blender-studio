@@ -99,3 +99,23 @@ test("Nearby frames restore after a long seek and unbounded inspection",()=>{
   city.update(state);assert.notDeepEqual(sizes(),near);
   city.update(state,-500,213);assert.deepEqual(sizes(),near);city.dispose();
 });
+
+import {wallGrid} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("All four sides of each quay wing use the same counts in posts and windows",()=>{
+  let sections=0;
+  for(const lot of districtPlan().lots.filter(l=>!l.row)){
+    let posts=0;
+    for(const p of skyline(lot).sections){
+      const g=wallGrid(p.w,p.l,p.shape);
+      if(p.shape!=="box"){
+        assert.equal(g.arc.at(-1),g.wrap);assert.equal(g.arc[0],0);
+        assert.ok(g.arc.slice(1).every((v,i)=>v>g.arc[i]));continue;
+      }
+      sections++;posts+=2*(g.front+g.flank+2);
+      assert.ok(p.w/g.front<5&&p.l/g.flank<5);
+    }
+    assert.equal(envelope(lot,true).posts.filter(a=>a[4]>.12).length,posts);
+  }
+  assert.equal(sections,77);assert.equal(wallGrid(7,37).flank,11);
+  assert.throws(()=>wallGrid(0,4));
+});

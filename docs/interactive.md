@@ -61,6 +61,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.83.0](#v83) | Jointed slabs and river sediment | [Still](preview/mir-83.png) · [Movie](video/mir-83.mp4?raw=1) | 10.0 → 10.0 |
 | [0.84.0](#v84) | Coastal rock and winter caps | [Still](preview/mir-84.png) · [Movie](video/mir-84.mp4?raw=1) | 6.9 → 6.7 |
 | [0.85.0](#v85) | Fitted airframe and rally finishes | [Still](preview/mir-85.png) · [Movie](video/mir-85.mp4?raw=1) | 10.1 → 10.1 |
+| [0.86.0](#v86) | Mixed ages in the mountain forest | [Still](preview/mir-86.png) · [Movie](video/mir-86.mp4?raw=1) | 10.1 → 10.3 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1337,3 +1338,38 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `panels` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check85 4c20b3ac32ed 0.85.0 8.1 panels`.
 
 ![Fitted airframe and rally finishes at 8.1 s, 0.84.0 left and 0.85.0 right](preview/mir-85.png)
+
+<a id="v86"></a>
+
+## 0.86.0 · Mixed ages in the mountain forest
+
+**[chase · 20 s comparison video](video/mir-86.mp4?raw=1)** · 0.85.0 → 0.86.0 · Still at 4.9 s.
+
+Four additional original Blender crowns introduce saplings, missing branches, old bark and wind-shaped trees. Seven conifer variants mix inside each 55 m group. Look above the turn for young and broken crowns interleaved within individual stands. Detailed forms remain near the camera. The route audit found 2,933 planted conifers and a maximum root-height error of 0 m. Counts by kit index were 648, 826, 555, 0, 159, 289, 173, 283. Triangles per crown were 728, 728, 728, 628, 688, 608, 708, 558. The packed module is 193,700 bytes. Blender 5.3 reopened the local editable file with no external library or image links.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.85.0 | 6.7 | 10.1 | 4 / 2589 | 1,390,528 | 256 | 78.5% |
+| 0.86.0 | 6.8 | 10.3 | 1 / 2396 | 1,343,976 | 307 | 85.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 4.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.85.0 | 1 | 9.9 | 12.5 | 1 / 2301 | 97.2% |
+| 0.85.0 | 2 | 6.7 | 10.1 | 2 / 2697 | 72.5% |
+| 0.85.0 | 3 | 6.7 | 10.1 | 4 / 2589 | 78.5% |
+| 0.86.0 | 1 | 10.0 | 13.4 | 3 / 2046 | 96.0% |
+| 0.86.0 | 2 | 6.8 | 10.3 | 1 / 2396 | 85.0% |
+| 0.86.0 | 3 | 6.7 | 10.1 | 2 / 2526 | 73.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (915 frames) · Medium 6.9 ms (663 frames) · High 10.1 ms (485 frames) · Ultra 10.1 ms (477 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `families` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check86 62295ff1c427 0.86.0 4.9 families`.
+
+![Mixed ages in the mountain forest at 4.9 s, 0.85.0 left and 0.86.0 right](preview/mir-86.png)

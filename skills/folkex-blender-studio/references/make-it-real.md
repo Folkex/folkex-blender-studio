@@ -234,6 +234,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Fitted airframe and rally finishes.** Use `panelCoordinates` through `patina` on named rigid shells. Supply local panel stations for the host craft. The example uses 6.22 m of exposed wing and axles at −1.35 and 1.32 m. Keep identification marks, lamps and exhaust outside the selection. Restore before releasing batches. [See 0.85.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v85).
 
+**Mixed ages in the mountain forest.** Regenerate the eight embedded trees in `examples/make-it-real/forest_kit.py` with Blender scripts disabled. Reserve index 3 for the quay alder. Pass the families option after habitat in `woodland.update`. Assign each crown from its root, height and moisture, independent of camera distance. [See 0.86.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v86).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

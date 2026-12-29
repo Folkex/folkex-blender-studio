@@ -1372,5 +1372,33 @@ export const releases=[
         "frames": 3211
       }
     ]
+  },
+  {
+    "id": "86",
+    "topic": "Mountain pursuit",
+    "name": "Mixed ages in the mountain forest",
+    "demo": "chase",
+    "time": 4.9,
+    "release": "0.86.0",
+    "before": "0.85.0",
+    "after": "0.86.0",
+    "note": "Four additional original Blender crowns introduce saplings, missing branches, old bark and wind-shaped trees. Seven conifer variants mix inside each 55 m group.",
+    "tip": "Look above the turn for young and broken crowns interleaved within individual stands. Detailed forms remain near the camera. The route audit found 2,933 planted conifers and a maximum root-height error of 0 m. Counts by kit index were 648, 826, 555, 0, 159, 289, 173, 283. Triangles per crown were 728, 728, 728, 628, 688, 608, 708, 558. The packed module is 193,700 bytes. Blender 5.3 reopened the local editable file with no external library or image links.",
+    "base": "62295ff1c427",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 4,
+        "frames": 2589
+      },
+      {
+        "medianMs": 6.8,
+        "p95Ms": 10.3,
+        "overBudget": 1,
+        "frames": 2396
+      }
+    ]
   }
 ];

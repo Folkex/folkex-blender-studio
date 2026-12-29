@@ -65,8 +65,8 @@ test("tree batches cannot vanish inside a transition, even across cache boundari
 
 import {branchData} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
 test("Baked branches have embedded bases, crowns, bark and finite triangle data",()=>{
-  assert.throws(()=>branchData(4));
-  for(let i=0;i<4;i++){
+  assert.throws(()=>branchData(8));
+  for(let i=0;i<8;i++){
     const {pos,colors}=branchData(i),y=pos.filter((_,j)=>j%3===1);
     assert.equal(pos.length%9,0);assert.ok(pos.length>=4500);
     assert.equal(colors.length,pos.length);
@@ -90,4 +90,21 @@ test("Winter crowns cap Ultra overlap and keep other route distances",()=>{
   assert.deepEqual(canopyDistances("high",true),[84,388]);
   assert.deepEqual(canopyDistances("ultra",false),[Infinity,Infinity]);
   assert.deepEqual(canopyDistances("ultra",true),[112,545]);
+});
+
+import * as T from "three";
+import {woodland,familyAt} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("Seven pursuit families retain the same roots and heights across nearby groups",()=>{
+  const points=Array.from({length:3000},(_,i)=>[37+Math.sin(i)*23,4+i%30,i*.042,3+i%11,.87]);
+  const a=woodland(T,points),families=new Set();
+  const roots=()=>a.root.children.filter(m=>m.visible).flatMap(m=>{
+    if(m.userData.crown!==undefined)families.add(m.userData.crown);
+    return Array.from({length:m.count},(_,i)=>[...m.instanceMatrix.array.slice(16*i+12,16*i+15)].join(","));
+  }).sort();
+  a.update(0,0,true,1,true,true,false);const ref=roots();
+  a.update(0,0,true,1,true,true,true);
+  assert.deepEqual(roots(),ref);assert.equal(families.size,7);
+  a.update(0,1000,true,1,true,true,true);
+  a.update(0,0,true,1,true,true,true);assert.deepEqual(roots(),ref);
+  assert.throws(()=>familyAt(1,2,3,NaN));a.dispose();
 });

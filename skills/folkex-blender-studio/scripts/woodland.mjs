@@ -71,6 +71,14 @@ function standData(trees,noise,source){
   });
   return {positions,tints,count};
 }
+export function familyAt(x,d,h,wet){
+  if(![x,d,h,wet].every(Number.isFinite))throw RangeError("Forest site");
+  const q=field(982)(x*.8,d*.78);
+  if(h<7&&q<.65)return wet>.55?4:6;
+  if(q>.79)return 7;
+  if(q<.23)return 5;
+  return q<.43?0:q<.64?1:2;
+}
 export function woodland(T,points,{snow=0}={}){
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
@@ -97,7 +105,36 @@ export function woodland(T,points,{snow=0}={}){
     if(!chunks.has(k))chunks.set(k,[]);
     chunks.get(k).push(p);
   }
-  const detailed=[0,1,2].map(k=>branchMesh(T,k));
+  const detailed=[0,1,2,3,4,5,6,7].map(k=>k===3?null:branchMesh(T,k));
+  const all=new Map();
+  function plant(batch){
+    const kits=new Map();
+    for(const [i,[x,y,d,h,up]] of batch.trees.entries()){
+      const wet=noise(x/28,d/39);
+      const site=stand(up,y,wet,noise(x+41,d-6));
+      if(!site)continue;
+      const kind=familyAt(x,d,h,site.hue);
+      if(!kits.has(kind))kits.set(kind,[]);
+      kits.get(kind).push([i,site]);
+    }
+    const children=[];
+    for(const [kind,trees] of kits){
+      const m=new T.InstancedMesh(detailed[kind],leaf,trees.length);
+      m.userData.crown=kind;
+      trees.forEach(([idx,site],j)=>{
+        const src=batch.original.array.subarray(16*idx,16*idx+16);
+        const dst=m.instanceMatrix.array.subarray(j*16,j*16+16);
+        dst.set(src);
+        for(let a=0;a<11;a++)dst[a]*=site.size;
+        const q=noise(idx,batch.station),w=site.hue;
+        m.setColorAt(j,tint.setRGB(1.21-.62*w+.23*q,.71+.43*w+.18*q,.59+.33*w));
+      });
+      m.computeBoundingSphere();m.boundingSphere.radius+=10;
+      root.add(m);children.push(m);
+    }
+    all.set(batch,children);
+    return children;
+  }
   const batches=[];
   for(const [k,trees] of chunks){
     const mesh=new T.InstancedMesh(shapes[0],leaf,trees.length);
@@ -116,7 +153,7 @@ export function woodland(T,points,{snow=0}={}){
     root.add(mesh);batches.push({mesh,station:k*55+27.5,legacy,summer,
       trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
-  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false){
+  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false){
     root.visible=enabled;time.value=seconds;
     for(const batch of batches){
       const {mesh,station,legacy,summer,kind}=batch;
@@ -124,6 +161,12 @@ export function woodland(T,points,{snow=0}={}){
       const level=visibility(gap,range);
       mesh.visible=enabled&&level!==-1;
       const rich=needles&&level===0;
+      const mixed=enabled&&rich&&level===0&&sites&&families;
+      const children=all.get(batch)||(mixed?plant(batch):[]);
+      for(const tree of children){
+        tree.visible=!!mixed;tree.castShadow=tree.receiveShadow=gap<110;
+      }
+      if(mixed){mesh.visible=false;continue}
       if(mesh.visible){
         const nextGeo=rich?detailed[kind]:shapes[level];
         const change=batch.planted!==!!sites;
@@ -150,7 +193,8 @@ export function woodland(T,points,{snow=0}={}){
       mesh.castShadow=mesh.receiveShadow=gap<110;
     }
   },dispose(){root.removeFromParent();for(const b of batches)b.mesh.dispose();
-    leaf.dispose();[...shapes,...detailed].forEach(g=>g.dispose())}};
+    for(const list of all.values())for(const m of list)m.dispose();
+    leaf.dispose();[...shapes,...detailed].forEach(g=>g?.dispose())}};
 }
 
 // Uniform route stations with irregular horizontal spacing. Query both

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.86.0 · Mixed ages in the mountain forest · 29 December 2026
+
+- Four additional original Blender crowns introduce saplings, missing branches, old bark and wind-shaped trees. Seven conifer variants mix inside each 55 m group.
+- [Matched image, film and timings](docs/interactive.md#v86).
+
 ## 0.85.0 · Fitted airframe and rally finishes · 29 December 2026
 
 - Wing panels follow the swept planform. Engine rings gain heat tint, the canopy catches a narrower rim and winter deposits collect behind the wheels.

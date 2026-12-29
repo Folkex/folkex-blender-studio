@@ -728,5 +728,33 @@ export const releases=[
         "frames": 3799
       }
     ]
+  },
+  {
+    "id": "63",
+    "topic": "Port flight",
+    "name": "Parallax rooms and glazing",
+    "demo": "coast",
+    "time": 6,
+    "release": "0.63.0",
+    "before": "0.62.0",
+    "after": "0.63.0",
+    "note": "Place view-dependent interiors behind window grids with blinds, warm and cool lighting, frames and angle-dependent sky highlights.",
+    "tip": "Watch how the interiors recede behind the mullions near both edges. A directional sky approximation supplies glass highlights. Interiors are visual only and do not contain navigable rooms or reflected neighbouring geometry.",
+    "base": "8a69dfde9a1c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 3865
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 7,
+        "frames": 3213
+      }
+    ]
   }
 ];

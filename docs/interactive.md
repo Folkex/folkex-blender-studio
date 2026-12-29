@@ -36,6 +36,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.60.0](#v60) | Continuous tree transitions | [Still](preview/mir-60.png) · [Movie](video/mir-60.mp4?raw=1) | 6.7 → 6.7 |
 | [0.61.0](#v61) | Waterfront districts | [Still](preview/mir-61.png) · [Movie](video/mir-61.mp4?raw=1) | 6.7 → 6.8 |
 | [0.62.0](#v62) | Five architectural profiles | [Still](preview/mir-62.png) · [Movie](video/mir-62.mp4?raw=1) | 6.7 → 6.8 |
+| [0.63.0](#v63) | Parallax rooms and glazing | [Still](preview/mir-63.png) · [Movie](video/mir-63.mp4?raw=1) | 6.8 → 10.0 |
 <!-- ledger -->
 
 ## From 0.36 to 0.50
@@ -652,3 +653,22 @@ The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shapes` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check62 1a7051dcf07c 0.62.0 5 shapes`.
 
 ![Five architectural profiles at 5 s, 0.61.0 left and 0.62.0 right](preview/mir-62.png)
+
+<a id="v63"></a>
+
+## 0.63.0 · Parallax rooms and glazing
+
+**[coast · 20 s comparison video](video/mir-63.mp4?raw=1)** · 0.62.0 → 0.63.0 · Still at 6 s.
+
+Place view-dependent interiors behind window grids with blinds, warm and cool lighting, frames and angle-dependent sky highlights. Watch how the interiors recede behind the mullions near both edges. A directional sky approximation supplies glass highlights. Interiors are visual only and do not contain navigable rooms or reflected neighbouring geometry.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.62.0 | 6.6 | 6.8 | 0 / 3865 | 359,282 | 396 | 68.8% |
+| 0.63.0 | 6.6 | 10.0 | 7 / 3213 | 359,282 | 396 | 82.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `rooms` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check63 8a69dfde9a1c 0.63.0 6 rooms`.
+
+![Parallax rooms and glazing at 6 s, 0.62.0 left and 0.63.0 right](preview/mir-63.png)

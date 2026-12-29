@@ -168,6 +168,8 @@ Work in metres in the examples. Route station increases along negative Z. Supply
 
 **Five architectural profiles.** Use `skyline(lot)` on the district plan. Preserve local heights and lot boundaries as you fit profiles. Keep round bands separate from box ledges and suppress the old hull trim while the replacement is visible. Verify bridge approach clearance, roof overlap and the reflection pass. [See 0.62.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v62).
 
+**Parallax rooms and glazing.** Enable `rooms` and `windows` on the district harbour. The fragment shader projects into one box per pane, locking light choices to tower and cell. Use wall-local UVs with integer horizontal repeats on round walls. Measure window shimmer from a grazing view. [See 0.63.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v63).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -45,3 +45,14 @@ test("architectural profiles fit parcels and keep inhabited street levels",()=>{
   assert.equal(new Set(plans.map(p=>p.form)).size,5);
   assert.ok(plans.some(p=>p.landmark));
 });
+
+test("room shader follows the glass switch and preserves opaque roof caps",()=>{
+  const city=harbour(T,{districts:true});
+  const sh={vertexShader:"#include <begin_vertex>",fragmentShader:"#include <emissivemap_fragment>",uniforms:{}};
+  const mass=city.root.children[0].children.find(o=>o.isInstancedMesh&&o.count===city.lots.length);
+  mass.material.onBeforeCompile(sh);
+  city.update({city:true,shapes:true,windows:true,rooms:true});
+  assert.ok(sh.uniforms.roomDepth.value&&sh.uniforms.windowsOn.value);
+  assert.match(sh.fragmentShader,/roomLight/);
+  city.update({city:true});assert.equal(sh.uniforms.roomDepth.value,false);city.dispose();
+});

@@ -65,6 +65,27 @@ export function skyline(lot){
   const landmark=zone==="business"&&row===1&&form===3;
   return {form,sections,landmark};
 }
+// Intersect the view ray from the window with a unit interior. Window cell
+// IDs anchor the furnishing and light choices to the building during flight.
+export const roomShader=`
+  vec3 roomLight(vec2 cell,vec2 p,vec3 ray,vec2 key){
+    float seed=fract(sin(dot(cell+floor(key),vec2(14.31,71.23)))*24935.);
+    vec3 dir=vec3(ray.xy,max(abs(ray.z),.035));
+    vec2 travel=(step(vec2(0.),dir.xy)-p)/(dir.xy+mix(vec2(-.0001),vec2(.0001),step(vec2(0.),dir.xy)));
+    float back=(.52+.64*seed)/dir.z;
+    float hit=min(back,min(travel.x,travel.y));
+    vec3 q=vec3(p,0.)+dir*hit;
+    float wall=step(back,min(travel.x,travel.y));
+    float ceiling=smoothstep(.95,1.,q.y);
+    float floorShade=.23+.77*smoothstep(.0,.38,q.y);
+    float lamp=step(.68,seed);
+    vec3 tone=mix(vec3(1.,.54,.23),vec3(.56,.78,1.),step(.89,seed));
+    float blind=smoothstep(.55+.42*seed,.6+.42*seed,p.y)*step(.47,seed);
+    float cabinet=step(.76,q.x)*step(q.y,.49)*wall;
+    return tone*(.07+lamp*.91)*mix(.37,.76,wall)*floorShade*(1.-cabinet*.68)*(1.-blind*.82)
+      +lamp*ceiling*vec3(.42,.327,.218);
+  }
+`;
 export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const {lots,squares}=districts?districtPlan(seed,half,blocks):{lots:parcels(seed,half,blocks),squares:[]};
   const root=new T.Group(),buildings=new T.Group(),roads=new T.Group(),bridges=new T.Group();
@@ -106,14 +127,38 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     batch(buildings,walks,0xc4ad91);batch(buildings,planters,0x516a39);batch(buildings,seats,0x926847);
   }
   const mass=batch(buildings,items,0xffffff,.32);
-  const lit={value:true},facade={value:false};
+  const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
-    shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
-    shader.vertexShader="varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
-      "#include <begin_vertex>\ntower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
-    shader.fragmentShader="uniform bool windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
+    shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
+    shader.vertexShader="varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\nroomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
+    shader.fragmentShader=roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
-      if(windowsOn&&facade){
+      if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
+        vec3 eye=normalize(vViewPosition)*mat3(viewMatrix);
+        vec3 wn=normalize(normal*mat3(viewMatrix));
+        vec3 sideAxis=normalize(cross(vec3(0.,1.,0.),wn));
+        vec3 roomRay=vec3(-dot(eye,sideAxis),-eye.y,dot(eye,wn));
+        vec2 local=fract(roomUV),border=min(local,1.-local);
+        vec2 filterSize=min(vec2(.29),max(fwidth(roomUV),vec2(.007)));
+        vec2 edge=smoothstep(vec2(.022,.065)-filterSize,vec2(.047,.10)+filterSize,border);
+        float pane=edge.x*edge.y;
+        float fade=1.-smoothstep(.16,.72,max(filterSize.x,filterSize.y)*2.4);
+        vec3 r=reflect(-eye,wn);
+        float facing=max(dot(eye,wn),0.);
+        float fresnel=.13+.78*pow(1.-min(facing,1.),4.);
+        float glint=pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),130.);
+        vec3 sky=mix(vec3(.89,.51,.32),vec3(.12,.34,.69),smoothstep(.0,.75,r.y));
+        sky=mix(vec3(.064,.116,.158),sky,smoothstep(-.26,.1,r.y+.0018*tower.y));
+        sky+=vec3(3.,1.76,.71)*glint;
+        vec3 interior=roomLight(floor(roomUV),local,roomRay,blockKey);
+        vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
+        diffuseColor.rgb=mix(sill,vec3(.026,.064,.083),pane);
+        roughnessFactor=mix(.64,.148,pane);
+        totalEmissiveRadiance+=pane*(sky*fresnel+mix(vec3(.088,.077,.062),interior,fade)*(1.-fresnel));
+      }else if(windowsOn&&roomDepth){
+        diffuseColor.rgb*=.77;
+      }else if(windowsOn&&facade){
         float key=fract(sin(dot(floor(blockKey+.5),vec2(13.14,61.3)))*3713.1);
         vec2 grid=vec2((tower.x+tower.z)*mix(.21,.418,key),tower.y*(.245+.096*key));
         vec2 uv=fract(grid);
@@ -166,6 +211,10 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     }
     const profiles={box:new T.BoxGeometry(),round:new T.CylinderGeometry(.5,.5,1,20),taper:new T.CylinderGeometry(.29,.5,1,8)};
     for(const shape in profiles){
+      if(shape!=="box"){
+        const uv=profiles[shape].attributes.uv;
+        for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*3);
+      }
       const section=batch(forms,shapes[shape],0xffffff,.32,profiles[shape]);
       section.material.dispose();section.material=mass.material;
     }
@@ -188,6 +237,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   }
   batch(bridges,deck,0xdc6942);batch(bridges,cable,0xfff1db);
   return {root,lots,squares,update(e){
+    rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;
     buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;facade.value=!!e.life;
   },dispose(){root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})}};

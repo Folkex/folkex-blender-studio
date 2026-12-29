@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.63.0 · Parallax rooms and glazing · 29 December 2026
+
+- Place view-dependent interiors behind window grids with blinds, warm and cool lighting, frames and angle-dependent sky highlights.
+- [Matched image, film and timings](docs/interactive.md#v63).
+
 ## 0.62.0 · Five architectural profiles · 29 December 2026
 
 - Give each block its own combination of occupied podiums, cylindrical balconies, stepped roofs, linked twin wings and tapered towers.

@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {understory} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {face} from "./rock-face.mjs";
 import {stoneSet,inlet} from "../../skills/folkex-blender-studio/scripts/lithology.mjs";
 import {waterfront} from "../../skills/folkex-blender-studio/scripts/waterfront.mjs";
@@ -39,6 +40,7 @@ export function create(T,renderer){
     cliffs.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0x456576,flatShading:true,side:T.DoubleSide})));
   }
   const library=stoneSet(T,face),shores=cliffs.children.map(m=>inlet(T,m,library.maps));
+  const cove=understory(T,shores,731,"coast");world.add(cove.root);
   world.background=new T.Color(0x8fc1e7);world.fog=new T.FogExp2(0xfbcdb5,.0017);
   const fill=new T.HemisphereLight(0xfff1ed,0x91aadb,1.6),focus=new T.Vector3();
   world.add(air.sky,sun,fill,jet,cliffs,water.plane,city.root);
@@ -67,6 +69,7 @@ export function create(T,renderer){
     district.root.visible=varied;city.root.visible=!varied;
     if(varied){port.root.visible=false;district.update(e,z,quality.frontage);promenade.update(t,e)}
     else{promenade.root.visible=false;city.update(e);port.update(t,e)}
+    cove.update(-z,e.colonies&&e.outcrops,1.3);
     for(const shore of shores)shore.update(!!e.outcrops);
     air.sky.visible=!!e.clouds;air.update(t);
     const lit=!!e.portLight,shadows=lit&&quality.castPort!==false;
@@ -82,8 +85,8 @@ export function create(T,renderer){
     try{renderer.render(world,camera)}finally{renderer.setRenderTarget(null)}
     renderer.render(screen,ortho);
   }
-  return {world,scene:"coast",ready:library.ready,owned:[library,...shores,kit,hull,key,city,port,district,promenade,air,water,plate,{dispose(){weather?.dispose();finish?.restore()}}],...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
-    layers:[["panels","Fitted panel wear"],["outcrops","Regional stone"],["portLight","Harbour sunlight"],["quays","Alders and bridge decks"],["glints","Neighbour reflections"],["reveals","Window surrounds"],["cladding","District finishes"],["lacquer","Enamel and glazing"],["streets","Promenade detail"],["rooms","Glass and rooms"],["shapes","Distinct buildings"],["districts","Quay districts"],["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
+  return {world,scene:"coast",roots:cove.audit,ready:library.ready,owned:[library,...shores,cove,kit,hull,key,city,port,district,promenade,air,water,plate,{dispose(){weather?.dispose();finish?.restore()}}],...player,verb:"Fly",title:"Sundown · Port flight",help:"Arrows to bank and change speed · B to compare",
+    layers:[["colonies","Shore plant communities"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["portLight","Harbour sunlight"],["quays","Alders and bridge decks"],["glints","Neighbour reflections"],["reveals","Window surrounds"],["cladding","District finishes"],["lacquer","Enamel and glazing"],["streets","Promenade detail"],["rooms","Glass and rooms"],["shapes","Distinct buildings"],["districts","Quay districts"],["life","Waterfront life"],["surf","Coastal swell"],["wear","Surface wear"],["trim","Engine trim"],["exhaust","Hot exhaust"],["city","Tower blocks"],["windows","Window lights"],["roads","River roads"],["bridges","Cable bridges"],
       ["reflections","Water reflections"],["waves","Wave normals"],["clouds","Cloud volume"],["finish","Jet surfaces"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.23*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};

@@ -244,7 +244,9 @@ async function run(){
     check();
     const support=await page.evaluate(()=>demos[1].game.support);
     if(support){assert.equal(support.gaps,0);assert.ok(support.maxError<.00001&&support.blocks>0)}
-    const report={support,returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
+    const roots=await page.evaluate(()=>demos[1].game.roots);
+    if(roots){assert.equal(roots.water+roots.steep+roots.road,0);assert.ok(roots.grass+roots.brush+roots.moss>0)}
+    const report={roots,support,returns,samples,tiers,scene,base,prior,version,time,browser:browser.version(),device,proof,runs,geometry};
     fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
     if(process.argv[8]==="--secondary")return;
     }

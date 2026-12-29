@@ -130,6 +130,6 @@ export function inlet(T,mesh,maps){
   }
   carved.computeVertexNormals();
   const stone=outcrop(T,mesh.material,maps,{climate:"coast"});
-  return {update(active){mesh.geometry=active?carved:original;stone.update(active,true,true)},
+  return {geometry:carved,update(active){mesh.geometry=active?carved:original;stone.update(active,true,true)},
     dispose(){mesh.geometry=original;stone.dispose();carved.dispose()}};
 }

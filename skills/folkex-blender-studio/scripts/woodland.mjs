@@ -415,27 +415,49 @@ export function habitat(up,y,patch){
   return Math.max(0,Math.min(1,(patch-.28)*2.3*moisture*(up-.37)*1.7));
 }
 // Derive roots from the undivided terrain before its dynamic index is installed.
-export function understory(T,banks,seed=859){
+export function community(up,h,shade,patch,coastal=false){
+  if(![up,h,shade,patch].every(Number.isFinite)||up<.52||h<.65||h>(coastal?106:65))return null;
+  const water=Math.exp(-h/(coastal?19:12));
+  const shelter=Math.min(1,Math.max(0,.65*shade+.35*patch));
+  const moisture=Math.min(1,.54*water+.72*shelter);
+  const exposure=(coastal?.59:.86)*Math.min(1,(up-.48)*3.6);
+  const density=exposure*(.1+.86*moisture)*Math.min(1,patch*2.3);
+  const plant=moisture>.69&&up<.76?"moss":shelter>.52&&h>2?"brush":"grass";
+  return {density,plant,moisture};
+}
+export function understory(T,banks,seed=859,habits="legacy"){
+  const mixed=habits!=="legacy",coastal=habits==="coast";
+  const audit={water:0,steep:0,road:0,grass:0,brush:0,moss:0};
   const noise=field(seed),stands=new Map(),root=new T.Group();
   for(const {geometry} of banks){
     const v=geometry.attributes.position,ix=geometry.index.array;
     const at=i=>[v.getX(i),v.getY(i),v.getZ(i)];
     for(let i=0;i<ix.length;i+=3){
       const j=ix[i],y=v.getY(j);
-      if(y<-.2||y>69)continue;
+      if(y<-.2||y>(coastal?108:69))continue;
       const a=at(j),b=at(ix[i+1]),c=at(ix[i+2]);
       const ab=new T.Vector3(...b).sub(new T.Vector3(...a));
       const normal=ab.cross(new T.Vector3(...c).sub(new T.Vector3(...a))).normalize();
       const patch=noise(a[0]/26,a[2]/31);
-      const chance=habitat(Math.abs(normal.y),y,patch);
+      const up=Math.abs(normal.y);
+      const shelter=.64*noise(a[0]/18,a[2]/41)+.36*(.5+.5*normal.x*normal.z*2);
+      const chance=mixed?(community(up,y,shelter,patch,coastal)?.density||0):habitat(up,y,patch);
       if(chance<noise(j,4))continue;
-      for(let q=0;q<1+Math.floor(chance*4);q++){
+      for(let q=0;q<1+Math.floor(chance*(coastal?26:mixed?8:4));q++){
         const [x,h,z]=scatterSite(a,b,c,noise(i,q),noise(i,q+7));
-        if(h<.57||h>65)continue;
+        if(h<.57||h>(coastal?106:65))continue;
+        const site=mixed?community(up,h,shelter,patch,coastal):null;
+        if(mixed){
+          if(!site||site.density<.046||coastal&&(-z>257||Math.abs(x)<43))continue;
+          audit[site.plant]++;
+          if(h<.65)audit.water++;
+          if(up<.52)audit.steep++;
+          if(coastal&&-z>=270)audit.road++;
+        }
         const k=Math.floor(-z/80);
         if(!stands.has(k))stands.set(k,[]);
         const shrub=noise(x/7,z/6)>.52;
-        stands.get(k).push([x,h,z,shrub,noise(i+q,j)]);
+        stands.get(k).push([x,h,z,shrub,noise(i+q,j),site,normal]);
       }
     }
   }
@@ -454,16 +476,27 @@ export function understory(T,banks,seed=859){
   for(const [k,items] of stands){
     const mesh=new T.InstancedMesh(geom,mat,items.length);
     mesh.userData.station=k*80+40;
-    items.forEach(([x,h,z,shrub,r],i)=>{
+    items.forEach(([x,h,z,shrub,r,site,normal],i)=>{
       const size=shrub?1.47+r*2.11:.52+r*.77;
-      pose.position.set(x,h-.05,z);pose.rotation.y=6.28*r;
+      pose.position.set(x,h-.05,z);pose.rotation.set(0,6.28*r,0);
       pose.scale.set(size,shrub?size*.81:size*1.15,size);pose.updateMatrix();
+      if(site){
+        const w=site.moisture,moss=site.plant==="moss",bush=site.plant==="brush";
+        const radius=(coastal?1.56:1)*(moss?1.6+2.6*r:bush?1.08+r*2.57:.34+r*.78);
+        pose.scale.set(radius,radius*(moss?.09:bush?.71:1.34),radius);
+        pose.position.y=h-(moss?.015:.05);
+        if(moss){
+          const n=normal.clone().multiplyScalar(normal.y<0?-1:1);
+          pose.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),n);
+        }
+        pose.updateMatrix();
+        mesh.setColorAt(i,tint.setHSL((bush?.174:.103)+.117*w+(coastal?.036:0),.36+.13*r,.18+.16*r-.03*w));
+      }else mesh.setColorAt(i,tint.setHSL(shrub?.166+.116*r:.081+.11*r,.49,.19+.18*r));
       mesh.setMatrixAt(i,pose.matrix);
-      mesh.setColorAt(i,tint.setHSL(shrub?.166+.116*r:.081+.11*r,.49,.19+.18*r));
     });
     root.add(mesh);
   }
-  return {root,update(d,on,range=1){
+  return {root,audit,update(d,on,range=1){
     root.visible=!!on;
     for(const mesh of root.children){
       const gap=mesh.userData.station-d;

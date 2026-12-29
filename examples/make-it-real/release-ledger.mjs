@@ -1400,5 +1400,33 @@ export const releases=[
         "frames": 2396
       }
     ]
+  },
+  {
+    "id": "87",
+    "topic": "Mountain pursuit",
+    "name": "Sheltered brush and tidal grass",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.87.0",
+    "before": "0.86.0",
+    "after": "0.87.0",
+    "note": "Mixed shore communities replace uniformly spaced sprays. Shelter, elevation, surface slope and proximity to water control patch size and species.",
+    "tip": "Inspect the open bend, damp pockets and upper rock. The inlet uses a different seed, larger patches and lower density at equivalent exposure. Counts cover generated terrain, including areas outside the frame.",
+    "base": "feedfd33ec73",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 1,
+        "frames": 2480
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 1,
+        "frames": 2592
+      }
+    ]
   }
 ];

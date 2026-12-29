@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.87.0 · Sheltered brush and tidal grass · 29 December 2026
+
+- Mixed shore communities replace uniformly spaced sprays. Shelter, elevation, surface slope and proximity to water control patch size and species.
+- [Matched image, film and timings](docs/interactive.md#v87).
+
 ## 0.86.0 · Mixed ages in the mountain forest · 29 December 2026
 
 - Four additional original Blender crowns introduce saplings, missing branches, old bark and wind-shaped trees. Seven conifer variants mix inside each 55 m group.

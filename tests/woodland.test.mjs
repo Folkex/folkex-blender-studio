@@ -108,3 +108,13 @@ test("Seven pursuit families retain the same roots and heights across nearby gro
   a.update(0,0,true,1,true,true,true);assert.deepEqual(roots(),ref);
   assert.throws(()=>familyAt(1,2,3,NaN));a.dispose();
 });
+
+import {community} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("Shore populations respond to soil moisture, salt exposure and shelter",()=>{
+  assert.equal(community(.51,1,.8,1),null);
+  assert.equal(community(.94,.32,.8,1),null);
+  assert.equal(community(.62,1,.8,1).plant,"moss");
+  assert.equal(community(.94,6,.91,.7).plant,"brush");
+  assert.equal(community(.94,6,.08,.1).plant,"grass");
+  assert.ok(community(.89,6,.73,.8,true).density<community(.89,6,.73,.8).density);
+});

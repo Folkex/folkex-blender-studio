@@ -62,6 +62,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.84.0](#v84) | Coastal rock and winter caps | [Still](preview/mir-84.png) · [Movie](video/mir-84.mp4?raw=1) | 6.9 → 6.7 |
 | [0.85.0](#v85) | Fitted airframe and rally finishes | [Still](preview/mir-85.png) · [Movie](video/mir-85.mp4?raw=1) | 10.1 → 10.1 |
 | [0.86.0](#v86) | Mixed ages in the mountain forest | [Still](preview/mir-86.png) · [Movie](video/mir-86.mp4?raw=1) | 10.1 → 10.3 |
+| [0.87.0](#v87) | Sheltered brush and tidal grass | [Still](preview/mir-87.png) · [Movie](video/mir-87.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.65 to 0.80
@@ -1373,3 +1374,40 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `families` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check86 62295ff1c427 0.86.0 4.9 families`.
 
 ![Mixed ages in the mountain forest at 4.9 s, 0.85.0 left and 0.86.0 right](preview/mir-86.png)
+
+<a id="v87"></a>
+
+## 0.87.0 · Sheltered brush and tidal grass
+
+**[chase · 20 s comparison video](video/mir-87.mp4?raw=1)** · 0.86.0 → 0.87.0 · Still at 6 s.
+
+Mixed shore communities replace uniformly spaced sprays. Shelter, elevation, surface slope and proximity to water control patch size and species. Inspect the open bend, damp pockets and upper rock. The inlet uses a different seed, larger patches and lower density at equivalent exposure. Counts cover generated terrain, including areas outside the frame.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.86.0 | 6.7 | 10.1 | 1 / 2480 | 1,192,692 | 292 | 76.5% |
+| 0.87.0 | 6.7 | 10.1 | 1 / 2592 | 1,210,788 | 290 | 71.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 20.3 → 20.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Chase generated 12,008 grasses, 13,486 shrubs and 4,926 moss patches. Water / steep face / road exclusions violated by 0 / 0 / 0 accepted roots. Coast generated 781 grasses, 1,155 shrubs and 42 moss patches. Water / steep face / road exclusions violated by 0 / 0 / 0 accepted roots.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.86.0 | 1 | 6.7 | 10.0 | 1 / 2998 | 61.8% |
+| 0.86.0 | 2 | 6.7 | 10.1 | 1 / 2480 | 76.5% |
+| 0.86.0 | 3 | 9.7 | 10.1 | 7 / 2367 | 78.4% |
+| 0.87.0 | 1 | 6.7 | 10.0 | 1 / 2735 | 61.1% |
+| 0.87.0 | 2 | 6.7 | 10.1 | 1 / 2592 | 71.2% |
+| 0.87.0 | 3 | 6.7 | 10.1 | 0 / 2518 | 67.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (978 frames) · Medium 6.7 ms (793 frames) · High 10.1 ms (504 frames) · Ultra 10.1 ms (475 frames). The normal-speed High runs are above.
+
+[Coast at 0.6 s](preview/mir-87-coast.png) · Additional route, accelerated p95 in ms. Low 3.8 · Medium 6.7 · High 10.0 · Ultra 9.6. Three exact returns.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `colonies` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check87 feedfd33ec73 0.87.0 6 colonies`.
+
+![Sheltered brush and tidal grass at 6 s, 0.86.0 left and 0.87.0 right](preview/mir-87.png)

@@ -236,6 +236,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Mixed ages in the mountain forest.** Regenerate the eight embedded trees in `examples/make-it-real/forest_kit.py` with Blender scripts disabled. Reserve index 3 for the quay alder. Pass the families option after habitat in `woodland.update`. Assign each crown from its root, height and moisture, independent of camera distance. [See 0.86.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v86).
 
+**Sheltered brush and tidal grass.** Use `understory` with the river or coast option on full-resolution terrain triangles. In the inlet sample the carved surface before distance reduction. Keep quay lots, roads and water excluded from the source. Audit accepted roots with the returned counters. [See 0.87.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v87).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

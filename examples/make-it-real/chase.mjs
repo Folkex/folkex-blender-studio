@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {mist} from "../../skills/folkex-blender-studio/scripts/mist.mjs";
 import {airlight} from "../../skills/folkex-blender-studio/scripts/airlight.mjs";
 import {alpineLight} from "../../skills/folkex-blender-studio/scripts/alpine-light.mjs";
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
@@ -18,7 +19,7 @@ const yaw=d=>-.22*Math.cos(d*.011)-.1664*Math.cos(d*.0052);
 export function create(T,renderer){
   const world=new T.Scene(),camera=new T.PerspectiveCamera(52,16/9,.6,2900);
   const air=airlight(T,new T.Vector3(-.52,.58,-.7));
-  const previous=camera.clone(),pass=velocityPass(T,1280,720,{protectedMetres:34,maxPixels:26,filters:[air]});
+  const previous=camera.clone();
   const player=driver(),jet=aircraft(),lead=aircraft(),tail=wake(T),rand=random(452);
   tail.points.position.z=4.99;jet.add(tail.points);
   const kit=trim(T,jet,jetTrim);
@@ -27,6 +28,8 @@ export function create(T,renderer){
   sun.position.set(-.52,.58,-.7);
   const layers=outdoorLayers(T,{cloudSteps:48,cover:.51,altitude:1250,Reflector,
     direction:sun.position.toArray(),water:{span:6800,resolution:512,segments:128,focus:[0,-640],chop:.52}});
+  const fog=mist(layers.sky.material.uniforms.uVolume.value);
+  const pass=velocityPass(T,1280,720,{protectedMetres:34,maxPixels:26,filters:[air,fog]});
   const lake=new T.Mesh(new T.PlaneGeometry(6800,6800),new T.MeshBasicMaterial({color:0x338697}));
   lake.rotation.x=-Math.PI/2;
   const valley=highlands(T,bend),legacy=new T.Group();world.add(valley.root,legacy);
@@ -97,7 +100,7 @@ export function create(T,renderer){
     model.position.set(bend(d)+x,rise(d),-d);
     model.rotation.set(.1*Math.cos(d*.016),yaw(d),.52*Math.sin(d*.011)+roll,"YXZ");
   }
-  function draw(p,flags,before){
+  function draw(p,flags,before,tier="high"){
     const e=before?{}:flags,d=p.d*4.5,offset=p.x*1.9;
     aim(camera,d,offset);
     // A constant 1/35 s shutter interval remains reproducible at any refresh rate.
@@ -110,12 +113,12 @@ export function create(T,renderer){
     pine.update(p.t,d,!!(e.wood&&e.ridges&&e.forest));if(pine.root.visible)pines.visible=false;
     strata.value=!!e.rock;layers.update(p.t);layers.sky.visible=!!e.clouds;forest.visible=!!e.forest;
     lake.visible=!e.river;layers.lake.visible=!!e.river;
-    air.update(e.air);world.fog.density=e.air ? .00055:.00235;
+    fog.update(p.t,e.mist,tier);air.update(e.air);world.fog.density=e.air ? .00055:.00235;
     light.update(jet.position,!!e.light);
     pass.draw(renderer,world,camera,e.motion?previous:null);
   }
   return {world,...player,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+    layers:[["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

@@ -16,6 +16,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.40.0](#v40) | Weathered vehicle finishes | [Still](preview/mir-40.png) · [Movie](video/mir-40.mp4?raw=1) | 10.0 → 9.9 |
 | [0.41.0](#v41) | Valley lighting | [Still](preview/mir-41.png) · [Movie](video/mir-41.mp4?raw=1) | 10.0 → 10.2 |
 | [0.42.0](#v42) | Atmospheric perspective | [Still](preview/mir-42.png) · [Movie](video/mir-42.mp4?raw=1) | 16.8 → 16.8 |
+| [0.43.0](#v43) | Low valley clouds | [Still](preview/mir-43.png) · [Movie](video/mir-43.mp4?raw=1) | 13.4 → 16.9 |
 <!-- ledger -->
 
 ## Original studies
@@ -223,3 +224,20 @@ The low bend now recedes through cooler air with a directional warm haze near th
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `air` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check42 832af17ac753 0.42.0 10 air`.
 
 ![Atmospheric perspective at 10 s, 0.41.0 on the left and 0.42.0 on the right](preview/mir-42.png)
+
+<a id="v43"></a>
+
+## 0.43.0 · Low valley clouds
+
+**[chase · 20 s comparison video](video/mir-43.mp4?raw=1)** · 0.42.0 → 0.43.0 · Still at 6 s.
+
+Watch how the low cloud changes visibility along the water without washing out the jet. The volume stops at the first opaque surface and starts 35 metres from the camera. Sample counts are capped. Thin banks may show stepping on low settings.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.42.0 | 9.9 | 13.4 | 36 / 2179 |
+| 0.43.0 | 13.3 | 16.9 | 217 / 1458 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `mist` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `chase build/check43 f7fbb4efc4cb 0.43.0 6 mist`.
+
+![Low valley clouds at 6 s, 0.42.0 on the left and 0.43.0 on the right](preview/mir-43.png)

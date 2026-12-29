@@ -30,7 +30,7 @@ FILES = ("SKILL.md", "agents/openai.yaml",
          "LICENSES/MIT.txt", "LICENSES/GPL-3.0-or-later.txt",
          *(f"references/{name}.md" for name in GUIDES),
          "scripts/replay.mjs", "scripts/winter.mjs", "scripts/harbour.mjs", "scripts/speed.mjs",
-         "scripts/budget.mjs", "scripts/inspect.mjs", "scripts/project.mjs", "scripts/comparison.mjs", "scripts/highlands.mjs", "scripts/woodland.mjs", "scripts/trim.mjs", "scripts/patina.mjs", "scripts/alpine-light.mjs", "scripts/airlight.mjs", "scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", "scripts/airflow.mjs", "scripts/valley.mjs", "scripts/radiance.mjs", "scripts/ray_water.mjs", "scripts/spray.mjs", "scripts/cfd.cu", "scripts/path_light.cu", "scripts/shore_flip.cu", "scripts/caustic.cu", *(f"scripts/{name}.py" for name in SCRIPTS))
+         "scripts/budget.mjs", "scripts/inspect.mjs", "scripts/project.mjs", "scripts/comparison.mjs", "scripts/highlands.mjs", "scripts/woodland.mjs", "scripts/trim.mjs", "scripts/patina.mjs", "scripts/alpine-light.mjs", "scripts/airlight.mjs", "scripts/mist.mjs", "scripts/make-real.mjs", "scripts/outdoor.mjs", "scripts/physical.mjs", "scripts/flight-effects.mjs", "scripts/airflow.mjs", "scripts/valley.mjs", "scripts/radiance.mjs", "scripts/ray_water.mjs", "scripts/spray.mjs", "scripts/cfd.cu", "scripts/path_light.cu", "scripts/shore_flip.cu", "scripts/caustic.cu", *(f"scripts/{name}.py" for name in SCRIPTS))
 
 
 def check_entry(path):

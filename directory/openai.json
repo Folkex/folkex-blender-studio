@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Reconstruct visible distances from depth and vary scattering with elevation and the angle to the sun.",
+    "release_notes": "Fly through drifting, sunlit cloud banks with depth-limited integration and a selectable weather budget.",
     "countries": []
   }
 }

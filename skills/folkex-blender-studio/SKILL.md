@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+[Low valley clouds](references/make-it-real.md#low-valley-clouds) · Fly through drifting, sunlit cloud banks with depth-limited integration and a selectable weather budget.
+
 [Atmospheric perspective](references/make-it-real.md#atmospheric-perspective) · Reconstruct visible distances from depth and vary scattering with elevation and the angle to the sun.
 
 [Valley lighting](references/make-it-real.md#valley-lighting) · Follow the jet with a shadow volume and light vehicle surfaces from a high dynamic range sky and ground probe.

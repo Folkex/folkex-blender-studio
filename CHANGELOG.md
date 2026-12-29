@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.43.0 · Low valley clouds · 29 December 2026
+
+- Fly through drifting, sunlit cloud banks with depth-limited integration and a selectable weather budget.
+- See the [matched comparison and validation](docs/interactive.md#v43).
+
 ## 0.42.0 · Atmospheric perspective · 29 December 2026
 
 - Reconstruct visible distances from depth and vary scattering with elevation and the angle to the sun.

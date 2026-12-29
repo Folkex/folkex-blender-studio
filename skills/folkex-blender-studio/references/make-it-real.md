@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Low valley clouds
+
+Use [mist.mjs](../scripts/mist.mjs). Share the outdoor sky’s `uVolume.value` with `mist(field)` and place the filter after `airlight`. Supply replay time, the switch, quality tier and optional density from zero to one. The filter reads 4 to 18 positions per ray and estimates light attenuation at a second point in each occupied region. Keep ownership of the texture with the sky. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v43).
+
 ### Atmospheric perspective
 
 Use [airlight.mjs](../scripts/airlight.mjs). Pass the object returned by `airlight(T, direction)` in the `filters` array of `velocityPass`. Call its `update(enabled)` before drawing. Reduce existing fog to avoid doubling the effect. The pass expects a perspective camera, a linear render target and metre units. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v42).

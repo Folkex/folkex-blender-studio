@@ -38,3 +38,10 @@ test("Coating families protect marks, glowing jets and unknown finishes",()=>{
   assert.equal(coating("Rally enamel"),1);
   for(const n of ["Exhaust","Panel gap","Unassigned"])assert.equal(coating(n),0);
 });
+
+import {compaction} from "../skills/folkex-blender-studio/scripts/winter.mjs";
+test("Tyre load holds the road, slip loosens the deposit",()=>{
+  assert.equal(compaction(0,1),1);assert.equal(compaction(.8,0),0);
+  assert.ok(compaction(1,1)<compaction(.2,1));
+  assert.throws(()=>compaction(NaN,0));
+});

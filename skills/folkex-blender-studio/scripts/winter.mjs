@@ -98,3 +98,33 @@ export function roadFinish(T,renderer,w,h){
     renderer.render(scene,cam);
   },dispose(){quad.geometry.dispose();mat.dispose();target.dispose()}};
 }
+
+// Filter snow crystals by footprint and keep ruts registered in route metres.
+export function compaction(slip,compression){
+  if(!Number.isFinite(slip+compression))throw RangeError("Wheel load");
+  return Math.min(1,Math.max(0,compression))*(1-.31*Math.min(1,Math.max(0,slip)));
+}
+export const pressureSnow=`
+  float snowNoise(vec2 coord){
+    vec2 i=floor(coord),u=fract(coord);u=u*u*(3.-2.*u);
+    vec4 a=fract(sin(dot(i,vec2(57.12,19.927))+vec4(0.,57.12,19.927,77.047))*1071.45);
+    return mix(mix(a.x,a.y,u.x),mix(a.z,a.w,u.x),u.y);
+  }
+  vec3 snowSurface(vec2 loc,vec2 fresh){
+    float wav=snowNoise(loc*vec2(2.7,.46));
+    float kink=sin(loc.y*.61)*.049+sin(loc.y*1.3)*.027;
+    float r=abs(abs(loc.x+kink)-.86);
+    float width=.137+.157*wav;
+    float groove=1.-smoothstep(width*.44,width+.09,r);
+    float shoulder=1.-smoothstep(.015,.125,abs(r-width-.046));
+    float flake=snowNoise(loc*vec2(23.,12.));
+    float visible=1.-smoothstep(.023,.14,length(fwidth(loc)));
+    float speck=mix(.5,snowNoise(loc*69.),visible);
+    float tread=.5+.5*sin(46.*loc.y+abs(r-.06)*36.+3.*wav);
+    float packed=max(fresh.x,groove*(.55+.28*tread+.17*wav));
+    float bank=smoothstep(3.75,6.,abs(loc.x));
+    float bumps=(flake-.5)*.029+(wav-.5)*(.044+bank*.098)+.012*(speck-.5);
+    float height=bumps*(1.-packed*.69)-.039*packed+.024*shoulder*flake+.031*fresh.y;
+    return vec3(height,packed,flake*.47+speck*.33+wav*.2);
+  }
+`;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.71.0 · Granular snow and compacted ruts · 29 December 2026
+
+- Resolve irregular packed grooves, granular shoulders and chipped tread beneath each wheel. Soften the crystal detail with distance.
+- [Matched image, film and timings](docs/interactive.md#v71).
+
 ## 0.70.0 · Enamel, glazing and exposed alloy · 29 December 2026
 
 - Separate the moving reflections of canopy glass, heated alloy and worn enamel. Accumulate coarse frost on low painted panels of the winter car.

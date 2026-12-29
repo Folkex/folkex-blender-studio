@@ -1,12 +1,12 @@
-# Folkex Studio · candidate 0.70.0
+# Folkex Studio · candidate 0.71.0
 
 See the [directory handoff](directory.md) for the source, exercises, data handling and URL checks. Version 0.1.2 passed 22 Windows tests, Claude Code strict validation and the Agent Plugins 1.0 schema. The new tests check the environment passed to the five archive and media subprocess calls. Both PNGs omit Blender render metadata. Each packaged PNG matches the pixels and color profile of the corresponding Blender render.
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest [version 0.70.0](interactive.md#v70) · [Validation on three routes](interactive.md#final-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest [version 0.71.0](interactive.md#v71) · [Validation on three routes](interactive.md#final-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.70.0 adds an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [29 release comparisons](interactive.md#release-comparisons), three adaptive routes and a 34-pair offline gallery.** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.71.0 adds an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [29 release comparisons](interactive.md#release-comparisons), three adaptive routes and a 34-pair offline gallery.** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |

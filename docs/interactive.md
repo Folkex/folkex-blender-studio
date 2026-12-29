@@ -46,6 +46,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.68.0](#v68) | Cross-grain mineral layers | [Still](preview/mir-68.png) · [Movie](video/mir-68.mp4?raw=1) | 10.1 → 10.1 |
 | [0.69.0](#v69) | Broken stone and snow caps | [Still](preview/mir-69.png) · [Movie](video/mir-69.mp4?raw=1) | 10.1 → 13.3 |
 | [0.70.0](#v70) | Enamel, glazing and exposed alloy | [Still](preview/mir-70.png) · [Movie](video/mir-70.mp4?raw=1) | 10.1 → 10.2 |
+| [0.71.0](#v71) | Granular snow and compacted ruts | [Still](preview/mir-71.png) · [Movie](video/mir-71.mp4?raw=1) | 10.0 → 10.3 |
 <!-- ledger -->
 
 ## From 0.50 to 0.65
@@ -882,3 +883,24 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `lacquer` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check70 3472fbefa32e 0.70.0 6 lacquer`.
 
 ![Enamel, glazing and exposed alloy at 6 s, 0.69.0 left and 0.70.0 right](preview/mir-70.png)
+
+<a id="v71"></a>
+
+## 0.71.0 · Granular snow and compacted ruts
+
+**[rally · 20 s comparison video](video/mir-71.mp4?raw=1)** · 0.70.0 → 0.71.0 · Still at 5 s.
+
+Resolve irregular packed grooves, granular shoulders and chipped tread beneath each wheel. Soften the crystal detail with distance. Follow the darker grooves ahead of the car and compare the loose edges in the rear. The snow relief is optical. The original tyre history still drives the fresh dents.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.70.0 | 6.6 | 10.0 | 11 / 3477 | 2,336,518 | 305 | 89.4% |
+| 0.71.0 | 6.7 | 10.3 | 34 / 2969 | 2,336,518 | 305 | 95.7% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5 s. CPU measures the whole system. A single pair cannot isolate small differences or predict phone performance.
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (877 frames) · Medium 13.3 ms (545 frames) · Ultra 16.6 ms (455 frames). The normal-speed High runs are above.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `powder` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check71 c1bfdac0d1a7 0.71.0 5 powder`.
+
+![Granular snow and compacted ruts at 5 s, 0.70.0 left and 0.71.0 right](preview/mir-71.png)

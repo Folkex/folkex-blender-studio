@@ -190,6 +190,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Enamel, glazing and exposed alloy.** In [patina.mjs](../scripts/patina.mjs) bind explicitly named materials. Pass `weather.update(wear, roadSalt, lacquer)` after any host material swap. Set salt to zero for flight. Verify painted graphics independently, then inspect enamel at two banking angles. Restore hooks before replacing source materials. [See 0.70.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v70).
 
+**Granular snow and compacted ruts.** Use `pressureSnow` from [winter.mjs](../scripts/winter.mjs) with metre-scale road coordinates and a wheel history mask. Combine `compaction(slip, load)` with current impressions. Calculate the height gradient before divergent fragment discards. Retain the host ice mask and test near a bend. [See 0.71.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v71).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

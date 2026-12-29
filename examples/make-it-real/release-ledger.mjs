@@ -952,5 +952,33 @@ export const releases=[
         "frames": 2236
       }
     ]
+  },
+  {
+    "id": "71",
+    "topic": "Ice Run",
+    "name": "Granular snow and compacted ruts",
+    "demo": "rally",
+    "time": 5,
+    "release": "0.71.0",
+    "before": "0.70.0",
+    "after": "0.71.0",
+    "note": "Resolve irregular packed grooves, granular shoulders and chipped tread beneath each wheel. Soften the crystal detail with distance.",
+    "tip": "Follow the darker grooves ahead of the car and compare the loose edges in the rear. The snow relief is optical. The original tyre history still drives the fresh dents.",
+    "base": "c1bfdac0d1a7",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 11,
+        "frames": 3477
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.3,
+        "overBudget": 34,
+        "frames": 2969
+      }
+    ]
   }
 ];

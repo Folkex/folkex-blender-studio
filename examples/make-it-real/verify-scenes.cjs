@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-// Check the extracted 0.110 demos at each fixed tier before testing touch.
+// Check the extracted 0.125 demos at each fixed tier before testing touch.
 const {chromium}=require("playwright");
 const {pathToFileURL}=require("node:url");
 const {resolve}=require("node:path");
@@ -11,7 +11,10 @@ async function main(){
   const common=shared?await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"}):null;
   const context=common?await common.newContext(options):null;
   try{
-  for(const scene of ["chase","rally","coast"]){
+  const selected=process.argv.find(s=>s.startsWith("--route="))?.slice(8);
+  const routes=["chase","rally","coast"];
+  assert.ok(!selected||routes.includes(selected));
+  for(const scene of selected?[selected]:routes){
     const browser=common||await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});
     try{
       const page=context?await context.newPage():await browser.newPage(options);

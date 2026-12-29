@@ -59,3 +59,37 @@ test("Compact detail retains the full Ultra budget and respects manual choices",
   }
   assert.equal(policy("chase","ultra",layers).stoneReach,254);
 });
+
+import {featureReach} from "../skills/folkex-blender-studio/scripts/realtime.mjs";
+test("host units, FOV and display scale preserve the physical cutover",()=>{
+  const metres=featureReach(.14,1);
+  assert.ok(Math.abs(featureReach(.14,1,{unitsPerMetre:100})-100*metres)<1e-8);
+  assert.equal(featureReach(.14,1,{height:1440}),2*metres);
+  assert.ok(featureReach(.14,1,{fov:68})<metres);
+  assert.throws(()=>featureReach(1,0));assert.throws(()=>featureReach(1,1,{fov:180}));
+  const f=Object.freeze({pixels:true,range:true,compact:true,balance:true});
+  for(const level of ["low","medium","high"]){
+    const off={...f,pixels:false};
+    assert.ok(policy("chase",level,f).trees<policy("chase",level,off).trees);
+    assert.ok(policy("coast",level,f).frontage<policy("coast",level,off).frontage);
+    assert.ok(policy("rally",level,f).boughLimit>0);
+  }
+  assert.equal(policy("rally","ultra",f).boughLimit,undefined);
+});
+
+test("an alternate centimetre host follows camera zoom and render resolution",()=>{
+  const pose=Object.freeze({x:310,y:1200,steer:-.25}),flags=Object.freeze({pixels:true,range:true,compact:true,balance:true});
+  const renderer={domElement:{height:720}},camera={angle:49,getEffectiveFOV(){return this.angle}};
+  const runtime=realTime({scene:"coast",camera,renderer,draw:(p,f,original,level,q)=>{
+    assert.equal(p,pose);return q.frontage*100;
+  }});
+  const base=runtime.render(pose,flags,false,"high");
+  assert.ok(Math.abs(base-featureReach(.19,.88,{fov:49,unitsPerMetre:100}))<1e-6);
+  renderer.domElement.height=360;
+  assert.equal(runtime.render(pose,flags,false,"high"),base*.5);
+  camera.angle=27;
+  assert.ok(runtime.render(pose,flags,false,"high")>base*.5);
+  renderer.domElement.height=2160;
+  assert.equal(runtime.render(pose,flags,false,"high"),23100);
+  runtime.dispose();
+});

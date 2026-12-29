@@ -290,11 +290,11 @@ export function create(T,renderer){
   const weather=patina(T,car.root,["Rally enamel","Trim steel","Rally glazing","Rally chrome"]);
   const bg=new T.Color(0x9ec7ec);
   const shade=cloudBanks(T,world,null,{winter:true,direction});
-  function draw(p,e,before,tier="ultra"){
+  function draw(p,e,before,tier="ultra",quality={}){
     const planted=!before&&!!e.roots&&!!e.drifts,diverse=!before&&!!e.species;
     if(diverse){for(const b of batches)b.mesh.visible=false;lastTier=null}
     else forest(p.d,tier,planted);
-    firs.update(p.d,tier,diverse,planted,p.t,e.boughs&&!before,e.fade&&!before,!!e.canopy&&!before,!!e.spindrift&&!before,!!e.range&&!!e.balance&&!before,!!e.tips&&!before,!!e.compact&&!before,!!e.skirts&&!before);
+    firs.update(p.d,tier,diverse,planted,p.t,e.boughs&&!before,e.fade&&!before,!!e.canopy&&!before,!!e.spindrift&&!before,!!e.range&&!!e.balance&&!before,!!e.tips&&!before,!!e.compact&&!before,!!e.skirts&&!before,quality.boughLimit);
     const v=before?{}:e;
     glacial.update(v.outcrops&&v.alpine&&v.drifts,true);
     ridges.update(v.talus,v.localStone);

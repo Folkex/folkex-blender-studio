@@ -458,11 +458,11 @@ export function winterBoughs(T,foliage){
         totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
       }`);
   };
-  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false,compact=false){
+  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false,compact=false,limit=Infinity){
     tips.value=!!split;lee.value=!!drift;
     canopy.value=!!enhanced;
     clock.value=t;active.value=!!enabled;
-    const [near,far]=canopyDistances(tier,enhanced,compact);
+    const [range,far]=canopyDistances(tier,enhanced,compact),near=Math.min(range,limit);
     view.value=[d,Math.min(near,1e5),Math.min(far,1e5),fade?1:0];
   },dispose(){depth.dispose()}};
 }
@@ -493,11 +493,11 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false,skirt=false){
-    frost.update(t,snow,d,tier,fade,canopy,drift,split,compact);
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false,skirt=false,limit=Infinity){
+    frost.update(t,snow,d,tier,fade,canopy,drift,split,compact,limit);
     root.visible=!!enabled;if(!enabled)return;
-    const [near,far]=canopyDistances(tier,canopy,compact);
-    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split,compact,skirt].join("/");
+    const [range,far]=canopyDistances(tier,canopy,compact),near=Math.min(range,limit);
+    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split,compact,skirt,near].join("/");
     if(key===stamp)return;key=stamp;
     for(const {members,mesh,simple,geo,kind} of groups){
       mesh.geometry=canopy&&!simple?fans[kind+(split?(skirt?6:3):0)]:geo;

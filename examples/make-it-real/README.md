@@ -1025,3 +1025,70 @@ node examples/make-it-real/verify-scenes.cjs build/play110 --shared --warmup
 ```
 
 The static diagnostic compares 64 redraws with the initial High framebuffer at 7 s, without changing any controls. A peak of one means one step in an 8-bit colour channel. The optional warm-up renders and reads 40 frames at that same pose before establishing its own reference and testing a further static redraw. Both verifiers still require identical RGBA bytes and PNG data on return. The diagnostic reports changed values without certifying a pass. Run these checks outside timing and video capture.
+
+## Using Make It Real 0.125 in a host
+
+Freeze a deterministic route before enabling a layer. Preserve the original controller, vehicle transforms, camera, HUD, collision surface and locale. The examples use metres, seconds and a route that advances along negative Z. Measure the drawing buffer height after resolution scaling and use the effective vertical field of view in degrees. Keep a projection switch fixed during a timed comparison.
+
+| Layer | Host input | Example switches and fallback |
+| --- | --- | --- |
+| Ridge relief and stone | Seeded banks, clearance envelope, slope, water level and exposure | Start with `crests`, then `faults` and `footprints`. Inspect the silhouette before enabling `substrate`, `runoff`, `polish`, `iron` or `growth`. Use `inletShape` for the coast. |
+| Trees | Surface triangles, planting masks and the simulation clock | Compare `treeline`, `screenTrees` and `skirts` separately. Fall back to the existing distant crown. Match the shadow deformation and colour pass. |
+| Snow | Track station, wheel poses and previous wheel contacts | `blackIce` changes the visible surface. `throwSnow` changes spray. Keep wheel forces and the contact mesh in the host. |
+| Waterfront | District plan, building use, pier positions and traffic lanes | Compare `beacon` before switching on `wraps` and `movingGlass`. Local reflections use bounded silhouettes, including doors and sills in the visible geometry only. |
+| Sun | Receiver positions in world space, sky field and clock | `lightBalance` requires the cloud sheet. Disable the grade and shutter for the first comparison. |
+| Detail | Tier, buffer height and field of view | `pixels` operates with `balance`, `compact` and `range`. Switch it off to return to the earlier fixed radii. Ultra retains its previous policy. |
+
+The portable projection calculation is independent of the demo scene policy. For an object width in metres and a minimum visible width in pixels, `featureReach` returns distance in host units. For example, a 19 cm window part at 720 rows and 49° reaches 0.88 px at about 171 m. A centimetre host receives about 17,100 units. The supplied `policy` returns distances in metres and a relative tree factor. Convert once in the draw callback.
+
+```js
+import {featureReach, realTime} from "../../skills/folkex-blender-studio/scripts/realtime.mjs";
+
+const reach = featureReach(.19, .88, {
+  height: renderer.domElement.height,
+  fov: camera.getEffectiveFOV(),
+  unitsPerMetre: 100
+});
+const runtime = realTime({scene: "coast", world, renderer, camera, draw: drawHost});
+runtime.render(frozenPose, flags, false, "high");
+runtime.render(frozenPose, flags, true, "high");
+runtime.dispose();
+```
+
+Supply the original-render branch in `drawHost(pose, effects, original, tier, quality)`. Register only layers owned by the adapter with `runtime.own`. Keep shared textures, controls and the simulation outside that ownership. Exercise reverse seeks and return to the same pose after every toggle. For complete rollback, use the original-render branch and release the owned layers.
+
+The web studies use the embedded [Rock Face 03](https://polyhaven.com/a/rock_face_03) by Dario Barresi and Rico Cilliers. The mountain and coastal banks add [Rocky Terrain 02](https://polyhaven.com/a/rocky_terrain_02) by Amal Kumar and [Sandy Gravel 02](https://polyhaven.com/a/sandy_gravel_02) by Dario Barresi. All three are [CC0](https://polyhaven.com/license). Check the recorded versions and hashes before rebuilding. An absent original blocks the affected comparison.
+
+### Rebuild the 0.125 evidence
+
+Run from the source root with the dependencies listed above, the offline browser and fresh output paths. The root check decodes the embedded WebPs with sharp 0.35.5. Browser checks used Playwright 1.62.1 with local Chrome. Use the same time, switch and predecessor from the release record when checking an individual change. Each comparison outputs a PNG pair and a 20 s silent movie, including the cumulative runs below. The following commands create the [three complete comparisons](../../docs/interactive.md#from-0110-to-0125) and exercise the offline archive.
+
+```sh
+node examples/make-it-real/compare-release.cjs chase build/all125chase 9a163e005f66 0.125.0 6 crests --motion
+node examples/make-it-real/compare-release.cjs coast build/all125coast 9a163e005f66 0.125.0 0.6 screenTrees --motion
+node examples/make-it-real/compare-release.cjs rally build/all125rally 9a163e005f66 0.125.0 10.4 blackIce --motion
+node examples/make-it-real/verify-roots.mjs
+node examples/make-it-real/verify-channel.mjs
+python -B examples/make-it-real/gallery.py build/distribution125
+python -B -m zipfile -e build/distribution125.zip build/play125
+node examples/make-it-real/verify-gallery.cjs build/play125
+node examples/make-it-real/verify-scenes.cjs build/play125 --route=chase
+node examples/make-it-real/verify-scenes.cjs build/play125 --warmup
+node examples/make-it-real/verify-scenes.cjs build/play125 --shared --warmup
+node examples/make-it-real/diagnose-pixels.cjs build/play125 chase --static
+node examples/make-it-real/diagnose-pixels.cjs build/play125 chase
+node examples/make-it-real/verify-touch.cjs build/play125/chase
+node examples/make-it-real/measure-quality.cjs build/play125/chase build/tier125-chase.json
+node examples/make-it-real/measure-quality.cjs build/play125/chase build/auto125-chase.json --auto-only
+node examples/make-it-real/measure-quality.cjs build/play125/chase build/soak125.json --sustained
+node examples/make-it-real/verify-resources.cjs build/play125/chase
+```
+
+To reproduce the glass trace, use the 0.123 source and compare it with 0.122. Keep the image, `glass.json` and `index.html` together. The planar check follows car 14 across the left face of business block 8. Diagnostic view 3 suppresses only local proxies while keeping room groups intact.
+
+```sh
+node examples/make-it-real/compare-release.cjs coast build/glass123 5d618902f5fd 0.123.0 6.5 movingGlass
+node examples/make-it-real/verify-glass.mjs build/glass123/glass.json
+```
+
+Repeat the route-specific checks on `coast` and `rally`. Keep cold results separate from tests that warm the renderer with 40 redraws. Compare [device results](../../docs/interactive.md#0125-desktop-and-input-checks) at the same buffer size. Emulated input does not establish a phone frame budget or thermal margin.

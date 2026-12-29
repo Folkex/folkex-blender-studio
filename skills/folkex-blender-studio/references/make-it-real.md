@@ -338,6 +338,10 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Cloud shade and surface highlights.** Use the last cloudBanks.update flag for lightBalance with the spatial sheet enabled. Check the direct and transmission passes before grading. Keep the reflected environment in the water pass and attenuate its local highlight once. River shelter is estimated from the local field and port shelter from channel position. [See 0.124.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v124).
 
+**Projected detail and the 94-pair gallery.** Measure the rendered height in physical pixels and the vertical field of view. Use featureReach for a given feature width and minimum pixel size in the host unit system. Apply the result to both the geometry and its depth pass. Use the same policy during replays. Ultra retains the longer range. [See 0.125.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v125).
+
+[Host setup, layer switches, rollback and 0.125 reproduction](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0125-in-a-host) · [Three route comparisons](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0110-to-0125) · [Desktop and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0125-desktop-and-input-checks).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

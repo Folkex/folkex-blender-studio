@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.125.0 · Projected detail and the 94-pair gallery · 29 December 2026
+
+- Screen-space limits adjust distant boughs and window hardware. The offline gallery adds fifteen matched comparisons and updated playable examples.
+- [Matched image, film and timings](docs/interactive.md#v125). Compare [all three routes with 0.110](docs/interactive.md#from-0110-to-0125) and read the [desktop and input tests](docs/interactive.md#0125-desktop-and-input-checks).
+
 ## 0.124.0 · Cloud shade and surface highlights · 29 December 2026
 
 - Sunlit rock, shaded vegetation, glazing and snow receive a common contrast response. A shoulder on direct specular light reduces bright peaks. The port and river now vary chop across the surface.

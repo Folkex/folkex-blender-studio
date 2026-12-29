@@ -60,7 +60,9 @@ async function main(){
       console.log("Checked 120 seconds of adaptive replay and the return pose");return;
     }
     let baseline;
-    for(const level of ["high","low","ultra","medium"]){
+    // A fresh Auto-only session isolates the governor from a fixed-tier sweep.
+    const autoOnly=process.argv.includes("--auto-only");
+    for(const level of autoOnly?[]:["high","low","ultra","medium"]){
       const [idle,total]=cpu();
       const row=await page.evaluate(async level=>{
         document.getElementById("tier").value=level;
@@ -89,7 +91,7 @@ async function main(){
       baseline??=row.state;assert.deepEqual(row.state,baseline);delete row.state;
       assert.deepEqual(errors,[]);console.log(row);runs.push(row);
     }
-    if(process.argv.includes("--auto")){
+    if(autoOnly||process.argv.includes("--auto")){
       const auto=await page.evaluate(async()=>{
         const d=window.demo,select=document.getElementById("tier"),button=document.getElementById("play");
         select.value="auto";select.dispatchEvent(new Event("change"));d.seek(false,6);

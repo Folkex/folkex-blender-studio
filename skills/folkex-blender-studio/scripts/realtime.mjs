@@ -3,20 +3,33 @@
 import {governor,tiers} from "./budget.mjs";
 import {inspectScene} from "./inspect.mjs";
 
+// Distance in host units at which a feature falls below a pixel budget.
+// Supply the actual render height (after resolution scaling) and vertical FOV.
+export function featureReach(metres,minPixels,{height=720,fov=52,unitsPerMetre=1}={}){
+  if(![metres,minPixels,height,fov,unitsPerMetre].every(v=>Number.isFinite(v)&&v>0)||fov>=180)
+    throw RangeError("Expected a positive projected feature size and camera");
+  return metres*unitsPerMetre*height/(2*minPixels*Math.tan(fov*Math.PI/360));
+}
 // Keep this policy separate from simulation and preserve user-disabled features.
-export function policy(scene,level,flags){
+export function policy(scene,level,flags,projection={}){
   const i=tiers.indexOf(level);
   if(i<0||!["chase","rally","coast"].includes(scene))throw RangeError("Choose a supported study and detail tier");
   const f={...flags};
   const base={flags:f,quality:level,trees:1,wing:1,fog:level,strength:1,grid:2,bloom:.19};
   if(!f.balance)return base;
+  const project=f.pixels&&f.range&&f.compact&&i<3;
+  // These example scenes work in metres. A host using other world units
+  // converts the returned distances at its boundary, never the pose.
+  const optics={height:projection.height??720,
+    fov:projection.fov??(scene==="rally"?55:scene==="coast"?49:52)};
+  if(project&&scene==="rally")base.boughLimit=Math.max(22,featureReach(.088,[2.36,1.58,1.08][i],optics));
   if(scene==="chase"){
     if(i===0){f.cover=false;f.light=false;f.river=false;f.mist=false}
     if(i===1)f.river=false;
     if(f.range&&i<2)f.stratum=false;
     if(f.compact&&f.range&&i<3)return {
       ...base,rockBands:[[285,122],[411,181],[563,263]][i],stoneReach:[72,105,151][i],
-      trees:[.28,.43,.72][i],wing:[.23,.5,.8][i],fog:["low","low","medium"][i],
+      trees:project?Math.min([.28,.43,.72][i],Math.max(26,featureReach(.156,[2.74,1.79,1.13][i],optics))/165):[.28,.43,.72][i],wing:[.23,.5,.8][i],fog:["low","low","medium"][i],
       strength:[0,.57,.72][i],bloom:[0,0,.14][i]};
     return {...base,rockBands:f.range?[[320,142],[488,226],[685,314],[810,415]][i]:null,
       stoneReach:(f.range?[81,116,174,254]:[90,133,192,254])[i],
@@ -26,7 +39,7 @@ export function policy(scene,level,flags){
   if(scene==="coast"){
     if(i===0){f.reflections=false;f.life=false;f.rooms=false;f.streets=false}
     if(f.range&&i===0)f.outcrops=false;
-    return {...base,grid:i,castPort:i>=2,frontage:f.compact&&f.range?[84,144,231,494][i]:(f.range?[99,168,306,494]:[125,213,362,525])[i]};
+    return {...base,grid:i,castPort:i>=2,frontage:project?Math.min([84,144,231][i],Math.max(56,featureReach(.19,[2.01,1.25,.88][i],optics))):f.compact&&f.range?[84,144,231,494][i]:(f.range?[99,168,306,494]:[125,213,362,525])[i]};
   }
   if(f.range&&i===0)f.outcrops=false;
   if(i===0){f.shadows=false;f.reflection=false;f.beams=false}
@@ -35,7 +48,7 @@ export function policy(scene,level,flags){
 }
 
 // Supply a host draw callback. Never step the game clock in this adapter.
-export function realTime({scene,world,renderer,draw,target=60}){
+export function realTime({scene,world,renderer,draw,target=60,camera=null}){
   if(typeof draw!=="function")throw TypeError("Expected a host draw callback");
   const budget=governor({start:"high",ceiling:"high",target});
   let ended=false;
@@ -49,7 +62,10 @@ export function realTime({scene,world,renderer,draw,target=60}){
     },
     render(pose,flags,original=false,level=budget.get()){
       if(ended)throw Error("Runtime already released");
-      const q=policy(scene,level,original?{}:flags);
+      const q=policy(scene,level,original?{}:flags,{
+          height:renderer?.domElement?.height||720,
+          fov:camera?.getEffectiveFOV?.()??camera?.fov
+        });
       return draw(pose,q.flags,original,level,q);
     },
     dispose(){

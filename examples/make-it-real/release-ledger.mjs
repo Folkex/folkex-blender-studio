@@ -7318,5 +7318,156 @@ export const releases=[
         "frames": 249
       }
     ]
+  },
+  {
+    "id": "125",
+    "topic": "Mountain pursuit",
+    "name": "Projected detail and the 94-pair gallery",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.125.0",
+    "before": "0.124.0",
+    "after": "0.125.0",
+    "note": "Screen-space limits adjust distant boughs and window hardware. The offline gallery adds fifteen matched comparisons and updated playable examples.",
+    "tip": "Compare tree detail at the bend and watch the handoff while flying. Time the desktop demonstration separately from capture. The geometry policy does not measure device heat or memory pressure.",
+    "base": "f3b94e516d88",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 93,
+        "frames": 1624
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 17,
+        "frames": 1907
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 16,
+          "frames": 2038,
+          "systemBusy": 85.3
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 19.8,
+          "overBudget": 204,
+          "frames": 1420,
+          "systemBusy": 99.7
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 93,
+          "frames": 1624,
+          "systemBusy": 90.9
+        }
+      ],
+      [
+        {
+          "medianMs": 10.2,
+          "p95Ms": 13.5,
+          "overBudget": 28,
+          "frames": 1720,
+          "systemBusy": 92
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 17,
+          "frames": 1907,
+          "systemBusy": 81.2
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 44,
+          "frames": 2015,
+          "systemBusy": 72.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 206,
+        "triangles": 2712936,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 204,
+        "triangles": 2572852,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1075,
+        "medium": 480
+      },
+      "intervals": 1555,
+      "median": 13.3,
+      "p95": 16.7,
+      "missed": 226
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 7,
+        "frames": 700
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 550
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 289
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.8,
+        "frames": 281
+      }
+    ]
   }
 ];

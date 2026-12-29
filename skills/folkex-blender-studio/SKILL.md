@@ -31,6 +31,8 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
+[Fresh snow tracks](references/make-it-real.md#fresh-snow-tracks) · Press four wheel paths into the road from live controls or recorded poses and vary the compacted snow with slip.
+
 [Coastal swell](references/make-it-real.md#coastal-swell) · Displace the water surface with directional waves and blend slope, foam and angle-dependent reflections in the port flight.
 
 [Low valley clouds](references/make-it-real.md#low-valley-clouds) · Fly through drifting, sunlit cloud banks with depth-limited integration and a selectable weather budget.

@@ -18,6 +18,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.42.0](#v42) | Atmospheric perspective | [Still](preview/mir-42.png) · [Movie](video/mir-42.mp4?raw=1) | 16.8 → 16.8 |
 | [0.43.0](#v43) | Low valley clouds | [Still](preview/mir-43.png) · [Movie](video/mir-43.mp4?raw=1) | 13.4 → 16.9 |
 | [0.44.0](#v44) | Coastal swell | [Still](preview/mir-44.png) · [Movie](video/mir-44.mp4?raw=1) | 10.1 → 10.1 |
+| [0.45.0](#v45) | Fresh snow tracks | [Still](preview/mir-45.png) · [Movie](video/mir-45.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## Original studies
@@ -259,3 +260,20 @@ The water now breaks up the tower reflections with travelling swells. Look for w
 Matched 480 poses, cameras and instrument readings. Verified the original return and the `surf` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `coast build/check44 8d15b9e1bc8e 0.44.0 6 surf`.
 
 ![Coastal swell at 6 s, 0.43.0 on the left and 0.44.0 on the right](preview/mir-44.png)
+
+<a id="v45"></a>
+
+## 0.45.0 · Fresh snow tracks
+
+**[rally · 20 s comparison video](video/mir-45.mp4?raw=1)** · 0.44.0 → 0.45.0 · Still at 5 s.
+
+Follow the grooves behind the rear wheels as the driver crosses the older parallel tracks. Raised edges frame darker, compacted snow. The strip stores a local visual impression, leaving traction and collision geometry unchanged. The older grooves remain visible ahead.
+
+| Version | Median ms | p95 ms | Over 16.67 ms / intervals |
+| --- | ---: | ---: | ---: |
+| 0.44.0 | 6.6 | 10.0 | 7 / 3483 |
+| 0.45.0 | 6.6 | 10.0 | 14 / 3402 |
+
+Matched 480 poses, cameras and instrument readings. Verified the original return and the `ruts` switch. [Run the procedure](../examples/make-it-real/README.md#release-comparisons) with `rally build/check45 3d920f5e681c 0.45.0 5 ruts`.
+
+![Fresh snow tracks at 5 s, 0.44.0 on the left and 0.45.0 on the right](preview/mir-45.png)

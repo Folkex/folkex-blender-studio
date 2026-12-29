@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.45.0 · Fresh snow tracks · 29 December 2026
+
+- Press four wheel paths into the road from live controls or recorded poses and vary the compacted snow with slip.
+- See the [matched comparison and validation](docs/interactive.md#v45).
+
 ## 0.44.0 · Coastal swell · 29 December 2026
 
 - Displace the water surface with directional waves and blend slope, foam and angle-dependent reflections in the port flight.

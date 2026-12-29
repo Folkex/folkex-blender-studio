@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
+import {wheelSnow,trackGLSL} from "../../skills/folkex-blender-studio/scripts/impressions.mjs";
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {carTrim} from "./trim-data.mjs";
@@ -13,7 +14,8 @@ import {coupe} from "./coupe.mjs";
 export function create(T,renderer){
   const world=new T.Scene(),camera=new T.PerspectiveCamera(55,16/9,.25,650);
   const rand=random(197),sky=winterSky(T),track=treadMap(T),post=roadFinish(T,renderer,1280,720);
-  const car=coupe(T),field=new T.Group();
+  const car=coupe(T),field=new T.Group(),player=driver();
+  const cuts=wheelSnow(T,player,car.wheels.map(o=>o.position),center,slope);
   const kit=trim(T,car.root,carTrim);world.add(car.root,field);
   const sun=new T.DirectionalLight(0xffdfad,2.2);
   sun.position.set(40,29,-60);world.add(sun,new T.HemisphereLight(0xd1e8ff,0xa6c8e5,.86));
@@ -26,8 +28,8 @@ export function create(T,renderer){
   const flags={rough:{value:false},shine:{value:false},detail:{value:false},glass:{value:false},lamps:{value:false},origin:{value:new T.Vector2()}};
   const snow=new T.MeshStandardMaterial({color:0xf4f8ff,roughness:.91,normalMap:track});
   snow.onBeforeCompile=s=>{
-    Object.assign(s.uniforms,flags);
-    s.fragmentShader=`uniform bool rough,shine,detail,glass,lamps;uniform vec2 origin; varying vec2 road;
+    Object.assign(s.uniforms,flags,cuts.uniforms);
+    s.fragmentShader=trackGLSL+`uniform bool rough,shine,detail,glass,lamps;uniform vec2 origin; varying vec2 road;
       float grain(vec2 p){
         vec2 a=floor(p),f=fract(p);f=f*f*(3.-2.*f);
         vec4 r=fract(sin(dot(a,vec2(53.2,27.1))+vec4(0.,53.2,27.1,80.3))*3298.3);
@@ -40,10 +42,15 @@ export function create(T,renderer){
         float ice=1.-smoothstep(.12,.39,line);
         if(detail)diffuseColor.rgb*=vec3(.85,.91,1.)*(.63+.54*n);
         if(rough)diffuseColor.rgb*=mix(vec3(1.),vec3(.48,.62,.81),ice);
-        if(glass&&road.y>260.&&road.y<370.&&abs(road.x)<5.15&&n<.64&&line>.16)discard;
+        vec2 wheel=pressure(road);
+        float tread=.83+.17*sin(road.y*53.+abs(road.x)*18.);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.086,.173,.267)*tread,wheel.x*.83);
+        diffuseColor.rgb+=vec3(.43,.44,.46)*wheel.y;
+        if(wheel.x<.1&&glass&&road.y>260.&&road.y<370.&&abs(road.x)<5.15&&n<.64&&line>.16)discard;
       `).replace("#include <roughnessmap_fragment>",`
         #include <roughnessmap_fragment>
         if(rough)roughnessFactor=mix(.92,.115,ice);
+        roughnessFactor=mix(roughnessFactor,.187,wheel.x);
       `).replace("#include <emissivemap_fragment>",`
         #include <emissivemap_fragment>
         float head=road.y-origin.y;
@@ -54,8 +61,8 @@ export function create(T,renderer){
         if(shine)totalEmissiveRadiance+=vec3(.48,.25,.12)*smoothstep(4.8,6.3,abs(road.x))*
           (1.-smoothstep(6.3,8.,abs(road.x)))*smoothstep(-.5,.5,normal.x);
       `);
-    s.vertexShader="attribute vec2 route; varying vec2 road;\n"+s.vertexShader.replace("#include <begin_vertex>",
-      "#include <begin_vertex>\nroad=route;");
+    s.vertexShader=trackGLSL+"attribute vec2 route; varying vec2 road;\n"+s.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\nroad=route;vec2 mark=pressure(route);transformed.y+=.045*mark.y-.022*mark.x;");
   };
   const u=[],road=[],pos=[],flat=[],index=[];
   for(let i=0;i<=820;i++){
@@ -190,7 +197,7 @@ export function create(T,renderer){
   function draw(p,e,before,tier="ultra"){
     forest(p.d,tier);
     const v=before?{}:e;
-    weather.update(v.wear,.85);kit.root.visible=!!v.trim;
+    cuts.update(p,v.ruts);weather.update(v.wear,.85);kit.root.visible=!!v.trim;
     const {x,d,t}=p;
     const here=center(d)+x;flags.lamps.value=!!v.beams;flags.origin.value.set(x,d);
     car.root.position.set(here,.015,-d);
@@ -222,7 +229,7 @@ export function create(T,renderer){
     }
     post.render(world,camera,v,p.speed);
   }
-  return {world,...driver(),adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

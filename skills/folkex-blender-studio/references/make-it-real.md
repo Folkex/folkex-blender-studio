@@ -140,6 +140,10 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Fresh snow tracks
+
+Use [impressions.mjs](../scripts/impressions.mjs). Use `wheelSnow(T, driver, offsets, center, slope)` with the four wheel centres in vehicle space. Forward `step` and `reset` through this wrapper and pass the original pose to `update`. Bind the uniforms and `trackGLSL` to the road. The strip follows 28 metres behind the player. Dispose the data texture when unloading. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v45).
+
 ### Coastal swell
 
 Use [swell.mjs](../scripts/swell.mjs). The `channelWater` layer uses `surfGrid`, `swell` and `crest` with the `surf` flag. Keep `waves` for smaller ripples and `reflections` for screen-space tracing. Match the foam mask to the quay location in metres. Reuse the existing reflection pass and dispose the water layer when unloading the port. [Release evidence](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v44).

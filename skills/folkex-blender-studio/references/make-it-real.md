@@ -320,6 +320,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Contrasting headlands and coves.** Use inletBanks on the indexed shore, retain the original survey mesh and place roots on the returned geometry. Shared midpoints divide each triangle into four. Water-crossing triangles retain their plane. Verify longitudinal limits in the host and use the inletShape switch to return to the old shore. Use areaFraction 0.25 on the four children of a uniformly divided triangle to keep planting density independent of tessellation. [See 0.115.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v115).
 
+**Frost breaks on clear ice.** Share iceCoverageGLSL between the planar opening, colour, roughness and normal strength. Supply filtered grain and the pressure pair in road space. Keep the finite reflector inside the road surface. The glassFraction helper tests the same transition. Leave grip and braking with the host. [See 0.116.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v116).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

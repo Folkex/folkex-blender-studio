@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.116.0 · Frost breaks on clear ice · 29 December 2026
+
+- Wheel pressure, frost grain and a broad drift field now cut through the road reflection. Glaze and loose powder take separate roughness and relief.
+- [Matched image, film and timings](docs/interactive.md#v116).
+
 ## 0.115.0 · Contrasting headlands and coves · 29 December 2026
 
 - A recessed headland and a steeper exposed bank break the matching flights of steps at the harbour entrance. Trees and ground cover use the new triangles.

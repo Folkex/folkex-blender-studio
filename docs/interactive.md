@@ -91,6 +91,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.113.0](#v113) | Rocky ground and gravel on the banks | [Still](preview/mir-113.png) · [Movie](video/mir-113.mp4?raw=1) | 13.4 → 13.4 |
 | [0.114.0](#v114) | Runoff, mineral stains and lichen | [Still](preview/mir-114.png) · [Movie](video/mir-114.mp4?raw=1) | 13.4 → 13.4 |
 | [0.115.0](#v115) | Contrasting headlands and coves | [Still](preview/mir-115.png) · [Movie](video/mir-115.mp4?raw=1) | 10.1 → 10.1 |
+| [0.116.0](#v116) | Frost breaks on clear ice | [Still](preview/mir-116.png) · [Movie](video/mir-116.mp4?raw=1) | 6.7 → 6.8 |
 <!-- ledger -->
 
 ## From 0.95 to 0.110
@@ -2635,3 +2636,38 @@ An earlier unshipped subdivision created too many tree candidates and drew 8,952
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `inletShape` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check115 d9c76314e689 0.115.0 0.6 inletShape`.
 
 ![Contrasting headlands and coves at 0.6 s, 0.114.0 left and 0.115.0 right](preview/mir-115.png)
+
+<a id="v116"></a>
+
+## 0.116.0 · Frost breaks on clear ice
+
+**[rally · 20 s comparison video](video/mir-116.mp4?raw=1)** · 0.115.0 → 0.116.0 · Still at 10.4 s.
+
+Wheel pressure, frost grain and a broad drift field now cut through the road reflection. Glaze and loose powder take separate roughness and relief. Look under the bumper at 10.4 s. Follow the reflection through the broken frost at entry and verify that it disappears once the wheels leave the patch.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.115.0 | 3.4 | 6.7 | 4 / 4588 | 2,648,832 | 308 | 61.0% |
+| 0.116.0 | 3.4 | 6.8 | 4 / 4532 | 2,648,832 | 308 | 61.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 10.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.115.0 | 1 | 3.3 | 6.7 | 0 / 5173 | 51.6% |
+| 0.115.0 | 2 | 3.4 | 6.7 | 4 / 4588 | 61.0% |
+| 0.115.0 | 3 | 3.4 | 6.7 | 1 / 4685 | 58.9% |
+| 0.116.0 | 1 | 3.4 | 6.8 | 4 / 4532 | 61.2% |
+| 0.116.0 | 2 | 3.4 | 10.0 | 11 / 4072 | 67.9% |
+| 0.116.0 | 3 | 3.4 | 6.8 | 2 / 4399 | 62.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 9.9 ms (843 frames) · Medium 10.1 ms (600 frames) · High 16.7 ms (459 frames) · Ultra 16.6 ms (497 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 13 late intervals in 3162. Tier counts {'high': 3162}. · [Ice without the planar reflection at 9.5 s](preview/mir-116-matte-9.5.png) · [Ice without the planar reflection at 10.4 s](preview/mir-116-matte-10.4.png) · [Ice without the planar reflection at 12 s](preview/mir-116-matte-12.png)
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `blackIce` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check116 a046802e6880 0.116.0 10.4 blackIce`.
+
+![Frost breaks on clear ice at 10.4 s, 0.115.0 left and 0.116.0 right](preview/mir-116.png)

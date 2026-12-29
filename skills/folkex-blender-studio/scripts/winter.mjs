@@ -174,3 +174,18 @@ export function snowBeams(T){
     xyz.needsUpdate=rgb.needsUpdate=true;
   },dispose(){root.removeFromParent();g.dispose();m.dispose()}};
 }
+
+// Return clear fraction for paired powder, ruts and a finite planar ice patch.
+// Call with filtered grain in [0,1]. Project onto the same road coordinates as pressure().
+export const iceCoverageGLSL=`
+  float iceCoverage(float extent,float grainValue,float drift,vec2 pressure){
+    float clear=extent*(.655+.70*(drift-.5))-.36*pressure.x-.48*pressure.y;
+    float frost=.38+.41*grainValue;
+    return smoothstep(frost-.19,frost+.12,clear);
+  }`;
+export function glassFraction(extent,grain,drift,compression,ridge){
+  if(![extent,grain,drift,compression,ridge].every(Number.isFinite))throw TypeError("Expected finite ice samples");
+  const k=extent*(.655+.70*(drift-.5))-.36*compression-.48*ridge;
+  const u=Math.max(0,Math.min(1,(k-(.38+.41*grain-.19))/.31));
+  return u*u*(3-2*u);
+}

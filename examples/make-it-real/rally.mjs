@@ -12,7 +12,7 @@ import {planting,nursery,bankHeight} from "../../skills/folkex-blender-studio/sc
 import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {CSM} from "three/addons/csm/CSM.js";
 import {Reflector} from "three/addons/objects/Reflector.js";
-import {pressureSnow,compaction,snowBeams,winterLayers,treadMap,sprayRate,winterSky,roadFinish} from "../../skills/folkex-blender-studio/scripts/winter.mjs";
+import {iceCoverageGLSL,pressureSnow,compaction,snowBeams,winterLayers,treadMap,sprayRate,winterSky,roadFinish} from "../../skills/folkex-blender-studio/scripts/winter.mjs";
 import {driver,random,center,slope,clamp} from "./track.mjs";
 import {coupe} from "./coupe.mjs";
 
@@ -33,11 +33,11 @@ export function create(T,renderer){
   csm.fade=true;csm.updateFrustums();
   for(const l of csm.lights){l.color.set(0xffdfad);l.shadow.normalBias=.032}
   renderer.shadowMap.type=T.PCFSoftShadowMap;
-  const flags={glaze:{value:false},spindrift:{value:false},powder:{value:false},loadFactor:{value:1},rough:{value:false},shine:{value:false},detail:{value:false},glass:{value:false},lamps:{value:false},origin:{value:new T.Vector2()}};
+  const flags={blackIce:{value:false},glaze:{value:false},spindrift:{value:false},powder:{value:false},loadFactor:{value:1},rough:{value:false},shine:{value:false},detail:{value:false},glass:{value:false},lamps:{value:false},origin:{value:new T.Vector2()}};
   const snow=new T.MeshStandardMaterial({color:0xf4f8ff,roughness:.91,normalMap:track});
   snow.onBeforeCompile=s=>{
     Object.assign(s.uniforms,flags,cuts.uniforms);
-    s.fragmentShader=trackGLSL+pressureSnow+`uniform bool powder,spindrift,glaze;uniform float loadFactor;uniform bool rough,shine,detail,glass,lamps;uniform vec2 origin; varying vec2 road;
+    s.fragmentShader=trackGLSL+pressureSnow+iceCoverageGLSL+`uniform bool blackIce,powder,spindrift,glaze;uniform float loadFactor;uniform bool rough,shine,detail,glass,lamps;uniform vec2 origin; varying vec2 road;
       float grain(vec2 p){
         vec2 a=floor(p),f=fract(p);f=f*f*(3.-2.*f);
         vec4 r=fract(sin(dot(a,vec2(53.2,27.1))+vec4(0.,53.2,27.1,80.3))*3298.3);
@@ -80,7 +80,18 @@ export function create(T,renderer){
           diffuseColor.rgb*=1.-.22*wheel.x*(1.-.62*tread);
           diffuseColor.rgb+=vec3(.081,.084,.09)*(wheel.y+ridge)*(1.-n);
         }
-        if(wheel.x<.1&&glass&&road.y>260.&&road.y<370.&&abs(road.x)<5.15&&n<iceThreshold&&line>.16)discard;
+        float coverage=0.;
+        if(blackIce){
+          float drift=.68*grain(road*vec2(.68,.29))+.32*grain(road*vec2(2.3,.98));
+          coverage=iceCoverage(extent,n,drift,wheel);
+          float trackEdge=clamp(wheel.y+.55*wheel.x,0.,1.);
+          float powderEdge=smoothstep(3.2,5.6,abs(road.x)+.67*n);
+          vec3 frost=vec3(.095,.194,.297)*(.71+.44*n);
+          diffuseColor.rgb*=mix(.84+.22*n,1.11,powderEdge);
+          diffuseColor.rgb=mix(diffuseColor.rgb,frost,.87*coverage);
+          diffuseColor.rgb+=vec3(.22,.24,.27)*trackEdge*(1.-coverage);
+          if(glass&&coverage>.65+.17*(n-.5)&&wheel.y<.45)discard;
+        }else if(wheel.x<.1&&glass&&road.y>260.&&road.y<370.&&abs(road.x)<5.15&&n<iceThreshold&&line>.16)discard;
       `).replace("#include <roughnessmap_fragment>",`
         #include <roughnessmap_fragment>
         if(rough)roughnessFactor=mix(.92,.115,ice);
@@ -91,6 +102,10 @@ export function create(T,renderer){
           roughnessFactor=mix(roughnessFactor,.24+.27*tread,wheel.x);
           roughnessFactor=mix(roughnessFactor,.98,clamp(ridge+wheel.y,0.,1.));
         }
+        if(blackIce&&rough){
+          float pack=clamp(.78*wheel.x+.43*granular.y,0.,1.);
+          roughnessFactor=mix(.93-.41*pack,.093+.047*n,coverage);
+        }
       `).replace("#include <normal_fragment_maps>",`
         #include <normal_fragment_maps>
         if(powder){
@@ -99,6 +114,7 @@ export function create(T,renderer){
           float det=dot(dx,a);
           vec3 slope=dFdx(granular.x)*a+dFdy(granular.x)*b;
           float falloff=1.-smoothstep(14.,47.,length(vViewPosition));
+          if(blackIce)falloff*=1.21-.98*coverage;
           normal=normalize(normal-.84*falloff*sign(det)*slope/max(abs(det),.000001));
         }
       `).replace("#include <emissivemap_fragment>",`
@@ -137,8 +153,22 @@ export function create(T,renderer){
   });
   const bed=new T.Mesh(terrain[1],snow);bed.receiveShadow=true;world.add(bed);
   const mirror=new Reflector(new T.PlaneGeometry(75,111),{textureWidth:768,textureHeight:432,color:0xd5e8fd});
-  mirror.material.fragmentShader=mirror.material.fragmentShader.replace("blendOverlay( base.rgb, color )",
-    "mix(vec3(.28,.43,.61),base.rgb,.32)");
+  mirror.material.uniforms.blackIce=flags.blackIce;
+  mirror.material.fragmentShader="uniform bool blackIce;\n"+mirror.material.fragmentShader.replace("blendOverlay( base.rgb, color )",
+    "mix(vec3(.28,.43,.61),base.rgb,blackIce?.71:.32)");
+  mirror.material.vertexShader="varying vec2 floe;\n"+mirror.material.vertexShader.replace(
+    "vUv = textureMatrix", "floe=position.xy; vUv = textureMatrix");
+  mirror.material.fragmentShader="varying vec2 floe;\n"+mirror.material.fragmentShader.replace(
+    "vec4 base = texture2DProj( tDiffuse, vUv );",`
+      vec4 sampleCoord=vUv;
+      if(blackIce){
+        float frost=sin(11.2*floe.y+1.7*sin(8.4*floe.x))+cos(17.1*floe.x-5.7*floe.y);
+        vec2 ripple=vec2(.26*sin(5.9*floe.x+frost),frost);
+        sampleCoord.xy+=vUv.w*.00185*ripple;
+      }
+      vec4 base=texture2DProj(tDiffuse,sampleCoord);`);
+  if(!mirror.material.fragmentShader.includes("vec4 sampleCoord")||
+     !mirror.material.vertexShader.includes("floe=position.xy"))throw Error("Incompatible reflector shader");
   mirror.rotation.x=-Math.PI/2;mirror.position.set(0,-.009,-315);world.add(mirror);
   const item=new T.Object3D();
   function scatter(geometry,color,items,group=field){
@@ -268,7 +298,7 @@ export function create(T,renderer){
     glacial.update(v.outcrops&&v.alpine&&v.drifts,true);
     ridges.update(v.talus,v.localStone);
     ridges.root.visible=!!(v.alpine&&v.drifts);hills.visible=!ridges.root.visible;
-    flags.glaze.value=!!v.glaze;
+    flags.blackIce.value=!!v.blackIce;flags.glaze.value=!!v.glaze;
     const load=cuts.update(p,v.ruts,v.glaze);
     weather.update(v.wear,v.glaze?load:.85,v.lacquer,v.panels);kit.root.visible=!!v.trim;
     const {x,d,t}=p;
@@ -310,7 +340,7 @@ export function create(T,renderer){
     if(v.sheet&&v.sunlight&&v.sky)world.fog.density*=.948;
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",ready:library.ready,owned:[shade,snowAir,winterSun,library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["glaze","Glaze and wheel deposits"],["tips","Broken boughs and lee snow"],["localStone","Wind-cut snow caps"],["range","Distance budgets"],["sunlight","Snow in headlight beams"],["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",ready:library.ready,owned:[shade,snowAir,winterSun,library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["blackIce","Frost, ruts and clear ice"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["glaze","Glaze and wheel deposits"],["tips","Broken boughs and lee snow"],["localStone","Wind-cut snow caps"],["range","Distance budgets"],["sunlight","Snow in headlight beams"],["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

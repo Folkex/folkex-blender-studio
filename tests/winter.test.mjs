@@ -27,3 +27,15 @@ test("the driver and the recorded route have deterministic contact and timing",(
   assert.ok(p.contacts>0&&p.x<=4.4);
   assert.equal(p.t,20);
 });
+
+import {glassFraction} from "../skills/folkex-blender-studio/scripts/winter.mjs";
+test("frost masks the reflection at the bank and inside wheel ridges",()=>{
+  assert.equal(glassFraction(0,0,1,0,0),0);
+  assert.equal(glassFraction(1,.4,.6,0,0),1);
+  assert.equal(glassFraction(1,.45,.6,1,1),0);
+  assert.throws(()=>glassFraction(NaN,.4,.6,0,0));
+  for(let j=0;j<100;j++){
+    const sample=u=>glassFraction(u,.44,.5,.05,0);
+    assert.ok(sample(j/100)<=sample((j+1)/100));
+  }
+});

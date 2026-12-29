@@ -5968,5 +5968,155 @@ export const releases=[
         "frames": 611
       }
     ]
+  },
+  {
+    "id": "116",
+    "topic": "Ice Run",
+    "name": "Frost breaks on clear ice",
+    "demo": "rally",
+    "time": 10.4,
+    "release": "0.116.0",
+    "before": "0.115.0",
+    "after": "0.116.0",
+    "note": "Wheel pressure, frost grain and a broad drift field now cut through the road reflection. Glaze and loose powder take separate roughness and relief.",
+    "tip": "Look under the bumper at 10.4 s. Follow the reflection through the broken frost at entry and verify that it disappears once the wheels leave the patch.",
+    "base": "a046802e6880",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 4,
+        "frames": 4588
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 4,
+        "frames": 4532
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5173,
+          "systemBusy": 51.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 4,
+          "frames": 4588,
+          "systemBusy": 61
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4685,
+          "systemBusy": 58.9
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 4,
+          "frames": 4532,
+          "systemBusy": 61.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 11,
+          "frames": 4072,
+          "systemBusy": 67.9
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 2,
+          "frames": 4399,
+          "systemBusy": 62.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 308,
+        "triangles": 2648832,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 308,
+        "triangles": 2648832,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3162
+      },
+      "intervals": 3162,
+      "median": 6.6,
+      "p95": 10.1,
+      "missed": 13
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 9.9,
+        "frames": 843
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 600
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 459
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 497
+      }
+    ]
   }
 ];

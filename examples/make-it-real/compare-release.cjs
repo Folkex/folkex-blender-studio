@@ -229,7 +229,7 @@ async function run(){
     },{effect,time});
     console.log(device,prior,version,proof);
     assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
-    const checkpoints={chase:[.4,2.6,4.9,6,9.8,16.7],rally:[5,8.1,10.4,12,12.8],coast:[.6,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5]};
+    const checkpoints={chase:[.4,2.6,4.9,6,9.8,16.7],rally:[5,8.1,9.5,10.4,12,12.8,16.7],coast:[.6,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5]};
     for(const t of checkpoints[scene]){
       if(t===time)continue;
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
@@ -314,6 +314,16 @@ async function run(){
         return canvas.toDataURL().split(",")[1];
       });
       fs.writeFileSync(path.join(out,"review.png"),Buffer.from(sheet,"base64"));
+    }
+    if(effect==="blackIce"){
+      for(const t of [9.5,10.4,12]){
+        const image=await page.evaluate(t=>{
+          const v=views[1],d=demos[1],b=v.ownerDocument.querySelector('#layers input[name="reflection"]');
+          d.seek(false,t);b.click();const frame=v.toDataURL().split(",")[1];b.click();
+          return frame;
+        },t);
+        fs.writeFileSync(path.join(out,"matte-"+t+".png"),Buffer.from(image,"base64"));
+      }
     }
     if(["windDetail","spindrift","tips"].includes(effect)){
       for(const t of scene==="chase"?[4.9,6]:[5,8.1,10.4,12]){

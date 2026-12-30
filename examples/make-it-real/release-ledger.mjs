@@ -11521,5 +11521,155 @@ export const releases=[
         "frames": 611
       }
     ]
+  },
+  {
+    "id": "153",
+    "topic": "Ice Run",
+    "name": "Broken tread edges and canopy shade",
+    "demo": "rally",
+    "time": 9.5,
+    "release": "0.153.0",
+    "before": "0.152.0",
+    "after": "0.153.0",
+    "note": "Wheel history and slip vary the banks of each rut. Frost interrupts the ice gloss and the road takes a cooler tint where the canopy blocks direct light.",
+    "tip": "Watch the wheel marks and reflection between 8.1 and 10.4 s, then follow the return to snow at 12.8 s. The roughness view hides the mirror to expose the broken edges.",
+    "base": "98d097b2a980",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 11,
+        "frames": 3066
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 13,
+        "frames": 3039
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 11,
+          "frames": 3066,
+          "systemBusy": 89.9
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 8,
+          "frames": 3361,
+          "systemBusy": 77.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 19,
+          "frames": 2945,
+          "systemBusy": 86.9
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 19,
+          "frames": 2903,
+          "systemBusy": 93
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 13,
+          "frames": 3039,
+          "systemBusy": 89
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 3350,
+          "systemBusy": 77.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 319,
+        "triangles": 2438829,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 319,
+        "triangles": 2438829,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2418
+      },
+      "intervals": 2418,
+      "median": 6.7,
+      "p95": 13.4,
+      "missed": 33
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 1,
+        "peak": 1
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 934
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 496
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.8,
+        "frames": 401
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 389
+      }
+    ]
   }
 ];

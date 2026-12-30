@@ -396,6 +396,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Rooted winter cuts and uneven snow loads.** Enable cutBanks with localStone, drifts, talus and alpine. Use the active road height query. Pass both original and replanted trunk rows to snowCut when the roots control can change. Pair snowLoad and tips with the planted conifers to see their exposed branches. The road mesh and marker locations remain fixed. [See 0.152.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v152).
 
+**Broken tread edges and canopy shade.** Use treadBreak with ruts, powder, shadows, blackIce and pressedIce. Stamp the same four wheel histories into the existing strip. Share pressure between the vertex and fragment stages and shade from incident light. Keep the two contact plumes, steering and surface physics unchanged. [See 0.153.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v153).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

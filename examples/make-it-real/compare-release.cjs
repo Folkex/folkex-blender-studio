@@ -433,7 +433,7 @@ async function run(){
         fs.writeFileSync(path.join(out,"matte-"+t+".png"),Buffer.from(image,"base64"));
       }
     }
-    if(effect==="contactWake"){
+    if(effect==="contactWake"||effect==="treadBreak"){
       // Run the same live inputs on both builds in a single browser task.
       // Pause synchronously so requestAnimationFrame cannot add an extra step.
       for(const [name,keys,settle] of [["coast",[],0],["brake",["ArrowDown"],0],
@@ -457,14 +457,14 @@ async function run(){
       }
       check();
     }
-    if(effect==="pressedIce"){
+    if(effect==="pressedIce"||effect==="treadBreak"){
       for(const t of [8.1,9.5,10.4]){
         const channel=await page.evaluate(t=>drawPair(t,960,true,"roughness"),t);
         fs.writeFileSync(path.join(out,"roughness-"+t+".png"),Buffer.from(channel,"base64"));
       }
       check();
     }
-    if(["cutBanks","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
+    if(["treadBreak","cutBanks","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
       for(const t of scene==="chase"?[.4,2.6,4.9,6]:[5,8.1,10.4,12]){
         const still=await page.evaluate(({scene,t})=>{
           const boxes=views.map(v=>v.ownerDocument.querySelector('#layers input[name="'+(scene==="rally"?"blur":"motion")+'"]'));

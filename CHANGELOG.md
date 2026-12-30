@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.153.0 · Broken tread edges and canopy shade · 30 December 2026
+
+- Wheel history and slip vary the banks of each rut. Frost interrupts the ice gloss and the road takes a cooler tint where the canopy blocks direct light.
+- [Matched image, film and timings](docs/interactive.md#v153).
+
 ## 0.152.0 · Rooted winter cuts and uneven snow loads · 30 December 2026
 
 - Dark rock breaks through the road cut beneath uneven snow caps. More needles show through the windward edges and the snow load bends individual branch tips.

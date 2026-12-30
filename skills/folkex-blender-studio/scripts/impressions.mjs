@@ -92,6 +92,7 @@ export function wheelSnow(T,driver,wheels,center,slope){
 export const trackGLSL=`
   uniform sampler2D wheelStrip;
   uniform float stripStart,compression;
+  uniform bool treadBreak;
   vec2 pressure(vec2 q){
     float k=(q.y-stripStart)*8.;
     if(compression<=0.||k<0.||k>=255.)return vec2(0.);
@@ -99,6 +100,13 @@ export const trackGLSL=`
     vec4 b=texelFetch(wheelStrip,ivec2(int(k)+1,0),0);
     vec4 w=abs(q.x-mix(a,b,fract(k)));
     float d=min(min(w.x,w.y),min(w.z,w.w));
+    // Perturb only the outer tread edges. Keep the measured wheel centres fixed.
+    if(treadBreak){
+      float churn=sin(9.7*q.y+2.8*q.x)+.57*sin(24.6*q.y-7.1*q.x)+.33*sin(41.*q.y);
+      float slip=clamp((compression-.79)/.21,0.,1.);
+      float reach=smoothstep(.044,.165,d);
+      d=max(0.,d+reach*(.023*churn-.054*slip));
+    }
     float groove=(1.-smoothstep(.112,.177,d))*compression;
     float lip=(1.-smoothstep(.017,.082,abs(d-.194)))*compression;
     return vec2(groove,lip);

@@ -128,6 +128,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.150.0](#v150) | Recessed suites and moving reflections | [Still](preview/mir-150.png) · [Movie](video/mir-150.mp4?raw=1) | 13.2 → 13.3 |
 | [0.151.0](#v151) | Quay paving and shop thresholds | [Still](preview/mir-151.png) · [Movie](video/mir-151.mp4?raw=1) | 9.9 → 10.0 |
 | [0.152.0](#v152) | Rooted winter cuts and uneven snow loads | [Still](preview/mir-152.png) · [Movie](video/mir-152.mp4?raw=1) | 10.1 → 10.0 |
+| [0.153.0](#v153) | Broken tread edges and canopy shade | [Still](preview/mir-153.png) · [Movie](video/mir-153.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4706,3 +4707,55 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `cutBanks` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check152 de92f1b292d1 0.152.0 8.1 cutBanks`.
 
 ![Rooted winter cuts and uneven snow loads at 8.1 s, 0.151.0 left and 0.152.0 right](preview/mir-152.png)
+
+<a id="v153"></a>
+
+## 0.153.0 · Broken tread edges and canopy shade
+
+**[rally · 20 s comparison video](video/mir-153.mp4?raw=1)** · 0.152.0 → 0.153.0 · Still at 9.5 s.
+
+Wheel history and slip vary the banks of each rut. Frost interrupts the ice gloss and the road takes a cooler tint where the canopy blocks direct light. Watch the wheel marks and reflection between 8.1 and 10.4 s, then follow the return to snow at 12.8 s. The roughness view hides the mirror to expose the broken edges.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.152.0 | 6.6 | 10.1 | 11 / 3066 | 2,438,829 | 319 | 89.9% |
+| 0.153.0 | 6.7 | 10.1 | 13 / 3039 | 2,438,829 | 319 | 89.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 1 changed channels (peak 1), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.152.0 | 1 | 6.6 | 10.1 | 11 / 3066 | 89.9% |
+| 0.152.0 | 2 | 6.6 | 10.0 | 8 / 3361 | 77.4% |
+| 0.152.0 | 3 | 6.7 | 10.1 | 19 / 2945 | 86.9% |
+| 0.153.0 | 1 | 6.7 | 10.1 | 19 / 2903 | 93.0% |
+| 0.153.0 | 2 | 6.7 | 10.1 | 13 / 3039 | 89.0% |
+| 0.153.0 | 3 | 6.6 | 10.0 | 7 / 3350 | 77.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (934 frames) · Medium 13.4 ms (496 frames) · High 16.8 ms (401 frames) · Ultra 16.7 ms (389 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 33 late intervals in 2418. Tier counts {'high': 2418}.
+
+[8.1 s](preview/mir-153-at-8.1.png) · [10.4 s](preview/mir-153-at-10.4.png) · [12.8 s](preview/mir-153-at-12.8.png) · [Roughness at 8.1 s](preview/mir-153-roughness-8.1.png) · [Roughness at 9.5 s](preview/mir-153-roughness-9.5.png) · [Roughness at 10.4 s](preview/mir-153-roughness-10.4.png) · [Sharp view at 10.4 s](preview/mir-153-sharp-10.4.png) · [Coasting](preview/mir-153-wheel-coast.png) · [Braking](preview/mir-153-wheel-brake.png) · [Steering](preview/mir-153-wheel-slip.png) · [Recovery](preview/mir-153-wheel-settled.png)
+
+At 9.5 s, 196,148 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Live comparisons cover coasting, braking, steering and recovery. The slip values at the four captures were 0.144, 0.741, 0.792 and 0.202. The scripted comparison reported zero edge contacts for these four cases. The High still retained 319 calls and 2,438,829 submitted triangles. The sharp image disables the motion pass.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 1 / 3310 | high 3310 | 2,006,528 |
+| 40 | 10.0 | 6 / 3547 | high 3547 | 2,006,528 |
+| 60 | 10.0 | 9 / 3580 | high 3580 | 2,006,528 |
+| 80 | 10.1 | 13 / 2990 | high 2990 | 2,006,528 |
+| 100 | 10.0 | 10 / 3175 | high 3175 | 2,006,528 |
+| 120 | 10.1 | 11 / 3049 | high 3049 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `treadBreak` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check153 98d097b2a980 0.153.0 9.5 treadBreak`.
+
+![Broken tread edges and canopy shade at 9.5 s, 0.152.0 left and 0.153.0 right](preview/mir-153.png)

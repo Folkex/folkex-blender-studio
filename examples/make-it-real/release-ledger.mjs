@@ -14226,5 +14226,156 @@ export const releases=[
         "frames": 382
       }
     ]
+  },
+  {
+    "id": "171",
+    "topic": "Mountain pursuit",
+    "name": "A lower spur at the left bend",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.171.0",
+    "before": "0.170.0",
+    "after": "0.171.0",
+    "note": "Cut a hollow across the upper fin, extended a lower spur into the left bank and resampled the shelf vegetation on the new surface.",
+    "tip": "Track the left edge against the treetops as the wing passes. The shoulder comes into view before the recess behind the crest.",
+    "base": "70b3ddee5208",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.4,
+        "p95Ms": 16.8,
+        "overBudget": 262,
+        "frames": 1408
+      },
+      {
+        "medianMs": 13.4,
+        "p95Ms": 16.7,
+        "overBudget": 293,
+        "frames": 1427
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.8,
+          "overBudget": 262,
+          "frames": 1408,
+          "systemBusy": 94.6
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 148,
+          "frames": 1559,
+          "systemBusy": 80.4
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 17.1,
+          "overBudget": 385,
+          "frames": 1339,
+          "systemBusy": 93.4
+        }
+      ],
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 207,
+          "frames": 1469,
+          "systemBusy": 89.3
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.7,
+          "overBudget": 293,
+          "frames": 1427,
+          "systemBusy": 87.5
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 509,
+          "frames": 1239,
+          "systemBusy": 99.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 256,
+        "triangles": 2596290,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 253,
+        "triangles": 2601180,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 301,
+        "medium": 1507
+      },
+      "intervals": 1808,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 144
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 1906,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.3,
+        "frames": 433
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 370
+      },
+      {
+        "level": "high",
+        "p95Ms": 20.1,
+        "frames": 236
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 22.7,
+        "frames": 224
+      }
+    ]
   }
 ];

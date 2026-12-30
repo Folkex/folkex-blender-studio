@@ -926,6 +926,65 @@ export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms
   },dispose(){root.removeFromParent();g.dispose()}};
 }
 
+// Project the backslope onto the actual bedded bank triangles. Unlike the
+// analytic terrain sampler, these include the local ribs and bench offsets.
+export function bankShoulder(T,wall,terrain,bend){
+  const base=wall.root.geometry,copy=base.clone(),v=copy.attributes.position;
+  const range=wall.ranges.find(site=>site.at===1103&&site.side===-1);
+  if(!range||range.form!=="fin")throw RangeError("Missing left bend fin");
+  const {start,end,stride,at,side}=range;
+  const g=terrain.root.children[0].geometry,p=g.attributes.position,ix=g.index;
+  const tris=[],point=i=>new T.Vector3().fromBufferAttribute(p,i);
+  for(let i=0;i<ix.count;i+=3){
+    const k=ix.getX(i);
+    if(Math.abs(-p.getZ(k)-at)>110||Math.abs(p.getX(k)-bend(-p.getZ(k)))>185)continue;
+    tris.push([point(k),point(ix.getX(i+1)),point(ix.getX(i+2))]);
+  }
+  const ray=new T.Ray(new T.Vector3(),new T.Vector3(0,-1,0)),hit=new T.Vector3();
+  function seat(x,d){
+    ray.origin.set(x,1200,-d);
+    let top=-Infinity;
+    for(const [a,b,c] of tris)if(ray.intersectTriangle(a,b,c,false,hit))top=Math.max(top,hit.y);
+    if(!Number.isFinite(top))throw RangeError("Missing shoulder support");
+    return top;
+  }
+  const {tilt}=rockUnit(at,side),noise=field(171),supports=[];
+  // The front of the fin, shelf roots, lip and toe keep their indices.
+  // Carry the dip across the hollow to a lower, offset secondary crest.
+  const rows=(end-start)/stride;
+  for(let i=0;i<rows;i++){
+    const k=start+i*stride+12,u=2*i/(rows-1)-1;
+    const d=-v.getZ(k),r=side*(v.getX(k)-bend(d)),y=v.getY(k);
+    const q=noise(d*.186,at),s=at+54*u+6+tilt*9;
+    const ramp=Math.max(0,1-Math.pow(Math.abs(u),4));
+    const crest=Math.exp(-(((u+.29)/.26)**2))+.66*Math.exp(-(((u-.56)/.22)**2));
+    const recess=Math.exp(-(((u-.065)/.15)**2));
+    const offset=Math.max(52,r+9)+4*q+5*recess;
+    const toe=offset+17+6*noise(s*.06,side);
+    const x=bend(s)+side*toe,ground=seat(x,s);
+    const ridge=(9+16*crest-8*recess+4*q+tilt*(s-at)*.28)*ramp;
+    const h=Math.min(30.5,Math.max(y*.37,ridge-6*(1-ramp)));
+    // Break the rising edge on the upstream side too. Make the first lip
+    // lower than the main fin and expose the notch from a moving camera.
+    const bow=Math.exp(-(((u+.38)/.19)**2));
+    const incision=Math.exp(-(((u+.13)/.078)**2));
+    for(let j=7;j<=12;j++){
+      const index=k+j-12,t=(j-6)/6,station=-v.getZ(index);
+      const radial=side*(v.getX(index)-bend(station));
+      v.setY(index,Math.min(37.95,v.getY(index)+t*(bow*(10+q*3)-incision*8)));
+      v.setX(index,bend(station)+side*Math.max(23.5,radial+t*(incision*6-bow*4)));
+    }
+    v.setXYZ(k+1,bend(s)+side*offset,h,-s);
+    v.setXYZ(k+2,x,Math.min(h-1,ground-.9),-s);
+    supports.push([s,ground,v.getY(k+2)]);
+  }
+  copy.computeVertexNormals();copy.computeBoundingSphere();copy.computeBoundingBox();
+  return {supports,geometry:copy,update(active){
+    wall.root.geometry=active?copy:base;
+    copy.setDrawRange(base.drawRange.start,base.drawRange.count);
+  },dispose(){wall.root.geometry=base;copy.dispose()}};
+}
+
 // Attach fragments at exact barycentric points on the host wall. Both distance
 // tiers share that surface. A buried centre keeps the fragment intersecting it.
 export function bankFragments(T,wall,bend,material,grade=-1){

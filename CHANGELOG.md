@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.171.0 · A lower spur at the left bend · 30 December 2026
+
+- Cut a hollow across the upper fin, extended a lower spur into the left bank and resampled the shelf vegetation on the new surface.
+- [Matched image, film and timings](docs/interactive.md#v171).
+
 ## 0.170.1 · Before and after in three games · 30 December 2026
 
 - Lead [Make It Real](README.md#make-it-real) with the original snow rally, mountain pursuit and coastal flight beside their fully enhanced views. Each image opens an eight-second portrait film. Expand the demos for individual releases and performance measurements.

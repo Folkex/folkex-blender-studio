@@ -148,6 +148,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.168.0](#v168) | Ice between the wheel tracks | [Still](preview/mir-168.png) · [Movie](video/mir-168.mp4?raw=1) | 10.1 → 10.1 |
 | [0.169.0](#v169) | Projected near branches and repeatable frame probes | [Still](preview/mir-169.png) · [Movie](video/mir-169.mp4?raw=1) | 19.9 → 16.7 |
 | [0.170.0](#v170) | Projected feature widths and host integration | [Still](preview/mir-170.png) · [Movie](video/mir-170.mp4?raw=1) | 16.6 → 13.4 |
+| [0.171.0](#v171) | A lower spur at the left bend | [Still](preview/mir-171.png) · [Movie](video/mir-171.mp4?raw=1) | 16.8 → 16.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -6222,3 +6223,76 @@ The isolation probe reads colour before the final full-screen pass and again on 
 In the first pursuit run, 24,523 scene values already differed before the final pass. The screen differed by at most one step across 1,977 channel values on the cold comparison. Three of the next four checks also changed the output. The final full run matched. This sequence reads back the scene buffer and starts on High without cycling through the presets. It does not reproduce the same sequence as the strict test above. The changing result with the full effect set prevents attributing the difference to any single layer.
 
 The pursuit resource check ran 12 cycles. The last four reported 397 geometry entries, 24 textures and 65,571,340 instance bytes. External allocations and GPU driver caches are outside those counters. The repository checks passed 187 JavaScript tests and 154 Python tests, plus channel, stand, bank, inlet and winter planting reviews. The Python suite skipped four camera tests requiring OpenCV and three depth tests requiring the optional VDA interpreter.
+
+<a id="v171"></a>
+
+## 0.171.0 · A lower spur at the left bend
+
+[![Original and fully enhanced chase](preview/mir-171-before-after.png)](video/mir-171-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-171-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-171.mp4?raw=1)** · 0.170.0 → 0.171.0 · Still at 7.7 s.
+
+Cut a hollow across the upper fin, extended a lower spur into the left bank and resampled the shelf vegetation on the new surface. Track the left edge against the treetops as the wing passes. The shoulder comes into view before the recess behind the crest.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.170.0 | 13.4 | 16.8 | 262 / 1408 | 2,596,290 | 256 | 94.6% |
+| 0.171.0 | 13.4 | 16.7 | 293 / 1427 | 2,601,180 | 253 | 87.5% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 1906 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.170.0 | 1 | 13.4 | 16.8 | 262 / 1408 | 94.6% |
+| 0.170.0 | 2 | 13.3 | 16.7 | 148 / 1559 | 80.4% |
+| 0.170.0 | 3 | 13.4 | 17.1 | 385 / 1339 | 93.4% |
+| 0.171.0 | 1 | 13.3 | 16.7 | 207 / 1469 | 89.3% |
+| 0.171.0 | 2 | 13.4 | 16.7 | 293 / 1427 | 87.5% |
+| 0.171.0 | 3 | 16.6 | 20.0 | 509 / 1239 | 99.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.3 ms (433 frames) · Medium 13.4 ms (370 frames) · High 20.1 ms (236 frames) · Ultra 22.7 ms (224 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 144 late intervals in 1808. Tier counts {'high': 301, 'medium': 1507}.
+
+[0.4 s](preview/mir-171-at-0.4.png) · [4.9 s](preview/mir-171-at-4.9.png) · [6 s](preview/mir-171-at-6.png) · [7.35 s](preview/mir-171-at-7.35.png) · [7.95 s](preview/mir-171-at-7.95.png) · [12 s](preview/mir-171-at-12.png) · [clay 7.35 s before](preview/mir-171-clay-7.35-0.png) · [clay 7.35 s after](preview/mir-171-clay-7.35-1.png) · [depth 7.35 s before](preview/mir-171-depth-7.35-0.png) · [depth 7.35 s after](preview/mir-171-depth-7.35-1.png) · [clay 7.7 s before](preview/mir-171-clay-7.7-0.png) · [clay 7.7 s after](preview/mir-171-clay-7.7-1.png) · [depth 7.7 s before](preview/mir-171-depth-7.7-0.png) · [depth 7.7 s after](preview/mir-171-depth-7.7-1.png) · [clay 7.95 s before](preview/mir-171-clay-7.95-0.png) · [clay 7.95 s after](preview/mir-171-clay-7.95-1.png) · [depth 7.95 s before](preview/mir-171-depth-7.95-0.png) · [depth 7.95 s after](preview/mir-171-depth-7.95-1.png)
+
+At 7.7 s, 56,566 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The backing row is seated below the highest triangle hit at each station. Both states share their index buffer layout. The initial trial left the lower spur behind the crest, so the accepted section also reshapes the upstream lip. Depth and clay exclude small instanced debris. The 0.170.1 presentation patch preserved the 0.170.0 game and is the exact Git parent of this study.
+
+Checked 90 bank seats and 111 triangle-supported plants. Minimum lateral clearance was 23.500 m. The indexed mesh retains 12 scarps and 14,010 protected vertices.
+
+After preset and layer cycling, cold return: 13 s changed 1482 channels, peak 1, first byte 6434, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 24,703 input colour channels (peak 0.00292969) and 1,970 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 16.7, crownBudget 16.6, forest 13.4, river 10.1, light 13.4, motion 13.5, film 16.6, all 13.4. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 230 / 1449 | high 1449 | 66,410,228 |
+| 40 | 16.7 | 122 / 1865 | high 273, medium 1592 | 66,410,228 |
+| 60 | 13.6 | 73 / 1925 | medium 1925 | 66,410,228 |
+| 80 | 16.7 | 227 / 1669 | medium 1009, high 660 | 66,410,228 |
+| 100 | 16.7 | 117 / 1875 | medium 1635, high 240 | 66,410,228 |
+| 120 | 16.7 | 278 / 1604 | medium 739, high 865 | 66,410,228 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `joinFin` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check171 70b3ddee5208 0.171.0 7.7 joinFin`.
+
+![A lower spur at the left bend at 7.7 s, 0.170.0 left and 0.171.0 right](preview/mir-171.png)
+
+</details>

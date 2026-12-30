@@ -450,6 +450,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Projected feature widths and host integration.** Enable `detailScale` with `routeFit`, `reach`, `pixels`, `compact`, `range` and `balance`. Pass a `features` object to `realTime` in metres. The host supplies the actual camera. The projection controls detail only and leaves simulation units unchanged. [See 0.170.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v170).
 
+**A lower spur at the left bend.** Seat the back of the fin on the final triangles after bedding. Preserve the shared crest, toe and lip indices. Use joinFin to compare the lower spur with the previous shoulder. [See 0.171.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v171).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

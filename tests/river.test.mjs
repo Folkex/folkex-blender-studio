@@ -57,3 +57,22 @@ test("Every fragment lies on a face and keeps the channel clear",()=>{
   }
   chips.dispose();wall.dispose();material.dispose();
 });
+
+import {snowCut} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+import {center} from "../examples/make-it-real/track.mjs";
+test("Cut-bank fragments stay below the snow surface at their centres and clear every road marker",()=>{
+  const stone=new T.MeshStandardMaterial(),cuts=snowCut(T,center,()=>.8,stone);
+  const point=new T.Vector3(),v=cuts.root.geometry.attributes.position;
+  assert.ok(cuts.slots.length>40);
+  for(const {m} of cuts.slots){
+    assert.ok(m.elements[13]<.8);
+    for(let j=0;j<v.count;j++){
+      point.fromBufferAttribute(v,j).applyMatrix4(m);
+      assert.ok(Math.abs(point.x-center(-point.z))>=5.93);
+    }
+  }
+  cuts.update(120,true);const start=cuts.root.count;
+  cuts.update(400,true);cuts.update(120,true);assert.equal(start,cuts.root.count);
+  cuts.update(120,false);assert.equal(cuts.root.visible,false);
+  cuts.dispose();stone.dispose();
+});

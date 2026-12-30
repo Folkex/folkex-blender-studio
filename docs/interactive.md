@@ -127,6 +127,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.149.0](#v149) | Metal edges and weathered facade materials | [Still](preview/mir-149.png) · [Movie](video/mir-149.mp4?raw=1) | 13.3 → 13.3 |
 | [0.150.0](#v150) | Recessed suites and moving reflections | [Still](preview/mir-150.png) · [Movie](video/mir-150.mp4?raw=1) | 13.2 → 13.3 |
 | [0.151.0](#v151) | Quay paving and shop thresholds | [Still](preview/mir-151.png) · [Movie](video/mir-151.mp4?raw=1) | 9.9 → 10.0 |
+| [0.152.0](#v152) | Rooted winter cuts and uneven snow loads | [Still](preview/mir-152.png) · [Movie](video/mir-152.mp4?raw=1) | 10.1 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4653,3 +4654,55 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quayPaving` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check151 4a977dee0bd9 0.151.0 6.5 quayPaving`.
 
 ![Quay paving and shop thresholds at 6.5 s, 0.150.0 left and 0.151.0 right](preview/mir-151.png)
+
+<a id="v152"></a>
+
+## 0.152.0 · Rooted winter cuts and uneven snow loads
+
+**[rally · 20 s comparison video](video/mir-152.mp4?raw=1)** · 0.151.0 → 0.152.0 · Still at 8.1 s.
+
+Dark rock breaks through the road cut beneath uneven snow caps. More needles show through the windward edges and the snow load bends individual branch tips. Watch the left shoulder at 8.1 s and the dark outcrop to the right at 16.7 s. Compare the sharp shot with moving playback and check both marker lines.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.151.0 | 6.7 | 10.1 | 21 / 2984 | 2,415,940 | 307 | 83.9% |
+| 0.152.0 | 6.6 | 10.0 | 9 / 3407 | 2,469,940 | 312 | 74.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.151.0 | 1 | 3.4 | 9.9 | 3 / 4343 | 64.4% |
+| 0.151.0 | 2 | 6.7 | 10.1 | 21 / 2984 | 83.9% |
+| 0.151.0 | 3 | 6.7 | 10.1 | 20 / 2985 | 82.0% |
+| 0.152.0 | 1 | 3.4 | 6.7 | 1 / 4434 | 58.6% |
+| 0.152.0 | 2 | 6.7 | 10.1 | 14 / 3018 | 83.0% |
+| 0.152.0 | 3 | 6.6 | 10.0 | 9 / 3407 | 74.1% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (776 frames) · Medium 13.3 ms (599 frames) · High 13.4 ms (495 frames) · Ultra 13.3 ms (611 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 16 late intervals in 3016. Tier counts {'high': 3016}.
+
+[5 s](preview/mir-152-at-5.png) · [16.7 s](preview/mir-152-at-16.7.png) · [Without velocity blur at 8.1 s](preview/mir-152-sharp-8.1.png) · [Without velocity blur at 5 s](preview/mir-152-sharp-5.png)
+
+At 8.1 s, 167,753 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+A prototype checked the original centres alone. The corrected layout reserves the rotated radius and the shifted planting positions. The geometry check covers 149 blocks and both sets of 1,760 trunks. The shallowest centre is 9.58 cm below the snow. The smallest gap to a projected trunk cylinder is 8.48 cm. Vertices stay at least 6.04 m from the road centre in lateral coordinates. The face check subtracts a curvature allowance. These are static placement tests.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 6.8 | 0 / 4340 | high 4340 | 2,006,528 |
+| 40 | 6.9 | 2 / 4130 | high 4130 | 2,006,528 |
+| 60 | 9.9 | 9 / 3984 | high 3984 | 2,006,528 |
+| 80 | 10.0 | 11 / 3560 | high 3560 | 2,006,528 |
+| 100 | 10.0 | 12 / 3521 | high 3521 | 2,006,528 |
+| 120 | 10.0 | 8 / 3465 | high 3465 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `cutBanks` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check152 de92f1b292d1 0.152.0 8.1 cutBanks`.
+
+![Rooted winter cuts and uneven snow loads at 8.1 s, 0.151.0 left and 0.152.0 right](preview/mir-152.png)

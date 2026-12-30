@@ -57,3 +57,42 @@ function count(roots){
 const previous=count(false),current=count(true);
 console.log({trees:stand.count,previous,current});
 assert.equal(previous,172);assert.equal(current,0);
+
+// Sample the production transforms against the triangles used by the rally.
+// Project the full trunk cylinder onto XZ for a conservative separation check.
+import {center} from "./track.mjs";
+const cut=sim.owned.find(layer=>layer.root?.name==="Exposed winter cut");
+assert.ok(cut?.slots.length>40);
+const trees=[],near=new T.Vector3(),tri=new T.Triangle();
+for(const roots of [false,true]){
+  sim.draw(sim.pose(0),{drifts:true,roots},false,"ultra");
+  for(let i=0;i<stand.count;i++){
+    stand.getMatrixAt(i,pose);
+    const m=pose.elements;
+    trees.push([new T.Vector3(m[12],0,m[14]),Math.hypot(m[0],m[2])]);
+  }
+}
+let closest=Infinity,shallowest=Infinity,clearance=Infinity;
+const verts=cut.root.geometry.attributes.position;
+for(const {m} of cut.slots){
+  const [x,y,z]=m.elements.slice(12);
+  shallowest=Math.min(shallowest,-gap(x,y,z));
+  const adjacent=trees.filter(([axis])=>Math.hypot(axis.x-x,axis.z-z)<9);
+  for(let j=0;j<verts.count;j+=3){
+    for(const [k,v] of [tri.a,tri.b,tri.c].entries()){
+      v.fromBufferAttribute(verts,j+k).applyMatrix4(m);
+      clearance=Math.min(clearance,Math.abs(v.x-center(-v.z)));
+      v.y=0;
+    }
+    const span=Math.max(tri.a.z,tri.b.z,tri.c.z)-Math.min(tri.a.z,tri.b.z,tri.c.z);
+    const curve=(12*.024**2+5*.043**2)*span**2/8;
+    for(const v of [tri.a,tri.b,tri.c])assert.ok(Math.abs(v.x-center(-v.z))-curve>5.9);
+    for(const [axis,r] of adjacent){
+      tri.closestPointToPoint(axis,near);
+      closest=Math.min(closest,near.distanceTo(axis)-r);
+    }
+  }
+}
+bed.geometry.setDrawRange(0,Infinity);
+console.log({blocks:cut.slots.length,shallowest,clearance,closest});
+assert.ok(shallowest>0&&clearance>=5.93&&closest>0);

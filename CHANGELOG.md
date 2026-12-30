@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.152.0 · Rooted winter cuts and uneven snow loads · 30 December 2026
+
+- Dark rock breaks through the road cut beneath uneven snow caps. More needles show through the windward edges and the snow load bends individual branch tips.
+- [Matched image, film and timings](docs/interactive.md#v152).
+
 ## 0.151.0 · Quay paving and shop thresholds · 30 December 2026
 
 - The waterfront now has individual coping stones, paved walks, drainage slots, planted edges and entry paths that match the shop setback.

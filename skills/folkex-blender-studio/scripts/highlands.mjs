@@ -903,3 +903,52 @@ export function bankFragments(T,wall,bend,material){
   root.computeBoundingSphere();
   return {root,dispose(){root.removeFromParent();root.dispose();source.dispose()}};
 }
+
+// Expose rock at the road cut. Anchor each block in the exact snow surface,
+// and reject it when the conservative lateral extent approaches a marker.
+export function snowCut(T,centre,heightAt,stone,trunks=[]){
+  const noise=field(152),g=talusMesh(T,2),p=g.attributes.position,c=g.attributes.color;
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    const load=Math.max(0,Math.min(1,4.7*(y-.46+.17*x+.13*Math.sin(3*z))));
+    p.setXYZ(i,x+.11*y,y*.83+.09*load,z);
+    const facet=.043+.043*noise(x*4,z*5);
+    c.setXYZ(i,facet+.74*load,facet*1.21+.78*load,facet*1.56+.84*load);
+  }
+  g.computeVertexNormals();g.computeBoundingSphere();
+  const pose=new T.Object3D(),pt=new T.Vector3(),slots=[];
+  for(let j=0;j<119;j++){
+    const d=9+j*6.4,side=noise(j,4)>.48?1:-1;
+    if(noise(d/27,side)<.32)continue;
+    for(let k=0;k<4;k++){
+      const s=d+1.6*k+noise(j,k),size=(k?1.2:2.09)*(.57+noise(j,14+k));
+      const x=centre(s)+side*(6.85+.73*size+noise(k,j)*1.36);
+      const h=heightAt(x,s);
+      if(!Number.isFinite(h))continue;
+      pose.position.set(x,h-.14*size,-s);pose.rotation.set(.08*side,.3*side+.48*noise(k,63),-.13*side);
+      pose.scale.set(size*.61,size*(.7+.42*noise(s,j)),size*1.13);pose.updateMatrix();
+      let clear=true,radius=0;
+      for(let i=0;i<p.count;i++){
+        pt.fromBufferAttribute(p,i).applyMatrix4(pose.matrix);
+        radius=Math.max(radius,Math.hypot(pt.x-x,pt.z+s));
+        if(side*(pt.x-centre(-pt.z))<5.93){clear=false;break}
+      }
+      // Use the full rotated extent. An elongated slab can reach a trunk
+      // even if the nominal centre spacing passes a width-only test.
+      if(clear&&!trunks.some(([a,,z,r=.37])=>(a-x)**2+(z+s)**2<=(radius+r+.04)**2))
+        slots.push({s,m:pose.matrix.clone()});
+    }
+  }
+  const root=new T.InstancedMesh(g,stone,slots.length);
+  root.castShadow=root.receiveShadow=true;root.visible=false;root.frustumCulled=false;
+  root.name="Exposed winter cut";
+  let last=-1;
+  return {root,slots,update(d,on){
+    root.visible=!!on;
+    const bin=Math.floor(d/16);
+    if(!on||last===bin)return;
+    last=bin;let i=0;
+    for(const a of slots)if(a.s>bin*16-31&&a.s<bin*16+229)root.setMatrixAt(i++,a.m);
+    root.count=i;root.instanceMatrix.needsUpdate=true;
+  },dispose(){root.removeFromParent();g.dispose();root.dispose()}};
+}

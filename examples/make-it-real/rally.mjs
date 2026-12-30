@@ -7,7 +7,7 @@ import {sprayProfile,throwSnow,wheelAt,wheelSnow,trackGLSL} from "../../skills/f
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {carTrim} from "./trim-data.mjs";
-import {winterRange} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
+import {snowCut,winterRange} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {planting,nursery,bankHeight} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
 import {CSM} from "three/addons/csm/CSM.js";
@@ -307,7 +307,12 @@ export function create(T,renderer){
   for(let i=0;i<v.count;i++)v.setY(i,v.getY(i)+.09*rand());
   hills.geometry.computeVertexNormals();hills.castShadow=false;
   const ridges=winterRange(T,center,(x,d)=>bankHeight(terrain[1].attributes.position,85,x,d));
-  world.add(ridges.root);
+  // Reserve the original and planted trunk positions. Both settings are
+  // available independently and a tree must not intersect the rock in either.
+  const plantedTrunks=trunks.map(([x,y,z,r],i)=>[x+plantedOffsets[i][0],y+plantedOffsets[i][1],z,r]);
+  const outcrops=snowCut(T,center,(x,d)=>bankHeight(terrain[1].attributes.position,85,x,d),
+    ridges.stone,trunks.concat(plantedTrunks));
+  world.add(ridges.root,outcrops.root);
   const flakes=new Float32Array(1800*3);
   const foam=new T.BufferGeometry();
   foam.setAttribute("position",new T.BufferAttribute(flakes,3));
@@ -333,10 +338,11 @@ export function create(T,renderer){
     const planted=!before&&!!e.roots&&!!e.drifts,diverse=!before&&!!e.species;
     if(diverse){for(const b of batches)b.mesh.visible=false;lastTier=null}
     else forest(p.d,tier,planted);
-    firs.update(p.d,tier,diverse,planted,p.t,e.boughs&&!before,e.fade&&!before,!!e.canopy&&!before,!!e.spindrift&&!before,!!e.range&&!!e.balance&&!before,!!e.tips&&!before,!!e.compact&&!before,!!e.skirts&&!before,quality.boughLimit,!!e.snowLoad&&!before);
+    firs.update(p.d,tier,diverse,planted,p.t,e.boughs&&!before,e.fade&&!before,!!e.canopy&&!before,!!e.spindrift&&!before,!!e.range&&!!e.balance&&!before,!!e.tips&&!before,!!e.compact&&!before,!!e.skirts&&!before,quality.boughLimit,!!e.snowLoad&&!before,!!e.cutBanks&&!before);
     const v=before?{}:e;
     glacial.update(v.outcrops&&v.alpine&&v.drifts,true);
     ridges.update(v.talus,v.localStone);
+    outcrops.update(p.d,v.cutBanks&&v.localStone&&v.drifts&&v.talus&&v.alpine);
     ridges.root.visible=!!(v.alpine&&v.drifts);hills.visible=!ridges.root.visible;
     flags.contactWake.value=!!v.contactWake;
     if(v.contactWake)car.wheels.forEach((wheel,i)=>{
@@ -393,7 +399,7 @@ export function create(T,renderer){
     if(v.sheet&&v.sunlight&&v.sky)world.fog.density*=.948;
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",ready:library.ready,owned:[grainSpray,shade,snowAir,winterSun,library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["contactWake","Wheel contact and separate powder plumes"],["pressedIce","Polished tracks and frost islands"],["snowLoad","Uneven branch loads and exposed needles"],["lightBalance","Cloud shade and surface highlights"],["skirts","Low snow-laden boughs"],["throwSnow","Wheel spray and rear pickup"],["blackIce","Frost, ruts and clear ice"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["glaze","Glaze and wheel deposits"],["tips","Broken boughs and lee snow"],["localStone","Wind-cut snow caps"],["range","Distance budgets"],["sunlight","Snow in headlight beams"],["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",ready:library.ready,owned:[outcrops,grainSpray,shade,snowAir,winterSun,library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["cutBanks","Exposed stone and winter crown gaps"],["contactWake","Wheel contact and separate powder plumes"],["pressedIce","Polished tracks and frost islands"],["snowLoad","Uneven branch loads and exposed needles"],["lightBalance","Cloud shade and surface highlights"],["skirts","Low snow-laden boughs"],["throwSnow","Wheel spray and rear pickup"],["blackIce","Frost, ruts and clear ice"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["glaze","Glaze and wheel deposits"],["tips","Broken boughs and lee snow"],["localStone","Wind-cut snow caps"],["range","Distance budgets"],["sunlight","Snow in headlight beams"],["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

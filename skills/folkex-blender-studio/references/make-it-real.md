@@ -394,6 +394,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Quay paving and shop thresholds.** Enable quayPaving with life, quays, streets, quay and shops. Use publicRealm on the same lots as the active frontage. Place the slab bottoms at or below the 2.6 m quay and seat the four planter edges on each 3.02 m tree base. Keep paths and surrounds outside both traffic lanes. [See 0.151.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v151).
 
+**Rooted winter cuts and uneven snow loads.** Enable cutBanks with localStone, drifts, talus and alpine. Use the active road height query. Pass both original and replanted trunk rows to snowCut when the roots control can change. Pair snowLoad and tips with the planted conifers to see their exposed branches. The road mesh and marker locations remain fixed. [See 0.152.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v152).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

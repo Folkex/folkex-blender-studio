@@ -392,12 +392,13 @@ export function canopyDistances(tier,canopy,trim=false){
   return tier==="ultra"&&canopy?[112,545]:treeDistances(tier);
 }
 export function winterBoughs(T,foliage){
-  const loaded={value:false},canopy={value:false},lee={value:false},tips={value:false};
+  const exposedTips={value:false},loaded={value:false},canopy={value:false},lee={value:false},tips={value:false};
   const active={value:false},clock={value:0},view={value:[0,0,0,0]};
   const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
   const motion=shader=>{
+    shader.uniforms.exposedTips=exposedTips;
     shader.uniforms.loadedFir=loaded;shader.uniforms.torn=tips;shader.uniforms.snowLee=lee;shader.uniforms.iceFans=canopy;shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
-    shader.vertexShader=`uniform bool firWeather,iceFans,snowLee,torn,loadedFir;
+    shader.vertexShader=`uniform bool firWeather,iceFans,snowLee,torn,loadedFir,exposedTips;
       uniform float firTime;
       uniform vec4 forestView;
       attribute float simpleCrown;
@@ -436,6 +437,13 @@ export function winterBoughs(T,foliage){
         transformed.xz*=1.+bend*(.16*windward+.115*band-.21*clump);
         transformed.y-=bend*min(.17*position.y,extent*.185*load*load);
         transformed.xz+=vec2(.043,-.026)*sin(phase)*floorHeight*position.y*position.y;
+        if(exposedTips){
+          float gap=sin(position.y*39.+phase+dot(twig,vec2(3.2,-1.7)));
+          float breakage=bend*(.48+.52*gap);
+          load*=1.-.47*breakage;
+          transformed.y+=bend*(.033*gap-.032*load);
+          transformed.xz*=1.-.29*breakage;
+        }
       }
       exposure=vec2(load,phase);
       if(firWeather){
@@ -466,7 +474,7 @@ export function winterBoughs(T,foliage){
   depth.onBeforeCompile=motion;
   foliage.onBeforeCompile=shader=>{
     motion(shader);
-    shader.fragmentShader=`uniform bool firWeather,iceFans,torn,loadedFir;
+    shader.fragmentShader=`uniform bool firWeather,iceFans,torn,loadedFir,exposedTips;
       varying vec3 sprig;
       varying vec2 exposure;
     `+shader.fragmentShader.replace("#include <normal_fragment_maps>",`
@@ -501,6 +509,11 @@ export function winterBoughs(T,foliage){
             carry=clamp(mix(carry,loaded,.63*branch)+.076*(flake-.5),0.,1.);
             green*=vec3(.62,.72,.63)*(.68+.31*light);
             snow*=.78+.22*upward;
+            if(exposedTips){
+              float tips=branch*smoothstep(-.4,.75,flake+.19*exposure.x);
+              carry*=smoothstep(.06,.83,upward+.25*exposure.x)*(1.-.48*tips);
+              green*=vec3(.72,.85,.77);
+            }
           }
           diffuseColor.rgb=mix(green,snow,carry);
           float scatter=(.18+.82*light)*max(0.,dot(-wn,solar))*(1.-carry);
@@ -510,8 +523,8 @@ export function winterBoughs(T,foliage){
         totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
       }`);
   };
-  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false,compact=false,limit=Infinity,load=false){
-    loaded.value=!!load;tips.value=!!split;lee.value=!!drift;
+  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false,compact=false,limit=Infinity,load=false,cuts=false){
+    exposedTips.value=!!cuts;loaded.value=!!load;tips.value=!!split;lee.value=!!drift;
     canopy.value=!!enhanced;
     clock.value=t;active.value=!!enabled;
     const [range,far]=canopyDistances(tier,enhanced,compact),near=Math.min(range,limit);
@@ -545,8 +558,8 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false,skirt=false,limit=Infinity,load=false){
-    frost.update(t,snow,d,tier,fade,canopy,drift,split,compact,limit,load);
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false,skirt=false,limit=Infinity,load=false,cuts=false){
+    frost.update(t,snow,d,tier,fade,canopy,drift,split,compact,limit,load,cuts);
     root.visible=!!enabled;if(!enabled)return;
     const [range,far]=canopyDistances(tier,canopy,compact),near=Math.min(range,limit);
     const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split,compact,skirt,near].join("/");

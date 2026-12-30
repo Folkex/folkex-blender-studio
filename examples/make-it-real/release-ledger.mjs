@@ -11371,5 +11371,155 @@ export const releases=[
         "frames": 785
       }
     ]
+  },
+  {
+    "id": "152",
+    "topic": "Ice Run",
+    "name": "Rooted winter cuts and uneven snow loads",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.152.0",
+    "before": "0.151.0",
+    "after": "0.152.0",
+    "note": "Dark rock breaks through the road cut beneath uneven snow caps. More needles show through the windward edges and the snow load bends individual branch tips.",
+    "tip": "Watch the left shoulder at 8.1 s and the dark outcrop to the right at 16.7 s. Compare the sharp shot with moving playback and check both marker lines.",
+    "base": "de92f1b292d1",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 21,
+        "frames": 2984
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 9,
+        "frames": 3407
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.9,
+          "overBudget": 3,
+          "frames": 4343,
+          "systemBusy": 64.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 21,
+          "frames": 2984,
+          "systemBusy": 83.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 20,
+          "frames": 2985,
+          "systemBusy": 82
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4434,
+          "systemBusy": 58.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 14,
+          "frames": 3018,
+          "systemBusy": 83
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 9,
+          "frames": 3407,
+          "systemBusy": 74.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 307,
+        "triangles": 2415940,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 312,
+        "triangles": 2469940,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3016
+      },
+      "intervals": 3016,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 16
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 776
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 599
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 495
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 611
+      }
+    ]
   }
 ];

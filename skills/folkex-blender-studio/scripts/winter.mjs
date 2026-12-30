@@ -208,3 +208,29 @@ export function rutFraction(extent,grain,drift,pressure,lip,crust){
   const exposure=extent*(.6+.76*(drift-.5)+.31*pack-.28*rim);
   return smooth((exposure-(.3+.37*grain+.27*crust)+.21)/.35);
 }
+
+// Reuse this road-space field for the roughness, normal and planar reflection.
+// The first two channels are local slopes. The third is a frosted island mask.
+export const iceReliefGLSL=`
+  uniform bool floeRelief;
+  vec3 floeSample(vec2 road){
+    float s=road.y*.89+sin(1.31*road.x)+.19*sin(road.y*6.7);
+    float t=road.x*3.07-.21*road.y+.48*cos(s*1.36);
+    float u=sin(t*3.24-.86*s)+.39*cos(1.75*t+2.27*s);
+    float v=sin(s*3.+.8*t)+.21*cos(5.81*t);
+    float attenuation=1.-smoothstep(.035,.42,max(fwidth(t),fwidth(s)));
+    float frost=smoothstep(.16,.84,.35+.19*u+.24*v+.16*cos(t-s));
+    return vec3(vec2(u,v)*attenuation,mix(.49,frost,.37+.63*attenuation));
+  }
+  vec2 floeContact(vec2 track,float load,float frost){
+    float lip=clamp(track.y+.26*frost*track.x,0.,1.);
+    float core=smoothstep(.09,.92,clamp(track.x*load,0.,1.));
+    return vec2(core*(1.-.83*lip),lip);
+  }
+`;
+export function floeContact(pressure,lip,load,frost){
+  if(![pressure,lip,load,frost].every(x=>Number.isFinite(x)&&x>=0&&x<=1))throw RangeError("Invalid ice contact");
+  const rim=Math.min(1,lip+.26*frost*pressure);
+  const u=Math.min(1,Math.max(0,(pressure*load-.09)/.83));
+  return [u*u*(3-2*u)*(1-.83*rim),rim];
+}

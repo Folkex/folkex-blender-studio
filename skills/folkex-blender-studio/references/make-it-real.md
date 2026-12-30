@@ -434,6 +434,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Loaded winter branches and broken shelves.** Construct `frostShelves` on the final bank using the same height sampler, pole corridor and both trunk placements as `snowCut`. Enable `frostShelves` with `cutBanks`, `snowLoad` and `boughs`. The colour and shadow passes share the branch deformation. [See 0.167.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v167).
 
+**Ice between the wheel tracks.** Use `iceReliefGLSL` in road space in both the road and planar reflection. Transform the plane back to the same route coordinates. Enable `floeRelief` with `pressedIce`, `blackIce` and `treadBreak`. Turning off reflection preserves the surface response. [See 0.168.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v168).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

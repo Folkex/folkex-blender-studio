@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.168.0 · Ice between the wheel tracks · 30 December 2026
+
+- A shared ice field breaks up polished tracks, scuffed islands and reflected markers. Existing wheel pressure and load control the wet core and displaced lip without affecting grip.
+- [Matched image, film and timings](docs/interactive.md#v168).
+
 ## 0.167.0 · Loaded winter branches and broken shelves · 30 December 2026
 
 - Connected rock sections carry a separate narrow crust across the snow bank. Wind exposure and crown height change branch deflection and the amount of snow on individual sprays.

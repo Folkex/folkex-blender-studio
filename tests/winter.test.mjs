@@ -39,3 +39,12 @@ test("frost masks the reflection at the bank and inside wheel ridges",()=>{
     assert.ok(sample(j/100)<=sample((j+1)/100));
   }
 });
+
+test("Frost and loose rims break a polished contact without modifying grip",async()=>{
+  const {floeContact}=await import("../skills/folkex-blender-studio/scripts/winter.mjs");
+  assert.deepEqual(floeContact(0,0,1,.6),[0,0]);
+  const dry=floeContact(1,0,1,0),ice=floeContact(1,.12,1,.9);
+  assert.equal(dry[0],1);assert.ok(ice[0]<dry[0]&&ice[1]>.12);
+  assert.ok(floeContact(1,0,.7,0)[0]<dry[0]);
+  assert.throws(()=>floeContact(2,0,1,.5));
+});

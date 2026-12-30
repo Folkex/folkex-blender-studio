@@ -143,6 +143,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.165.0](#v165) | Window returns and paired floors | [Still](preview/mir-165.png) · [Movie](video/mir-165.mp4?raw=1) | 10.1 → 13.3 |
 | [0.166.0](#v166) | Shaded shopfronts and a gradual detail transition | [Still](preview/mir-166.png) · [Movie](video/mir-166.mp4?raw=1) | 10.0 → 10.0 |
 | [0.167.0](#v167) | Loaded winter branches and broken shelves | [Still](preview/mir-167.png) · [Movie](video/mir-167.mp4?raw=1) | 10.0 → 10.0 |
+| [0.168.0](#v168) | Ice between the wheel tracks | [Still](preview/mir-168.png) · [Movie](video/mir-168.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5777,3 +5778,55 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `frostShelves` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check167 1361d16a963b 0.167.0 5 frostShelves`.
 
 ![Loaded winter branches and broken shelves at 5 s, 0.166.0 left and 0.167.0 right](preview/mir-167.png)
+
+<a id="v168"></a>
+
+## 0.168.0 · Ice between the wheel tracks
+
+**[rally · 20 s comparison video](video/mir-168.mp4?raw=1)** · 0.167.0 → 0.168.0 · Still at 10.4 s.
+
+A shared ice field breaks up polished tracks, scuffed islands and reflected markers. Existing wheel pressure and load control the wet core and displaced lip without affecting grip. Inspect the transition at 9.5 and 10.4 s. Compare the isolated surface channels and the live brake and steering samples.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.167.0 | 6.6 | 10.1 | 23 / 3136 | 2,304,727 | 318 | 73.4% |
+| 0.168.0 | 6.6 | 10.1 | 30 / 3166 | 2,304,727 | 318 | 77.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 10.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.167.0 | 1 | 3.4 | 6.8 | 6 / 4340 | 61.3% |
+| 0.167.0 | 2 | 6.6 | 10.1 | 23 / 3136 | 73.4% |
+| 0.167.0 | 3 | 6.7 | 16.4 | 91 / 2301 | 93.0% |
+| 0.168.0 | 1 | 6.6 | 10.1 | 30 / 3166 | 77.1% |
+| 0.168.0 | 2 | 6.6 | 10.0 | 14 / 3529 | 70.7% |
+| 0.168.0 | 3 | 6.6 | 10.1 | 16 / 3069 | 77.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 7.0 ms (833 frames) · Medium 10.1 ms (614 frames) · High 16.7 ms (413 frames) · Ultra 16.7 ms (453 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.5 ms with 65 late intervals in 2140. Tier counts {'high': 2140}.
+
+[8.1 s](preview/mir-168-at-8.1.png) · [9.5 s](preview/mir-168-at-9.5.png) · [12 s](preview/mir-168-at-12.png) · [12.8 s](preview/mir-168-at-12.8.png) · [Road normals](preview/mir-168-normal-10.4.png) · [Road roughness](preview/mir-168-roughness-10.4.png) · [Reflection off](preview/mir-168-matte-10.4.png) · [Steady input](preview/mir-168-wheel-coast.png) · [Braking](preview/mir-168-wheel-brake.png) · [Steering input](preview/mir-168-wheel-slip.png)
+
+At 10.4 s, 59,068 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Live samples begin with 580 fixed steps, apply the input for 20 steps, and include a separate 50-step recovery. No boundary contacts were recorded. Reported slip was 0.144 in steady travel, 0.741 under braking, 0.792 during the steering input and 0.202 after recovery. The normal and roughness views draw only the road, with reflection holes disabled.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 61 / 2468 | high 2194, medium 274 | 2,006,528 |
+| 40 | 13.3 | 49 / 2478 | medium 806, high 1672 | 2,006,528 |
+| 60 | 13.3 | 29 / 2762 | high 2762 | 2,006,528 |
+| 80 | 9.9 | 6 / 3911 | high 3911 | 2,006,528 |
+| 100 | 10.0 | 17 / 3341 | high 3341 | 2,006,528 |
+| 120 | 10.5 | 28 / 2818 | high 2818 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `floeRelief` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check168 c57c0c3d179a 0.168.0 10.4 floeRelief`.
+
+![Ice between the wheel tracks at 10.4 s, 0.167.0 left and 0.168.0 right](preview/mir-168.png)

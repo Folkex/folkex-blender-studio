@@ -90,7 +90,7 @@ function survey(T,renderer,game){
   window.study=(mode,scene)=>{
     const frame=new T.Scene(),camera=scene==="rally"?new T.PerspectiveCamera(55,16/9,.25,650):new T.PerspectiveCamera(scene==="chase"?52:49,16/9,scene==="chase"?.6:.8,2900);
     camera.matrix.fromArray(window.demo.state().camera).decompose(camera.position,camera.quaternion,camera.scale);
-    if(mode==="roughness"){
+    if(mode==="roughness"||mode==="roadNormal"){
       let road;
       game.world.traverseVisible(o=>{if(o.isMesh&&o.geometry.hasAttribute("route"))road=o});
       if(!road)throw Error("Road geometry missing");
@@ -98,7 +98,10 @@ function survey(T,renderer,game){
       m.onBeforeCompile=shader=>{
         source.onBeforeCompile(shader);
         shader.uniforms.glass={value:false};
-        shader.fragmentShader=shader.fragmentShader.replace("#include <normal_fragment_maps>",
+        if(mode==="roadNormal"){
+          shader.fragmentShader=shader.fragmentShader.replace("#include <emissivemap_fragment>",
+            "gl_FragColor=vec4(.5+.5*normal,1.);return;");
+        }else shader.fragmentShader=shader.fragmentShader.replace("#include <normal_fragment_maps>",
           "gl_FragColor=vec4(vec3(roughnessFactor),1.);return;");
       };
       const bed=new T.Mesh(road.geometry,m);
@@ -500,7 +503,7 @@ async function run(){
       });
       fs.writeFileSync(path.join(out,"review.png"),Buffer.from(sheet,"base64"));
     }
-    if(effect==="blackIce"){
+    if(effect==="blackIce"||effect==="floeRelief"){
       for(const t of [9.5,10.4,12]){
         const image=await page.evaluate(t=>{
           const v=views[1],d=demos[1],b=v.ownerDocument.querySelector('#layers input[name="reflection"]');
@@ -510,7 +513,7 @@ async function run(){
         fs.writeFileSync(path.join(out,"matte-"+t+".png"),Buffer.from(image,"base64"));
       }
     }
-    if(effect==="contactWake"||effect==="treadBreak"){
+    if(effect==="contactWake"||effect==="treadBreak"||effect==="floeRelief"){
       // Run the same live inputs on both builds in a single browser task.
       // Pause synchronously so requestAnimationFrame cannot add an extra step.
       for(const [name,keys,settle] of [["coast",[],0],["brake",["ArrowDown"],0],
@@ -534,14 +537,18 @@ async function run(){
       }
       check();
     }
-    if(effect==="pressedIce"||effect==="treadBreak"){
+    if(effect==="pressedIce"||effect==="treadBreak"||effect==="floeRelief"){
       for(const t of [8.1,9.5,10.4]){
         const channel=await page.evaluate(t=>drawPair(t,960,true,"roughness"),t);
         fs.writeFileSync(path.join(out,"roughness-"+t+".png"),Buffer.from(channel,"base64"));
+        if(effect==="floeRelief"){
+          const normal=await page.evaluate(t=>drawPair(t,960,true,"roadNormal"),t);
+          fs.writeFileSync(path.join(out,"normal-"+t+".png"),Buffer.from(normal,"base64"));
+        }
       }
       check();
     }
-    if(["frostShelves","treadBreak","cutBanks","ridgeCrowns","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
+    if(["floeRelief","frostShelves","treadBreak","cutBanks","ridgeCrowns","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
       for(const t of scene==="chase"?[.4,2.6,4.9,6]:[5,8.1,10.4,12]){
         const still=await page.evaluate(({scene,t})=>{
           const boxes=views.map(v=>v.ownerDocument.querySelector('#layers input[name="'+(scene==="rally"?"blur":"motion")+'"]'));

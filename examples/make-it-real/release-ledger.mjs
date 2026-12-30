@@ -13776,5 +13776,155 @@ export const releases=[
         "frames": 636
       }
     ]
+  },
+  {
+    "id": "168",
+    "topic": "Ice Run",
+    "name": "Ice between the wheel tracks",
+    "demo": "rally",
+    "time": 10.4,
+    "release": "0.168.0",
+    "before": "0.167.0",
+    "after": "0.168.0",
+    "note": "A shared ice field breaks up polished tracks, scuffed islands and reflected markers. Existing wheel pressure and load control the wet core and displaced lip without affecting grip.",
+    "tip": "Inspect the transition at 9.5 and 10.4 s. Compare the isolated surface channels and the live brake and steering samples.",
+    "base": "c57c0c3d179a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 23,
+        "frames": 3136
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 30,
+        "frames": 3166
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 6,
+          "frames": 4340,
+          "systemBusy": 61.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 23,
+          "frames": 3136,
+          "systemBusy": 73.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 16.4,
+          "overBudget": 91,
+          "frames": 2301,
+          "systemBusy": 93
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 30,
+          "frames": 3166,
+          "systemBusy": 77.1
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 14,
+          "frames": 3529,
+          "systemBusy": 70.7
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 16,
+          "frames": 3069,
+          "systemBusy": 77.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 318,
+        "triangles": 2304727,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 318,
+        "triangles": 2304727,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2140
+      },
+      "intervals": 2140,
+      "median": 9.9,
+      "p95": 13.5,
+      "missed": 65
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 7,
+        "frames": 833
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 614
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 413
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 453
+      }
+    ]
   }
 ];

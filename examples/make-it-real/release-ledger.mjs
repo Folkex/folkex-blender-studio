@@ -11071,5 +11071,155 @@ export const releases=[
         "frames": 358
       }
     ]
+  },
+  {
+    "id": "150",
+    "topic": "Port flight",
+    "name": "Recessed suites and moving reflections",
+    "demo": "coast",
+    "time": 5.8,
+    "release": "0.150.0",
+    "before": "0.149.0",
+    "after": "0.150.0",
+    "note": "Office windows share wider bays, blind heights and return walls by floor. Near glass blends the view into the surroundings at shallow angles and at the end of the district.",
+    "tip": "Watch the left facade at 6.5 to 7.2 s. Track the reflection between panes and compare the warm suites on the right with the reflection view.",
+    "base": "7278363293ca",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.2,
+        "overBudget": 10,
+        "frames": 2596
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 22,
+        "frames": 2474
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.2,
+          "overBudget": 10,
+          "frames": 2596,
+          "systemBusy": 81.4
+        },
+        {
+          "medianMs": 9.8,
+          "p95Ms": 13.4,
+          "overBudget": 23,
+          "frames": 2312,
+          "systemBusy": 92.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2914,
+          "systemBusy": 73.1
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 39,
+          "frames": 2162,
+          "systemBusy": 93.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 22,
+          "frames": 2474,
+          "systemBusy": 83.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 6,
+          "frames": 2559,
+          "systemBusy": 83
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 255,
+        "triangles": 1044518,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 255,
+        "triangles": 1044518,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2038
+      },
+      "intervals": 2038,
+      "median": 10,
+      "p95": 13.6,
+      "missed": 39
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1052
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 662
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 503
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 541
+      }
+    ]
   }
 ];

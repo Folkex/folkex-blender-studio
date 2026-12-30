@@ -9,6 +9,7 @@ import {resolve,dirname} from "node:path";
 import * as T from "three";
 import {districtPlan,skyline,wallGrid} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
 import {lane} from "../../skills/folkex-blender-studio/scripts/waterfront.mjs";
+const yards=process.argv.includes("--yards");
 const samples=JSON.parse(readFileSync(process.argv[2],"utf8"));
 const camera=new T.PerspectiveCamera(49,16/9,.8,2900);
 const traces=new Map();
@@ -17,7 +18,7 @@ for(const {t,camera:m} of samples){
   camera.updateMatrixWorld();
   for(const lot of districtPlan().lots.filter(p=>p.row===0)){
     const side=Math.sign(lot.x);
-    const parts=skyline(lot,"beacon").sections;
+    const parts=skyline(lot,yards?"yards":"beacon").sections;
     for(const [level,p] of parts.entries()){
       if(p.shape!=="box")continue;
       const wall=p.x-side*p.w/2,cols=wallGrid(p.w,p.l).flank;
@@ -42,7 +43,7 @@ for(const {t,camera:m} of samples){
 }
 const exits=[...traces].filter(([,rows])=>rows.some(r=>r[3]>=0&&r[3]<1280)&&rows.some(r=>r[3]<0||r[3]>=1280))
   .sort((a,b)=>b[1].length-a[1].length);
-const route=exits.find(([id])=>id==="business/-1/8/1/car/14");
+const route=yards?exits.find(([,r])=>r[0][3]>=0&&r[0][3]<1280&&r[0][4]>8&&r[0][4]<711):exits.find(([id])=>id==="business/-1/8/1/car/14");
 assert.ok(route,"Expected a trace across the left business front");
 const {chromium}=createRequire(import.meta.url)("playwright");
 const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});

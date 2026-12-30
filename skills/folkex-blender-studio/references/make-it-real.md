@@ -390,6 +390,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Metal edges and weathered facade materials.** Enable skinWear with cladding and frontFinish on the district material. Use measured bay coordinates to place jambs and sill stains. Compare windowView modes 4 and 5 for facade roughness and world normals at the same angle. Revert to mode 0 before playing the route. [See 0.149.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v149).
 
+**Recessed suites and moving reflections.** Use suiteLights with deepBays and movingGlass. Group occupied panes by building and floor. Match the grid to the rooms, then compare windowView 1, 2 and 0 at one pose. Run verify-glass.mjs with the glass.json from this comparison and --yards to use the current massing. [See 0.150.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v150).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

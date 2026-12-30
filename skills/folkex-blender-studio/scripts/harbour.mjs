@@ -487,7 +487,7 @@ export const quayReflection=`
   uniform int glassView;
   uniform vec4 traffic[46],launches[6];
   uniform sampler2D treeAtlas;
-  uniform bool movingGlass,streetTrees,portActive;
+  uniform bool movingGlass,streetTrees,portActive,suiteLights;
   float streetHit(vec3 offset,vec3 radius,vec3 invRay){
     vec3 a=offset*invRay,b=radius*abs(invRay);
     vec3 lo=a-b,hi=a+b;
@@ -607,7 +607,12 @@ export const quayReflection=`
         reflected*=1.-.33*pilaster;
         reflected=mix(reflected,sky,clamp(.00061*t+.053*float(i),.0,.54));
       }
-      return mix(sky,reflected,head*.92*exp(-t*.00074));
+      float frameLimit=1.;
+      if(suiteLights){
+        float end=min(u,1.-u)*riverSize.y;
+        frameLimit=smoothstep(0.,18.,end)*smoothstep(.075,.24,abs(ray.x));
+      }
+      return mix(sky,reflected,head*frameLimit*.92*exp(-t*.00074));
     }
     return sky;
   }
@@ -707,12 +712,13 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const occupied={value:false},activeProfile={value:profile};
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
-  const skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
+  const suiteLights={value:false},skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
   const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
     shader.uniforms.inhabited=occupied;shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
+    shader.uniforms.suiteLights=suiteLights;
     shader.uniforms.skinWear=skinWear;
     shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
     Object.assign(shader.uniforms,{glassView,closeGlass,streetCars,traffic,movingGlass,portActive,streetTrees,treeAtlas,launches});
@@ -851,6 +857,36 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
             roughnessFactor=mix(.176+.061*bayAge,.067+.047*bayAge,curtain);
             sky*=mix(vec3(.88,.81,.74),vec3(.68,.98,1.19),curtain);
           }
+        }
+        if(suiteLights&&deepBays){
+          // Stable grouping across floors. A night office can span multiple
+          // structural bays. Blinds and return walls remain inside each opening.
+          vec2 cell=floor(roomUV);
+          float office=step(.5,buildingUse)*(1.-step(1.5,buildingUse));
+          float rowKey=fract(sin(dot(vec3(floor(blockKey),cell.y),vec3(.89,1.2,7.81)))*1943.);
+          float width=mix(1.+floor(rowKey*2.8),2.+floor(rowKey*4.),office);
+          float suite=floor((cell.x+floor(rowKey*2.))/width);
+          float key=fract(sin(suite*21.78+cell.y*48.314+dot(floor(blockKey),vec2(.84,.13)))*671.);
+          float use=step(.69-.21*office,key);
+          float opened=mix(.14,.94,fract(1.71*key+rowKey));
+          float shade=smoothstep(opened-filterSize.y,opened+filterSize.y,local.y);
+          float widthInset=mix(.052,.22,rowKey)*(1.-.68*office);
+          float depth=.12+.11*key;
+          vec2 hit=local+roomRay.xy*depth/max(.22,facing);
+          float jamb=smoothstep(widthInset-filterSize.x,widthInset+filterSize.x,min(hit.x,1.-hit.x));
+          float reveal=smoothstep(.015-filterSize.y,.015+filterSize.y,min(hit.y,1.-hit.y));
+          float nearFade=1.-smoothstep(92.,240.,length(vViewPosition));
+          float gap=jamb*reveal,open=1.-.77*shade;
+          float occlusion=mix(1.,.48+.52*gap,nearFade);
+          pane*=occlusion;
+          vec3 light=mix(vec3(1.31,.68,.27),vec3(.48,.69,1.01),step(.87,rowKey));
+          float line=1.-smoothstep(.019,.095+filterSize.y,abs(hit.y-.73));
+          vec3 glow=light*use*(.24+.73*line)*open;
+          vec3 blinds=mix(vec3(.032,.041,.043),vec3(.15,.123,.103),key);
+          interior=mix(interior,interior*(.32+.47*key)+glow,nearFade);
+          interior=mix(interior,blinds,shade*.57*nearFade);
+          sky*=mix(vec3(.86,.88,.94),vec3(1.04,1.03,.96),rowKey);
+          fresnel=clamp(fresnel+.08*(key-.5)*nearFade,.08,.96);
         }
         vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
         diffuseColor.rgb=mix(sill,vec3(.026,.064,.083),pane);
@@ -1123,7 +1159,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       relief.visible=!!e.reveals;oldBands.visible=!relief.visible;
     }
     grain.value=!!e.quays;
-    clad.value=!!e.cladding&&districts;frontFinish.value=!!e.frontFinish;skinWear.value=!!e.skinWear;
+    clad.value=!!e.cladding&&districts;frontFinish.value=!!e.frontFinish;skinWear.value=!!e.skinWear;suiteLights.value=!!e.suiteLights;
     neighbours.value=!!e.glints&&districts;
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;

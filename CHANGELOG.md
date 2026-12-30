@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.150.0 · Recessed suites and moving reflections · 30 December 2026
+
+- Office windows share wider bays, blind heights and return walls by floor. Near glass blends the view into the surroundings at shallow angles and at the end of the district.
+- [Matched image, film and timings](docs/interactive.md#v150).
+
 ## 0.149.0 · Metal edges and weathered facade materials · 30 December 2026
 
 - Concrete, clay masonry, anodized edges and glazing respond differently to the same sun. Narrow joints and runoff below sills fade as the bay grid becomes too small to resolve.

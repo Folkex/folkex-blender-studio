@@ -125,6 +125,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.147.0](#v147) | Woodland walk and three stepped workshops | [Still](preview/mir-147.png) · [Movie](video/mir-147.mp4?raw=1) | 16.5 → 16.8 |
 | [0.148.0](#v148) | Working roofs, stepped towers and open courts | [Still](preview/mir-148.png) · [Movie](video/mir-148.mp4?raw=1) | 13.4 → 16.6 |
 | [0.149.0](#v149) | Metal edges and weathered facade materials | [Still](preview/mir-149.png) · [Movie](video/mir-149.mp4?raw=1) | 13.3 → 13.3 |
+| [0.150.0](#v150) | Recessed suites and moving reflections | [Still](preview/mir-150.png) · [Movie](video/mir-150.mp4?raw=1) | 13.2 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4545,3 +4546,57 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `skinWear` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check149 91a44bdf8402 0.149.0 6.5 skinWear`.
 
 ![Metal edges and weathered facade materials at 6.5 s, 0.148.0 left and 0.149.0 right](preview/mir-149.png)
+
+<a id="v150"></a>
+
+## 0.150.0 · Recessed suites and moving reflections
+
+**[coast · 20 s comparison video](video/mir-150.mp4?raw=1)** · 0.149.0 → 0.150.0 · Still at 5.8 s.
+
+Office windows share wider bays, blind heights and return walls by floor. Near glass blends the view into the surroundings at shallow angles and at the end of the district. Watch the left facade at 6.5 to 7.2 s. Track the reflection between panes and compare the warm suites on the right with the reflection view.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.149.0 | 6.7 | 13.2 | 10 / 2596 | 1,044,518 | 255 | 81.4% |
+| 0.150.0 | 6.7 | 13.3 | 22 / 2474 | 1,044,518 | 255 | 83.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.149.0 | 1 | 6.7 | 13.2 | 10 / 2596 | 81.4% |
+| 0.149.0 | 2 | 9.8 | 13.4 | 23 / 2312 | 92.5% |
+| 0.149.0 | 3 | 6.7 | 10.1 | 1 / 2914 | 73.1% |
+| 0.150.0 | 1 | 9.9 | 13.4 | 39 / 2162 | 93.8% |
+| 0.150.0 | 2 | 6.7 | 13.3 | 22 / 2474 | 83.8% |
+| 0.150.0 | 3 | 6.7 | 13.3 | 6 / 2559 | 83.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1052 frames) · Medium 10.0 ms (662 frames) · High 13.3 ms (503 frames) · Ultra 13.3 ms (541 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.6 ms with 39 late intervals in 2038. Tier counts {'high': 2038}.
+
+[6.5 s](preview/mir-150-at-6.5.png) · [7.7 s](preview/mir-150-at-7.7.png) · [Rooms at 6.5 s](preview/mir-150-rooms-6.5.png) · [Reflections at 6.5 s](preview/mir-150-glints-6.5.png) · [Combined at 6.5 s](preview/mir-150-combined-6.5.png)
+
+At 5.8 s, 6,561 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+A planar reference moved from x = 165 at 6.5 s to x = 32 at 7.1 s, then x = -5 at 7.2 s. Each of seven visible 17 by 17 pixel patches showed a change above one RGB step against windowView 3. The whole frame exceeded that threshold at 33 of 34 samples from 5.8 to 9.1 s. The peak at 7.6 s was one step. This test does not cover every exit angle.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.6 | 59 / 1288 | high 1286, medium 2 | 12,041,552 |
+| 40 | 13.3 | 16 / 1389 | medium 538, high 851 | 12,051,280 |
+| 60 | 13.4 | 28 / 2160 | high 2160 | 12,051,280 |
+| 80 | 13.4 | 28 / 2181 | high 2181 | 12,051,280 |
+| 100 | 16.0 | 68 / 1942 | high 1942 | 12,051,280 |
+| 120 | 16.7 | 98 / 1954 | high 1086, medium 868 | 12,051,280 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `suiteLights` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check150 7278363293ca 0.150.0 5.8 suiteLights`.
+
+![Recessed suites and moving reflections at 5.8 s, 0.149.0 left and 0.150.0 right](preview/mir-150.png)

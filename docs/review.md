@@ -1,4 +1,4 @@
-# Folkex Studio · candidate 0.169.0
+# Folkex Studio · candidate 0.170.0
 
 [Review a motion change](../skills/folkex-blender-studio/references/motion-review.md) or [run the isolated Blender checks](workflows.md#verification). The motion guide patch retained the preceding gallery and timing records. Only the guide and its links ship with the skill. The 39 experiments and their runner live in the source tree.
 
@@ -6,17 +6,29 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.169.0](interactive.md#v169) · [0.155 validation on three routes](interactive.md#0155-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.170.0](interactive.md#v170) · [0.170 validation on three routes](interactive.md#0170-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.169.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [133 release comparisons](interactive.md#release-comparisons), three adaptive routes and a separately versioned [0.155 offline gallery with 124 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.170.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [134 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.170 offline gallery with 139 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 110 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 115 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 115 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 111 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 116 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 116 |
 
 ## Interactive graphics
+
+### Make It Real 0.156 to 0.170
+
+[Three matched route films](interactive.md#from-0155-to-0170) · [Sustained results and control checks](interactive.md#0170-desktop-and-input-checks) · [Installation and host settings](../examples/make-it-real/README.md#using-make-it-real-0170-in-a-host)
+
+The tested examples cover river scarps, rooted plants, port blocks and windows, loaded branches and ice. The gallery includes 134 sequential release pairs, five earlier studies and four runnable demos. All eighteen 20 s Auto periods met the desktop p95 target. After switching presets, the first return from 13 s to 7 s differed by one step in 1,159 pursuit channel values, 45 coastal values and one winter value. The strict return tests passed in both separate and shared browsers after 40 warm-up draws. See [the separate redraw and layer probes](interactive.md#route-controls-and-frame-recovery-in-0170) for additional cases. A production host and physical phone measurements are still outstanding.
+
+### Make It Real 0.156 to 0.170
+
+[Three matched route films](interactive.md#from-0155-to-0170) · [Sustained results and control checks](interactive.md#0170-desktop-and-input-checks) · [Installation and host settings](../examples/make-it-real/README.md#using-make-it-real-0170-in-a-host)
+
+The tested examples cover river scarps, rooted plants, port blocks and windows, loaded branches and ice. The gallery includes 134 sequential release pairs, five earlier studies and four runnable demos. The desktop, emulated touch and frame recovery checks have separate results. A production host and physical phone measurements are still outstanding.
 
 ### Make It Real 0.141 to 0.155
 
@@ -26,7 +38,7 @@ The fifteen primary comparisons use three alternating High pairs apiece. Two can
 
 The extracted 0.155 build met the p95 target in all eighteen 20 s Auto windows. Its separate cold coastal return differed by one step at 32 channel values. Warmed checks passed in separate and shared browsers. Additional diagnostics found small differences on other redraws. These are desktop results on one RTX 2080 Super. Production game collisions, phone latency and thermal performance still need a connected host and physical devices.
 
-See [release comparisons](interactive.md) for the current browser tests, costs and limits. The optional [comparison gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four working demos, 124 lossless WebP pairs with identical RGBA values to the source PNGs, a review page and two notices. It is distributed separately from all three install packages.
+See [release comparisons](interactive.md) for the current browser tests, costs and limits. The optional [comparison gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four working demos, 139 lossless pairs matching the source PNGs channel by channel, a review page and two notices. It is distributed separately from all three install packages.
 
 For 0.36.0, 35 JavaScript tests passed. Of 154 Python cases, 147 passed in the default runtime. The dedicated camera suite passed 19 cases including the four camera skips. The media suite with the local depth runtime passed all 18 cases including the other three skips. The three install packages matched their source trees. Browser automation opened the extracted gallery offline and verified all five report downloads.
 

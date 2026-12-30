@@ -1,6 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Folkex
 # SPDX-License-Identifier: MIT
 """Build the offline review from the current ledger and four fresh example bundles."""
+from base64 import b64decode, b64encode
+from concurrent.futures import ThreadPoolExecutor
+import zlib
+from hashlib import sha256
 from pathlib import Path
 from io import BytesIO
 import json
@@ -33,8 +37,58 @@ process.stdout.write(source.outputFiles[0].text);
 """
 
 
+# Classic scripts load beside a file URL without a server. Only the builder
+# writes these files. Their payload is one lossless WebP, never user text.
+PREFIX = b'document.currentScript.dataset.pair="'
+SUFFIX = b'";\n'
+
+
+def decode_pair(path, raw):
+    from PIL import Image, ImageChops
+    if not path.endswith(".js"):
+        return Image.open(BytesIO(raw)).convert("RGBA")
+    if not raw.startswith(PREFIX) or not raw.endswith(SUFFIX):
+        raise ValueError("Unexpected gallery payload")
+    encoded = b64decode(raw[len(PREFIX):-len(SUFFIX)], validate=True)
+    with Image.open(BytesIO(encoded)) as original:
+        pair = original.convert("RGB")
+    width, h = pair.size
+    half = width // 2
+    left = pair.crop((0, 0, half, h))
+    diff = pair.crop((half, 0, width, h))
+    pair.paste(ImageChops.add_modulo(left, diff), (half, 0))
+    return pair.convert("RGBA")
+
+
+def pack_pair(name):
+    from PIL import Image, ImageChops
+    source = ROOT / "docs" / "preview" / f"mir-{name}.png"
+    def webp(im):
+        stream = BytesIO()
+        im.save(stream, format="WEBP", lossless=True, quality=70, method=3, exact=True)
+        return stream.getvalue()
+    with Image.open(source) as original:
+        full = original.convert("RGBA")
+        raw = webp(original)
+        ext = "webp"
+        if name in REVISIONS and full.getextrema()[3] == (255, 255):
+            pair = original.convert("RGB")
+            width, h = pair.size
+            half = width // 2
+            left = pair.crop((0, 0, half, h))
+            right = pair.crop((half, 0, width, h))
+            pair.paste(ImageChops.subtract_modulo(right, left), (half, 0))
+            delta = PREFIX + b64encode(webp(pair)) + SUFFIX
+            if len(zlib.compress(delta, 6)) < len(raw):
+                ext, raw = "js", delta
+        rel = f"preview/mir-{name}.{ext}"
+        decoded = decode_pair(rel, raw)
+        if full.size != decoded.size or full.tobytes() != decoded.tobytes():
+            raise ValueError(f"Changed pixels in {name}")
+        return rel, raw, sha256(full.tobytes()).hexdigest()
+
+
 def build(folder):
-    from PIL import Image
     folder.mkdir(parents=True)
     (folder / "preview").mkdir()
     files = ["index.html", "Folkex-MIT.txt", "Three-MIT.txt"]
@@ -44,18 +98,15 @@ def build(folder):
                             cwd=HERE, check=True, stdout=subprocess.PIPE)
     code = result.stdout.decode("utf-8").replace("</script", r"<\/script")
     template = (HERE / "gallery.html").read_text(encoding="utf-8")
+    deltas = {}
+    with ThreadPoolExecutor(max_workers=3) as queue:
+        for name, (rel, raw, digest) in zip(PAIRS, queue.map(pack_pair, PAIRS)):
+            files.append(rel)
+            if rel.endswith(".js"):
+                deltas[name] = digest
+            (folder / rel).write_bytes(raw)
+    template = template.replace("{{deltas}}", json.dumps(deltas, separators=(",", ":")))
     (folder / "index.html").write_text(template.replace("/* bundle */", code).replace("{{current}}", "0." + REVISIONS[-1]), encoding="utf-8", newline="\n")
-    for name in PAIRS:
-        rel = f"preview/mir-{name}.webp"
-        files.append(rel)
-        source = ROOT / "docs" / "preview" / f"mir-{name}.png"
-        with Image.open(source) as original:
-            packed = BytesIO()
-            original.save(packed, format="WEBP", lossless=True, quality=70, method=3, exact=True)
-            with Image.open(packed) as result:
-                if original.size != result.size or original.convert("RGBA").tobytes() != result.convert("RGBA").tobytes():
-                    raise ValueError(f"Changed pixels in {name}")
-            (folder / rel).write_bytes(packed.getvalue())
     for demo in DEMOS:
         files.append(f"{demo}/index.html")
         args = ["flight.cjs"] if demo == "flight" else ["play.cjs", demo]

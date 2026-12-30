@@ -144,3 +144,19 @@ test("Near crown limits leave the forest horizon and Ultra untouched",async()=>{
   assert.equal(next.trees,plain.trees);assert.ok(next.crownReach<plain.trees*165);
   assert.equal(policy("chase","ultra",{...f,crownBudget:true}).crownReach,undefined);
 });
+
+test("A second host can supply feature widths while respecting preset limits",async()=>{
+  const {policy}=await import("../skills/folkex-blender-studio/scripts/realtime.mjs");
+  const flags={compact:true,range:true,balance:true,reach:true,routeFit:true,pixels:true,crownBudget:true,detailScale:true};
+  const custom={height:540,fov:61,frameMetres:.24,sprayMetres:.1,plateMetres:.28,boughMetres:.084};
+  for(const [scene,field] of [["chase","crownReach"],["coast","frontage"],["rally","boughLimit"]]){
+    const a=policy(scene,"high",flags,custom),b=policy(scene,"high",flags,{...custom,height:270});
+    assert.ok(a[field]>0&&b[field]<=a[field]);
+    assert.deepEqual(policy(scene,"ultra",flags,custom),policy(scene,"ultra",flags));
+    assert.deepEqual(policy(scene,"medium",{...flags,detailScale:false},custom),
+      policy(scene,"medium",{...flags,detailScale:false},{height:540,fov:61}));
+    assert.equal(a.flags.river,undefined);
+  }
+  assert.throws(()=>policy("coast","high",flags,{frameMetres:-1}));
+  assert.equal(policy("coast","low",{...flags,reflections:false}).flags.reflections,false);
+});

@@ -19,17 +19,29 @@ async function main(){
     await page.goto(pathToFileURL(path.join(dir,"index.html")).href);
     const tabs=page.locator("#tabs button"),range=page.locator("#divider");
     assert.equal(await tabs.count(),5);
-    await page.evaluate(async()=>{await Promise.all([...document.images].map(im=>im.decode()))});
+    await page.evaluate(async()=>{await window.pairReady;await Promise.all([...document.images].map(im=>im.decode()))});
     const newest=Number(await page.locator("#release").inputValue());
-    assert.ok(Number.isSafeInteger(newest)&&newest>=155);
-    assert.equal(await page.locator('a[href$="#from-0140-to-0155"]').count(),1);
+    assert.ok(Number.isSafeInteger(newest)&&newest>=170);
+    assert.equal(await page.locator('a[href$="#from-0155-to-0170"]').count(),1);
     await page.screenshot({path:path.join(dir,"comparison-"+newest+".png"),fullPage:true});
     for(let n=37;n<=newest;n++){
       await page.selectOption("#release",String(n));
-      await page.evaluate(()=>Promise.all([...document.images].map(im=>im.decode())));
+      await page.evaluate(async()=>{await window.pairReady;await Promise.all([...document.images].map(im=>im.decode()))});
       assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth===1920&&im.naturalHeight===580)));
       assert.ok((await page.locator("#film").getAttribute("href")).endsWith("mir-"+n+".mp4"));
       assert.ok((await page.locator("#name").textContent()).length>4);
+      await page.evaluate(async id=>{
+        const digest=JSON.parse(document.body.dataset.deltas)[id];
+        if(!digest)return;
+        const image=document.getElementById("enhanced"),canvas=document.createElement("canvas");
+        canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(image,0,0);
+        const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+        const bytes=await crypto.subtle.digest("SHA-256",rgba);
+        const hex=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,"0")).join("");
+        if(hex!==digest)throw Error("Browser pixels differ for "+id);
+      },String(n));
       if(n>=81){
         const saved=await page.evaluate(async()=>await (await fetch(document.getElementById("save").href)).json());
         assert.deepEqual(saved.highPairs.map(group=>group.length),[3,3]);
@@ -42,7 +54,7 @@ async function main(){
     const expected=[[3.4,13.4],[6.7,16.7],[3.5,6.8],[6.8,10],[6.7,6.7]];
     for(let i=0;i<5;i++){
       await tabs.nth(i).click();
-      await page.evaluate(async()=>{await Promise.all([...document.images].map(im=>im.decode()))});
+      await page.evaluate(async()=>{await window.pairReady;await Promise.all([...document.images].map(im=>im.decode()))});
       assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth===1920&&im.naturalHeight===584)));
       assert.equal(await range.inputValue(),"50");
       const rect=await page.locator("#stage").boundingBox();

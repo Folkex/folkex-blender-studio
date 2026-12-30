@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.170.0 · Projected feature widths and host integration · 30 December 2026
+
+- Rebuilt the [139-pair offline gallery](downloads/make-it-real-gallery.zip?raw=1) and published [three cumulative matched films](docs/interactive.md#from-0155-to-0170) with input and frame checks.
+- The runtime accepts measured widths for crown sprays, stone plates, facade frames and winter boughs. Each uses the active drawing buffer and camera projection, preserving the user switches and the Ultra reference.
+- [Matched image, film and timings](docs/interactive.md#v170).
+
 ## 0.169.0 · Projected near branches and repeatable frame probes · 30 December 2026
 
 - Detailed branches follow an independent projected width. Complete scarp runs behind a 215 m guard can leave the draw range. Distant crowns and the Ultra reference stay intact.

@@ -948,7 +948,7 @@ From 0.66 the release runner also samples Low, Medium and Ultra after the High p
 
 ## Branch library
 
-Run `blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python examples/make-it-real/forest_kit.py` in a clean checkout to rebuild the eight original meshes, three broken winter crowns and three forms with lower boughs. The 0.120 source is written to `build/nursery120.blend` and reopened with scripts off. It keeps the earlier eleven streams in their original order. Version 0.103 writes `build/nursery103.blend` separately from `build/nursery86.blend`. The original eight packed vertex streams match 0.102 byte for byte. The generator writes a local editable nursery into build, reopens it with scripts off, checks external links and stores the normalized +Y meshes as `crowns.mjs` and `winter-crowns.mjs`. The browser reads packed positions and linear vertex colours, with no Blender dependency. Each pointed spray consists of multiple angled faces. These are flight-distance proxies, without individual botanical needles. Do not export third-party plants with the kit.
+Run `blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python examples/make-it-real/forest_kit.py` in a clean checkout to rebuild the 14 previous meshes and eight wind-shaped trees. The current script writes `build/nursery160.blend` and adds `shaped-crowns.mjs`. At revision 0.120 the source is written to `build/nursery120.blend` and reopened with scripts off. It keeps the earlier eleven streams in their original order. Version 0.103 writes `build/nursery103.blend` separately from `build/nursery86.blend`. The original eight packed vertex streams match 0.102 byte for byte. The generator writes a local editable nursery into build, reopens it with scripts off, checks external links and stores the normalized +Y meshes as `crowns.mjs` and `winter-crowns.mjs`. The browser reads packed positions and linear vertex colours, with no Blender dependency. Each pointed spray consists of multiple angled faces. These are flight-distance proxies, without individual botanical needles. Do not export third-party plants with the kit.
 
 ## Outdoor materials and visibility
 
@@ -1194,3 +1194,77 @@ node examples/make-it-real/measure-quality.cjs build/play155/chase build/soak155
 Repeat the per-route cold, touch and timing checks on coast and rally. Extract the [0.140 archive](https://github.com/Folkex/folkex-blender-studio/blob/d84fb9d48d165d4e2abb929f7980aa4fffa8e661/downloads/make-it-real-gallery.zip) separately to `build/play140`. Run `node examples/make-it-real/verify-inputs.cjs build/play140 build/play155` for a 1,200-step live input comparison per route. The demo's boundary contacts and 20 s cap are local to this controller. Repeat collisions, timing and steering in the target game. Keep phone performance, thermals and input latency open until measured on physical hardware.
 
 Keep the first cold result even if a subsequent run passes. The isolation command reads the perspective colour target and the final screen independently. It does not read the depth buffer. A clean sample cannot guarantee bitwise stability across drivers. Keep these readbacks outside timing runs.
+
+## Using Make It Real 0.170 in a host
+
+Start with [the 0.155 integration](#using-make-it-real-0155-in-a-host). Compare [three fixed input runs](../../docs/interactive.md#from-0155-to-0170) and inspect the [frame budget](../../docs/interactive.md#0170-desktop-and-input-checks) before picking a default. Keep your camera, simulation, collisions, clock, steering and HUD in the host. The renderer consumes the current pose. Pass the entire original flag set as the baseline and switch each added layer off and on at the same time and pose.
+
+### A mountain route
+
+1. Keep the actual scan width. For the included stone plate, one repeat covers 2.7 m. Supply the same two amplitude and frequency pairs in `bendWaves` to both `outcrop` calls. In the example the pair list is `[20,.011,32,.0052]`. For another centreline, derive the dip from that route. Leave `dipGrain` off if the two-wave model is inappropriate.
+2. Build `riverScarps` with jointed, formed and fractured sections. Inspect the fin, shelf and fan profiles on **both** sides. Keep the plain wall as a fallback. Fit the entire fragment mesh to the swept corridor. Use grades 0, 1 and 2 of `bankFragments` for gravel, plates and wedges. The geometry and wet edge share one material scale.
+3. Use `shelfRoots(T, wall, centre)` after the final shape and before instancing trees. The included route uses Y up and negative Z forward. Reject unsupported roots and sample the highest intersected face. Keep the chute open. Thin lower plants by a deterministic subset of the accepted sites when required. Maintain identical roots, branch motion and depth geometry in each render pass.
+4. Rebuild the editable nursery with the offline command above. It opens `build/nursery160.blend` with scripts disabled, verifies the 22 original objects and exports three packed streams. Regenerate on a separate build path if you have edited the local source. The small crown hull is shared at distance.
+5. Choose the `crownBudget` and `detailScale` controls independently. `wall.history(station,215)` assumes the camera and reflections do not look far back along the route. Call `wall.history(station)` for a reverse view. Keep the full reference on Ultra.
+
+### A second route on the coast
+
+Use [the coastal host](coast.mjs) with the same runtime. Place the apron from the actual sea-plane intersections, then sample the final bank for the canopy. Enable `surgePools` after the inlet controls. Keep the sheltered forest denser than the outer headland. Use `shorelineCanopy(T,banks,711)` to reproduce the planted slope, or keep the earlier slope trees by disabling `screenTrees`. Set the street plan from occupied lots only. Use the `blocks` mode for both the visible skyline and the reflection profile.
+
+```js
+import {realTime} from "../../skills/folkex-blender-studio/scripts/realtime.mjs";
+import {districtPlan, skyline, bankProfile} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
+
+export function coastalReview(world, renderer, camera, draw) {
+  const {lots, squares} = districtPlan(73, 54, 18);
+  const roofs = lots.map(lot => skyline(lot, "blocks"));
+  const reflected = bankProfile(lots, 18, 54, "blocks", 5);
+  const runtime = realTime({
+    scene: "coast", world, renderer, camera, draw,
+    features: {frameMetres: .173}
+  });
+  return {runtime, roofs, squares, reflected};
+}
+```
+
+The example was checked with a 720 px drawing-buffer height and a 49 degree field of view on High. It produced 169 lots, 11 squares and three landmarks. The facade reach was 125.38 m. The draw callback received the same pose object.
+
+Call `runtime.render(pose, flags, original, tier)` from the existing draw loop. Pass the host drawing buffer height and effective field of view through the renderer and camera. The supplied widths are in metres. The included mountain example uses 0.142 m foliage sprays and 0.136 m stone plates. The winter example uses 0.074 m boughs. Set the optional `features` fields `sprayMetres`, `plateMetres`, `frameMetres` and `boughMetres` to the measured detail in the new scene. Do not rescale the world or camera to tune visibility.
+
+| Study | Controls in dependency order | Check when changing a host |
+| --- | --- | --- |
+| Pursuit | `bankForms`, `cleavage`, `dipGrain`, `sortedFoot`, `ridgeCrowns`, `ledgeGrowth` | Match normals and wet seams across the lip and root contacts at 4.9 and 16.7 s. |
+| Coast | `surgePools`, `gableYards`, `skyBlocks`, `baySections`, `streetLinks` | Preserve the three landmarks and open squares. Keep room light attached to the window. Test the 12 m steps in both directions. |
+| Ice Run | `frostShelves`, `floeRelief` | Sample the original bank heights and both sets of trunk locations. Reproject the ice field onto the actual reflector plane. Reuse the contact history and slip without modifying grip. |
+| All | `balance`, `compact`, `range`, `pixels`, `reach`, `routeFit`, `detailScale` | Use a lower fixed tier or Auto for expensive frames. Keep user-disabled effects off. Compare a 120 s loop and a fresh browser. |
+
+On the coast, keep `yards`, `parcels` and the district layers on when comparing `skyBlocks`. With `streetLinks` on, the selection uploads one station per part. Coverage follows the station of the whole building. The diagnostic moves the selection without moving the camera. Always restore the sample override afterwards. Use the room and reflection isolations from 0.165 to check windows. For the original thresholds disable `streetLinks` and `detailScale`.
+
+### Rebuild the 0.170 evidence
+
+Use the [release dependencies](#release-comparisons) and empty output paths. Run from the 0.170 checkout. Use the revision for 0.169 below for immediate comparisons and the revision for 0.155 for the cumulative films. Capture never runs inside a timed interval.
+
+```sh
+node examples/make-it-real/compare-release.cjs coast build/p170 dee52542e6c1 0.170.0 11.5 detailScale
+node examples/make-it-real/compare-release.cjs chase build/step170chase dee52542e6c1 0.170.0 6 detailScale
+node examples/make-it-real/compare-release.cjs rally build/step170rally dee52542e6c1 0.170.0 8.1 detailScale
+node examples/make-it-real/compare-release.cjs chase build/all170chase cdb27def74a0 0.170.0 0.4 bankForms --motion
+node examples/make-it-real/compare-release.cjs coast build/all170coast cdb27def74a0 0.170.0 3.9 skyBlocks --motion
+node examples/make-it-real/compare-release.cjs rally build/all170rally cdb27def74a0 0.170.0 8.1 frostShelves --motion
+python -B examples/make-it-real/gallery.py build/distribution170
+python -B -m zipfile -e build/distribution170.zip build/play170
+node examples/make-it-real/verify-gallery.cjs build/play170
+node examples/make-it-real/verify-inputs.cjs build/play155 build/play170
+node examples/make-it-real/verify-resources.cjs build/play170/chase
+node examples/make-it-real/verify-scenes.cjs build/play170 --warmup
+node examples/make-it-real/diagnose-pixels.cjs build/play170 chase --groups
+node examples/make-it-real/diagnose-pixels.cjs build/play170 coast --isolate
+node examples/make-it-real/diagnose-pixels.cjs build/play170 rally --ice
+node examples/make-it-real/measure-quality.cjs build/play170/coast build/soak170-coast.json --sustained
+```
+
+### Offline gallery storage
+
+Extract the complete ZIP before opening the gallery. Keep the preview directory and its local scripts together. The builder compares an ordinary lossless WebP with a lossless before panel and a per-channel difference panel. For the latter it subtracts the left RGB bytes from the right modulo 256, then stores the WebP as data in a local script. The viewer adds the panels at native resolution before resizing. Only fully opaque release pairs are eligible. The build checks every reconstructed channel against the source PNG. The browser test also compares a fingerprint of the decoded pixels for each difference pair. Keep the original PNGs for direct use outside the viewer.
+
+For the input test, extract the earlier archive from the 0.155 revision into `build/play155`. Repeat the isolation, group, touch and sustained checks for each current route. Record first draw, warmed draw, source colour, final colour and step counts separately. A matching pose does not guarantee identical pixels. A desktop viewport test cannot measure phone heat or end-to-end touch latency.

@@ -14076,5 +14076,155 @@ export const releases=[
         "frames": 248
       }
     ]
+  },
+  {
+    "id": "170",
+    "topic": "Port flight",
+    "name": "Projected feature widths and host integration",
+    "demo": "coast",
+    "time": 11.5,
+    "release": "0.170.0",
+    "before": "0.169.0",
+    "after": "0.170.0",
+    "note": "The runtime accepts measured widths for crown sprays, stone plates, facade frames and winter boughs. Each uses the active drawing buffer and camera projection, preserving the user switches and the Ultra reference.",
+    "tip": "Watch the near facades through 11.5 s. Check the other two routes and the cumulative comparison before adjusting the widths.",
+    "base": "dee52542e6c1",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 75,
+        "frames": 1935
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 43,
+        "frames": 2037
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 7,
+          "frames": 2346,
+          "systemBusy": 87.4
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 75,
+          "frames": 1935,
+          "systemBusy": 95.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 103,
+          "frames": 1922,
+          "systemBusy": 95.7
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 16,
+          "frames": 2162,
+          "systemBusy": 91.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 43,
+          "frames": 2037,
+          "systemBusy": 92.6
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 82,
+          "frames": 1903,
+          "systemBusy": 92.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 251,
+        "triangles": 1125426,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 251,
+        "triangles": 1125426,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1920
+      },
+      "intervals": 1920,
+      "median": 10,
+      "p95": 13.4,
+      "missed": 37
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 786
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 482
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.6,
+        "frames": 387
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 382
+      }
+    ]
   }
 ];

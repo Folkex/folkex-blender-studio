@@ -402,6 +402,10 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 ### River, coast and winter integration
 
+[0.170 host setup and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0170-in-a-host) · [Three route films](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0155-to-0170) · [Performance and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0170-desktop-and-input-checks).
+
+Before changing a new route, record the original input tape, drawing buffer, camera and controller outputs. Start with the rock silhouette, then match stone scale. Fit vegetation to the final triangles and check every bank in depth. Carry the same lot layout through the wall grid, shadow selection and reflection profile. Preserve the user's disabled effects at every tier. Check the direct frame, full replay, warm returns, cold returns and the worst sustained window separately. Use the 139-pair gallery for visual review. Test phone heat and input latency on physical hardware before claiming mobile readiness.
+
 [0.155 setup and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0155-in-a-host) · [Matched films and images](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0140-to-0155) · [Device and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0155-desktop-and-input-checks).
 
 Start at a problem the player can see. Inspect the near wall in unlit geometry, test the curved channel along whole faces and include the instance matrix when checking debris depth. Use the same indexed surface to place plants. Verify every root state that a player can select. In towns, derive room grids, roof sections and reflection profiles from the same lot plan. Carry each tyre history into the snow shader without modifying the controller.
@@ -437,6 +441,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 **Ice between the wheel tracks.** Use `iceReliefGLSL` in road space in both the road and planar reflection. Transform the plane back to the same route coordinates. Enable `floeRelief` with `pressedIce`, `blackIce` and `treadBreak`. Turning off reflection preserves the surface response. [See 0.168.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v168).
 
 **Projected near branches and repeatable frame probes.** Enable `crownBudget` with `routeFit`, `pixels`, `compact`, `balance`, `reach` and `range`. Feed `quality.crownReach` into `woodland.update` as the final argument. Use `history(station,guard)` only on a forward route. Omit the guard for a full view. Run `diagnose-pixels.cjs` with `--groups` separately from timings and `--isolate` on all three routes. [See 0.169.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v169).
+
+**Projected feature widths and host integration.** Enable `detailScale` with `routeFit`, `reach`, `pixels`, `compact`, `range` and `balance`. Pass a `features` object to `realTime` in metres. The host supplies the actual camera. The projection controls detail only and leaves simulation units unchanged. [See 0.170.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v170).
 
 <!-- environment-layers -->
 

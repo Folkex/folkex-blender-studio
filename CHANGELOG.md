@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.146.0 · Wave-cut steps at the harbour mouth · 30 December 2026
+
+- Cracked aprons break the lower outline of both headlands. The sea leaves a darker splash zone and pale mineral deposits that vary with exposure.
+- [Matched image, film and timings](docs/interactive.md#v146).
+
 ## 0.145.0 · Broken moss cushions and sheltered ground cover · 30 December 2026
 
 - Short moss clusters break up the bright pads under the pines. Brush gathers in damp patches and thins over open chutes. Leaf litter darkens sheltered shelves.

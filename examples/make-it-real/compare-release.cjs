@@ -380,8 +380,8 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["riverScarps","bankJoints","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
-      const targets=["inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
+    if(["seaSteps","riverScarps","bankJoints","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+      const targets=["seaSteps","inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="parcels")targets.push(5.8);
       if(["crests","ribs","riverScarps","bankJoints"].includes(effect))targets.push(5.75,6.25);
       for(const t of targets)for(const mode of ["crests","ribs","riverScarps","bankJoints"].includes(effect)?["clay","outline","depth",...(effect==="bankJoints"?["debris"]:[])]:["clay","outline"]){

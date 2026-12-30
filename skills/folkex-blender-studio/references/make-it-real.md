@@ -382,6 +382,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Broken moss cushions and sheltered ground cover.** Create a separate fringe understory against the finished, planted bank. Sample each root on an indexed triangle and keep the slope-aligned moss close to the surface. Use the forestEdge control for both the floor tint and the new plant set. Check all three plant types and the open lanes in a clear frame before adjusting saturation. [See 0.145.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v145).
 
+**Wave-cut steps at the harbour mouth.** Use waveCuts with the original shore triangles and local sea datum. Keep the exposed lip outside the protected inlet and take both ends below sea level. Bind the geometry to the parent cliff so the second camera sees the same ledge. Inspect the clay view from both banks before tuning the wet finish. [See 0.146.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v146).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

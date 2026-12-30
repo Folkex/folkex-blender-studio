@@ -10471,5 +10471,155 @@ export const releases=[
         "frames": 365
       }
     ]
+  },
+  {
+    "id": "146",
+    "topic": "Port flight",
+    "name": "Wave-cut steps at the harbour mouth",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.146.0",
+    "before": "0.145.0",
+    "after": "0.146.0",
+    "note": "Cracked aprons break the lower outline of both headlands. The sea leaves a darker splash zone and pale mineral deposits that vary with exposure.",
+    "tip": "Trace the edge of the right headland at 0.6 s and the irregular light along the left bank at 1.5 s. The upper wall still has long bedding bands.",
+    "base": "bfbab2744a6b",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 26,
+        "frames": 2117
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 20,
+        "frames": 2077
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 26,
+          "frames": 2117,
+          "systemBusy": 91.7
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 34,
+          "frames": 2093,
+          "systemBusy": 96.9
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 3206,
+          "systemBusy": 72.9
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 20,
+          "frames": 2077,
+          "systemBusy": 97.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 37,
+          "frames": 1918,
+          "systemBusy": 99.4
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 7,
+          "frames": 3102,
+          "systemBusy": 68.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 302,
+        "triangles": 2884375,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 306,
+        "triangles": 2920895,
+        "estimatedImmutable2DMiB": 42.01
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3765
+      },
+      "intervals": 3765,
+      "median": 6.5,
+      "p95": 9.9,
+      "missed": 1
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1176
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 850
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 749
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 750
+      }
+    ]
   }
 ];

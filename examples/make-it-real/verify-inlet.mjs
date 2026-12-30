@@ -3,7 +3,7 @@
 // CPU check of both crown tiers in the seeded coastal demo. No renderer or GPU.
 import * as T from "three";
 import assert from "node:assert/strict";
-import {inletPoint,tidalMesh,inletBanks,tideSites} from "../../skills/folkex-blender-studio/scripts/lithology.mjs";
+import {inletPoint,tidalMesh,inletBanks,tideSites,waveCuts} from "../../skills/folkex-blender-studio/scripts/lithology.mjs";
 import {shorelineCanopy} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {random} from "./track.mjs";
 const rand=random(73),banks=[];
@@ -17,6 +17,16 @@ for(const side of [-1,1]){
     v.setXYZ(i,x,y,-d);
   }
   banks.push({geometry:inletBanks(T,tidalMesh(g)),areaFraction:.25});
+}
+for(const {geometry:g} of banks){
+  const steps=waveCuts(T,g),v=steps.attributes.position;
+  let margin=Infinity,top=-Infinity,bottom=Infinity;
+  for(let i=0;i<v.count;i++){
+    margin=Math.min(margin,Math.abs(v.getX(i)));
+    top=Math.max(top,v.getY(i));bottom=Math.min(bottom,v.getY(i));
+  }
+  assert.ok(v.count>0&&margin>=43&&top>2&&bottom<0);
+  console.log({vertices:v.count,margin,top,bottom});steps.dispose();
 }
 const clusters=banks.map(b=>tideSites(b.geometry));
 const reach=clusters.flat().map(site=>Math.abs(site.x)-1.65*site.width);

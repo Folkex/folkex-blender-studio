@@ -121,6 +121,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.143.0](#v143) | Shared mineral beds and damp edges | [Still](preview/mir-143.png) · [Movie](video/mir-143.mp4?raw=1) | 13.5 → 16.6 |
 | [0.144.0](#v144) | Uneven branch tips and crown gaps | [Still](preview/mir-144.png) · [Movie](video/mir-144.mp4?raw=1) | 16.7 → 19.9 |
 | [0.145.0](#v145) | Broken moss cushions and sheltered ground cover | [Still](preview/mir-145.png) · [Movie](video/mir-145.mp4?raw=1) | 13.4 → 13.3 |
+| [0.146.0](#v146) | Wave-cut steps at the harbour mouth | [Still](preview/mir-146.png) · [Movie](video/mir-146.mp4?raw=1) | 13.4 → 13.4 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4333,3 +4334,55 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `forestEdge` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check145 81d3e045c96a 0.145.0 6 forestEdge`.
 
 ![Broken moss cushions and sheltered ground cover at 6 s, 0.144.0 left and 0.145.0 right](preview/mir-145.png)
+
+<a id="v146"></a>
+
+## 0.146.0 · Wave-cut steps at the harbour mouth
+
+**[coast · 20 s comparison video](video/mir-146.mp4?raw=1)** · 0.145.0 → 0.146.0 · Still at 0.6 s.
+
+Cracked aprons break the lower outline of both headlands. The sea leaves a darker splash zone and pale mineral deposits that vary with exposure. Trace the edge of the right headland at 0.6 s and the irregular light along the left bank at 1.5 s. The upper wall still has long bedding bands.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.145.0 | 10.0 | 13.4 | 26 / 2117 | 2,884,375 | 302 | 91.7% |
+| 0.146.0 | 10.0 | 13.4 | 20 / 2077 | 2,920,895 | 306 | 97.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.145.0 | 1 | 10.0 | 13.4 | 26 / 2117 | 91.7% |
+| 0.145.0 | 2 | 10.0 | 13.4 | 34 / 2093 | 96.9% |
+| 0.145.0 | 3 | 6.6 | 10.0 | 3 / 3206 | 72.9% |
+| 0.146.0 | 1 | 10.0 | 13.4 | 20 / 2077 | 97.1% |
+| 0.146.0 | 2 | 10.0 | 13.4 | 37 / 1918 | 99.4% |
+| 0.146.0 | 3 | 6.6 | 10.1 | 7 / 3102 | 68.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1176 frames) · Medium 6.8 ms (850 frames) · High 10.0 ms (749 frames) · Ultra 10.0 ms (750 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 9.9 ms with 1 late intervals in 3765. Tier counts {'high': 3765}.
+
+[1.5 s](preview/mir-146-at-1.5.png) · [17 s](preview/mir-146-at-17.png) · [0.145 clay](preview/mir-146-clay-0.6-0.png) · [0.146 clay](preview/mir-146-clay-0.6-1.png)
+
+At 0.6 s, 73,547 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Both the fixed render and its water pass use the same site geometry. The inlet test checks the new vertices and retains the sea-plane and aircraft envelope checks. The far exit at 17 s is included as a control. The two aprons add 5,940 and 5,016 vertices. Their closest horizontal distances to the channel centre were 45.91 and 44.44 m. The existing 247 tidal groups also retained the 43 m exclusion.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 9.9 | 2 / 3577 | high 3577 | 10,597,940 |
+| 40 | 13.3 | 11 / 2472 | high 2472 | 10,597,940 |
+| 60 | 13.4 | 28 / 2216 | high 2216 | 10,597,940 |
+| 80 | 13.5 | 36 / 1206 | high 786, medium 420 | 10,597,940 |
+| 100 | 13.4 | 35 / 1956 | high 1956 | 10,597,940 |
+| 120 | 16.6 | 82 / 1771 | high 1771 | 10,597,940 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `seaSteps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check146 bfbab2744a6b 0.146.0 0.6 seaSteps`.
+
+![Wave-cut steps at the harbour mouth at 0.6 s, 0.145.0 left and 0.146.0 right](preview/mir-146.png)

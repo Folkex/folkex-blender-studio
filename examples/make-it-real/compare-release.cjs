@@ -19,7 +19,11 @@ const root=path.resolve(__dirname,"../.."),out=path.resolve(folder),time=Number(
 assert.ok(["coast","rally","chase"].includes(scene)&&/^[a-f0-9]{7,40}$/.test(base));
 assert.ok(/^0\.\d+\.0$/.test(version)&&time>=0&&time<20);
 const git=(...args)=>cp.execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:16e6});
-const read=filename=>git("show",base+":"+path.relative(root,filename).split(path.sep).join("/"));
+// Allow a fresh diagnostic of two recorded builds without touching the
+// working files. Restrict historical candidates to still-only reviews.
+const historic=process.argv[9];
+if(historic)assert.ok(process.argv[8]==="--still"&&/^[0-9a-f]{12,40}$/.test(historic));
+const read=(filename,revision=base)=>git("show",revision+":"+path.relative(root,filename).split(path.sep).join("/"));
 const prior=JSON.parse(read(path.join(root,"directory/plugin.json"))).version;
 // Estimate immutable 2D texture storage only. Uncompressed levels, no multisample or driver padding.
 function instrument(){
@@ -106,7 +110,15 @@ function survey(T,renderer,game){
     }
     const depth=mode==="depth"||mode==="debris";
     const flat=mode==="outline",mat=depth?new T.ShaderMaterial({side:T.DoubleSide,
-      vertexShader:"varying float z; void main(){vec4 p=modelViewMatrix*vec4(position,1.);z=-p.z;gl_Position=projectionMatrix*p;}",
+      vertexShader:`varying float z;
+        void main(){
+          vec4 local=vec4(position,1.);
+          #ifdef USE_INSTANCING
+            local=instanceMatrix*local;
+          #endif
+          vec4 p=modelViewMatrix*local;
+          z=-p.z;gl_Position=projectionMatrix*p;
+        }`,
       fragmentShader:"varying float z; void main(){gl_FragColor=vec4(mix(vec3(.09,.17,.21),vec3(.71,.84,.89),smoothstep(40.,1250.,z)),1.);}"}):flat?new T.MeshBasicMaterial({color:0x121926,side:T.DoubleSide}):
       new T.MeshStandardMaterial({color:0xbababa,flatShading:true,side:T.DoubleSide});
     frame.background=new T.Color(0xeeeeee);
@@ -127,16 +139,18 @@ function survey(T,renderer,game){
   };
   return game;
 }
+if(historic)assert.equal(JSON.parse(read(path.join(root,"directory/plugin.json"),historic)).version,version);
 async function bundle(old){
+  const revision=old?base:historic;
   const result=await esbuild.build({stdin:{contents:'import {start} from "./play.mjs";import {create} from "./'+scene+'.mjs";start((T,r)=>('+survey.toString()+')(T,r,create(T,r)));',resolveDir:__dirname},
-    bundle:true,write:false,legalComments:"inline",plugins:old?[{name:"previous",setup(build){
+    bundle:true,write:false,legalComments:"inline",plugins:revision?[{name:"previous",setup(build){
       build.onLoad({filter:/\.mjs$/},args=>{
         if(!args.path.startsWith(root+path.sep)||args.path.includes("node_modules"))return;
-        return {contents:read(args.path),loader:"js",resolveDir:path.dirname(args.path)};
+        return {contents:read(args.path,revision),loader:"js",resolveDir:path.dirname(args.path)};
       });
     }}]:[]});
   const template=path.join(__dirname,"play.html");
-  return (old?read(template):fs.readFileSync(template,"utf8")).replace("<title>","<script>("+instrument.toString()+")()</script><title>").replace("/* bundle */",
+  return (revision?read(template,revision):fs.readFileSync(template,"utf8")).replace("<title>","<script>("+instrument.toString()+")()</script><title>").replace("/* bundle */",
     ()=>result.outputFiles[0].text.replace(/<\/script/gi,"<\\/script"));
 }
 async function run(){
@@ -391,6 +405,15 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
+    if(effect==="bankBudget"){
+      for(const t of [.4,4.9,6,16.7])for(const i of [0,1]){
+        const data=await page.evaluate(({i,t})=>{
+          demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study("debris","chase");
+        },{i,t});
+        fs.writeFileSync(path.join(out,"debris-"+t+"-"+i+".png"),Buffer.from(data,"base64"));
+      }
+      check();
+    }
     if(["yards","seaSteps","riverScarps","bankJoints","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=["seaSteps","inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="parcels")targets.push(5.8);
@@ -497,6 +520,12 @@ async function run(){
       });
     });
     console.log("Return to 7 s",returns);check();
+    // A motion-only comparison has no performance samples. Save the
+    // independent pose and framebuffer checks alongside it for review.
+    if(["--motion","--still"].includes(process.argv[8])){
+      const report={scene,base,prior,version,time,cold,returns,proof,device,browser:browser.version()};
+      fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));
+    }
     if(process.argv[8]==="--still"){
       console.log("Verified still only",scene,time);
       return;

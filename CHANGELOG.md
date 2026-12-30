@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.154.0 · River fragment budgets and repeatability probes · 30 December 2026
+
+- Small river fragments taper towards their anchors at distance. Near rocks retain their placements. A source-colour probe separates redraw differences from final screen changes.
+- [Matched image, film and timings](docs/interactive.md#v154).
+
 ## 0.153.0 · Broken tread edges and canopy shade · 30 December 2026
 
 - Wheel history and slip vary the banks of each rut. Frost interrupts the ice gloss and the road takes a cooler tint where the canopy blocks direct light.

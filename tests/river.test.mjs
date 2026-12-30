@@ -76,3 +76,29 @@ test("Cut-bank fragments stay below the snow surface at their centres and clear 
   cuts.update(120,false);assert.equal(cuts.root.visible,false);
   cuts.dispose();stone.dispose();
 });
+
+test("River fragment budgets keep every near centre and restore the original colours and transforms",()=>{
+  const material=new T.MeshStandardMaterial();
+  const wall=riverScarps(T,bend,material,riverSites,true);
+  const chips=bankFragments(T,wall,bend,material),m=chips.root;
+  const capture=()=>[m.count,m.instanceMatrix.array.slice(0,16*m.count),m.instanceColor.array.slice(0,3*m.count)];
+  const full=capture();
+  for(const station of [45,111,650,1345,2010,2423]){
+    chips.update(station,120);
+    const active=capture(),current=new Map();
+    for(let i=0;i<m.count;i++)current.set(active[1].slice(16*i+12,16*i+15).join("/"),i);
+    assert.ok(m.count>0&&m.count<full[0]/3);
+    for(let i=0;i<full[0];i++){
+      const source=full[1].slice(i*16,(i+1)*16);
+      if(Math.abs(-source[14]-station)>39)continue;
+      const k=current.get(source.slice(12,15).join("/"));
+      assert.ok(Number.isInteger(k));
+      assert.deepEqual(active[1].slice(16*k,16*k+16),source);
+      assert.deepEqual(active[2].slice(3*k,3*k+3),full[2].slice(3*i,3*i+3));
+    }
+    chips.update(2900,54);chips.update(station,120);assert.deepEqual(capture(),active);
+  }
+  chips.update(0,0);assert.deepEqual(capture(),full);
+  assert.throws(()=>chips.update(0,NaN));assert.throws(()=>chips.update(Infinity,120));
+  chips.dispose();wall.dispose();material.dispose();
+});

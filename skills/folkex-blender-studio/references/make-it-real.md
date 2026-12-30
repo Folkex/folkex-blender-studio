@@ -390,13 +390,15 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Metal edges and weathered facade materials.** Enable skinWear with cladding and frontFinish on the district material. Use measured bay coordinates to place jambs and sill stains. Compare windowView modes 4 and 5 for facade roughness and world normals at the same angle. Revert to mode 0 before playing the route. [See 0.149.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v149).
 
-**Recessed suites and moving reflections.** Use suiteLights with deepBays and movingGlass. Group occupied panes by building and floor. Match the grid to the rooms, then compare windowView 1, 2 and 0 at one pose. Run verify-glass.mjs with the glass.json from this comparison and --yards to use the current massing. [See 0.150.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v150).
+**Recessed suites and moving reflections.** Use suiteLights with depthBays, reveals and movingGlass. Group occupied panes by building and floor. Match the grid to the rooms, then compare windowView 1, 2 and 0 at one pose. Run verify-glass.mjs with the glass.json from this comparison and --yards to use the current massing. [See 0.150.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v150).
 
 **Quay paving and shop thresholds.** Enable quayPaving with life, quays, streets, quay and shops. Use publicRealm on the same lots as the active frontage. Place the slab bottoms at or below the 2.6 m quay and seat the four planter edges on each 3.02 m tree base. Keep paths and surrounds outside both traffic lanes. [See 0.151.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v151).
 
 **Rooted winter cuts and uneven snow loads.** Enable cutBanks with localStone, drifts, talus and alpine. Use the active road height query. Pass both original and replanted trunk rows to snowCut when the roots control can change. Pair snowLoad and tips with the planted conifers to see their exposed branches. The road mesh and marker locations remain fixed. [See 0.152.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v152).
 
 **Broken tread edges and canopy shade.** Use treadBreak with ruts, powder, shadows, blackIce and pressedIce. Stamp the same four wheel histories into the existing strip. Share pressure between the vertex and fragment stages and shade from incident light. Keep the two contact plumes, steering and surface physics unchanged. [See 0.153.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v153).
+
+**River fragment budgets and repeatability probes.** Use bankBudget with range, balance and compact. Supply the distance travelled in valley metres and quality.stoneReach to bankFragments.update. Pass zero reach for the full batch. Run diagnose-pixels.cjs on a separate browser with --isolate to compare perspective colour and the final screen. Keep cold results and time without readback. [See 0.154.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v154).
 
 <!-- environment-layers -->
 

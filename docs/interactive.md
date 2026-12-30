@@ -129,6 +129,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.151.0](#v151) | Quay paving and shop thresholds | [Still](preview/mir-151.png) · [Movie](video/mir-151.mp4?raw=1) | 9.9 → 10.0 |
 | [0.152.0](#v152) | Rooted winter cuts and uneven snow loads | [Still](preview/mir-152.png) · [Movie](video/mir-152.mp4?raw=1) | 10.1 → 10.0 |
 | [0.153.0](#v153) | Broken tread edges and canopy shade | [Still](preview/mir-153.png) · [Movie](video/mir-153.mp4?raw=1) | 10.1 → 10.1 |
+| [0.154.0](#v154) | River fragment budgets and repeatability probes | [Still](preview/mir-154.png) · [Movie](video/mir-154.mp4?raw=1) | 13.3 → 13.4 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4150,7 +4151,7 @@ Additional preset checks on the new version, p95 intervals after 1 s warm-up, ea
 
 At 9.8 s, 91,343 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
 
-The geometry tests cover both wall variants, 635 fragment anchors within 1 mm of a face, and channel offsets at every transformed fragment vertex. A single additional instance batch is drawn in three passes at the main still. This costs 342,900 submitted triangles there. The debris depth view includes this batch and omits unrelated instanced objects.
+The geometry tests cover both wall variants, 635 fragment anchors within 1 mm of a face, and channel offsets at every transformed fragment vertex. A single additional instance batch is drawn in three passes at the main still. This costs 342,900 submitted triangles there. The debris depth view includes this batch and omits unrelated instanced objects. In [0.154](#v154) the depth shader was corrected to apply each instance transform. The linked 0.142 depth view was regenerated from the recorded revisions. The full-colour pair and the 0.141 depth view matched the original pixels exactly.
 
 The light background fraction in the upper 240 rows of the 1280 × 720 outline views measures the opening between the upper slopes. Threshold the green channel at 128. The study excludes instances, small meshes and custom shaders. The final column counts pixels with any RGB change in the lower right quarter of the untextured clay view.
 
@@ -4759,3 +4760,78 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `treadBreak` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check153 98d097b2a980 0.153.0 9.5 treadBreak`.
 
 ![Broken tread edges and canopy shade at 9.5 s, 0.152.0 left and 0.153.0 right](preview/mir-153.png)
+
+<a id="v154"></a>
+
+## 0.154.0 · River fragment budgets and repeatability probes
+
+**[chase · 20 s comparison video](video/mir-154.mp4?raw=1)** · 0.153.0 → 0.154.0 · Still at 0.4 s.
+
+Small river fragments taper towards their anchors at distance. Near rocks retain their placements. A source-colour probe separates redraw differences from final screen changes. Inspect the nearest recess at 0.4 s and look down the bank towards the next bend. Follow the silhouette while the small debris fades and compare the depth views.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.153.0 | 6.7 | 13.3 | 4 / 2500 | 3,641,100 | 224 | 60.3% |
+| 0.154.0 | 9.9 | 13.4 | 8 / 2247 | 3,361,920 | 224 | 73.4% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 228 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.153.0 | 1 | 9.9 | 13.3 | 10 / 2255 | 72.6% |
+| 0.153.0 | 2 | 6.7 | 13.3 | 4 / 2500 | 60.3% |
+| 0.153.0 | 3 | 6.7 | 13.3 | 3 / 2539 | 57.9% |
+| 0.154.0 | 1 | 9.9 | 13.4 | 8 / 2247 | 73.4% |
+| 0.154.0 | 2 | 9.9 | 13.4 | 13 / 2185 | 71.1% |
+| 0.154.0 | 3 | 6.7 | 10.1 | 9 / 2774 | 38.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1048 frames) · Medium 6.8 ms (898 frames) · High 16.6 ms (557 frames) · Ultra 16.7 ms (489 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 5 late intervals in 2798. Tier counts {'high': 2798}.
+
+[4.9 s](preview/mir-154-at-4.9.png) · [6 s](preview/mir-154-at-6.png) · [16.7 s](preview/mir-154-at-16.7.png) · [Depth before at 0.4 s](preview/mir-154-debris-0.4-0.png) · [Depth after at 0.4 s](preview/mir-154-debris-0.4-1.png) · [Depth before at 6 s](preview/mir-154-debris-6-0.png) · [Depth after at 6 s](preview/mir-154-debris-6-1.png)
+
+At 0.4 s, 309 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+At 0.4 s the High batch submits 118 of 635 fragments. The total over all passes falls by 279,180 triangles at the same 224 draw calls. Across 480 sampled stations the mean active counts were 35.0, 43.0, 57.1 and 635 on Low through Ultra. All active transforms and colours recovered exactly in the CPU test.
+
+The debris diagnostic now applies the instance matrix. Replaying the recorded [0.141](https://github.com/Folkex/folkex-blender-studio/tree/539ac14a7f6d00da8e407cbbba2c90448dc537f9) and [0.142](https://github.com/Folkex/folkex-blender-studio/tree/afe6c4f7038e93249ead34d59a90ca06a7d8e78c) sources corrected 9,990 pixels in the [0.142 auxiliary depth image](preview/mir-142-debris-0.4-1.png). The 0.141 depth image and the 0.142 main pair matched their originals exactly. The earlier depth shader drew local coordinates for this batch.
+
+#### Independent 0.154 return checks
+
+The source demos were built separately from the comparison bundles. After the preset sequence the first 7 s High reference failed strict recovery from 13 s in Mountain pursuit (1,452 RGBA values) and Coastal flight (32), each by one step. Ice Run passed. Separate warmed browsers passed all three. In a separate pursuit run, 64 of 64 stationary redraws differed from the first reference by 1,132 values each. A separate layer and seek run found 40 differences in 83 checks, with a peak of one step. The pose, HUD and pixel checks are independent.
+
+At 7 s the isolation probe found 7,780 changed colour values before post-processing (maximum absolute change 0.001953125), with 330 one-step differences on screen after 40 redraws. This places some drift in the scene render or its inputs. The probe does not read depth. For a fresh browser per row, run diagnose-pixels.cjs with the extracted folder, chase, --isolate and --first=all or --first= followed by the layer key. The table counts final RGBA differences against the warmed 7 s reference.
+
+| Disabled layer | Return from 4.9 s | From 13 s | From 16.7 s |
+| --- | ---: | ---: | ---: |
+| None, first | 1132 | 1132 | 1132 |
+| river | 1327 | 1327 | 1327 |
+| particles | 1134 | 1134 | 1134 |
+| light | 0 | 0 | 0 |
+| depthSun | 1386 | 1386 | 1386 |
+| forest | 1098 | 1098 | 1098 |
+| motion | 1207 | 1207 | 1207 |
+| film | 0 | 0 | 0 |
+| bankBudget | 1132 | 1132 | 1132 |
+| None, repeat | 0 | 0 | 0 |
+
+Removing light or film coincided with exact returns. The unmasked repeat was exact too. These samples do not identify a unique shader or guarantee cold repeatability. At 10.4 s the independent pressedIce check passed against 0.152. Both full 12-sample sets returned exactly. With contactWake disabled, nine stationary redraws and eight toggles differed. With shadows disabled, one of each differed. Peak screen error was one step. The separate source probe also saw seven colour differences at 10.4 s with no final RGB difference on its initial redraw check.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 5 / 3036 | high 3036 | 66,155,096 |
+| 40 | 10.0 | 4 / 2838 | high 2838 | 66,155,096 |
+| 60 | 10.0 | 5 / 2765 | high 2765 | 66,155,096 |
+| 80 | 10.0 | 5 / 2757 | high 2757 | 66,155,096 |
+| 100 | 10.1 | 5 / 2682 | high 2682 | 66,155,096 |
+| 120 | 10.0 | 6 / 2702 | high 2702 | 66,155,096 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bankBudget` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check154 bf7bcc5feb4c 0.154.0 0.4 bankBudget`.
+
+![River fragment budgets and repeatability probes at 0.4 s, 0.153.0 left and 0.154.0 right](preview/mir-154.png)

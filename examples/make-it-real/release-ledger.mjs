@@ -11671,5 +11671,155 @@ export const releases=[
         "frames": 389
       }
     ]
+  },
+  {
+    "id": "154",
+    "topic": "Mountain pursuit",
+    "name": "River fragment budgets and repeatability probes",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.154.0",
+    "before": "0.153.0",
+    "after": "0.154.0",
+    "note": "Small river fragments taper towards their anchors at distance. Near rocks retain their placements. A source-colour probe separates redraw differences from final screen changes.",
+    "tip": "Inspect the nearest recess at 0.4 s and look down the bank towards the next bend. Follow the silhouette while the small debris fades and compare the depth views.",
+    "base": "bf7bcc5feb4c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 4,
+        "frames": 2500
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 8,
+        "frames": 2247
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 10,
+          "frames": 2255,
+          "systemBusy": 72.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 4,
+          "frames": 2500,
+          "systemBusy": 60.3
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 3,
+          "frames": 2539,
+          "systemBusy": 57.9
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 8,
+          "frames": 2247,
+          "systemBusy": 73.4
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 13,
+          "frames": 2185,
+          "systemBusy": 71.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 9,
+          "frames": 2774,
+          "systemBusy": 38.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 224,
+        "triangles": 3641100,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 224,
+        "triangles": 3361920,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2798
+      },
+      "intervals": 2798,
+      "median": 6.7,
+      "p95": 10,
+      "missed": 5
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 228,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1048
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 898
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 557
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 489
+      }
+    ]
   }
 ];

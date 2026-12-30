@@ -890,7 +890,7 @@ export function bankFragments(T,wall,bend,material){
         o.position.copy(anchor);
         o.scale.set(size*1.04,size*(.55+.26*q),size*(1.15+.45*q));
         o.rotation.set(tilt+q*.67-.34,joint*.72+q,side*(.16-.8*q));o.updateMatrix();
-        blocks.push([o.matrix.clone(),.25+.27*q]);
+        blocks.push([o.matrix.clone(),.25+.27*q,size]);
       }
     }
   }
@@ -900,8 +900,45 @@ export function bankFragments(T,wall,bend,material){
     root.setMatrixAt(i,matrix);
     root.setColorAt(i,color.setRGB(tone,tone*.93,tone*.86));
   });
+  // Keep the conservative full sphere. The active prefix changes on every
+  // approach and must stay valid for the reflected and light cameras too.
   root.computeBoundingSphere();
-  return {root,dispose(){root.removeFromParent();root.dispose();source.dispose()}};
+  const matrix=root.instanceMatrix,tint=root.instanceColor;
+  if(!tint)return {root,update(){},dispose(){root.removeFromParent();root.dispose();source.dispose()}};
+  matrix.setUsage(T.DynamicDrawUsage);tint.setUsage(T.DynamicDrawUsage);
+  const original=matrix.array.slice(),rgb=tint.array.slice();
+  let last=0,limit=0;
+  function update(station,reach=0){
+    if(!Number.isFinite(station)||!Number.isFinite(reach)||reach<0)
+      throw RangeError("Expected finite bank station and nonnegative reach");
+    if(reach===limit&&(!reach||station===last))return;
+    limit=reach;last=station;
+    let n=0;
+    if(!limit){
+      matrix.array.set(original);tint.array.set(rgb);n=blocks.length;
+    }else{
+      for(let i=0;i<blocks.length;i++){
+        const offset=16*i,depth=-original[offset+14]-station;
+        const end=Math.max(72,reach*(.58+Math.min(2.8,blocks[i][2]*.68)));
+        // Behind the camera keep a guard band for shadows and the mirror.
+        const range=depth>=0?end:Math.max(58,Math.min(121,end*.51));
+        const u=Math.min(1,(range-Math.abs(depth))/(range*.31));
+        if(u<=0)continue;
+        // Contract towards the point embedded in the face. Translation and
+        // instance colour are never interpolated from the previous draw.
+        const scale=u*u*(3-2*u);
+        for(let k=0;k<16;k++)matrix.array[16*n+k]=original[offset+k]*(k<12?scale:1);
+        for(let k=0;k<3;k++)tint.array[3*n+k]=rgb[3*i+k];
+        n++;
+      }
+    }
+    root.count=n;
+    for(const a of [matrix,tint]){
+      a.clearUpdateRanges();
+      if(n){a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true}
+    }
+  }
+  return {root,update,dispose(){root.removeFromParent();root.dispose();source.dispose()}};
 }
 
 // Expose rock at the road cut. Anchor each block in the exact snow surface,

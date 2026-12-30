@@ -20,7 +20,11 @@ async function main(){
     await page.waitForFunction(()=>!!window.demo);
     const ice=process.argv.includes("--ice");
     if(ice&&route!=="rally")throw Error("Choose rally for the 10.4 s ice check");
-    const result=await page.evaluate(async ({staticOnly,ice})=>{
+    const isolate=process.argv.includes("--isolate");
+    const single=process.argv.find(v=>v.startsWith("--first="))?.slice(8);
+    if(single&&!isolate)throw Error("Use --isolate with --first=all or a layer name");
+    if(isolate&&route==="coast")throw Error("The source probe expects a pursuit or ice post pass");
+    const result=await page.evaluate(async ({staticOnly,ice,isolate,route,single})=>{
       const d=window.demo,c=document.querySelector("canvas"),gl=c.getContext("webgl2");
       const pick=document.getElementById("tier");
       await d.game.ready;
@@ -32,8 +36,8 @@ async function main(){
         if(gl.getError()!==gl.NO_ERROR)throw Error("Could not read frame");
         return a;
       }
-      if(ice){
-        const time=10.4;
+      if(ice||isolate){
+        const time=isolate&&route==="chase"?7:10.4;
         const button=name=>document.querySelector('#layers input[name="'+name+'"]');
         const changed=(a,b)=>{
           let count=0,peak=0,first=-1;
@@ -46,6 +50,63 @@ async function main(){
         };
         pick.value="high";
         const results=[];
+        if(isolate){
+          // Read the colour input of the last full-size perspective pass
+          // separately from the final framebuffer. Keep all readbacks out
+          // of the timing runs. This probe cannot rule out depth changes.
+          const pursuit=route==="chase",world=d.game.world;
+          const previous=world.onAfterRender;
+          let armed=false,source=null;
+          world.onAfterRender=function(renderer,...args){
+            previous.call(this,renderer,...args);
+            const target=renderer.getRenderTarget();
+            if(!armed||!target?.depthTexture||target.width!==c.width||target.height!==c.height)return;
+            const hdr=gl.getFramebufferAttachmentParameter(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,
+              gl.FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE)===gl.FLOAT;
+            const data=new (hdr?Float32Array:Uint8Array)(c.width*c.height*4);
+            gl.readPixels(0,0,c.width,c.height,gl.RGBA,hdr?gl.FLOAT:gl.UNSIGNED_BYTE,data);
+            if(gl.getError()!==gl.NO_ERROR)throw Error("Could not read the scene colour");
+            source=data;
+          };
+          function frame(){
+            source=null;armed=true;
+            try{d.seek(false,time)}finally{armed=false}
+            if(!source)throw Error("Full-size source pass missing");
+            return [source,capture()];
+          }
+          function delta(a,b){return {scene:changed(a[0],b[0]),screen:changed(a[1],b[1])}}
+          try{
+            const masks=single?[single==="all"?null:single]:pursuit?[null,"bankBudget","particles","light","river","motion","film",null]:
+              [null,"spray","reflection","blur","contactWake","shadows","treadBreak",null];
+            for(const mask of masks){
+              if(mask)button(mask).click();
+              if(single){
+                // Recreate the fixed-tier entry sequence in a fresh browser per mask.
+                for(const level of ["low","medium","high","ultra"]){
+                  pick.value=level;d.seek(false,time);
+                }
+                pick.value="high";
+              }
+              const first=frame(),pose=JSON.stringify(d.state());
+              for(let i=0;i<39;i++)d.seek(false,time);
+              const locked=frame(),cold=delta(first,locked);
+              const checks=[];
+              for(const t of [time,4.9,13,16.7]){
+                if(t!==time){d.seek(true,time);d.seek(false,t)}
+                const a=frame();
+                if(JSON.stringify(d.state())!==pose)throw Error("Route changed on return");
+                checks.push({from:t,...delta(locked,a)});
+              }
+              const layer=button(pursuit?"riverScarps":"pressedIce");
+              layer.click();layer.click();
+              const immediate=changed(locked[1],capture());
+              if(!layer.checked||JSON.stringify(d.state())!==pose)throw Error("Layer did not recover");
+              results.push({mask,cold,checks,immediate});
+              if(mask)button(mask).click();
+            }
+          }finally{world.onAfterRender=previous}
+          return {time,results};
+        }
         for(const mask of [null,"spray","reflection","blur","contactWake","shadows",null]){
           if(mask)button(mask).click();
           for(let i=0;i<40;i++)d.seek(false,time);
@@ -107,7 +168,7 @@ async function main(){
         compare("return "+i+"/"+t);
       }
       return {checks,changedFrames:differences.length,differences};
-    },{staticOnly:process.argv.includes("--static"),ice});
+    },{staticOnly:process.argv.includes("--static"),ice,isolate,route,single});
     if(errors.length)throw Error(errors.join(" / "));
     console.log(JSON.stringify({route,...result}));
   }finally{

@@ -372,6 +372,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Projected detail and the 109-pair gallery.** Pass the drawing buffer height and effective vertical field of view to the policy. Use reach with pixels, balance, range and compact. Feed the rock filter and cast distance to the material and forest updates. Leave the tree receiver distance at 110 m. Ultra keeps its previous reach. Disable reach to restore the earlier policy. [See 0.140.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v140).
 
+**Undercut walls at river level.** Use riverScarps in highlands.mjs with the channel centre, a shared double-sided stone finish and surveyed station, side, half length, toe radius and relief in metres. Parent the wall to the enhanced valley, register it with the light and retain the original support surfaces. Test clearance over the whole triangle including channel curvature. Dispose the wall separately from the shared finish. [See 0.141.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v141).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

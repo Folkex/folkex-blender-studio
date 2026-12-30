@@ -116,6 +116,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.138.0](#v138) | Compressed tracks and broken ice | [Still](preview/mir-138.png) · [Movie](video/mir-138.mp4?raw=1) | 6.7 → 6.8 |
 | [0.139.0](#v139) | Wheel shadows and separate powder plumes | [Still](preview/mir-139.png) · [Movie](video/mir-139.mp4?raw=1) | 6.8 → 6.8 |
 | [0.140.0](#v140) | Projected detail and the 109-pair gallery | [Still](preview/mir-140.png) · [Movie](video/mir-140.mp4?raw=1) | 16.8 → 16.7 |
+| [0.141.0](#v141) | Undercut walls at river level | [Still](preview/mir-141.png) · [Movie](video/mir-141.mp4?raw=1) | 16.6 → 13.4 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4036,3 +4037,68 @@ In the pursuit at 6 s, the first original and enhanced cycle increased renderer 
 - The JavaScript suite passed all 155 tests. Python reported 161 tests with seven skips and no failures. Four optional camera checks need OpenCV and three effects checks need the local VDA runtime. All three install archives passed the package check.
 
 The paired tests cover the original demo routes. They do not establish collision or race timing parity in another host. The [host checklist](../examples/make-it-real/README.md#using-make-it-real-0140-in-a-host) covers how to repeat the checks with live input and an independent simulation. No physical phone or external gameplay host was used.
+
+<a id="v141"></a>
+
+## 0.141.0 · Undercut walls at river level
+
+**[chase · 20 s comparison video](video/mir-141.mp4?raw=1)** · 0.140.0 → 0.141.0 · Still at 0.4 s.
+
+Twelve bedrock spurs extend into the lower valley. Recessed toes, projecting lips and sloping caps cast shadows and appear in the water. Watch the near right wall at 0.4 s and the target at 6 s. The first lip profiles still repeat along the bank.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.140.0 | 10.3 | 16.6 | 80 / 1747 | 3,131,344 | 218 | 89.0% |
+| 0.141.0 | 9.9 | 13.4 | 9 / 2203 | 3,171,664 | 221 | 71.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.140.0 | 1 | 9.9 | 20.0 | 212 / 2018 | 86.1% |
+| 0.140.0 | 2 | 10.0 | 13.4 | 23 / 1912 | 80.2% |
+| 0.140.0 | 3 | 10.3 | 16.6 | 80 / 1747 | 89.0% |
+| 0.141.0 | 1 | 6.7 | 10.1 | 1 / 2754 | 62.1% |
+| 0.141.0 | 2 | 10.0 | 13.5 | 59 / 2056 | 80.1% |
+| 0.141.0 | 3 | 9.9 | 13.4 | 9 / 2203 | 71.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (705 frames) · Medium 10.0 ms (624 frames) · High 16.6 ms (361 frames) · Ultra 16.7 ms (315 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 110 late intervals in 1652. Tier counts {'high': 1652}.
+
+[4.9 s](preview/mir-141-at-4.9.png) · [6 s](preview/mir-141-at-6.png) · [16.7 s](preview/mir-141-at-16.7.png) · [Clay 4.9 s on 0.140](preview/mir-141-clay-4.9-0.png) · [Clay 4.9 s on 0.141](preview/mir-141-clay-4.9-1.png) · [Outline 6 s on 0.140](preview/mir-141-outline-6-0.png) · [Outline 6 s on 0.141](preview/mir-141-outline-6-1.png) · [Depth 6 s on 0.140](preview/mir-141-depth-6-0.png) · [Depth 6 s on 0.141](preview/mir-141-depth-6-1.png)
+
+At 0.4 s, 88,894 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The added mesh contains 13,440 triangles before extra passes. The river test checks every triangle against the 22 m exclusion on both sides, allowing for curvature between vertices. The test covers this route. Existing planting and rock anchors stay on the original terrain. Check for stems passing through the new rock when adapting the sites. The water and directional shadow passes see the same wall geometry.
+
+The light background fraction in the upper 240 rows of the 1280 × 720 outline views measures the opening between the upper slopes. Threshold the green channel at 128. The study excludes instances, small meshes and custom shaders. The final column counts pixels with any RGB change in the lower right quarter of the untextured clay view.
+
+| Route time | 0.140 | 0.141 | Changed lower right pixels |
+| --- | ---: | ---: | ---: |
+| 0.4 s | 41.26% | 41.25% | 131,359 |
+| 4.9 s | 36.70% | 36.67% | 141,076 |
+| 5.75 s | 43.87% | 43.87% | 1,006 |
+| 6 s | 46.74% | 46.74% | 2,054 |
+| 6.25 s | 47.25% | 47.25% | 4,401 |
+| 16.7 s | 37.13% | 36.92% | 126,194 |
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.4 | 18 / 2079 | medium 367, high 1712 | 59,416,404 |
+| 40 | 13.4 | 25 / 2060 | high 2060 | 59,494,228 |
+| 60 | 13.6 | 55 / 1761 | high 1761 | 59,494,228 |
+| 80 | 16.8 | 157 / 1496 | high 1247, medium 249 | 59,494,228 |
+| 100 | 16.2 | 68 / 1929 | medium 411, high 1518 | 59,513,684 |
+| 120 | 13.4 | 21 / 2324 | high 2324 | 59,513,684 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `riverScarps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check141 d84fb9d48d16 0.141.0 0.4 riverScarps`.
+
+![Undercut walls at river level at 0.4 s, 0.140.0 left and 0.141.0 right](preview/mir-141.png)

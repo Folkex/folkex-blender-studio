@@ -9720,5 +9720,155 @@ export const releases=[
         "frames": 322
       }
     ]
+  },
+  {
+    "id": "141",
+    "topic": "Mountain pursuit",
+    "name": "Undercut walls at river level",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.141.0",
+    "before": "0.140.0",
+    "after": "0.141.0",
+    "note": "Twelve bedrock spurs extend into the lower valley. Recessed toes, projecting lips and sloping caps cast shadows and appear in the water.",
+    "tip": "Watch the near right wall at 0.4 s and the target at 6 s. The first lip profiles still repeat along the bank.",
+    "base": "d84fb9d48d16",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10.3,
+        "p95Ms": 16.6,
+        "overBudget": 80,
+        "frames": 1747
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 9,
+        "frames": 2203
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 20,
+          "overBudget": 212,
+          "frames": 2018,
+          "systemBusy": 86.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 23,
+          "frames": 1912,
+          "systemBusy": 80.2
+        },
+        {
+          "medianMs": 10.3,
+          "p95Ms": 16.6,
+          "overBudget": 80,
+          "frames": 1747,
+          "systemBusy": 89
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2754,
+          "systemBusy": 62.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 59,
+          "frames": 2056,
+          "systemBusy": 80.1
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 9,
+          "frames": 2203,
+          "systemBusy": 71.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 218,
+        "triangles": 3131344,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 221,
+        "triangles": 3171664,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1652
+      },
+      "intervals": 1652,
+      "median": 10.3,
+      "p95": 16.7,
+      "missed": 110
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 705
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 624
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 361
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 315
+      }
+    ]
   }
 ];

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.141.0 · Undercut walls at river level · 30 December 2026
+
+- Twelve bedrock spurs extend into the lower valley. Recessed toes, projecting lips and sloping caps cast shadows and appear in the water.
+- [Matched image, film and timings](docs/interactive.md#v141).
+
 ## 0.140.0 · Projected detail and the 109-pair gallery · 29 December 2026
 
 - Distant rock relief, stones, tree shadows, window hardware and winter branches now scale with projected size. The offline gallery adds 15 release pairs and updates all four demos.

@@ -806,3 +806,50 @@ export function bedding(valley,bend,split=false){
   }
   return {update,dispose(){update(false)}};
 }
+
+// Longitudinal station, signed side, half length, exposed toe radius, relief.
+// The profile doubles back at the lower bedding plane, beyond a height field.
+export const riverSites=[
+  [84,1,44,28,23],[142,1,31,33,31],[394,-1,51,26,19],
+  [691,1,58,29,27],[754,1,32,38,30],[1103,-1,54,27,36],
+  [1378,1,62,26,28],[1710,-1,61,30,32],[1992,1,38,26,22],
+  [2336,1,62,27,24],[2419,1,45,33,30],[2612,-1,50,31,26]
+];
+export function riverScarps(T,bend,material,sites=riverSites){
+  const g=new T.BufferGeometry(),coords=[],colors=[],ids=[],ranges=[];
+  const rock=new T.Color(),noise=field(141);
+  // Height fraction, retreat, darkness. Recesses turn beneath a projecting lip.
+  const section=[[-.32,7,.48],[.02,1,.58],[.14,0,.74],[.21,3,.55],
+    [.27,4.5,.48],[.31,-.8,.82],[.48,1,.96],[.54,4,.72],[.59,2,.84],
+    [.85,6,1],[.95,8,1.04],[1,12,.92],[.94,19,.9],[.65,26,.74],[-.4,39,.63]];
+  for(const [at,side,length,toe,height] of sites){
+    const start=coords.length/3,n=40,stride=section.length,{tilt,bed}=rockUnit(at,side);
+    for(let i=0;i<=n;i++){
+      const u=i*2/n-1,d=at+u*length,{joint}=rockUnit(d,side);
+      const cut=Math.max(0,1-4*Math.abs(joint)),end=Math.pow(Math.abs(u),3);
+      const step=Math.floor((d+side*bed)/(.63*bed));
+      const q=noise(step,at),split=Math.max(0,1-3.4*Math.abs(Math.sin(.32*d+q)));
+      const crest=height*(.8+.35*q+.15*Math.sin(.12*d)-.23*cut-.18*split);
+      for(let j=0;j<stride;j++){
+        const [v,reach,tone]=section[j],f=noise(d*.38,j*.83),face=noise(step,j*.4);
+        const h=v*crest+u*tilt*length*.47+.83*(f-.5)-end*height*1.6;
+        const s=d+v*(side*2+tilt*13)+.45*(f-.5);
+        const r=toe+reach+3*joint+5*cut+2.6*split+7*end+2.2*(face-.5)+.85*f;
+        coords.push(bend(s)+side*Math.max(23.5,r),h,-s);
+        rock.set(j>=11?0x797367:0x746860).multiplyScalar(tone*(.72+.48*face)*(1-.32*cut-.14*split));
+        colors.push(rock.r,rock.g,rock.b);
+        if(!i||!j)continue;
+        const b=start+i*stride+j,a=b-stride;
+        if(side<0)ids.push(a-1,b-1,a,a,b-1,b);
+        else ids.push(a-1,a,b-1,a,b,b-1);
+      }
+    }
+    ranges.push({at,side,start,end:coords.length/3});
+  }
+  g.setAttribute("position",new T.Float32BufferAttribute(coords,3));
+  g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+  g.setIndex(ids);g.computeVertexNormals();g.computeBoundingBox();
+  const root=new T.Mesh(g,material);
+  root.name="River scarps";root.visible=false;
+  return {root,ranges,dispose(){root.removeFromParent();g.dispose()}};
+}

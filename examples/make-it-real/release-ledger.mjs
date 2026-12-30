@@ -13176,5 +13176,155 @@ export const releases=[
         "frames": 666
       }
     ]
+  },
+  {
+    "id": "164",
+    "topic": "Port flight",
+    "name": "District rooflines and open courts",
+    "demo": "coast",
+    "time": 3.9,
+    "release": "0.164.0",
+    "before": "0.163.0",
+    "after": "0.164.0",
+    "note": "Adjoining warehouse roofs, offset office towers and terraced marina wings share their plot footprints. End blocks step down to the channel. The reflection profile follows the same volumes.",
+    "tip": "Compare silhouettes at 3.9 s in clay, pass the business landmark and follow the staggered end blocks near 11.5 s.",
+    "base": "662d5c76d0e5",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.3,
+        "overBudget": 2,
+        "frames": 2992
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 2,
+        "frames": 3085
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.3,
+          "overBudget": 26,
+          "frames": 2992,
+          "systemBusy": 75.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.3,
+          "overBudget": 2,
+          "frames": 2992,
+          "systemBusy": 63.8
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3275,
+          "systemBusy": 57.5
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 3085,
+          "systemBusy": 68
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 3097,
+          "systemBusy": 65.1
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 3130,
+          "systemBusy": 61.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 262,
+        "triangles": 1141768,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 259,
+        "triangles": 1149880,
+        "estimatedImmutable2DMiB": 42.06
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3094
+      },
+      "intervals": 3094,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1162
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 762
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 623
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 540
+      }
+    ]
   }
 ];

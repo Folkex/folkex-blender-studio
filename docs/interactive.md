@@ -139,6 +139,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.161.0](#v161) | Sheltered groves above the channel | [Still](preview/mir-161.png) · [Movie](video/mir-161.mp4?raw=1) | 16.7 → 16.7 |
 | [0.162.0](#v162) | Eroded headland and sheltered tide pools | [Still](preview/mir-162.png) · [Movie](video/mir-162.mp4?raw=1) | 10.1 → 10.1 |
 | [0.163.0](#v163) | Terraces and workshop access | [Still](preview/mir-163.png) · [Movie](video/mir-163.mp4?raw=1) | 10.0 → 10.0 |
+| [0.164.0](#v164) | District rooflines and open courts | [Still](preview/mir-164.png) · [Movie](video/mir-164.mp4?raw=1) | 10.3 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5549,3 +5550,57 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `gableYards` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check163 e30668fb188e 0.163.0 1.5 gableYards`.
 
 ![Terraces and workshop access at 1.5 s, 0.162.0 left and 0.163.0 right](preview/mir-163.png)
+
+<a id="v164"></a>
+
+## 0.164.0 · District rooflines and open courts
+
+**[coast · 20 s comparison video](video/mir-164.mp4?raw=1)** · 0.163.0 → 0.164.0 · Still at 3.9 s.
+
+Adjoining warehouse roofs, offset office towers and terraced marina wings share their plot footprints. End blocks step down to the channel. The reflection profile follows the same volumes. Compare silhouettes at 3.9 s in clay, pass the business landmark and follow the staggered end blocks near 11.5 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.163.0 | 6.7 | 10.3 | 2 / 2992 | 1,141,768 | 262 | 63.8% |
+| 0.164.0 | 6.6 | 10.1 | 2 / 3085 | 1,149,880 | 259 | 68.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 3.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.1 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.163.0 | 1 | 6.6 | 13.3 | 26 / 2992 | 75.4% |
+| 0.163.0 | 2 | 6.7 | 10.3 | 2 / 2992 | 63.8% |
+| 0.163.0 | 3 | 6.6 | 10.0 | 0 / 3275 | 57.5% |
+| 0.164.0 | 1 | 6.6 | 10.1 | 2 / 3085 | 68.0% |
+| 0.164.0 | 2 | 6.6 | 10.1 | 2 / 3097 | 65.1% |
+| 0.164.0 | 3 | 6.6 | 10.1 | 5 / 3130 | 61.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1162 frames) · Medium 6.8 ms (762 frames) · High 10.0 ms (623 frames) · Ultra 10.1 ms (540 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 0 late intervals in 3094. Tier counts {'high': 3094}.
+
+[2.55 s](preview/mir-164-at-2.55.png) · [6.5 s](preview/mir-164-at-6.5.png) · [9.1 s](preview/mir-164-at-9.1.png) · [11.5 s](preview/mir-164-at-11.5.png) · [Earlier district masses](preview/mir-164-clay-3.9-0.png) · [New district masses](preview/mir-164-clay-3.9-1.png) · [Terraced exit](preview/mir-164-clay-11.5-1.png)
+
+At 3.9 s, 107,619 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 5 / 2774 | high 2774 | 14,155,100 |
+| 40 | 13.4 | 20 / 2162 | high 2162 | 14,155,100 |
+| 60 | 13.4 | 11 / 2330 | high 2330 | 14,155,100 |
+| 80 | 13.3 | 32 / 2561 | high 2561 | 14,155,100 |
+| 100 | 16.7 | 109 / 1836 | high 1836 | 14,155,100 |
+| 120 | 10.0 | 1 / 3148 | high 3148 | 14,155,100 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `skyBlocks` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check164 662d5c76d0e5 0.164.0 3.9 skyBlocks`.
+
+![District rooflines and open courts at 3.9 s, 0.163.0 left and 0.164.0 right](preview/mir-164.png)

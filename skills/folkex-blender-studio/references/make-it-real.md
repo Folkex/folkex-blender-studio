@@ -426,6 +426,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Terraces and workshop access.** Pass the result of `woodlandWalk()` into `workshopYards` for beds, support rows, timber and low crowns. Enable `gableYards` with `ridgeWalk`, `hamlet` and `screenTrees`. Preserve the original centre line and all door openings. [See 0.163.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v163).
 
+**District rooflines and open courts.** Use `skyline(lot,"blocks")` and the matching `bankProfile` mode. Enable `skyBlocks` with `yards` and `parcels`. Keep original landmark lots and the surveyed public squares. A floor must rest on the slab below it. [See 0.164.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v164).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

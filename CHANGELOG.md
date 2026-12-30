@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.164.0 · District rooflines and open courts · 30 December 2026
+
+- Adjoining warehouse roofs, offset office towers and terraced marina wings share their plot footprints. End blocks step down to the channel. The reflection profile follows the same volumes.
+- [Matched image, film and timings](docs/interactive.md#v164).
+
 ## 0.163.0 · Terraces and workshop access · 30 December 2026
 
 - Planted terraces meet the three workshop backs. Worn deck boards, separate ridge caps, awnings and posts draw the route to the pier. The trees above use the asymmetric nursery.

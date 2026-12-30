@@ -309,3 +309,24 @@ test("waves shelter continuously through both quays and recover at sea",()=>{
     assert.ok(a>.18&&a<=1&&Math.abs(a-b)<.011);
   }
 });
+
+test("Roof districts fit every plot and leave all three navigation marks intact",async()=>{
+  const api=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const {lots,squares}=api.districtPlan();
+  assert.equal(squares.length,11);
+  const zones=new Set();let marks=0;
+  for(const lot of lots){
+    const a=api.skyline(lot,"blocks"),p=api.plotProfile(lot);
+    if(a.landmark){assert.deepEqual(a,api.skyline(lot,"yards"));marks++;continue}
+    zones.add(lot.zone);
+    for(const q of a.sections){
+      assert.ok(q.h>0&&q.w>0&&q.l>0);
+      assert.ok(Math.abs(q.x-p.x)+q.w*.5<=p.w*.5+.001);
+      assert.ok(Math.abs(q.z-p.z)+q.l*.5<=p.l*.5+.001);
+      assert.ok(Math.abs(q.x)-q.w*.5>54);
+      if(q!==a.sections[0])assert.ok(a.sections.some(r=>
+        Math.abs(r.y+r.h/2-(q.y-q.h/2))<.001&&Math.abs(r.x-q.x)<(r.w+q.w)/2&&Math.abs(r.z-q.z)<(r.l+q.l)/2));
+    }
+  }
+  assert.equal(zones.size,3);assert.equal(marks,3);
+});

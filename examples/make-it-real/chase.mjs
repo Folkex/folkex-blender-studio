@@ -176,21 +176,22 @@ export function create(T,renderer){
     walls.root.visible=cliff;
     valley.root.visible=pines.visible=!!e.ridges&&!cliff;legacy.visible=trees.visible=!e.ridges;
     pine.update(p.t,d,!!(e.wood&&e.ridges&&e.forest&&!cliff),quality.trees);
-    grove.update(e.wood?p.t:0,d,cliff&&!!e.forest,quality.trees,e.needles,e.habitat,e.families,e.windDetail,e.compact);
+    grove.update(e.wood?p.t:0,d,cliff&&!!e.forest,quality.trees,e.needles,e.habitat,e.families,e.windDetail,e.compact,quality.shadowEnd);
     const montane=!!(e.treeline&&bank.upland&&e.faults);
     const stand=e.succession&&e.ribs?bank.ages:bank.upland;
     if(bank.upland){bank.upland.root.visible=false;bank.ages.root.visible=false}
     stand?.update(e.wood?p.t:0,d,!!(montane&&cliff&&e.forest&&e.groves&&e.benches),
-      quality.trees*.85,!!e.needles,!!e.habitat,!!e.families,!!e.windDetail,e.compact);
+      quality.trees*.85,!!e.needles,!!e.habitat,!!e.families,!!e.windDetail,e.compact,quality.shadowEnd);
     bank.woods?.update(e.wood?p.t:0,d,!!(!montane&&cliff&&e.forest&&e.groves&&e.benches),
-      quality.trees*.85,!!e.needles,!!e.habitat,!!e.families,!!e.windDetail,e.compact);
+      quality.trees*.85,!!e.needles,!!e.habitat,!!e.families,!!e.windDetail,e.compact,quality.shadowEnd);
     if(pine.root.visible)pines.visible=false;
     if(e.ridges)(cliff?walls:valley).update(d,tier,e.bands);
     rockBeds.update(e.benches&&cliff,e.faults,e.ribs);
     ledges.update(d,e.fins&&cliff,quality.trees);
     stones.update(d,e.scree&&cliff,e.deposits,e.talus,quality.stoneReach,e.debris,quality.rockBands,e.footprints&&e.benches,e.fans);
-    fallen.update(e.slabs&&e.scan&&e.scree&&cliff,e.stratum,e.debris&&e.deposits,e.facies,e.footprints&&e.benches,e.substrate,e);
-    granite.update(e.scan&&cliff,e.stratum,e.debris&&e.deposits,e.facies,e.footprints&&e.benches,e.substrate,e);
+    const surface=quality.filterRelief?{...e,filterRelief:true}:e;
+    fallen.update(e.slabs&&e.scan&&e.scree&&cliff,e.stratum,e.debris&&e.deposits,e.facies,e.footprints&&e.benches,e.substrate,surface);
+    granite.update(e.scan&&cliff,e.stratum,e.debris&&e.deposits,e.facies,e.footprints&&e.benches,e.substrate,surface);
     rockFinish.update(e.minerals,e.deposits);
     strata.value=!!e.rock;layers.update(p.t);layers.sky.visible=!!e.clouds;forest.visible=!!e.forest;
     lake.visible=!e.river;layers.lake.visible=!!e.river;

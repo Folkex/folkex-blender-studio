@@ -340,7 +340,7 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Projected detail and the 94-pair gallery.** Measure the rendered height in physical pixels and the vertical field of view. Use featureReach for a given feature width and minimum pixel size in the host unit system. Apply the result to both the geometry and its depth pass. Use the same policy during replays. Ultra retains the longer range. [See 0.125.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v125).
 
-[Host setup, layer switches, rollback and 0.125 reproduction](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0125-in-a-host) · [Three route comparisons](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0110-to-0125) · [Desktop and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0125-desktop-and-input-checks).
+[Host setup, layer switches, rollback and 0.140 reproduction](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0140-in-a-host) · [Three route comparisons](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0125-to-0140) · [Desktop and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0140-desktop-and-input-checks).
 
 **Recessed walls above the river.** Pass a third boolean to bedding.update after enabling the beds and joints. The optional ribs deform the existing indexed surface in valley coordinates. The demo keeps the first 48 m above the river fixed and protects the corners of potentially plantable triangles below 111 m. Preserve the original collision mesh. Toggle ribs off to recover jointed positions and colors. Check the upper opening from more than one pose. [See 0.126.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v126).
 
@@ -369,6 +369,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 **Compressed tracks and broken ice.** Enable pressedIce with blackIce, ruts, reflection and roughness. The reflection cutout and road shading share pressureGlass. Use rutFraction to verify the normalized inputs. The finite planar reflector still ends at the ice boundary. Disable pressedIce to restore the previous frost rule. [See 0.138.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v138).
 
 **Wheel shadows and separate powder plumes.** Use wheelAt with host wheel offsets to set the contact positions in road coordinates. Enable contactWake, the throwSnow layer, wheel histories and the spray switch together. Pass the last boolean of throwSnow for the two particle classes and use the same option in sprayProfile.update. The existing load history continues to drive rear pickup. [See 0.139.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v139).
+
+**Projected detail and the 109-pair gallery.** Pass the drawing buffer height and effective vertical field of view to the policy. Use reach with pixels, balance, range and compact. Feed the rock filter and cast distance to the material and forest updates. Leave the tree receiver distance at 110 m. Ultra keeps its previous reach. Disable reach to restore the earlier policy. [See 0.140.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v140).
 
 <!-- environment-layers -->
 

@@ -20,10 +20,12 @@ async function main(){
     const errors=[],runs=[];
     page.on("pageerror",e=>errors.push(e.message));
     page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+    page.setDefaultNavigationTimeout(120000);
     await page.goto(pathToFileURL(resolve(process.argv[2],"index.html")).href);
     await page.waitForFunction(()=>!!window.demo);
     await page.evaluate(async()=>{await window.demo.game.ready});
     if(process.argv.includes("--sustained")){
+      await page.exposeFunction("machineTimes",cpu);
       const report=await page.evaluate(async()=>{
         const d=window.demo,select=document.getElementById("tier"),play=document.getElementById("play");
         select.value="auto";select.dispatchEvent(new Event("change"));d.seek(false,6);
@@ -32,7 +34,9 @@ async function main(){
         const first=await tick();play.click();
         let last=first;
         while(last-first<2000)last=await tick();
-        const start=last;
+        // Queue one system counter sample per boundary without waiting
+        // for Node in the render loop. Never enumerate individual processes.
+        const start=last,readings=[window.machineTimes()];
         for(let i=1;i<=6;i++){
           const levels={},ms=[];
           while(last-start<20000*i){
@@ -42,6 +46,7 @@ async function main(){
             levels[tier]=(levels[tier]||0)+1;
             ms.push(now-last);last=now;
           }
+          readings.push(window.machineTimes());
           ms.sort((a,b)=>a-b);
           const intervals=ms.length;
           windows.push({end:20*i,intervals,levels,p95:+ms[Math.ceil(.95*intervals)-1].toFixed(1),
@@ -49,10 +54,16 @@ async function main(){
         }
         play.click();d.seek(true,6);d.seek(false,6);
         if(JSON.stringify(d.state())!==JSON.stringify(pose))throw Error("Sustained replay changed the return pose");
+        const times=await Promise.all(readings);
+        windows.forEach((r,i)=>{
+          const [idle,total]=times[i],[nextIdle,nextTotal]=times[i+1];
+          r.systemBusy=+(100*(1-(nextIdle-idle)/(nextTotal-total))).toFixed(1);
+        });
         return {initial,windows,recovered:d.resources()};
       });
       assert.deepEqual(errors,[]);
       for(const row of report.windows){
+        assert.ok(row.systemBusy>=0&&row.systemBusy<=100);
         assert.ok(row.intervals>0&&Number.isFinite(row.p95)&&row.textures>0&&row.instanceBytes>0);
         assert.ok(Object.keys(row.levels).every(k=>["high","medium","low"].includes(k)));
       }

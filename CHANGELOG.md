@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.140.0 · Projected detail and the 109-pair gallery · 29 December 2026
+
+- Distant rock relief, stones, tree shadows, window hardware and winter branches now scale with projected size. The offline gallery adds 15 release pairs and updates all four demos.
+- [Matched image, film and timings](docs/interactive.md#v140).
+- [Three comparisons from 0.125](docs/interactive.md#from-0125-to-0140) and [desktop, recovery and input results](docs/interactive.md#0140-desktop-and-input-checks).
+- Updated the [offline gallery](downloads/make-it-real-gallery.zip?raw=1) to 109 lossless pairs and added the [host integration guide](examples/make-it-real/README.md#using-make-it-real-0140-in-a-host).
+
 ## 0.139.0 · Wheel shadows and separate powder plumes · 29 December 2026
 
 - Contact shades follow the four wheels and break the reflected patch. Faster fine snow separates from heavier clumps. Lateral wind and slip change the wheel-local trajectories.

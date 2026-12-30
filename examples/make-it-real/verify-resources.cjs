@@ -12,6 +12,7 @@ async function main(){
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+    page.setDefaultNavigationTimeout(120000);
     await page.goto(pathToFileURL(resolve(process.argv[2],"index.html")).href);
     await page.waitForFunction(()=>!!window.demo);
     const report=await page.evaluate(async()=>{

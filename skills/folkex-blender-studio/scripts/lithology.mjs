@@ -39,7 +39,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   }
   const extra=maps.substrate;
   controls.groundCover={value:false};
-  controls.tideline={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
+  controls.filterRelief={value:false};controls.tideline={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
   if(extra){
     controls.mapRate={value:extra.rates.map(rate=>rate/unitsPerMetre)};
@@ -63,7 +63,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform float stoneSpan,province,worldMetre;
-      uniform bool fabric,chutes,tideline;
+      uniform bool fabric,chutes,tideline,filterRelief;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
       ${extra?`uniform bool groundCover;
       uniform vec2 mapRate;
@@ -96,7 +96,10 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
         vec2 x=p.zy,y=p.xz,z=p.xy;
         vec3 pigment=texture2D(rf_colour,x).rgb*weights.x+texture2D(rf_colour,y).rgb*weights.y+texture2D(rf_colour,z).rgb*weights.z;
         vec3 props=texture2D(rf_surface,x).rgb*weights.x+texture2D(rf_surface,y).rgb*weights.y+texture2D(rf_surface,z).rgb*weights.z;
-        vec2 a=texture2D(rf_relief,x).rg*2.-1.,b=texture2D(rf_relief,y).rg*2.-1.,c=texture2D(rf_relief,z).rg*2.-1.;
+        // Preserve calibrated albedo. Only the subpixel fine relief shifts
+        // towards a coarser mip, smoothly across the projected footprint.
+        float bias=filterRelief?.55*smoothstep(.028,.22,max(length(dFdx(p)),length(dFdy(p)))):0.;
+        vec2 a=texture2D(rf_relief,x,bias).rg*2.-1.,b=texture2D(rf_relief,y,bias).rg*2.-1.,c=texture2D(rf_relief,z,bias).rg*2.-1.;
         vec3 ridge=vec3(0.,a.yx)*weights.x+vec3(b.x,0.,b.y)*weights.y+vec3(c,0.)*weights.z;
         if(geology){
           // Secondary plates cross the grain. Relief height gates the lower-frequency plate.
@@ -313,6 +316,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
   },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
+    controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;
     controls.chutes.value=!!surface.chutes;
     controls.fabric.value=!!surface.fabric;

@@ -1092,3 +1092,52 @@ node examples/make-it-real/verify-glass.mjs build/glass123/glass.json
 ```
 
 Repeat the route-specific checks on `coast` and `rally`. Keep cold results separate from tests that warm the renderer with 40 redraws. Compare [device results](../../docs/interactive.md#0125-desktop-and-input-checks) at the same buffer size. Emulated input does not establish a phone frame budget or thermal margin.
+
+## Using Make It Real 0.140 in a host
+
+Start from the [host setup and rollback checklist](#using-make-it-real-0125-in-a-host). Work on separate visual meshes. Keep the camera, simulation clock, road, collisions and input state in the host. Check [the paired films and timings](../../docs/interactive.md#from-0125-to-0140) on the intended display. The installed skill contains the reusable modules. The following switches use the repository demos to show how the modules fit together.
+
+| Route | Controls in build order | Host data and checks |
+| --- | --- | --- |
+| Mountain pursuit | `ribs`, `fans` | Give bedding the signed centre function and the indexed banks before reducing detail. Check the ridge gap, terrain attachment and the protected bend radius. The feet check samples two levels of detail. |
+| Mountain pursuit | `fabric`, `chutes` | Provide calibrated color, OpenGL normal and packed surface plates. Keep texture width and world units consistent. Compare the channels separately. Enable runoff for snow and damp seams. |
+| Mountain pursuit | `succession` | Plant from the final full resolution banks. Check root distances before switching to the distant mesh. The age variants depend on the ribbed surface and the treeline layer. |
+| Coastal flight | `tideline`, `hamlet` | Identify the water plane, usable shore and end of the sidewalk. Keep the flight lane and the bridge clear. Change the sample coordinates to match the host survey. |
+| Coastal flight | `parcels`, `frontFinish`, `shops` | Carry the same plot geometry into the skyline, reveals, reflectors and street fittings. Check the original landmarks, street widths and the window grid in motion. |
+| Coastal flight | `fetchWaves` | Set the inlet limits in metres and retain the screen edge fallback. Validate the wave scale near boats and offshore. |
+| Ice Run | `snowLoad`, `pressedIce`, `contactWake` | Bind the depth pass to the same bough animation, use measured wheel offsets and reuse the actual contact history for ice and spray. Only open the reflector inside its physical bounds. |
+| All three | `reach` | Use the drawing buffer height and effective vertical field of view. Apply a positive mip bias only to the fine cliff normal plates when projected below a pixel. Keep the earlier receiver range on trees. The projected limits require `pixels`, `compact`, `range` and `balance`. Check Ultra separately. Turn off reach to recover the previous limits. |
+
+### Rebuild the 0.140 evidence
+
+Use the [dependencies and timing protocol](#release-comparisons) above. Each release record gives the exact parent, time and switch. Rebuild an individual pair from its own source revision. Run from the source root in fresh folders. Quoted revisions must resolve in the local Git history.
+
+```sh
+node examples/make-it-real/verify-bank.mjs
+node examples/make-it-real/verify-stands.mjs
+node examples/make-it-real/verify-inlet.mjs
+node examples/make-it-real/verify-channel.mjs
+node examples/make-it-real/verify-roots.mjs
+node examples/make-it-real/compare-release.cjs chase build/env140 97bee628e84d 0.140.0 6 reach
+node examples/make-it-real/compare-release.cjs coast build/step140coast 97bee628e84d 0.140.0 6.5 reach
+node examples/make-it-real/compare-release.cjs rally build/step140rally 97bee628e84d 0.140.0 8.1 reach
+node examples/make-it-real/compare-release.cjs chase build/all140chase 876e87405afd 0.140.0 6 ribs --motion
+node examples/make-it-real/compare-release.cjs coast build/all140coast 876e87405afd 0.140.0 3.9 frontFinish --motion
+node examples/make-it-real/compare-release.cjs rally build/all140rally 876e87405afd 0.140.0 9.5 pressedIce --motion
+python -B examples/make-it-real/gallery.py build/distribution140
+python -B -m zipfile -e build/distribution140.zip build/play140
+node examples/make-it-real/verify-gallery.cjs build/play140
+node examples/make-it-real/verify-scenes.cjs build/play140 --route=chase
+node examples/make-it-real/verify-scenes.cjs build/play140 --warmup
+node examples/make-it-real/verify-scenes.cjs build/play140 --shared --warmup
+node examples/make-it-real/diagnose-pixels.cjs build/play140 rally --ice
+node examples/make-it-real/diagnose-pixels.cjs build/play140 chase --static
+node examples/make-it-real/diagnose-pixels.cjs build/play140 chase
+node examples/make-it-real/verify-touch.cjs build/play140/chase
+node examples/make-it-real/verify-resources.cjs build/play140/chase
+node examples/make-it-real/measure-quality.cjs build/play140/chase build/tier140-chase.json
+node examples/make-it-real/measure-quality.cjs build/play140/chase build/auto140-chase.json --auto-only
+node examples/make-it-real/measure-quality.cjs build/play140/chase build/soak140-chase.json --sustained
+```
+
+Repeat the route checks for `coast` and `rally` with distinct output files. For sustained tests, measure-quality.cjs samples whole-system busy time every 20 s. The source comparison predates those counters. The comparison runs check both the retained original and the immediate predecessor. The film alone cannot establish 60 Hz performance. Time a fresh browser without capture. Report cold and warm returns separately even when they differ by only one channel step.

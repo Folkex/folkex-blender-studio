@@ -93,3 +93,23 @@ test("an alternate centimetre host follows camera zoom and render resolution",()
   assert.equal(runtime.render(pose,flags,false,"high"),23100);
   runtime.dispose();
 });
+
+test("the reach switch preserves Ultra and only shrinks resolved distance at lower density",()=>{
+  const base={balance:true,range:true,compact:true,pixels:true},on={...base,reach:true};
+  const dist=(scene,tier,settings,height=720)=>policy(scene,tier,settings,{height});
+  for(const [scene,property] of [["chase","stoneReach"],["coast","frontage"],["rally","boughLimit"]]){
+    const a=dist(scene,"high",base)[property],b=dist(scene,"high",on)[property];
+    assert.ok(b>0&&b<a);
+    assert.ok(dist(scene,"high",on,360)[property]<b);
+    assert.equal(dist(scene,"ultra",base)[property],dist(scene,"ultra",on)[property]);
+  }
+  for(const tier of ["low","medium","high"]){
+    const q=dist("chase",tier,on);
+    assert.ok(q.shadowEnd>=45&&q.shadowEnd<=110);
+    if(tier==="high"){
+      assert.equal(q.shadowEnd,110);
+      assert.ok(dist("chase",tier,on,360).shadowEnd<110);
+    }
+    assert.ok(q.rockBands[0]>q.rockBands[1]&&q.rockBands[1]>=90);
+  }
+});

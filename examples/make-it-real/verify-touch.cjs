@@ -13,6 +13,7 @@ async function main(){
     const problems=[];
     page.on("pageerror",e=>problems.push(e.message));
     page.on("console",m=>{if(m.type()==="error")problems.push(m.text())});
+    page.setDefaultNavigationTimeout(120000);
     await page.goto(pathToFileURL(path.join(folder,"index.html")).href);
     await page.waitForFunction(()=>!!window.demo);
     await page.evaluate(async()=>{await window.demo.game.ready});

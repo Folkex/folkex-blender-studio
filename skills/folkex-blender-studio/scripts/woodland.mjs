@@ -224,7 +224,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
       trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
   const packs=canopyBatches(T,root);
-  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false){
+  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false,shadowEnd=110){
     const blend=transition&&sites&&families&&needles;
     projected.value=[d,165*range,blend?1:0];
     root.visible=enabled;time.value=seconds;
@@ -239,7 +239,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
         baseLevel>=0&&gap<=165*range*1.21+47:rich);
       const children=all.get(batch)||(mixed?plant(batch):[]);
       for(const tree of children){
-        tree.visible=!!mixed;tree.castShadow=tree.receiveShadow=gap<110;
+        tree.visible=!!mixed;tree.castShadow=gap<shadowEnd;tree.receiveShadow=gap<110;
       }
       if(mixed&&(!blend||gap<165*range*.75-47)){mesh.visible=false;continue}
       if(mesh.visible){
@@ -252,7 +252,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
           mesh.count=sites?batch.eco.count:batch.trees.length;
           batch.planted=!!sites;
         }
-        if(!change&&nextGeo===mesh.geometry){mesh.castShadow=mesh.receiveShadow=gap<110;continue}
+        if(!change&&nextGeo===mesh.geometry){mesh.castShadow=gap<shadowEnd;mesh.receiveShadow=gap<110;continue}
         mesh.geometry=nextGeo;
         const next=rich?summer:legacy;
         if(next!==mesh.instanceColor){
@@ -270,7 +270,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
           mesh.instanceColor.needsUpdate=true;
         }
       }
-      mesh.castShadow=mesh.receiveShadow=gap<110;
+      mesh.castShadow=gap<shadowEnd;mesh.receiveShadow=gap<110;
     }
     packs.update(compact);
   },dispose(){packs.dispose();root.removeFromParent();for(const b of batches)b.mesh.dispose();

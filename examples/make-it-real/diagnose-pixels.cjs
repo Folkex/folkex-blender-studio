@@ -15,9 +15,12 @@ async function main(){
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+    page.setDefaultNavigationTimeout(120000);
     await page.goto(pathToFileURL(resolve(folder,route,"index.html")).href);
     await page.waitForFunction(()=>!!window.demo);
-    const result=await page.evaluate(async staticOnly=>{
+    const ice=process.argv.includes("--ice");
+    if(ice&&route!=="rally")throw Error("Choose rally for the 10.4 s ice check");
+    const result=await page.evaluate(async ({staticOnly,ice})=>{
       const d=window.demo,c=document.querySelector("canvas"),gl=c.getContext("webgl2");
       const pick=document.getElementById("tier");
       await d.game.ready;
@@ -28,6 +31,39 @@ async function main(){
         gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,a);
         if(gl.getError()!==gl.NO_ERROR)throw Error("Could not read frame");
         return a;
+      }
+      if(ice){
+        const time=10.4;
+        const button=name=>document.querySelector('#layers input[name="'+name+'"]');
+        const changed=(a,b)=>{
+          let count=0,peak=0,first=-1;
+          for(let i=0;i<a.length;i++){
+            if(a[i]===b[i])continue;
+            if(first<0)first=i;
+            peak=Math.max(peak,Math.abs(a[i]-b[i]));count++;
+          }
+          return {count,peak,first:first<0?null:[(first>>2)%c.width,c.height-1-Math.floor((first>>2)/c.width)]};
+        };
+        pick.value="high";
+        const results=[];
+        for(const mask of [null,"spray","reflection","blur","contactWake","shadows",null]){
+          if(mask)button(mask).click();
+          for(let i=0;i<40;i++)d.seek(false,time);
+          const state=JSON.stringify(d.state()),off=button("pressedIce");
+          const staticOnly=[],toggle=[];
+          for(let k=0;k<12;k++){
+            const a=capture();
+            d.seek(false,time);
+            const b=capture();
+            off.click();off.click();
+            const c=capture();
+            if(!off.checked||JSON.stringify(d.state())!==state)throw Error("Ice return pose changed");
+            staticOnly.push(changed(a,b));toggle.push(changed(b,c));
+          }
+          results.push({mask,staticOnly,toggle});
+          if(mask)button(mask).click();
+        }
+        return {time,results};
       }
       for(const tier of ["low","medium","high","ultra","high"]){
         pick.value=tier;
@@ -71,7 +107,7 @@ async function main(){
         compare("return "+i+"/"+t);
       }
       return {checks,changedFrames:differences.length,differences};
-    },process.argv.includes("--static"));
+    },{staticOnly:process.argv.includes("--static"),ice});
     if(errors.length)throw Error(errors.join(" / "));
     console.log(JSON.stringify({route,...result}));
   }finally{

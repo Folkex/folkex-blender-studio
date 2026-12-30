@@ -15,12 +15,13 @@ async function main(){
       p.on("console",m=>{if(m.type()==="error")problems.push(m.text())});
     });
     const page=await context.newPage();
+    page.setDefaultNavigationTimeout(120000);
     await page.goto(pathToFileURL(path.join(dir,"index.html")).href);
     const tabs=page.locator("#tabs button"),range=page.locator("#divider");
     assert.equal(await tabs.count(),5);
     await page.evaluate(async()=>{await Promise.all([...document.images].map(im=>im.decode()))});
     const newest=Number(await page.locator("#release").inputValue());
-    assert.ok(Number.isSafeInteger(newest)&&newest>=125);
+    assert.ok(Number.isSafeInteger(newest)&&newest>=140);
     await page.screenshot({path:path.join(dir,"comparison-"+newest+".png"),fullPage:true});
     for(let n=37;n<=newest;n++){
       await page.selectOption("#release",String(n));

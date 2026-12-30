@@ -9570,5 +9570,155 @@ export const releases=[
         "frames": 951
       }
     ]
+  },
+  {
+    "id": "140",
+    "topic": "Mountain pursuit",
+    "name": "Projected detail and the 109-pair gallery",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.140.0",
+    "before": "0.139.0",
+    "after": "0.140.0",
+    "note": "Distant rock relief, stones, tree shadows, window hardware and winter branches now scale with projected size. The offline gallery adds 15 release pairs and updates all four demos.",
+    "tip": "Compare the right ridge and river opening at 6 s. At 4.9 s watch the sunlit tree above the right wing. Check the port windows and far firs in the two other route comparisons.",
+    "base": "97bee628e84d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.2,
+        "p95Ms": 16.8,
+        "overBudget": 142,
+        "frames": 1621
+      },
+      {
+        "medianMs": 13.1,
+        "p95Ms": 16.7,
+        "overBudget": 95,
+        "frames": 1694
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 15,
+          "frames": 2074,
+          "systemBusy": 82.1
+        },
+        {
+          "medianMs": 13.2,
+          "p95Ms": 16.8,
+          "overBudget": 142,
+          "frames": 1621,
+          "systemBusy": 92.6
+        },
+        {
+          "medianMs": 13.1,
+          "p95Ms": 20,
+          "overBudget": 201,
+          "frames": 1591,
+          "systemBusy": 87.6
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 15,
+          "frames": 2084,
+          "systemBusy": 79.4
+        },
+        {
+          "medianMs": 13.1,
+          "p95Ms": 16.7,
+          "overBudget": 95,
+          "frames": 1694,
+          "systemBusy": 89.6
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 20.1,
+          "overBudget": 231,
+          "frames": 1416,
+          "systemBusy": 95.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 206,
+        "triangles": 2488395,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 206,
+        "triangles": 2441895,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1952
+      },
+      "intervals": 1952,
+      "median": 10,
+      "p95": 13.4,
+      "missed": 24
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.3,
+        "frames": 435
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 390
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 312
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 322
+      }
+    ]
   }
 ];

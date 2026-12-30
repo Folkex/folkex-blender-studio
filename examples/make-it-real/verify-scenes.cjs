@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-// Check the extracted 0.125 demos at each fixed tier before testing touch.
+// Check the extracted demos at each fixed tier and verify strict returns.
 const {chromium}=require("playwright");
 const {pathToFileURL}=require("node:url");
 const {resolve}=require("node:path");
@@ -21,6 +21,7 @@ async function main(){
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
       page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+      page.setDefaultNavigationTimeout(120000);
       await page.goto(pathToFileURL(resolve(process.argv[2],scene,"index.html")).href);
       await page.waitForFunction(()=>!!window.demo);
       await page.evaluate(async()=>{await window.demo.game.ready});

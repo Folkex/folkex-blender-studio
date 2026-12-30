@@ -416,6 +416,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Mineral grain follows the river dip.** Pass the two amplitude and frequency pairs of the channel as `bendWaves` to `outcrop` on wall and fragments. Enable `dipGrain` with `riverFinish`. The integrated phase is continuous along the station and differentiates to the tilt used by `rockUnit`. Keep the 2.7 m plate repeat. Inspect channels 1 to 3 before changing the direct light. [See 0.158.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v158).
 
+**Broken rock at the waterline.** Use `bankFragments(T,wall,bend,material,grade)` for grades 0 through 2 on the fractured bank. Enable `sortedFoot` with `cleavage`, `scree` and `talus`. Use one shared reach for all grades and the parent. Omit the grade to keep the previous stones. [See 0.159.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v159).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

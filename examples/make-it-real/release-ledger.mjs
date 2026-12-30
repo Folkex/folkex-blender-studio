@@ -12424,5 +12424,156 @@ export const releases=[
         "frames": 385
       }
     ]
+  },
+  {
+    "id": "159",
+    "topic": "Mountain pursuit",
+    "name": "Broken rock at the waterline",
+    "demo": "chase",
+    "time": 9.8,
+    "release": "0.159.0",
+    "before": "0.158.0",
+    "after": "0.159.0",
+    "note": "Three grades of debris follow the parent joints. Gravel sits low, shear plates tilt with the bank and wedges hold the larger contacts. Pockets darken according to shelter and stone structure.",
+    "tip": "Follow the right toe at 9.8 s and compare the lower right bank at 4.9 s. Inspect the instanced fragments in the depth views.",
+    "base": "28227f82a31c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 16.5,
+        "p95Ms": 20,
+        "overBudget": 446,
+        "frames": 1339
+      },
+      {
+        "medianMs": 16.6,
+        "p95Ms": 20.2,
+        "overBudget": 524,
+        "frames": 1257
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 89,
+          "frames": 1852,
+          "systemBusy": 79
+        },
+        {
+          "medianMs": 16.5,
+          "p95Ms": 20,
+          "overBudget": 446,
+          "frames": 1339,
+          "systemBusy": 86.6
+        },
+        {
+          "medianMs": 16.7,
+          "p95Ms": 23.4,
+          "overBudget": 668,
+          "frames": 1104,
+          "systemBusy": 99.4
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 20,
+          "overBudget": 218,
+          "frames": 1702,
+          "systemBusy": 79.4
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20.2,
+          "overBudget": 524,
+          "frames": 1257,
+          "systemBusy": 95.2
+        },
+        {
+          "medianMs": 16.7,
+          "p95Ms": 23.4,
+          "overBudget": 613,
+          "frames": 1127,
+          "systemBusy": 100
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 219,
+        "triangles": 2612609,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 222,
+        "triangles": 2582369,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1162,
+        "medium": 540
+      },
+      "intervals": 1702,
+      "median": 10.1,
+      "p95": 16.7,
+      "missed": 148
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 482
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 406
+      },
+      {
+        "level": "high",
+        "p95Ms": 23.2,
+        "frames": 241
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20.1,
+        "frames": 238
+      }
+    ]
   }
 ];

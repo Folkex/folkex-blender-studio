@@ -32,11 +32,11 @@ for(const broken of [false,true])test((broken?"Split ":"")+"River walls fold abo
   shore.dispose();assert.equal(disposed,1);material.dispose();
 });
 
-for(const [forms,split] of [[false,false],[true,false],[true,true]])test((split?"Fractured. ":forms?"Profiled wall. ":"")+"Every fragment lies on a face and keeps the channel clear",()=>{
+for(const [forms,split,grade] of [[false,false,-1],[true,false,-1],[true,true,-1],...[0,1,2].map(g=>[true,true,g])])test((split?"Fractured grade "+grade+". ":forms?"Profiled wall. ":"")+"Every fragment lies on a face and keeps the channel clear",()=>{
   const material=new T.MeshStandardMaterial();
   const wall=riverScarps(T,bend,material,riverSites,true,forms,split);
-  const chips=bankFragments(T,wall,bend,material),m=chips.root;
-  assert.ok(m.count>100);
+  const chips=bankFragments(T,wall,bend,material,grade),m=chips.root;
+  assert.ok(m.count>(grade<0?100:8));
   const p=wall.root.geometry.attributes.position,mat=new T.Matrix4(),a=new T.Vector3();
   const b=new T.Vector3(),q=new T.Vector3(),list=[];
   for(const {start,end,stride,toeRow,lipRow} of wall.ranges){

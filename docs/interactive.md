@@ -134,6 +134,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.156.0](#v156) | Fins, shelves and fans on both banks | [Still](preview/mir-156.png) · [Movie](video/mir-156.mp4?raw=1) | 20.0 → 23.4 |
 | [0.157.0](#v157) | Fractures across the river ledges | [Still](preview/mir-157.png) · [Movie](video/mir-157.mp4?raw=1) | 20.0 → 27.3 |
 | [0.158.0](#v158) | Mineral grain follows the river dip | [Still](preview/mir-158.png) · [Movie](video/mir-158.mp4?raw=1) | 20.0 → 20.1 |
+| [0.159.0](#v159) | Broken rock at the waterline | [Still](preview/mir-159.png) · [Movie](video/mir-159.mp4?raw=1) | 20.0 → 20.2 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5278,3 +5279,57 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `dipGrain` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check158 e58bcee82bae 0.158.0 16.7 dipGrain`.
 
 ![Mineral grain follows the river dip at 16.7 s, 0.157.0 left and 0.158.0 right](preview/mir-158.png)
+
+<a id="v159"></a>
+
+## 0.159.0 · Broken rock at the waterline
+
+**[chase · 20 s comparison video](video/mir-159.mp4?raw=1)** · 0.158.0 → 0.159.0 · Still at 9.8 s.
+
+Three grades of debris follow the parent joints. Gravel sits low, shear plates tilt with the bank and wedges hold the larger contacts. Pockets darken according to shelter and stone structure. Follow the right toe at 9.8 s and compare the lower right bank at 4.9 s. Inspect the instanced fragments in the depth views.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.158.0 | 16.5 | 20.0 | 446 / 1339 | 2,612,609 | 219 | 86.6% |
+| 0.159.0 | 16.6 | 20.2 | 524 / 1257 | 2,582,369 | 222 | 95.2% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.158.0 | 1 | 10.0 | 16.6 | 89 / 1852 | 79.0% |
+| 0.158.0 | 2 | 16.5 | 20.0 | 446 / 1339 | 86.6% |
+| 0.158.0 | 3 | 16.7 | 23.4 | 668 / 1104 | 99.4% |
+| 0.159.0 | 1 | 10.0 | 20.0 | 218 / 1702 | 79.4% |
+| 0.159.0 | 2 | 16.6 | 20.2 | 524 / 1257 | 95.2% |
+| 0.159.0 | 3 | 16.7 | 23.4 | 613 / 1127 | 100.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (482 frames) · Medium 13.3 ms (406 frames) · High 23.2 ms (241 frames) · Ultra 20.1 ms (238 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 148 late intervals in 1702. Tier counts {'high': 1162, 'medium': 540}.
+
+[0.4 s](preview/mir-159-at-0.4.png) · [4.9 s](preview/mir-159-at-4.9.png) · [16.7 s](preview/mir-159-at-16.7.png) · [Earlier fragment depth](preview/mir-159-debris-4.9-0.png) · [New fragment depth](preview/mir-159-debris-4.9-1.png)
+
+At 9.8 s, 16,644 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 143 / 1831 | high 1411, medium 420 | 66,422,008 |
+| 40 | 16.7 | 103 / 1894 | high 1474, medium 420 | 66,426,872 |
+| 60 | 16.7 | 133 / 1732 | high 1732 | 66,426,872 |
+| 80 | 16.7 | 177 / 1932 | high 852, medium 1080 | 66,426,872 |
+| 100 | 16.7 | 105 / 1781 | high 99, medium 1680, low 2 | 66,426,872 |
+| 120 | 13.4 | 36 / 1442 | low 718, medium 724 | 66,465,784 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `sortedFoot` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check159 28227f82a31c 0.159.0 9.8 sortedFoot`.
+
+![Broken rock at the waterline at 9.8 s, 0.158.0 left and 0.159.0 right](preview/mir-159.png)

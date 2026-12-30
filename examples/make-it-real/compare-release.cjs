@@ -405,7 +405,7 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="bankBudget"){
+    if(effect==="bankBudget"||effect==="sortedFoot"){
       for(const t of [.4,4.9,6,16.7])for(const i of [0,1]){
         const data=await page.evaluate(({i,t})=>{
           demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study("debris","chase");

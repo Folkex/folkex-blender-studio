@@ -39,7 +39,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   }
   const extra=maps.substrate;
   if(bendWaves.length!==4||!bendWaves.every(Number.isFinite))throw RangeError("Two river bend waves required");
-  controls.bendWaves={value:bendWaves.slice()};controls.dipGrain={value:false};
+  controls.bendWaves={value:bendWaves.slice()};controls.dipGrain={value:false};controls.sortedFoot={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
@@ -65,7 +65,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform vec4 bendWaves;
-      uniform bool dipGrain;
+      uniform bool dipGrain,sortedFoot;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
@@ -341,6 +341,10 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           if(dipGrain)seam*=.21+.77*smoothstep(.33,.65,bedrock.b);
           float pore=clamp(.38*props.r+.42*bedrock.r+.2*bedrock.b,.08,1.);
           float height=site.y+.64*(bedrock.b-.47)+.25*sin(plane.x*.84)+.29*props.b;
+          if(sortedFoot){
+            float sink=clamp(.46+.64*up+.55*(1.-bedrock.r),0.,1.);
+            height+=.67*(props.b-.58)-sink*(.27+1.24*bedrock.g);
+          }
           float contact=1.-smoothstep(.11,1.82,height);
           float seep=1.-smoothstep(.6,4.6,height+1.75*bedrock.r);
           float moisture=clamp(.87*contact+.35*seep+.21*(1.-pore),0.,1.);
@@ -404,6 +408,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
   },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
+    controls.sortedFoot.value=!!surface.sortedFoot;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;

@@ -912,10 +912,22 @@ export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms
 
 // Attach fragments at exact barycentric points on the host wall. Both distance
 // tiers share that surface. A buried centre keeps the fragment intersecting it.
-export function bankFragments(T,wall,bend,material){
+export function bankFragments(T,wall,bend,material,grade=-1){
+  if(![-1,0,1,2].includes(grade))throw RangeError("Unknown deposit grade");
   const g=wall.root.geometry,p=g.attributes.position;
   const rand=field(142),o=new T.Object3D(),anchor=new T.Vector3(),blocks=[];
-  const source=talusMesh(T,1),color=new T.Color();
+  const source=talusMesh(T,grade<0?1:grade),color=new T.Color();
+  if(grade>=0){
+    const points=source.attributes.position;
+    for(let i=0;i<points.count;i++){
+      const x=points.getX(i),y=points.getY(i),z=points.getZ(i);
+      // Loose gravel, thin shear plates and an asymmetric broken wedge.
+      if(!grade)points.setXYZ(i,x*.87,y*.7,z*.76);
+      if(grade===1)points.setXYZ(i,x+.13*y,.37*y+.13*z,z);
+      if(grade===2)points.setXYZ(i,x*(.78-.22*y),y+.19*x,z*(.81+.19*x));
+    }
+    source.computeVertexNormals();
+  }
   source.computeBoundingSphere();
   for(const {start,end,side,at,stride,toeRow,lipRow} of wall.ranges){
     for(let k=start+stride;k<end-stride;k+=stride){
@@ -932,6 +944,18 @@ export function bankFragments(T,wall,bend,material){
         const gap=side*(anchor.x-bend(-anchor.z))-22;
         const size=Math.min(gap/3.8,(j?(.31+q*1.08):2.3+q*3.5)*(.58+run));
         if(size<.3)continue;
+        if(grade>=0){
+          const family=!j?2:(anchor.y<1.6||q<.36?0:1);
+          if(grade!==family)continue;
+          const dx=b.x-a.x,dz=b.z-a.z;
+          o.position.copy(anchor);
+          const span=size*(grade===0?.74:grade===1?1.08:.96);
+          o.scale.set(span*(.78+.32*q),span*(.59+.26*run),span*(1.04+.29*q));
+          o.rotation.set(tilt+.15*(q-.5),Math.atan2(dx,dz)+joint*.34,side*(.15+.24*q));
+          o.updateMatrix();
+          blocks.push([o.matrix.clone(),.31+.26*q,span]);
+          continue;
+        }
         o.position.copy(anchor);
         o.scale.set(size*1.04,size*(.55+.26*q),size*(1.15+.45*q));
         o.rotation.set(tilt+q*.67-.34,joint*.72+q,side*(.16-.8*q));o.updateMatrix();

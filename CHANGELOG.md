@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.159.0 · Broken rock at the waterline · 30 December 2026
+
+- Three grades of debris follow the parent joints. Gravel sits low, shear plates tilt with the bank and wedges hold the larger contacts. Pockets darken according to shelter and stone structure.
+- [Matched image, film and timings](docs/interactive.md#v159).
+
 ## 0.158.0 · Mineral grain follows the river dip · 30 December 2026
 
 - Mineral layers turn with the local wall slope and cross the attached stone. Fractures at intermediate scale interrupt broad bands and fade with distance.

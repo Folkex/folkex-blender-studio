@@ -122,6 +122,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.144.0](#v144) | Uneven branch tips and crown gaps | [Still](preview/mir-144.png) · [Movie](video/mir-144.mp4?raw=1) | 16.7 → 19.9 |
 | [0.145.0](#v145) | Broken moss cushions and sheltered ground cover | [Still](preview/mir-145.png) · [Movie](video/mir-145.mp4?raw=1) | 13.4 → 13.3 |
 | [0.146.0](#v146) | Wave-cut steps at the harbour mouth | [Still](preview/mir-146.png) · [Movie](video/mir-146.mp4?raw=1) | 13.4 → 13.4 |
+| [0.147.0](#v147) | Woodland walk and three stepped workshops | [Still](preview/mir-147.png) · [Movie](video/mir-147.mp4?raw=1) | 16.5 → 16.8 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4386,3 +4387,55 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `seaSteps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check146 bfbab2744a6b 0.146.0 0.6 seaSteps`.
 
 ![Wave-cut steps at the harbour mouth at 0.6 s, 0.145.0 left and 0.146.0 right](preview/mir-146.png)
+
+<a id="v147"></a>
+
+## 0.147.0 · Woodland walk and three stepped workshops
+
+**[coast · 20 s comparison video](video/mir-147.mp4?raw=1)** · 0.146.0 → 0.147.0 · Still at 1.5 s.
+
+A timber boardwalk follows the western rock edge into the existing landing. Three small sheds and planted decks ease the change from the conifers to the first block. Watch the left shore at 1.5 s. The first roof now appears before the original landing, followed by smaller roof breaks at the woodland edge.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.146.0 | 10.0 | 16.5 | 71 / 1975 | 2,350,022 | 300 | 100.0% |
+| 0.147.0 | 10.0 | 16.8 | 132 / 1828 | 2,359,742 | 306 | 100.0% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 1.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.146.0 | 1 | 10.0 | 16.6 | 95 / 1912 | 100.0% |
+| 0.146.0 | 2 | 10.0 | 16.5 | 71 / 1975 | 100.0% |
+| 0.146.0 | 3 | 10.0 | 13.4 | 43 / 1990 | 100.0% |
+| 0.147.0 | 1 | 10.0 | 16.8 | 132 / 1828 | 100.0% |
+| 0.147.0 | 2 | 10.0 | 16.8 | 128 / 1738 | 100.0% |
+| 0.147.0 | 3 | 9.9 | 13.4 | 35 / 2215 | 96.1% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1065 frames) · Medium 10.0 ms (641 frames) · High 13.3 ms (516 frames) · Ultra 10.2 ms (564 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 12 late intervals in 2923. Tier counts {'high': 2923}.
+
+[0.6 s](preview/mir-147-at-0.6.png) · [2.55 s](preview/mir-147-at-2.55.png)
+
+At 1.5 s, 44,916 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The first arrangement passed the doorstep check but intersected the rock. The revised locations and footprints were captured again. The inlet check tests boxes enclosing all three buildings and overhangs against the bank and wave apron triangles. The separate walk test checks each threshold, the landing datum and the 43 m channel offset. This is a visual walkway, without new collision surfaces.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 9 / 2701 | high 2701 | 10,631,228 |
+| 40 | 10.0 | 1 / 3009 | high 3009 | 10,631,228 |
+| 60 | 10.1 | 9 / 2817 | high 2817 | 10,631,228 |
+| 80 | 13.3 | 22 / 2738 | high 2738 | 10,631,228 |
+| 100 | 13.2 | 19 / 2680 | high 2680 | 10,631,228 |
+| 120 | 10.1 | 7 / 2813 | high 2813 | 10,631,228 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `ridgeWalk` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check147 7dafab47ec78 0.147.0 1.5 ridgeWalk`.
+
+![Woodland walk and three stepped workshops at 1.5 s, 0.146.0 left and 0.147.0 right](preview/mir-147.png)

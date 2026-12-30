@@ -384,6 +384,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Wave-cut steps at the harbour mouth.** Use waveCuts with the original shore triangles and local sea datum. Keep the exposed lip outside the protected inlet and take both ends below sea level. Bind the geometry to the parent cliff so the second camera sees the same ledge. Inspect the clay view from both banks before tuning the wet finish. [See 0.146.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v146).
 
+**Woodland walk and three stepped workshops.** Use woodlandWalk in waterfront.mjs with the matching inlet. Check the door, dock surface and whole gable against the surveyed rock. Measure both sides of every bend in the walkway. Enable sprays on the coastal stand for the close approach. Keep the channel and traffic lanes unchanged. [See 0.147.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v147).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

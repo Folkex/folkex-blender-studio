@@ -89,3 +89,32 @@ test("service shutters, sills and shop counters keep the quay traffic corridor c
     assert.ok(y-h/2>=2.59);
   }
 });
+
+import {woodlandWalk} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+test("The coastal walk starts on the landing and connects all three thresholds",()=>{
+  const {timber,line,corners,rooms}=woodlandWalk();
+  const pier=landingPlan().parts[0];
+  assert.equal(line[0][0],pier[0]);
+  assert.ok(Math.abs(line[0][1]-pier[2])<pier[5]/2);
+  const decks=timber.filter(row=>Math.abs(row[1]+row[4]/2-4)<.001);
+  const doors=timber.filter(row=>row[1]===5.41);
+  assert.equal(doors.length,3);
+  for(const [j,door] of doors.entries()){
+    let gap=Infinity;
+    for(let i=1;i<line.length;i++){
+      const [x,z]=line[i-1],[x1,z1]=line[i];
+      for(let k=0;k<=40;k++){
+        const along=k/40,dx=x+(x1-x)*along-rooms[j].x,dz=z+(z1-z)*along-rooms[j].z;
+        gap=Math.min(gap,Math.hypot(Math.max(0,Math.abs(dx)-rooms[j].w/2),Math.max(0,Math.abs(dz)-rooms[j].l/2)));
+      }
+    }
+    assert.ok(gap>1&&gap<5&&door[0]>rooms[j].x);
+  }
+  for(const [x,,z] of doors)assert.ok(decks.some(r=>Math.abs(r[0]-x)<r[3]/2&&Math.abs(r[2]-z)<r[5]/2));
+  for(const [x,y,z] of corners){
+    assert.equal(y,4);
+    assert.ok(decks.some(([a,,b,w,,l,r])=>Math.abs(Math.cos(r)*(x-a)-Math.sin(r)*(z-b))<=w*.5&&
+      Math.abs(Math.sin(r)*(x-a)+Math.cos(r)*(z-b))<=l*.5+.01));
+  }
+  for(const [x,,,w,,l,r] of timber)assert.ok(Math.abs(x)-.5*(Math.abs(w*Math.cos(r))+Math.abs(l*Math.sin(r)))>43);
+});

@@ -28,6 +28,23 @@ for(const {geometry:g} of banks){
   assert.ok(v.count>0&&margin>=43&&top>2&&bottom<0);
   console.log({vertices:v.count,margin,top,bottom});steps.dispose();
 }
+import {woodlandWalk} from "../../skills/folkex-blender-studio/scripts/waterfront.mjs";
+// Enclose the full volume including gable overhang and test every shoreline face.
+const sheds=woodlandWalk().rooms.map(({x,z,w,l,h,pitch})=>new T.Box3(
+  new T.Vector3(x-w*.5-.52,4,z-l*.5-.45),
+  new T.Vector3(x+w*.5+.52,4+h+Math.tan(pitch)*w*.5+.42,z+l*.5+.45)));
+const apron=waveCuts(T,banks[0].geometry),face=new T.Triangle();
+for(const g of [banks[0].geometry,apron]){
+  const v=g.attributes.position,ix=g.index.array;
+  for(let i=0;i<ix.length;i+=3){
+    face.a.fromBufferAttribute(v,ix[i]);face.b.fromBufferAttribute(v,ix[i+1]);face.c.fromBufferAttribute(v,ix[i+2]);
+    if(Math.min(face.a.y,face.b.y,face.c.y)>17)continue;
+    for(const [j,shed] of sheds.entries()){
+      assert.ok(!shed.intersectsTriangle(face),"Shed "+j+" intersects shoreline at "+face.a.toArray());
+    }
+  }
+}
+apron.dispose();
 const clusters=banks.map(b=>tideSites(b.geometry));
 const reach=clusters.flat().map(site=>Math.abs(site.x)-1.65*site.width);
 assert.ok(clusters.every(a=>a.length>0)&&Math.min(...reach)>=43);

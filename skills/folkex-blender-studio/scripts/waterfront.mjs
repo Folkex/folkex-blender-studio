@@ -216,6 +216,50 @@ export function shopRows(lots){
   }
   return {trim,lights,glass,docks,crowns};
 }
+// Pier elevations match the workshop deck at y=4. Keep the inside rail
+// clear of the channel and place supports down into the wet bank.
+export function woodlandWalk(){
+  const line=[[-54,-246],[-49.4,-244.8],[-47.6,-239],[-45.7,-228],[-45.2,-217],[-45.2,-208],
+    [-45.9,-193],[-45.8,-182],[-48.1,-170],[-54,-159],[-59,-149]];
+  const timber=[],trees=[],corners=[],rooms=[];
+  const sheds=[[-54.86,-241.7,5.62,5.36,6.7,-50.1],[-50.67,-234.3,3.58,5.45,4.7,-47.34],
+    [-52.29,-172,3.87,5.71,4.42,-48.65]];
+  const post=0x4d4742;
+  for(let i=1;i<line.length;i++){
+    const [x,z]=line[i],[a,b]=line[i-1],length=Math.hypot(x-a,z-b);
+    const yaw=Math.atan2(x-a,z-b),parts=Math.ceil(length/3.2);
+    const cx=Math.cos(yaw),cz=-Math.sin(yaw);
+    for(let j=0;j<parts;j++){
+      const k=(j+.5)/parts,u=a+(x-a)*k,v=b+(z-b)*k;
+      timber.push([u,3.77,v,3.26,.46,length/parts+.14,yaw,(i+j)%2?0xb38353:0x926946]);
+      for(const side of [-1,1]){
+        const xx=u+side*cx*1.37,zz=v+side*cz*1.37;
+        timber.push([xx,1.46,zz,.21,7.15,.21,yaw,post]);
+        if(side===1||sheds.every(([,at])=>Math.abs(v-at)>2.7))timber.push([xx,4.94,zz,.14,.16,length/parts+.2,yaw,0x795334]);
+      }
+    }
+    corners.push([x,4,z]);
+  }
+  // Three separate pitched sheds follow the surveyed gaps at the foot of the bank.
+  for(const [i,[x,z,w,l,h,front]] of sheds.entries()){
+    const back=x-w*.63,pitch=.38+.044*i;
+    rooms.push({x,z,w,l,h,pitch});
+    timber.push([(back+front)/2,3.66,z,front-back,.68,l+1,0,0x756451],
+      [x,4+h/2,z,w,h,l,0,i===1?0xbc916b:0xd0bb94]);
+    for(const s of [-1,1]){
+      timber.push([x+s*w*.25,4+h+Math.tan(pitch)*w*.25,z,
+        (w*.5+.42)/Math.cos(pitch),.39,l+.82,0,i===1?0x72422e:0x404e51,-s*pitch]);
+      timber.push([x+w*.5+.04,6.45,z+s*l*.31,.13,1.8,1.47,0,0x39515b]);
+      for(const u of [back+.64,front-.77])timber.push([u,1.11,z+s*l*.38,.39,5.72,.39,0,post]);
+    }
+    timber.push([x+w*.5+.06,5.41,z,.18,2.82,1.49,0,post]);
+    // A deck planter sits just beyond each gable.
+    const u=x+.25*w,v=z+l*.5+.2;
+    timber.push([u,5.06,v,.26,2.5,.26,0,0x635346]);
+    for(let j=0;j<3;j++)trees.push([u+.13*j,6.15+.42*j,v+.15,.63-.08*j,.86,.41,.6*j,0x435d33]);
+  }
+  return {timber,trees,line,corners,rooms};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -231,12 +275,15 @@ export function waterfront(T,lots){
     parent.add(mesh);
     return mesh;
   }
-  const landing=new T.Group();
+  const landing=new T.Group(),approach=new T.Group();
   if(lots[0]?.zone){
     const {parts,shrubs}=landingPlan();
     batch(landing,parts,0xffffff);
     batch(landing,shrubs,0xffffff,false,new T.IcosahedronGeometry(1));
-    shore.add(landing);
+    const path=woodlandWalk();
+    batch(approach,path.timber,0xffffff);
+    batch(approach,path.trees,0xffffff,false,new T.IcosahedronGeometry(1,1));
+    landing.add(approach);shore.add(landing);
   }
   const stalls=new T.Group(),previous=new T.Group();
   const ribs=[],cornices=[],awnings=[],louvers=[],trees=[],stems=[],lamps=[],poles=[],berths=[];
@@ -412,6 +459,7 @@ export function waterfront(T,lots){
       }
       shade.instanceMatrix.needsUpdate=tyres.instanceMatrix.needsUpdate=true;
     }
+    approach.visible=!!e.ridgeWalk;
     landing.visible=!!(e.hamlet&&e.inletShape&&e.localStone&&e.outcrops);
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;
     stalls.visible=!!e.shops;previous.visible=!stalls.visible;

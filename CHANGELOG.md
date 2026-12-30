@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.166.0 · Shaded shopfronts and a gradual detail transition · 30 December 2026
+
+- Setback loading bays, awnings and low planting add depth along occupied streets. The measured jumps at two facade boundaries now use a shared transition across all parts of a building.
+- [Matched image, film and timings](docs/interactive.md#v166).
+
 ## 0.165.0 · Window returns and paired floors · 30 December 2026
 
 - A second reveal shades the room behind a fixed mullion. Paired floors share light circuits. A separate reflection rolls off bright solar peaks and follows the viewing ray.

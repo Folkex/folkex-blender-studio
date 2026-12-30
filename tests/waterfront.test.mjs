@@ -232,3 +232,13 @@ test("Workshop planting has measured support behind every door and clear of the 
   assert.ok(plants.every(r=>r[0]+r[3]<-43));
   assert.ok(timber.every(r=>r[0]<-43));
 });
+
+test("Street depth is inside the lot frontage and spares the quay road",async()=>{
+  const api=await import("../skills/folkex-blender-studio/scripts/waterfront.mjs");
+  const {districtPlan}=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const {trim,shade,trees}=api.shopDepth(districtPlan().lots);
+  assert.ok(trim.length>50&&shade.length>15&&trees.length>10);
+  for(const [x,y,z,w,h,l] of trim.concat(shade,trees)){
+    assert.ok(Math.abs(x)-w*.5>68.7&&y-h*.5>2.6&&z<0&&l>0);
+  }
+});

@@ -141,6 +141,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.163.0](#v163) | Terraces and workshop access | [Still](preview/mir-163.png) · [Movie](video/mir-163.mp4?raw=1) | 10.0 → 10.0 |
 | [0.164.0](#v164) | District rooflines and open courts | [Still](preview/mir-164.png) · [Movie](video/mir-164.mp4?raw=1) | 10.3 → 10.1 |
 | [0.165.0](#v165) | Window returns and paired floors | [Still](preview/mir-165.png) · [Movie](video/mir-165.mp4?raw=1) | 10.1 → 13.3 |
+| [0.166.0](#v166) | Shaded shopfronts and a gradual detail transition | [Still](preview/mir-166.png) · [Movie](video/mir-166.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5659,3 +5660,65 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `baySections` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check165 99f344760299 0.165.0 6.5 baySections`.
 
 ![Window returns and paired floors at 6.5 s, 0.164.0 left and 0.165.0 right](preview/mir-165.png)
+
+<a id="v166"></a>
+
+## 0.166.0 · Shaded shopfronts and a gradual detail transition
+
+**[coast · 20 s comparison video](video/mir-166.mp4?raw=1)** · 0.165.0 → 0.166.0 · Still at 9.1 s.
+
+Setback loading bays, awnings and low planting add depth along occupied streets. The measured jumps at two facade boundaries now use a shared transition across all parts of a building. Follow the edge of the right wing at 5.8 and 9.1 s. Check the opening between each pair of awnings and the continuous road under the bridges.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.165.0 | 6.6 | 10.0 | 0 / 3486 | 1,110,654 | 255 | 58.3% |
+| 0.166.0 | 6.6 | 10.0 | 4 / 3463 | 1,169,622 | 264 | 51.3% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 52 changed channels (peak 1), 2 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.165.0 | 1 | 6.6 | 10.0 | 3 / 3439 | 65.5% |
+| 0.165.0 | 2 | 6.6 | 10.0 | 0 / 3486 | 58.3% |
+| 0.165.0 | 3 | 6.6 | 10.0 | 2 / 3306 | 59.2% |
+| 0.166.0 | 1 | 6.6 | 10.0 | 0 / 3403 | 59.9% |
+| 0.166.0 | 2 | 6.6 | 10.1 | 3 / 3218 | 64.4% |
+| 0.166.0 | 3 | 6.6 | 10.0 | 4 / 3463 | 51.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.8 ms (1138 frames) · Medium 10.1 ms (669 frames) · High 6.8 ms (743 frames) · Ultra 6.8 ms (741 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 2 late intervals in 3697. Tier counts {'high': 3697}.
+
+[2.55 s](preview/mir-166-at-2.55.png) · [5.8 s](preview/mir-166-at-5.8.png) · [6.5 s](preview/mir-166-at-6.5.png) · [7.7 s](preview/mir-166-at-7.7.png) · [11.5 s](preview/mir-166-at-11.5.png)
+
+At 9.1 s, 2,692 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The probe in [0.165](#v165) moves only the selection station two millimetres across the nearest 12 m rounding boundary. The same camera, HUD and time are held fixed. Both directions gave the same counts. The two large transitions are gone in these samples. Small coverage differences remain at three other points. A pass here does not guarantee the absence of shimmer in motion.
+
+| Time s | Cut m | Changed pixels before | After | Peak before | After |
+| --- | --- | --- | --- | --- | --- |
+| 2.55 | -234 | 0 | 0 | 0 | 0 |
+| 3.9 | -354 | 0 | 1 | 0 | 14 |
+| 5.8 | -546 | 2271 | 0 | 98 | 0 |
+| 6.5 | -618 | 0 | 4 | 0 | 73 |
+| 7.7 | -738 | 0 | 1 | 0 | 49 |
+| 9.1 | -882 | 5735 | 0 | 106 | 0 |
+| 11.5 | -1122 | 0 | 0 | 0 | 0 |
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 11 / 3159 | high 3159 | 14,227,300 |
+| 40 | 13.3 | 16 / 2952 | high 2952 | 14,227,300 |
+| 60 | 13.3 | 20 / 2775 | high 2775 | 14,227,300 |
+| 80 | 10.1 | 7 / 2961 | high 2961 | 14,227,300 |
+| 100 | 13.4 | 26 / 2452 | high 2452 | 14,227,300 |
+| 120 | 10.0 | 2 / 3174 | high 3174 | 14,227,300 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `streetLinks` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check166 f131832fd127 0.166.0 9.1 streetLinks`.
+
+![Shaded shopfronts and a gradual detail transition at 9.1 s, 0.165.0 left and 0.166.0 right](preview/mir-166.png)

@@ -684,22 +684,48 @@ export function facadeStations(rows,groups,key){
   if(!stations.every(Number.isFinite))throw Error("Unassigned facade part");
   return stations;
 }
-function wholeFronts(rows,groups,key,regional,mesh,original){
+function wholeFronts(T,rows,groups,key,regional,mesh,original){
   if(regional!=="yards"&&regional!=="blocks")return null;
   const stations=facadeStations(rows,groups,key);
   // These batches share a uniform finish. Keep the original matrix slots
   // in their stable order and copy the selected runs into the same buffer.
   if(mesh.instanceColor)throw Error("Expected a single facade finish");
-  return (z,reach)=>{
+  // Stage one spare interval on each side of the snapped selection.
+  // All parts of a building use one station and a common screen threshold.
+  const coord=new T.InstancedBufferAttribute(new Float32Array(stations.length),1);
+  const band={value:new T.Vector3()};
+  if(regional==="blocks"){
+    mesh.geometry.setAttribute("frontStation",coord);
+    mesh.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});
+    mesh.material.onBeforeCompile=mesh.customDepthMaterial.onBeforeCompile=shader=>{
+      shader.uniforms.frontLimits=band;
+      shader.vertexShader="attribute float frontStation; uniform vec3 frontLimits; varying float supply;\n"+
+        shader.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
+          supply=mix(1.,smoothstep(0.,31.,frontStation-frontLimits.x)*
+            (1.-smoothstep(0.,18.,frontStation-frontLimits.y)),frontLimits.z);`);
+      shader.fragmentShader="varying float supply;\n"+shader.fragmentShader.replace("#include <clipping_planes_fragment>",
+        `#include <clipping_planes_fragment>
+        float screenCut=fract(52.982*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))));
+        if(supply<=screenCut)discard;`);
+    };
+  }
+  const apply=(z,reach,blend)=>{
     let count=0;
     for(let i=0;i<stations.length;i++){
       const at=stations[i];
-      if(at<z-reach||at>z+125)continue;
+      if(at<z-reach-(blend?9:0)||at>z+125+(blend?26:0))continue;
+      coord.setX(count,at);
       for(let k=0;k<16;k++)mesh.instanceMatrix.array[count*16+k]=original[i*16+k];
       count++;
     }
-    mesh.count=count;mesh.instanceMatrix.needsUpdate=true;
+    mesh.count=count;mesh.instanceMatrix.needsUpdate=true;coord.needsUpdate=true;
   };
+  apply.transition=(z,reach,enable)=>{
+    const blend=regional==="blocks"&&!!enable;
+    band.value.set(z-Math.min(1e6,reach),z+125,blend?1:0);
+    return blend;
+  };
+  return apply;
 }
 
 export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
@@ -1105,16 +1131,17 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       inst.computeBoundingSphere();
       const original=inst.instanceMatrix.array.slice();
       let key;
-      const whole=wholeFronts(rows,shells.map((parts,i)=>({parts,lot:lots[i]})),name,regional,inst,original);
+      const whole=wholeFronts(T,rows,shells.map((parts,i)=>({parts,lot:lots[i]})),name,regional,inst,original);
       streetDetail.push((z,radius,options)=>{
         inst.visible=physical===modules.value&&(name!=="posts"||fitting===measured.value);
         if(!inst.visible)return;
         const fit=whole&&options.wholeFront;
         const centre=fit?Math.round(z/12)*12:Math.round(z/28)*28;
-        const stamp=centre+"/"+radius+"/"+!!fit;
+        const blend=whole&&whole.transition(z,radius,fit&&options.streetLinks);
+        const stamp=centre+"/"+radius+"/"+!!fit+"/"+!!blend;
         if(stamp===key)return;
         key=stamp;
-        if(fit)return whole(centre,radius);
+        if(fit)return whole(centre,radius,blend);
         const bound=radius===Infinity?Infinity:89;
         let first=0,end=rows.length;
         while(first<end&&rows[first][2]>centre+bound)first++;
@@ -1135,16 +1162,17 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         if(!rows.length)continue;
         const group=batch(relief,rows,colour,metal),origin=group.instanceMatrix.array.slice();
         group.computeBoundingSphere();let last="";
-        const whole=wholeFronts(rows,additions.map((parts,i)=>({parts,lot:lots[i]})),key,regional,group,origin);
+        const whole=wholeFronts(T,rows,additions.map((parts,i)=>({parts,lot:lots[i]})),key,regional,group,origin);
         streetDetail.push((z,radius,options)=>{
           group.visible=deepBays.value;
           if(!group.visible)return;
           const fit=whole&&options.wholeFront;
           const centre=fit?Math.round(z/12)*12:Math.round(z/24)*24,reach=Math.min(255,radius);
-          const stamp=centre+"/"+reach+"/"+!!fit;
+          const blend=whole&&whole.transition(z,reach,fit&&options.streetLinks);
+        const stamp=centre+"/"+reach+"/"+!!fit+"/"+!!blend;
           if(last===stamp)return;
           last=stamp;
-          if(fit)return whole(centre,reach);
+          if(fit)return whole(centre,reach,blend);
           let a=0,b=rows.length;
           while(a<b&&rows[a][2]>centre+60)a++;
           while(b>a&&rows[b-1][2]<centre-reach)b--;
@@ -1167,15 +1195,16 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         const initial=mesh.instanceMatrix.array.slice();
         mesh.computeBoundingSphere();
         let key="";
-        const whole=wholeFronts(rows,wraps.concat(entries),field,regional,mesh,initial);
+        const whole=wholeFronts(T,rows,wraps.concat(entries),field,regional,mesh,initial);
         streetDetail.push((z,radius,options)=>{
           const fit=whole&&options.wholeFront;
           const centre=fit?Math.round(z/12)*12:Math.round(z/18)*18,reach=Math.min(radius,231);
           mesh.visible=!!(options.wraps&&deepBays.value);
-          const stamp=centre+"/"+reach+"/"+!!fit;
+          const blend=whole&&whole.transition(z,reach,fit&&options.streetLinks);
+        const stamp=centre+"/"+reach+"/"+!!fit+"/"+!!blend;
           if(!mesh.visible||key===stamp)return;
           key=stamp;
-          if(fit)return whole(centre,reach);
+          if(fit)return whole(centre,reach,blend);
           let a=0,b=rows.length;
           while(a<b&&rows[a][2]>centre+64)a++;
           while(b>a&&rows[b-1][2]<centre-reach)b--;
@@ -1270,7 +1299,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;
     buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;facade.value=!!e.life;
-  },dispose(){treeAtlas.value.dispose();blockMap?.dispose();blockQuay?.dispose();yardMap?.dispose();yardQuay?.dispose();plotMap?.dispose();plotQuay?.dispose();beaconMap.dispose();quayMap.dispose();frontageMap.dispose();harbourMap.dispose();fullCity.dispose();revised.dispose();atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose()})}};
+  },dispose(){treeAtlas.value.dispose();blockMap?.dispose();blockQuay?.dispose();yardMap?.dispose();yardQuay?.dispose();plotMap?.dispose();plotQuay?.dispose();beaconMap.dispose();quayMap.dispose();frontageMap.dispose();harbourMap.dispose();fullCity.dispose();revised.dispose();atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.customDepthMaterial?.dispose();o.geometry?.dispose();o.material?.dispose()})}};
 }
 
 // Ray march the visible bank against its own opaque depth. Off-screen rays see sky.

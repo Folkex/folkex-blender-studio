@@ -262,6 +262,37 @@ export function woodlandWalk(){
 }
 // Keep new paving within the promenade or the shop setback. The travelled
 // carriageway occupies x = 59.5 .. 68.5 m on each side of the channel.
+export function shopDepth(lots){
+  const trim=[],shade=[],trees=[];
+  for(const {row,x,z,w,l,zone,block} of lots){
+    if(row)continue;
+    const side=Math.sign(x),front=x-side*w*.5;
+    const gap=Math.min(6.2,Math.abs(front)-68.95);
+    if(gap<1.57||l<15)continue;
+    const old=zone==="old port",height=old?6.82:zone==="marina"?6.37:7.44;
+    const reach=gap*.91,pitch=l*.28;
+    for(const j of [-1,1]){
+      const at=z+j*pitch,len=l*.25;
+      const edge=front-side*reach,centre=front-side*reach*.5;
+      shade.push([centre,2.79,at,reach,.025,len,0,0x48423e]);
+      trim.push([centre,height,at,reach,.23,len,0,old?0xb7764c:0x9fa5a4],
+        [edge,height-.2,at,.14,.43,len,0,old?0x793c2c:0x385359]);
+      for(const a of [-1,1]){
+        trim.push([edge+side*.16,(height+2.73)*.5,at+a*len*.45,.17,height-2.73,.17,0,0x554a40]);
+      }
+      if(j===1&&old){
+        for(let k=0;k<6;k++)trim.push([front-side*.18,3.21+k*.51,at,.37,.46,len*.78,0,k%2?0x61615a:0x78766a]);
+      }
+      if(j<0&&gap>4.45){
+        const u=front-side*.61,d=at-l*.127;
+        trim.push([u,2.99,d,.92,.61,1.36,0,0x554137],[u,4,d,.14,1.72,.16,0,0x60523a]);
+        for(let k=0;k<4;k++)trees.push([u+.23*Math.cos(k+block),4.82+k*.13,d+.32*Math.sin(k),
+          .55,.69,.64,k,k%2?0x5a7041:0x375535]);
+      }
+    }
+  }
+  return {trim,shade,trees};
+}
 export function publicRealm(lots){
   const paving=[],shade=[],accents=[];
   for(const side of [-1,1]){
@@ -374,7 +405,7 @@ export function waterfront(T,lots){
     }
     approach.add(yards);landing.add(approach);shore.add(landing);
   }
-  const streetSurface=new T.Group();
+  const streetSurface=new T.Group(),fronts=new T.Group();
   if(lots[0]?.zone){
     const tiles=publicRealm(lots);
     for(const rows of [tiles.paving,tiles.shade,tiles.accents]){
@@ -384,7 +415,15 @@ export function waterfront(T,lots){
       m.material.roughness=.84;m.material.metalness=.035;
       m.castShadow=false;m.receiveShadow=true;
     }
-    shore.add(streetSurface);
+    const detail=shopDepth(lots);
+    const lintels=batch(fronts,detail.trim,0xffffff);
+    const trees=batch(fronts,detail.trees,0xffffff,false,new T.IcosahedronGeometry(1,1));
+    const contact=batch(fronts,detail.shade,0xffffff);
+    contact.castShadow=false;contact.receiveShadow=true;
+    for(const m of [lintels,trees]){
+      m.castShadow=m.receiveShadow=true;m.material.roughness=.72;m.material.metalness=.06;
+    }
+    shore.add(streetSurface,fronts);
   }
   const stalls=new T.Group(),previous=new T.Group();
   const ribs=[],cornices=[],awnings=[],louvers=[],trees=[],stems=[],lamps=[],poles=[],berths=[];
@@ -561,6 +600,7 @@ export function waterfront(T,lots){
       shade.instanceMatrix.needsUpdate=tyres.instanceMatrix.needsUpdate=true;
     }
     streetSurface.visible=!!(e.quayPaving&&e.quays&&e.streets&&e.quay&&e.shops);
+    fronts.visible=!!(streetSurface.visible&&e.streetLinks);
     if(streetSurface.visible)for(const mesh of streetSurface.children){
       // Matrix slots are in route order. Moving the end of the draw range
       // never reallocates storage or changes a placement.

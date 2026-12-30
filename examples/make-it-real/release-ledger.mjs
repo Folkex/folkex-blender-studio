@@ -13476,5 +13476,155 @@ export const releases=[
         "frames": 483
       }
     ]
+  },
+  {
+    "id": "166",
+    "topic": "Port flight",
+    "name": "Shaded shopfronts and a gradual detail transition",
+    "demo": "coast",
+    "time": 9.1,
+    "release": "0.166.0",
+    "before": "0.165.0",
+    "after": "0.166.0",
+    "note": "Setback loading bays, awnings and low planting add depth along occupied streets. The measured jumps at two facade boundaries now use a shared transition across all parts of a building.",
+    "tip": "Follow the edge of the right wing at 5.8 and 9.1 s. Check the opening between each pair of awnings and the continuous road under the bridges.",
+    "base": "f131832fd127",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3486
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 4,
+        "frames": 3463
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 3439,
+          "systemBusy": 65.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3486,
+          "systemBusy": 58.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3306,
+          "systemBusy": 59.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3403,
+          "systemBusy": 59.9
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 3,
+          "frames": 3218,
+          "systemBusy": 64.4
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3463,
+          "systemBusy": 51.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 255,
+        "triangles": 1110654,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 264,
+        "triangles": 1169622,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3697
+      },
+      "intervals": 3697,
+      "median": 6.6,
+      "p95": 10,
+      "missed": 2
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 52,
+        "peak": 1
+      },
+      {
+        "count": 2,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.8,
+        "frames": 1138
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 669
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 743
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 741
+      }
+    ]
   }
 ];

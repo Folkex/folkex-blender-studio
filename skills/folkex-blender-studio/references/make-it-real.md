@@ -430,6 +430,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Window returns and paired floors.** Use `baySections` with `suiteLights`, `depthBays`, `reveals`, and active interiors. Use `windowView(1)` for rooms, `windowView(2)` for reflections and `windowView(0)` to restore the composite. Disable `baySections` for the earlier single return. [See 0.165.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v165).
 
+**Shaded shopfronts and a gradual detail transition.** Enable `streetLinks` with `skyBlocks`, `quayPaving` and `routeFit`. Use the same building station for all details. The material and shadow use the same coverage rule, with a spare interval around each snapped range. Keep the former whole-building threshold by disabling `streetLinks`. [See 0.166.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v166).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

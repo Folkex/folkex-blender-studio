@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.142.0 · Oblique fractures and anchored rubble · 30 December 2026
+
+- Opposing joint directions interrupt the arch of each river spur. Larger blocks and smaller chips break the foot of the wall.
+- [Matched image, film and timings](docs/interactive.md#v142).
+
 ## 0.141.0 · Undercut walls at river level · 30 December 2026
 
 - Twelve bedrock spurs extend into the lower valley. Recessed toes, projecting lips and sloping caps cast shadows and appear in the water.

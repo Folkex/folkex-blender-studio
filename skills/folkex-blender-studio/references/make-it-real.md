@@ -374,6 +374,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Undercut walls at river level.** Use riverScarps in highlands.mjs with the channel centre, a shared double-sided stone finish and surveyed station, side, half length, toe radius and relief in metres. Parent the wall to the enhanced valley, register it with the light and retain the original support surfaces. Test clearance over the whole triangle including channel curvature. Dispose the wall separately from the shared finish. [See 0.141.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v141).
 
+**Oblique fractures and anchored rubble.** Enable the jointed variant of riverScarps and pass it to bankFragments. Bind each fragment centre inside a specific triangle with barycentric weights. Use the dip and the signed joint at that station to orient each fragment, then constrain its size to the remaining channel clearance. The source surface stays fixed across detail levels. Check the separate debris depth view as the main clay comparison omits instances. [See 0.142.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v142).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -815,7 +815,7 @@ export const riverSites=[
   [1378,1,62,26,28],[1710,-1,61,30,32],[1992,1,38,26,22],
   [2336,1,62,27,24],[2419,1,45,33,30],[2612,-1,50,31,26]
 ];
-export function riverScarps(T,bend,material,sites=riverSites){
+export function riverScarps(T,bend,material,sites=riverSites,jointed=false){
   const g=new T.BufferGeometry(),coords=[],colors=[],ids=[],ranges=[];
   const rock=new T.Color(),noise=field(141);
   // Height fraction, retreat, darkness. Recesses turn beneath a projecting lip.
@@ -832,9 +832,20 @@ export function riverScarps(T,bend,material,sites=riverSites){
       const crest=height*(.8+.35*q+.15*Math.sin(.12*d)-.23*cut-.18*split);
       for(let j=0;j<stride;j++){
         const [v,reach,tone]=section[j],f=noise(d*.38,j*.83),face=noise(step,j*.4);
-        const h=v*crest+u*tilt*length*.47+.83*(f-.5)-end*height*1.6;
-        const s=d+v*(side*2+tilt*13)+.45*(f-.5);
-        const r=toe+reach+3*joint+5*cut+2.6*split+7*end+2.2*(face-.5)+.85*f;
+        let h=v*crest+u*tilt*length*.47+.83*(f-.5)-end*height*1.6;
+        let s=d+v*(side*2+tilt*13)+.45*(f-.5);
+        let r=toe+reach+3*joint+5*cut+2.6*split+7*end+2.2*(face-.5)+.85*f;
+        if(jointed){
+          // Offset neighbouring blocks along two oblique joint sets. Short
+          // transverse ledges break the long arch of the host cross-section.
+          const u1=d+v*4.2+at*.3,band=Math.floor((u1+.8*Math.sin(.3*d))/5.7);
+          const plate=noise(band,side),edge=noise(.066*d,at*.2),cap=Math.max(0,v);
+          const breakage=Math.max(0,1-3*Math.abs(Math.sin(.24*u1+edge)));
+          const gouge=breakage*(.27+.73*cap),slip=(plate-.52)*5;
+          h+=cap*(slip-crest*(.14+.33*cut+.39*gouge)+2.1*(f-.42));
+          r+=gouge*6+2*cut+slip+1.35*(f-.6)+cap*(edge*8-2);
+          s+=.62*(face-.5)+tilt*cap*8;
+        }
         coords.push(bend(s)+side*Math.max(23.5,r),h,-s);
         rock.set(j>=11?0x797367:0x746860).multiplyScalar(tone*(.72+.48*face)*(1-.32*cut-.14*split));
         colors.push(rock.r,rock.g,rock.b);
@@ -852,4 +863,43 @@ export function riverScarps(T,bend,material,sites=riverSites){
   const root=new T.Mesh(g,material);
   root.name="River scarps";root.visible=false;
   return {root,ranges,dispose(){root.removeFromParent();g.dispose()}};
+}
+
+// Attach fragments at exact barycentric points on the host wall. Both distance
+// tiers share that surface. A buried centre keeps the fragment intersecting it.
+export function bankFragments(T,wall,bend,material){
+  const g=wall.root.geometry,p=g.attributes.position;
+  const rand=field(142),o=new T.Object3D(),anchor=new T.Vector3(),blocks=[];
+  const source=talusMesh(T,1),color=new T.Color();
+  source.computeBoundingSphere();
+  for(const {start,end,side,at} of wall.ranges){
+    for(let k=start+15;k<end-15;k+=15){
+      const station=-p.getZ(k+2),{joint,tilt}=rockUnit(station,side);
+      const run=rand(station*.095,at)*(.75+.25*Math.abs(joint));
+      if(run<.32)continue;
+      for(let j=0;j<5;j++){
+        const q=rand(k,j),v=k+(j===0&&q>.4?5:1);
+        const a=new T.Vector3().fromBufferAttribute(p,v);
+        const b=new T.Vector3().fromBufferAttribute(p,v+15);
+        const c=new T.Vector3().fromBufferAttribute(p,v+1);
+        anchor.copy(a).lerp(b,q).lerp(c,rand(j,k)*.87);
+        if(anchor.y<-.45||anchor.y>11)continue;
+        const gap=side*(anchor.x-bend(-anchor.z))-22;
+        const size=Math.min(gap/3.8,(j?(.31+q*1.08):2.3+q*3.5)*(.58+run));
+        if(size<.3)continue;
+        o.position.copy(anchor);
+        o.scale.set(size*1.04,size*(.55+.26*q),size*(1.15+.45*q));
+        o.rotation.set(tilt+q*.67-.34,joint*.72+q,side*(.16-.8*q));o.updateMatrix();
+        blocks.push([o.matrix.clone(),.25+.27*q]);
+      }
+    }
+  }
+  const root=new T.InstancedMesh(source,material,blocks.length);
+  root.name="Footwall talus";root.userData.shoreFragment=true;root.visible=false;
+  blocks.forEach(([matrix,tone],i)=>{
+    root.setMatrixAt(i,matrix);
+    root.setColorAt(i,color.setRGB(tone,tone*.93,tone*.86));
+  });
+  root.computeBoundingSphere();
+  return {root,dispose(){root.removeFromParent();root.dispose();source.dispose()}};
 }

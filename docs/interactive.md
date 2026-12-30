@@ -117,6 +117,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.139.0](#v139) | Wheel shadows and separate powder plumes | [Still](preview/mir-139.png) · [Movie](video/mir-139.mp4?raw=1) | 6.8 → 6.8 |
 | [0.140.0](#v140) | Projected detail and the 109-pair gallery | [Still](preview/mir-140.png) · [Movie](video/mir-140.mp4?raw=1) | 16.8 → 16.7 |
 | [0.141.0](#v141) | Undercut walls at river level | [Still](preview/mir-141.png) · [Movie](video/mir-141.mp4?raw=1) | 16.6 → 13.4 |
+| [0.142.0](#v142) | Oblique fractures and anchored rubble | [Still](preview/mir-142.png) · [Movie](video/mir-142.mp4?raw=1) | 13.4 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4102,3 +4103,68 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `riverScarps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check141 d84fb9d48d16 0.141.0 0.4 riverScarps`.
 
 ![Undercut walls at river level at 0.4 s, 0.140.0 left and 0.141.0 right](preview/mir-141.png)
+
+<a id="v142"></a>
+
+## 0.142.0 · Oblique fractures and anchored rubble
+
+**[chase · 20 s comparison video](video/mir-142.mp4?raw=1)** · 0.141.0 → 0.142.0 · Still at 9.8 s.
+
+Opposing joint directions interrupt the arch of each river spur. Larger blocks and smaller chips break the foot of the wall. Look below the right wing at 9.8 s and follow the broken foot of the next wall. The pale fallen rock still contrasts strongly with the brown parent face.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.141.0 | 10.0 | 13.4 | 22 / 2055 | 2,470,065 | 216 | 75.5% |
+| 0.142.0 | 6.8 | 13.3 | 11 / 2346 | 2,812,965 | 219 | 66.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.141.0 | 1 | 9.9 | 13.3 | 9 / 2318 | 77.0% |
+| 0.141.0 | 2 | 10.0 | 13.4 | 22 / 2055 | 75.5% |
+| 0.141.0 | 3 | 10.0 | 16.6 | 60 / 1881 | 81.7% |
+| 0.142.0 | 1 | 9.8 | 13.3 | 8 / 2348 | 69.3% |
+| 0.142.0 | 2 | 6.8 | 13.3 | 11 / 2346 | 66.9% |
+| 0.142.0 | 3 | 10.0 | 13.4 | 27 / 2068 | 75.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (525 frames) · Medium 10.1 ms (517 frames) · High 16.7 ms (339 frames) · Ultra 16.7 ms (364 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.6 ms with 69 late intervals in 1700. Tier counts {'high': 1700}.
+
+[0.4 s](preview/mir-142-at-0.4.png) · [2.6 s](preview/mir-142-at-2.6.png) · [16.7 s](preview/mir-142-at-16.7.png) · [Clay 4.9 s on 0.141](preview/mir-142-clay-4.9-0.png) · [Clay 4.9 s on 0.142](preview/mir-142-clay-4.9-1.png) · [Outline 6 s on 0.141](preview/mir-142-outline-6-0.png) · [Outline 6 s on 0.142](preview/mir-142-outline-6-1.png) · [Depth 6 s on 0.141](preview/mir-142-depth-6-0.png) · [Depth 6 s on 0.142](preview/mir-142-depth-6-1.png) · [0.141 depth at 0.4 s](preview/mir-142-debris-0.4-0.png) · [0.142 depth with fragments at 0.4 s](preview/mir-142-debris-0.4-1.png)
+
+At 9.8 s, 91,343 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The geometry tests cover both wall variants, 635 fragment anchors within 1 mm of a face, and channel offsets at every transformed fragment vertex. A single additional instance batch is drawn in three passes at the main still. This costs 342,900 submitted triangles there. The debris depth view includes this batch and omits unrelated instanced objects.
+
+The light background fraction in the upper 240 rows of the 1280 × 720 outline views measures the opening between the upper slopes. Threshold the green channel at 128. The study excludes instances, small meshes and custom shaders. The final column counts pixels with any RGB change in the lower right quarter of the untextured clay view.
+
+| Route time | 0.141 | 0.142 | Changed lower right pixels |
+| --- | ---: | ---: | ---: |
+| 0.4 s | 41.25% | 41.26% | 133,400 |
+| 4.9 s | 36.67% | 36.69% | 142,580 |
+| 5.75 s | 43.87% | 43.87% | 945 |
+| 6 s | 46.74% | 46.74% | 2,122 |
+| 6.25 s | 47.25% | 47.25% | 4,674 |
+| 16.7 s | 36.92% | 37.04% | 132,019 |
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.4 | 16 / 2221 | high 2221 | 59,484,120 |
+| 40 | 13.3 | 3 / 2558 | high 2558 | 59,484,120 |
+| 60 | 16.6 | 72 / 1637 | high 1637 | 59,484,120 |
+| 80 | 13.5 | 39 / 1798 | high 1798 | 59,484,120 |
+| 100 | 13.4 | 11 / 2118 | high 2118 | 59,484,120 |
+| 120 | 16.7 | 106 / 2035 | high 896, medium 1139 | 59,561,944 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bankJoints` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check142 539ac14a7f6d 0.142.0 9.8 bankJoints`.
+
+![Oblique fractures and anchored rubble at 9.8 s, 0.141.0 left and 0.142.0 right](preview/mir-142.png)

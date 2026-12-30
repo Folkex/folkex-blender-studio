@@ -3,10 +3,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
-import {riverSites,riverScarps} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+import {bankFragments,riverSites,riverScarps} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
 const bend=d=>20*Math.sin(.011*d)+32*Math.sin(.0052*d);
-test("River walls fold above the water and stay outside the swept channel",()=>{
-  const material=new T.MeshStandardMaterial(),shore=riverScarps(T,bend,material);
+for(const broken of [false,true])test((broken?"Split ":"")+"River walls fold above the water and stay outside the swept channel",()=>{
+  const material=new T.MeshStandardMaterial(),shore=riverScarps(T,bend,material,riverSites,broken);
   const {geometry:g}=shore.root,p=g.attributes.position,index=g.index;
   const offset=i=>p.getX(i)-bend(-p.getZ(i));
   assert.equal(shore.ranges.length,riverSites.length);
@@ -30,4 +30,30 @@ test("River walls fold above the water and stay outside the swept channel",()=>{
   }
   let disposed=0;g.addEventListener("dispose",()=>disposed++);
   shore.dispose();assert.equal(disposed,1);material.dispose();
+});
+
+test("Every fragment lies on a face and keeps the channel clear",()=>{
+  const material=new T.MeshStandardMaterial();
+  const wall=riverScarps(T,bend,material,riverSites,true);
+  const chips=bankFragments(T,wall,bend,material),m=chips.root;
+  assert.ok(m.count>100);
+  const p=wall.root.geometry.attributes.position,mat=new T.Matrix4(),a=new T.Vector3();
+  const b=new T.Vector3(),q=new T.Vector3(),list=[];
+  for(const {start,end} of wall.ranges){
+    for(let k=start+15;k<end-15;k+=15)for(const j of [1,5]){
+      list.push(new T.Triangle(...[k+j,k+j+15,k+j+1].map(i=>new T.Vector3().fromBufferAttribute(p,i))));
+    }
+  }
+  for(let i=0;i<m.count;i++){
+    m.getMatrixAt(i,mat);a.setFromMatrixPosition(mat);
+    assert.ok(list.some(t=>Math.abs(t.a.z-a.z)<8&&t.closestPointToPoint(a,q).distanceTo(a)<.001));
+    const verts=m.geometry.attributes.position;
+    let min=Infinity;
+    for(let j=0;j<verts.count;j++){
+      b.fromBufferAttribute(verts,j).applyMatrix4(mat);
+      min=Math.min(min,Math.abs(b.x-bend(-b.z)));
+    }
+    assert.ok(min>22.3);
+  }
+  chips.dispose();wall.dispose();material.dispose();
 });

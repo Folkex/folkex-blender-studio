@@ -13,7 +13,7 @@ import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim,rigidBatches} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {jetTrim} from "./trim-data.mjs";
 import {montaneStands,woodland,understory,copses} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
-import {riverScarps,ridgeline,bedding,fractureBelts,highlands,mineralFinish,scree} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
+import {bankFragments,riverScarps,ridgeline,bedding,fractureBelts,highlands,mineralFinish,scree} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {wake,velocityPass} from "../../skills/folkex-blender-studio/scripts/speed.mjs";
 import {outdoorLayers} from "../../skills/folkex-blender-studio/scripts/outdoor.mjs";
 import {aircraft} from "./plane.mjs";
@@ -103,6 +103,11 @@ export function create(T,renderer){
   const original=banks(false),sides=banks(true),cut=banks(true,ridgeline());
   const shore=riverScarps(T,bend,cut.walls.root.children[0].material);
   cut.group.add(shore.root);cut.actors.push(shore.root);cut.owned.push(shore);
+  const joints=riverScarps(T,bend,cut.walls.root.children[0].material,undefined,true);
+  const chips=bankFragments(T,joints,bend,cut.stones.material);
+  for(const part of [joints,chips]){
+    cut.group.add(part.root);cut.actors.push(part.root);cut.owned.push(part);
+  }
   for(const side of [-1,1]){
     const g=new T.PlaneGeometry(1,1,75,468),v=g.attributes.position;
     const colors=[],rock=new T.Color();
@@ -190,6 +195,9 @@ export function create(T,renderer){
     if(e.ridges)(cliff?walls:valley).update(d,tier,e.bands);
     rockBeds.update(e.benches&&cliff,e.faults,e.ribs);
     shore.root.visible=!!(bank===cut&&cliff&&e.benches&&e.riverScarps);
+    joints.root.visible=shore.root.visible&&!!e.bankJoints;
+    shore.root.visible=shore.root.visible&&!e.bankJoints;
+    chips.root.visible=joints.root.visible&&!!(e.scree&&e.talus);
     ledges.update(d,e.fins&&cliff,quality.trees);
     stones.update(d,e.scree&&cliff,e.deposits,e.talus,quality.stoneReach,e.debris,quality.rockBands,e.footprints&&e.benches,e.fans);
     const surface=quality.filterRelief?{...e,filterRelief:true}:e;
@@ -235,7 +243,7 @@ export function create(T,renderer){
       const d=player.pose(t).d*4.5;
       return [d+95,d+320].map(at=>shade.probe({x:bend(at)+52,y:17,z:-at},t));
     },groveStudy:()=>[cut.ages.root.visible?cut.ages:cut.upland.root.visible?cut.upland:cut.woods,cut.walls.root.children.slice(0,2),camera],stoneView:i=>{cut.granite.inspect(i);cut.fallen.inspect(i)},support:cut.stones.support,roots:cut.herbs.audit,census:()=>cut.herbs.census(camera),ready:library.ready,owned:[shade,...original.owned,...sides.owned,...cut.owned,library,...chaseParts,layers,valley,pine,kit,weather,tail,vapor,light,pass],...player,step:history.step,reset:history.reset,verb:"Fly",title:"Kestrel · Mountain pursuit",help:"Arrows to bank and change speed · B to compare",
-    layers:[["riverScarps","Undercut river walls"],["succession","Mixed-age stands and clearings"],["chutes","Snow gullies and wet toes"],["fabric","Stone scale and aligned relief"],["fans","Rockfall fans and isolated stacks"],["ribs","Slanted cliff ribs and recesses"],["lightBalance","Cloud shade and surface highlights"],["treeline","Wooded gullies and open chutes"],["runoff","Water paths"],["iron","Mineral stains"],["polish","Damp surface response"],["growth","Lichen at wet margins"],["substrate","Rocky ground and fine gravel"],["faults","Cross joints and ledge breaks"],["crests","Overlapping ridgelines"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["groves","Sheltered groves"],["forms","Grass, shrubs and moss"],["optics","Engine collars and highlights"],["footprints","Bank exposure and footing"],["facies","Fracture, patina and silt"],["profile","Spurs and side valleys"],["range","Distance budgets"],["sunlight","Sky transfer"],["windDetail","Crown size transitions"],["colonies","Shore plant communities"],["families","Mixed crown ages"],["panels","Fitted panel wear"],["debris","Sorted shore debris"],["benches","Carved cliff beds"],["slabs","Stone across banks"],["depthSun","Valley sun and depth"],["habitat","Valley ecology"],["needles","Blender branches"],["lacquer","Enamel and glazing"],["talus","Broken boulders"],["stratum","Stone scale blend"],["fins","Fractured ridges"],["scan","Scanned stone"],["definition","Valley definition"],["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
+    layers:[["bankJoints","Oblique splits and fallen slabs"],["riverScarps","Undercut river walls"],["succession","Mixed-age stands and clearings"],["chutes","Snow gullies and wet toes"],["fabric","Stone scale and aligned relief"],["fans","Rockfall fans and isolated stacks"],["ribs","Slanted cliff ribs and recesses"],["lightBalance","Cloud shade and surface highlights"],["treeline","Wooded gullies and open chutes"],["runoff","Water paths"],["iron","Mineral stains"],["polish","Damp surface response"],["growth","Lichen at wet margins"],["substrate","Rocky ground and fine gravel"],["faults","Cross joints and ledge breaks"],["crests","Overlapping ridgelines"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["groves","Sheltered groves"],["forms","Grass, shrubs and moss"],["optics","Engine collars and highlights"],["footprints","Bank exposure and footing"],["facies","Fracture, patina and silt"],["profile","Spurs and side valleys"],["range","Distance budgets"],["sunlight","Sky transfer"],["windDetail","Crown size transitions"],["colonies","Shore plant communities"],["families","Mixed crown ages"],["panels","Fitted panel wear"],["debris","Sorted shore debris"],["benches","Carved cliff beds"],["slabs","Stone across banks"],["depthSun","Valley sun and depth"],["habitat","Valley ecology"],["needles","Blender branches"],["lacquer","Enamel and glazing"],["talus","Broken boulders"],["stratum","Stone scale blend"],["fins","Fractured ridges"],["scan","Scanned stone"],["definition","Valley definition"],["cover","Grass and shrubs"],["deposits","Wet rock and snow"],["scree","Bank boulders"],["minerals","Mineral relief"],["scarps","Jointed cliffs"],["bands","Terrain distance"],["film","Filmic light"],["rigid","Subject motion"],["vapor","Wing vapour"],["mist","Valley mist"],["air","Air scattering"],["light","Valley light"],["wear","Surface wear"],["trim","Engine trim"],["wood","Wind in branches"],["ridges","Alpine ridges"],["motion","Velocity blur"],["particles","GPU exhaust"],["rock","Rock strata"],["forest","Valley pines"],["clouds","Cloud volume"],["river","River reflections"]],
     draw,state:()=>({camera:camera.matrixWorld.toArray(),jet:jet.matrixWorld.toArray(),lead:lead.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*4.5*3.6)+" km/h    ·    "+Math.round(jet.position.y)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

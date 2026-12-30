@@ -9870,5 +9870,155 @@ export const releases=[
         "frames": 315
       }
     ]
+  },
+  {
+    "id": "142",
+    "topic": "Mountain pursuit",
+    "name": "Oblique fractures and anchored rubble",
+    "demo": "chase",
+    "time": 9.8,
+    "release": "0.142.0",
+    "before": "0.141.0",
+    "after": "0.142.0",
+    "note": "Opposing joint directions interrupt the arch of each river spur. Larger blocks and smaller chips break the foot of the wall.",
+    "tip": "Look below the right wing at 9.8 s and follow the broken foot of the next wall. The pale fallen rock still contrasts strongly with the brown parent face.",
+    "base": "539ac14a7f6d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 22,
+        "frames": 2055
+      },
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.3,
+        "overBudget": 11,
+        "frames": 2346
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 9,
+          "frames": 2318,
+          "systemBusy": 77
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 22,
+          "frames": 2055,
+          "systemBusy": 75.5
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 60,
+          "frames": 1881,
+          "systemBusy": 81.7
+        }
+      ],
+      [
+        {
+          "medianMs": 9.8,
+          "p95Ms": 13.3,
+          "overBudget": 8,
+          "frames": 2348,
+          "systemBusy": 69.3
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 11,
+          "frames": 2346,
+          "systemBusy": 66.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 27,
+          "frames": 2068,
+          "systemBusy": 75.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 216,
+        "triangles": 2470065,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 219,
+        "triangles": 2812965,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1700
+      },
+      "intervals": 1700,
+      "median": 13.2,
+      "p95": 16.6,
+      "missed": 69
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 525
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 517
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 339
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 364
+      }
+    ]
   }
 ];

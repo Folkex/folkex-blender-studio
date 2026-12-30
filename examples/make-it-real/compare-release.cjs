@@ -104,7 +104,7 @@ function survey(T,renderer,game){
       m.dispose();
       return;
     }
-    const depth=mode==="depth";
+    const depth=mode==="depth"||mode==="debris";
     const flat=mode==="outline",mat=depth?new T.ShaderMaterial({side:T.DoubleSide,
       vertexShader:"varying float z; void main(){vec4 p=modelViewMatrix*vec4(position,1.);z=-p.z;gl_Position=projectionMatrix*p;}",
       fragmentShader:"varying float z; void main(){gl_FragColor=vec4(mix(vec3(.09,.17,.21),vec3(.71,.84,.89),smoothstep(40.,1250.,z)),1.);}"}):flat?new T.MeshBasicMaterial({color:0x121926,side:T.DoubleSide}):
@@ -115,7 +115,7 @@ function survey(T,renderer,game){
     game.world.traverseVisible(o=>{
       if(!o.isMesh||o.material?.transparent||o.material?.isShaderMaterial||o.material?.isMeshBasicMaterial)return;
       if(mode==="plants"&&!o.userData.habit)return;
-      if(mode!=="plants"&&scene==="chase"&&(o.isInstancedMesh||o.geometry.attributes.position.count<800))return;
+      if(mode!=="plants"&&scene==="chase"&&!(mode==="debris"&&o.userData.shoreFragment)&&(o.isInstancedMesh||o.geometry.attributes.position.count<800))return;
       const mesh=o.isInstancedMesh?new T.InstancedMesh(o.geometry,mat,0):new T.Mesh(o.geometry,mat);
       if(o.isInstancedMesh){mesh.instanceMatrix=o.instanceMatrix;mesh.count=o.count}
       mesh.matrix.copy(o.matrixWorld);mesh.matrixAutoUpdate=false;frame.add(mesh);
@@ -369,11 +369,11 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["riverScarps","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+    if(["riverScarps","bankJoints","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=["inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="parcels")targets.push(5.8);
-      if(["crests","ribs","riverScarps"].includes(effect))targets.push(5.75,6.25);
-      for(const t of targets)for(const mode of ["crests","ribs","riverScarps"].includes(effect)?["clay","outline","depth"]:["clay","outline"]){
+      if(["crests","ribs","riverScarps","bankJoints"].includes(effect))targets.push(5.75,6.25);
+      for(const t of targets)for(const mode of ["crests","ribs","riverScarps","bankJoints"].includes(effect)?["clay","outline","depth",...(effect==="bankJoints"?["debris"]:[])]:["clay","outline"]){
         for(const i of [0,1]){
           const data=await page.evaluate(({i,t,mode,scene})=>{
             demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study(mode,scene);

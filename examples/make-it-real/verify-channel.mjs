@@ -7,13 +7,29 @@ import {aircraft} from "./plane.mjs";
 import {jetTrim} from "./trim-data.mjs";
 import {driver} from "./track.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
-import {skyline,districtPlan,crossing,signalGallery} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
+import {skyline,districtPlan,crossing,signalGallery,bankProfile} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
 
 const jet=aircraft();
 trim(T,jet,jetTrim);
 const {pose}=driver(),box=new T.Box3(),{lots}=districtPlan();
+assert.equal(lots.length,169);
+assert.equal(lots.filter(l=>skyline(l,"courts").landmark).length,3);
+const water=bankProfile(lots,18,54,"courts",5);
+let profiles=0;
+for(const lot of lots){
+  const sections=skyline(lot,"courts").sections;
+  for(const p of sections){
+    assert.ok(p.h>0&&p.w>0&&p.l>0&&Math.abs(p.x)-p.w/2>=54);
+    const col=Math.round((-p.z-292)*64/56);
+    const row=(lot.x<0?0:5)+lot.row;
+    const expected=Math.min(255,Math.round((p.y+p.h*.5)*.78));
+    assert.ok(water.pixels[(row*water.width+col)*4]>=expected);
+    profiles++;
+  }
+}
+console.log(JSON.stringify({plots:lots.length,squares:180-lots.length,profiles}));
 const side=Math.min(...lots.flatMap(l=>{
-  const {sections,landmark}=skyline(l,"beacon");
+  const {sections,landmark}=skyline(l,"courts");
   const widths=sections.map(p=>Math.abs(p.x)-p.w/2);
   if(landmark&&l.zone==="business"){
     const {ribs,lantern}=signalGallery(sections[1]);

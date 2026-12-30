@@ -561,11 +561,12 @@ async function run(){
       }
       check();
     }
-    if(["blockBreak","alpineFlow","joinFin","skyBlocks","yards","surgePools","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+    if(["blockBreak","alpineFlow","courtyards","joinFin","skyBlocks","yards","surgePools","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=["surgePools","seaSteps","inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="alpineFlow")targets.push(12,19.25);
       if(effect==="blockBreak")targets.push(5.75,6.25,7.7,12,14.25);
       if(effect==="joinFin")targets.push(7.35,7.7,7.95,12);
+      if(effect==="courtyards")targets.push(3.9,7.7);
       if(effect==="parcels")targets.push(5.8);
       if(effect==="yards"||effect==="skyBlocks")targets.push(3.9,11.5);
       if(["crests","ribs","riverScarps","bankJoints","bankForms","cleavage"].includes(effect))targets.push(5.75,6.25,7.7,12);
@@ -578,7 +579,7 @@ async function run(){
         }
       }
     }
-    if(["parcels","beacon","districtForm"].includes(effect)){
+    if(["courtyards","parcels","beacon","districtForm"].includes(effect)){
       // Fixed shuffle without district names, identical upper frame crop at all three poses.
       const sheet=await page.evaluate(async()=>{
         const canvas=document.createElement("canvas");canvas.width=960;canvas.height=3*218;

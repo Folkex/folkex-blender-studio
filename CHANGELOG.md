@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.179.0 · Warehouse runs, office atria and open courts · 30 December 2026
+
+- Linked stepped warehouse roofs, carved open office atria and set back the marina wings. Reflections sample the same volumes. All three landmarks and the street thresholds retain their positions.
+- [Matched image, film and timings](docs/interactive.md#v179).
+
 ## 0.178.0 · Broken salt benches and a sheltered inlet · 30 December 2026
 
 - Split the low notch and interrupted the long coastal seams. The exposed bank has lower scrub, visible roots and a setback beside the pier.

@@ -466,6 +466,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Broken salt benches and a sheltered inlet.** Use splitTide and windEdge independently. Keep the scan at 2.7 m. Compare vertical differences at fixed image positions before changing the amount of filtering. [See 0.178.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v178).
 
+**Warehouse runs, office atria and open courts.** Set courtyards and skyBlocks to use the courts edition. Build the two-row and five-row water profiles from the active skyline. Keep the original plinth and every public square. [See 0.179.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v179).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

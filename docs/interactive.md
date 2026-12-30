@@ -156,6 +156,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.176.0](#v176) | Sheltered stands and litter along the slopes | [Still](preview/mir-176.png) · [Movie](video/mir-176.mp4?raw=1) | 10.0 → 10.0 |
 | [0.177.0](#v177) | Connected gullies and sheltered snow | [Still](preview/mir-177.png) · [Movie](video/mir-177.mp4?raw=1) | 10.1 → 10.0 |
 | [0.178.0](#v178) | Broken salt benches and a sheltered inlet | [Still](preview/mir-178.png) · [Movie](video/mir-178.mp4?raw=1) | 10.0 → 10.1 |
+| [0.179.0](#v179) | Warehouse runs, office atria and open courts | [Still](preview/mir-179.png) · [Movie](video/mir-179.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -6820,5 +6821,74 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `splitTide,windEdge` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check178 5b9aac37ac38 0.178.0 0.6 splitTide,windEdge`.
 
 ![Broken salt benches and a sheltered inlet at 0.6 s, 0.177.0 left and 0.178.0 right](preview/mir-178.png)
+
+</details>
+
+<a id="v179"></a>
+
+## 0.179.0 · Warehouse runs, office atria and open courts
+
+[![Original and fully enhanced coast](preview/mir-179-before-after.png)](video/mir-179-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-179-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-179.mp4?raw=1)** · 0.178.0 → 0.179.0 · Still at 3.9 s.
+
+Linked stepped warehouse roofs, carved open office atria and set back the marina wings. Reflections sample the same volumes. All three landmarks and the street thresholds retain their positions. Read the adjoining port roofs, then the empty centre between office wings and the marina opening to the channel.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.178.0 | 3.4 | 6.7 | 1 / 4090 | 1,208,539 | 266 | 35.0% |
+| 0.179.0 | 3.4 | 6.7 | 2 / 4382 | 1,234,663 | 264 | 33.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 3.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.1 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.178.0 | 1 | 3.4 | 6.8 | 0 / 4154 | 51.2% |
+| 0.178.0 | 2 | 3.4 | 6.7 | 0 / 4265 | 32.9% |
+| 0.178.0 | 3 | 3.4 | 6.7 | 1 / 4090 | 35.0% |
+| 0.179.0 | 1 | 3.4 | 6.7 | 0 / 4309 | 41.4% |
+| 0.179.0 | 2 | 3.4 | 6.7 | 2 / 4382 | 33.5% |
+| 0.179.0 | 3 | 6.6 | 10.0 | 0 / 3568 | 53.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1165 frames) · Medium 6.7 ms (889 frames) · High 6.8 ms (799 frames) · Ultra 6.8 ms (765 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.8 ms with 0 late intervals in 3952. Tier counts {'high': 3952}.
+
+[2.55 s](preview/mir-179-at-2.55.png) · [6.5 s](preview/mir-179-at-6.5.png) · [7.7 s](preview/mir-179-at-7.7.png) · [9.1 s](preview/mir-179-at-9.1.png) · [clay 2.55 s before](preview/mir-179-clay-2.55-0.png) · [clay 2.55 s after](preview/mir-179-clay-2.55-1.png) · [clay 3.9 s before](preview/mir-179-clay-3.9-0.png) · [clay 3.9 s after](preview/mir-179-clay-3.9-1.png) · [clay 6.5 s before](preview/mir-179-clay-6.5-0.png) · [clay 6.5 s after](preview/mir-179-clay-6.5-1.png) · [clay 7.7 s before](preview/mir-179-clay-7.7-0.png) · [clay 7.7 s after](preview/mir-179-clay-7.7-1.png) · [clay 9.1 s before](preview/mir-179-clay-9.1-0.png) · [clay 9.1 s after](preview/mir-179-clay-9.1-1.png) · [outline 2.55 s before](preview/mir-179-outline-2.55-0.png) · [outline 2.55 s after](preview/mir-179-outline-2.55-1.png) · [outline 3.9 s before](preview/mir-179-outline-3.9-0.png) · [outline 3.9 s after](preview/mir-179-outline-3.9-1.png) · [outline 6.5 s before](preview/mir-179-outline-6.5-0.png) · [outline 6.5 s after](preview/mir-179-outline-6.5-1.png) · [outline 7.7 s before](preview/mir-179-outline-7.7-0.png) · [outline 7.7 s after](preview/mir-179-outline-7.7-1.png) · [outline 9.1 s before](preview/mir-179-outline-9.1-0.png) · [outline 9.1 s after](preview/mir-179-outline-9.1-1.png)
+
+At 3.9 s, 93,351 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The channel check covers 169 occupied plots, 11 open squares and three landmarks. It compares the sampled reflected height at each volume centre against the new massing.
+
+Compared the bank profile with 1,019 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 7 layer probes, the largest return differences were 34 input colour channels (peak 0.000976562) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10, skyBlocks 6.8, reflections 6.7, portLight 10, screenTrees 6.8, gableYards 10, streetLinks 10, baySections 6.8, all 10.1. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 6.8 | 1 / 3685 | high 3685 | 16,501,956 |
+| 40 | 10.2 | 5 / 3073 | high 3073 | 16,501,956 |
+| 60 | 10.0 | 2 / 3500 | high 3500 | 16,501,956 |
+| 80 | 10.0 | 0 / 3610 | high 3610 | 16,501,956 |
+| 100 | 10.0 | 1 / 3522 | high 3522 | 16,501,956 |
+| 120 | 10.0 | 0 / 3593 | high 3593 | 16,501,956 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `courtyards` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check179 1a93f0f55aea 0.179.0 3.9 courtyards`.
+
+![Warehouse runs, office atria and open courts at 3.9 s, 0.178.0 left and 0.179.0 right](preview/mir-179.png)
 
 </details>

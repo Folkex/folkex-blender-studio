@@ -15428,5 +15428,155 @@ export const releases=[
         "frames": 435
       }
     ]
+  },
+  {
+    "id": "179",
+    "topic": "Port flight",
+    "name": "Warehouse runs, office atria and open courts",
+    "demo": "coast",
+    "time": 3.9,
+    "release": "0.179.0",
+    "before": "0.178.0",
+    "after": "0.179.0",
+    "note": "Linked stepped warehouse roofs, carved open office atria and set back the marina wings. Reflections sample the same volumes. All three landmarks and the street thresholds retain their positions.",
+    "tip": "Read the adjoining port roofs, then the empty centre between office wings and the marina opening to the channel.",
+    "base": "1a93f0f55aea",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 1,
+        "frames": 4090
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 2,
+        "frames": 4382
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4154,
+          "systemBusy": 51.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4265,
+          "systemBusy": 32.9
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4090,
+          "systemBusy": 35
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4309,
+          "systemBusy": 41.4
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 2,
+          "frames": 4382,
+          "systemBusy": 33.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3568,
+          "systemBusy": 53
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 266,
+        "triangles": 1208539,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 264,
+        "triangles": 1234663,
+        "estimatedImmutable2DMiB": 42.06
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3952
+      },
+      "intervals": 3952,
+      "median": 3.5,
+      "p95": 6.8,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1165
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 889
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 799
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 765
+      }
+    ]
   }
 ];

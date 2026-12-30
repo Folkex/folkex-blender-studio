@@ -135,6 +135,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.157.0](#v157) | Fractures across the river ledges | [Still](preview/mir-157.png) · [Movie](video/mir-157.mp4?raw=1) | 20.0 → 27.3 |
 | [0.158.0](#v158) | Mineral grain follows the river dip | [Still](preview/mir-158.png) · [Movie](video/mir-158.mp4?raw=1) | 20.0 → 20.1 |
 | [0.159.0](#v159) | Broken rock at the waterline | [Still](preview/mir-159.png) · [Movie](video/mir-159.mp4?raw=1) | 20.0 → 20.2 |
+| [0.160.0](#v160) | Wind-shaped tree crowns | [Still](preview/mir-160.png) · [Movie](video/mir-160.mp4?raw=1) | 16.7 → 16.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5333,3 +5334,57 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `sortedFoot` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check159 28227f82a31c 0.159.0 9.8 sortedFoot`.
 
 ![Broken rock at the waterline at 9.8 s, 0.158.0 left and 0.159.0 right](preview/mir-159.png)
+
+<a id="v160"></a>
+
+## 0.160.0 · Wind-shaped tree crowns
+
+**[chase · 20 s comparison video](video/mir-160.mp4?raw=1)** · 0.159.0 → 0.160.0 · Still at 0.4 s.
+
+Eight additional editable trees give young leaders, mature conifers and storm-damaged crowns distinct asymmetry. The original root frame, wind timing and shadow geometry are shared. Follow the foreground trees at 0.4 s and compare gaps against the sky near 4.9 s. Review the stills with camera blur disabled.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.159.0 | 13.3 | 16.7 | 227 / 1422 | 3,333,660 | 227 | 96.6% |
+| 0.160.0 | 13.3 | 16.7 | 193 / 1467 | 3,598,776 | 227 | 95.9% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.159.0 | 1 | 13.3 | 16.7 | 87 / 1606 | 93.4% |
+| 0.159.0 | 2 | 13.3 | 16.7 | 227 / 1422 | 96.6% |
+| 0.159.0 | 3 | 13.4 | 16.8 | 327 / 1366 | 98.3% |
+| 0.160.0 | 1 | 13.3 | 16.7 | 155 / 1497 | 95.8% |
+| 0.160.0 | 2 | 13.3 | 16.7 | 193 / 1467 | 95.9% |
+| 0.160.0 | 3 | 13.3 | 16.7 | 187 / 1587 | 86.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (546 frames) · Medium 10.2 ms (444 frames) · High 16.7 ms (281 frames) · Ultra 20.0 ms (267 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 158 late intervals in 1783. Tier counts {'high': 523, 'medium': 1260}.
+
+[2.6 s](preview/mir-160-at-2.6.png) · [4.9 s](preview/mir-160-at-4.9.png) · [16.7 s](preview/mir-160-at-16.7.png) · [Early approach without blur](preview/mir-160-sharp-0.4.png) · [Near the fork without blur](preview/mir-160-sharp-4.9.png)
+
+At 0.4 s, 30,010 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Blender 5.3 reopened 22 mesh objects with scripts disabled. The prior 14 packed meshes remain byte-identical. Each new mesh preserves the first 28 trunk triangles. The distance hull stays shared.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 104 / 1601 | high 1601 | 66,426,872 |
+| 40 | 16.7 | 163 / 1546 | high 1546 | 66,426,872 |
+| 60 | 16.7 | 190 / 1525 | high 1525 | 66,426,872 |
+| 80 | 16.7 | 178 / 1650 | high 1050, medium 600 | 66,426,872 |
+| 100 | 16.7 | 206 / 1570 | high 1150, medium 420 | 66,426,872 |
+| 120 | 16.7 | 172 / 1724 | high 1004, medium 720 | 66,426,872 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `ridgeCrowns` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check160 73d17f9d0a67 0.160.0 0.4 ridgeCrowns`.
+
+![Wind-shaped tree crowns at 0.4 s, 0.159.0 left and 0.160.0 right](preview/mir-160.png)

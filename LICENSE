@@ -132,6 +132,7 @@ SPDX-License-Identifier: MIT
   scripts/highlands.mjs,
   scripts/crowns.mjs,
   scripts/winter-crowns.mjs,
+  scripts/shaped-crowns.mjs,
   scripts/woodland.mjs,
   scripts/trim.mjs,
   scripts/patina.mjs,

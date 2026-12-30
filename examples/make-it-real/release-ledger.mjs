@@ -12575,5 +12575,156 @@ export const releases=[
         "frames": 238
       }
     ]
+  },
+  {
+    "id": "160",
+    "topic": "Mountain pursuit",
+    "name": "Wind-shaped tree crowns",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.160.0",
+    "before": "0.159.0",
+    "after": "0.160.0",
+    "note": "Eight additional editable trees give young leaders, mature conifers and storm-damaged crowns distinct asymmetry. The original root frame, wind timing and shadow geometry are shared.",
+    "tip": "Follow the foreground trees at 0.4 s and compare gaps against the sky near 4.9 s. Review the stills with camera blur disabled.",
+    "base": "73d17f9d0a67",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 227,
+        "frames": 1422
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 193,
+        "frames": 1467
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 87,
+          "frames": 1606,
+          "systemBusy": 93.4
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 227,
+          "frames": 1422,
+          "systemBusy": 96.6
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.8,
+          "overBudget": 327,
+          "frames": 1366,
+          "systemBusy": 98.3
+        }
+      ],
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 155,
+          "frames": 1497,
+          "systemBusy": 95.8
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 193,
+          "frames": 1467,
+          "systemBusy": 95.9
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 187,
+          "frames": 1587,
+          "systemBusy": 86.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 227,
+        "triangles": 3333660,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 227,
+        "triangles": 3598776,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 523,
+        "medium": 1260
+      },
+      "intervals": 1783,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 158
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 546
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.2,
+        "frames": 444
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 281
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20,
+        "frames": 267
+      }
+    ]
   }
 ];

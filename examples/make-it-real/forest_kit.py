@@ -20,7 +20,7 @@ def radial(a, radius, height):
     return Vector((radius*math.cos(a), radius*math.sin(a), height))
 
 
-def tree(kind, name, winter=False, skirt=False):
+def tree(kind, name, winter=False, skirt=False, shaped=False):
     rnd = random.Random(227 + kind*701)
     points, rgb = [], []
     habit = (0, 1, 2, 3, 0, 1, 2, 0)[kind]
@@ -61,6 +61,17 @@ def tree(kind, name, winter=False, skirt=False):
             slope = (-.24, -.54, .036, .39, -.13, -.51, .12, -.35)[kind]+rnd.uniform(-.14, .1)
             if kind == 7 and math.cos(a) < -.18:
                 length *= .47
+            if shaped:
+                wind = math.cos(a + .77*kind)
+                # Each branch keeps its trunk attachment. Open a lee gap and fork
+                # the exposed tips at different heights on old and young trees.
+                if kind in (5, 7) and wind < -.53 and row in (2, 3, 6):
+                    continue
+                length *= (.91 + .29*wind + rnd.uniform(-.16, .17))
+                if kind in (4, 6):
+                    length *= .78
+                slope += (.32 if kind in (4, 6) else -.22) + .17*math.sin(3*a)
+                z += .023*math.sin(2*a+.8*row)
             stem, tip = Vector((0, 0, z)), radial(a, length, z+length*slope)
             if winter:
                 tip.z -= length * (.07 + .13*math.cos(a+.67))
@@ -85,6 +96,15 @@ def tree(kind, name, winter=False, skirt=False):
                 left.z += length*rnd.uniform(.076, .29)
                 right.z -= length*rnd.uniform(.02, .16)
                 tone = needles*rnd.uniform(.61, 1.52)*(.7+.41*z)
+                if shaped:
+                    reach = .62 if kind in (4, 6) else .78
+                    left, right = middle.lerp(left, reach), middle.lerp(right, reach)
+                    end.z += length*(.12*math.sin(3*a+k)-.05)
+                    if k in (1, 3):
+                        spur = middle.lerp(end, .46)
+                        tiplet = end+tangent*(.105*side)+(tip-stem)*.18
+                        tiplet.z += length*rnd.uniform(-.17, .14)
+                        triangle(spur, left.lerp(end, .69), tiplet, tone*.85)
                 triangle(start, left, end, tone)
                 triangle(start, end, right, tone)
                 if winter and k in (1, 3):
@@ -155,16 +175,22 @@ for k, title in enumerate(["Split fir", "Leeward spruce", "Broken larch"]):
     tree(k, title, winter=True)
 for k, title in enumerate(["Low fir", "Loaded spruce", "Open larch"]):
     tree(k, title, winter=True, skirt=True)
-path = root / "build" / "nursery120.blend"
+for k, title in enumerate(["Ridge fir", "Trailing spruce", "Forked larch", "Harbour alder",
+                           "Open sapling", "Old spire", "Young leader", "Storm snag"]):
+    tree(k, title, shaped=True)
+    bpy.data.objects[title].location.y = 2
+path = root / "build" / "nursery160.blend"
 path.parent.mkdir(exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
 bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
-assert len(bpy.data.scenes["Ridgeline nursery"].objects) == 14
+assert len(bpy.data.scenes["Ridgeline nursery"].objects) == 22
 assert not bpy.data.libraries and all(i.source != "FILE" for i in bpy.data.images)
 header = ("// SPDX-FileCopyrightText: 2026 Folkex\n// SPDX-License-Identifier: MIT\n"
           "// Blender forest_kit.py. Little-endian XYZ x 24000 and linear RGB8 per vertex.\n")
 target = root / "skills/folkex-blender-studio/scripts/crowns.mjs"
 target.write_text(header+"export const crowns="+json.dumps(encoded[:8],indent=2)+";\n",encoding="utf-8",newline="\n")
 target = target.with_name("winter-crowns.mjs")
-target.write_text(header+"export const winterCrowns="+json.dumps(encoded[8:],indent=2)+";\n",encoding="utf-8",newline="\n")
-print("Fourteen original tree meshes reopened", [len(s)//36 for s in encoded])
+target.write_text(header+"export const winterCrowns="+json.dumps(encoded[8:14],indent=2)+";\n",encoding="utf-8",newline="\n")
+with target.with_name("shaped-crowns.mjs").open("w", encoding="utf-8", newline="\n") as out:
+    out.write(header+"export const shapedCrowns="+json.dumps(encoded[14:22],indent=2)+";\n")
+print("Original and exposed forms reopened", [len(s)//36 for s in encoded])

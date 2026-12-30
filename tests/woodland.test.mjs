@@ -256,3 +256,14 @@ test("Forest edge cushions stay low with open tips and subdued vertex color",asy
   assert.ok(Math.min(...heights)<0&&Math.max(...heights)<.42);
   assert.ok(new Set(heights).size>4);
 });
+
+test("Exposed branches share the trunk origin and keep distinct silhouettes",()=>{
+  for(let k=0;k<8;k++){
+    const {pos,colors}=branchData(k,true);
+    assert.equal(pos.length%9,0);assert.equal(colors.length,pos.length);
+    assert.notDeepEqual(pos,branchData(k).pos);
+    assert.deepEqual(pos.slice(0,252),branchData(k).pos.slice(0,252));
+    const y=pos.filter((_,j)=>j%3===1);
+    assert.ok(Math.min(...y)<0&&Math.max(...y)>.94&&Math.max(...y)<1.2);
+  }
+});

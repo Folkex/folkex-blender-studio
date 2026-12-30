@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.160.0 · Wind-shaped tree crowns · 30 December 2026
+
+- Eight additional editable trees give young leaders, mature conifers and storm-damaged crowns distinct asymmetry. The original root frame, wind timing and shadow geometry are shared.
+- [Matched image, film and timings](docs/interactive.md#v160).
+
 ## 0.159.0 · Broken rock at the waterline · 30 December 2026
 
 - Three grades of debris follow the parent joints. Gravel sits low, shear plates tilt with the bank and wedges hold the larger contacts. Pockets darken according to shelter and stone structure.

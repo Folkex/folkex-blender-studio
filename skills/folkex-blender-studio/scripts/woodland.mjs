@@ -1,14 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
 import {crowns as originalCrowns} from "./crowns.mjs";
+import {shapedCrowns} from "./shaped-crowns.mjs";
 import {winterCrowns} from "./winter-crowns.mjs";
 import {treeDistances} from "./budget.mjs";
 import {field,scatterSite} from "./highlands.mjs";
 const crowns=[...originalCrowns,...winterCrowns];
 // A Blender kit baked in a shared +Y-up frame. No scene data is loaded at runtime.
-export function branchData(kind){
+export function branchData(kind,shaped=false){
   if(!Number.isInteger(kind)||kind<0||kind>=crowns.length)throw RangeError("Unknown canopy");
-  const bytes=Uint8Array.from(atob(crowns[kind]),c=>c.charCodeAt(0));
+  const bytes=Uint8Array.from(atob(shaped&&kind<8?shapedCrowns[kind]:crowns[kind]),c=>c.charCodeAt(0));
   if(!bytes.length||bytes.length%27)throw Error("Incomplete triangles");
   const src=new DataView(bytes.buffer),pos=[],colors=[];
   for(let i=0;i<bytes.length;i+=9)for(let j=0;j<3;j++){
@@ -17,8 +18,8 @@ export function branchData(kind){
   }
   return {pos,colors};
 }
-export function branchMesh(T,kind){
-  const {pos,colors}=branchData(kind),g=new T.BufferGeometry();
+export function branchMesh(T,kind,shaped=false){
+  const {pos,colors}=branchData(kind,shaped),g=new T.BufferGeometry();
   g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
   g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
   g.computeVertexNormals();g.computeBoundingSphere();
@@ -203,6 +204,17 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
   const detailed=[0,1,2,3,4,5,6,7].map(k=>k===3?null:branchMesh(T,k));
   for(const g of [...shapes,...detailed])if(g)g.setAttribute("farCrown",new T.BufferAttribute(
     new Float32Array(g.attributes.position.count).fill(+(g===shapes[1])),1));
+  let exposed=false;
+  const shapesByKind=new Map();
+  function nearCrown(k){
+    if(!exposed)return detailed[k];
+    if(!shapesByKind.has(k)){
+      const g=branchMesh(T,k,true);
+      g.setAttribute("farCrown",new T.BufferAttribute(new Float32Array(g.attributes.position.count),1));
+      shapesByKind.set(k,g);
+    }
+    return shapesByKind.get(k);
+  }
   const all=new Map();
   function plant(batch){
     const kits=new Map();
@@ -254,7 +266,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
       trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
   const packs=canopyBatches(T,root);
-  return {root,sprays(enabled){branchGaps.value=!!enabled},
+  return {root,sprays(enabled,shaped=false){branchGaps.value=!!enabled;exposed=!!shaped},
     update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false,shadowEnd=110){
     const blend=transition&&sites&&families&&needles;
     projected.value=[d,165*range,blend?1:0];
@@ -270,11 +282,12 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
         baseLevel>=0&&gap<=165*range*1.21+47:rich);
       const children=all.get(batch)||(mixed?plant(batch):[]);
       for(const tree of children){
+        if(mixed)tree.geometry=nearCrown(tree.userData.crown);
         tree.visible=!!mixed;tree.castShadow=gap<shadowEnd;tree.receiveShadow=gap<110;
       }
       if(mixed&&(!blend||gap<165*range*.75-47)){mesh.visible=false;continue}
       if(mesh.visible){
-        const nextGeo=rich?detailed[kind]:shapes[level];
+        const nextGeo=rich?nearCrown(kind):shapes[level];
         const change=batch.planted!==!!sites;
         if(change){
           if(sites)batch.eco??=standData(batch.trees,noise,batch.original);
@@ -306,6 +319,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
     packs.update(compact);
   },dispose(){packs.dispose();root.removeFromParent();for(const b of batches)b.mesh.dispose();
     for(const list of all.values())for(const m of list)m.dispose();
+    for(const g of shapesByKind.values())g.dispose();
     depth.dispose();leaf.dispose();[...shapes,...detailed].forEach(g=>g?.dispose())}};
 }
 

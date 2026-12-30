@@ -418,6 +418,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Broken rock at the waterline.** Use `bankFragments(T,wall,bend,material,grade)` for grades 0 through 2 on the fractured bank. Enable `sortedFoot` with `cleavage`, `scree` and `talus`. Use one shared reach for all grades and the parent. Omit the grade to keep the previous stones. [See 0.159.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v159).
 
+**Wind-shaped tree crowns.** Regenerate the nursery with `forest_kit.py` in offline Blender. Use `branchData(kind,true)` for the exposed kit or enable `ridgeCrowns` with `needles`. `woodland.sprays(enabled,true)` picks the same meshes for foliage and shadow. Keep the second argument false for the earlier kit. [See 0.160.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v160).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

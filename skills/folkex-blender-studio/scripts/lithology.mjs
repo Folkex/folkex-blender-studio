@@ -38,7 +38,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls["rf_"+name]={value:maps[name]};
   }
   const extra=maps.substrate;
-  controls.groundCover={value:false};
+  controls.groundCover={value:false};controls.riverFinish={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
   if(extra){
@@ -63,7 +63,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform float stoneSpan,province,worldMetre;
-      uniform bool fabric,chutes,tideline,filterRelief;
+      uniform bool fabric,chutes,tideline,filterRelief,riverFinish;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
       ${extra?`uniform bool groundCover;
       uniform vec2 mapRate;
@@ -301,6 +301,38 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             normal=normalize(normal+mat3(viewMatrix)*perturb*(.27*pad-.35*wet)*detail);
           }
         }
+        if(riverFinish&&province==0.){
+          // A fractured wall and its talus share the same world-space mineral beds.
+          // Let silt settle on upward shelves. The water cut follows the local relief.
+          float extent=1.-smoothstep(31.,78.,site.y);
+          float up=smoothstep(.31,.86,axis.y);
+          float belt=dot(site,vec3(-.21,1.,.185))+.73*sin(.19*site.z)+.99*props.b;
+          vec2 plane=vec2(site.z+.58*site.x,belt);
+          vec2 strataUV=plane*vec2(.041,.096);
+          vec3 bedrock=texture2D(rf_surface,strataUV).rgb;
+          float fracture=abs(fract(.36*belt+.25*bedrock.b)-.5);
+          float seam=1.-smoothstep(.012,.06+min(.12,fwidth(belt)*.52),fracture);
+          float pore=clamp(.38*props.r+.42*bedrock.r+.2*bedrock.b,.08,1.);
+          float height=site.y+.64*(bedrock.b-.47)+.25*sin(plane.x*.84)+.29*props.b;
+          float contact=1.-smoothstep(.11,1.82,height);
+          float seep=1.-smoothstep(.6,4.6,height+1.75*bedrock.r);
+          float moisture=clamp(.87*contact+.35*seep+.21*(1.-pore),0.,1.);
+          float ledge=up*smoothstep(.25,.77,props.b+.13*bedrock.g);
+          float moss=ledge*smoothstep(.42,.78,bedrock.b)*(1.-contact);
+          float value=clamp(.048+.155*pore+.73*min(.39,luma),.06,.46);
+          vec3 slate=vec3(.8,.86,.94)*value*(.6+.73*bedrock.b);
+          slate*=mix(vec3(1.),vec3(1.18,.99,.82),smoothstep(.41,.84,props.b));
+          vec3 dust=mix(vec3(.12,.092,.071),vec3(.22,.18,.125),pore);
+          vec3 strataTint=mix(slate,dust,ledge*.78);
+          strataTint=mix(strataTint,vec3(.062,.084,.043)*(.74+.53*props.r),moss);
+          strataTint*=mix(1.,.63,seam*.83)*(1.-.54*moisture);
+          float coverage=extent*(bankStone?.9:mix(.94,.53,up));
+          diffuseColor.rgb=mix(diffuseColor.rgb,strataTint,coverage);
+          roughnessFactor=mix(roughnessFactor,mix(.58+.19*props.g+.15*ledge,.2+.12*pore,moisture),coverage);
+          vec2 relief=texture2D(rf_relief,strataUV).rg*2.-1.;
+          vec3 grain=vec3(.58*relief.x-.21*relief.y,relief.y,relief.x+.185*relief.y);
+          normal=normalize(normal+mat3(viewMatrix)*(grain-axis*dot(axis,grain))*.67*coverage);
+        }
       }
       #include <lights_physical_fragment>
     `).replace("#include <opaque_fragment>",`
@@ -319,7 +351,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;
     controls.chutes.value=!!surface.chutes;
-    controls.fabric.value=!!surface.fabric;
+    controls.fabric.value=!!surface.fabric;controls.riverFinish.value=!!surface.riverFinish;
     controls.groundCover.value=!!ground;controls.washEdge.value=!!ripple;
     controls.facies.value=!!layers;controls.tide.value=!!shore;
     controls.struck.value=!!on;controls.geology.value=!!blend;

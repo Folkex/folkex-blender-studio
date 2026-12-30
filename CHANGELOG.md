@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.143.0 · Shared mineral beds and damp edges · 30 December 2026
+
+- Wall faces and loose fragments now sample one inclined mineral field. Soil and moss collect on upward ledges. Water darkens the rock and changes the width of its highlights.
+- [Matched image, film and timings](docs/interactive.md#v143).
+
 ## 0.142.0 · Oblique fractures and anchored rubble · 30 December 2026
 
 - Opposing joint directions interrupt the arch of each river spur. Larger blocks and smaller chips break the foot of the wall.

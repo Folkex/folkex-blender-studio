@@ -376,6 +376,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Oblique fractures and anchored rubble.** Enable the jointed variant of riverScarps and pass it to bankFragments. Bind each fragment centre inside a specific triangle with barycentric weights. Use the dip and the signed joint at that station to orient each fragment, then constrain its size to the remaining channel clearance. The source surface stays fixed across detail levels. Check the separate debris depth view as the main clay comparison omits instances. [See 0.142.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v142).
 
+**Shared mineral beds and damp edges.** Toggle riverFinish on the valley outcrop surfaces, including the bank material. Reuse calibrated pigment, height and roughness in world metres. Compare the stone channels at fixed exposure before editing the vegetation. A bright patch that survives removal of the cover belongs to another layer. [See 0.143.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v143).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

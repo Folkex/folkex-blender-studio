@@ -29,9 +29,11 @@ test("All projection layers share the bypass and retain the scan scale",()=>{
   f.update(true);assert.equal(sh.uniforms.geology.value,false);
   assert.equal(sh.uniforms.struck.value,true);
   assert.equal(sh.uniforms.filterRelief.value,false);
-  f.update(true,true,false,false,false,false,{filterRelief:true});
+  f.update(true,true,false,false,false,false,{filterRelief:true,riverFinish:true});
+  assert.equal(sh.uniforms.riverFinish.value,true);
   assert.equal(sh.uniforms.filterRelief.value,true);
   f.update(true);
+  assert.equal(sh.uniforms.riverFinish.value,false);
   assert.equal(sh.uniforms.filterRelief.value,false);
   f.dispose();
 });

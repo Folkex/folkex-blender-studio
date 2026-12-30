@@ -118,6 +118,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.140.0](#v140) | Projected detail and the 109-pair gallery | [Still](preview/mir-140.png) · [Movie](video/mir-140.mp4?raw=1) | 16.8 → 16.7 |
 | [0.141.0](#v141) | Undercut walls at river level | [Still](preview/mir-141.png) · [Movie](video/mir-141.mp4?raw=1) | 16.6 → 13.4 |
 | [0.142.0](#v142) | Oblique fractures and anchored rubble | [Still](preview/mir-142.png) · [Movie](video/mir-142.mp4?raw=1) | 13.4 → 13.3 |
+| [0.143.0](#v143) | Shared mineral beds and damp edges | [Still](preview/mir-143.png) · [Movie](video/mir-143.mp4?raw=1) | 13.5 → 16.6 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4168,3 +4169,57 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bankJoints` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check142 539ac14a7f6d 0.142.0 9.8 bankJoints`.
 
 ![Oblique fractures and anchored rubble at 9.8 s, 0.141.0 left and 0.142.0 right](preview/mir-142.png)
+
+<a id="v143"></a>
+
+## 0.143.0 · Shared mineral beds and damp edges
+
+**[chase · 20 s comparison video](video/mir-143.mp4?raw=1)** · 0.142.0 → 0.143.0 · Still at 16.7 s.
+
+Wall faces and loose fragments now sample one inclined mineral field. Soil and moss collect on upward ledges. Water darkens the rock and changes the width of its highlights. Compare the shadowed left bank with the right ledges at 16.7 s. The toe and broken fragments read more consistently. Some grassy patches remain bright at the opening.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.142.0 | 10.0 | 13.5 | 59 / 1955 | 3,052,143 | 230 | 66.2% |
+| 0.143.0 | 10.0 | 16.6 | 71 / 1844 | 3,052,143 | 230 | 80.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 16.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.142.0 | 1 | 10.0 | 13.5 | 49 / 1875 | 88.8% |
+| 0.142.0 | 2 | 10.0 | 13.5 | 59 / 1955 | 66.2% |
+| 0.142.0 | 3 | 10.0 | 13.5 | 45 / 1916 | 74.1% |
+| 0.143.0 | 1 | 9.9 | 13.4 | 14 / 2196 | 75.1% |
+| 0.143.0 | 2 | 10.0 | 16.6 | 71 / 1844 | 80.5% |
+| 0.143.0 | 3 | 10.0 | 16.6 | 74 / 1829 | 79.1% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (645 frames) · Medium 13.3 ms (446 frames) · High 16.7 ms (301 frames) · Ultra 20.0 ms (296 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.6 ms with 85 late intervals in 1751. Tier counts {'high': 1751}.
+
+[0.4 s](preview/mir-143-at-0.4.png) · [6 s](preview/mir-143-at-6.png) · [Stone albedo](preview/mir-143-albedo-16.7.png) · [World normals](preview/mir-143-normal-16.7.png) · [Roughness](preview/mir-143-roughness-16.7.png) · [0.143 without ground cover on the right](preview/mir-143-bare.png)
+
+At 16.7 s, 227,949 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+All 15 JPEG inputs for Rock Face 03, Rocky Terrain 02 and Sandy Gravel 02 matched their source digests. At 16.7 s the right bank review area spans x 560–959 and y 150–499 per 960 × 540 view. Pixels with green above 102, more than 8 above red and more than 40 above blue fell from 1,519 to 705. Disabling the new view’s ground cover leaves 480. The mask tracks a color range and cannot identify plants by itself. Both views submit the same number of triangles and draws at this pose.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.6 | 88 / 1841 | high 1121, medium 720 | 59,556,320 |
+| 40 | 16.8 | 207 / 1584 | high 1044, medium 540 | 59,561,944 |
+| 60 | 16.7 | 117 / 1917 | high 338, medium 1579 | 59,561,944 |
+| 80 | 16.7 | 138 / 1695 | medium 701, high 994 | 59,561,944 |
+| 100 | 16.7 | 182 / 1721 | high 686, medium 1035 | 59,561,944 |
+| 120 | 16.7 | 193 / 1690 | medium 1005, high 685 | 59,561,944 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `riverFinish` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check143 afe6c4f7038e 0.143.0 16.7 riverFinish`.
+
+![Shared mineral beds and damp edges at 16.7 s, 0.142.0 left and 0.143.0 right](preview/mir-143.png)

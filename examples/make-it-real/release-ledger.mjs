@@ -10020,5 +10020,155 @@ export const releases=[
         "frames": 364
       }
     ]
+  },
+  {
+    "id": "143",
+    "topic": "Mountain pursuit",
+    "name": "Shared mineral beds and damp edges",
+    "demo": "chase",
+    "time": 16.7,
+    "release": "0.143.0",
+    "before": "0.142.0",
+    "after": "0.143.0",
+    "note": "Wall faces and loose fragments now sample one inclined mineral field. Soil and moss collect on upward ledges. Water darkens the rock and changes the width of its highlights.",
+    "tip": "Compare the shadowed left bank with the right ledges at 16.7 s. The toe and broken fragments read more consistently. Some grassy patches remain bright at the opening.",
+    "base": "afe6c4f7038e",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.5,
+        "overBudget": 59,
+        "frames": 1955
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 71,
+        "frames": 1844
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 49,
+          "frames": 1875,
+          "systemBusy": 88.8
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 59,
+          "frames": 1955,
+          "systemBusy": 66.2
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.5,
+          "overBudget": 45,
+          "frames": 1916,
+          "systemBusy": 74.1
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 14,
+          "frames": 2196,
+          "systemBusy": 75.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 71,
+          "frames": 1844,
+          "systemBusy": 80.5
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 74,
+          "frames": 1829,
+          "systemBusy": 79.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 230,
+        "triangles": 3052143,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 230,
+        "triangles": 3052143,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1751
+      },
+      "intervals": 1751,
+      "median": 10.1,
+      "p95": 16.6,
+      "missed": 85
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 645
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 446
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 301
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20,
+        "frames": 296
+      }
+    ]
   }
 ];

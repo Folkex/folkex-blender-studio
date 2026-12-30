@@ -16481,5 +16481,155 @@ export const releases=[
         "frames": 298
       }
     ]
+  },
+  {
+    "id": "186",
+    "topic": "Mountain pursuit",
+    "name": "A divided crest at the left bend",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.186.0",
+    "before": "0.185.0",
+    "after": "0.186.0",
+    "note": "Carved an oblique saddle in the leading fin. A lower lip exposes the rear rib as the aircraft approaches the left bend.",
+    "tip": "Follow the cap below the pine from 7.35 to 7.95 s. Check the dark cut against the second rib in the clay and depth views.",
+    "base": "2c6068a6db3d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.4,
+        "p95Ms": 19.9,
+        "overBudget": 368,
+        "frames": 1334
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 190,
+        "frames": 1438
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 10,
+          "frames": 2290,
+          "systemBusy": 70.7
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 19.9,
+          "overBudget": 325,
+          "frames": 1333,
+          "systemBusy": 99.9
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 19.9,
+          "overBudget": 368,
+          "frames": 1334,
+          "systemBusy": 99.9
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.5,
+          "overBudget": 51,
+          "frames": 1886,
+          "systemBusy": 73.9
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 20,
+          "overBudget": 332,
+          "frames": 1333,
+          "systemBusy": 96.4
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 190,
+          "frames": 1438,
+          "systemBusy": 95.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 264,
+        "triangles": 2583369,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 264,
+        "triangles": 2590218,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2309
+      },
+      "intervals": 2309,
+      "median": 6.8,
+      "p95": 13.3,
+      "missed": 5
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 2158,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 664
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 530
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.8,
+        "frames": 289
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.5,
+        "frames": 392
+      }
+    ]
   }
 ];

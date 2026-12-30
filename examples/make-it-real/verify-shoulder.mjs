@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import assert from "node:assert/strict";
 import * as T from "three";
-import {highlands, ridgeline, riverScarps, bankShoulder, blockReturns, bedding, bankForms}
+import {highlands, ridgeline, riverScarps, bankShoulder, splitSpur, blockReturns, bedding, bankForms}
   from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 
@@ -50,6 +50,25 @@ try {
     }
     assert.ok(moved>0);
   }
+  const spur=splitSpur(wall,bend,blocks,1103,-1);
+  const q=spur.attributes.position;
+  let deep=0,raised=0;
+  for(const site of wall.ranges)for(let i=site.start;i<site.end;i++){
+    const j=(i-site.start)%site.stride;
+    const delta=q.getY(i)-bp.getY(i);
+    if(site.at!==1103||j<=6||j===14){
+      assert.equal(delta,0);assert.equal(q.getX(i),bp.getX(i));
+    }
+    assert.equal(q.getZ(i),bp.getZ(i));
+    assert.ok(site.side*(q.getX(i)-bend(-q.getZ(i)))>23.499);
+    if(delta < -7)deep++;
+    if(delta > 2)raised++;
+  }
+  assert.ok(deep>15&&raised>4);
+  assert.deepEqual(spur.index.array,blocks.index.array);
+  assert.throws(()=>splitSpur(wall,bend,blocks,1103,1),RangeError);
+  console.log(JSON.stringify({deep,raised}));
+  spur.dispose();
   blocks.dispose();
   const roots=shelfRoots(T,wall,bend);
   assert.ok(roots.length>0);

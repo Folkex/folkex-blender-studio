@@ -992,6 +992,41 @@ export function blockReturns(T,wall,bend,base){
 
 // Project the backslope onto the actual bedded bank triangles. Unlike the
 // analytic terrain sampler, these include the local ribs and bench offsets.
+// A saddle cuts across the exposed crest and dies out above the rooted lip.
+// Stations belong to the host. Work in bank-relative metres as the river bends.
+export function splitSpur(wall,bend,base,station,side){
+  const site=wall.ranges.find(r=>r.at===station&&r.side===side);
+  if(!site||site.form!=="fin"||site.stride!==15)throw RangeError("Expected a fin with the bank section");
+  const {start,end,stride}=site,g=base.clone(),{position:p,color:c}=g.attributes;
+  const count=(end-start)/stride;
+  const ridge=(d,r)=>Math.max(0,1-Math.abs(d)/r);
+  for(let row=1;row<count-1;row++){
+    const u=row/(count-1);
+    if(u<.095||u>.67)continue;
+    const left=station+p.getZ(start+stride*row+6);
+    for(let j=7;j<=13;j++){
+      const i=start+stride*row+j,d=-p.getZ(i),y=p.getY(i);
+      const radius=side*(p.getX(i)-bend(d));
+      const w=Math.min(1,(j-6)/3,(14-j)*.78,Math.max(0,(y+1)/8));
+      // Stagger the two teeth across the strike. Expose a low triangular
+      // ledge on the approach and carry the outer rib into the rear slope.
+      const a=left-.37*(radius-30)+.14*(y-25);
+      const notch=ridge(a-29,6.7),chin=ridge(a-35,12);
+      const rear=ridge(a-19,9),rim=ridge(a-11,10);
+      const joint=ridge(a-33.8,2.6);
+      const cut=notch*16+chin*10+joint*4;
+      const r=radius+w*(10*notch+2.8*joint+4*chin-3*rear-4*rim);
+      const rise=(j===13?10:3)*rear+rim*(j>=11?8:2);
+      p.setX(i,bend(d)+side*Math.max(23.5,r));
+      p.setY(i,Math.min(38,y+w*(rise-cut)));
+      const shade=1-w*(.34*notch+.23*joint);
+      c.setXYZ(i,c.getX(i)*shade,c.getY(i)*shade,c.getZ(i)*shade);
+    }
+  }
+  g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+  return g;
+}
+
 export function bankShoulder(T,wall,terrain,bend){
   const base=wall.root.geometry,copy=base.clone(),v=copy.attributes.position;
   const range=wall.ranges.find(site=>site.at===1103&&site.side===-1);

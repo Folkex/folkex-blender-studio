@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.186.0 · A divided crest at the left bend · 30 December 2026
+
+- Carved an oblique saddle in the leading fin. A lower lip exposes the rear rib as the aircraft approaches the left bend.
+- [Matched image, film and timings](docs/interactive.md#v186).
+
 ## 0.185.0 · Physical surface sizes across three routes · 30 December 2026
 
 - Added metre-based formation, seam and facade sizes, a stable per-root cover fraction and projected detail thresholds. Verified the original and enhanced recordings on each route.

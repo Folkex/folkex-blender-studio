@@ -482,6 +482,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Physical surface sizes across three routes.** Enable siteScale and pass features to realTime. formationMetres (34), seamMetres (3.2) and facadeMetres (1.32) control shader wavelength and module width. plantCover (0.94) is a deterministic fraction of candidate crowns. detailPixels (1.22) filters unresolved seams and ice grain. Disable siteScale to restore the prior controls. [See 0.185.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v185).
 
+**A divided crest at the left bend.** Call splitSpur(wall, bend, source, station, side) on the joined, fractured geometry. The returned clone owns its buffers. Resample shelfRoots on this surface and carry the current draw range when switching. Dispose the clone with the scene. [See 0.186.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v186).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

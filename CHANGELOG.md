@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.180.0 · Brick courses, concrete slabs and rooftop services · 30 December 2026
+
+- Aligned masonry courses to floors and sill stains to bays. The exposed trim has a separate metal response. Gutter seams and roof plant break up large flat slabs.
+- [Matched image, film and timings](docs/interactive.md#v180).
+
 ## 0.179.0 · Warehouse runs, office atria and open courts · 30 December 2026
 
 - Linked stepped warehouse roofs, carved open office atria and set back the marina wings. Reflections sample the same volumes. All three landmarks and the street thresholds retain their positions.

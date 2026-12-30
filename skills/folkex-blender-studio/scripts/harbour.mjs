@@ -843,6 +843,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const occupied={value:false},activeProfile={value:profile};
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
+  const wallFinish={value:false};
   const baySections={value:false},suiteLights={value:false},skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
@@ -850,6 +851,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   mass.material.onBeforeCompile=shader=>{
     shader.uniforms.inhabited=occupied;shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
     shader.uniforms.suiteLights=suiteLights;shader.uniforms.baySections=baySections;
+    shader.uniforms.wallFinish=wallFinish;
     shader.uniforms.skinWear=skinWear;
     shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
     Object.assign(shader.uniforms,{glassView,closeGlass,streetCars,traffic,movingGlass,portActive,streetTrees,treeAtlas,launches});
@@ -859,7 +861,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
     shader.vertexShader="attribute float useCode;varying float buildingUse;uniform bool useBays;uniform highp sampler2D arcTable;attribute vec4 wallCount;attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nbuildingUse=useCode;skin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));if(useBays){if(wallCount.z>0.){int column=int(round(uv.x*wallCount.z/3.));roomUV.x=texelFetch(arcTable,ivec2(column,int(wallCount.w)),0).r;}else roomUV.x=uv.x*(abs(normal.x)>.5?wallCount.y:wallCount.x);}tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
-    shader.fragmentShader="uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
+    shader.fragmentShader="uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
       if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
         vec3 eye=normalize(vViewPosition)*mat3(viewMatrix);
@@ -1049,6 +1051,35 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
             fresnel=clamp(fresnel+.047*detail*(circuit-.48),.08,.91);
           }
         }
+        if(wallFinish&&frontFinish&&clad){
+          // Place the running bond between real slab lines. Each measured
+          // floor contains a whole number of courses, including at its cap.
+          float brick=1.-step(.5,skin),enamel=step(2.5,skin);
+          float office=step(.5,buildingUse)*(1.-step(1.5,buildingUse));
+          float run=dot(tower,sideAxis);
+          float floorMetres=clamp(abs(dFdy(tower.y))/max(.0001,abs(dFdy(roomUV.y))),2.25,6.);
+          float rows=floor(floorMetres/mix(.52,.095,brick)+.5);
+          float vertical=local.y*rows;
+          float horizontal=run/mix(1.45,.285,brick)+.5*mod(floor(vertical),2.)*brick;
+          vec2 joints=abs(fract(vec2(horizontal,vertical)+.5)-.5);
+          vec2 size=vec2(fwidth(run)/mix(1.45,.285,brick),filterSize.y*rows);
+          float resolved=1.-smoothstep(.21,.85,max(size.x,size.y));
+          vec2 mortar=1.-smoothstep(vec2(.011),vec2(.04)+size*.46,joints);
+          float edge=resolved*max(mortar.x,mortar.y);
+          float sillLine=smoothstep(.63,.99,local.y);
+          float damp=pow(max(0.,sin(run*2.84+blockKey.y)+.19*sin(run*9.59)),4.);
+          damp*=sillLine*clamp(1.-abs(local.x-.5)*1.9,0.,1.)*(1.-office);
+          float flashing=1.-smoothstep(.014,.042+filterSize.y,abs(local.y-.15));
+          float trim=max(flashing,1.-smoothstep(.02,.049+filterSize.x,border.x));
+          float wall=(1.-pane)*(1.-.76*office);
+          vec3 stock=mix(vec3(.35,.317,.269),vec3(.364,.115,.062),brick);
+          stock=mix(stock,vec3(.41,.52,.565),enamel);
+          diffuseColor.rgb=mix(diffuseColor.rgb,stock*(1.-.46*edge-.23*min(1.,damp)),wall*.74);
+          float metal=trim*(1.-smoothstep(.045,.17,filterSize.y));
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.098,.14,.16),metal*.78);
+          finishRough=mix(mix(finishRough,.77+.13*brick,wall),.24,metal);
+          metalnessFactor=mix(metalnessFactor,.81,metal);
+        }
         vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
         diffuseColor.rgb=mix(sill,vec3(.026,.064,.083),pane);
         roughnessFactor=mix(finishRough,neighbours?roughnessFactor:.148,pane);
@@ -1056,6 +1087,14 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         totalEmissiveRadiance+=pane*(glassView==1?roomFill:glassView==2?glassLight:glassLight+roomFill);
       }else if(windowsOn&&roomDepth){
         diffuseColor.rgb*=.77;
+        if(wallFinish){
+          vec2 line=abs(fract((tower.xz-blockKey)/vec2(3.6,1.2)+.5)-.5);
+          float fade=1.-smoothstep(.16,.7,length(fwidth(tower.xz)));
+          float gutter=(1.-smoothstep(.012,.076,min(line.x,line.y)))*fade;
+          float damp=smoothstep(.12,.92,.5+.5*cos(tower.z*.47+blockKey.x));
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.156,.166,.166)*(.99-.28*gutter-.33*damp),.79);
+          roughnessFactor=.77-.23*damp;
+        }
       }else if(windowsOn&&facade){
         float key=fract(sin(dot(floor(blockKey+.5),vec2(13.14,61.3)))*3713.1);
         vec2 grid=vec2((tower.x+tower.z)*mix(.21,.418,key),tower.y*(.245+.096*key));
@@ -1083,6 +1122,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         diffuseColor.rgb*=mix(vec3(1.36),vec3(.23,.42,.64),pane);
         totalEmissiveRadiance+=vec3(.12,.17,.22)*pane*max(0.,normal.y+.5);
       }`).replace("#include <opaque_fragment>",`
+        if(glassView==6)outgoingLight=diffuseColor.rgb;
         if(glassView==4)outgoingLight=vec3(roughnessFactor);
         if(glassView==5)outgoingLight=normalize(normal*mat3(viewMatrix))*.5+.5;
         #include <opaque_fragment>
@@ -1092,6 +1132,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const forms=new T.Group(),panes=[];buildings.add(forms);
   if(districts)for(const regional of [false,true,"signature","beacon","plots","yards","blocks","courts"]){
     const edition=new T.Group(),relief=new T.Group(),streetDetail=[],roofs=[],tiles=[];
+    const roofRuns=[];
     forms.add(edition);edition.add(relief);
     let oldBands;
     const shapes={box:[],round:[],taper:[]},bands=[],caps=[],rims=[],masts=[];
@@ -1124,6 +1165,17 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       if(regional){
         const p=sections.reduce((a,b)=>a.y+a.h/2>b.y+b.h/2?a:b);
         const {x,z,w,l}=p,top=p.y+p.h/2;
+        if(regional==="courts"&&lot.row<3&&!landmark&&p.shape==="box"&&lot.zone!=="old port"){
+          // Seat parapets, flashing and an occasional plant enclosure on the highest occupied slab.
+          for(const k of [-1,1]){
+            roofRuns.push([x+k*(w-.29)*.5,top+.24,z,.28,.48,l],
+              [x,top+.24,z+k*(l-.29)*.5,w-.56,.48,.28]);
+          }
+          if(w>6&&l>7&&(lot.block+lot.row)%3===0){
+            roofRuns.push([x,top+.76,z+.13*l,w*.46,1.52,l*.35],
+              [x,top+1.59,z+.13*l,w*.51,.14,l*.38]);
+          }
+        }
         if(lot.zone==="old port"){
           // Paired pitched ridges made of two seated planes per roof.
           const angle=Math.atan2(2.2,w*.5);
@@ -1264,7 +1316,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     if(masts.length)batch(edition,masts,0xb7cdd3,.61);
     if(roofs.length)batch(edition,roofs,0xe8dac1,.49);
     if(tiles.length)batch(edition,tiles,0x985840);
-    panes.push({regional,edition,relief,oldBands,streetDetail});
+    const parapet=roofRuns.length?batch(edition,roofRuns,0x67717a,.56):null;
+    panes.push({regional,edition,relief,oldBands,streetDetail,parapet});
   }
   const atlas=new T.DataTexture(Float32Array.from(arcRows.flatMap(a=>[...a])),21,arcRows.length,T.RedFormat,T.FloatType);
   table.value=atlas;atlas.needsUpdate=true;
@@ -1305,7 +1358,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   batch(local,designs.flatMap(b=>b.cables),0xe5cea6,.53);
   return {root,lots,squares,inspect(mode=0){
     // Mode 3 holds the room groups fixed while suppressing just the local proxies.
-    if(![0,1,2,3,4,5].includes(mode))throw RangeError("Glazing mode");
+    if(![0,1,2,3,4,5,6].includes(mode))throw RangeError("Glazing mode");
     glassView.value=mode;
   },update(e,z=0,radius=Infinity,time=0){
     closeGlass.value=!!(e.closeGlass&&e.interiors&&e.glints&&e.rooms);
@@ -1329,7 +1382,9 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       editionKey==="signature"?(occupied.value?harbourMap:frontageMap):
       occupied.value?fullCity:varied?revised:profile;
     standard.visible=!varied;local.visible=varied;
-    for(const {edition,regional,relief,oldBands,streetDetail} of panes){
+    wallFinish.value=!!e.wallFinish;
+    for(const {edition,regional,relief,oldBands,streetDetail,parapet} of panes){
+      if(parapet)parapet.visible=wallFinish.value;
       edition.visible=regional===editionKey;
       if(!edition.visible)continue;
       if(e.reveals)for(const stage of streetDetail)stage(e.frontSample??z,radius,e);

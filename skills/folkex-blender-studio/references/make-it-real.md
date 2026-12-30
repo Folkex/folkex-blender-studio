@@ -468,6 +468,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Warehouse runs, office atria and open courts.** Set courtyards and skyBlocks to use the courts edition. Build the two-row and five-row water profiles from the active skyline. Keep the original plinth and every public square. [See 0.179.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v179).
 
+**Brick courses, concrete slabs and rooftop services.** Enable wallFinish with frontFinish and cladding. Typical modules are 0.285 m brick, 1.45 m concrete and 3.6 by 1.2 m roof strips. Round courses to a whole floor and fade the unresolved joints. [See 0.180.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v180).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

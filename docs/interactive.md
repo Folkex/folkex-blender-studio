@@ -157,6 +157,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.177.0](#v177) | Connected gullies and sheltered snow | [Still](preview/mir-177.png) · [Movie](video/mir-177.mp4?raw=1) | 10.1 → 10.0 |
 | [0.178.0](#v178) | Broken salt benches and a sheltered inlet | [Still](preview/mir-178.png) · [Movie](video/mir-178.mp4?raw=1) | 10.0 → 10.1 |
 | [0.179.0](#v179) | Warehouse runs, office atria and open courts | [Still](preview/mir-179.png) · [Movie](video/mir-179.mp4?raw=1) | 6.7 → 6.7 |
+| [0.180.0](#v180) | Brick courses, concrete slabs and rooftop services | [Still](preview/mir-180.png) · [Movie](video/mir-180.mp4?raw=1) | 6.7 → 6.8 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -6890,5 +6891,72 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `courtyards` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check179 1a93f0f55aea 0.179.0 3.9 courtyards`.
 
 ![Warehouse runs, office atria and open courts at 3.9 s, 0.178.0 left and 0.179.0 right](preview/mir-179.png)
+
+</details>
+
+<a id="v180"></a>
+
+## 0.180.0 · Brick courses, concrete slabs and rooftop services
+
+[![Original and fully enhanced coast](preview/mir-180-before-after.png)](video/mir-180-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-180-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-180.mp4?raw=1)** · 0.179.0 → 0.180.0 · Still at 5.8 s.
+
+Aligned masonry courses to floors and sill stains to bays. The exposed trim has a separate metal response. Gutter seams and roof plant break up large flat slabs. Compare the warehouse wall, pale concrete and dark roof drainage as the aircraft enters the business district.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.179.0 | 3.4 | 6.7 | 0 / 4160 | 1,264,298 | 266 | 34.3% |
+| 0.180.0 | 3.4 | 6.8 | 0 / 4165 | 1,273,730 | 269 | 40.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (2 channels, peak 1), 13 (3 channels, peak 1), 16.7 (1 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 85 changed channels (peak 1), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.179.0 | 1 | 3.4 | 6.7 | 0 / 4354 | 39.3% |
+| 0.179.0 | 2 | 3.4 | 6.7 | 0 / 4160 | 34.3% |
+| 0.179.0 | 3 | 3.4 | 6.8 | 2 / 4011 | 35.8% |
+| 0.180.0 | 1 | 3.4 | 6.8 | 0 / 4069 | 49.9% |
+| 0.180.0 | 2 | 3.4 | 6.8 | 0 / 4165 | 40.0% |
+| 0.180.0 | 3 | 6.6 | 6.8 | 0 / 3833 | 45.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1078 frames) · Medium 10.0 ms (723 frames) · High 10.0 ms (605 frames) · Ultra 9.9 ms (682 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.8 ms with 0 late intervals in 3735. Tier counts {'high': 3735}.
+
+[1.5 s](preview/mir-180-at-1.5.png) · [3.9 s](preview/mir-180-at-3.9.png) · [6.5 s](preview/mir-180-at-6.5.png) · [9.1 s](preview/mir-180-at-9.1.png) · [albedo at 3.9 s](preview/mir-180-albedo-3.9.png) · [albedo at 6.5 s](preview/mir-180-albedo-6.5.png) · [roughness at 3.9 s](preview/mir-180-roughness-3.9.png) · [roughness at 6.5 s](preview/mir-180-roughness-6.5.png) · [normals at 3.9 s](preview/mir-180-normals-3.9.png) · [normals at 6.5 s](preview/mir-180-normals-6.5.png)
+
+At 5.8 s, 12,724 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Compared the bank profile with 1,019 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 36 channels, peak 1, first byte 2023092, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 36 input colour channels (peak 0.000976562) and 2 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10, skyBlocks 6.7, reflections 6.7, portLight 6.8, screenTrees 6.7, gableYards 10, streetLinks 10, baySections 6.9, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 9.9 | 1 / 3439 | high 3439 | 16,518,724 |
+| 40 | 10.0 | 3 / 3546 | high 3546 | 16,518,724 |
+| 60 | 10.1 | 7 / 2755 | high 2755 | 16,518,724 |
+| 80 | 10.1 | 10 / 3003 | high 3003 | 16,518,724 |
+| 100 | 13.3 | 22 / 2699 | high 2699 | 16,518,724 |
+| 120 | 13.4 | 34 / 2293 | high 2293 | 16,518,724 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `wallFinish` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check180 061c1d4d7aa1 0.180.0 5.8 wallFinish`.
+
+![Brick courses, concrete slabs and rooftop services at 5.8 s, 0.179.0 left and 0.180.0 right](preview/mir-180.png)
 
 </details>

@@ -29,7 +29,7 @@ export function strataSet(T,base,scans){
     ready:Promise.all(sets.map(s=>s.ready)),dispose(){for(const s of sets)s.dispose()}};
 }
 // Install last on a static MeshStandardMaterial. The scan dimensions describe one repeat.
-export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="valley"}={}){
+export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="valley",bendWaves=[0,0,0,0]}={}){
   const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
   if(!["valley","winter","coast"].includes(climate))throw RangeError("Stone climate");
   const controls={washEdge:{value:false},facies:{value:false},rockView:{value:0},province:{value:climate==="winter"?1:climate==="coast"?2:0},tide:{value:false},bankStone:{value:!!bank},geology:{value:false},struck:{value:false},stoneSpan:{value:scaleOf(width,unitsPerMetre)}};
@@ -38,6 +38,8 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls["rf_"+name]={value:maps[name]};
   }
   const extra=maps.substrate;
+  if(bendWaves.length!==4||!bendWaves.every(Number.isFinite))throw RangeError("Two river bend waves required");
+  controls.bendWaves={value:bendWaves.slice()};controls.dipGrain={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
@@ -62,6 +64,8 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     sh.fragmentShader=`varying vec3 rfPoint;
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
+      uniform vec4 bendWaves;
+      uniform bool dipGrain;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
@@ -317,11 +321,24 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           float extent=1.-smoothstep(31.,78.,site.y);
           float up=smoothstep(.31,.86,axis.y);
           float belt=dot(site,vec3(-.21,1.,.185))+.73*sin(.19*site.z)+.99*props.b;
+          // Integrate the rockUnit tilt along station. The integrated phase
+          // follows the changing dip without restarting at each mesh boundary.
+          float along=-site.z;
+          float crossBank=site.x-bendWaves.x*sin(along*bendWaves.y)-bendWaves.z*sin(along*bendWaves.w);
+          float side=sign(crossBank);
+          float phase=.004*along+side;
+          float dip=.105*sin(phase)+.064*side;
+          float bedding=site.y+26.25*cos(phase)-.064*side*along-.18*abs(crossBank);
+          if(dipGrain){
+            float offset=.61*sin(.37*site.x+.08*site.z)+.92*sin(dot(site,vec3(.16,.093,.28)));
+            belt=bedding+.82*(props.b-.5)+offset+.44*sin(.34*bedding+.52*offset);
+          }
           vec2 plane=vec2(site.z+.58*site.x,belt);
           vec2 strataUV=plane*vec2(.041,.096);
           vec3 bedrock=texture2D(rf_surface,strataUV).rgb;
           float fracture=abs(fract(.36*belt+.25*bedrock.b)-.5);
           float seam=1.-smoothstep(.012,.06+min(.12,fwidth(belt)*.52),fracture);
+          if(dipGrain)seam*=.21+.77*smoothstep(.33,.65,bedrock.b);
           float pore=clamp(.38*props.r+.42*bedrock.r+.2*bedrock.b,.08,1.);
           float height=site.y+.64*(bedrock.b-.47)+.25*sin(plane.x*.84)+.29*props.b;
           float contact=1.-smoothstep(.11,1.82,height);
@@ -348,6 +365,28 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           roughnessFactor=mix(roughnessFactor,mix(.58+.19*props.g+.15*ledge,.2+.12*pore,moisture),coverage);
           vec2 relief=texture2D(rf_relief,strataUV).rg*2.-1.;
           vec3 grain=vec3(.58*relief.x-.21*relief.y,relief.y,relief.x+.185*relief.y);
+          if(dipGrain){
+            // Keep the measured triplanar rock scan at the original pitch.
+            // Erode the intervening ledges, fading narrow cracks at distance.
+            float pixels=max(fwidth(belt),.0001);
+            float resolved=1.-smoothstep(.085,.55,pixels);
+            vec2 splitUV=vec2(.36*along+.44*site.x+.07*site.y,.87*belt);
+            vec3 deposit=texture2D(rf_surface,splitUV).rgb;
+            float breakLine=abs(fract(belt*.83+.33*deposit.b+.08*bedrock.b)-.5);
+            float joint=(1.-smoothstep(.018,.072+.25*min(.3,pixels),breakLine))*resolved;
+            float mineral=smoothstep(.31,.72,bedrock.b*.63+deposit.b*.37);
+            float scar=sin(.48*along+.19*site.y+.26*site.x+2.35*bedrock.b);
+            float fissure=(1.-smoothstep(.012,.1+min(.19,fwidth(scar)),abs(scar)));
+            joint*=.8*smoothstep(.2,.67,bedrock.b+.18*scar);
+            float shadow=clamp(.67+.68*(bedrock.b-.48)+.33*deposit.b-.46*fissure*resolved,.27,1.18);
+            vec3 hue=mix(vec3(.69,.73,.77),vec3(1.29,1.16,.98),mineral);
+            vec3 stone=diffuseColor.rgb*hue*shadow*(.65+.51*props.r);
+            float cutMask=coverage*(1.-.48*up);
+            diffuseColor.rgb=mix(diffuseColor.rgb,stone*(1.-.56*joint),cutMask);
+            roughnessFactor=clamp(roughnessFactor+cutMask*(.26*(deposit.g-.6)+.11*joint-.12*mineral)*(1.-moisture),.13,.99);
+            vec3 slope=vec3(-.18*side,1.,dip);
+            grain=vec3(.58,0.,1.)*relief.x+relief.y*slope+ridge*(.51+.77*resolved);
+          }
           normal=normalize(normal+mat3(viewMatrix)*(grain-axis*dot(axis,grain))*.67*coverage);
         }
       }
@@ -365,6 +404,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
   },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
+    controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;
     controls.chutes.value=!!surface.chutes;

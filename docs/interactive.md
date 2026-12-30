@@ -133,6 +133,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.155.0](#v155) | Route detail limits and the 124-pair gallery | [Still](preview/mir-155.png) · [Movie](video/mir-155.mp4?raw=1) | 9.9 → 9.9 |
 | [0.156.0](#v156) | Fins, shelves and fans on both banks | [Still](preview/mir-156.png) · [Movie](video/mir-156.mp4?raw=1) | 20.0 → 23.4 |
 | [0.157.0](#v157) | Fractures across the river ledges | [Still](preview/mir-157.png) · [Movie](video/mir-157.mp4?raw=1) | 20.0 → 27.3 |
+| [0.158.0](#v158) | Mineral grain follows the river dip | [Still](preview/mir-158.png) · [Movie](video/mir-158.mp4?raw=1) | 20.0 → 20.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5223,3 +5224,57 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `cleavage` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check157 4b6d51c6114c 0.157.0 7.7 cleavage`.
 
 ![Fractures across the river ledges at 7.7 s, 0.156.0 left and 0.157.0 right](preview/mir-157.png)
+
+<a id="v158"></a>
+
+## 0.158.0 · Mineral grain follows the river dip
+
+**[chase · 20 s comparison video](video/mir-158.mp4?raw=1)** · 0.157.0 → 0.158.0 · Still at 16.7 s.
+
+Mineral layers turn with the local wall slope and cross the attached stone. Fractures at intermediate scale interrupt broad bands and fade with distance. Watch the right wall at 16.7 s. Compare the left wall at 7.7 s, then check the alternate light and the three isolated channels.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.157.0 | 16.5 | 20.0 | 424 / 1268 | 2,854,029 | 230 | 100.0% |
+| 0.158.0 | 16.2 | 20.1 | 398 / 1263 | 2,854,029 | 230 | 100.0% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 16.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.157.0 | 1 | 13.4 | 23.3 | 377 / 1312 | 94.1% |
+| 0.157.0 | 2 | 16.5 | 20.0 | 424 / 1268 | 100.0% |
+| 0.157.0 | 3 | 13.4 | 16.8 | 313 / 1367 | 95.5% |
+| 0.158.0 | 1 | 16.6 | 23.3 | 464 / 1199 | 99.8% |
+| 0.158.0 | 2 | 16.2 | 20.1 | 398 / 1263 | 100.0% |
+| 0.158.0 | 3 | 13.3 | 16.8 | 236 / 1482 | 86.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (553 frames) · Medium 10.0 ms (606 frames) · High 16.6 ms (377 frames) · Ultra 16.7 ms (385 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 141 late intervals in 2008. Tier counts {'high': 1654, 'medium': 354}.
+
+[0.4 s](preview/mir-158-at-0.4.png) · [4.9 s](preview/mir-158-at-4.9.png) · [7.7 s](preview/mir-158-at-7.7.png) · [12 s](preview/mir-158-at-12.png) · [Base colour](preview/mir-158-albedo-16.7.png) · [World normals](preview/mir-158-normal-16.7.png) · [Roughness](preview/mir-158-roughness-16.7.png) · [Second light direction](preview/mir-158-crosslight.png)
+
+At 16.7 s, 116,099 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Diagnostic channels show the candidate alone. The alternate light moves only the direct source in both versions. The main film retains the common sky and light.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.6 | 73 / 1896 | high 1896 | 66,350,948 |
+| 40 | 16.5 | 69 / 2026 | high 2026 | 66,350,948 |
+| 60 | 16.7 | 105 / 1877 | high 1877 | 66,350,948 |
+| 80 | 16.7 | 130 / 2082 | high 1662, medium 420 | 66,350,948 |
+| 100 | 16.7 | 116 / 1944 | high 1944 | 66,350,948 |
+| 120 | 16.7 | 133 / 1877 | high 753, medium 1124 | 66,350,948 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `dipGrain` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check158 e58bcee82bae 0.158.0 16.7 dipGrain`.
+
+![Mineral grain follows the river dip at 16.7 s, 0.157.0 left and 0.158.0 right](preview/mir-158.png)

@@ -12273,5 +12273,156 @@ export const releases=[
         "frames": 222
       }
     ]
+  },
+  {
+    "id": "158",
+    "topic": "Mountain pursuit",
+    "name": "Mineral grain follows the river dip",
+    "demo": "chase",
+    "time": 16.7,
+    "release": "0.158.0",
+    "before": "0.157.0",
+    "after": "0.158.0",
+    "note": "Mineral layers turn with the local wall slope and cross the attached stone. Fractures at intermediate scale interrupt broad bands and fade with distance.",
+    "tip": "Watch the right wall at 16.7 s. Compare the left wall at 7.7 s, then check the alternate light and the three isolated channels.",
+    "base": "e58bcee82bae",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 16.5,
+        "p95Ms": 20,
+        "overBudget": 424,
+        "frames": 1268
+      },
+      {
+        "medianMs": 16.2,
+        "p95Ms": 20.1,
+        "overBudget": 398,
+        "frames": 1263
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.4,
+          "p95Ms": 23.3,
+          "overBudget": 377,
+          "frames": 1312,
+          "systemBusy": 94.1
+        },
+        {
+          "medianMs": 16.5,
+          "p95Ms": 20,
+          "overBudget": 424,
+          "frames": 1268,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.8,
+          "overBudget": 313,
+          "frames": 1367,
+          "systemBusy": 95.5
+        }
+      ],
+      [
+        {
+          "medianMs": 16.6,
+          "p95Ms": 23.3,
+          "overBudget": 464,
+          "frames": 1199,
+          "systemBusy": 99.8
+        },
+        {
+          "medianMs": 16.2,
+          "p95Ms": 20.1,
+          "overBudget": 398,
+          "frames": 1263,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.8,
+          "overBudget": 236,
+          "frames": 1482,
+          "systemBusy": 86.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 230,
+        "triangles": 2854029,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 230,
+        "triangles": 2854029,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1654,
+        "medium": 354
+      },
+      "intervals": 2008,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 141
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 553
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 606
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 377
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 385
+      }
+    ]
   }
 ];

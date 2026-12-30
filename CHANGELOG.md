@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.158.0 · Mineral grain follows the river dip · 30 December 2026
+
+- Mineral layers turn with the local wall slope and cross the attached stone. Fractures at intermediate scale interrupt broad bands and fade with distance.
+- [Matched image, film and timings](docs/interactive.md#v158).
+
 ## 0.157.0 · Fractures across the river ledges · 30 December 2026
 
 - Long inclined joints now split the lip and crest while shorter cuts stop within the face. Each wall keeps a connected mesh. The rubble follows its new triangles.

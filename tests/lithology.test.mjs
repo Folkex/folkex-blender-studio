@@ -29,10 +29,12 @@ test("All projection layers share the bypass and retain the scan scale",()=>{
   f.update(true);assert.equal(sh.uniforms.geology.value,false);
   assert.equal(sh.uniforms.struck.value,true);
   assert.equal(sh.uniforms.filterRelief.value,false);
-  f.update(true,true,false,false,false,false,{filterRelief:true,riverFinish:true});
+  f.update(true,true,false,false,false,false,{filterRelief:true,riverFinish:true,dipGrain:true});
+  assert.equal(sh.uniforms.dipGrain.value,true);
   assert.equal(sh.uniforms.riverFinish.value,true);
   assert.equal(sh.uniforms.filterRelief.value,true);
   f.update(true);
+  assert.equal(sh.uniforms.dipGrain.value,false);
   assert.equal(sh.uniforms.riverFinish.value,false);
   assert.equal(sh.uniforms.filterRelief.value,false);
   f.dispose();
@@ -238,5 +240,13 @@ test("wheel-local powder and clumps settle at ground level and respond to slip a
     assert.ok(at(.5,22,.58)[1]>at(.5,22,.04)[1]);
     assert.ok(at(.5,22,.24)[2]>at(.5,11,.24)[2]);
     assert.ok(at(1,22,.32)[1]<1e-7);
+  }
+});
+
+import {rockUnit} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("Continuous bedding has the same slope as the local joint field",()=>{
+  for(const side of [-1,1])for(let d=0;d<2800;d+=17){
+    const height=z=>-26.25*Math.cos(.004*z+side)+.064*side*z;
+    assert.ok(Math.abs((height(d+.01)-height(d-.01))/.02-rockUnit(d,side).tilt)<1e-7);
   }
 });

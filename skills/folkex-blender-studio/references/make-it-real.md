@@ -414,6 +414,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Fractures across the river ledges.** Turn on `cleavage` after `bankForms` or pass a seventh true argument to `riverScarps`. Sample the longer faces more densely. Use the section stride for anchors and the measured bed width for cuts. Check the lit wall against the clay and depth passes. Disable cleavage to restore the three unsplit profiles. [See 0.157.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v157).
 
+**Mineral grain follows the river dip.** Pass the two amplitude and frequency pairs of the channel as `bendWaves` to `outcrop` on wall and fragments. Enable `dipGrain` with `riverFinish`. The integrated phase is continuous along the station and differentiates to the tilt used by `rockUnit`. Keep the 2.7 m plate repeat. Inspect channels 1 to 3 before changing the direct light. [See 0.158.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v158).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

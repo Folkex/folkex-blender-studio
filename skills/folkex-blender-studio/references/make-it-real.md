@@ -424,6 +424,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Eroded headland and sheltered tide pools.** Enable `surgePools` with `seaSteps`, `tideline` and `inletShape`. `waveCuts(T,bank,true)` reuses the real bank intersections. Keep the craft corridor fixed. Salt roughness and wet tint vary with exposure. The water surface stays shared. [See 0.162.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v162).
 
+**Terraces and workshop access.** Pass the result of `woodlandWalk()` into `workshopYards` for beds, support rows, timber and low crowns. Enable `gableYards` with `ridgeWalk`, `hamlet` and `screenTrees`. Preserve the original centre line and all door openings. [See 0.163.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v163).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

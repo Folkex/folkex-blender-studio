@@ -138,6 +138,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.160.0](#v160) | Wind-shaped tree crowns | [Still](preview/mir-160.png) · [Movie](video/mir-160.mp4?raw=1) | 16.7 → 16.7 |
 | [0.161.0](#v161) | Sheltered groves above the channel | [Still](preview/mir-161.png) · [Movie](video/mir-161.mp4?raw=1) | 16.7 → 16.7 |
 | [0.162.0](#v162) | Eroded headland and sheltered tide pools | [Still](preview/mir-162.png) · [Movie](video/mir-162.mp4?raw=1) | 10.1 → 10.1 |
+| [0.163.0](#v163) | Terraces and workshop access | [Still](preview/mir-163.png) · [Movie](video/mir-163.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5496,3 +5497,55 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `surgePools` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check162 fa15e0d6e001 0.162.0 0.6 surgePools`.
 
 ![Eroded headland and sheltered tide pools at 0.6 s, 0.161.0 left and 0.162.0 right](preview/mir-162.png)
+
+<a id="v163"></a>
+
+## 0.163.0 · Terraces and workshop access
+
+**[coast · 20 s comparison video](video/mir-163.mp4?raw=1)** · 0.162.0 → 0.163.0 · Still at 1.5 s.
+
+Planted terraces meet the three workshop backs. Worn deck boards, separate ridge caps, awnings and posts draw the route to the pier. The trees above use the asymmetric nursery. Trace the dock past the three roofs at 1.5 s and watch the open passage at 2.55 s. Compare the woodland silhouettes on approach.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.162.0 | 6.6 | 10.0 | 0 / 3443 | 2,468,038 | 315 | 53.1% |
+| 0.163.0 | 6.6 | 10.0 | 0 / 3309 | 2,666,316 | 321 | 52.4% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 1.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.162.0 | 1 | 6.5 | 6.8 | 1 / 3880 | 52.3% |
+| 0.162.0 | 2 | 6.6 | 10.0 | 0 / 3443 | 53.1% |
+| 0.162.0 | 3 | 6.6 | 10.0 | 0 / 3428 | 54.1% |
+| 0.163.0 | 1 | 6.6 | 10.0 | 0 / 3351 | 60.7% |
+| 0.163.0 | 2 | 6.6 | 10.0 | 0 / 3309 | 52.4% |
+| 0.163.0 | 3 | 6.7 | 13.4 | 40 / 2578 | 75.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1123 frames) · Medium 9.9 ms (700 frames) · High 16.6 ms (441 frames) · Ultra 10.0 ms (666 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 0 late intervals in 3441. Tier counts {'high': 3441}.
+
+[0.6 s](preview/mir-163-at-0.6.png) · [2.55 s](preview/mir-163-at-2.55.png) · [3.9 s](preview/mir-163-at-3.9.png)
+
+At 1.5 s, 50,274 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 9 / 2690 | high 2690 | 12,497,400 |
+| 40 | 10.0 | 4 / 3169 | high 3169 | 12,497,400 |
+| 60 | 13.3 | 18 / 2918 | high 2918 | 12,497,400 |
+| 80 | 10.1 | 8 / 3206 | high 3206 | 12,497,400 |
+| 100 | 13.3 | 27 / 2908 | high 2908 | 12,497,400 |
+| 120 | 13.3 | 35 / 3053 | high 3053 | 12,497,400 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `gableYards` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check163 e30668fb188e 0.163.0 1.5 gableYards`.
+
+![Terraces and workshop access at 1.5 s, 0.162.0 left and 0.163.0 right](preview/mir-163.png)

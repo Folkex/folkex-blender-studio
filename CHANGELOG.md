@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.163.0 · Terraces and workshop access · 30 December 2026
+
+- Planted terraces meet the three workshop backs. Worn deck boards, separate ridge caps, awnings and posts draw the route to the pier. The trees above use the asymmetric nursery.
+- [Matched image, film and timings](docs/interactive.md#v163).
+
 ## 0.162.0 · Eroded headland and sheltered tide pools · 30 December 2026
 
 - Exposed and sheltered banks now use different dips, crest heights and wet returns. Rock ledges fall below the water surface in pockets along the inlet.

@@ -13026,5 +13026,155 @@ export const releases=[
         "frames": 718
       }
     ]
+  },
+  {
+    "id": "163",
+    "topic": "Port flight",
+    "name": "Terraces and workshop access",
+    "demo": "coast",
+    "time": 1.5,
+    "release": "0.163.0",
+    "before": "0.162.0",
+    "after": "0.163.0",
+    "note": "Planted terraces meet the three workshop backs. Worn deck boards, separate ridge caps, awnings and posts draw the route to the pier. The trees above use the asymmetric nursery.",
+    "tip": "Trace the dock past the three roofs at 1.5 s and watch the open passage at 2.55 s. Compare the woodland silhouettes on approach.",
+    "base": "e30668fb188e",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3443
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3309
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.5,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 3880,
+          "systemBusy": 52.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3443,
+          "systemBusy": 53.1
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3428,
+          "systemBusy": 54.1
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3351,
+          "systemBusy": 60.7
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3309,
+          "systemBusy": 52.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 40,
+          "frames": 2578,
+          "systemBusy": 75.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 315,
+        "triangles": 2468038,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 321,
+        "triangles": 2666316,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3441
+      },
+      "intervals": 3441,
+      "median": 6.6,
+      "p95": 10,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1123
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.9,
+        "frames": 700
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 441
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 666
+      }
+    ]
   }
 ];

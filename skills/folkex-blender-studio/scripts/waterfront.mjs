@@ -302,6 +302,48 @@ export function publicRealm(lots){
   }
   return {paving,shade,accents};
 }
+// Plant to the landward side of the three sheds. The original walk and all
+// door openings stay clear. Crown centres are measured from the soil cap.
+export function workshopYards({rooms,line}=woodlandWalk()){
+  const timber=[],plants=[],beds=[],roots=[];
+  for(const [i,{x,z,w,l,h,pitch}] of rooms.entries()){
+    const rear=x-w*.5,front=x+w*.5,cap=4.5+.21*i;
+    const u=rear-1.73,depth=l+.37;
+    beds.push([u,cap,z,3.42,depth]);
+    timber.push([u,2.16,z,3.42,4.15,depth,0,0x746e60],
+      [u,(4.23+cap)*.5,z,3.42,cap-4.23,depth,0,0x504532]);
+    for(const side of [-1,1]){
+      timber.push([u,1.07,z+side*(depth/2-.27),3.47,5.95,.42,0,0x665745]);
+      const k=z+side*l*.38;
+      timber.push([front+.14,5.21,k,.29,2.42,.23,0,0x665248]);
+      for(let j=0;j<4;j++){
+        const y=4+h+Math.tan(pitch)*w*.25;
+        timber.push([x+side*w*.25,y+.21,z+l*(.304-.205*j),
+          (.5*w+.34)/Math.cos(pitch),.075,.081,0,0x746657,-side*pitch]);
+      }
+    }
+    timber.push([x,4+h+.5*Math.tan(pitch)*w+.17,z,.4,.31,l+.88,0,0x473f38],
+      [front+.34,6.98,z,.84,.19,2.17,0,0x865337]);
+    for(let j=0;j<6;j++){
+      const X=u+.81*Math.sin(i*2+j*1.77),Z=z+depth*((j+.5)/6-.5);
+      const height=(j+i)%4===0?3.24:.62+.33*(j%3);
+      roots.push([X,cap,Z,i]);
+      timber.push([X,cap+height*.5,Z,.154,height+.04,.16,0,0x4c453b]);
+      for(let k=0;k<3;k++)plants.push([X+.29*Math.cos(k*2),cap+height*(.79+.16*k),
+        Z+.26*Math.sin(k*2),.65-.1*k,height*.37,.56-.08*k,.42*j+k,k?0x637041:0x394a37]);
+    }
+  }
+  for(let i=1;i<line.length;i++){
+    const [a,b]=line[i-1],[x,z]=line[i],yaw=Math.atan2(x-a,z-b);
+    const length=Math.hypot(x-a,z-b),n=Math.ceil(length/.46);
+    for(let j=0;j<n;j++){
+      const t=(j+.5)/n;
+      timber.push([a+t*(x-a),4.011,b+t*(z-b),3.18,.026,length/n-.021,
+        yaw,[0x9e794e,0x997756,0x826345,0xb4936e][(j+2*i)%4]]);
+    }
+  }
+  return {timber,plants,beds,roots};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -317,7 +359,7 @@ export function waterfront(T,lots){
     parent.add(mesh);
     return mesh;
   }
-  const landing=new T.Group(),approach=new T.Group();
+  const landing=new T.Group(),approach=new T.Group(),yards=new T.Group();
   if(lots[0]?.zone){
     const {parts,shrubs}=landingPlan();
     batch(landing,parts,0xffffff);
@@ -325,7 +367,12 @@ export function waterfront(T,lots){
     const path=woodlandWalk();
     batch(approach,path.timber,0xffffff);
     batch(approach,path.trees,0xffffff,false,new T.IcosahedronGeometry(1,1));
-    landing.add(approach);shore.add(landing);
+    const rows=workshopYards(path);
+    for(const m of [batch(yards,rows.timber,0xffffff),batch(yards,rows.plants,0xffffff,false,new T.IcosahedronGeometry(1,1))]){
+      m.material.roughness=.86;m.material.metalness=.02;
+      m.castShadow=true;m.receiveShadow=true;
+    }
+    approach.add(yards);landing.add(approach);shore.add(landing);
   }
   const streetSurface=new T.Group();
   if(lots[0]?.zone){
@@ -525,7 +572,7 @@ export function waterfront(T,lots){
       }
       mesh.count=a;
     }
-    approach.visible=!!e.ridgeWalk;
+    approach.visible=!!e.ridgeWalk;yards.visible=!!e.gableYards;
     landing.visible=!!(e.hamlet&&e.inletShape&&e.localStone&&e.outcrops);
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;
     stalls.visible=!!e.shops;previous.visible=!stalls.visible;

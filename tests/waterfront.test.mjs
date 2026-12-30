@@ -219,3 +219,16 @@ test("One lot selects its window grid as a unit, including rows beyond the proje
   sample(false,-632);sample(true,-1100);assert.deepEqual(sample(true,-632),a);
   city.dispose();
 });
+
+test("Workshop planting has measured support behind every door and clear of the dock",async()=>{
+  const api=await import("../skills/folkex-blender-studio/scripts/waterfront.mjs");
+  const {roots,plants,beds,timber}=api.workshopYards(),plan=api.woodlandWalk();
+  assert.equal(beds.length,3);assert.equal(roots.length,18);
+  for(const [x,y,z,i] of roots){
+    const [a,h,b,w,l]=beds[i],room=plan.rooms[i];
+    assert.ok(Math.abs(x-a)<w/2&&Math.abs(z-b)<l/2&&h===y&&x<room.x-room.w/2);
+    assert.ok(timber.some(row=>row[0]===x&&row[2]===z&&row[1]-row[4]/2<=h));
+  }
+  assert.ok(plants.every(r=>r[0]+r[3]<-43));
+  assert.ok(timber.every(r=>r[0]<-43));
+});

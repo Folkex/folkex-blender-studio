@@ -14377,5 +14377,156 @@ export const releases=[
         "frames": 224
       }
     ]
+  },
+  {
+    "id": "172",
+    "topic": "Mountain pursuit",
+    "name": "Cross fractures and broken returns",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.172.0",
+    "before": "0.171.0",
+    "after": "0.172.0",
+    "note": "Broke the broad fin, shelf and fan planes into uneven panels on both banks. The second joint direction continues behind the crest and leaves intact stone between losses.",
+    "tip": "Follow the crest past the left wing, then compare the lower shelf and twin tips.",
+    "base": "7d1bd50927de",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 210,
+        "frames": 1431
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 166,
+        "frames": 1478
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.2,
+          "p95Ms": 16.6,
+          "overBudget": 84,
+          "frames": 1681,
+          "systemBusy": 87.5
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 210,
+          "frames": 1431,
+          "systemBusy": 98.9
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.9,
+          "overBudget": 388,
+          "frames": 1321,
+          "systemBusy": 99.3
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 29,
+          "frames": 1821,
+          "systemBusy": 83.2
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 166,
+          "frames": 1478,
+          "systemBusy": 95.3
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.8,
+          "overBudget": 322,
+          "frames": 1362,
+          "systemBusy": 99.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 253,
+        "triangles": 2601180,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 264,
+        "triangles": 2608933,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 948,
+        "medium": 573
+      },
+      "intervals": 1521,
+      "median": 13.3,
+      "p95": 16.9,
+      "missed": 299
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 1759,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.3,
+        "frames": 434
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 393
+      },
+      {
+        "level": "high",
+        "p95Ms": 23.3,
+        "frames": 235
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20.1,
+        "frames": 233
+      }
+    ]
   }
 ];

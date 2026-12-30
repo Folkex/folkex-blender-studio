@@ -149,6 +149,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.169.0](#v169) | Projected near branches and repeatable frame probes | [Still](preview/mir-169.png) · [Movie](video/mir-169.mp4?raw=1) | 19.9 → 16.7 |
 | [0.170.0](#v170) | Projected feature widths and host integration | [Still](preview/mir-170.png) · [Movie](video/mir-170.mp4?raw=1) | 16.6 → 13.4 |
 | [0.171.0](#v171) | A lower spur at the left bend | [Still](preview/mir-171.png) · [Movie](video/mir-171.mp4?raw=1) | 16.8 → 16.7 |
+| [0.172.0](#v172) | Cross fractures and broken returns | [Still](preview/mir-172.png) · [Movie](video/mir-172.mp4?raw=1) | 16.7 → 16.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -6294,5 +6295,76 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `joinFin` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check171 70b3ddee5208 0.171.0 7.7 joinFin`.
 
 ![A lower spur at the left bend at 7.7 s, 0.170.0 left and 0.171.0 right](preview/mir-171.png)
+
+</details>
+
+<a id="v172"></a>
+
+## 0.172.0 · Cross fractures and broken returns
+
+[![Original and fully enhanced chase](preview/mir-172-before-after.png)](video/mir-172-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-172-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-172.mp4?raw=1)** · 0.171.0 → 0.172.0 · Still at 7.7 s.
+
+Broke the broad fin, shelf and fan planes into uneven panels on both banks. The second joint direction continues behind the crest and leaves intact stone between losses. Follow the crest past the left wing, then compare the lower shelf and twin tips.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.171.0 | 13.3 | 16.7 | 210 / 1431 | 2,601,180 | 253 | 98.9% |
+| 0.172.0 | 13.3 | 16.7 | 166 / 1478 | 2,608,933 | 264 | 95.3% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 1759 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.171.0 | 1 | 13.2 | 16.6 | 84 / 1681 | 87.5% |
+| 0.171.0 | 2 | 13.3 | 16.7 | 210 / 1431 | 98.9% |
+| 0.171.0 | 3 | 13.4 | 16.9 | 388 / 1321 | 99.3% |
+| 0.172.0 | 1 | 10.0 | 13.4 | 29 / 1821 | 83.2% |
+| 0.172.0 | 2 | 13.3 | 16.7 | 166 / 1478 | 95.3% |
+| 0.172.0 | 3 | 13.4 | 16.8 | 322 / 1362 | 99.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.3 ms (434 frames) · Medium 13.4 ms (393 frames) · High 23.3 ms (235 frames) · Ultra 20.1 ms (233 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.9 ms with 299 late intervals in 1521. Tier counts {'high': 948, 'medium': 573}.
+
+[0.4 s](preview/mir-172-at-0.4.png) · [4.9 s](preview/mir-172-at-4.9.png) · [5.75 s](preview/mir-172-at-5.75.png) · [6 s](preview/mir-172-at-6.png) · [6.25 s](preview/mir-172-at-6.25.png) · [12 s](preview/mir-172-at-12.png) · [14.25 s](preview/mir-172-at-14.25.png) · [16.7 s](preview/mir-172-at-16.7.png) · [clay 0.4 s before](preview/mir-172-clay-0.4-0.png) · [clay 0.4 s after](preview/mir-172-clay-0.4-1.png) · [clay 7.7 s before](preview/mir-172-clay-7.7-0.png) · [clay 7.7 s after](preview/mir-172-clay-7.7-1.png) · [clay 12 s before](preview/mir-172-clay-12-0.png) · [clay 12 s after](preview/mir-172-clay-12-1.png) · [depth 0.4 s before](preview/mir-172-depth-0.4-0.png) · [depth 0.4 s after](preview/mir-172-depth-0.4-1.png) · [depth 7.7 s before](preview/mir-172-depth-7.7-0.png) · [depth 7.7 s after](preview/mir-172-depth-7.7-1.png) · [depth 12 s before](preview/mir-172-depth-12-0.png) · [depth 12 s after](preview/mir-172-depth-12-1.png) · [low at 5.75 s](preview/mir-172-opening-low-5.75.png) · [low at 6 s](preview/mir-172-opening-low-6.png) · [low at 6.25 s](preview/mir-172-opening-low-6.25.png) · [high at 5.75 s](preview/mir-172-opening-high-5.75.png) · [high at 6 s](preview/mir-172-opening-high-6.png) · [high at 6.25 s](preview/mir-172-opening-high-6.25.png)
+
+At 7.7 s, 82,773 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Low and High shared the same camera, HUD and controller state at 5.75, 6 and 6.25 s. The three comparison stills per tier are linked below.
+
+After preset and layer cycling, cold return: 13 s changed 1482 channels, peak 1, first byte 6434, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 14,785 input colour channels (peak 0.00292969) and 592 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 54 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 16.6, crownBudget 13.5, forest 13.4, river 10.1, light 13.4, motion 13.4, film 13.4, all 16.6. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 180 / 1461 | high 1461 | 66,423,908 |
+| 40 | 16.7 | 221 / 1426 | high 1426 | 66,423,908 |
+| 60 | 16.8 | 329 / 1363 | high 1363 | 66,423,908 |
+| 80 | 16.7 | 314 / 1508 | high 1028, medium 480 | 66,423,908 |
+| 100 | 16.8 | 393 / 1333 | high 1333 | 66,423,908 |
+| 120 | 16.7 | 257 / 1568 | high 928, medium 640 | 66,423,908 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `blockBreak` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check172 7d1bd50927de 0.172.0 7.7 blockBreak`.
+
+![Cross fractures and broken returns at 7.7 s, 0.171.0 left and 0.172.0 right](preview/mir-172.png)
 
 </details>

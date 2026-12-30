@@ -452,6 +452,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **A lower spur at the left bend.** Seat the back of the fin on the final triangles after bedding. Preserve the shared crest, toe and lip indices. Use joinFin to compare the lower spur with the previous shoulder. [See 0.171.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v171).
 
+**Cross fractures and broken returns.** Use blockBreak with or without joinFin. Keep the toe, lip and outer seating row fixed and rebuild the root set on the selected triangles. [See 0.172.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v172).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -926,6 +926,43 @@ export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms
   },dispose(){root.removeFromParent();g.dispose()}};
 }
 
+// An oblique return crosses the existing cleavage. Displace whole panels
+// and carve narrow joints in the same indexed surface. Keep every anchor
+// row under the lip and the final row of shoulder seats unchanged.
+export function blockReturns(T,wall,bend,base){
+  const g=base.clone(),p=g.attributes.position,c=g.attributes.color,random=field(173);
+  for(const {start,end,form,at,side,stride} of wall.ranges){
+    const {bed,tilt}=rockUnit(at,side),n=(end-start)/stride;
+    const width=Math.max(4.8,bed*.84);
+    for(let row=1;row<n-1;row++){
+      const edge=Math.min(1,Math.min(row,n-1-row)/5);
+      for(let j=7;j<stride-1;j++){
+        const k=start+stride*row+j,d=-p.getZ(k),y=p.getY(k);
+        const radial=side*(p.getX(k)-bend(d));
+        const dip=d-(.29+tilt)*y+(.21+.09*side)*radial;
+        const phase=(dip-at)/width+random(at,side);
+        const block=Math.floor(phase),step=phase-block;
+        const chunk=random(block,at),endWeight=Math.min(1,(j-6)/3,(14-j)*.5);
+        const fracture=Math.max(0,1-5.8*Math.min(step,1-step));
+        const loss=chunk<.24?1:0;
+        const crest=form==="fin"?1:form==="shelf"?.62:.41;
+        const weight=edge*endWeight*Math.min(1,Math.max(0,(y+1)/7));
+        const depth=weight*(fracture*(3.3+chunk*2.8)+loss*4.1+(chunk-.48)*4.8);
+        const lower=(fracture*6.8+loss*7.8+(chunk-.57)*6.6)*crest;
+        const shoulder=at===1103 && d>1075 && d<1111;
+        const gap=shoulder?Math.max(0,1-Math.abs(d-1090+.22*(y-21))/4.8):0;
+        const s=d+weight*(chunk-.5)*1.4;
+        p.setXYZ(k,bend(s)+side*Math.max(23.5,radial+depth+gap*weight*5.2),
+          Math.min(38,y-weight*(lower+gap*11)), -s);
+        const shade=1-weight*(.29*fracture+.18*gap+.08*loss);
+        c.setXYZ(k,c.getX(k)*shade,c.getY(k)*shade,c.getZ(k)*shade);
+      }
+    }
+  }
+  g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+  return g;
+}
+
 // Project the backslope onto the actual bedded bank triangles. Unlike the
 // analytic terrain sampler, these include the local ribs and bench offsets.
 export function bankShoulder(T,wall,terrain,bend){

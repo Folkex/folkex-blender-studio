@@ -1,5 +1,5 @@
 {
-  "version": "0.171.0",
+  "version": "0.172.0",
   "source": "current build",
   "records": [
     {
@@ -8,9 +8,9 @@
       "still": 7.6,
       "fps": 30,
       "frames": 240,
-      "png": "f1f8aa5582d3557a2ef727c72b01c97744f33a60ddca88147d4961f3bd43824b",
-      "mp4": "e330212241c6ebec4d8d95456b562055496c7f05e37784a6f155304ceda18d23",
-      "demo": "478f228eef859d57bc4748c7c1b85c1f684b1999e0b80eafb71f1f6e51877826"
+      "png": "3b3b74a2705ce5760b352cf86e47c3f17e479f20d50b169a159da174c9cee057",
+      "mp4": "ed9ccf190a591350ea30f259d07e0e9e5faca21c38ae53bcaa28a29d3f55a61a",
+      "demo": "e4dc140e539bb5a294aaa54564bd31fa5797a4d529d9b2ead81ea73211589edc"
     },
     {
       "scene": "coast",

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import assert from "node:assert/strict";
 import * as T from "three";
-import {highlands, ridgeline, riverScarps, bankShoulder, bedding, bankForms}
+import {highlands, ridgeline, riverScarps, bankShoulder, blockReturns, bedding, bankForms}
   from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 
@@ -36,6 +36,21 @@ try {
     }
   }
   assert.ok(changed>160 && clearance>23.499);
+  const blocks=blockReturns(T,wall,bend,geom);
+  const bp=blocks.attributes.position;
+  assert.deepEqual(blocks.index.array,geom.index.array);
+  for(const site of wall.ranges){
+    let moved=0;
+    for(let i=site.start;i<site.end;i++){
+      const row=(i-site.start)%site.stride;
+      const delta=bp.getY(i)-p.getY(i);
+      if(row<7||row===14)assert.equal(delta,0);
+      if(delta!==0)moved++;
+      assert.ok(site.side*(bp.getX(i)-bend(-bp.getZ(i)))>23.499);
+    }
+    assert.ok(moved>0);
+  }
+  blocks.dispose();
   const roots=shelfRoots(T,wall,bend);
   assert.ok(roots.length>0);
   let error=0;

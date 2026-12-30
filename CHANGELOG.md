@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.172.0 · Cross fractures and broken returns · 30 December 2026
+
+- Broke the broad fin, shelf and fan planes into uneven panels on both banks. The second joint direction continues behind the crest and leaves intact stone between losses.
+- [Matched image, film and timings](docs/interactive.md#v172).
+
 ## 0.171.0 · A lower spur at the left bend · 30 December 2026
 
 - Cut a hollow across the upper fin, extended a lower spur into the left bank and resampled the shelf vegetation on the new surface.

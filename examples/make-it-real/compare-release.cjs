@@ -108,6 +108,18 @@ function survey(T,renderer,game){
       m.dispose();
       return;
     }
+    let pins;
+    if(mode==="shelf"){
+      const pos=[],color=[];
+      for(const {point:[x,y,d],low} of game.shelfStudy()){
+        pos.push(x,y+.27,-d);color.push(...(low?[1,.54,.07]:[.05,.81,.48]));
+      }
+      const g=new T.BufferGeometry();
+      g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+      g.setAttribute("color",new T.Float32BufferAttribute(color,3));
+      pins=new T.Points(g,new T.PointsMaterial({size:6,vertexColors:true,sizeAttenuation:false}));
+      frame.add(pins);
+    }
     const depth=mode==="depth"||mode==="debris";
     const flat=mode==="outline",mat=depth?new T.ShaderMaterial({side:T.DoubleSide,
       vertexShader:`varying float z;
@@ -135,6 +147,7 @@ function survey(T,renderer,game){
     renderer.setRenderTarget(null);renderer.render(frame,camera);
     const data=renderer.domElement.toDataURL().split(",")[1];
     for(const o of frame.children)if(o.isInstancedMesh)o.dispose();
+    if(pins){pins.geometry.dispose();pins.material.dispose()}
     mat.dispose();return data;
   };
   return game;
@@ -404,6 +417,15 @@ async function run(){
         },{i,t});
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
+    }
+    if(effect==="ledgeGrowth"){
+      for(const t of [.4,4.9,5.75,6,6.25,7.7,16.7]){
+        const data=await page.evaluate(t=>{
+          demos[1].seek(false,t);return views[1].ownerDocument.defaultView.study("shelf","chase");
+        },t);
+        fs.writeFileSync(path.join(out,"shelf-"+t+".png"),Buffer.from(data,"base64"));
+      }
+      check();
     }
     if(effect==="bankBudget"||effect==="sortedFoot"){
       for(const t of [.4,4.9,6,16.7])for(const i of [0,1]){

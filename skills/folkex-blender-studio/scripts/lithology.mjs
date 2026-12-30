@@ -39,7 +39,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   }
   const extra=maps.substrate;
   if(bendWaves.length!==4||!bendWaves.every(Number.isFinite))throw RangeError("Two river bend waves required");
-  controls.bendWaves={value:bendWaves.slice()};controls.dipGrain={value:false};controls.sortedFoot={value:false};
+  controls.bendWaves={value:bendWaves.slice()};controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
@@ -65,7 +65,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform vec4 bendWaves;
-      uniform bool dipGrain,sortedFoot;
+      uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
@@ -356,6 +356,11 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           vec3 dust=mix(vec3(.12,.092,.071),vec3(.22,.18,.125),pore);
           vec3 strataTint=mix(slate,dust,ledge*.78);
           strataTint=mix(strataTint,vec3(.062,.084,.043)*(.74+.53*props.r),moss);
+          if(ledgeGrowth){
+            float cover=.5+.31*sin(-.163*site.z+.062*site.x)+.19*sin(-.49*site.z);
+            float soil=smoothstep(.33,.71,cover*max(axis.y,0.)+.12*(bedrock.g-.5));
+            strataTint=mix(strataTint,vec3(.075,.059,.032)*(.8+.45*props.b),soil*smoothstep(3.4,6.,site.y));
+          }
           strataTint*=mix(1.,.63,seam*.83)*(1.-.54*moisture);
           if(forestEdge){
             float matting=smoothstep(.28,.78,bedrock.b+.25*props.r);
@@ -408,6 +413,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     if(!Number.isInteger(channel)||channel<0||channel>3)throw RangeError("Rock channel");
     controls.rockView.value=channel;
   },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
+    controls.ledgeGrowth.value=!!(surface.ledgeGrowth&&surface.forest&&surface.cleavage);
     controls.sortedFoot.value=!!surface.sortedFoot;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;

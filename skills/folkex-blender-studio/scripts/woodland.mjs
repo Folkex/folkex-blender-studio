@@ -789,6 +789,55 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=f
 }
 
 // Regenerate after sculpting the banks. Clumps follow sheltered ledges and avoid open shore.
+// The wall is in route coordinates. Probe from the open sky so a shelf
+// under a projecting nose cannot recruit a tree. Keep the hit for QA.
+export function shelfRoots(T,wall,centre){
+  const g=wall.root.geometry,v=g.attributes.position,noise=field(613);
+  const ray=new T.Ray(new T.Vector3(),new T.Vector3(0,-1,0));
+  const roots=[],bins=new Map(),index=g.index.array;
+  const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),cross=new T.Vector3(),n=new T.Vector3();
+  const cell=z=>Math.floor(z/5);
+  for(let k=0;k<index.length;k+=3){
+    const p=v.getZ(index[k]),q=v.getZ(index[k+1]),r=v.getZ(index[k+2]);
+    for(let j=cell(Math.min(p,q,r));j<=cell(Math.max(p,q,r));j++){
+      if(!bins.has(j))bins.set(j,[]);
+      bins.get(j).push(k);
+    }
+  }
+  function top(x,z){
+    ray.origin.set(x,g.boundingBox.max.y+1,z);
+    let highest=-Infinity,triangle=-1,up=0;
+    for(const k of bins.get(cell(z))||[]){
+      a.fromBufferAttribute(v,index[k]);b.fromBufferAttribute(v,index[k+1]);c.fromBufferAttribute(v,index[k+2]);
+      if(!ray.intersectTriangle(a,b,c,false,cross)||cross.y<=highest)continue;
+      highest=cross.y;triangle=k/3;
+      up=T.Triangle.getNormal(a,b,c,n).y;
+    }
+    return {y:highest,triangle,up};
+  }
+  for(const {side,start,end,stride,at} of wall.ranges){
+    const rows=(end-start)/stride;
+    for(let i=3;i<rows-2;i++){
+      const row=start+i*stride;
+      for(const step of [10,11,12]){
+        const k=row+step,seed=noise(k,at),mix=.12+.74*seed;
+        const x=v.getX(k)*mix+v.getX(k-1)*(1-mix);
+        const d=-v.getZ(k)*mix-v.getZ(k-1)*(1-mix);
+        const shelter=.5+.31*Math.sin(.163*d+.062*x)+.19*Math.sin(.49*d);
+        if(shelter<.33||Math.abs(x-centre(d))<29||Math.abs(d-at)<4.2)continue;
+        const {y,triangle,up}=top(x,-d);
+        if(triangle<0||index[triangle*3]<start||index[triangle*3]>=end)continue;
+        const soil=shelter*up;
+        if(up<.68||y<3.4||soil<.32||seed>soil+.18)continue;
+        const low=step===10||soil<.47||noise(at,k)<.29;
+        if(roots.some(r=>Math.hypot(x-r.point[0],d-r.point[2])<(low?1.06:3.3)))continue;
+        const h=low?.76+soil*2.1:4.4+soil*6.7;
+        roots.push({point:[x,y,d,h,up],triangle,soil,low,side,at});
+      }
+    }
+  }
+  return roots;
+}
 export function ledgeSite(x,h,d,up,coast,patch,centre=0){
   if(![x,h,d,up,patch,centre].every(Number.isFinite))return false;
   return up>=(coast?.54:.65)&&h>(coast?4:3.1)&&h<(coast?105:75)&&

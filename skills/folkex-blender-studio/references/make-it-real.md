@@ -420,6 +420,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Wind-shaped tree crowns.** Regenerate the nursery with `forest_kit.py` in offline Blender. Use `branchData(kind,true)` for the exposed kit or enable `ridgeCrowns` with `needles`. `woodland.sprays(enabled,true)` picks the same meshes for foliage and shadow. Keep the second argument false for the earlier kit. [See 0.160.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v160).
 
+**Sheltered groves above the channel.** Run `shelfRoots(T,wall,centre)` after finalizing the wall geometry in route coordinates. Feed the returned points to `woodland` and use `ledgeGrowth` with `forest` and `cleavage`. Rebuild the sites when the mesh changes. Keep the channel and steep overhangs bare. [See 0.161.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v161).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

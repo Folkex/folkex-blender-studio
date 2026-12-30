@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.161.0 · Sheltered groves above the channel · 30 December 2026
+
+- Trees and shrubs take root on the actual fractured mesh. A shared shelter field breaks up litter on sloping ledges and reserves a clear chute through each grove.
+- [Matched image, film and timings](docs/interactive.md#v161).
+
 ## 0.160.0 · Wind-shaped tree crowns · 30 December 2026
 
 - Eight additional editable trees give young leaders, mature conifers and storm-damaged crowns distinct asymmetry. The original root frame, wind timing and shadow geometry are shared.

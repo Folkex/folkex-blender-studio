@@ -130,3 +130,21 @@ for(const split of [false,true])test((split?"Fractured ":"")+"Banks contain thre
   assert.ok(chips.root.count>100);
   chips.dispose();wall.dispose();surface.dispose();
 });
+
+import {shelfRoots} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("River roots touch exposed final faces above the bare chutes",()=>{
+  const mat=new T.MeshBasicMaterial({side:T.DoubleSide});
+  const wall=riverScarps(T,bend,mat,riverSites,true,true,true),g=wall.root.geometry;
+  const roots=shelfRoots(T,wall,bend);
+  for(const side of [1,-1])for(const low of [true,false]){
+    assert.ok(roots.filter(r=>r.side===side&&r.low===low).length>=4);
+  }
+  for(const {point:[x,y,d,h,up],triangle,at} of roots){
+    const p=new T.Vector3(x,y,-d);
+    const face=new T.Triangle(...[0,1,2].map(i=>new T.Vector3().fromBufferAttribute(
+      g.attributes.position,g.index.getX(triangle*3+i))));
+    assert.ok(face.closestPointToPoint(p,new T.Vector3()).distanceTo(p)<1e-5);
+    assert.ok(up>=.68&&h>0&&y>=3.4&&Math.abs(d-at)>=4.2&&Math.abs(x-bend(d))>=29);
+  }
+  wall.dispose();mat.dispose();
+});

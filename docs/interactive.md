@@ -136,6 +136,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.158.0](#v158) | Mineral grain follows the river dip | [Still](preview/mir-158.png) · [Movie](video/mir-158.mp4?raw=1) | 20.0 → 20.1 |
 | [0.159.0](#v159) | Broken rock at the waterline | [Still](preview/mir-159.png) · [Movie](video/mir-159.mp4?raw=1) | 20.0 → 20.2 |
 | [0.160.0](#v160) | Wind-shaped tree crowns | [Still](preview/mir-160.png) · [Movie](video/mir-160.mp4?raw=1) | 16.7 → 16.7 |
+| [0.161.0](#v161) | Sheltered groves above the channel | [Still](preview/mir-161.png) · [Movie](video/mir-161.mp4?raw=1) | 16.7 → 16.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5388,3 +5389,57 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `ridgeCrowns` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check160 73d17f9d0a67 0.160.0 0.4 ridgeCrowns`.
 
 ![Wind-shaped tree crowns at 0.4 s, 0.159.0 left and 0.160.0 right](preview/mir-160.png)
+
+<a id="v161"></a>
+
+## 0.161.0 · Sheltered groves above the channel
+
+**[chase · 20 s comparison video](video/mir-161.mp4?raw=1)** · 0.160.0 → 0.161.0 · Still at 6 s.
+
+Trees and shrubs take root on the actual fractured mesh. A shared shelter field breaks up litter on sloping ledges and reserves a clear chute through each grove. Inspect the bend at 6 s. Check rooted shrubs and the open centre of each stand at 4.9 and 16.7 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.160.0 | 13.3 | 16.7 | 163 / 1595 | 2,775,863 | 215 | 86.6% |
+| 0.161.0 | 13.3 | 16.7 | 234 / 1509 | 2,782,985 | 223 | 87.7% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.160.0 | 1 | 10.0 | 16.6 | 67 / 1854 | 83.6% |
+| 0.160.0 | 2 | 13.3 | 16.7 | 163 / 1595 | 86.6% |
+| 0.160.0 | 3 | 13.3 | 16.7 | 144 / 1658 | 82.7% |
+| 0.161.0 | 1 | 13.3 | 16.7 | 106 / 1658 | 82.3% |
+| 0.161.0 | 2 | 13.3 | 16.7 | 234 / 1509 | 87.7% |
+| 0.161.0 | 3 | 13.3 | 16.7 | 164 / 1633 | 82.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (541 frames) · Medium 13.3 ms (442 frames) · High 16.7 ms (311 frames) · Ultra 16.8 ms (295 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 133 late intervals in 1710. Tier counts {'high': 1710}.
+
+[2.6 s](preview/mir-161-at-2.6.png) · [4.9 s](preview/mir-161-at-4.9.png) · [12 s](preview/mir-161-at-12.png) · [16.7 s](preview/mir-161-at-16.7.png) · [Right bank root candidates](preview/mir-161-shelf-0.4.png) · [Left bank root candidates](preview/mir-161-shelf-7.7.png) · [Tree and shrub sites at the exit](preview/mir-161-shelf-16.7.png)
+
+At 6 s, 5,092 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The root test projects vertically from above the final mesh, checks support on the returned triangle, rejects slopes below 0.68 in normal Y and keeps at least 29 m from the route centre. Soil and shelter are procedural estimates. Green marks candidate trees and amber marks low plants. Pins are raised 27 cm above their anchor to avoid depth ties. Habitat filtering can reduce the final stand. The route yielded 108 candidate anchors across 12 scarps.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 90 / 1702 | high 1702 | 66,445,416 |
+| 40 | 16.7 | 119 / 1685 | high 1685 | 66,445,416 |
+| 60 | 16.5 | 58 / 1963 | high 1963 | 66,445,416 |
+| 80 | 16.6 | 65 / 1843 | high 1843 | 66,445,416 |
+| 100 | 16.7 | 213 / 1554 | high 1554 | 66,445,416 |
+| 120 | 16.7 | 211 / 1545 | high 1545 | 66,445,416 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `ledgeGrowth` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check161 a99a8ab3cf21 0.161.0 6 ledgeGrowth`.
+
+![Sheltered groves above the channel at 6 s, 0.160.0 left and 0.161.0 right](preview/mir-161.png)

@@ -12726,5 +12726,155 @@ export const releases=[
         "frames": 267
       }
     ]
+  },
+  {
+    "id": "161",
+    "topic": "Mountain pursuit",
+    "name": "Sheltered groves above the channel",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.161.0",
+    "before": "0.160.0",
+    "after": "0.161.0",
+    "note": "Trees and shrubs take root on the actual fractured mesh. A shared shelter field breaks up litter on sloping ledges and reserves a clear chute through each grove.",
+    "tip": "Inspect the bend at 6 s. Check rooted shrubs and the open centre of each stand at 4.9 and 16.7 s.",
+    "base": "a99a8ab3cf21",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 163,
+        "frames": 1595
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 234,
+        "frames": 1509
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 67,
+          "frames": 1854,
+          "systemBusy": 83.6
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 163,
+          "frames": 1595,
+          "systemBusy": 86.6
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 144,
+          "frames": 1658,
+          "systemBusy": 82.7
+        }
+      ],
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 106,
+          "frames": 1658,
+          "systemBusy": 82.3
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 234,
+          "frames": 1509,
+          "systemBusy": 87.7
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 164,
+          "frames": 1633,
+          "systemBusy": 82.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 215,
+        "triangles": 2775863,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 223,
+        "triangles": 2782985,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1710
+      },
+      "intervals": 1710,
+      "median": 13.2,
+      "p95": 16.7,
+      "missed": 133
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 541
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 442
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 311
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.8,
+        "frames": 295
+      }
+    ]
   }
 ];

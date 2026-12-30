@@ -1,4 +1,4 @@
-# Folkex Studio · candidate 0.176.0
+# Folkex Studio · candidate 0.177.0
 
 [Review a motion change](../skills/folkex-blender-studio/references/motion-review.md) or [run the isolated Blender checks](workflows.md#verification). The motion guide patch retained the preceding gallery and timing records. Only the guide and its links ship with the skill. The 39 experiments and their runner live in the source tree.
 
@@ -6,9 +6,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.176.0](interactive.md#v176) · [0.170 validation on three routes](interactive.md#0170-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.177.0](interactive.md#v177) · [0.170 validation on three routes](interactive.md#0170-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.176.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [140 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.170 offline gallery with 139 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.177.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [141 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.170 offline gallery with 139 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
@@ -18,7 +18,7 @@ Latest study [version 0.176.0](interactive.md#v176) · [0.170 validation on thre
 
 ## Interactive graphics
 
-### Make It Real 0.176.0
+### Make It Real 0.177.0
 
 [See the three before and after comparisons](../README.md#make-it-real) or [rebuild the stills and films](../examples/make-it-real/README.md#before-and-after-for-each-release). This patch changes presentation and skill instructions. The gallery and rendering measurements still refer to 0.170.0.
 

@@ -550,14 +550,15 @@ async function run(){
       }
       check();
     }
-    if(["blockBreak","joinFin","skyBlocks","yards","surgePools","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+    if(["blockBreak","alpineFlow","joinFin","skyBlocks","yards","surgePools","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=["surgePools","seaSteps","inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
+      if(effect==="alpineFlow")targets.push(12,19.25);
       if(effect==="blockBreak")targets.push(5.75,6.25,7.7,12,14.25);
       if(effect==="joinFin")targets.push(7.35,7.7,7.95,12);
       if(effect==="parcels")targets.push(5.8);
       if(effect==="yards"||effect==="skyBlocks")targets.push(3.9,11.5);
       if(["crests","ribs","riverScarps","bankJoints","bankForms","cleavage"].includes(effect))targets.push(5.75,6.25,7.7,12);
-      for(const t of targets)for(const mode of ["crests","ribs","riverScarps","bankJoints","bankForms","cleavage","joinFin","blockBreak"].includes(effect)?["clay","outline","depth",...(effect==="bankJoints"?["debris"]:[])]:["clay","outline"]){
+      for(const t of targets)for(const mode of ["crests","ribs","riverScarps","bankJoints","bankForms","cleavage","joinFin","blockBreak","alpineFlow"].includes(effect)?["clay","outline","depth",...(effect==="bankJoints"?["debris"]:[])]:["clay","outline"]){
         for(const i of [0,1]){
           const data=await page.evaluate(({i,t,mode,scene})=>{
             demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study(mode,scene);

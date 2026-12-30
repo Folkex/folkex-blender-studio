@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.177.0 · Connected gullies and sheltered snow · 30 December 2026
+
+- Cut branching channels across the upper flanks. Snow collects inside sheltered gullies and thins on sunlit rock. Root triangles stay protected.
+- [Matched image, film and timings](docs/interactive.md#v177).
+
 ## 0.176.0 · Sheltered stands and litter along the slopes · 30 December 2026
 
 - Aligned the conifer groups, lower shrubs and leaf litter with a shared hillside contour. The dry chute stays open. A crown-area limit controls overlapping patches.

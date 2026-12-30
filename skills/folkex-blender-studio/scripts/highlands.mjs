@@ -752,13 +752,22 @@ export function wallRib(d,x,y,bare=false){
   return [side*(r+w*(25*slot-26*rib+13*undercut)),
     y+w*(10*rib-28*slot-8*undercut+5*Math.sin(.027*u))];
 }
+// Two tributaries draining towards each group of lower scarps. The
+// material evaluates the same metre field after the vertex displacement.
+export function upperChannels(d,x){
+  const side=Math.sign(x),across=Math.abs(x);
+  const u=d-.39*across+13*Math.sin(across*.022+side);
+  const first=Math.abs(Math.sin(u*.0143+side*.22));
+  const second=Math.abs(Math.sin((u+.55*across)*.0224-side*.61));
+  return Math.max(0,1-Math.min(first*2.43,second*3.1));
+}
 export function bedding(valley,bend,split=false){
   const skins=valley.root.children.slice(0,2).map(({geometry:g})=>{
     const {position:v,normal:n}=g.attributes;
     const initial=v.array.slice(),cut=initial.slice(),jointed=split?initial.slice():null;
     const fluted=split?initial.slice():null;
     const color=g.attributes.color,base=split&&color?color.array.slice():null;
-    const relief=base?.slice();
+    const relief=base?.slice(),drained=fluted?.slice(),oxide=base?.slice();
     for(let i=0;i<v.count;i++){
       const d=-v.getZ(i),origin=bend(d);
       const [x,h]=bedSection(d,v.getX(i)-origin,v.getY(i),Math.abs(n.getY(i)));
@@ -790,17 +799,35 @@ export function bedding(valley,bend,split=false){
           const tint=Math.max(.48,Math.min(1.23,1+(Math.abs(x)-Math.abs(rx))*.019));
           for(let k=0;k<3;k++)relief[i*3+k]*=tint;
         }
+        const flow=upperChannels(d,rx);
+        const gain=guard[i]?0:Math.max(0,Math.min(1,(ry-55)/69,(337-ry)/84,(Math.abs(rx)-114)/83));
+        // Only the middle and upper flank moves. The outer ridge and
+        // any corner shared with a potential root remain on the old grid.
+        drained[3*i]=fluted[3*i]+Math.sign(rx)*gain*(13.5*flow-2.2);
+        drained[3*i+1]=ry-gain*(flow*16.4-1.6);
+        if(oxide)for(let k=0;k<3;k++)oxide[3*i+k]=relief[3*i+k]*(1-gain*flow*.37);
+      }
+      // A rib can flatten an originally steep face enough to admit a
+      // tree. Protect the final planting surface as well as the source
+      // slope. Include the high corner of every triangle crossing 111 m.
+      for(let j=0;j<ids.length;j+=3){
+        const a=ids[j],b=ids[j+1],c=ids[j+2];
+        if(Math.min(fluted[a*3+1],fluted[b*3+1],fluted[c*3+1])>111)continue;
+        for(const k of [a,b,c]){
+          drained[3*k]=fluted[3*k];drained[3*k+1]=fluted[3*k+1];
+          if(oxide)for(let v=0;v<3;v++)oxide[3*k+v]=relief[3*k+v];
+        }
       }
     }
     // Flat shading derives its normals from the final triangle. Keep planting normals untouched.
     return active=>{
-      if(base){color.array.set(active===3?relief:base);color.needsUpdate=true}
-      v.array.set(active===3?fluted:active===2?jointed:active?cut:initial);v.needsUpdate=true;g.computeBoundingSphere();
+      if(base){color.array.set(active===4?oxide:active===3?relief:base);color.needsUpdate=true}
+      v.array.set(active===4?drained:active===3?fluted:active===2?jointed:active?cut:initial);v.needsUpdate=true;g.computeBoundingSphere();
     };
   });
   let last=false;
-  function update(active,faults=false,ribs=false){
-    const state=active?(split&&faults?(ribs?3:2):1):0;
+  function update(active,faults=false,ribs=false,channels=false){
+    const state=active?(split&&faults?(ribs?(channels?4:3):2):1):0;
     if(last===state)return;
     last=state;skins.forEach(change=>change(last));
   }

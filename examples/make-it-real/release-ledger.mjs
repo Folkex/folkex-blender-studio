@@ -15128,5 +15128,155 @@ export const releases=[
         "frames": 479
       }
     ]
+  },
+  {
+    "id": "177",
+    "topic": "Mountain pursuit",
+    "name": "Connected gullies and sheltered snow",
+    "demo": "chase",
+    "time": 16.7,
+    "release": "0.177.0",
+    "before": "0.176.0",
+    "after": "0.177.0",
+    "note": "Cut branching channels across the upper flanks. Snow collects inside sheltered gullies and thins on sunlit rock. Root triangles stay protected.",
+    "tip": "Trace the snow across the upper third of the valley. The windward wall breaks the snow into patches as the route turns.",
+    "base": "86ad99c90105",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 1,
+        "frames": 2764
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 3,
+        "frames": 2889
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2764,
+          "systemBusy": 56.3
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 2773,
+          "systemBusy": 38.3
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 7,
+          "frames": 2596,
+          "systemBusy": 46.3
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 2945,
+          "systemBusy": 41
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 2889,
+          "systemBusy": 40.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2587,
+          "systemBusy": 43.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 254,
+        "triangles": 3111778,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 254,
+        "triangles": 3111778,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2676
+      },
+      "intervals": 2676,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 4
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 707
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 745
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 406
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 439
+      }
+    ]
   }
 ];

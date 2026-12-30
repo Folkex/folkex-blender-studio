@@ -42,6 +42,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   controls.bendWaves={value:bendWaves.slice()};controls.driftBeds={value:false};
   controls.seepFoot={value:false};
   controls.groveSoil={value:false};
+  controls.alpineFlow={value:false};
   controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
@@ -71,6 +72,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool driftBeds;
       uniform bool seepFoot;
       uniform bool groveSoil;
+      uniform bool alpineFlow;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -303,6 +305,20 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             float flake=upper*(.1+.58*lip+.33*hollow+.13*aspect+.18*props.b)+.21*high;
             float ribbon=channel*channel*(.14+.44*hollow)*(.34+.66*lip);
             float snow=smoothstep(.68,1.22,flake+upper*ribbon)*(.42+.58*lip);
+            if(alpineFlow){
+              float route=-site.z;
+              float flank=site.x-bendWaves.x*sin(route*bendWaves.y)-bendWaves.z*sin(route*bendWaves.w);
+              float aspectSign=sign(flank),reach=abs(flank);
+              float u=route-.39*reach+13.*sin(.022*reach+aspectSign);
+              float mainRun=abs(sin(.0143*u+.22*aspectSign));
+              float branch=abs(sin(.0224*(u+.55*reach)-.61*aspectSign));
+              float gully=max(0.,1.-min(2.43*mainRun,3.1*branch));
+              float drift=clamp(.65*gully+.34*hollow+.25*pockets.b-.26*aspect,0.,1.);
+              float limit=smoothstep(109.,241.,altitude+106.*drift-44.*aspect);
+              float load=smoothstep(.19,.8,.55*lip+.7*drift+.17*props.b);
+              snow=limit*load*(.45+.55*lip);
+              channel=max(channel,gully*upper);
+            }
             float wetToe=channel*smoothstep(1.,8.,site.y)*(1.-smoothstep(72.,149.,altitude));
             wet=max(wet,.76*wetToe);
             vec3 spurs=mix(granite,vec3(.16,.144,.132),.22)*(.48+.52*props.r);
@@ -490,6 +506,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.driftBeds.value=!!surface.driftBeds;
     controls.seepFoot.value=!!surface.seepFoot;
     controls.groveSoil.value=!!surface.groveSoil;
+    controls.alpineFlow.value=!!surface.alpineFlow;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);

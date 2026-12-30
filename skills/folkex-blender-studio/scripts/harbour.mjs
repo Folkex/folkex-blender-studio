@@ -843,6 +843,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const occupied={value:false},activeProfile={value:profile};
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
+  const recessView={value:false},viewOffset={value:0};
   const wallFinish={value:false};
   const baySections={value:false},suiteLights={value:false},skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
@@ -851,6 +852,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   mass.material.onBeforeCompile=shader=>{
     shader.uniforms.inhabited=occupied;shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
     shader.uniforms.suiteLights=suiteLights;shader.uniforms.baySections=baySections;
+    shader.uniforms.recessView=recessView;shader.uniforms.viewOffset=viewOffset;
     shader.uniforms.wallFinish=wallFinish;
     shader.uniforms.skinWear=skinWear;
     shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
@@ -861,7 +863,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
     shader.vertexShader="attribute float useCode;varying float buildingUse;uniform bool useBays;uniform highp sampler2D arcTable;attribute vec4 wallCount;attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nbuildingUse=useCode;skin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));if(useBays){if(wallCount.z>0.){int column=int(round(uv.x*wallCount.z/3.));roomUV.x=texelFetch(arcTable,ivec2(column,int(wallCount.w)),0).r;}else roomUV.x=uv.x*(abs(normal.x)>.5?wallCount.y:wallCount.x);}tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
-    shader.fragmentShader="uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
+    shader.fragmentShader="uniform bool recessView;uniform float viewOffset;uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
       if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
         vec3 eye=normalize(vViewPosition)*mat3(viewMatrix);
@@ -874,6 +876,13 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         float pane=edge.x*edge.y;
         float fade=1.-smoothstep(.16,.72,max(filterSize.x,filterSize.y)*2.4);
         vec3 r=reflect(-eye,wn);
+        if(recessView){
+          // Vary reflected direction by a small panel tilt. Keep local
+          // coordinates and the grouped lights fixed to the physical bay.
+          float pitch=.018*sin(dot(floor(blockKey),vec2(.62,.81))+floor(roomUV.x*.33));
+          vec3 glazing=normalize(wn+sideAxis*(pitch+viewOffset)+vec3(0.,pitch*.47,0.));
+          r=reflect(-eye,glazing);
+        }
         float facing=max(dot(eye,wn),0.);
         float fresnel=.13+.78*pow(1.-min(facing,1.),4.);
         float glint=pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),130.);
@@ -1037,6 +1046,24 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
             float slabShade=1.-smoothstep(.04,.29+filterSize.y,1.-local.y);
             float rail=max(transom*(.39+.55*office),post*(1.-.78*office));
             float detail=nearFade*(1.-smoothstep(.08,.24,max(filterSize.x,filterSize.y)));
+            if(recessView){
+              float industrial=1.-step(.5,buildingUse);
+              float division=mix(.36,.65,phase)+.07*sin(spanId*1.73);
+              float pillar=1.-smoothstep(.009,.025+filterSize.x,abs(local.x-division));
+              float trans=1.-smoothstep(.018,.046+filterSize.y,abs(local.y-.69-.14*phase));
+              rail=max(trans*(.18+.62*industrial),pillar*mix(.83,.32,office));
+              float depth=.09+.16*circuit+.07*industrial;
+              vec2 back=local+roomRay.xy*depth/max(.24,facing);
+              float side=1.-smoothstep(-.075,.08,min(back.x,1.-back.x));
+              float ceiling=smoothstep(.86,1.,back.y);
+              float blind=smoothstep(.55,.67,circuit)*smoothstep(.29,.37,local.y-.32*phase);
+              float service=step(6.,mod(cell.y+floor(phase*3.),7.))*office;
+              vec3 trim=mix(vec3(.136,.082,.049),vec3(.075,.118,.147),office);
+              vec3 passage=mix(interior,trim,side*.86);
+              passage=mix(passage,vec3(.22,.183,.135),max(.72*ceiling,.87*blind));
+              interior=mix(interior,passage*(1.-.81*service),detail);
+              sky*=.89+.09*phase;
+            }
             float windowLight=smoothstep(.49-.19*office,.63,circuit);
             vec3 lamp=mix(vec3(1.1,.66,.29),vec3(.62,.77,.93),office);
             vec3 litRoom=interior*(.29+.52*windowLight)+lamp*windowLight*open*(.14+.39*line);
@@ -1356,7 +1383,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   batch(local,decks,0xbb6643);
   batch(local,designs.flatMap(b=>b.frame),0x934531);
   batch(local,designs.flatMap(b=>b.cables),0xe5cea6,.53);
-  return {root,lots,squares,inspect(mode=0){
+  return {root,lots,squares,inspect(mode=0,offset=0){
+    viewOffset.value=offset;
     // Mode 3 holds the room groups fixed while suppressing just the local proxies.
     if(![0,1,2,3,4,5,6].includes(mode))throw RangeError("Glazing mode");
     glassView.value=mode;
@@ -1382,6 +1410,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       editionKey==="signature"?(occupied.value?harbourMap:frontageMap):
       occupied.value?fullCity:varied?revised:profile;
     standard.visible=!varied;local.visible=varied;
+    recessView.value=!!e.recessView;
     wallFinish.value=!!e.wallFinish;
     for(const {edition,regional,relief,oldBands,streetDetail,parapet} of panes){
       if(parapet)parapet.visible=wallFinish.value;

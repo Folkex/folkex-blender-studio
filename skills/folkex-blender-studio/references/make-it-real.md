@@ -470,6 +470,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Brick courses, concrete slabs and rooftop services.** Enable wallFinish with frontFinish and cladding. Typical modules are 0.285 m brick, 1.45 m concrete and 3.6 by 1.2 m roof strips. Round courses to a whole floor and fade the unresolved joints. [See 0.180.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v180).
 
+**Interior returns behind moving glass.** Enable recessView with baySections and suiteLights. Use windowView modes 1 and 2 for interior and sky. The optional offset rotates only the reflected ray during diagnostics. [See 0.181.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v181).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

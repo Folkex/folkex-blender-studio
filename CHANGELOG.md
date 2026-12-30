@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.181.0 · Interior returns behind moving glass · 30 December 2026
+
+- Set bay divisions by building use and added visible ceiling, side wall and service-floor depth inside resolved rooms. The reflected sky moves with each panel while light groups stay anchored.
+- [Matched image, film and timings](docs/interactive.md#v181).
+
 ## 0.180.0 · Brick courses, concrete slabs and rooftop services · 30 December 2026
 
 - Aligned masonry courses to floors and sill stains to bays. The exposed trim has a separate metal response. Gutter seams and roof plant break up large flat slabs.

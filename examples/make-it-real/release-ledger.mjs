@@ -15728,5 +15728,156 @@ export const releases=[
         "frames": 682
       }
     ]
+  },
+  {
+    "id": "181",
+    "topic": "Port flight",
+    "name": "Interior returns behind moving glass",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.181.0",
+    "before": "0.180.0",
+    "after": "0.181.0",
+    "note": "Set bay divisions by building use and added visible ceiling, side wall and service-floor depth inside resolved rooms. The reflected sky moves with each panel while light groups stay anchored.",
+    "tip": "Follow the lit office corner past the wing. The sky glides over fixed mullions and paired rooms.",
+    "base": "c6c45dc6f8f9",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 51,
+        "frames": 2245
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 16.5,
+        "overBudget": 68,
+        "frames": 2194
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 57,
+          "frames": 1959,
+          "systemBusy": 96.9
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 22,
+          "frames": 2372,
+          "systemBusy": 79.1
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 51,
+          "frames": 2245,
+          "systemBusy": 82.7
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 72,
+          "frames": 1978,
+          "systemBusy": 96.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 9,
+          "frames": 2891,
+          "systemBusy": 70.1
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 16.5,
+          "overBudget": 68,
+          "frames": 2194,
+          "systemBusy": 86.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 265,
+        "triangles": 1251518,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 265,
+        "triangles": 1251518,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1427,
+        "medium": 539
+      },
+      "intervals": 1966,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 103
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 940
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 506
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 331
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 349
+      }
+    ]
   }
 ];

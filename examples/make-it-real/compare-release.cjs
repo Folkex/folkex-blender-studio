@@ -380,8 +380,8 @@ async function run(){
         fs.writeFileSync(path.join(out,"plants-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="baySections"||effect==="streetLinks"){
-      const results=await page.evaluate(()=>{
+    if(["recessView","baySections","streetLinks"].includes(effect)){
+      const results=await page.evaluate(allSteps=>{
         const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
         function read(t,z){
           d.game.frontStudy(z);d.seek(false,t);
@@ -391,7 +391,16 @@ async function run(){
         }
         const rows=[];
         try{
-          for(const t of [2.55,3.9,5.8,6.5,7.7,9.1,11.5]){
+          const checkpoints=[2.55,3.9,5.8,6.5,7.7,9.1,11.5];
+          if(allSteps){
+            const seen=new Set();
+            for(let k=0;k<480;k++){
+              const t=k/24,cell=Math.floor(-d.game.pose(t).d*3.23/12);
+              if(seen.has(cell))continue;
+              seen.add(cell);checkpoints.push(t);
+            }
+          }
+          for(const t of checkpoints){
             d.seek(false,t);
             const z=-d.game.pose(t).d*3.23;
             const cut=Math.floor(z/12)*12+6;
@@ -408,11 +417,11 @@ async function run(){
           }
         }finally{d.game.frontStudy(undefined);d.seek(false,6.5)}
         return rows;
-      });
+      },effect==="recessView");
       fs.writeFileSync(path.join(out,"steps.json"),JSON.stringify(results));
       check();
     }
-    if(effect==="baySections"||effect==="suiteLights"||effect==="movingGlass"||effect==="frontFinish"){
+    if(effect==="recessView"||effect==="baySections"||effect==="suiteLights"||effect==="movingGlass"||effect==="frontFinish"){
       const observations=await page.evaluate(()=>{
         const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
         function read(t,i){
@@ -447,7 +456,20 @@ async function run(){
         fs.writeFileSync(path.join(out,name+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["baySections","suiteLights","closeGlass","movingGlass","frontFinish"].includes(effect)){
+    if(effect==="recessView"){
+      const directions=await page.evaluate(()=>{
+        const d=demos[1],v=views[1];
+        function image(mode,offset){
+          d.game.windowView(mode,offset);d.seek(false,6.5);return v.toDataURL();
+        }
+        try{
+          return {roomsFixed:image(1,-.15)===image(1,.15),skyMoves:image(2,-.15)!==image(2,.15)};
+        }finally{d.game.windowView(0)}
+      });
+      assert.ok(directions.roomsFixed&&directions.skyMoves);
+      fs.writeFileSync(path.join(out,"directions.json"),JSON.stringify(directions));
+    }
+    if(["recessView","baySections","suiteLights","closeGlass","movingGlass","frontFinish"].includes(effect)){
       for(const t of [5.8,6.5,7.7])for(const [i,mode] of ["combined","rooms","glints"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.windowView(i);d.seek(false,t);

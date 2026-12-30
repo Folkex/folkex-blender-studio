@@ -15,6 +15,21 @@ Bring a character to life. Give a product convincing materials. Match light acro
 
 ## Make It Real
 
+[![Before and after the snow rally upgrade. The same car at the same bend. Snowy branches, tire tracks and a reflection in the ice appear on the right.](docs/preview/mir-rally-before-after.png)](docs/video/mir-rally-before-after.mp4?raw=1)
+
+[Watch the snow rally · 8 seconds](docs/video/mir-rally-before-after.mp4?raw=1)
+
+[![Before and after the mountain pursuit upgrade. Two jets bank over the same river. On the right the river reflects the forest, cliffs and clouds, with two trails behind the lead jet.](docs/preview/mir-chase-before-after.png)](docs/video/mir-chase-before-after.mp4?raw=1)
+
+[Watch the mountain pursuit · 8 seconds](docs/video/mir-chase-before-after.mp4?raw=1)
+
+[![Before and after the coastal flight upgrade. The same jet crosses the channel at sunset. Bridges, towers and rippling water appear on the right.](docs/preview/mir-coast-before-after.png)](docs/video/mir-coast-before-after.mp4?raw=1)
+
+[Watch the coastal flight · 8 seconds](docs/video/mir-coast-before-after.mp4?raw=1)
+
+<details>
+<summary>Try the demos and explore the comparisons</summary>
+
 [Release comparisons · photos, video and timing](docs/interactive.md#release-comparisons) · [Latest study](docs/interactive.md#v170) · [0.170 performance](docs/interactive.md#0170-desktop-and-input-checks) · [0.155 to 0.170 with videos](docs/interactive.md#from-0155-to-0170) · [0.155 performance](docs/interactive.md#0155-desktop-and-input-checks) · [0.140 to 0.155 with videos](docs/interactive.md#from-0140-to-0155) · [Host guide](examples/make-it-real/README.md#using-make-it-real-0170-in-a-host) · [0.140 performance](docs/interactive.md#0140-desktop-and-input-checks) · [0.125 to 0.140 with videos](docs/interactive.md#from-0125-to-0140) · [0.125 performance](docs/interactive.md#0125-desktop-and-input-checks) · [0.110 to 0.125 with videos](docs/interactive.md#from-0110-to-0125) · [0.110 performance](docs/interactive.md#0110-desktop-and-input-checks) · [0.95 to 0.110 with videos](docs/interactive.md#from-095-to-0110) · [0.95 performance](docs/interactive.md#095-desktop-and-input-checks) · [0.80 to 0.95 with videos](docs/interactive.md#from-080-to-095) · [0.65 to 0.80 in three scenes](docs/interactive.md#from-065-to-080) · [All three routes from 0.50 to 0.65](docs/interactive.md#from-050-to-065) · [0.36 to 0.50](docs/interactive.md#from-036-to-050)
 
 **[Download the 0.170 offline comparison gallery](downloads/make-it-real-gallery.zip?raw=1)** · Extract the full ZIP and open `index.html`. Choose any of 134 release comparisons or five earlier studies. Drag across the same frame, read the timing and open one of four WebGL demos. The videos are hosted separately on GitHub.
@@ -159,6 +174,8 @@ The tracker estimates relative motion from visible features. Inspect the motion 
 
 The skill uses the tools available in your host. Advanced reconstruction and tracked effects need suitable source files and an editor. All comparison scenes above are original Folkex work.
 
+</details>
+
 ## Studio gallery
 
 Meet Pip. Can you spot the worried pose before you look at the mouth? Start with the ears, then watch the paws.
@@ -268,6 +285,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.170.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.170.1 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

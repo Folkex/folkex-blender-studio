@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.170.1 · Before and after in three games · 30 December 2026
+
+- Lead [Make It Real](README.md#make-it-real) with the original snow rally, mountain pursuit and coastal flight beside their fully enhanced views. Each image opens an eight-second portrait film. Expand the demos for individual releases and performance measurements.
+- Added a [repeatable capture procedure](examples/make-it-real/README.md#before-and-after-for-each-release) and release checks. The three skill packages now carry the same presentation guidance. Rendering and the 0.170 offline gallery are unchanged.
+
 ## 0.170.0 · Projected feature widths and host integration · 30 December 2026
 
 - Rebuilt the [139-pair offline gallery](downloads/make-it-real-gallery.zip?raw=1) and published [three cumulative matched films](docs/interactive.md#from-0155-to-0170) with input and frame checks.

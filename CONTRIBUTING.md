@@ -1,5 +1,7 @@
 # Contributing
 
+For every Make It Real release, [show the original game and the complete upgrade](examples/make-it-real/README.md#before-and-after-for-each-release) before the engineering comparisons. Include a matched still and a short video for each featured route. Run the gallery tests and review the actual frames before publishing.
+
 Create a focused branch, explain the visual problem and describe how another person can reproduce the result. Keep documentation, code, tests and commit messages in English.
 
 1. Keep exercises independent of private data, third-party scenes and paid resources. Supply the original generator and a focused test.

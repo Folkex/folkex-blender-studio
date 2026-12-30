@@ -1,4 +1,4 @@
-# Folkex Studio · candidate 0.170.0
+# Folkex Studio · candidate 0.170.1
 
 [Review a motion change](../skills/folkex-blender-studio/references/motion-review.md) or [run the isolated Blender checks](workflows.md#verification). The motion guide patch retained the preceding gallery and timing records. Only the guide and its links ship with the skill. The 39 experiments and their runner live in the source tree.
 
@@ -8,7 +8,7 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 Latest study [version 0.170.0](interactive.md#v170) · [0.170 validation on three routes](interactive.md#0170-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.170.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [134 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.170 offline gallery with 139 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.170.1 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [134 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.170 offline gallery with 139 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
@@ -17,6 +17,12 @@ Latest study [version 0.170.0](interactive.md#v170) · [0.170 validation on thre
 | [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 116 |
 
 ## Interactive graphics
+
+### Make It Real 0.170.1
+
+[See the three before and after comparisons](../README.md#make-it-real) or [rebuild the stills and films](../examples/make-it-real/README.md#before-and-after-for-each-release). This patch changes presentation and skill instructions. The gallery and rendering measurements still refer to 0.170.0.
+
+For each release, review the full transformation before looking at the previous build. Rebuild the affected examples using the current game. Verify the other examples against their source. Check framing on narrow screens, inspect the wipe at normal speed and confirm the links on each image. Keep all version comparisons and measurements accessible inside the technical section.
 
 ### Make It Real 0.156 to 0.170
 

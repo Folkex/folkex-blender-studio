@@ -888,6 +888,34 @@ node examples/make-it-real/verify-scenes.cjs build/review-gallery
 
 [Archived validation](../../docs/interactive.md#v36) · [Current comparisons](../../docs/interactive.md#release-comparisons).
 
+### Before and after for each release
+
+Start the [Make It Real section](../../README.md#make-it-real) with the original game beside the full upgrade. Use one linked still and one short portrait film per game. Keep only **Before** and **After** on screen. Put the individual release studies and performance tables in the expandable section. Keep the original game intact.
+
+| Game | Replay interval | Still | What to check |
+| --- | --- | --- | --- |
+| Snow rally | 6.4 to 14.4 s | 11.7 s | The rear wing stays in frame as the car leaves the ice. |
+| Mountain pursuit | 3 to 11 s | 7.6 s | Both jets, the cliff and the bend are visible. |
+| Coastal flight | 0 to 8 s | 2.7 s | The bridge, skyline and wing tips stay legible. |
+
+Use trusted standalone demos from the current build. To repeat this presentation patch, extract the [0.170 gallery](../../downloads/make-it-real-gallery.zip?raw=1) locally. The source directory must contain <code>rally/index.html</code>, <code>chase/index.html</code> and <code>coast/index.html</code>. Use Node, Playwright with Chrome, Sharp and FFmpeg with libx264. Set <code>FFMPEG</code> to the executable path if needed. The output directory must be new. Allow about 1.2 GB of free temporary space.
+
+```sh
+python -m zipfile -e downloads/make-it-real-gallery.zip build/review-gallery
+node examples/make-it-real/showcase.cjs build/review-gallery build/player-review --gallery
+```
+
+Use <code>--gallery</code> for the distributed ZIP. The tests will match each demo to the packaged HTML. Omit that flag for a newer game build.
+
+The [capture script](showcase.cjs) runs offline, waits for the assets and uses the demo's original switch and Ultra preset at each time. It checks the camera, vehicles, controls, simulation clock and HUD across 240 paired states per game. The portrait crop follows the projected aircraft wings or stays centered on the car. Both sides always receive the same crop. The labels and divider are presentation elements. The gameplay canvas is captured without the separate control panel.
+
+The 1080 × 720 still shows two 540 × 720 crops. The 810 × 1080 film runs for eight seconds at 30 fps. A wipe from 1.3 to 2.5 seconds reveals the enhanced game without changing the replay time. Capture speed does not measure gameplay performance. Continue the independent tests below.
+
+1. Review the still and the entire film at playback speed. Inspect the turn, both ends of the wipe and the midpoint. If the subject clips, fix the shared crop and rerun. To inspect a single route, append <code>chase</code>, <code>coast</code> or <code>rally</code> to the command with a new output folder.
+2. For every release, regenerate the changed routes. Carry forward an unchanged route only after matching its demo digest and checking the still and film. Use the current demos even when the downloadable engineering gallery follows a separate schedule.
+3. After review, copy each approved PNG into <code>docs/preview/</code> and MP4 into <code>docs/video/</code> under its existing name. A complete run produces a new [showcase.json](showcase.json) in the output folder. Copy it beside the script after checking the three comparison records and package version. Keep intermediate frames, local paths and encoder logs out of Git.
+4. Run <code>python -m unittest discover -s tests -p "test_gallery.py"</code>. Confirm all three links in the rendered README. Preserve the original evidence and technical timings for each release.
+
 ### Release comparisons
 
 Use the dependencies under Interactive review plus an FFmpeg build with libx264 and MJPEG decoding on PATH or in `FFMPEG`. From the root run the command below against a trusted local checkout with the earlier commit in its history. Replace the arguments after the script name with those supplied for each [release](../../docs/interactive.md#release-comparisons). The earlier scene and its local imports are read from Git. Both views share the same installed Three.js version. Always use an unused output folder.

@@ -1,6 +1,8 @@
 # Make It Real · interactive graphics
 
-These are original WebGL studies. Each pair uses one clock, one camera and the same simulation state. Images are shown at 960 × 540 per side. The performance figures below measure browser callback intervals on the specified desktop. They include scheduling and refresh effects. They cannot establish GPU time or phone performance.
+These are original WebGL studies. Each pair uses one clock, one camera and the same simulation state. The release studies below show 960 × 540 images per side. The performance figures below measure browser callback intervals on the specified desktop. They include scheduling and refresh effects. They cannot establish GPU time or phone performance.
+
+[See the full upgrade in all three games](../README.md#make-it-real) · [Capture a before and after film](../examples/make-it-real/README.md#before-and-after-for-each-release)
 
 ## Release comparisons
 

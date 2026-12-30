@@ -140,6 +140,12 @@ blender --background --factory-startup --disable-autoexec --offline-mode --pytho
 
 ## Interactive scenes, games and web graphics
 
+### Present the complete change
+
+For each game release, show the original game beside the fully enhanced result first. Use a clear matched still and a short, silent clip that reveals the upgrade during continuous motion. Show only Before and After on the artwork. Keep the input, simulation time, camera, vehicle pose and crop identical. Preserve gameplay and the live HUD. Check its state separately when capturing the game canvas.
+
+Use footage from the actual game with permission. Never weaken the original or add effects solely to the enhanced recording. If the original is missing, flag the missing source before comparing. Check all frames through the reveal, including rapid turns. Keep timings, diagnostic views and previous releases in the technical review. See the [three published examples](https://github.com/Folkex/folkex-blender-studio#make-it-real).
+
 ### Moving scene procedure
 
 1. Establish metres per unit and preserve the collision sampler. Shape one visual bank. Check wing clearance, its neutral silhouette and the water boundary before adding surface detail.

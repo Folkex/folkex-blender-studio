@@ -10,6 +10,54 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class GalleryTests(unittest.TestCase):
+    def test_full_game_comparisons_lead_each_release(self):
+        from PIL import Image
+
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        section = readme.split("## Make It Real\n", 1)[1].split("## Studio gallery", 1)[0]
+        front, details = section.split("<details>", 1)
+        self.assertTrue(details.rstrip().endswith("</details>"))
+        self.assertIn("docs/interactive.md#release-comparisons", details)
+        self.assertNotIn("docs/interactive.md", front)
+        self.assertIn("For games, lead with the original", (
+            ROOT / "skills/folkex-blender-studio/SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("### Present the complete change", (
+            ROOT / "skills/folkex-blender-studio/references/make-it-real.md").read_text(encoding="utf-8"))
+        self.assertEqual(front.count("[!["), 3)
+        records = json.loads((ROOT / "examples/make-it-real/showcase.json").read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / "directory/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(records["version"], manifest["version"], "Review the three games for this release")
+        self.assertCountEqual([r["scene"] for r in records["records"]], ["chase", "coast", "rally"])
+        self.assertIn(records["source"], ("downloads/make-it-real-gallery.zip", "current build"))
+
+        for entry in records["records"]:
+            scene = entry["scene"]
+            with self.subTest(scene=scene):
+                name = f"mir-{scene}-before-after"
+                png, film = f"docs/preview/{name}.png", f"docs/video/{name}.mp4"
+                self.assertIn(f"]({png})]({film}?raw=1)", front)
+                self.assertEqual(entry["frames"], 240)
+                self.assertEqual(entry["fps"], 30)
+                self.assertLessEqual(entry["start"], entry["still"])
+                self.assertLess(entry["still"], entry["start"] + entry["frames"] / entry["fps"])
+                self.assertRegex(entry["demo"], r"^[a-f0-9]{64}$")
+                if records.get("source") == "downloads/make-it-real-gallery.zip":
+                    with zipfile.ZipFile(ROOT / records["source"]) as gallery:
+                        self.assertEqual(sha256(gallery.read(scene + "/index.html")).hexdigest(), entry["demo"])
+                self.assertEqual(sha256((ROOT / png).read_bytes()).hexdigest(), entry["png"])
+                with Image.open(ROOT / png) as pair:
+                    self.assertEqual(pair.size, (1080, 720))
+                    self.assertFalse(pair.getexif())
+                    left = pair.crop((0, 80, 539, 720))
+                    right = pair.crop((540, 80, 1079, 720))
+                    self.assertNotEqual(left.tobytes(), right.tobytes())
+                media = (ROOT / film).read_bytes()
+                self.assertEqual(sha256(media).hexdigest(), entry["mp4"])
+                self.assertEqual(media[4:8], b"ftyp")
+                self.assertIn(b"avc1", media)
+                self.assertLess(media.index(b"moov"), media.index(b"mdat"))
+                self.assertNotIn(b"soun", media[:media.index(b"mdat")])
+
     def test_offline_release_uses_the_published_frames_and_only_expected_members(self):
         from PIL import Image
         pairs = [f"preview/mir-{name}.webp" for name in ("replay", "rally", "harbour", "pursuit", "forest")]
@@ -93,12 +141,20 @@ class GalleryTests(unittest.TestCase):
         docs = (ROOT / "docs/interactive.md").read_text(encoding="utf-8")
         last = json.loads((ROOT / "directory/plugin.json").read_text(encoding="utf-8"))["version"]
         # A skill-only patch must preserve its parent gallery and measurement history.
-        if last == "0.119.1":
-            self.assertEqual(ledger[-1]["release"], "0.119.0")
-            self.assertEqual(sha256(script.encode("utf-8")).hexdigest(),
-                             "c11ea144f552176f74370918a5bedac321992f145982b43b251a7e9c6eaa1dbf")
+        patches = {
+            "0.119.1": ("0.119.0",
+                        "c11ea144f552176f74370918a5bedac321992f145982b43b251a7e9c6eaa1dbf",
+                        "28d725f7a3b81e31b34ae1c95126c43e51cfe6b6ba5ea6a9ce9eae09fbb832cf"),
+            "0.170.1": ("0.170.0",
+                        "061780c1b1093afb28c349b47f22cfe6ceb1224d3bfe2e6c23b59b3d02cfa876",
+                        "edd1e9d6a1640757134ebe4af1c0e8c8cc9a6fec76b7a567b9f3fb5cc623d406"),
+        }
+        if last in patches:
+            parent, ledger_hash, gallery_hash = patches[last]
+            self.assertEqual(ledger[-1]["release"], parent)
+            self.assertEqual(sha256(script.encode("utf-8")).hexdigest(), ledger_hash)
             self.assertEqual(sha256((ROOT / "downloads/make-it-real-gallery.zip").read_bytes()).hexdigest(),
-                             "28d725f7a3b81e31b34ae1c95126c43e51cfe6b6ba5ea6a9ce9eae09fbb832cf")
+                             gallery_hash)
             self.assertIn("## " + last + " · ", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
         else:
             self.assertEqual(ledger[-1]["release"], last)

@@ -1,0 +1,36 @@
+{
+  "version": "0.170.1",
+  "source": "downloads/make-it-real-gallery.zip",
+  "records": [
+    {
+      "scene": "chase",
+      "start": 3,
+      "still": 7.6,
+      "fps": 30,
+      "frames": 240,
+      "png": "554397f052def8f69595bd6810d3a967f9e2463eaf5fa1baf0b066d03a2ee199",
+      "mp4": "5fede0f6db9d2babe90da7bee63bdbe59891245c66da8d4f4655aaae6d9657e9",
+      "demo": "cff6133aa2d5752f8aaec15f4ff18586b34aa9653b3c4e68b62ce29b3523266d"
+    },
+    {
+      "scene": "coast",
+      "start": 0,
+      "still": 2.7,
+      "fps": 30,
+      "frames": 240,
+      "png": "012062021b3b480bb13797985a74a679668e283a5854056ea75345a2e71c4ebc",
+      "mp4": "a480708f3b5fe3d567dfc5fb554adbfdb346552c0d6ce1c7a2e5cb3c7a89586a",
+      "demo": "5307a5d739f2349951ad795350a1f85c44752dfd862e773e5db752bb11822870"
+    },
+    {
+      "scene": "rally",
+      "start": 6.4,
+      "still": 11.7,
+      "fps": 30,
+      "frames": 240,
+      "png": "68c9e880ab29a01e077713e394707a7e84cf96f284c180e4abd01dc3f7a81ddb",
+      "mp4": "fe290218c15696ba17181d7f7379758af7c6b0cef98fdaeecea42ba19849043b",
+      "demo": "931645b8e668f44e1d70e908c7f9d92933d8cbf63976c5a3e8220cf9ffb868ff"
+    }
+  ]
+}

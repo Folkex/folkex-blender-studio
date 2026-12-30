@@ -103,9 +103,9 @@ CASES = {
 }
 
 
-def execute(blender, name, *, details=False):
-    title, marker = CASES[name]
-    script = HERE / "motion" / (name + ".py")
+def execute(blender, name, *, details=False, cases=CASES, suite="motion"):
+    title, marker = cases[name]
+    script = HERE / suite / (name + ".py")
     if not script.is_file():
         raise FileNotFoundError(script)
     command = [
@@ -146,8 +146,8 @@ def execute(blender, name, *, details=False):
     print(f"{name} | {title}\n  {confirmation}", flush=True)
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, cases=CASES, suite="motion", label="motion", description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--blender", default="blender", help="Path to the Blender executable")
     parser.add_argument("--list", action="store_true", help="Show the catalog and exit")
     parser.add_argument(
@@ -155,21 +155,21 @@ def main(argv=None):
     )
     parser.add_argument("cases", nargs="*", metavar="CASE", help="Run these names only. Default is all.")
     args = parser.parse_args(argv)
-    unknown = sorted(set(args.cases).difference(CASES))
+    unknown = sorted(set(args.cases).difference(cases))
     if unknown:
         parser.error("Unknown cases " + ", ".join(unknown) + ". Use --list to see available cases.")
-    names = list(dict.fromkeys(args.cases or CASES))
+    names = list(dict.fromkeys(args.cases or cases))
     if args.list:
         for name in names:
-            print(f"{name:20} {CASES[name][0]}")
+            print(f"{name:20} {cases[name][0]}")
         return 0
     for name in names:
         try:
-            execute(args.blender, name, details=args.details)
+            execute(args.blender, name, details=args.details, cases=cases, suite=suite)
         except (OSError, subprocess.TimeoutExpired, RuntimeError) as error:
             print(f"{name} | {error}", file=sys.stderr)
             return 1
-    print(f"Passed {len(names)} independent Blender motion checks.")
+    print(f"Passed {len(names)} independent Blender {label} checks.")
     return 0
 
 

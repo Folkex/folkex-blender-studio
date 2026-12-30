@@ -203,6 +203,10 @@ For a raised circular detail on a door, inset the front disk and recess the cent
 5. For a static building, select the assembly roots, then the Empty last. Use Ctrl+P → Object (Keep Transform). A cube display can outline the building but enclosure alone creates no relationship. Check the Outliner and test a small turn about vertical. Every fitting should follow, while the ground and camera stay fixed. Cancel the test and compare the original positions.
 6. Restore the terrain and look from above, from the side and through the camera. After any turn, check for floating posts and a buried stair. Reduce a foreground crest with broad Grab or smoothing strokes, then refine the landing locally. Undo a sharp fin or a deep notch before continuing. Check the near and far silhouettes at each bend again after planting. The still composition cannot prove clearance for an animated character.
 
+## Check the ground, then the roots
+
+Before populating a slope, sample a crest and its shoulder on the evaluated support and in a rendered depth pass. Move the emitter by one measured offset. Compare a root with its nearby surface before judging the movement of the crown. If the final support moves but the roots stay put, inspect the order of the deformation and distribution steps. For a density issue, measure the area in the space read by the scatter. See [Scene review](scene-review.md#the-scatter-drifts-tips-or-grows-too-dense).
+
 ## Check ground detail before covering it with plants
 
 Check the unplanted approach from the intended low camera. Include a nearby patch, a step at the building and the dirt at the horizon. A pattern that looks plausible near the house can read as large repeated stains in the foreground. Check the eave from below as well. An intended plant layer may leave a bare strip in silhouette.

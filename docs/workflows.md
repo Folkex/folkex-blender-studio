@@ -89,6 +89,7 @@ Read `review/audit/catalog.json` first. Resolve any archive differences or unrea
 | [Sculpting and surface fitting](../skills/folkex-blender-studio/references/sculpting.md) | Brush footprints, protected regions, projection and uneven topology |
 | [Anatomy](../skills/folkex-blender-studio/references/anatomy.md) | Skull landmarks, eye closure, silhouette and bending regions |
 | [Creature shots](../skills/folkex-blender-studio/references/creature-shots.md) | Sculpt clearance, projection, tiled paint, acting, conflicting tracks, light groups and missed preview frames |
+| [Scene review](../skills/folkex-blender-studio/references/scene-review.md) | Sculpt comparison, camera and motion, relief, scatter, water, atmosphere and compositing |
 | [Motion review](../skills/folkex-blender-studio/references/motion-review.md) | Contact and support, loop seams, aim, binding, export and camera visibility |
 | [Rigging](../skills/folkex-blender-studio/references/rigging.md) | Control mappings, local axes, facial actions and skinning |
 | [Quadruped movement](../skills/folkex-blender-studio/references/movement.md) | Support, toe roll, root travel and action timing |
@@ -103,13 +104,16 @@ Read `review/audit/catalog.json` first. Resolve any archive differences or unrea
 
 ## Verification
 
-In a source checkout, `python tests/run_motion.py --list` shows the cases. To investigate a slip, try `python tests/run_motion.py --details planted support_change bake_contact`. Use `--blender` with the executable path if needed. The complete command below starts 39 fresh Blender processes in sequence. They use generated data, including temporary files for reload and export tests. Each process requires both a successful exit and the expected result line.
+For a scene issue, run `python tests/run_probes.py --list` in a source checkout. Try `python tests/run_probes.py --details sculpt_compare projected_outline` to compare a surface change with a silhouette change. To inspect a dark edge use `alpha_over alpha_factor` instead. With no case names the runner starts 79 separate Blender sessions. Some generate temporary renders and cache files. Use a writable working directory and Blender 5.3.
+
+In a source checkout, `python tests/run_motion.py --list` shows the cases. To investigate a slip, try `python tests/run_motion.py --details planted support_change bake_contact`. Use `--blender` with the executable path if needed. The full motion command starts 39 fresh Blender processes in sequence. They use generated data, including temporary files for reload and export tests. Each process requires both a successful exit and the expected result line.
 
 Run these checks after building the examples above. The dependency test deliberately breaks and restores links in a temporary fixture. The expected warnings identify a missing library and a missing object. Optional media and archive tests can skip when the tools are unavailable.
 
 ```sh
 python -m unittest discover -s tests -v
 python tests/run_motion.py
+python tests/run_probes.py
 blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python tests/check_animation.py
 blender --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 1 --python tests/check_dependencies.py
 blender --background --factory-startup --disable-autoexec --offline-mode build/garden/Meadow.blend --python-exit-code 1 --python tests/check_scene.py

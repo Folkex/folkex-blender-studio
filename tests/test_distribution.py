@@ -195,6 +195,7 @@ class Distribution(unittest.TestCase):
                     "examples/make-it-real/summit.py", "examples/make-it-real/coachwork.py",
                     "examples/make-it-real/forest_kit.py"}
         expected.update(path.relative_to(ROOT).as_posix() for path in (ROOT / "tests/motion").glob("*.py"))
+        expected.update(path.relative_to(ROOT).as_posix() for path in (ROOT / "tests/probes").glob("*.py"))
         listed = {line.strip() for line in files["LICENSE"].decode().splitlines()
                   if line.strip().endswith(".py")}
         self.assertEqual(listed, expected)

@@ -24,7 +24,7 @@ BREAKS = {"procedural-sets": "Test a moving cloud shadow on the ground",
 HOSTS = {"claude": ".claude", "codex": ".agents"}
 GUIDES = """anatomy character coat-diagnosis edge-flow environment eyes head-blockout
 limb-blockout movement physics procedural-sets reference-analysis rigging sculpting
-shot-planning study surface make-it-real creature-shots motion-review""".split()
+shot-planning study surface make-it-real creature-shots motion-review scene-review""".split()
 SCRIPTS = "atmosphere catalog coat_test depth finish meadow realize sample scene studio studio_stage tracking cfd cfd_view terrain_fields terrain_wind water_response valley_light path_light spray_driver coupled_spray surf shore_flip shot_review entrainment capillary arrivals caustic whitecaps spectrum rafts lens_spray wet_glass lens_optics focus_drive window_dew lens_climate row_scan internal_light film_sensor dual_exposure film_print flight_negative surface_motion light_transport linear_camera summit_camera".split()
 FILES = ("SKILL.md", "agents/openai.yaml",
          "LICENSES/MIT.txt", "LICENSES/GPL-3.0-or-later.txt",

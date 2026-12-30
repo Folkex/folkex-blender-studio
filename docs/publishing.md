@@ -1,6 +1,6 @@
-# Release review · 29 December 2026
+# Release review · 30 December 2026
 
-**Public source preview 0.177.0.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Folkex authorized public GitHub access separately from listing or submitting to either directory.
+**Public source preview 0.177.1.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Folkex authorized public GitHub access separately from listing or submitting to either directory.
 
 [Installation](install.md) · [Test results and listing draft](review.md) · [Release checklist](roadmap.md) · [Privacy](../PRIVACY.md) · [Security](../SECURITY.md)
 
@@ -8,8 +8,8 @@
 
 The [license map](../LICENSE) assigns each component one license. Every Python file identifies its terms. The source history reviewed for the change lists Folkex as the author. Earlier grants remain valid for those revisions.
 
-- The six Blender programs `coat_test.py`, `meadow.py`, `realize.py`, `scene.py`, `studio.py` and `studio_stage.py`, plus the rangefinder and turntable Blender scripts and repository checks `check_animation.py`, `check_dependencies.py`, `check_scene.py`, `check_studio.py` and the Blender experiments in `tests/motion/`, are distributed under [GPL-3.0-or-later](../skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Provide the corresponding source, license and notices when redistributing these programs. See the [Blender Foundation FAQ](https://www.blender.org/support/faq/) and [GNU guidance](https://www.gnu.org/licenses/gpl-howto.html).
-- The guides, instructions, independent archive, media and frame planning tools, original JavaScript modules, installer, motion test runner and standalone Python unit tests use [MIT](../skills/folkex-blender-studio/LICENSES/MIT.txt). Keep the required copyright and permission notice. All three archives include the six Blender source files, the license map and both full license texts.
+- The six Blender programs `coat_test.py`, `meadow.py`, `realize.py`, `scene.py`, `studio.py` and `studio_stage.py`, plus the rangefinder and turntable Blender scripts and repository checks `check_animation.py`, `check_dependencies.py`, `check_scene.py`, `check_studio.py` and the Blender experiments in `tests/motion/` and `tests/probes/`, are distributed under [GPL-3.0-or-later](../skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Provide the corresponding source, license and notices when redistributing these programs. See the [Blender Foundation FAQ](https://www.blender.org/support/faq/) and [GNU guidance](https://www.gnu.org/licenses/gpl-howto.html).
+- The guides, instructions, independent archive, media and frame planning tools, original JavaScript modules, installer, motion and scene test runners and standalone Python unit tests use [MIT](../skills/folkex-blender-studio/LICENSES/MIT.txt). Keep the required copyright and permission notice. All three archives include the six Blender source files, the license map and both full license texts.
 - Blender and other external programs are separate prerequisites. The [Blender Extensions terms](https://extensions.blender.org/terms-of-service/) would require a separate review if Folkex submitted a Blender add-on.
 
 ## Botanical render rights

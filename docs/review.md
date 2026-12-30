@@ -1,4 +1,6 @@
-# Folkex Studio · candidate 0.177.0
+# Folkex Studio · candidate 0.177.1
+
+[Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. This patch retains the preceding interactive gallery and its timing history.
 
 [Review a motion change](../skills/folkex-blender-studio/references/motion-review.md) or [run the isolated Blender checks](workflows.md#verification). The motion guide patch retained the preceding gallery and timing records. Only the guide and its links ship with the skill. The 39 experiments and their runner live in the source tree.
 
@@ -8,13 +10,13 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 Latest study [version 0.177.0](interactive.md#v177) · [0.170 validation on three routes](interactive.md#0170-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.177.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [141 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.170 offline gallery with 139 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.177.1 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [141 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.170 offline gallery with 139 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
-| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 111 |
-| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 116 |
-| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 116 |
+| [Personal skill](../downloads/folkex-blender-studio.zip?raw=1) | Direct install for Claude Code or Codex | 112 |
+| [Claude plugin](../downloads/folkex-studio-plugin.zip?raw=1) | Private Claude upload and source snapshot for directory review | 117 |
+| [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 117 |
 
 ## Interactive graphics
 

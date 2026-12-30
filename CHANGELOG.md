@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.177.1 · Scene measurements in Blender · 30 December 2026
+
+- Follow a change from source data to a composited pixel with [Scene review](skills/folkex-blender-studio/references/scene-review.md). Check facial proportions, motion between keys, terrain relief, plant roots, wave direction, fog coverage and transparency.
+- Run [79 isolated Blender experiments](docs/workflows.md#verification) by name or as a suite. The experiments use generated data and stay in the source tree. The guide and its links ship in all three installation archives.
+- Preserve the [interactive gallery from 0.177.0](docs/interactive.md#v177) and verify the three existing demonstrations, exact archive and measurement ledger.
+
 ## 0.177.0 · Connected gullies and sheltered snow · 30 December 2026
 
 - Cut branching channels across the upper flanks. Snow collects inside sheltered gullies and thins on sunlit rock. Root triangles stay protected.

@@ -81,6 +81,10 @@ Watch for a broad Grab correction to the outline or a Draw or Clay Strips pass t
 
 **Protect existing colors.** A Face Sets menu can open while Paint is active. Check for Paint, the blend mode and color swatches. If a row in Color Attributes disappears at the same time as all the marks, treat that as removal of the whole attribute. A cropped name is insufficient to identify disposable data. For production, isolate guides in a dedicated named layer and keep the original intact. Before any cleanup, verify the name and domain and check material inputs, groom masks and export bindings. Preserve the attribute when ownership is uncertain.
 
+## Measure a regional change
+
+Choose the same evaluation level and transform both revisions into one coordinate space. Compare a protected margin as well as the edited area. Record correspondence before relying on point indices. If remeshing or a join changed that correspondence, sample each surface against the other, including the centers of large faces. A one-way query from a coarse surface can miss a new ridge. Inspect a section across the largest deviation and repeat with closer spacing. [Scene review](scene-review.md#a-facial-edit-looks-right-from-just-one-view) gives a controlled example.
+
 ## Compare two attempts at a whole-body remesh
 
 Follow the working copy in the Outliner. An overlapping duplicate may look identical until its collection is excluded. Identify which object stays active. A single object can contain many islands. Check the neck, tail root, toes and gaps between limbs after each attempt. A shared outline or a single Outliner row cannot establish connectivity.

@@ -59,6 +59,10 @@ Check a point away from the rotation axis and a second axis across the joint. Ma
 3. Compare framing at a fixed camera position before changing the viewpoint. Matching the foreground size by moving the camera can change relative scale (`framing`). Check clipping and occlusion separately. Use rays from the optical center for perspective and parallel rays through image positions for orthographic views (`sightline`). Check transparency, instances and final pixels in the render.
 4. In the Sequencer, a strip's right boundary is exclusive. Set the final included delivery frame accordingly. Check the overlap, blend mode and opacity across it, then actual frame contents, file paths and sound (`strip_edges`). The experiment checks timing and properties only.
 
+## Inspect a moving attachment
+
+For a handoff, track the wrist, a point along the handle and a third point off its axis. Compare their positions just before the switch, at the switch and at fractions in between. A wrist can hold its position through an unintended roll. Check both the reference change and the local compensation. See [Scene review](scene-review.md#a-gesture-pops-or-a-held-object-rolls) for the stepped and interpolated cases.
+
 ## Reproduce a measurement
 
 From a source checkout with Python and Blender available, run the following in the repository root. The experiments live in the repository, outside the three install archives. Each starts an offline factory session with automatic scripts disabled and creates its own inputs.

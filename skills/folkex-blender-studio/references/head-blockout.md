@@ -27,6 +27,12 @@ Choose a front, three-quarter and side view that define the intended individual.
 
 For example, if the eye looks prominent only beside a second animal, locate the forward edge of the globe in the chosen profile and the lid overlap in the chosen oblique view. A full cheek on the second animal may explain the difference. Retain the current face if the intended views agree. If they confirm a problem, state which contour needs to change and which two landmarks should stay fixed. Return to the same three views after the last correction. This gives the comparison a stopping point.
 
+## Correct the seating of a closed eye
+
+Place a mark at each end of the lid in the front view. In a second view, compare the curve from the bridge to the temple. If the span is right but the far corner protrudes on a turn, inspect the socket from above. Isolate the volume with a soft mask, check which side is protected and put the pivot on the mask border. Verify the gizmo before moving, scaling or rotating the region. Recheck symmetry and inspect the other side after a small change.
+
+Restore volume at the outer transition. Flatten the disturbed plane gently. Trace the meeting line only where it was lost. Turn the head under constant light to see whether an eyelid reads as a smooth dome or as a ledge. If the nose moves back, inspect the cheek at nostril height and the outline from nose to upper lip before sharpening either feature. See [Scene review](scene-review.md#a-facial-edit-looks-right-from-just-one-view) for a surface comparison.
+
 ## Does the mouth end too soon?
 
 Use the outer eye corner to estimate the mouth corner only when the reference supports that alignment. In one three-quarter pose they may be almost vertically aligned. The same animal seen in profile can have a different horizontal offset. Match the turn, pitch, image roll and jaw opening first.

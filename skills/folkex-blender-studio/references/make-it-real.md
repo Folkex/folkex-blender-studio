@@ -474,6 +474,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **From each entrance to the quay.** Enable quayDoors with streetLinks. Generate the plan from the active plot profile, reserve tree and bridge clearances, then lower only the selected curb instances. Draw painted lines as top faces and trim all three new batches behind the viewer with the existing quay distance. [See 0.182.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v182).
 
+**Broken winter shelves and branch snow.** Use leeCaps for the snow lip and firGaps for nursery branches. Keep their switches separate and inspect sharp and normal views around the bend. [See 0.183.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v183).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

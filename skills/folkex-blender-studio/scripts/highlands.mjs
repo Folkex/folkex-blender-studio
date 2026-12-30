@@ -1284,5 +1284,32 @@ export function frostShelves(T,centre,heightAt,stone,trunks=[]){
   g.setIndex(ids);g.computeVertexNormals();g.computeBoundingSphere();
   const root=new T.Mesh(g,stone);root.name="Snow crust and exposed ledges";
   root.castShadow=root.receiveShadow=true;root.visible=false;
-  return {root,sections,rows,dispose(){root.removeFromParent();g.dispose()}};
+  const winter=g.clone(),p=winter.attributes.position,tint=winter.attributes.color;
+  for(let i=0;i<sections.length;i++){
+    const {base,side,d,joined}=sections[i];
+    if(!joined||!sections[i+1]?.joined)continue;
+    const lee=.5+.5*Math.sin(d*.203+side+.71*Math.cos(d*.11));
+    for(let j=0;j<rows;j++){
+      const k=base+j,x=p.getX(k),y=p.getY(k),ground=heightAt(x,d);
+      if(j===0||j===rows-1){
+        p.setY(k,Math.min(y,ground-.23));continue;
+      }
+      const cut=Math.abs(Math.sin(.92*(d+.41*y)+side+.56*Math.cos(.28*d)));
+      const joint=Math.max(0,1-4.75*cut);
+      const loaded=j>=6,overhang=j===6||j===7;
+      const bed=.029*Math.sin(2.2*y+.63*d)+.037*(noise(d,j)-.5);
+      // All changes are inside the original shoulder clearance.
+      const shift=loaded?(overhang?-.114*lee:0):(.062+.19*joint)*(j>1?1:.3);
+      const u=centre(d)+side*Math.max(6.22,side*(x-centre(d))+shift);
+      const rise=loaded?.039+lee*(j===7?.27:.14):-.107*joint;
+      p.setXYZ(k,u,heightAt(u,d)+(y-ground)+bed+rise,-d);
+      const snow=loaded?.53+.36*lee+.06*noise(d,j):j===5?.13*lee:j===1?.25*lee:.013;
+      const edge=loaded?1:.91-.63*joint;
+      const value=edge*(.042+.054*noise(i>>2,j)+snow);
+      tint.setXYZ(k,value*.94,value*1.016,value*1.11);
+    }
+  }
+  winter.computeVertexNormals();winter.computeBoundingSphere();
+  return {root,sections,rows,weather(on){root.geometry=on?winter:g},
+    dispose(){root.removeFromParent();winter.dispose();g.dispose()}};
 }

@@ -96,3 +96,37 @@ for(const {m} of cut.slots){
 bed.geometry.setDrawRange(0,Infinity);
 console.log({blocks:cut.slots.length,shallowest,clearance,closest});
 assert.ok(shallowest>0&&clearance>=5.93&&closest>0);
+
+// Test both meshes on the actual winter bank, including the buried
+// first and last rows at a break. Each section spans one longitudinal metre.
+const ledge=sim.owned.find(layer=>layer.root?.name==="Snow crust and exposed ledges");
+assert.ok(ledge?.sections?.length>0);
+const baseGeometry=ledge.root.geometry;
+for(const loaded of [true,false]){
+  ledge.weather(loaded);
+  const mesh=ledge.root.geometry,points=mesh.attributes.position;
+  assert.equal(mesh===baseGeometry,!loaded);
+  let margin=Infinity,burial=Infinity,faces=0;
+  for(const {base,d} of ledge.sections){
+    for(let row=0;row<ledge.rows;row++){
+      const i=base+row,x=points.getX(i),y=points.getY(i),z=points.getZ(i);
+      assert.ok(Number.isFinite(y)&&z===-d);
+      if(row===0||row===ledge.rows-1)burial=Math.min(burial,-gap(x,y,z));
+    }
+  }
+  for(let i=0;i<mesh.index.count;i+=3){
+    let low=Infinity,high=-Infinity;
+    for(const [j,v] of [tri.a,tri.b,tri.c].entries()){
+      v.fromBufferAttribute(points,mesh.index.getX(i+j));
+      low=Math.min(low,v.z);high=Math.max(high,v.z);
+    }
+    const sag=(12*.024**2+5*.043**2)*(high-low)**2/8;
+    assert.ok(high-low<=1&&Math.sign(tri.a.x-center(-tri.a.z))===Math.sign(tri.b.x-center(-tri.b.z))&&
+      Math.sign(tri.b.x-center(-tri.b.z))===Math.sign(tri.c.x-center(-tri.c.z)));
+    for(const v of [tri.a,tri.b,tri.c])margin=Math.min(margin,Math.abs(v.x-center(-v.z))-sag);
+    faces++;
+  }
+  console.log(JSON.stringify({loaded,faces,margin,burial}));
+  assert.ok(faces>0&&margin>5.9&&burial>0);
+}
+bed.geometry.setDrawRange(0,Infinity);

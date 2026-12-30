@@ -16030,5 +16030,156 @@ export const releases=[
         "frames": 397
       }
     ]
+  },
+  {
+    "id": "183",
+    "topic": "Ice Run",
+    "name": "Broken winter shelves and branch snow",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.183.0",
+    "before": "0.182.0",
+    "after": "0.183.0",
+    "note": "Cut a second fracture across the roadside rock and seated the toe below the terrain. Snow accumulates by exposure on individual boughs. Gaps use the same clipping in the depth pass.",
+    "tip": "Track the cap below the first pole, the shadow falling across the verge and the gaps in the lower branches.",
+    "base": "34fb00c336fe",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 13.1,
+        "overBudget": 31,
+        "frames": 3035
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 20,
+        "frames": 2935
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 3,
+          "frames": 4232,
+          "systemBusy": 65.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 61,
+          "frames": 2395,
+          "systemBusy": 93.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.1,
+          "overBudget": 31,
+          "frames": 3035,
+          "systemBusy": 85.7
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 20,
+          "frames": 2935,
+          "systemBusy": 88.1
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.8,
+          "overBudget": 2,
+          "frames": 4253,
+          "systemBusy": 63.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.3,
+          "overBudget": 25,
+          "frames": 3141,
+          "systemBusy": 75.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 317,
+        "triangles": 2548953,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 317,
+        "triangles": 2548953,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1745,
+        "medium": 480
+      },
+      "intervals": 2225,
+      "median": 6.8,
+      "p95": 13.4,
+      "missed": 78
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.2,
+        "frames": 602
+      },
+      {
+        "level": "medium",
+        "p95Ms": 23.4,
+        "frames": 332
+      },
+      {
+        "level": "high",
+        "p95Ms": 30,
+        "frames": 279
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 26.7,
+        "frames": 312
+      }
+    ]
   }
 ];

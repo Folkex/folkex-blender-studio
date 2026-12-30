@@ -160,6 +160,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.180.0](#v180) | Brick courses, concrete slabs and rooftop services | [Still](preview/mir-180.png) · [Movie](video/mir-180.mp4?raw=1) | 6.7 → 6.8 |
 | [0.181.0](#v181) | Interior returns behind moving glass | [Still](preview/mir-181.png) · [Movie](video/mir-181.mp4?raw=1) | 13.4 → 16.5 |
 | [0.182.0](#v182) | From each entrance to the quay | [Still](preview/mir-182.png) · [Movie](video/mir-182.mp4?raw=1) | 13.3 → 13.4 |
+| [0.183.0](#v183) | Broken winter shelves and branch snow | [Still](preview/mir-183.png) · [Movie](video/mir-183.mp4?raw=1) | 13.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -7115,5 +7116,87 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quayDoors` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check182 92f6fd90618b 0.182.0 9.1 quayDoors`.
 
 ![From each entrance to the quay at 9.1 s, 0.181.0 left and 0.182.0 right](preview/mir-182.png)
+
+</details>
+
+<a id="v183"></a>
+
+## 0.183.0 · Broken winter shelves and branch snow
+
+[![Original and fully enhanced rally](preview/mir-183-before-after.png)](video/mir-183-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-183-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-183.mp4?raw=1)** · 0.182.0 → 0.183.0 · Still at 8.1 s.
+
+Cut a second fracture across the roadside rock and seated the toe below the terrain. Snow accumulates by exposure on individual boughs. Gaps use the same clipping in the depth pass. Track the cap below the first pole, the shadow falling across the verge and the gaps in the lower branches.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.182.0 | 6.6 | 13.1 | 31 / 3035 | 2,548,953 | 317 | 85.7% |
+| 0.183.0 | 6.7 | 10.1 | 20 / 2935 | 2,548,953 | 317 | 88.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.182.0 | 1 | 3.4 | 6.8 | 3 / 4232 | 65.5% |
+| 0.182.0 | 2 | 6.7 | 13.3 | 61 / 2395 | 93.6% |
+| 0.182.0 | 3 | 6.6 | 13.1 | 31 / 3035 | 85.7% |
+| 0.183.0 | 1 | 6.7 | 10.1 | 20 / 2935 | 88.1% |
+| 0.183.0 | 2 | 3.4 | 9.8 | 2 / 4253 | 63.2% |
+| 0.183.0 | 3 | 6.6 | 13.3 | 25 / 3141 | 75.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.2 ms (602 frames) · Medium 23.4 ms (332 frames) · High 30.0 ms (279 frames) · Ultra 26.7 ms (312 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 78 late intervals in 2225. Tier counts {'high': 1745, 'medium': 480}.
+
+[5 s](preview/mir-183-at-5.png) · [10.4 s](preview/mir-183-at-10.4.png) · [12 s](preview/mir-183-at-12.png) · [12.8 s](preview/mir-183-at-12.8.png) · [firGaps difference mask at 8.1 s](preview/mir-183-mask-firGaps-8.1.png) · [firGaps difference mask at 12 s](preview/mir-183-mask-firGaps-12.png) · [leeCaps difference mask at 8.1 s](preview/mir-183-mask-leeCaps-8.1.png) · [leeCaps difference mask at 12 s](preview/mir-183-mask-leeCaps-12.png) · [contactWake difference mask at 8.1 s](preview/mir-183-mask-contactWake-8.1.png) · [contactWake difference mask at 12 s](preview/mir-183-mask-contactWake-12.png) · [shadows difference mask at 8.1 s](preview/mir-183-mask-shadows-8.1.png) · [shadows difference mask at 12 s](preview/mir-183-mask-shadows-12.png) · [sharp at 5 s](preview/mir-183-sharp-5.png) · [sharp at 8.1 s](preview/mir-183-sharp-8.1.png) · [sharp at 10.4 s](preview/mir-183-sharp-10.4.png) · [sharp at 12 s](preview/mir-183-sharp-12.png) · [sharp at 12.8 s](preview/mir-183-sharp-12.8.png) · [without firGaps at 8.1 s](preview/mir-183-without-firGaps-8.1.png) · [without firGaps at 12 s](preview/mir-183-without-firGaps-12.png) · [without leeCaps at 8.1 s](preview/mir-183-without-leeCaps-8.1.png) · [without leeCaps at 12 s](preview/mir-183-without-leeCaps-12.png) · [without shadows at 8.1 s](preview/mir-183-without-shadows-8.1.png) · [without shadows at 12 s](preview/mir-183-without-shadows-12.png)
+
+At 8.1 s, 147,990 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+White pixels in each mask changed by more than one RGB level with the named switch off. Counts include indirect effects such as shadows.
+
+| Pose | Switch | Changed pixels |
+| --- | --- | --- |
+| 8.1 s | firGaps | 285,017 |
+| 8.1 s | leeCaps | 15,438 |
+| 8.1 s | contactWake | 56,769 |
+| 8.1 s | shadows | 507,703 |
+| 12 s | firGaps | 355,865 |
+| 12 s | leeCaps | 38,206 |
+| 12 s | contactWake | 43,798 |
+| 12 s | shadows | 500,624 |
+
+Loaded True, 7,236 faces, minimum road centre distance 6.157 m and minimum edge burial 0.230 m. Loaded False, 7,236 faces, minimum road centre distance 6.153 m and minimum edge burial 0.173 m.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 11 input colour channels (peak 0.000976562) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 0 and for a restored switch was 0.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, frostShelves 16.6, reflection 6.7, shadows 13.3, spray 13.4, blur 13.3, floeRelief 10.1, all 13.3. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 11 / 3377 | high 3377 | 2,006,528 |
+| 40 | 10.1 | 12 / 2991 | high 2991 | 2,006,528 |
+| 60 | 13.4 | 54 / 2433 | high 2433 | 2,006,528 |
+| 80 | 10.0 | 11 / 3265 | high 3265 | 2,006,528 |
+| 100 | 10.0 | 4 / 3486 | high 3486 | 2,006,528 |
+| 120 | 10.0 | 8 / 3212 | high 3212 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `leeCaps,firGaps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check183 34fb00c336fe 0.183.0 8.1 leeCaps,firGaps`.
+
+![Broken winter shelves and branch snow at 8.1 s, 0.182.0 left and 0.183.0 right](preview/mir-183.png)
 
 </details>

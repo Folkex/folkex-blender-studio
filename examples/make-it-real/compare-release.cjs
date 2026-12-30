@@ -673,8 +673,54 @@ async function run(){
       }
       check();
     }
-    if(["floeRelief","frostShelves","treadBreak","cutBanks","ridgeCrowns","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
-      for(const t of scene==="chase"?[.4,2.6,4.9,6]:[5,8.1,10.4,12]){
+    if(effect==="leeCaps,firGaps"){
+      // These masks show the pixels affected by each switch, including
+      // secondary lighting. A one-level rounding change is excluded.
+      const impact=[];
+      for(const t of [8.1,12]){
+        const measured=await page.evaluate(t=>{
+          const view=views[1],d=demos[1],canvas=document.createElement("canvas");
+          canvas.width=view.width;canvas.height=view.height;
+          const ctx=canvas.getContext("2d",{willReadFrequently:true});
+          const frame=()=>{
+            d.seek(false,t);ctx.drawImage(view,0,0);
+            return ctx.getImageData(0,0,canvas.width,canvas.height);
+          };
+          const ref=frame().data,out=[];
+          for(const feature of ["firGaps","leeCaps","contactWake","shadows"]){
+            const c=view.ownerDocument.querySelector('#layers input[name="'+feature+'"]');
+            if(!c?.checked)throw Error("Missing active switch "+feature);
+            c.click();
+            let mask;
+            try{mask=frame()}finally{c.click()}
+            const a=mask.data;
+            let count=0;
+            for(let k=0;k<a.length;k+=4){
+              const lit=Math.max(Math.abs(a[k]-ref[k]),Math.abs(a[k+1]-ref[k+1]),Math.abs(a[k+2]-ref[k+2]))>1;
+              if(lit)count++;
+              a[k]=a[k+1]=a[k+2]=lit?255:0;a[k+3]=255;
+            }
+            ctx.putImageData(mask,0,0);
+            out.push({t,feature,count,png:canvas.toDataURL().split(",")[1]});
+          }
+          return out;
+        },t);
+        for(const {png,...row} of measured){
+          impact.push(row);
+          fs.writeFileSync(path.join(out,"mask-"+row.feature+"-"+t+".png"),Buffer.from(png,"base64"));
+        }
+      }
+      fs.writeFileSync(path.join(out,"impact.json"),JSON.stringify(impact));
+      for(const t of [5,8.1,10.4,12,12.8])for(const feature of ["firGaps","leeCaps","shadows"]){
+        const png=await page.evaluate(({feature,t})=>{
+          const view=views[1],c=view.ownerDocument.querySelector('#layers input[name="'+feature+'"]');
+          c.click();try{demos[1].seek(false,t);return view.toDataURL().split(",")[1]}finally{c.click()}
+        },{feature,t});
+        fs.writeFileSync(path.join(out,"without-"+feature+"-"+t+".png"),Buffer.from(png,"base64"));
+      }
+    }
+    if(["leeCaps,firGaps","floeRelief","frostShelves","treadBreak","cutBanks","ridgeCrowns","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
+      for(const t of scene==="chase"?[.4,2.6,4.9,6]:[5,8.1,10.4,12,12.8]){
         const still=await page.evaluate(({scene,t})=>{
           const boxes=views.map(v=>v.ownerDocument.querySelector('#layers input[name="'+(scene==="rally"?"blur":"motion")+'"]'));
           for(const b of boxes)b.click();

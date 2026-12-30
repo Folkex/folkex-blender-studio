@@ -459,13 +459,17 @@ export function canopyDistances(tier,canopy,trim=false){
   return tier==="ultra"&&canopy?[112,545]:treeDistances(tier);
 }
 export function winterBoughs(T,foliage){
+  const firGaps={value:false};
   const crownLoad={value:false},exposedTips={value:false},loaded={value:false},canopy={value:false},lee={value:false},tips={value:false};
   const active={value:false},clock={value:0},view={value:[0,0,0,0]};
   const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
   const motion=shader=>{
+    shader.uniforms.firGaps=firGaps;
     shader.uniforms.crownLoad=crownLoad;shader.uniforms.exposedTips=exposedTips;
     shader.uniforms.loadedFir=loaded;shader.uniforms.torn=tips;shader.uniforms.snowLee=lee;shader.uniforms.iceFans=canopy;shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
     shader.vertexShader=`uniform bool firWeather,iceFans,snowLee,torn,loadedFir,exposedTips,crownLoad;
+      uniform bool firGaps;
+      varying vec4 winterTip;
       uniform float firTime;
       uniform vec4 forestView;
       attribute float simpleCrown;
@@ -524,6 +528,17 @@ export function winterBoughs(T,foliage){
           }
         }
       }
+      winterTip=vec4(sprig,0.);
+      if(firGaps){
+        float span=smoothstep(.025,.146,length(sprig.xz));
+        float tip=sin(sprig.y*53.+phase+.48*sin(sprig.z*31.)+dot(sprig.xz,vec2(-15.,24.)));
+        float weight=span*(1.-smoothstep(41.,127.,distanceToTree));
+        float pocket=clamp(.64+.38*tip-.81*sprig.x,.07,1.);
+        load=mix(load,load*pocket,weight);
+        transformed.xz*=1.+weight*(.22*tip-.08);
+        transformed.y+=weight*(.026*tip-.051*load);
+        winterTip.w=weight*(1.-.4*load);
+      }
       exposure=vec2(load,phase);
       if(firWeather){
         float gust=sin(1.62*firTime+phase)+.38*sin(3.7*firTime+.56*phase);
@@ -542,9 +557,17 @@ export function winterBoughs(T,foliage){
         transformed.y-=extent*load*(.168+.037*sin(firTime*2.6+phase+root*7.));
       }`);
     shader.fragmentShader=`uniform vec4 forestView;
+      uniform bool firGaps;
+      varying vec4 winterTip;
       varying vec3 forestBlend;
     `+shader.fragmentShader.replace("#include <clipping_planes_fragment>",`
       #include <clipping_planes_fragment>
+      if(winterTip.w>.01){
+        vec2 strand=vec2(dot(winterTip.xz,vec2(31.,-24.)),winterTip.y*42.+length(winterTip.xz)*29.);
+        float taper=1.-smoothstep(.48,1.89,length(fwidth(strand)));
+        float notch=.52*sin(strand.x+.74*cos(strand.y))+.48*sin(strand.y-.54*strand.x);
+        if(notch>1.-.81*taper*winterTip.w)discard;
+      }
       if(forestView.w>.5){
         float dither=fract(52.982*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));
         if((forestBlend.x>.5)!=(dither<forestBlend.y)||dither<forestBlend.z)discard;
@@ -594,6 +617,10 @@ export function winterBoughs(T,foliage){
               green*=vec3(.72,.85,.77);
             }
           }
+          if(firGaps){
+            carry=clamp(carry*(.48+.73*exposure.x)+.3*max(0.,wn.y)*exposure.x,0.,1.);
+            green*=vec3(.71,.67,.79);
+          }
           diffuseColor.rgb=mix(green,snow,carry);
           float scatter=(.18+.82*light)*max(0.,dot(-wn,solar))*(1.-carry);
           totalEmissiveRadiance+=vec3(.148,.236,.077)*scatter+
@@ -602,7 +629,8 @@ export function winterBoughs(T,foliage){
         totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
       }`);
   };
-  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false,compact=false,limit=Infinity,load=false,cuts=false,shelves=false){
+  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false,compact=false,limit=Infinity,load=false,cuts=false,shelves=false,gaps=false){
+    firGaps.value=!!gaps;
     crownLoad.value=!!shelves;exposedTips.value=!!cuts;loaded.value=!!load;tips.value=!!split;lee.value=!!drift;
     canopy.value=!!enhanced;
     clock.value=t;active.value=!!enabled;
@@ -637,8 +665,8 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false,skirt=false,limit=Infinity,load=false,cuts=false,shelves=false){
-    frost.update(t,snow,d,tier,fade,canopy,drift,split,compact,limit,load,cuts,shelves);
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false,skirt=false,limit=Infinity,load=false,cuts=false,shelves=false,gaps=false){
+    frost.update(t,snow,d,tier,fade,canopy,drift,split,compact,limit,load,cuts,shelves,gaps);
     root.visible=!!enabled;if(!enabled)return;
     const [range,far]=canopyDistances(tier,canopy,compact),near=Math.min(range,limit);
     const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split,compact,skirt,near].join("/");

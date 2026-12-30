@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.183.0 · Broken winter shelves and branch snow · 30 December 2026
+
+- Cut a second fracture across the roadside rock and seated the toe below the terrain. Snow accumulates by exposure on individual boughs. Gaps use the same clipping in the depth pass.
+- [Matched image, film and timings](docs/interactive.md#v183).
+
 ## 0.182.0 · From each entrance to the quay · 30 December 2026
 
 - Connected door sills, sloping aprons and lowered curbs to the waterfront. Painted crossings stay flat. Warehouses have loading pads and the office and marina approaches have planted edges.

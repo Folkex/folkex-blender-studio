@@ -14828,5 +14828,155 @@ export const releases=[
         "frames": 350
       }
     ]
+  },
+  {
+    "id": "175",
+    "topic": "Mountain pursuit",
+    "name": "Open branch ends through the flight pass",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.175.0",
+    "before": "0.174.0",
+    "after": "0.175.0",
+    "note": "Tapered the outer sprays and cut small gaps in the colour and shadow passes. The distant mesh takes its width at each height from the existing shaped nursery.",
+    "tip": "Watch the edge against the river and follow the tree next to the right wing across the bend.",
+    "base": "f6c1632cf909",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 2,
+        "frames": 2725
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 2900
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 9.9,
+          "overBudget": 1,
+          "frames": 3137,
+          "systemBusy": 41
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2725,
+          "systemBusy": 48.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 12,
+          "frames": 2554,
+          "systemBusy": 56.1
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3012,
+          "systemBusy": 38
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 2900,
+          "systemBusy": 49
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 2718,
+          "systemBusy": 46.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 220,
+        "triangles": 2724811,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 220,
+        "triangles": 2724811,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2426
+      },
+      "intervals": 2426,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 5
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 2052,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 2052,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 2052,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 1608,
+        "peak": 2
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 965
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 639
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 425
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 399
+      }
+    ]
   }
 ];

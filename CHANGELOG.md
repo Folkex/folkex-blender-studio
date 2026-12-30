@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.175.0 · Open branch ends through the flight pass · 30 December 2026
+
+- Tapered the outer sprays and cut small gaps in the colour and shadow passes. The distant mesh takes its width at each height from the existing shaped nursery.
+- [Matched image, film and timings](docs/interactive.md#v175).
+
 ## 0.174.0 · Runoff channels and supported river debris · 30 December 2026
 
 - Linked the darkening, roughness and relief of wet rock to two runoff paths. Gravel, flat plates and wedges turn with the joint and slope.

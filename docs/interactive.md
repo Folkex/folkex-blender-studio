@@ -152,6 +152,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.172.0](#v172) | Cross fractures and broken returns | [Still](preview/mir-172.png) · [Movie](video/mir-172.mp4?raw=1) | 16.7 → 16.7 |
 | [0.173.0](#v173) | Fault offsets and mineral beds | [Still](preview/mir-173.png) · [Movie](video/mir-173.mp4?raw=1) | 10.0 → 10.1 |
 | [0.174.0](#v174) | Runoff channels and supported river debris | [Still](preview/mir-174.png) · [Movie](video/mir-174.mp4?raw=1) | 13.3 → 13.3 |
+| [0.175.0](#v175) | Open branch ends through the flight pass | [Still](preview/mir-175.png) · [Movie](video/mir-175.mp4?raw=1) | 10.1 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -6504,5 +6505,82 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `seepFoot` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check174 78db9099692e 0.174.0 4.9 seepFoot`.
 
 ![Runoff channels and supported river debris at 4.9 s, 0.173.0 left and 0.174.0 right](preview/mir-174.png)
+
+</details>
+
+<a id="v175"></a>
+
+## 0.175.0 · Open branch ends through the flight pass
+
+[![Original and fully enhanced chase](preview/mir-175-before-after.png)](video/mir-175-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-175-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-175.mp4?raw=1)** · 0.174.0 → 0.175.0 · Still at 6 s.
+
+Tapered the outer sprays and cut small gaps in the colour and shadow passes. The distant mesh takes its width at each height from the existing shaped nursery. Watch the edge against the river and follow the tree next to the right wing across the bend.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.174.0 | 6.7 | 10.1 | 2 / 2725 | 2,724,811 | 220 | 48.4% |
+| 0.175.0 | 6.7 | 10.0 | 0 / 2900 | 2,724,811 | 220 | 49.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (2052 channels, peak 1), 13 (2052 channels, peak 1), 16.7 (2052 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 1608 changed channels (peak 2). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.174.0 | 1 | 6.7 | 9.9 | 1 / 3137 | 41.0% |
+| 0.174.0 | 2 | 6.7 | 10.1 | 2 / 2725 | 48.4% |
+| 0.174.0 | 3 | 6.7 | 10.1 | 12 / 2554 | 56.1% |
+| 0.175.0 | 1 | 6.7 | 10.0 | 4 / 3012 | 38.0% |
+| 0.175.0 | 2 | 6.7 | 10.0 | 0 / 2900 | 49.0% |
+| 0.175.0 | 3 | 6.7 | 10.1 | 5 / 2718 | 46.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (965 frames) · Medium 10.0 ms (639 frames) · High 13.3 ms (425 frames) · Ultra 16.6 ms (399 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 5 late intervals in 2426. Tier counts {'high': 2426}.
+
+[0.4 s](preview/mir-175-at-0.4.png) · [2.6 s](preview/mir-175-at-2.6.png) · [5.75 s](preview/mir-175-at-5.75.png) · [6.25 s](preview/mir-175-at-6.25.png) · [16.7 s](preview/mir-175-at-16.7.png) · [root positions at 5.75 s](preview/mir-175-shelf-5.75.png) · [root positions at 6 s](preview/mir-175-shelf-6.png) · [root positions at 6.25 s](preview/mir-175-shelf-6.25.png)
+
+At 6 s, 64,542 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+An isolated crown at fixed light and fixed wind was swept towards and away from the transition. Counts are covered colour pixels, mean summed RGB byte values over the covered region and depth-material coverage from the same direction. Each return matched its outward reading. This probe checks the caster silhouette, not a shadow receiver.
+
+| Range (m) | 0.174.0 | 0.175.0 |
+| --- | --- | --- |
+| 112 | 3021 / 32 / 3021 | 3037 / 35 / 3037 |
+| 140 | 2836 / 30 / 2836 | 2881 / 34 / 2881 |
+| 162 | 2722 / 29 / 2722 | 2769 / 34 / 2769 |
+| 180 | 2701 / 29 / 2701 | 2760 / 34 / 2760 |
+| 208 | 2307 / 40 / 2307 | 2951 / 35 / 2951 |
+
+After preset and layer cycling, cold return: 13 s changed 1557 channels, peak 1, first byte 6434, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 23,915 input colour channels (peak 0.0151367) and 2,062 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.4, crownBudget 13.3, forest 13.3, river 9.9, light 13.2, motion 13.3, film 13.3, all 13.3. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 3 / 2637 | high 2637 | 66,499,832 |
+| 40 | 13.3 | 15 / 2615 | high 2615 | 66,499,832 |
+| 60 | 13.3 | 23 / 2465 | high 2465 | 66,499,832 |
+| 80 | 13.4 | 35 / 2170 | high 2170 | 66,499,832 |
+| 100 | 13.4 | 36 / 2238 | high 2238 | 66,499,832 |
+| 120 | 13.3 | 23 / 2380 | high 2380 | 66,499,832 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `frayedTips` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check175 f6c1632cf909 0.175.0 6 frayedTips`.
+
+![Open branch ends through the flight pass at 6 s, 0.174.0 left and 0.175.0 right](preview/mir-175.png)
 
 </details>

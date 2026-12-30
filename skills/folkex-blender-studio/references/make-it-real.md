@@ -458,6 +458,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Runoff channels and supported river debris.** Use seepFoot for the shared exposure field and the three sediment grades. Keep the barycentric centres fixed when changing the exposed edge or darkening a pocket. [See 0.174.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v174).
 
+**Open branch ends through the flight pass.** Use frayedTips with ridgeCrowns and sprayDepth. Keep the 22 nursery sources and duplicate neither the wind phase nor the root matrix. The shared hull costs the same 37 triangles per distant tree. [See 0.175.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v175).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

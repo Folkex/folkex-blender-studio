@@ -50,6 +50,36 @@ export function crown(T,detail=true){
   geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));
   geo.setAttribute("color",new T.Float32BufferAttribute(rgb,3));geo.computeVertexNormals();return geo;
 }
+// Quantiles of the original Blender sprays keep the distance hull close
+// to the detailed crowns. Six staggered wedges per storey retain open slots.
+export function sprayEnvelope(T){
+  const rings=Array.from({length:6},()=>[]);
+  for(const family of [0,1,2,4,5,6,7]){
+    const {pos}=branchData(family,true);
+    for(let i=0;i<pos.length;i+=3){
+      const radius=Math.hypot(pos[i],pos[i+2]);
+      if(radius>.029)rings[Math.max(0,Math.min(5,Math.floor((pos[i+1]-.07)*7)))].push(radius);
+    }
+  }
+  const hull=crown(T,false),p=hull.attributes.position,colors=hull.attributes.color;
+  const noise=field(197),axis=(a,r)=>[Math.sin(a)*r,Math.cos(a)*r];
+  for(const r of rings)r.sort((a,b)=>a-b);
+  for(let j=0;j<5;j++)for(let k=0;k<6;k++){
+    const row=rings[j],i=21+3*(6*j+k);
+    const a=(k+noise(j,27))*Math.PI/3,y=.112+j*.157+noise(k,j)*.065;
+    const span=.86*row[Math.floor(row.length*(.71+noise(j,k)*.25))];
+    if(!Number.isFinite(span))throw Error("Missing nursery tier");
+    for(const [offset,turn,ratio,lift] of [[0,-.42,1,-.027],[1,.35,.06,.31],[2,.46,.62,.061]]){
+      const [x,z]=axis(a+turn,span*ratio);
+      p.setXYZ(i+offset,x,Math.min(1,y+lift),z);
+      const q=colors.getY(i+offset)*(.636+.144*noise(k+39,j));
+      colors.setXYZ(i+offset,q*.53,q,q*.58);
+    }
+  }
+  hull.computeVertexNormals();hull.setAttribute("farCrown",
+    new T.BufferAttribute(new Float32Array(p.count).fill(1),1));
+  return hull;
+}
 export function visibility(gap,range=1){
   return (gap<=-95||gap>=785*range)?-1:+(gap>165*range);
 }
@@ -137,12 +167,13 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
   const depth=new T.MeshDepthMaterial({side:T.DoubleSide,depthPacking:T.RGBADepthPacking});
-  const branchGaps={value:false};
+  const branchGaps={value:false},frayedTips={value:false};
   const projected={value:[0,0,0]},limit={value:Math.min(1e8,sideLimit)};
   leaf.onBeforeCompile=depth.onBeforeCompile=s=>{
     s.uniforms.pineView=projected;s.uniforms.sideLimit=limit;
+    s.uniforms.frayedTips=frayedTips;
     s.uniforms.pineClock=time;s.uniforms.branchGaps=branchGaps;
-    s.vertexShader="uniform bool branchGaps; varying vec4 twig; uniform vec3 pineView; uniform float sideLimit; attribute float farCrown; varying vec2 treeBlend; uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
+    s.vertexShader="uniform bool frayedTips; uniform bool branchGaps; varying vec4 twig; uniform vec3 pineView; uniform float sideLimit; attribute float farCrown; varying vec2 treeBlend; uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
       #include <begin_vertex>
       vec2 base=instanceMatrix[3].xz;
       float gust=sin(dot(base,vec2(.13,.037))+pineClock*1.61);
@@ -159,18 +190,37 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
         transformed.xz*=1.+arm*(.21*sin(angle*1.24+position.y*9.)-.06);
         twig.w=arm;
       }
+      if(frayedTips){
+        float radial=length(position.xz);
+        float tip=smoothstep(.028,.135,radial);
+        float phase=position.y*48.+dot(base,vec2(.113,.053));
+        float cut=sin(dot(position.xz,vec2(-23.,29.))+phase);
+        transformed.xz*=1.+tip*.17*cut;
+        transformed.y+=tip*(.021*cut-.013);
+        twig.w=max(twig.w,.88*tip);
+      }
       transformed.xz+=vec2(.011,.006)*gust*pow(max(position.y,0.),2.);
       float threshold=pineView.y*clamp(length(instanceMatrix[1].xyz)/10.,.75,1.21);
       float travel=max(-base.y-pineView.x,abs(base.x)>sideLimit?1.e6:-1.e6);
       treeBlend=vec2(farCrown,pineView.z>0.?smoothstep(threshold-18.,threshold+18.,travel):-1.);
     `);
-    s.fragmentShader="varying vec4 twig; varying vec2 treeBlend;\n"+s.fragmentShader.replace("#include <clipping_planes_fragment>",`
+    s.fragmentShader="uniform bool frayedTips; varying vec4 twig; varying vec2 treeBlend;\n"+s.fragmentShader.replace("#include <clipping_planes_fragment>",`
       #include <clipping_planes_fragment>
       if(twig.w>.01){
         // Window clusters follow the spray, not the screen. Suppress fine cuts under minification.
         vec2 strand=vec2(twig.x+twig.z*.68,twig.y-.37*twig.x+.65*twig.z)*81.;
         float detail=1.-smoothstep(.4,1.7,length(fwidth(strand)));
         float split=sin(strand.x*1.45+sin(strand.y))*.51+.49*sin(strand.y*1.71+strand.x*.39);
+        if(frayedTips){
+          // Branch-local chevrons leave a spine through each taper. Both
+          // depth and surface use this test, including the projected fade.
+          float r=length(twig.xz);
+          vec2 s=vec2(dot(twig.xz,vec2(28.,-31.)),twig.y*39.+r*22.);
+          float resolved=1.-smoothstep(.48,1.95,length(fwidth(s)));
+          float notch=sin(s.x+sin(s.y*.8))*.56+cos(s.y-s.x*.41)*.44;
+          float taper=smoothstep(.033,.173,r+.036*sin(s.y));
+          if(notch>1.-resolved*(.24+.61*taper)*twig.w)discard;
+        }
         if(split>1.-.53*twig.w*detail)discard;
       }
       if(treeBlend.y>=0.){
@@ -204,7 +254,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
   const detailed=[0,1,2,3,4,5,6,7].map(k=>k===3?null:branchMesh(T,k));
   for(const g of [...shapes,...detailed])if(g)g.setAttribute("farCrown",new T.BufferAttribute(
     new Float32Array(g.attributes.position.count).fill(+(g===shapes[1])),1));
-  let exposed=false;
+  let exposed=false,hull;
   const shapesByKind=new Map();
   function nearCrown(k){
     if(!exposed)return detailed[k];
@@ -266,7 +316,9 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
       trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
   const packs=canopyBatches(T,root);
-  return {root,sprays(enabled,shaped=false){branchGaps.value=!!enabled;exposed=!!shaped},
+  return {root,sprays(enabled,shaped=false,broken=false){
+      branchGaps.value=!!enabled;exposed=!!shaped;frayedTips.value=!!(enabled&&shaped&&broken);
+    },
     update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false,shadowEnd=110,nearLimit=Infinity){
     const blend=transition&&sites&&families&&needles;
     const nearReach=Math.min(nearLimit,165*range);
@@ -288,7 +340,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
       }
       if(mixed&&(!blend||gap<nearReach*.75-47)){mesh.visible=false;continue}
       if(mesh.visible){
-        const nextGeo=rich?nearCrown(kind):shapes[level];
+        const nextGeo=rich?nearCrown(kind):level&&frayedTips.value?(hull??=sprayEnvelope(T)):shapes[level];
         const change=batch.planted!==!!sites;
         if(change){
           if(sites)batch.eco??=standData(batch.trees,noise,batch.original);
@@ -321,7 +373,7 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
   },dispose(){packs.dispose();root.removeFromParent();for(const b of batches)b.mesh.dispose();
     for(const list of all.values())for(const m of list)m.dispose();
     for(const g of shapesByKind.values())g.dispose();
-    depth.dispose();leaf.dispose();[...shapes,...detailed].forEach(g=>g?.dispose())}};
+    hull?.dispose();depth.dispose();leaf.dispose();[...shapes,...detailed].forEach(g=>g?.dispose())}};
 }
 
 // Uniform route stations with irregular horizontal spacing. Query both

@@ -89,6 +89,40 @@ function survey(T,renderer,game){
       bins[byHeight?(buffer[i]<90?0:buffer[i]<170?1:2):Number(buffer[i]>128)][buffer[i+1]<90?0:buffer[i+1]<170?1:2]++;
     return {bins,planted:layer.count};
   };
+  window.branchPass=enabled=>{
+    const tree=game.crownStudy(),frame=new T.Scene(),camera=new T.OrthographicCamera(-7,7,8,-8,.2,80);
+    camera.position.set(0,10,-154);camera.lookAt(0,10,-180);
+    frame.background=new T.Color(0);
+    const light=new T.DirectionalLight(0xffffff,2.4);light.position.set(-3,2,1);
+    frame.add(light,new T.HemisphereLight(0xffffff,0x779977,1.35),tree.root);
+    const target=new T.WebGLRenderTarget(168,192),buffer=new Uint8Array(168*192*4);
+    const prior=renderer.getRenderTarget(),result=[];
+    renderer.setRenderTarget(target);
+    try{
+      for(const range of [112,140,162,180,208,180,162,140,112]){
+        tree.sprays(true,true,enabled);
+        tree.update(6,180-range,true,1,true,true,true,true,false,240);
+        const row={range},restore=[];
+        for(const pass of ["colour","shadow"]){
+          if(pass==="shadow")tree.root.traverseVisible(o=>{
+            if(o.isInstancedMesh){restore.push([o,o.material]);o.material=o.customDepthMaterial}
+          });
+          renderer.render(frame,camera);
+          renderer.readRenderTargetPixels(target,0,0,168,192,buffer);
+          let pixels=0,sum=0;
+          for(let i=0;i<buffer.length;i+=4){
+            const light=buffer[i]+buffer[i+1]+buffer[i+2];
+            if(light>0){pixels++;sum+=light}
+          }
+          if(!pixels)throw Error("Empty crown "+range);
+          row[pass]=[pixels,Math.round(sum/pixels)];
+        }
+        for(const [o,m] of restore)o.material=m;
+        result.push(row);
+      }
+      return result;
+    }finally{renderer.setRenderTarget(prior);target.dispose();tree.dispose()}
+  };
   window.study=(mode,scene)=>{
     const frame=new T.Scene(),camera=scene==="rally"?new T.PerspectiveCamera(55,16/9,.25,650):new T.PerspectiveCamera(scene==="chase"?52:49,16/9,scene==="chase"?.6:.8,2900);
     camera.matrix.fromArray(window.demo.state().camera).decompose(camera.position,camera.quaternion,camera.scale);
@@ -476,7 +510,12 @@ async function run(){
         fs.writeFileSync(path.join(out,name+".png"),Buffer.from(bytes,"base64"));
       }
     }
-    if(effect==="ledgeGrowth"){
+    if(effect==="frayedTips"){
+      const sweep=await page.evaluate(()=>[false,true].map(k=>views[1].ownerDocument.defaultView.branchPass(k)));
+      for(const rows of sweep)assert.deepEqual(rows.slice(0,4),rows.slice(-4).reverse());
+      fs.writeFileSync(path.join(out,"crown.json"),JSON.stringify(sweep));
+    }
+    if(effect==="frayedTips"||effect==="ledgeGrowth"){
       for(const t of [.4,4.9,5.75,6,6.25,7.7,16.7]){
         const data=await page.evaluate(t=>{
           demos[1].seek(false,t);return views[1].ownerDocument.defaultView.study("shelf","chase");

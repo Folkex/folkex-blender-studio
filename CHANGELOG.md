@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.148.0 · Working roofs, stepped towers and open courts · 30 December 2026
+
+- Warehouse bays, office setbacks and marina courts now have distinct upper volumes. The original podiums, street openings and three navigation landmarks stay in place.
+- [Matched image, film and timings](docs/interactive.md#v148).
+
 ## 0.147.0 · Woodland walk and three stepped workshops · 30 December 2026
 
 - A timber boardwalk follows the western rock edge into the existing landing. Three small sheds and planted decks ease the change from the conifers to the first block.

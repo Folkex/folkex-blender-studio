@@ -10771,5 +10771,155 @@ export const releases=[
         "frames": 564
       }
     ]
+  },
+  {
+    "id": "148",
+    "topic": "Port flight",
+    "name": "Working roofs, stepped towers and open courts",
+    "demo": "coast",
+    "time": 3.9,
+    "release": "0.148.0",
+    "before": "0.147.0",
+    "after": "0.148.0",
+    "note": "Warehouse bays, office setbacks and marina courts now have distinct upper volumes. The original podiums, street openings and three navigation landmarks stay in place.",
+    "tip": "Compare the warehouse roofs near the first crossing at 3.9 s. Follow the broad office steps and the open marina wings as the aircraft reaches the sea.",
+    "base": "a5091cdf275d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 33,
+        "frames": 1866
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 88,
+        "frames": 1880
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 5,
+          "frames": 2824,
+          "systemBusy": 75.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 33,
+          "frames": 1866,
+          "systemBusy": 98
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.5,
+          "overBudget": 68,
+          "frames": 1935,
+          "systemBusy": 97.2
+        }
+      ],
+      [
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.7,
+          "overBudget": 99,
+          "frames": 1727,
+          "systemBusy": 99.2
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 88,
+          "frames": 1880,
+          "systemBusy": 99.2
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 79,
+          "frames": 2325,
+          "systemBusy": 89.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 251,
+        "triangles": 1062400,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 251,
+        "triangles": 1040860,
+        "estimatedImmutable2DMiB": 42.06
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3626
+      },
+      "intervals": 3626,
+      "median": 6.6,
+      "p95": 10,
+      "missed": 2
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1089
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.9,
+        "frames": 769
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 654
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.2,
+        "frames": 542
+      }
+    ]
   }
 ];

@@ -118,3 +118,24 @@ test("The coastal walk starts on the landing and connects all three thresholds",
   }
   for(const [x,,,w,,l,r] of timber)assert.ok(Math.abs(x)-.5*(Math.abs(w*Math.cos(r))+Math.abs(l*Math.sin(r)))>43);
 });
+
+import {skyline as massing} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("District additions keep the podium, support the upper floors and preserve landmarks",()=>{
+  let changed=0,kept=0;
+  for(const lot of shopPlan().lots){
+    const before=massing(lot,"plots"),after=massing(lot,"yards");
+    assert.deepEqual(before.sections[0],after.sections[0]);
+    if(before.landmark){assert.deepEqual(before,after);kept++;continue}
+    if(JSON.stringify(before)===JSON.stringify(after))continue;
+    changed++;
+    const [base,...roof]=after.sections;
+    for(const p of roof){
+      assert.ok(p.w>0&&p.h>0&&p.l>0);
+      assert.ok(Math.abs(p.x-base.x)+p.w/2<=base.w/2+1e-6);
+      assert.ok(Math.abs(p.z-base.z)+p.l/2<=base.l/2+1e-6);
+      assert.ok(after.sections.some(q=>Math.abs(q.y+q.h/2-p.y+p.h/2)<1e-5&&
+        Math.abs(p.x-q.x)<q.w/2&&Math.abs(p.z-q.z)<q.l/2));
+    }
+  }
+  assert.ok(changed>40&&kept>=3);
+});

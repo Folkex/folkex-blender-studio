@@ -386,6 +386,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Woodland walk and three stepped workshops.** Use woodlandWalk in waterfront.mjs with the matching inlet. Check the door, dock surface and whole gable against the surveyed rock. Measure both sides of every bend in the walkway. Enable sprays on the coastal stand for the close approach. Keep the channel and traffic lanes unchanged. [See 0.147.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v147).
 
+**Working roofs, stepped towers and open courts.** Choose the yards edition of skyline alongside the parcel layout. Derive the measured bays, trim, setbacks and two bank reflection profiles from the same sections. Check support against the section below and constrain upper footprints to the podium. Keep a silhouette comparison across the arrival and the harbour exit. [See 0.148.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v148).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

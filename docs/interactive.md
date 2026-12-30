@@ -123,6 +123,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.145.0](#v145) | Broken moss cushions and sheltered ground cover | [Still](preview/mir-145.png) · [Movie](video/mir-145.mp4?raw=1) | 13.4 → 13.3 |
 | [0.146.0](#v146) | Wave-cut steps at the harbour mouth | [Still](preview/mir-146.png) · [Movie](video/mir-146.mp4?raw=1) | 13.4 → 13.4 |
 | [0.147.0](#v147) | Woodland walk and three stepped workshops | [Still](preview/mir-147.png) · [Movie](video/mir-147.mp4?raw=1) | 16.5 → 16.8 |
+| [0.148.0](#v148) | Working roofs, stepped towers and open courts | [Still](preview/mir-148.png) · [Movie](video/mir-148.mp4?raw=1) | 13.4 → 16.6 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4439,3 +4440,55 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `ridgeWalk` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check147 7dafab47ec78 0.147.0 1.5 ridgeWalk`.
 
 ![Woodland walk and three stepped workshops at 1.5 s, 0.146.0 left and 0.147.0 right](preview/mir-147.png)
+
+<a id="v148"></a>
+
+## 0.148.0 · Working roofs, stepped towers and open courts
+
+**[coast · 20 s comparison video](video/mir-148.mp4?raw=1)** · 0.147.0 → 0.148.0 · Still at 3.9 s.
+
+Warehouse bays, office setbacks and marina courts now have distinct upper volumes. The original podiums, street openings and three navigation landmarks stay in place. Compare the warehouse roofs near the first crossing at 3.9 s. Follow the broad office steps and the open marina wings as the aircraft reaches the sea.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.147.0 | 10.0 | 13.4 | 33 / 1866 | 1,062,400 | 251 | 98.0% |
+| 0.148.0 | 10.0 | 16.6 | 88 / 1880 | 1,040,860 | 251 | 99.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 3.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.1 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.147.0 | 1 | 6.7 | 10.2 | 5 / 2824 | 75.9% |
+| 0.147.0 | 2 | 10.0 | 13.4 | 33 / 1866 | 98.0% |
+| 0.147.0 | 3 | 10.0 | 16.5 | 68 / 1935 | 97.2% |
+| 0.148.0 | 1 | 10.1 | 16.7 | 99 / 1727 | 99.2% |
+| 0.148.0 | 2 | 10.0 | 16.6 | 88 / 1880 | 99.2% |
+| 0.148.0 | 3 | 6.8 | 13.4 | 79 / 2325 | 89.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1089 frames) · Medium 9.9 ms (769 frames) · High 10.1 ms (654 frames) · Ultra 10.2 ms (542 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 2 late intervals in 3626. Tier counts {'high': 3626}.
+
+[2.55 s](preview/mir-148-at-2.55.png) · [9.1 s](preview/mir-148-at-9.1.png) · [11.5 s](preview/mir-148-at-11.5.png) · [Arrival clay before](preview/mir-148-clay-3.9-0.png) · [Arrival clay after](preview/mir-148-clay-3.9-1.png) · [Exit silhouette before](preview/mir-148-outline-11.5-0.png) · [Exit silhouette after](preview/mir-148-outline-11.5-1.png)
+
+At 3.9 s, 79,906 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The seeded plan changes 51 old port lots, 34 office lots and 40 marina lots. The massing test checks the same podium on each lot, supported upper centres and unchanged landmarks. Existing road and bridge paths are retained.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 2 / 3433 | high 3433 | 12,051,280 |
+| 40 | 10.0 | 0 / 3600 | high 3600 | 12,051,280 |
+| 60 | 10.0 | 1 / 3506 | high 3506 | 12,051,280 |
+| 80 | 6.8 | 1 / 3794 | high 3794 | 12,051,280 |
+| 100 | 10.1 | 7 / 3246 | high 3246 | 12,051,280 |
+| 120 | 10.1 | 2 / 3221 | high 3221 | 12,051,280 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `yards` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check148 a5091cdf275d 0.148.0 3.9 yards`.
+
+![Working roofs, stepped towers and open courts at 3.9 s, 0.147.0 left and 0.148.0 right](preview/mir-148.png)

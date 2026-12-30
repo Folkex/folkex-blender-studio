@@ -375,6 +375,46 @@ export function workshopYards({rooms,line}=woodlandWalk()){
   }
   return {timber,plants,beds,roots};
 }
+// Walk a clear line from the existing entrance across the lane. Only
+// paint crosses traffic. Keep the bridge decks and the eleven parks free.
+export function quayAccess(lots){
+  const stone=[],paint=[],plants=[],cuts=[],routes=[];
+  for(const {row,zone,x,z,w,l,block} of lots){
+    const side=Math.sign(x),edge=Math.abs(x)-w/2;
+    if(row||edge<70.26||l<16||[404,740,1076].some(d=>Math.abs(z+d)<16))continue;
+    const path=streetPlan(side);
+    const along=[0,1.2,-1.2,2.9,-2.9,4.7,-4.7].map(t=>z+t).find(d=>
+      path.trees.every(([,p])=>Math.abs(p-d)>2.6)&&path.stops.every(([,p])=>Math.abs(p-d)>3.6));
+    if(along===undefined)continue;
+    const old=zone==="old port",marina=zone==="marina";
+    routes.push({side,edge,z,along,zone});
+    cuts.push([side,along]);
+    const span=edge-68.91,at=68.91+span*.5;
+    const colour=old?0xa87652:marina?0xd5c69b:0x91a0ac;
+    // A shallow continuous inclined slab ties into the centre sill.
+    const rise=old?.18:.102;
+    stone.push([side*at,2.742+rise*.5,z,Math.hypot(span,rise),.114,2.32,0,colour,side*Math.atan2(rise,span)]);
+    stone.push([side*69.57,2.752,(z+along)/2,1.32,.11,Math.abs(along-z)+2.25,0,colour]);
+    for(let i=0;i<7;i++)paint.push([side*(60.1+1.3*i),2.688,along,.67,.017,2.12,0,old?0xd7b476:0xe3e0ce]);
+    stone.push([side*56.98,2.818,along,4.47,.041,2.12,0,colour]);
+    for(let k=0;k<5;k++)paint.push([side*(55.26+k*.83),2.845,along,.036,.015,2.12,0,0x544f4a]);
+    for(const k of [-1,1]){
+      stone.push([side*59.22,2.823,along+k*.89,.32,.046,.28,0,0xd7a955]);
+      paint.push([side*at,2.803,z+k*1.29,span,.025,.14,0,0x483933]);
+    }
+    if(span>3.35){
+      const shift=(block%2?1:-1)*l*.216,u=side*(edge-1.13),station=z+shift;
+      stone.push([u,2.826,station,1.62,.214,2.26,0,old?0x805032:0x666962]);
+      if(old){
+        for(const k of [-1,1])stone.push([u,3.42,station+k*.54,1.28,1,.97,0,0x9f805a]);
+      }else{
+        for(let k=0;k<(marina?5:3);k++)plants.push([u+.22*Math.sin(k),3.12+.13*(k%2),
+          station+.68*Math.cos(k*2.4),.55,marina?.49:.82,.58,k,k%2?0x6c8541:0x405738]);
+      }
+    }
+  }
+  return {stone,paint,plants,cuts,routes};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -405,12 +445,31 @@ export function waterfront(T,lots){
     }
     approach.add(yards);landing.add(approach);shore.add(landing);
   }
-  const streetSurface=new T.Group(),fronts=new T.Group();
+  const streetSurface=new T.Group(),fronts=new T.Group(),access=new T.Group();
+  const kerbs=[];
+  let lowered=false;
   if(lots[0]?.zone){
-    const tiles=publicRealm(lots);
+    const tiles=publicRealm(lots),plan=quayAccess(lots);
+    // Keep the upper surface of each painted line at its surveyed height.
+    // The road hides its underside. Only shrubs need to cast a shadow.
+    const stripe=new T.PlaneGeometry(1,1).rotateX(-Math.PI/2).translate(0,.5,0);
+    for(const rows of [plan.stone,plan.paint,plan.plants])rows.sort((a,b)=>a[2]-b[2]);
+    for(const row of [batch(access,plan.stone,0xffffff),batch(access,plan.paint,0xffffff,false,stripe),
+      batch(access,plan.plants,0xffffff,false,new T.IcosahedronGeometry(1,1))]){
+      row.computeBoundingSphere();
+      row.receiveShadow=true;row.material.roughness=.85;row.material.metalness=.03;
+      row.castShadow=row.geometry.type==="IcosahedronGeometry";
+      row.userData.crossing=true;
+    }
+    shore.add(access);
     for(const rows of [tiles.paving,tiles.shade,tiles.accents]){
       rows.sort((a,b)=>a[2]-b[2]);
       const m=batch(streetSurface,rows,0xffffff);
+      m.userData.crossing=true;
+      rows.forEach(([x,y,z],i)=>{
+        if(Math.abs(x)===59.31&&plan.cuts.some(([side,d])=>x*side>0&&Math.abs(z-d)<3.14))
+          kerbs.push([m,i,y]);
+      });
       m.computeBoundingSphere();
       m.material.roughness=.84;m.material.metalness=.035;
       m.castShadow=false;m.receiveShadow=true;
@@ -601,7 +660,15 @@ export function waterfront(T,lots){
     }
     streetSurface.visible=!!(e.quayPaving&&e.quays&&e.streets&&e.quay&&e.shops);
     fronts.visible=!!(streetSurface.visible&&e.streetLinks);
-    if(streetSurface.visible)for(const mesh of streetSurface.children){
+    access.visible=!!(fronts.visible&&e.quayDoors);
+    if(access.visible!==lowered){
+      lowered=access.visible;
+      for(const [mesh,index,y] of kerbs){
+        mesh.instanceMatrix.array[index*16+13]=y-(lowered?.116:0);
+        mesh.instanceMatrix.needsUpdate=true;
+      }
+    }
+    for(const collection of [streetSurface,access])if(collection.visible)for(const mesh of collection.children){
       // Matrix slots are in route order. Moving the end of the draw range
       // never reallocates storage or changes a placement.
       const matrix=mesh.instanceMatrix;

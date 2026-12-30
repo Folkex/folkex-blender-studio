@@ -472,6 +472,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Interior returns behind moving glass.** Enable recessView with baySections and suiteLights. Use windowView modes 1 and 2 for interior and sky. The optional offset rotates only the reflected ray during diagnostics. [See 0.181.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v181).
 
+**From each entrance to the quay.** Enable quayDoors with streetLinks. Generate the plan from the active plot profile, reserve tree and bridge clearances, then lower only the selected curb instances. Draw painted lines as top faces and trim all three new batches behind the viewer with the existing quay distance. [See 0.182.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v182).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

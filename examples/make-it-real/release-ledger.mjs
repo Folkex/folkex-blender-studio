@@ -15879,5 +15879,156 @@ export const releases=[
         "frames": 349
       }
     ]
+  },
+  {
+    "id": "182",
+    "topic": "Port flight",
+    "name": "From each entrance to the quay",
+    "demo": "coast",
+    "time": 9.1,
+    "release": "0.182.0",
+    "before": "0.181.0",
+    "after": "0.182.0",
+    "note": "Connected door sills, sloping aprons and lowered curbs to the waterfront. Painted crossings stay flat. Warehouses have loading pads and the office and marina approaches have planted edges.",
+    "tip": "Follow the crossings between planted pits and the marked paths to entrance ramps.",
+    "base": "92f6fd90618b",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 6,
+        "frames": 2593
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 42,
+        "frames": 2266
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 10,
+          "frames": 2843,
+          "systemBusy": 74.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 6,
+          "frames": 2593,
+          "systemBusy": 74.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.5,
+          "overBudget": 67,
+          "frames": 2416,
+          "systemBusy": 82.1
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 42,
+          "frames": 2266,
+          "systemBusy": 84
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 15,
+          "frames": 2686,
+          "systemBusy": 75
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 74,
+          "frames": 1968,
+          "systemBusy": 93.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 261,
+        "triangles": 1215618,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 270,
+        "triangles": 1238778,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2022,
+        "medium": 420
+      },
+      "intervals": 2442,
+      "median": 6.7,
+      "p95": 13.4,
+      "missed": 47
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 3,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 3,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 1,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 894
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 479
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 341
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 397
+      }
+    ]
   }
 ];

@@ -7,13 +7,24 @@ import {aircraft} from "./plane.mjs";
 import {jetTrim} from "./trim-data.mjs";
 import {driver} from "./track.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
-import {skyline,districtPlan,crossing,signalGallery,bankProfile} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
+import {quayAccess,streetPlan} from "../../skills/folkex-blender-studio/scripts/waterfront.mjs";
+import {plotProfile,skyline,districtPlan,crossing,signalGallery,bankProfile} from "../../skills/folkex-blender-studio/scripts/harbour.mjs";
 
 const jet=aircraft();
 trim(T,jet,jetTrim);
 const {pose}=driver(),box=new T.Box3(),{lots}=districtPlan();
 assert.equal(lots.length,169);
 assert.equal(lots.filter(l=>skyline(l,"courts").landmark).length,3);
+const access=quayAccess(lots.map(plotProfile));
+assert.equal(new Set(access.routes.map(p=>p.side)).size,2);
+for(const p of access.routes){
+  assert.ok(streetPlan(p.side).trees.every(([,z])=>Math.abs(z-p.along)>2.6));
+  assert.ok([404,740,1076].every(d=>Math.abs(d+p.along)>10));
+}
+for(const [x,y,z,w] of [...access.stone,...access.plants]){
+  assert.ok(Math.abs(x)-w/2>54&& (Math.abs(x)+w/2<=59.6||Math.abs(x)-w/2>=68.85));
+}
+console.log(JSON.stringify({routes:access.routes.length,kerbs:access.cuts.length}));
 const water=bankProfile(lots,18,54,"courts",5);
 let profiles=0;
 for(const lot of lots){

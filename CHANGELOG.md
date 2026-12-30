@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.182.0 · From each entrance to the quay · 30 December 2026
+
+- Connected door sills, sloping aprons and lowered curbs to the waterfront. Painted crossings stay flat. Warehouses have loading pads and the office and marina approaches have planted edges.
+- [Matched image, film and timings](docs/interactive.md#v182).
+
 ## 0.181.0 · Interior returns behind moving glass · 30 December 2026
 
 - Set bay divisions by building use and added visible ceiling, side wall and service-floor depth inside resolved rooms. The reflected sky moves with each panel while light groups stay anchored.

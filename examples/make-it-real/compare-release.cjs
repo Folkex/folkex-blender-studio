@@ -179,6 +179,7 @@ function survey(T,renderer,game){
     frame.add(light,new T.HemisphereLight(0xffffff,0xaaaacc,1.3));
     game.world.traverseVisible(o=>{
       if(!o.isMesh||o.material?.transparent||o.material?.isShaderMaterial||o.material?.isMeshBasicMaterial)return;
+      if(mode==="paving"&&!o.userData.crossing)return;
       if(mode==="grove"&&!o.userData.habit&&!o.geometry.hasAttribute("farCrown"))return;
       if(mode==="plants"&&!o.userData.habit)return;
       if(mode!=="grove"&&mode!=="plants"&&mode!=="contactDepth"&&mode!=="waterline"&&scene==="chase"&&!(mode==="debris"&&o.userData.shoreFragment)&&(o.isInstancedMesh||o.geometry.attributes.position.count<800))return;
@@ -380,7 +381,7 @@ async function run(){
         fs.writeFileSync(path.join(out,"plants-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["recessView","baySections","streetLinks"].includes(effect)){
+    if(["quayDoors","recessView","baySections","streetLinks"].includes(effect)){
       const results=await page.evaluate(allSteps=>{
         const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
         function read(t,z){
@@ -516,6 +517,14 @@ async function run(){
           const frame=views[1].toDataURL().split(",")[1];d.game.stoneView(0);return frame;
         },{i,t});
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
+      }
+    }
+    if(effect==="quayDoors"){
+      for(const t of [2.55,3.9,6.5,9.1,11.5])for(const i of [0,1]){
+        const png=await page.evaluate(({t,i})=>{
+          demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study("paving","coast");
+        },{t,i});
+        fs.writeFileSync(path.join(out,"paving-"+t+"-"+i+".png"),Buffer.from(png,"base64"));
       }
     }
     if(effect==="splitTide,windEdge"){

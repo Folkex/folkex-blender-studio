@@ -39,7 +39,8 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   }
   const extra=maps.substrate;
   if(bendWaves.length!==4||!bendWaves.every(Number.isFinite))throw RangeError("Two river bend waves required");
-  controls.bendWaves={value:bendWaves.slice()};controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
+  controls.bendWaves={value:bendWaves.slice()};controls.driftBeds={value:false};
+  controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
@@ -65,6 +66,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform vec4 bendWaves;
+      uniform bool driftBeds;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -344,12 +346,28 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             float offset=.61*sin(.37*site.x+.08*site.z)+.92*sin(dot(site,vec3(.16,.093,.28)));
             belt=bedding+.82*(props.b-.5)+offset+.44*sin(.34*bedding+.52*offset);
           }
+          // Same strike and dip for solid rock and detached blocks. The
+          // triplanar RGB and normal scans still use the measured 2.7 m pitch.
+          float seamLife=1.;
+          float unitTint=.5;
+          if(driftBeds){
+            float across=abs(crossBank);
+            float strike=along+side*across*.42;
+            float fold=sin(strike*.048+.067*site.y)+.64*cos(.092*across-.031*along);
+            float fault=smoothstep(-.19,.16,sin(.117*(strike-.23*site.y+3.7*fold)+1.23*side));
+            float band=bedding+1.57*fold+1.86*(fault-.5)+.41*(props.b-.5);
+            float ripple=.93*sin(.29*band+.046*strike)+.57*sin(.036*along+.12*band);
+            belt=band*.72+ripple+.33*sin(.56*band+fold);
+            seamLife=smoothstep(-.65,.71,cos(.109*along+.13*site.y)+.38*fold+.6*(props.b-.5));
+            unitTint=smoothstep(-.75,.8,sin(band*.21+.64*fold)+.54*cos(.075*strike));
+          }
           vec2 plane=vec2(site.z+.58*site.x,belt);
           vec2 strataUV=plane*vec2(.041,.096);
           vec3 bedrock=texture2D(rf_surface,strataUV).rgb;
           float fracture=abs(fract(.36*belt+.25*bedrock.b)-.5);
           float seam=1.-smoothstep(.012,.06+min(.12,fwidth(belt)*.52),fracture);
           if(dipGrain)seam*=.21+.77*smoothstep(.33,.65,bedrock.b);
+          if(driftBeds)seam*=seamLife*(1.-smoothstep(.25,1.15,fwidth(belt)));
           float pore=clamp(.38*props.r+.42*bedrock.r+.2*bedrock.b,.08,1.);
           float height=site.y+.64*(bedrock.b-.47)+.25*sin(plane.x*.84)+.29*props.b;
           if(sortedFoot){
@@ -371,6 +389,10 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             float cover=.5+.31*sin(-.163*site.z+.062*site.x)+.19*sin(-.49*site.z);
             float soil=smoothstep(.33,.71,cover*max(axis.y,0.)+.12*(bedrock.g-.5));
             strataTint=mix(strataTint,vec3(.075,.059,.032)*(.8+.45*props.b),soil*smoothstep(3.4,6.,site.y));
+          }
+          if(driftBeds){
+            vec3 formation=mix(vec3(.71,.82,.96),vec3(1.32,1.12,.87),unitTint);
+            strataTint*=mix(formation,vec3(1.),.63*up);
           }
           strataTint*=mix(1.,.63,seam*.83)*(1.-.54*moisture);
           if(forestEdge){
@@ -398,6 +420,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             float scar=sin(.48*along+.19*site.y+.26*site.x+2.35*bedrock.b);
             float fissure=(1.-smoothstep(.012,.1+min(.19,fwidth(scar)),abs(scar)));
             joint*=.8*smoothstep(.2,.67,bedrock.b+.18*scar);
+            if(driftBeds)joint*=seamLife;
             float shadow=clamp(.67+.68*(bedrock.b-.48)+.33*deposit.b-.46*fissure*resolved,.27,1.18);
             vec3 hue=mix(vec3(.69,.73,.77),vec3(1.29,1.16,.98),mineral);
             vec3 stone=diffuseColor.rgb*hue*shadow*(.65+.51*props.r);
@@ -406,6 +429,11 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             roughnessFactor=clamp(roughnessFactor+cutMask*(.26*(deposit.g-.6)+.11*joint-.12*mineral)*(1.-moisture),.13,.99);
             vec3 slope=vec3(-.18*side,1.,dip);
             grain=vec3(.58,0.,1.)*relief.x+relief.y*slope+ridge*(.51+.77*resolved);
+          }
+          if(driftBeds){
+            float unresolved=smoothstep(.18,.92,fwidth(belt))*(1.-up);
+            grain=mix(grain,ridge*.76,unresolved);
+            roughnessFactor=mix(roughnessFactor,.76,.42*unresolved*coverage*(1.-moisture));
           }
           normal=normalize(normal+mat3(viewMatrix)*(grain-axis*dot(axis,grain))*.67*coverage);
         }
@@ -426,6 +454,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
     controls.ledgeGrowth.value=!!(surface.ledgeGrowth&&surface.forest&&surface.cleavage);
     controls.sortedFoot.value=!!surface.sortedFoot;
+    controls.driftBeds.value=!!surface.driftBeds;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);

@@ -426,7 +426,7 @@ async function run(){
         fs.writeFileSync(path.join(out,enabled?"cover.png":"bare.png"),Buffer.from(frame,"base64"));
       }
     }
-    if(effect==="chutes"||effect==="dipGrain"){
+    if(effect==="driftBeds"||effect==="chutes"||effect==="dipGrain"){
       // Change the direct key alone. Keep environment, sky and replay time fixed.
       const alternate=await page.evaluate(t=>{
         const restore=[];
@@ -446,13 +446,28 @@ async function run(){
       },time);
       fs.writeFileSync(path.join(out,"crosslight.png"),Buffer.from(alternate,"base64"));
     }
-    if(["surgePools","dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
+    if(["driftBeds","surgePools","dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
       for(const t of new Set([.4,6,time]))for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.stoneView(i);d.seek(false,t);
           const frame=views[1].toDataURL().split(",")[1];d.game.stoneView(0);return frame;
         },{i,t});
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
+      }
+    }
+    if(effect==="driftBeds"){
+      for(const [name,off] of [["original",["joinFin","blockBreak","driftBeds"]],
+        ["geometry",["driftBeds"]],["material",["joinFin","blockBreak"]],["combined",[]]]){
+        const bytes=await page.evaluate(({time,off})=>{
+          const d=demos[1],canvas=views[1];
+          const boxes=off.map(id=>canvas.ownerDocument.querySelector('#layers input[name="'+id+'"]'));
+          for(const box of boxes)box.click();
+          d.seek(false,time);
+          const png=canvas.toDataURL().split(",")[1];
+          for(const box of boxes)box.click();
+          return png;
+        },{time,off});
+        fs.writeFileSync(path.join(out,name+".png"),Buffer.from(bytes,"base64"));
       }
     }
     if(effect==="ledgeGrowth"){

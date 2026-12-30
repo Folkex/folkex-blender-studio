@@ -454,6 +454,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Cross fractures and broken returns.** Use blockBreak with or without joinFin. Keep the toe, lip and outer seating row fixed and rebuild the root set on the selected triangles. [See 0.172.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v172).
 
+**Fault offsets and mineral beds.** Enable driftBeds on the bank and attached stone together. Keep the 2.7 m rock scan at its measured pitch. Change the metre-based bed field independently of the near normal map. [See 0.173.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v173).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

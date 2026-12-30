@@ -14528,5 +14528,155 @@ export const releases=[
         "frames": 233
       }
     ]
+  },
+  {
+    "id": "173",
+    "topic": "Mountain pursuit",
+    "name": "Fault offsets and mineral beds",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.173.0",
+    "before": "0.172.0",
+    "after": "0.173.0",
+    "note": "Changed mineral colour and bed thickness along the river. Narrow seams disappear between outcrops and lose contrast as their projected width shrinks.",
+    "tip": "Look across the near left face, then compare the broken beds with only geometry or only the material enabled.",
+    "base": "f3a173097034",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 2784
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 1,
+        "frames": 2640
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3033,
+          "systemBusy": 46.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 2784,
+          "systemBusy": 51.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 16,
+          "frames": 2634,
+          "systemBusy": 54.3
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3058,
+          "systemBusy": 41.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2640,
+          "systemBusy": 58.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 7,
+          "frames": 2665,
+          "systemBusy": 42.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 264,
+        "triangles": 2608933,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 264,
+        "triangles": 2608933,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2208
+      },
+      "intervals": 2208,
+      "median": 9.9,
+      "p95": 13.4,
+      "missed": 27
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 860,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1018
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.9,
+        "frames": 702
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 516
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 408
+      }
+    ]
   }
 ];

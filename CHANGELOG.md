@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.173.0 · Fault offsets and mineral beds · 30 December 2026
+
+- Changed mineral colour and bed thickness along the river. Narrow seams disappear between outcrops and lose contrast as their projected width shrinks.
+- [Matched image, film and timings](docs/interactive.md#v173).
+
 ## 0.172.0 · Cross fractures and broken returns · 30 December 2026
 
 - Broke the broad fin, shelf and fan planes into uneven panels on both banks. The second joint direction continues behind the crest and leaves intact stone between losses.

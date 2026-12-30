@@ -150,6 +150,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.170.0](#v170) | Projected feature widths and host integration | [Still](preview/mir-170.png) · [Movie](video/mir-170.mp4?raw=1) | 16.6 → 13.4 |
 | [0.171.0](#v171) | A lower spur at the left bend | [Still](preview/mir-171.png) · [Movie](video/mir-171.mp4?raw=1) | 16.8 → 16.7 |
 | [0.172.0](#v172) | Cross fractures and broken returns | [Still](preview/mir-172.png) · [Movie](video/mir-172.mp4?raw=1) | 16.7 → 16.7 |
+| [0.173.0](#v173) | Fault offsets and mineral beds | [Still](preview/mir-173.png) · [Movie](video/mir-173.mp4?raw=1) | 10.0 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -6366,5 +6367,72 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `blockBreak` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check172 7d1bd50927de 0.172.0 7.7 blockBreak`.
 
 ![Cross fractures and broken returns at 7.7 s, 0.171.0 left and 0.172.0 right](preview/mir-172.png)
+
+</details>
+
+<a id="v173"></a>
+
+## 0.173.0 · Fault offsets and mineral beds
+
+[![Original and fully enhanced chase](preview/mir-173-before-after.png)](video/mir-173-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-173-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-173.mp4?raw=1)** · 0.172.0 → 0.173.0 · Still at 7.7 s.
+
+Changed mineral colour and bed thickness along the river. Narrow seams disappear between outcrops and lose contrast as their projected width shrinks. Look across the near left face, then compare the broken beds with only geometry or only the material enabled.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.172.0 | 6.7 | 10.0 | 0 / 2784 | 2,608,933 | 264 | 51.7% |
+| 0.173.0 | 6.7 | 10.1 | 1 / 2640 | 2,608,933 | 264 | 58.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 860 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.172.0 | 1 | 6.7 | 10.0 | 0 / 3033 | 46.8% |
+| 0.172.0 | 2 | 6.7 | 10.0 | 0 / 2784 | 51.7% |
+| 0.172.0 | 3 | 6.7 | 13.3 | 16 / 2634 | 54.3% |
+| 0.173.0 | 1 | 6.7 | 10.0 | 1 / 3058 | 41.7% |
+| 0.173.0 | 2 | 6.7 | 10.1 | 1 / 2640 | 58.1% |
+| 0.173.0 | 3 | 6.7 | 13.3 | 7 / 2665 | 42.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1018 frames) · Medium 9.9 ms (702 frames) · High 13.3 ms (516 frames) · Ultra 13.4 ms (408 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 27 late intervals in 2208. Tier counts {'high': 2208}.
+
+[0.4 s](preview/mir-173-at-0.4.png) · [4.9 s](preview/mir-173-at-4.9.png) · [6 s](preview/mir-173-at-6.png) · [12 s](preview/mir-173-at-12.png) · [16.7 s](preview/mir-173-at-16.7.png) · [original](preview/mir-173-original.png) · [geometry](preview/mir-173-geometry.png) · [material](preview/mir-173-material.png) · [combined](preview/mir-173-combined.png) · [crosslight](preview/mir-173-crosslight.png) · [albedo](preview/mir-173-albedo-7.7.png) · [normal](preview/mir-173-normal-7.7.png) · [roughness](preview/mir-173-roughness-7.7.png) · [lit](preview/mir-173-lit-7.7.png)
+
+At 7.7 s, 127,178 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 24,018 input colour channels (peak 0.00878906) and 1,952 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.4, crownBudget 16.6, forest 13.2, river 6.7, light 16.6, motion 16.7, film 13.4, all 13.3. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 4 / 2503 | high 2503 | 66,423,908 |
+| 40 | 13.4 | 17 / 2152 | high 2152 | 66,423,908 |
+| 60 | 13.4 | 25 / 2270 | high 2270 | 66,423,908 |
+| 80 | 13.3 | 6 / 2451 | high 2451 | 66,423,908 |
+| 100 | 10.1 | 3 / 2693 | high 2693 | 66,423,908 |
+| 120 | 10.1 | 2 / 2627 | high 2627 | 66,423,908 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `driftBeds` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check173 f3a173097034 0.173.0 7.7 driftBeds`.
+
+![Fault offsets and mineral beds at 7.7 s, 0.172.0 left and 0.173.0 right](preview/mir-173.png)
 
 </details>

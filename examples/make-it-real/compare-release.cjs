@@ -409,7 +409,7 @@ async function run(){
       },time);
       fs.writeFileSync(path.join(out,"crosslight.png"),Buffer.from(alternate,"base64"));
     }
-    if(["dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
+    if(["surgePools","dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
       for(const t of new Set([.4,6,time]))for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.stoneView(i);d.seek(false,t);
@@ -436,8 +436,8 @@ async function run(){
       }
       check();
     }
-    if(["yards","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
-      const targets=["seaSteps","inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
+    if(["yards","surgePools","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+      const targets=["surgePools","seaSteps","inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="parcels")targets.push(5.8);
       if(effect==="yards")targets.push(3.9,11.5);
       if(["crests","ribs","riverScarps","bankJoints","bankForms","cleavage"].includes(effect))targets.push(5.75,6.25,7.7,12);

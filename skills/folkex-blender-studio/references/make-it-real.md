@@ -422,6 +422,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Sheltered groves above the channel.** Run `shelfRoots(T,wall,centre)` after finalizing the wall geometry in route coordinates. Feed the returned points to `woodland` and use `ledgeGrowth` with `forest` and `cleavage`. Rebuild the sites when the mesh changes. Keep the channel and steep overhangs bare. [See 0.161.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v161).
 
+**Eroded headland and sheltered tide pools.** Enable `surgePools` with `seaSteps`, `tideline` and `inletShape`. `waveCuts(T,bank,true)` reuses the real bank intersections. Keep the craft corridor fixed. Salt roughness and wet tint vary with exposure. The water surface stays shared. [See 0.162.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v162).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

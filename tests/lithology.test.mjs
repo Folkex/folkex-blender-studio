@@ -250,3 +250,18 @@ test("Continuous bedding has the same slope as the local joint field",()=>{
     assert.ok(Math.abs((height(d+.01)-height(d-.01))/.02-rockUnit(d,side).tilt)<1e-7);
   }
 });
+
+test("Inclined sea benches end under water and keep the fairway open",async()=>{
+  const three=await import("three"),lib=await import("../skills/folkex-blender-studio/scripts/lithology.mjs");
+  for(const side of [-1,1]){
+    const position={getX:i=>side*67+(i?2:-2),getY:i=>i?2:-2,getZ:i=>[-120,-95,-145][i]};
+    const bank={attributes:{position},index:{array:[0,1,2]}};
+    const g=lib.waveCuts(three,bank,true),p=g.attributes.position;
+    assert.ok(p.count>=19*12);
+    for(let i=0;i<p.count;i++){
+      assert.ok(side*p.getX(i)>43&&Number.isFinite(p.getY(i)+p.getZ(i)));
+      if(i%12===0||i%12===11)assert.ok(p.getY(i)<0);
+    }
+    g.dispose();
+  }
+});

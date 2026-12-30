@@ -12876,5 +12876,155 @@ export const releases=[
         "frames": 295
       }
     ]
+  },
+  {
+    "id": "162",
+    "topic": "Port flight",
+    "name": "Eroded headland and sheltered tide pools",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.162.0",
+    "before": "0.161.0",
+    "after": "0.162.0",
+    "note": "Exposed and sheltered banks now use different dips, crest heights and wet returns. Rock ledges fall below the water surface in pockets along the inlet.",
+    "tip": "Follow the right headland at 0.6 s into the turn at 1.5 s. Inspect the crest against the clay view and the low waterline in roughness.",
+    "base": "fa15e0d6e001",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 5,
+        "frames": 3203
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 1,
+        "frames": 3029
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 12,
+          "frames": 3658,
+          "systemBusy": 62.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 3203,
+          "systemBusy": 61.8
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.4,
+          "overBudget": 57,
+          "frames": 2920,
+          "systemBusy": 68.5
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 3308,
+          "systemBusy": 64.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 19,
+          "frames": 2864,
+          "systemBusy": 76
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 3029,
+          "systemBusy": 63.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 321,
+        "triangles": 3009695,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 321,
+        "triangles": 3038911,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3542
+      },
+      "intervals": 3542,
+      "median": 6.6,
+      "p95": 9.9,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1067
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.9,
+        "frames": 704
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 628
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 718
+      }
+    ]
   }
 ];

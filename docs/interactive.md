@@ -137,6 +137,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.159.0](#v159) | Broken rock at the waterline | [Still](preview/mir-159.png) · [Movie](video/mir-159.mp4?raw=1) | 20.0 → 20.2 |
 | [0.160.0](#v160) | Wind-shaped tree crowns | [Still](preview/mir-160.png) · [Movie](video/mir-160.mp4?raw=1) | 16.7 → 16.7 |
 | [0.161.0](#v161) | Sheltered groves above the channel | [Still](preview/mir-161.png) · [Movie](video/mir-161.mp4?raw=1) | 16.7 → 16.7 |
+| [0.162.0](#v162) | Eroded headland and sheltered tide pools | [Still](preview/mir-162.png) · [Movie](video/mir-162.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5443,3 +5444,55 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `ledgeGrowth` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check161 a99a8ab3cf21 0.161.0 6 ledgeGrowth`.
 
 ![Sheltered groves above the channel at 6 s, 0.160.0 left and 0.161.0 right](preview/mir-161.png)
+
+<a id="v162"></a>
+
+## 0.162.0 · Eroded headland and sheltered tide pools
+
+**[coast · 20 s comparison video](video/mir-162.mp4?raw=1)** · 0.161.0 → 0.162.0 · Still at 0.6 s.
+
+Exposed and sheltered banks now use different dips, crest heights and wet returns. Rock ledges fall below the water surface in pockets along the inlet. Follow the right headland at 0.6 s into the turn at 1.5 s. Inspect the crest against the clay view and the low waterline in roughness.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.161.0 | 6.6 | 10.1 | 5 / 3203 | 3,009,695 | 321 | 61.8% |
+| 0.162.0 | 6.7 | 10.1 | 1 / 3029 | 3,038,911 | 321 | 63.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.161.0 | 1 | 6.6 | 10.0 | 12 / 3658 | 62.2% |
+| 0.161.0 | 2 | 6.6 | 10.1 | 5 / 3203 | 61.8% |
+| 0.161.0 | 3 | 6.6 | 13.4 | 57 / 2920 | 68.5% |
+| 0.162.0 | 1 | 6.6 | 10.0 | 3 / 3308 | 64.2% |
+| 0.162.0 | 2 | 6.7 | 13.3 | 19 / 2864 | 76.0% |
+| 0.162.0 | 3 | 6.7 | 10.1 | 1 / 3029 | 63.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1067 frames) · Medium 9.9 ms (704 frames) · High 10.1 ms (628 frames) · Ultra 6.8 ms (718 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 9.9 ms with 0 late intervals in 3542. Tier counts {'high': 3542}.
+
+[1.5 s](preview/mir-162-at-1.5.png) · [2.55 s](preview/mir-162-at-2.55.png) · [3.9 s](preview/mir-162-at-3.9.png) · [Earlier headland in clay](preview/mir-162-clay-0.6-0.png) · [Eroded apron in clay](preview/mir-162-clay-0.6-1.png) · [Salt and wet bands](preview/mir-162-roughness-0.6.png)
+
+At 0.6 s, 35,925 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 4 / 2976 | high 2976 | 12,444,048 |
+| 40 | 10.0 | 1 / 3258 | high 3258 | 12,444,048 |
+| 60 | 10.0 | 2 / 3340 | high 3340 | 12,444,048 |
+| 80 | 10.2 | 3 / 2837 | high 2837 | 12,444,048 |
+| 100 | 10.0 | 5 / 3234 | high 3234 | 12,444,048 |
+| 120 | 10.0 | 0 / 3454 | high 3454 | 12,444,048 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `surgePools` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check162 fa15e0d6e001 0.162.0 0.6 surgePools`.
+
+![Eroded headland and sheltered tide pools at 0.6 s, 0.161.0 left and 0.162.0 right](preview/mir-162.png)

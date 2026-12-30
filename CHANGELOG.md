@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.162.0 · Eroded headland and sheltered tide pools · 30 December 2026
+
+- Exposed and sheltered banks now use different dips, crest heights and wet returns. Rock ledges fall below the water surface in pockets along the inlet.
+- [Matched image, film and timings](docs/interactive.md#v162).
+
 ## 0.161.0 · Sheltered groves above the channel · 30 December 2026
 
 - Trees and shrubs take root on the actual fractured mesh. A shared shelter field breaks up litter on sloping ledges and reserves a clear chute through each grove.

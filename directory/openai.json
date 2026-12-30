@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Changed mineral colour and bed thickness along the river. Narrow seams disappear between outcrops and lose contrast as their projected width shrinks.",
+    "release_notes": "Linked the darkening, roughness and relief of wet rock to two runoff paths. Gravel, flat plates and wedges turn with the joint and slope.",
     "countries": []
   }
 }

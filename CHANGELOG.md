@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.174.0 · Runoff channels and supported river debris · 30 December 2026
+
+- Linked the darkening, roughness and relief of wet rock to two runoff paths. Gravel, flat plates and wedges turn with the joint and slope.
+- [Matched image, film and timings](docs/interactive.md#v174).
+
 ## 0.173.0 · Fault offsets and mineral beds · 30 December 2026
 
 - Changed mineral colour and bed thickness along the river. Narrow seams disappear between outcrops and lose contrast as their projected width shrinks.

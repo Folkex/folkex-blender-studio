@@ -14678,5 +14678,155 @@ export const releases=[
         "frames": 408
       }
     ]
+  },
+  {
+    "id": "174",
+    "topic": "Mountain pursuit",
+    "name": "Runoff channels and supported river debris",
+    "demo": "chase",
+    "time": 4.9,
+    "release": "0.174.0",
+    "before": "0.173.0",
+    "after": "0.174.0",
+    "note": "Linked the darkening, roughness and relief of wet rock to two runoff paths. Gravel, flat plates and wedges turn with the joint and slope.",
+    "tip": "Look at pockets between the right-hand wedges and the wet return around the bend.",
+    "base": "78db9099692e",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 8,
+        "frames": 2412
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 11,
+        "frames": 2493
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3056,
+          "systemBusy": 48.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 8,
+          "frames": 2412,
+          "systemBusy": 67
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 4,
+          "frames": 2262,
+          "systemBusy": 65.7
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 5,
+          "frames": 2464,
+          "systemBusy": 65.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 11,
+          "frames": 2493,
+          "systemBusy": 61.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 31,
+          "frames": 1835,
+          "systemBusy": 81.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 262,
+        "triangles": 2566265,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 262,
+        "triangles": 2566265,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2023
+      },
+      "intervals": 2023,
+      "median": 10,
+      "p95": 13.4,
+      "missed": 17
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 777,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 648
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 583
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 348
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 350
+      }
+    ]
   }
 ];

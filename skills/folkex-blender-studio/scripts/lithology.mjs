@@ -40,6 +40,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   const extra=maps.substrate;
   if(bendWaves.length!==4||!bendWaves.every(Number.isFinite))throw RangeError("Two river bend waves required");
   controls.bendWaves={value:bendWaves.slice()};controls.driftBeds={value:false};
+  controls.seepFoot={value:false};
   controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
@@ -67,6 +68,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform int rockView;
       uniform vec4 bendWaves;
       uniform bool driftBeds;
+      uniform bool seepFoot;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -377,6 +379,21 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           float contact=1.-smoothstep(.11,1.82,height);
           float seep=1.-smoothstep(.6,4.6,height+1.75*bedrock.r);
           float moisture=clamp(.87*contact+.35*seep+.21*(1.-pore),0.,1.);
+          float catchment=0.;
+          if(seepFoot){
+            // Branches converge downslope. Use the same local domain as the beds.
+            float run=along-.32*abs(crossBank)+1.07*sin(.28*site.y+.047*along);
+            float confluence=run+.18*site.y;
+            float first=sin(confluence*.141+.29*sin(.28*site.y)+.7*side);
+            float second=sin((run-.56*site.y)*.197-.36*side);
+            float path=min(abs(first),abs(second)+.12*smoothstep(7.,22.,site.y));
+            float basin=clamp((1.-pore)*.57+.41*bedrock.g+.46*seam,0.,1.);
+            float flow=(1.-smoothstep(.018,.21+.11*basin,path))*(1.-smoothstep(7.,31.,site.y));
+            catchment=clamp(flow*.84+basin*.59+.13*(1.-up),0.,1.);
+            float sink=height-.64*catchment-.46*seam;
+            float channel=1.-smoothstep(.04,1.47+1.3*basin,sink);
+            moisture=clamp(channel*.76+flow*.47+.27*basin*(1.-smoothstep(2.,9.,site.y)),0.,1.);
+          }
           float ledge=up*smoothstep(.25,.77,props.b+.13*bedrock.g);
           float moss=ledge*smoothstep(.42,.78,bedrock.b)*(1.-contact);
           float value=clamp(.048+.155*pore+.73*min(.39,luma),.06,.46);
@@ -435,6 +452,12 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             grain=mix(grain,ridge*.76,unresolved);
             roughnessFactor=mix(roughnessFactor,.76,.42*unresolved*coverage*(1.-moisture));
           }
+          if(seepFoot){
+            float contact=coverage*catchment*moisture;
+            diffuseColor.rgb*=mix(vec3(1.),vec3(.54,.62,.68),contact);
+            roughnessFactor=mix(roughnessFactor,.13+.23*props.g,contact);
+            grain*=1.-.36*contact;
+          }
           normal=normalize(normal+mat3(viewMatrix)*(grain-axis*dot(axis,grain))*.67*coverage);
         }
       }
@@ -455,6 +478,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.ledgeGrowth.value=!!(surface.ledgeGrowth&&surface.forest&&surface.cleavage);
     controls.sortedFoot.value=!!surface.sortedFoot;
     controls.driftBeds.value=!!surface.driftBeds;
+    controls.seepFoot.value=!!surface.seepFoot;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);

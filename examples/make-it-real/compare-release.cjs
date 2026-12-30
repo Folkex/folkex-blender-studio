@@ -125,18 +125,20 @@ function survey(T,renderer,game){
       pins=new T.Points(g,new T.PointsMaterial({size:6,vertexColors:true,sizeAttenuation:false}));
       frame.add(pins);
     }
-    const depth=mode==="depth"||mode==="debris";
+    const depth=["depth","debris","waterline","contactDepth"].includes(mode);
     const flat=mode==="outline",mat=depth?new T.ShaderMaterial({side:T.DoubleSide,
-      vertexShader:`varying float z;
+      vertexShader:`varying float z; varying float level;
         void main(){
           vec4 local=vec4(position,1.);
           #ifdef USE_INSTANCING
             local=instanceMatrix*local;
           #endif
           vec4 p=modelViewMatrix*local;
-          z=-p.z;gl_Position=projectionMatrix*p;
+          level=(modelMatrix*local).y;z=-p.z;gl_Position=projectionMatrix*p;
         }`,
-      fragmentShader:"varying float z; void main(){gl_FragColor=vec4(mix(vec3(.09,.17,.21),vec3(.71,.84,.89),smoothstep(40.,1250.,z)),1.);}"}):flat?new T.MeshBasicMaterial({color:0x121926,side:T.DoubleSide}):
+      fragmentShader:mode==="waterline"?
+        "varying float level;void main(){gl_FragColor=vec4(mix(vec3(.04,.17,.25),vec3(.8,.78,.65),smoothstep(-.08,.16,level))+vec3(.32,.06,.02)*(1.-smoothstep(.04,.27,abs(level))),1.);}":
+        "varying float z; void main(){gl_FragColor=vec4(mix(vec3(.09,.17,.21),vec3(.71,.84,.89),smoothstep(40.,1250.,z)),1.);}"}):flat?new T.MeshBasicMaterial({color:0x121926,side:T.DoubleSide}):
       new T.MeshStandardMaterial({color:0xbababa,flatShading:true,side:T.DoubleSide});
     frame.background=new T.Color(0xeeeeee);
     const light=new T.DirectionalLight(0xffffff,3);light.position.set(-.65,.65,.4);
@@ -144,9 +146,13 @@ function survey(T,renderer,game){
     game.world.traverseVisible(o=>{
       if(!o.isMesh||o.material?.transparent||o.material?.isShaderMaterial||o.material?.isMeshBasicMaterial)return;
       if(mode==="plants"&&!o.userData.habit)return;
-      if(mode!=="plants"&&scene==="chase"&&!(mode==="debris"&&o.userData.shoreFragment)&&(o.isInstancedMesh||o.geometry.attributes.position.count<800))return;
+      if(mode!=="plants"&&mode!=="contactDepth"&&mode!=="waterline"&&scene==="chase"&&!(mode==="debris"&&o.userData.shoreFragment)&&(o.isInstancedMesh||o.geometry.attributes.position.count<800))return;
       const mesh=o.isInstancedMesh?new T.InstancedMesh(o.geometry,mat,0):new T.Mesh(o.geometry,mat);
-      if(o.isInstancedMesh){mesh.instanceMatrix=o.instanceMatrix;mesh.count=o.count}
+      if(o.isInstancedMesh){
+        // Disposing the survey mesh also releases its instance attributes.
+        // Keep the live scene buffer alive through the next colour pass.
+        mesh.instanceMatrix=o.instanceMatrix.clone();mesh.count=o.count;
+      }
       mesh.matrix.copy(o.matrixWorld);mesh.matrixAutoUpdate=false;frame.add(mesh);
     });
     renderer.setRenderTarget(null);renderer.render(frame,camera);
@@ -426,7 +432,7 @@ async function run(){
         fs.writeFileSync(path.join(out,enabled?"cover.png":"bare.png"),Buffer.from(frame,"base64"));
       }
     }
-    if(effect==="driftBeds"||effect==="chutes"||effect==="dipGrain"){
+    if(effect==="driftBeds"||effect==="seepFoot"||effect==="chutes"||effect==="dipGrain"){
       // Change the direct key alone. Keep environment, sky and replay time fixed.
       const alternate=await page.evaluate(t=>{
         const restore=[];
@@ -446,7 +452,7 @@ async function run(){
       },time);
       fs.writeFileSync(path.join(out,"crosslight.png"),Buffer.from(alternate,"base64"));
     }
-    if(["driftBeds","surgePools","dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
+    if(["driftBeds","seepFoot","surgePools","dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
       for(const t of new Set([.4,6,time]))for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.stoneView(i);d.seek(false,t);
@@ -478,6 +484,14 @@ async function run(){
         fs.writeFileSync(path.join(out,"shelf-"+t+".png"),Buffer.from(data,"base64"));
       }
       check();
+    }
+    if(effect==="seepFoot"){
+      for(const t of [4.9,5.75,9.8,12,16.7])for(const mode of ["contactDepth","waterline"]){
+        const shot=await page.evaluate(({t,mode})=>{
+          demos[1].seek(false,t);return views[1].ownerDocument.defaultView.study(mode,"chase");
+        },{t,mode});
+        fs.writeFileSync(path.join(out,mode+"-"+t+".png"),Buffer.from(shot,"base64"));
+      }
     }
     if(effect==="bankBudget"||effect==="sortedFoot"){
       for(const t of [.4,4.9,6,16.7])for(const i of [0,1]){

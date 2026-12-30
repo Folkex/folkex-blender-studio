@@ -151,6 +151,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.171.0](#v171) | A lower spur at the left bend | [Still](preview/mir-171.png) · [Movie](video/mir-171.mp4?raw=1) | 16.8 → 16.7 |
 | [0.172.0](#v172) | Cross fractures and broken returns | [Still](preview/mir-172.png) · [Movie](video/mir-172.mp4?raw=1) | 16.7 → 16.7 |
 | [0.173.0](#v173) | Fault offsets and mineral beds | [Still](preview/mir-173.png) · [Movie](video/mir-173.mp4?raw=1) | 10.0 → 10.1 |
+| [0.174.0](#v174) | Runoff channels and supported river debris | [Still](preview/mir-174.png) · [Movie](video/mir-174.mp4?raw=1) | 13.3 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -6434,5 +6435,74 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `driftBeds` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check173 f3a173097034 0.173.0 7.7 driftBeds`.
 
 ![Fault offsets and mineral beds at 7.7 s, 0.172.0 left and 0.173.0 right](preview/mir-173.png)
+
+</details>
+
+<a id="v174"></a>
+
+## 0.174.0 · Runoff channels and supported river debris
+
+[![Original and fully enhanced chase](preview/mir-174-before-after.png)](video/mir-174-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-174-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-174.mp4?raw=1)** · 0.173.0 → 0.174.0 · Still at 4.9 s.
+
+Linked the darkening, roughness and relief of wet rock to two runoff paths. Gravel, flat plates and wedges turn with the joint and slope. Look at pockets between the right-hand wedges and the wet return around the bend.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.173.0 | 6.7 | 13.3 | 8 / 2412 | 2,566,265 | 262 | 67.0% |
+| 0.174.0 | 6.7 | 13.3 | 11 / 2493 | 2,566,265 | 262 | 61.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 4.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 777 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.173.0 | 1 | 6.7 | 10.0 | 1 / 3056 | 48.9% |
+| 0.173.0 | 2 | 6.7 | 13.3 | 8 / 2412 | 67.0% |
+| 0.173.0 | 3 | 9.9 | 13.3 | 4 / 2262 | 65.7% |
+| 0.174.0 | 1 | 6.7 | 13.3 | 5 / 2464 | 65.5% |
+| 0.174.0 | 2 | 6.7 | 13.3 | 11 / 2493 | 61.9% |
+| 0.174.0 | 3 | 10.0 | 13.4 | 31 / 1835 | 81.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (648 frames) · Medium 10.0 ms (583 frames) · High 13.4 ms (348 frames) · Ultra 16.6 ms (350 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 17 late intervals in 2023. Tier counts {'high': 2023}.
+
+[5.75 s](preview/mir-174-at-5.75.png) · [9.8 s](preview/mir-174-at-9.8.png) · [12 s](preview/mir-174-at-12.png) · [16.7 s](preview/mir-174-at-16.7.png) · [contactDepth at 4.9 s](preview/mir-174-contactDepth-4.9.png) · [contactDepth at 12 s](preview/mir-174-contactDepth-12.png) · [waterline at 4.9 s](preview/mir-174-waterline-4.9.png) · [waterline at 12 s](preview/mir-174-waterline-12.png) · [roughness](preview/mir-174-roughness-4.9.png)
+
+At 4.9 s, 36,496 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Checked all 999 graded fragments against their original anchors. Gravel, plates and wedges retain 732, 17 and 250 centres respectively. Minimum sampled clearance from the route axis was 23.151 m. The depth and waterline views now use separate instance matrices. In an isolated test, disposing a survey that shared live instance buffers changed later colour frames. The corrected survey preserved the live buffers.
+
+After preset and layer cycling, cold return: 13 s changed 1477 channels, peak 1, first byte 6434, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 24,178 input colour channels (peak 0.0151367) and 1,979 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, crownBudget 9.9, forest 10, river 6.8, light 13.4, motion 10.1, film 10.1, all 10.1. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.4 | 13 / 2114 | high 2114 | 66,499,832 |
+| 40 | 13.2 | 5 / 2498 | high 2498 | 66,499,832 |
+| 60 | 13.3 | 13 / 2268 | high 2268 | 66,499,832 |
+| 80 | 13.4 | 7 / 2199 | high 2199 | 66,499,832 |
+| 100 | 13.3 | 9 / 2455 | high 2455 | 66,499,832 |
+| 120 | 13.4 | 24 / 2270 | high 2270 | 66,499,832 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `seepFoot` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check174 78db9099692e 0.174.0 4.9 seepFoot`.
+
+![Runoff channels and supported river debris at 4.9 s, 0.173.0 left and 0.174.0 right](preview/mir-174.png)
 
 </details>

@@ -1024,7 +1024,7 @@ export function bankShoulder(T,wall,terrain,bend){
 
 // Attach fragments at exact barycentric points on the host wall. Both distance
 // tiers share that surface. A buried centre keeps the fragment intersecting it.
-export function bankFragments(T,wall,bend,material,grade=-1){
+export function bankFragments(T,wall,bend,material,grade=-1,drainage=false){
   if(![-1,0,1,2].includes(grade))throw RangeError("Unknown deposit grade");
   const g=wall.root.geometry,p=g.attributes.position;
   const rand=field(142),o=new T.Object3D(),anchor=new T.Vector3(),blocks=[];
@@ -1064,8 +1064,23 @@ export function bankFragments(T,wall,bend,material,grade=-1){
           const span=size*(grade===0?.74:grade===1?1.08:.96);
           o.scale.set(span*(.78+.32*q),span*(.59+.26*run),span*(1.04+.29*q));
           o.rotation.set(tilt+.15*(q-.5),Math.atan2(dx,dz)+joint*.34,side*(.15+.24*q));
+          let tint=.31+.26*q;
+          if(drainage){
+            // Vary the exposed edge about its barycentric anchor. Fines tuck
+            // into the lee, slabs follow the dipping face, wedges turn upstream.
+            const normal=new T.Triangle(a,b,c).getNormal(new T.Vector3());
+            const up=Math.abs(normal.y);
+            const lee=.5+.5*Math.cos(station*.141-.32*Math.abs(anchor.x-bend(station)));
+            const rake=Math.max(-.6,Math.min(.6,Math.atan2(b.y-a.y,Math.hypot(dx,dz))));
+            o.rotation.y+=side*(grade===2?.33:grade===1?-.21:joint*.6);
+            o.rotation.x+=.44*rake;
+            o.rotation.z+=side*(1-up)*(grade===1?.51:.16);
+            if(!grade)o.scale.multiplyScalar(.62+lee*.5);
+            if(grade===1)o.scale.y*=.76+.21*up;
+            tint*=.78+.28*up-.19*lee+.18*Number(grade===1);
+          }
           o.updateMatrix();
-          blocks.push([o.matrix.clone(),.31+.26*q,span]);
+          blocks.push([o.matrix.clone(),tint,span]);
           continue;
         }
         o.position.copy(anchor);

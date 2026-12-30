@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import test from "node:test";
 import assert from "node:assert/strict";
-import {policy,realTime} from "../skills/folkex-blender-studio/scripts/realtime.mjs";
+import {policy,realTime,surfaceProfile} from "../skills/folkex-blender-studio/scripts/realtime.mjs";
 test("scene policies never enable an opted-out layer or change the source settings",()=>{
   const flags=Object.freeze({balance:true,film:false,light:true,mist:true});
   for(const scene of ["rally","coast","chase"])for(const tier of ["low","medium","high","ultra"]){
@@ -159,4 +159,18 @@ test("A second host can supply feature widths while respecting preset limits",as
   }
   assert.throws(()=>policy("coast","high",flags,{frameMetres:-1}));
   assert.equal(policy("coast","low",{...flags,reflections:false}).flags.reflections,false);
+});
+
+test("surface controls are opt-in, validated and separate from simulation",()=>{
+  const profile=Object.freeze({formationMetres:37,seamMetres:4,plantCover:0,facadeMetres:1.8,detailPixels:1.6});
+  const flags=Object.freeze({balance:true,siteScale:true});
+  for(const scene of ["chase","coast","rally"])for(const level of ["low","medium","high","ultra"]){
+    assert.deepEqual(policy(scene,level,flags,profile).flags.surfaceProfile,profile);
+    const applied=policy(scene,level,flags,profile).flags;
+    assert.equal(policy(scene,level,{...applied,siteScale:false},profile).flags.surfaceProfile,undefined);
+  }
+  for(const key of Object.keys(profile)){
+    for(const x of [NaN,-1,Infinity])assert.throws(()=>surfaceProfile({[key]:x}),RangeError);
+  }
+  assert.throws(()=>surfaceProfile({plantCover:1.2}),RangeError);
 });

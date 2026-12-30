@@ -11,10 +11,22 @@ export function featureReach(metres,minPixels,{height=720,fov=52,unitsPerMetre=1
   return metres*unitsPerMetre*height/(2*minPixels*Math.tan(fov*Math.PI/360));
 }
 // Keep this policy separate from simulation and preserve user-disabled features.
+// Distances are in metres in the rendering layer. The host still owns
+// projection and conversion to world units. The switch never changes a pose.
+export function surfaceProfile(settings={}){
+  const {formationMetres=34,seamMetres=3.2,plantCover=.94,facadeMetres=1.32,detailPixels=1.22}=settings;
+  for(const v of [formationMetres,seamMetres,facadeMetres,detailPixels]){
+    if(!Number.isFinite(v)||v<=0)throw RangeError("Expected a positive surface size");
+  }
+  if(!Number.isFinite(plantCover)||plantCover<0||plantCover>1)throw RangeError("Plant cover must be in [0, 1]");
+  return {formationMetres,seamMetres,plantCover,facadeMetres,detailPixels};
+}
 export function policy(scene,level,flags,projection={}){
   const i=tiers.indexOf(level);
   if(i<0||!["chase","rally","coast"].includes(scene))throw RangeError("Choose a supported study and detail tier");
   const f={...flags};
+  if(f.siteScale)f.surfaceProfile=surfaceProfile(projection);
+  else delete f.surfaceProfile;
   const base={flags:f,quality:level,trees:1,wing:1,fog:level,strength:1,grid:2,bloom:.19};
   if(!f.balance)return base;
   const project=f.pixels&&f.range&&f.compact&&i<3;

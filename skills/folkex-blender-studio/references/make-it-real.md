@@ -408,6 +408,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 ### River, coast and winter integration
 
+[0.185 host controls and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0185-in-a-host) · [Three route comparisons](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0170-to-0185) · [Desktop and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0185-desktop-and-input-checks)
+
 [0.170 host setup and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0170-in-a-host) · [Three route films](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0155-to-0170) · [Performance and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0170-desktop-and-input-checks).
 
 Before changing a new route, record the original input tape, drawing buffer, camera and controller outputs. Start with the rock silhouette, then match stone scale. Fit vegetation to the final triangles and check every bank in depth. Carry the same lot layout through the wall grid, shadow selection and reflection profile. Preserve the user's disabled effects at every tier. Check the direct frame, full replay, warm returns, cold returns and the worst sustained window separately. Use the 139-pair gallery for visual review. Test phone heat and input latency on physical hardware before claiming mobile readiness.
@@ -478,6 +480,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Powder, compacted tracks and clear ice.** Use rutGlaze with floeRelief and the wheel strip. Keep tyre history and braking untouched. Share rutState between the road and the reflector and filter fine detail in projected metres per pixel. [See 0.184.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v184).
 
+**Physical surface sizes across three routes.** Enable siteScale and pass features to realTime. formationMetres (34), seamMetres (3.2) and facadeMetres (1.32) control shader wavelength and module width. plantCover (0.94) is a deterministic fraction of candidate crowns. detailPixels (1.22) filters unresolved seams and ice grain. Disable siteScale to restore the prior controls. [See 0.185.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v185).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls
@@ -538,7 +542,7 @@ Use [highlands.mjs](../scripts/highlands.mjs). Call highlands(THREE, centreAtDis
 
 ### Offline comparison gallery
 
-[Download the gallery](https://github.com/Folkex/folkex-blender-studio/raw/refs/heads/main/downloads/make-it-real-gallery.zip). Extract all files together and open the top-level index.html in a browser. Choose a version pair in the menu or one of the five earlier studies. Drag the divider or focus the range with Tab and use the arrow keys. The end buttons isolate each view. Save desktop report exports recorded data. Open demo launches the current version of the matching scene. Videos are online, and the stills and reports open offline. Use Measure or Compare Studio to record a new run. Keep local device reports private until reviewed.
+[Download the gallery](https://github.com/Folkex/folkex-blender-studio/raw/refs/heads/main/downloads/make-it-real-gallery.zip). Extract all files together and open the top-level index.html in a browser. Choose a version pair from 0.171 onward in the menu or one of the five earlier studies. Use the [archive through 0.170](https://github.com/Folkex/folkex-blender-studio/raw/refs/heads/main/downloads/make-it-real-archive.zip) to inspect earlier builds. Drag the divider or focus the range with Tab and use the arrow keys. The end buttons isolate each view. Save desktop report exports recorded data. Open demo launches the current version of the matching scene. Videos are online, and the stills and reports open offline. Use Measure or Compare Studio to record a new run. Keep local device reports private until reviewed.
 
 For an approved comparison in another app, align two images of the same pose and dimensions in a fixed stage. Clip the before layer with `clip-path: inset(0 calc(100% - var(--split)) 0 0)`. Use a labelled range input. Call compare(stage,input,{initial:50}) from [comparison.mjs](../scripts/comparison.mjs), set(0) for after, set(100) for before and dispose() on removal. Keep the stage free of other interactive controls. See the [implementation](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/gallery.mjs).
 

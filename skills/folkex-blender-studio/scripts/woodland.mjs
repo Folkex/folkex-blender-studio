@@ -167,15 +167,17 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
   const depth=new T.MeshDepthMaterial({side:T.DoubleSide,depthPacking:T.RGBADepthPacking});
-  const branchGaps={value:false},frayedTips={value:false};
+  const plantFraction={value:1},branchGaps={value:false},frayedTips={value:false};
   const projected={value:[0,0,0]},limit={value:Math.min(1e8,sideLimit)};
   leaf.onBeforeCompile=depth.onBeforeCompile=s=>{
     s.uniforms.pineView=projected;s.uniforms.sideLimit=limit;
+    s.uniforms.plantFraction=plantFraction;
     s.uniforms.frayedTips=frayedTips;
     s.uniforms.pineClock=time;s.uniforms.branchGaps=branchGaps;
-    s.vertexShader="uniform bool frayedTips; uniform bool branchGaps; varying vec4 twig; uniform vec3 pineView; uniform float sideLimit; attribute float farCrown; varying vec2 treeBlend; uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
+    s.vertexShader="uniform float plantFraction; uniform bool frayedTips; uniform bool branchGaps; varying vec4 twig; uniform vec3 pineView; uniform float sideLimit; attribute float farCrown; varying vec2 treeBlend; uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
       #include <begin_vertex>
       vec2 base=instanceMatrix[3].xz;
+      float occupied=fract(dot(base,vec2(.31973,.73517)));
       float gust=sin(dot(base,vec2(.13,.037))+pineClock*1.61);
       // Work in the original Blender crown frame. Keep the trunk and distant hull fixed.
       twig=vec4(position,0.);
@@ -200,6 +202,9 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
         twig.w=max(twig.w,.88*tip);
       }
       transformed.xz+=vec2(.011,.006)*gust*pow(max(position.y,0.),2.);
+      // A per-root threshold is identical for colour, shadow and both
+      // detail levels. No reseeding or dependence on bunch draw order.
+      if(occupied>=plantFraction)transformed=vec3(0.);
       float threshold=pineView.y*clamp(length(instanceMatrix[1].xyz)/10.,.75,1.21);
       float travel=max(-base.y-pineView.x,abs(base.x)>sideLimit?1.e6:-1.e6);
       treeBlend=vec2(farCrown,pineView.z>0.?smoothstep(threshold-18.,threshold+18.,travel):-1.);
@@ -316,7 +321,8 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
       trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
   const packs=canopyBatches(T,root);
-  return {root,sprays(enabled,shaped=false,broken=false){
+  return {root,sprays(enabled,shaped=false,broken=false,cover=1){
+      plantFraction.value=cover;
       branchGaps.value=!!enabled;exposed=!!shaped;frayedTips.value=!!(enabled&&shaped&&broken);
     },
     update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false,shadowEnd=110,nearLimit=Infinity){

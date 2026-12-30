@@ -16331,5 +16331,155 @@ export const releases=[
         "frames": 555
       }
     ]
+  },
+  {
+    "id": "185",
+    "topic": "Mountain pursuit",
+    "name": "Physical surface sizes across three routes",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.185.0",
+    "before": "0.184.0",
+    "after": "0.185.0",
+    "note": "Added metre-based formation, seam and facade sizes, a stable per-root cover fraction and projected detail thresholds. Verified the original and enhanced recordings on each route.",
+    "tip": "Compare the cliff and spray silhouettes, then check the inlet and winter road in the full-route report.",
+    "base": "fcca9b6bd2f2",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.4,
+        "overBudget": 23,
+        "frames": 2293
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 53,
+        "frames": 1994
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 32,
+          "frames": 2295,
+          "systemBusy": 67.9
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 22,
+          "frames": 2294,
+          "systemBusy": 63.2
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 23,
+          "frames": 2293,
+          "systemBusy": 64
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 53,
+          "frames": 1994,
+          "systemBusy": 78.8
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 50,
+          "frames": 1977,
+          "systemBusy": 76.8
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 18,
+          "frames": 2287,
+          "systemBusy": 61.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 264,
+        "triangles": 2583369,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 264,
+        "triangles": 2583369,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2390
+      },
+      "intervals": 2390,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 10
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 111,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 533
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 694
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 342
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.8,
+        "frames": 298
+      }
+    ]
   }
 ];

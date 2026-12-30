@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.185.0 · Physical surface sizes across three routes · 30 December 2026
+
+- Added metre-based formation, seam and facade sizes, a stable per-root cover fraction and projected detail thresholds. Verified the original and enhanced recordings on each route.
+- [Matched image, film and timings](docs/interactive.md#v185).
+- Split the offline gallery into [0.171 through 0.185](downloads/make-it-real-gallery.zip?raw=1) and the [archive through 0.170](downloads/make-it-real-archive.zip?raw=1). Both include four demos and five early studies.
+- [Compare all three routes](docs/interactive.md#from-0170-to-0185) and review the [desktop checks](docs/interactive.md#0185-desktop-and-input-checks).
+
 ## 0.184.0 · Powder, compacted tracks and clear ice · 30 December 2026
 
 - Used the wheel history to shape loose ridges and compressed snow. The reflector and road share the same polished patches. Distant grain and spray are toned down.

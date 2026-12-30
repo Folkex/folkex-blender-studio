@@ -59,21 +59,25 @@ class GalleryTests(unittest.TestCase):
                 self.assertNotIn(b"soun", media[:media.index(b"mdat")])
 
     def test_offline_release_uses_the_published_frames_and_only_expected_members(self):
+        self.check_gallery("archive", 37, 170, b"#from-0155-to-0170")
+        self.check_gallery("gallery", 171, 185, b"#from-0170-to-0185")
+
+    def check_gallery(self, volume, first, last, anchor):
         from PIL import Image
         pairs = [f"preview/mir-{name}.webp" for name in ("replay", "rally", "harbour", "pursuit", "forest")]
         import runpy
         decode = runpy.run_path(str(ROOT / "examples/make-it-real/gallery.py"))["decode_pair"]
         pages = ["index.html"] + [name + "/index.html" for name in ("flight", "rally", "coast", "chase")]
         licenses = ["Folkex-MIT.txt", "Three-MIT.txt"]
-        with zipfile.ZipFile(ROOT / "downloads/make-it-real-gallery.zip") as bundle:
+        with zipfile.ZipFile(ROOT / f"downloads/make-it-real-{volume}.zip") as bundle:
             names = set(bundle.namelist())
-            for n in range(37, 171):
+            for n in range(first, last + 1):
                 stem = f"preview/mir-{n}"
                 pairs.append(stem + (".js" if stem + ".js" in names else ".webp"))
-            self.assertEqual(len(pairs), 139)
+            self.assertEqual(len(pairs), 5 + last - first + 1)
             self.assertCountEqual(bundle.namelist(), pairs + pages + licenses)
             self.assertIn(b"Rock Face 03", bundle.read("index.html"))
-            for label in [b"0.170", b"Rocky Terrain 02", b"Sandy Gravel 02", b"#from-0155-to-0170"]:
+            for label in [f"0.{last}".encode(), b"Rocky Terrain 02", b"Sandy Gravel 02", anchor]:
                 self.assertIn(label, bundle.read("index.html"))
             for name in pairs:
                 original = (ROOT / "docs" / name).with_suffix(".png")
@@ -87,6 +91,30 @@ class GalleryTests(unittest.TestCase):
                 self.assertNotRegex(data, r"(?i)file:///|[a-z]:[\\/](users|documents)[\\/]|/(home|Users)/|sourceMappingURL=")
             for name in licenses:
                 self.assertIn(b"Permission is hereby granted", bundle.read(name))
+
+    def test_before_after_media_precedes_the_technical_comparison(self):
+        from PIL import Image
+
+        docs = (ROOT / "docs/interactive.md").read_text(encoding="utf-8")
+        ledger = (ROOT / "examples/make-it-real/release-ledger.mjs").read_text(encoding="utf-8")
+        for entry in json.loads(ledger.split("export const releases=")[1].strip().removesuffix(";")):
+            n = int(entry["id"])
+            if n < 171:
+                continue
+            with self.subTest(release=n):
+                page = docs.split(f'<a id="v{n}">', 1)[1].split('<a id="v', 1)[0]
+                public, tech = page.split("<details>", 1)
+                name = f"mir-{n}-before-after"
+                self.assertIn(f"](preview/{name}.png)](video/{name}.mp4?raw=1)", public)
+                self.assertIn(f"(video/mir-{n}.mp4?raw=1)", tech)
+                self.assertIn(f"(preview/mir-{n}.png)", tech)
+                with Image.open(ROOT / "docs/preview" / (name + ".png")) as pair:
+                    self.assertEqual(pair.size, (1080, 720))
+                    self.assertFalse(pair.getexif())
+                data = (ROOT / "docs/video" / (name + ".mp4")).read_bytes()
+                self.assertEqual(data[4:8], b"ftyp")
+                self.assertLess(data.index(b"moov"), data.index(b"mdat"))
+                self.assertNotIn(b"soun", data[:data.index(b"mdat")])
 
     def test_gallery_numeric_order_across_three_digits(self):
         import runpy
@@ -113,7 +141,7 @@ class GalleryTests(unittest.TestCase):
         docs = (ROOT / "docs/interactive.md").read_text(encoding="utf-8")
         for route in ("chase", "coast", "rally"):
             for folder, suffix, sig in (("preview", "png", b"PNG"), ("video", "mp4", b"ftyp")):
-                for start, end in ((140, 155), (155, 170)):
+                for start, end in ((140, 155), (155, 170), (170, 185)):
                     cumulative = f"{folder}/mir-{start}-{end}-{route}.{suffix}"
                     self.assertIn(cumulative, docs)
                     with (ROOT / "docs" / cumulative).open("rb") as src:

@@ -6,7 +6,7 @@ These are original WebGL studies. Each pair uses one clock, one camera and the s
 
 ## Release comparisons
 
-[0.155 to 0.170 with films](#from-0155-to-0170) · [0.170 performance and input](#0170-desktop-and-input-checks) · [0.140 to 0.155 with films](#from-0140-to-0155) · [0.155 performance and input](#0155-desktop-and-input-checks) · [0.125 to 0.140 with films](#from-0125-to-0140) · [0.140 performance and input](#0140-desktop-and-input-checks) · [0.110 to 0.125 with films](#from-0110-to-0125) · [0.125 performance and input](#0125-desktop-and-input-checks) · [0.95 to 0.110 with films](#from-095-to-0110) · [0.110 performance and input](#0110-desktop-and-input-checks) · [0.80 to 0.95 with films](#from-080-to-095) · [0.95 performance and input](#095-desktop-and-input-checks) · [0.65 to 0.80](#from-065-to-080) · [0.80 performance and input tests](#080-desktop-and-input-checks) · [0.50 to 0.65](#from-050-to-065) · [0.65 measurements](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
+[0.170 to 0.185 with films](#from-0170-to-0185) · [0.185 desktop and input](#0185-desktop-and-input-checks) · [0.155 to 0.170 with films](#from-0155-to-0170) · [0.170 performance and input](#0170-desktop-and-input-checks) · [0.140 to 0.155 with films](#from-0140-to-0155) · [0.155 performance and input](#0155-desktop-and-input-checks) · [0.125 to 0.140 with films](#from-0125-to-0140) · [0.140 performance and input](#0140-desktop-and-input-checks) · [0.110 to 0.125 with films](#from-0110-to-0125) · [0.125 performance and input](#0125-desktop-and-input-checks) · [0.95 to 0.110 with films](#from-095-to-0110) · [0.110 performance and input](#0110-desktop-and-input-checks) · [0.80 to 0.95 with films](#from-080-to-095) · [0.95 performance and input](#095-desktop-and-input-checks) · [0.65 to 0.80](#from-065-to-080) · [0.80 performance and input tests](#080-desktop-and-input-checks) · [0.50 to 0.65](#from-050-to-065) · [0.65 measurements](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
 
 Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High tier applies wherever quality tiers are available. Timings measure browser animation intervals, including scheduling. Compare within a row. Through 0.80 each row uses one pair. From 0.81 the summary shows the median-p95 run for each side across three alternating pairs. Small differences can still reflect scheduling noise. The target p95 is at most 16.67 ms.
 
@@ -162,11 +162,12 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.182.0](#v182) | From each entrance to the quay | [Still](preview/mir-182.png) · [Movie](video/mir-182.mp4?raw=1) | 13.3 → 13.4 |
 | [0.183.0](#v183) | Broken winter shelves and branch snow | [Still](preview/mir-183.png) · [Movie](video/mir-183.mp4?raw=1) | 13.1 → 10.1 |
 | [0.184.0](#v184) | Powder, compacted tracks and clear ice | [Still](preview/mir-184.png) · [Movie](video/mir-184.mp4?raw=1) | 9.9 → 10.0 |
+| [0.185.0](#v185) | Physical surface sizes across three routes | [Still](preview/mir-185.png) · [Movie](video/mir-185.mp4?raw=1) | 13.4 → 13.4 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
 
-Start with the earlier build on the left, [0.110.0](https://github.com/Folkex/folkex-blender-studio/commit/9a163e005f66e2e799d646eedeaf94f6df1d02d1). Each film follows the same 20 s timeline on High. The renderer checked all 480 poses, cameras and instrument readings per film before encoding. The [individual changes](#v111) and [performance results](#0125-desktop-and-input-checks) separate quality and cost. Extract the [offline gallery](../downloads/make-it-real-gallery.zip?raw=1) to inspect the individual release pairs and play the current scenes.
+Start with the earlier build on the left, [0.110.0](https://github.com/Folkex/folkex-blender-studio/commit/9a163e005f66e2e799d646eedeaf94f6df1d02d1). Each film follows the same 20 s timeline on High. The renderer checked all 480 poses, cameras and instrument readings per film before encoding. The [individual changes](#v111) and [performance results](#0125-desktop-and-input-checks) separate quality and cost. Extract the [offline gallery](../downloads/make-it-real-archive.zip?raw=1) to inspect the individual release pairs and play the archived scenes.
 
 ### Overlapping mountain ridges
 
@@ -250,7 +251,7 @@ Same pose on both sides. The left side comes from [0.65.0](https://github.com/Fo
 
 ![Port flight over the bridge, 0.65 and 0.80](preview/mir-materials-coast.png)
 
-[Rebuild the cumulative comparisons](../examples/make-it-real/README.md#outdoor-materials-and-visibility) · [Run the four offline demos](../downloads/make-it-real-gallery.zip?raw=1)
+[Rebuild the cumulative comparisons](../examples/make-it-real/README.md#outdoor-materials-and-visibility) · [Run the four offline demos](../downloads/make-it-real-archive.zip?raw=1)
 
 ## From 0.50 to 0.65
 
@@ -286,7 +287,7 @@ Each still compares two enhanced views at the same point in the same input tape.
 
 ## Original studies
 
-**[Download the 0.65 offline gallery](../downloads/make-it-real-gallery.zip?raw=1)** · Extract everything and open the top-level `index.html`. Choose a release in the menu or a tab for an earlier study. The desktop reports describe the named versions. The demos run the current code. Select **Open demo** for live rendering or **Save desktop report** for recorded measurements.
+**[Download the 0.65 offline gallery](https://github.com/Folkex/folkex-blender-studio/blob/88299ec0b7828530ad49133a3f474e5a7d77a19a/downloads/make-it-real-gallery.zip?raw=1)** · Extract everything and open the top-level `index.html`. Choose a release in the menu or a tab for an earlier study. The desktop reports describe the named versions. The demos run the current code. Select **Open demo** for live rendering or **Save desktop report** for recorded measurements.
 
 | Study | Original p95 | Enhanced p95 | Check |
 | --- | ---: | ---: | --- |
@@ -382,7 +383,7 @@ The rally’s environment and shadow lights removed two initial prompts. The hig
 
 ## 0.36.0 · Offline comparison gallery
 
-Before this release the five pairs were static figures with separate timing notes. The [offline gallery](../downloads/make-it-real-gallery.zip?raw=1) displays the same original shots at a shared scale, with a divider, labels and recorded desktop metrics. Each exported report retains the source version, treatment names and interval counts. The glacial study includes three extra isolation runs. The gallery ships independently of the personal and plugin ZIPs.
+Before this release the five pairs were static figures with separate timing notes. The [offline gallery](../downloads/make-it-real-archive.zip?raw=1) displays the same original shots at a shared scale, with a divider, labels and recorded desktop metrics. Each exported report retains the source version, treatment names and interval counts. The glacial study includes three extra isolation runs. The gallery ships independently of the personal and plugin ZIPs.
 
 After extraction, headless Chrome with networking disabled opened all four demos. Five image pairs decoded at 1920 × 584. All five reports matched the published p95 values. Tests checked clicks, dragging, keyboard endpoints, 25% touch placement and viewport fit at 360, 390 and 844 px. The package test compares the PNGs byte for byte with the published pairs and checks the complete membership list and both licenses. The gallery is a still comparison. Open a demo to judge movement and measure the current device.
 
@@ -3145,7 +3146,7 @@ Matched 480 states, cameras and HUD readings. Verified steering, original recove
 
 ## 0.125 desktop and input checks
 
-The extracted [offline gallery](../downloads/make-it-real-gallery.zip?raw=1) contains 94 lossless comparisons, 89 release pairs plus five earlier studies, and four playable WebGL examples. Each pair was checked against its original PNG. Films are linked separately. The equipment was an RTX 2080 Super on Windows with Chrome 159.0.8154.113 and Three.js r180. All three scenes used a 1280 × 720 drawing buffer. No recording ran during playback tests.
+The extracted [offline gallery](https://github.com/Folkex/folkex-blender-studio/blob/876e87405afdec1f6533b0aadf24f99fce1ccaae/downloads/make-it-real-gallery.zip?raw=1) contains 94 lossless comparisons, 89 release pairs plus five earlier studies, and four playable WebGL examples. Each pair was checked against its original PNG. Films are linked separately. The equipment was an RTX 2080 Super on Windows with Chrome 159.0.8154.113 and Three.js r180. All three scenes used a 1280 × 720 drawing buffer. No recording ran during playback tests.
 
 ### Normal-speed playback
 
@@ -4994,7 +4995,7 @@ The main pair differs at 352,091 pixels by at least five RGB levels in one chann
 
 ## 0.155 desktop and input checks
 
-The [offline gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four self-contained WebGL demos and 124 lossless comparisons, including 119 release pairs and five earlier studies. The WebP pairs were compared to the PNGs channel by channel. The [comparison page](preview/mir-gallery155.png) links to films on GitHub. Extract the whole archive before opening index.html.
+The [offline gallery](https://github.com/Folkex/folkex-blender-studio/blob/cdb27def74a01259d65238593893f933fae06850/downloads/make-it-real-gallery.zip?raw=1) contains four self-contained WebGL demos and 124 lossless comparisons, including 119 release pairs and five earlier studies. The WebP pairs were compared to the PNGs channel by channel. The [comparison page](preview/mir-gallery155.png) links to films on GitHub. Extract the whole archive before opening index.html.
 
 These runs used Windows, an RTX 2080 Super, Chrome 159.0.8154.113, Three.js r180 and a 1280 × 720 buffer. High, Low, Ultra and Medium ran in that order on the extracted build. Each measured 20 s at normal speed after 2 s of warm-up. Auto ran separately in a fresh browser. The intervals include browser scheduling. A late interval exceeds 1000/60 ms. Counts include all passes at 6 s. Whole-system CPU load can differ between these runs and the alternating pairs in the release records.
 
@@ -6103,7 +6104,7 @@ The main pair differs at 163,277 pixels by at least five RGB levels in one chann
 
 ## 0.170 desktop and input checks
 
-The [offline gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four self-contained WebGL demos and 139 lossless comparisons, including 134 release pairs and five earlier studies. Each full WebP or reconstructed RGB difference pair was checked channel by channel against its PNG. Chrome verified the decoded difference pairs again at native resolution. The [comparison page](preview/mir-gallery170.png) links to films on GitHub. Extract the whole archive before opening index.html.
+The [offline gallery](../downloads/make-it-real-archive.zip?raw=1) contains four self-contained WebGL demos and 139 lossless comparisons, including 134 release pairs and five earlier studies. Each full WebP or reconstructed RGB difference pair was checked channel by channel against its PNG. Chrome verified the decoded difference pairs again at native resolution. The [comparison page](preview/mir-gallery170.png) links to films on GitHub. Extract the whole archive before opening index.html.
 
 These runs used Windows, an RTX 2080 Super, Chrome 159.0.8154.113, Three.js r180 and a 1280 × 720 buffer. High, Low, Ultra and Medium ran in that order on the extracted build. Each measured 20 s at normal speed after 2 s of warm-up. Auto ran separately in a fresh browser. The intervals include browser scheduling. A late interval exceeds 1000/60 ms. Counts include all passes at 6 s. Whole-system CPU load can differ between these runs and the alternating pairs in the release records.
 
@@ -7270,3 +7271,259 @@ Matched 480 states, cameras and HUD readings. Verified steering, original recove
 ![Powder, compacted tracks and clear ice at 10.4 s, 0.183.0 left and 0.184.0 right](preview/mir-184.png)
 
 </details>
+
+<a id="v185"></a>
+
+## 0.185.0 · Physical surface sizes across three routes
+
+[![Original and fully enhanced chase](preview/mir-185-before-after.png)](video/mir-185-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-185-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-185.mp4?raw=1)** · 0.184.0 → 0.185.0 · Still at 7.7 s.
+
+Added metre-based formation, seam and facade sizes, a stable per-root cover fraction and projected detail thresholds. Verified the original and enhanced recordings on each route. Compare the cliff and spray silhouettes, then check the inlet and winter road in the full-route report.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.184.0 | 6.8 | 13.4 | 23 / 2293 | 2,583,369 | 264 | 64.0% |
+| 0.185.0 | 10.0 | 13.4 | 53 / 1994 | 2,583,369 | 264 | 78.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 111 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.184.0 | 1 | 6.8 | 13.4 | 32 / 2295 | 67.9% |
+| 0.184.0 | 2 | 6.8 | 13.4 | 22 / 2294 | 63.2% |
+| 0.184.0 | 3 | 6.8 | 13.4 | 23 / 2293 | 64.0% |
+| 0.185.0 | 1 | 10.0 | 13.4 | 53 / 1994 | 78.8% |
+| 0.185.0 | 2 | 10.0 | 13.4 | 50 / 1977 | 76.8% |
+| 0.185.0 | 3 | 6.8 | 13.4 | 18 / 2287 | 61.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (533 frames) · Medium 10.0 ms (694 frames) · High 16.7 ms (342 frames) · Ultra 16.8 ms (298 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 10 late intervals in 2390. Tier counts {'high': 2390}.
+
+[0.4 s](preview/mir-185-at-0.4.png) · [4.9 s](preview/mir-185-at-4.9.png) · [6 s](preview/mir-185-at-6.png) · [12 s](preview/mir-185-at-12.png) · [16.7 s](preview/mir-185-at-16.7.png) · [19.25 s](preview/mir-185-at-19.25.png)
+
+At 7.7 s, 123,803 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Verified 16,093 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 1,019 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 7,913 input colour channels (peak 0.0012207) and 331 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 2 and for a restored switch was 2.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10, crownBudget 13.4, forest 13.3, river 10, light 10, motion 10.1, film 10.1, all 10.2. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+**Adapter and image regression.** The stone shader uses one reusable numeric vector for hosts that do not pass a graphics constructor to the material hook. The earlier draft required one. All 69 PNGs from the three public stills and the six technical sequences were compared across the two runs. The three public files matched byte for byte. One channel differed by one level on the 0.184 half of the coastal 0.86 s sample. The other 68 PNGs matched exactly. The [rock material tests](../tests/lithology.test.mjs) include a host without injected constructors. See [all three route films](#from-0170-to-0185) and the [independent test report](#0185-desktop-and-input-checks) for the shipping build.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 3 / 2746 | high 2746 | 73,215,496 |
+| 40 | 13.4 | 38 / 2349 | high 1929, medium 420 | 73,215,496 |
+| 60 | 13.4 | 19 / 2169 | high 2169 | 73,215,496 |
+| 80 | 13.4 | 18 / 2262 | high 2262 | 73,215,496 |
+| 100 | 16.7 | 134 / 1777 | high 937, medium 840 | 73,215,496 |
+| 120 | 16.7 | 102 / 1708 | high 1708 | 73,215,496 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `siteScale` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check185 fcca9b6bd2f2 0.185.0 7.7 siteScale`.
+
+![Physical surface sizes across three routes at 7.7 s, 0.184.0 left and 0.185.0 right](preview/mir-185.png)
+
+</details>
+
+## From 0.170 to 0.185
+
+Each eight-second clip shows the original game and the full upgrade in 0.185. Controls, camera, timing and framing match. Expand a route to compare 0.185 with 0.170 or 0.184 in a separate 20-second replay. [See the desktop checks](#0185-desktop-and-input-checks).
+
+### Mountain pursuit before and after
+
+[![Mountain pursuit, original and fully upgraded at the same pose](preview/mir-185-before-after.png)](video/mir-185-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-185-before-after.mp4?raw=1)
+
+<details>
+<summary>Compare releases at 7.7 s</summary>
+
+| Change | Matched image | Synchronized video |
+| --- | --- | --- |
+| 0.184 to 0.185 | [Still](preview/mir-185.png) | [Film](video/mir-185.mp4?raw=1) |
+| 0.170 to 0.185 | [Still](preview/mir-170-185-chase.png) | [Film](video/mir-170-185-chase.mp4?raw=1) |
+
+</details>
+
+### Coastal flight before and after
+
+[![Coastal flight, original and fully upgraded at the same pose](preview/mir-185-coast-before-after.png)](video/mir-185-coast-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-185-coast-before-after.mp4?raw=1)
+
+<details>
+<summary>Compare releases at 5.8 s</summary>
+
+| Change | Matched image | Synchronized video |
+| --- | --- | --- |
+| 0.184 to 0.185 | [Still](preview/mir-185-coast.png) | [Film](video/mir-185-coast.mp4?raw=1) |
+| 0.170 to 0.185 | [Still](preview/mir-170-185-coast.png) | [Film](video/mir-170-185-coast.mp4?raw=1) |
+
+</details>
+
+### Ice Run before and after
+
+[![Ice Run, original and fully upgraded at the same pose](preview/mir-185-rally-before-after.png)](video/mir-185-rally-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-185-rally-before-after.mp4?raw=1)
+
+<details>
+<summary>Compare releases at 10.4 s</summary>
+
+| Change | Matched image | Synchronized video |
+| --- | --- | --- |
+| 0.184 to 0.185 | [Still](preview/mir-185-rally.png) | [Film](video/mir-185-rally.mp4?raw=1) |
+| 0.170 to 0.185 | [Still](preview/mir-170-185-rally.png) | [Film](video/mir-170-185-rally.mp4?raw=1) |
+
+</details>
+
+## 0.185 desktop and input checks
+
+High compares 0.184 to 0.185 on the same RTX 2080 Super. Each value is the median of three p95 frame times from alternating 20-second runs at 1280 x 720. Lower is faster. Preset columns use separate 20-second samples in the extracted demo code after a two-second warm-up. Each adaptive window is 20 seconds in a separate continuous two-minute run. A 16.67 ms goal applies to each window. Values are rounded to 0.1 ms. Counts refer to the immediate and cumulative technical films.
+
+| Route | High p95 before / after (ms) | Low / Medium / High / Ultra (ms) | Six Auto p95 windows (ms) | Matched video frames |
+| --- | --- | --- | --- | --- |
+| Mountain pursuit | 13.4 / 13.4 | 6.7 / 6.8 / 10.0 / 13.3 | 10.1 / 13.4 / 13.4 / 13.4 / 16.7 / 16.7 | 480 + 480 |
+| Coastal flight | 13.4 / 10.1 | 3.4 / 6.7 / 10.0 / 10.0 | 13.2 / 10.1 / 10.0 / 10.0 / 10.1 / 10.1 | 480 + 480 |
+| Ice Run | 6.7 / 6.8 | 3.4 / 6.7 / 6.7 / 6.7 | 6.8 / 10.0 / 10.0 / 6.9 / 6.8 / 6.7 | 480 + 480 |
+
+16 of 18 Auto windows met the desktop p95 goal using the recorded precision. CPU utilization includes the whole system. Texture estimates cover immutable 2D levels and exclude driver overhead.
+
+An earlier unpublished candidate returned 13.4 / 13.4 / 16.7 / 16.7 / 16.7 / 13.4 ms in pursuit. Three of its six windows exceeded 16.67 ms. The stone material then switched to a reusable numeric vector to preserve support for a host without injected constructors. All three routes, films and measurements above were rebuilt after the change. Machine load varied, so the two sets cannot isolate the cost of this adjustment.
+
+A fresh browser repeated the mountain pursuit. Four of the six windows met the target again. The two 16.7 ms windows leave sustained 60 Hz unconfirmed.
+
+<details>
+<summary>Adaptive windows and whole-system load</summary>
+
+| Route | Run | End (s) | p95 (ms) | Late / frames | System busy | Frames per active tier |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mountain pursuit | First | 20 | 10.1 | 3 / 2746 | 45.1% | high 2746 |
+| Mountain pursuit | First | 40 | 13.4 | 38 / 2349 | 65.9% | high 1929, medium 420 |
+| Mountain pursuit | First | 60 | 13.4 | 19 / 2169 | 65.2% | high 2169 |
+| Mountain pursuit | First | 80 | 13.4 | 18 / 2262 | 59.8% | high 2262 |
+| Mountain pursuit | First | 100 | 16.7 | 134 / 1777 | 93.1% | high 937, medium 840 |
+| Mountain pursuit | First | 120 | 16.7 | 102 / 1708 | 85.0% | high 1708 |
+| Mountain pursuit | Repeat | 20 | 13.3 | 9 / 2266 | 73.3% | high 2266 |
+| Mountain pursuit | Repeat | 40 | 13.4 | 47 / 1869 | 82.4% | high 1869 |
+| Mountain pursuit | Repeat | 60 | 16.7 | 112 / 1863 | 93.0% | high 962, medium 901 |
+| Mountain pursuit | Repeat | 80 | 16.7 | 122 / 2021 | 87.8% | medium 1121, high 900 |
+| Mountain pursuit | Repeat | 100 | 13.4 | 44 / 2183 | 72.5% | medium 558, high 1625 |
+| Mountain pursuit | Repeat | 120 | 16.6 | 64 / 1977 | 70.8% | high 1977 |
+| Coastal flight | First | 20 | 13.2 | 11 / 2232 | 72.5% | high 2232 |
+| Coastal flight | First | 40 | 10.1 | 6 / 3138 | 63.1% | high 3138 |
+| Coastal flight | First | 60 | 10.0 | 2 / 3256 | 58.8% | high 3256 |
+| Coastal flight | First | 80 | 10.0 | 0 / 3322 | 59.6% | high 3322 |
+| Coastal flight | First | 100 | 10.1 | 5 / 3113 | 64.8% | high 3113 |
+| Coastal flight | First | 120 | 10.1 | 5 / 2887 | 69.5% | high 2887 |
+| Ice Run | First | 20 | 6.8 | 0 / 4214 | 59.0% | high 4214 |
+| Ice Run | First | 40 | 10.0 | 5 / 3380 | 73.4% | high 3380 |
+| Ice Run | First | 60 | 10.0 | 4 / 3803 | 60.9% | high 3803 |
+| Ice Run | First | 80 | 6.9 | 3 / 3950 | 57.5% | high 3950 |
+| Ice Run | First | 100 | 6.8 | 2 / 3866 | 59.5% | high 3866 |
+| Ice Run | First | 120 | 6.7 | 0 / 4715 | 43.8% | high 4715 |
+
+</details>
+
+<details>
+<summary>All alternating High runs and independent fixed presets</summary>
+
+| Route | Build | Run | Median / p95 (ms) | Late / frames | System busy | Calls / triangles at still | Texture estimate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Mountain pursuit | 0.184 | 1 | 6.8 / 13.4 | 32 / 2295 | 67.9% | 264 / 2,583,369 | 44.30 MiB |
+| Mountain pursuit | 0.184 | 2 | 6.8 / 13.4 | 22 / 2294 | 63.2% | 264 / 2,583,369 | 44.30 MiB |
+| Mountain pursuit | 0.184 | 3 | 6.8 / 13.4 | 23 / 2293 | 64.0% | 264 / 2,583,369 | 44.30 MiB |
+| Mountain pursuit | 0.185 | 1 | 10.0 / 13.4 | 53 / 1994 | 78.8% | 264 / 2,583,369 | 44.30 MiB |
+| Mountain pursuit | 0.185 | 2 | 10.0 / 13.4 | 50 / 1977 | 76.8% | 264 / 2,583,369 | 44.30 MiB |
+| Mountain pursuit | 0.185 | 3 | 6.8 / 13.4 | 18 / 2287 | 61.9% | 264 / 2,583,369 | 44.30 MiB |
+| Coastal flight | 0.184 | 1 | 6.9 / 13.4 | 29 / 2433 | 87.4% | 278 / 1,301,426 | 41.68 MiB |
+| Coastal flight | 0.184 | 2 | 6.7 / 13.4 | 26 / 2597 | 76.2% | 278 / 1,301,426 | 41.68 MiB |
+| Coastal flight | 0.184 | 3 | 9.9 / 13.4 | 42 / 2222 | 68.5% | 278 / 1,301,426 | 41.68 MiB |
+| Coastal flight | 0.185 | 1 | 6.7 / 13.3 | 13 / 2720 | 76.5% | 278 / 1,301,426 | 42.02 MiB |
+| Coastal flight | 0.185 | 2 | 6.6 / 10.1 | 7 / 3297 | 63.2% | 278 / 1,301,426 | 42.02 MiB |
+| Coastal flight | 0.185 | 3 | 6.7 / 10.1 | 23 / 2988 | 67.8% | 278 / 1,301,426 | 42.02 MiB |
+| Ice Run | 0.184 | 1 | 3.3 / 6.7 | 0 / 5126 | 46.5% | 318 / 2,487,955 | 18.20 MiB |
+| Ice Run | 0.184 | 2 | 3.4 / 6.8 | 1 / 4374 | 57.8% | 318 / 2,487,955 | 18.20 MiB |
+| Ice Run | 0.184 | 3 | 3.4 / 6.7 | 0 / 4821 | 48.2% | 318 / 2,487,955 | 18.20 MiB |
+| Ice Run | 0.185 | 1 | 3.3 / 6.7 | 1 / 5114 | 44.6% | 318 / 2,487,955 | 18.20 MiB |
+| Ice Run | 0.185 | 2 | 3.4 / 6.8 | 2 / 4148 | 62.9% | 318 / 2,487,955 | 18.20 MiB |
+| Ice Run | 0.185 | 3 | 6.6 / 10.0 | 7 / 3700 | 68.5% | 318 / 2,487,955 | 18.20 MiB |
+
+| Route | Tier | Median / p95 (ms) | Late / frames | System busy | Draws / triangles at 6 s |
+| --- | --- | --- | --- | --- | --- |
+| Mountain pursuit | low | 3.4 / 6.7 | 3 / 4640 | 57.8% | 77 / 660,176 |
+| Mountain pursuit | medium | 3.4 / 6.8 | 2 / 4002 | 54.7% | 140 / 1,608,786 |
+| Mountain pursuit | high | 6.7 / 10.0 | 6 / 2929 | 38.7% | 218 / 2,808,622 |
+| Mountain pursuit | ultra | 9.9 / 13.3 | 15 / 2322 | 53.4% | 237 / 3,985,296 |
+| Coastal flight | low | 3.3 / 3.4 | 3 / 5936 | 46.4% | 47 / 139,290 |
+| Coastal flight | medium | 3.4 / 6.7 | 0 / 4055 | 53.2% | 184 / 844,930 |
+| Coastal flight | high | 3.4 / 10.0 | 8 / 3724 | 49.9% | 278 / 1,332,740 |
+| Coastal flight | ultra | 6.6 / 10.0 | 0 / 3512 | 52.6% | 278 / 1,529,222 |
+| Ice Run | low | 3.3 / 3.4 | 2 / 5953 | 37.4% | 74 / 518,887 |
+| Ice Run | medium | 3.4 / 6.7 | 0 / 4815 | 52.6% | 251 / 1,624,554 |
+| Ice Run | high | 3.3 / 6.7 | 0 / 5446 | 35.2% | 317 / 2,479,660 |
+| Ice Run | ultra | 3.4 / 6.7 | 0 / 4936 | 39.4% | 317 / 3,952,364 |
+
+</details>
+
+Mountain pursuit group check. High p95 in ms over 96 frames with each named group disabled in turn, all 10, crownBudget 13.4, forest 13.3, river 10, light 10, motion 10.1, film 10.1, all 10.2. These are short runs across part of the route.
+
+Mountain pursuit against 0.170. The largest change in matched mean luma was 3.83 levels. The maximum fraction at 249 or above was 1.07% before and 1.07% after.
+
+Mountain pursuit against 0.184. The largest change in matched mean luma was 1.62 levels. The maximum fraction at 249 or above was 1.07% before and 1.07% after.
+
+**Mountain pursuit.** The cold and warm return checks matched exactly. Returns from 4.9, 13 and 16.7 s changed 0 (0) / 0 (0) / 0 (0) colour channels (peak step in parentheses). The layer probes recorded peak differences of 0.0012207 at source and 1 at screen. The final pass averaged between 91.6 and 129.2 encoded luma levels with a maximum adjacent change of 3.0 and a peak of 1.07% sampled values above 248. Renderer resource counts stabilized across 12 cycles.
+
+Coastal flight group check. High p95 in ms over 96 frames with each named group disabled in turn, all 10.1, skyBlocks 13.4, reflections 13.3, portLight 10, screenTrees 13.4, gableYards 10, streetLinks 10, baySections 13.3, all 10. These are short runs across part of the route.
+
+Coastal repeatability. With every layer active the first probe differed in up to 1,810 source channels (peak 0.00195312) and 79 screen channels. The final probe with the same full settings differed in 0 source and 0 screen channels. A change already exists at the source on the first return. The ordered tests cannot identify a single causal layer.
+
+**The first-cycle resource assertion failed in Coastal flight.** The strict test expects a flat count from the first switch. It read 24 textures before switching, 25 after the first cycle and 26 after the second. In the [separate 36-cycle test](../tests/coast-resources.cjs) both the extracted 0.170 archive and the current demo matched this sequence and held at 26 from the second cycle onward. Their WebGL texture creation and deletion call counts matched on every cycle. In cycles 3 through 36 each cycle created and deleted equal numbers of textures (3). This is a bounded count with continued allocation work on switching. GPU memory in bytes was not measured.
+
+Coastal flight against 0.170. The largest change in matched mean luma was 3.23 levels. The maximum fraction at 249 or above was 3.43% before and 3.33% after.
+
+Coastal flight against 0.184. The largest change in matched mean luma was 0.17 levels. The maximum fraction at 249 or above was 3.33% before and 3.33% after.
+
+**Coastal flight.** The cold and warm return checks matched exactly. Returns from 4.9, 13 and 16.7 s changed 0 (0) / 0 (0) / 0 (0) colour channels (peak step in parentheses). The layer probes recorded peak differences of 0.00195312 at source and 1 at screen. The final pass averaged between 123.3 and 166.4 encoded luma levels with a maximum adjacent change of 2.5 and a peak of 3.33% sampled values above 248. Renderer resource counts stabilized across 36 cycles.
+
+Ice Run group check. High p95 in ms over 96 frames with each named group disabled in turn, all 10, frostShelves 6.8, reflection 6.7, shadows 6.7, spray 6.7, blur 6.8, floeRelief 6.7, all 6.7. These are short runs across part of the route.
+
+Ice Run, 7 conditions. Among 84 stationary comparisons and 84 switch returns, 8 and 7 respectively changed any colour values. Peak channel steps were 1 and 1.
+
+Ice Run against 0.170. The largest change in matched mean luma was 3.17 levels. The maximum fraction at 249 or above was 0.00% before and 0.00% after.
+
+Ice Run against 0.184. The largest change in matched mean luma was 0.02 levels. The maximum fraction at 249 or above was 0.00% before and 0.00% after.
+
+**Ice Run.** The cold and warm return checks matched exactly. Returns from 4.9, 13 and 16.7 s changed 0 (0) / 0 (0) / 0 (0) colour channels (peak step in parentheses). The layer probes recorded peak differences of 0.000976562 at source and 1 at screen. The final pass averaged between 141.9 and 169.5 encoded luma levels with a maximum adjacent change of 4.8 and a peak of 0.00% sampled values above 248. Renderer resource counts stabilized across 12 cycles.
+
+Each 20-second input comparison covered 1,200 simulation steps, 40 camera samples and 77 contacts per route.
+
+The full live input tape matched the archived 0.170 gallery on each route. The browser checks include touch, release, HUD and layout. North Passage ran as an independent local host through the adapter using 60 camera and plane poses and 300 draws, with disposal checked twice. It exercises the callback and parameter boundary. It does not measure a production game or a physical phone. The desktop readings cannot establish thermal behaviour on a handset.
+
+[Current gallery, 0.171 to 0.185](../downloads/make-it-real-gallery.zip?raw=1) and [archive through 0.170](../downloads/make-it-real-archive.zip?raw=1) each include the five early studies and four playable demos. Both extracted independently and passed the offline browser checks. The movies open online.

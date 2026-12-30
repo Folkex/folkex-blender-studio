@@ -844,6 +844,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   const recessView={value:false},viewOffset={value:0};
+  const facadeMetres={value:1.45},minPixels={value:1};
   const wallFinish={value:false};
   const baySections={value:false},suiteLights={value:false},skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
@@ -853,6 +854,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.inhabited=occupied;shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
     shader.uniforms.suiteLights=suiteLights;shader.uniforms.baySections=baySections;
     shader.uniforms.recessView=recessView;shader.uniforms.viewOffset=viewOffset;
+    shader.uniforms.facadeMetres=facadeMetres;shader.uniforms.minPixels=minPixels;
     shader.uniforms.wallFinish=wallFinish;
     shader.uniforms.skinWear=skinWear;
     shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
@@ -863,7 +865,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
     shader.vertexShader="attribute float useCode;varying float buildingUse;uniform bool useBays;uniform highp sampler2D arcTable;attribute vec4 wallCount;attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nbuildingUse=useCode;skin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));if(useBays){if(wallCount.z>0.){int column=int(round(uv.x*wallCount.z/3.));roomUV.x=texelFetch(arcTable,ivec2(column,int(wallCount.w)),0).r;}else roomUV.x=uv.x*(abs(normal.x)>.5?wallCount.y:wallCount.x);}tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
-    shader.fragmentShader="uniform bool recessView;uniform float viewOffset;uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
+    shader.fragmentShader="uniform bool recessView;uniform float viewOffset;uniform float facadeMetres,minPixels;uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
       if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
         vec3 eye=normalize(vViewPosition)*mat3(viewMatrix);
@@ -1087,10 +1089,10 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
           float floorMetres=clamp(abs(dFdy(tower.y))/max(.0001,abs(dFdy(roomUV.y))),2.25,6.);
           float rows=floor(floorMetres/mix(.52,.095,brick)+.5);
           float vertical=local.y*rows;
-          float horizontal=run/mix(1.45,.285,brick)+.5*mod(floor(vertical),2.)*brick;
+          float horizontal=run/mix(facadeMetres,.285,brick)+.5*mod(floor(vertical),2.)*brick;
           vec2 joints=abs(fract(vec2(horizontal,vertical)+.5)-.5);
-          vec2 size=vec2(fwidth(run)/mix(1.45,.285,brick),filterSize.y*rows);
-          float resolved=1.-smoothstep(.21,.85,max(size.x,size.y));
+          vec2 size=vec2(fwidth(run)/mix(facadeMetres,.285,brick),filterSize.y*rows);
+          float resolved=1.-smoothstep(.21,.85,max(size.x,size.y)*minPixels);
           vec2 mortar=1.-smoothstep(vec2(.011),vec2(.04)+size*.46,joints);
           float edge=resolved*max(mortar.x,mortar.y);
           float sillLine=smoothstep(.63,.99,local.y);
@@ -1411,6 +1413,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       occupied.value?fullCity:varied?revised:profile;
     standard.visible=!varied;local.visible=varied;
     recessView.value=!!e.recessView;
+    facadeMetres.value=e.surfaceProfile?.facadeMetres??1.45;
+    minPixels.value=e.surfaceProfile?.detailPixels??1;
     wallFinish.value=!!e.wallFinish;
     for(const {edition,regional,relief,oldBands,streetDetail,parapet} of panes){
       if(parapet)parapet.visible=wallFinish.value;

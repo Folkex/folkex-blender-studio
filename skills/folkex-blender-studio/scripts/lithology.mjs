@@ -39,7 +39,11 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   }
   const extra=maps.substrate;
   if(bendWaves.length!==4||!bendWaves.every(Number.isFinite))throw RangeError("Two river bend waves required");
-  controls.bendWaves={value:bendWaves.slice()};controls.driftBeds={value:false};
+  controls.bendWaves={value:bendWaves.slice()};
+  // Match bendWaves and keep the material hook independent of a Three
+  // constructor. Reuse one numeric vector across all views and draws.
+  controls.surfaceScale={value:[1,1,1]};
+  controls.driftBeds={value:false};
   controls.seepFoot={value:false};
   controls.groveSoil={value:false};
   controls.alpineFlow={value:false};
@@ -70,6 +74,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform vec4 bendWaves;
+      uniform vec3 surfaceScale;
       uniform bool driftBeds;
       uniform bool seepFoot;
       uniform bool groveSoil;
@@ -258,12 +263,12 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
               // The seaward wall is measured in its own strike and rise.
               // Keep the original scan and grain. Break the old regular courses.
               float reach=abs(site.x);
-              float strike=-site.z+.38*reach;
+              float strike=(-site.z+.38*reach)*surfaceScale.x;
               float joint=sin(.115*strike-.048*site.y+.69*sin(.22*reach));
               float shift=smoothstep(-.13,.07,joint);
               float warp=1.24*sin(strike*.081+reach*.09)+.73*cos(.29*site.y+.054*strike);
               float bed=.54*site.y+.135*strike+.89*warp+2.84*shift+.74*(props.b-.5);
-              float layer=sin(1.14*bed+.83*cos(.55*bed));
+              float layer=sin((1.14*bed+.83*cos(.55*bed))*surfaceScale.y);
               float seam=1.-smoothstep(.052,.26+min(.17,fwidth(bed)*.46),abs(layer));
               float life=smoothstep(.23,.69,props.r+.26*cos(.33*strike+.18*site.y));
               float breaks=1.-smoothstep(.025,.14,abs(joint));
@@ -402,12 +407,12 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           float unitTint=.5;
           if(driftBeds){
             float across=abs(crossBank);
-            float strike=along+side*across*.42;
+            float strike=(along+side*across*.42)*surfaceScale.x;
             float fold=sin(strike*.048+.067*site.y)+.64*cos(.092*across-.031*along);
             float fault=smoothstep(-.19,.16,sin(.117*(strike-.23*site.y+3.7*fold)+1.23*side));
             float band=bedding+1.57*fold+1.86*(fault-.5)+.41*(props.b-.5);
             float ripple=.93*sin(.29*band+.046*strike)+.57*sin(.036*along+.12*band);
-            belt=band*.72+ripple+.33*sin(.56*band+fold);
+            belt=(band*.72+ripple+.33*sin(.56*band+fold))*surfaceScale.y;
             seamLife=smoothstep(-.65,.71,cos(.109*along+.13*site.y)+.38*fold+.6*(props.b-.5));
             unitTint=smoothstep(-.75,.8,sin(band*.21+.64*fold)+.54*cos(.075*strike));
           }
@@ -493,7 +498,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             float scar=sin(.48*along+.19*site.y+.26*site.x+2.35*bedrock.b);
             float fissure=(1.-smoothstep(.012,.1+min(.19,fwidth(scar)),abs(scar)));
             joint*=.8*smoothstep(.2,.67,bedrock.b+.18*scar);
-            if(driftBeds)joint*=seamLife;
+            if(driftBeds)joint*=seamLife*(1.-smoothstep(.91,2.1,fwidth(belt)*max(0.,surfaceScale.z-1.)));
             float shadow=clamp(.67+.68*(bedrock.b-.48)+.33*deposit.b-.46*fissure*resolved,.27,1.18);
             vec3 hue=mix(vec3(.69,.73,.77),vec3(1.29,1.16,.98),mineral);
             vec3 stone=diffuseColor.rgb*hue*shadow*(.65+.51*props.r);
@@ -533,6 +538,11 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   },update(on,blend=false,shore=false,layers=false,ripple=false,ground=false,surface={}){
     controls.ledgeGrowth.value=!!(surface.ledgeGrowth&&surface.forest&&surface.cleavage);
     controls.sortedFoot.value=!!surface.sortedFoot;
+    const settings=surface.surfaceProfile;
+    const scale=controls.surfaceScale.value;
+    scale[0]=settings?30/settings.formationMetres:1;
+    scale[1]=settings?2.9/settings.seamMetres:1;
+    scale[2]=settings?.detailPixels??1;
     controls.driftBeds.value=!!surface.driftBeds;
     controls.seepFoot.value=!!surface.seepFoot;
     controls.groveSoil.value=!!surface.groveSoil;

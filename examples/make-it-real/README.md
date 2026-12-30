@@ -875,7 +875,7 @@ Run `node skills/folkex-blender-studio/scripts/project.mjs examples/make-it-real
 
 ### Offline gallery
 
-[Download the gallery](../../downloads/make-it-real-gallery.zip?raw=1), extract it and open `index.html`. Keep the preview and demo folders beside it. File previews inside a ZIP may not run scripts. Use a WebGL 2 browser for the demos.
+Download the [current gallery from 0.171](../../downloads/make-it-real-gallery.zip?raw=1) or the [archive through 0.170](../../downloads/make-it-real-archive.zip?raw=1), extract it and open `index.html`. Keep the preview and demo folders beside it. File previews inside a ZIP may not run scripts. Use a WebGL 2 browser for the demos.
 
 To rebuild from the repository, use the Node dependencies above and Python 3.11+ and Pillow with WebP support (tested with Pillow 13.0.0). Pick new output folders. The builder includes the 74 release pairs and five earlier studies, the gallery, four fresh demo pages and the two MIT notices. Test an extracted copy separately because the verifier writes local screenshots.
 
@@ -898,10 +898,10 @@ Start the [Make It Real section](../../README.md#make-it-real) with the original
 | Mountain pursuit | 3 to 11 s | 7.6 s | Both jets, the cliff and the bend are visible. |
 | Coastal flight | 0 to 8 s | 2.7 s | The bridge, skyline and wing tips stay legible. |
 
-Use trusted standalone demos from the current build. To repeat this presentation patch, extract the [0.170 gallery](../../downloads/make-it-real-gallery.zip?raw=1) locally. The source directory must contain <code>rally/index.html</code>, <code>chase/index.html</code> and <code>coast/index.html</code>. Use Node, Playwright with Chrome, Sharp and FFmpeg with libx264. Set <code>FFMPEG</code> to the executable path if needed. The output directory must be new. Allow about 1.2 GB of free temporary space.
+Use trusted standalone demos from the current build. To repeat this presentation patch, extract the [0.170 gallery](../../downloads/make-it-real-archive.zip?raw=1) locally. The source directory must contain <code>rally/index.html</code>, <code>chase/index.html</code> and <code>coast/index.html</code>. Use Node, Playwright with Chrome, Sharp and FFmpeg with libx264. Set <code>FFMPEG</code> to the executable path if needed. The output directory must be new. Allow about 1.2 GB of free temporary space.
 
 ```sh
-python -m zipfile -e downloads/make-it-real-gallery.zip build/review-gallery
+python -m zipfile -e downloads/make-it-real-archive.zip build/review-gallery
 node examples/make-it-real/showcase.cjs build/review-gallery build/player-review --gallery
 ```
 
@@ -1296,3 +1296,39 @@ node examples/make-it-real/measure-quality.cjs build/play170/coast build/soak170
 Extract the complete ZIP before opening the gallery. Keep the preview directory and its local scripts together. The builder compares an ordinary lossless WebP with a lossless before panel and a per-channel difference panel. For the latter it subtracts the left RGB bytes from the right modulo 256, then stores the WebP as data in a local script. The viewer adds the panels at native resolution before resizing. Only fully opaque release pairs are eligible. The build checks every reconstructed channel against the source PNG. The browser test also compares a fingerprint of the decoded pixels for each difference pair. Keep the original PNGs for direct use outside the viewer.
 
 For the input test, extract the earlier archive from the 0.155 revision into `build/play155`. Repeat the isolation, group, touch and sustained checks for each current route. Record first draw, warmed draw, source colour, final colour and step counts separately. A matching pose does not guarantee identical pixels. A desktop viewport test cannot measure phone heat or end-to-end touch latency.
+
+## Using Make It Real 0.185 in a host
+
+Start with [the original and upgraded routes](../../README.md#make-it-real), then [compare the revisions](../../docs/interactive.md#from-0170-to-0185) and [check the desktop measurements](../../docs/interactive.md#0185-desktop-and-input-checks). Keep the host's simulation, input tape, camera, HUD, collision world and clocks. Use the [0.170 adapter](#using-make-it-real-0170-in-a-host) with the new drawing settings below. Enable the matching layers separately. Changing a size does not load any objects.
+
+```js
+const runtime = realTime({
+  scene: "chase", world, renderer, camera, draw,
+  features: { formationMetres: 34, seamMetres: 3.2, plantCover: 0.94,
+              facadeMetres: 1.32, detailPixels: 1.22 }
+})
+const flags = { ...sceneLayers, siteScale: true }
+runtime.render(pose, flags, true, "high")   // original
+runtime.render(pose, flags, false, "high")  // upgraded
+// When the host unloads this scene
+runtime.dispose()
+```
+
+Use metres for formation and seam spacing on exposed rock and for the width of concrete panels. Convert host units once before drawing. The cover fraction is a deterministic threshold on tree roots from zero through one, so a tree and its shadow have the same selection. Actual area coverage depends on the stand. Detail size is a positive projected filter scale for fine rock lines, masonry and snow. Keep all sizes positive and finite. Read the validated controls from `flags.surfaceProfile` inside the draw callback. Disable `siteScale` to return to the preceding size rules. Each release in the [layer guide](../../skills/folkex-blender-studio/references/make-it-real.md) has its own switch.
+
+Rebuild the gallery in a new directory. Use the existing local toolchain for the demos. The films remain separate from the ZIP.
+
+```sh
+python examples/make-it-real/gallery.py build/current185
+python -m zipfile -e build/current185.zip build/play185
+python -m zipfile -e downloads/make-it-real-archive.zip build/play170
+node examples/make-it-real/verify-gallery.cjs build/play185
+node examples/make-it-real/verify-gallery.cjs build/play170
+node examples/make-it-real/verify-inputs.cjs build/play170 build/play185
+node examples/make-it-real/verify-host.cjs build/play185
+node tests/coast-resources.cjs build/play170 build/play185
+```
+
+The strict first-cycle resource check for the port finds one more texture in cycle two. Keep this result alongside the longer archive comparison, which checks every allocation and deletion count. See the [measurement limits](../../docs/interactive.md#0185-desktop-and-input-checks).
+
+The independent North Passage example checks the callback, camera and plane state across five settings. Run the same input tape in the actual host and measure sustained frame times, response and thermal limits on each target phone before claiming device support.

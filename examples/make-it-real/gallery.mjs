@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-import {releases} from "./release-ledger.mjs";
+import {releases as ledger} from "./release-ledger.mjs";
+const releases=ledger.filter(entry=>Number(entry.id)>=171);
 import {studies} from "./studies.mjs";
 import {compare} from "../../skills/folkex-blender-studio/scripts/comparison.mjs";
 const $=id=>document.getElementById(id);

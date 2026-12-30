@@ -212,12 +212,13 @@ export function rutFraction(extent,grain,drift,pressure,lip,crust){
 // Reuse this road-space field for the roughness, normal and planar reflection.
 // The first two channels are local slopes. The third is a frosted island mask.
 export const iceReliefGLSL=`
+  uniform float snowPixels;
   uniform bool floeRelief,rutGlaze;
   // Read the same metre-based wheel history for surface and reflector.
   // Return compacted track, loose rim, and the local polish fraction.
   vec3 rutState(vec2 q,vec2 wheel,vec3 field){
     float pixel=max(length(dFdx(q)),length(dFdy(q)));
-    float resolve=1.-smoothstep(.014,.144,pixel);
+    float resolve=1.-smoothstep(.014,.144,pixel*snowPixels);
     float worn=.5+.5*resolve*sin(q.y*47.1+abs(q.x)*13.7+field.x*.62);
     float sill=clamp(.86*wheel.y+.18*field.z,0.,1.);
     float groove=clamp(wheel.x*(.84+.16*worn)*(1.-sill),0.,1.);

@@ -265,3 +265,20 @@ test("Inclined sea benches end under water and keep the fairway open",async()=>{
     g.dispose();
   }
 });
+
+test("formation scale is reusable in hosts without injected constructors",()=>{
+  const m={onBeforeCompile(){},customProgramCacheKey:()=>"metric"};
+  const maps=Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}]));
+  const rock=outcrop(null,m,maps);
+  const shader={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>"};
+  m.onBeforeCompile(shader,null);
+  const value=shader.uniforms.surfaceScale.value;
+  assert.deepEqual(value,[1,1,1]);
+  const surfaceProfile={formationMetres:40,seamMetres:5.8,detailPixels:1.4};
+  rock.update(true,true,true,true,true,true,{surfaceProfile});
+  assert.equal(shader.uniforms.surfaceScale.value,value);
+  assert.deepEqual(value,[.75,.5,1.4]);
+  rock.update(true);
+  assert.deepEqual(value,[1,1,1]);
+  rock.dispose();
+});

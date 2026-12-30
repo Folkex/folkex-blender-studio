@@ -26,7 +26,9 @@ def successive(entries):
 
 source = (HERE / "release-ledger.mjs").read_text(encoding="utf-8")
 REVISIONS = successive(json.loads(source.split("export const releases=", 1)[1].strip().rstrip(";")))
-PAIRS = ("replay", "rally", "harbour", "pursuit", "forest") + REVISIONS
+# Keep the full ledger check, then package just the current volume.
+CURRENT = tuple(name for name in REVISIONS if int(name) >= 171)
+PAIRS = ("replay", "rally", "harbour", "pursuit", "forest") + CURRENT
 DEMOS = ("flight", "rally", "coast", "chase")
 BUNDLE = """
 const esbuild=require("esbuild"), path=require("node:path"), fs=require("node:fs");
@@ -110,7 +112,10 @@ def build(folder):
     for demo in DEMOS:
         files.append(f"{demo}/index.html")
         args = ["flight.cjs"] if demo == "flight" else ["play.cjs", demo]
-        subprocess.run(["node", *args, str(folder / demo)], cwd=HERE, check=True)
+        # Match the public capture command's working directory so that
+        # module paths inside each offline bundle also match byte for byte.
+        subprocess.run(["node", str(HERE / args[0]), *args[1:], str(folder / demo)],
+                       cwd=HERE if demo == "flight" else ROOT, check=True)
     package = folder.with_name(folder.name + ".zip")
     with zipfile.ZipFile(package, "x") as archive:
         for name in files:

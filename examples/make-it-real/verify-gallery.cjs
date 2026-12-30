@@ -22,9 +22,11 @@ async function main(){
     await page.evaluate(async()=>{await window.pairReady;await Promise.all([...document.images].map(im=>im.decode()))});
     const newest=Number(await page.locator("#release").inputValue());
     assert.ok(Number.isSafeInteger(newest)&&newest>=170);
-    assert.equal(await page.locator('a[href$="#from-0155-to-0170"]').count(),1);
+    const first=newest>170?171:37;
+    assert.equal(await page.locator("#release option").evaluateAll(rows=>rows.filter(row=>/^\d+$/.test(row.value)).length),newest-first+1);
+    assert.equal(await page.locator(newest>170?'a[href$="#from-0170-to-0185"]':'a[href$="#from-0155-to-0170"]').count(),1);
     await page.screenshot({path:path.join(dir,"comparison-"+newest+".png"),fullPage:true});
-    for(let n=37;n<=newest;n++){
+    for(let n=first;n<=newest;n++){
       await page.selectOption("#release",String(n));
       await page.evaluate(async()=>{await window.pairReady;await Promise.all([...document.images].map(im=>im.decode()))});
       assert.ok(await page.evaluate(()=>[...document.images].every(im=>im.naturalWidth===1920&&im.naturalHeight===580)));
@@ -50,7 +52,7 @@ async function main(){
       }
       assert.equal(await range.inputValue(),"50");
     }
-    console.log("Verified",newest-36,"successive release pairs and movie destinations");
+    console.log("Verified",newest-first+1,"successive release pairs and movie destinations");
     const expected=[[3.4,13.4],[6.7,16.7],[3.5,6.8],[6.8,10],[6.7,6.7]];
     for(let i=0;i<5;i++){
       await tabs.nth(i).click();

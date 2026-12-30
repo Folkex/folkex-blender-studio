@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.176.0 · Sheltered stands and litter along the slopes · 30 December 2026
+
+- Aligned the conifer groups, lower shrubs and leaf litter with a shared hillside contour. The dry chute stays open. A crown-area limit controls overlapping patches.
+- [Matched image, film and timings](docs/interactive.md#v176).
+
 ## 0.175.0 · Open branch ends through the flight pass · 30 December 2026
 
 - Tapered the outer sprays and cut small gaps in the colour and shadow passes. The distant mesh takes its width at each height from the existing shaped nursery.

@@ -11,7 +11,8 @@ const valley=highlands(T,bend,{scarps:true,profile:true,skyline:ridgeline()});
 const beds=bedding(valley,bend,true);
 beds.update(true,true,true);
 const banks=valley.root.children.slice(0,2);
-const stands=montaneStands(T,banks,bend,582,true);
+const linked=process.argv.includes("--linked");
+const stands=montaneStands(T,banks,bend,582,true,linked);
 const bins=new Map(),face=new T.Triangle(),q=new T.Vector3(),p=new T.Vector3();
 const key=(x,z)=>Math.floor(x/18)+"/"+Math.floor(z/18);
 for(const {geometry:g} of banks){
@@ -50,7 +51,7 @@ for(const mesh of stands.root.children){
 assert.equal(tested,stands.count);
 assert.ok(low>0&&tall>0);
 console.log(JSON.stringify({tested,low,tall,maxDistance}));
-const herbs=understory(T,banks,859,"river",true,true);
+const herbs=understory(T,banks,859,"river",true,true,linked?bend:null);
 let contact=0,farthest=0;
 for(const mesh of herbs.root.children)for(let i=0;i<mesh.count;i++){
   mesh.getMatrixAt(i,m);p.setFromMatrixPosition(m);

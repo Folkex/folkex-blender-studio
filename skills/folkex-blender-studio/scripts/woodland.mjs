@@ -721,7 +721,7 @@ export function groundHabit(kind,fringe=false){
   }else throw RangeError("Ground cover type");
   return {vertices,rgb};
 }
-export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=false){
+export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=false,centre=null){
   const mixed=habits!=="legacy",coastal=habits==="coast";
   const audit={water:0,steep:0,road:0,grass:0,brush:0,moss:0};
   const noise=field(seed),stands=new Map(),root=new T.Group();
@@ -737,7 +737,7 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=f
       const patch=noise(a[0]/26,a[2]/31);
       const up=Math.abs(normal.y);
       const shelter=.64*noise(a[0]/18,a[2]/41)+.36*(.5+.5*normal.x*normal.z*2);
-      const belt=fringe?noise(a[0]/13+7,a[2]/21):0;
+      const belt=centre?shelterStrip(a[0]-centre(-a[2]),y,-a[2]):fringe?noise(a[0]/13+7,a[2]/21):0;
       if(fringe&&(belt<.22||Math.abs(Math.sin(.025*a[2]-.008*a[0]-.013*y))<.105))continue;
       const chance=mixed?(community(up,y,shelter,patch,coastal)?.density||0):habitat(up,y,patch);
       if(chance*(fringe?.82+1.02*belt:1)<noise(j,4)||noise(i,127)>areaFraction)continue;
@@ -749,6 +749,12 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=f
           if(!site||site.density<.046||coastal&&(-z>257||Math.abs(x)<43))continue;
           if(fringe){
             if(h<.68)continue;
+            if(centre){
+              const soil=shelterStrip(x-centre(-z),h,-z);
+              if(soil<.10||Math.abs(x-centre(-z))<30)continue;
+              if(soil>.45&&soil<.81&&h>3&&q%2===0)site.plant="brush";
+              if(soil>.81&&q%2===0)site.plant="moss";
+            }
             if(site.plant==="grass"&&belt>.58&&h>3&&q%3===0)site.plant="brush";
             if(site.plant==="moss"&&q%2)site.plant="grass";
           }
@@ -955,7 +961,15 @@ export function cohortHeight(base,patch,age,margin){
   const adult=age>.69?1.23:.79;
   return base*adult*(.68+.59*patch);
 }
-export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false){
+// A band on the slope crosses tree, shrub and litter placement. Never
+// plant in the central chute. Coordinates and crown diameters are in metres.
+export function shelterStrip(x,y,d){
+  const line=Math.abs(Math.sin(.025*d+.008*x+.013*y+.75*Math.cos(.008*d)));
+  const shade=.5+.5*Math.sin(d*.032+x*.017-y*.051+.77*Math.cos(.042*x));
+  return Math.min(1,Math.max(0,(line-.18)*4.8))*(.16+.84*shade);
+}
+export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked=false){
+  const parcels=new Map();
   const noise=field(seed),points=[],grades=new Map();
   const key=(x,z)=>Math.round(Math.fround(x)*8)+"/"+Math.round(Math.fround(z)*8);
   for(const {geometry} of banks){
@@ -969,15 +983,29 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false){
       const up=Math.abs(ab.cross(new T.Vector3(...c).sub(new T.Vector3(...a))).normalize().y);
       const cover=forestMargin(x,y,d,up,noise(x/47,d/87));
       const band=noise(x/49+9,d/83-2);
-      if(cover*(cohorts?.06+.26*band:.18)<=noise(j,18))continue;
+      const lane=linked?shelterStrip(x,y,d):0;
+      const habitat=linked?.024+.48*lane*lane:cohorts?.06+.26*band:.18;
+      if(cover*habitat<=noise(j,18))continue;
       for(let k=0;k<1+Math.floor(3*cover);k++){
         const [u,h,z]=scatterSite(a,b,c,noise(j,k+7),noise(j,k+33));
         const m=forestMargin(u-centre(-z),h,-z,up,noise((u-centre(-z))/47,-z/87));
         if(m<=.08)continue;
         const size=(k===0?12.5:4.6)+(3+7*m)*noise(i,k+12);
         const patch=noise((u-centre(-z))/49+9,-z/83-2);
-        const height=cohorts?cohortHeight(size,patch,noise(j+37,k*13),m):size;
+        const soil=linked?shelterStrip(u-centre(-z),h,-z):patch;
+        if(linked&&soil<.09)continue;
+        const height=cohorts?cohortHeight(size,linked?.34*patch+.66*soil:patch,noise(j+37,k*13),m):size;
         if(height===0)continue;
+        if(linked){
+          // Limit aggregate projected crown area per 24 m cell as seen
+          // from the flight line. Count each overlapping root once.
+          const x=u-centre(-z),cell=Math.floor(x/24)+"/"+Math.floor(-z/24);
+          const area=parcels.get(cell)||0;
+          const view=Math.max(46,Math.hypot(x,h-16)),angle=.32*height/view;
+          const cover=angle*angle;
+          if(area+cover>(24/view)**2*(.15+.56*soil))continue;
+          parcels.set(cell,area+cover);
+        }
         points.push([u,h,-z,height,up]);
         grades.set(key(u,z),up);
       }
@@ -986,6 +1014,10 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false){
   const palette=(c,x,y,d)=>{
     const sun=noise(x/41,d/78);
     c.r*=.59+.65*sun;c.g*=.78+.29*sun;c.b*=.63+.18*sun+.24*y/105;
+    if(linked){
+      const core=shelterStrip(x-centre(d),y,d);
+      c.r*=1.07-.58*core;c.g*=1.12-.48*core;c.b*=1.24-.54*core;
+    }
     if(cohorts){
       const warm=Math.max(0,Math.min(1,(noise(x/24-5,d/46+31)-.61)*4.6));
       c.r*=.84+2.18*warm;c.g*=.81+.32*sun;c.b*=.94-.54*warm;

@@ -460,6 +460,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Open branch ends through the flight pass.** Use frayedTips with ridgeCrowns and sprayDepth. Keep the 22 nursery sources and duplicate neither the wind phase nor the root matrix. The shared hull costs the same 37 triangles per distant tree. [See 0.175.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v175).
 
+**Sheltered stands and litter along the slopes.** Switch shelter with succession and the ribbed surface. Evaluate root triangles on the active hillside. Tune projected crown area per 24 m cell before adding trees. [See 0.176.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v176).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

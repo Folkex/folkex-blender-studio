@@ -14978,5 +14978,155 @@ export const releases=[
         "frames": 399
       }
     ]
+  },
+  {
+    "id": "176",
+    "topic": "Mountain pursuit",
+    "name": "Sheltered stands and litter along the slopes",
+    "demo": "chase",
+    "time": 12,
+    "release": "0.176.0",
+    "before": "0.175.0",
+    "after": "0.176.0",
+    "note": "Aligned the conifer groups, lower shrubs and leaf litter with a shared hillside contour. The dry chute stays open. A crown-area limit controls overlapping patches.",
+    "tip": "Follow the right slope from the river up through the darker core and younger trees. The green strip breaks at the rock chute.",
+    "base": "c6843d398e41",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 2,
+        "frames": 2897
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 4,
+        "frames": 2800
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 3047,
+          "systemBusy": 41.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 2897,
+          "systemBusy": 35.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 6,
+          "frames": 2809,
+          "systemBusy": 30.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 13,
+          "frames": 2778,
+          "systemBusy": 52
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 2987,
+          "systemBusy": 36.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 2800,
+          "systemBusy": 30.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 242,
+        "triangles": 2758836,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 242,
+        "triangles": 2640039,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2759
+      },
+      "intervals": 2759,
+      "median": 6.7,
+      "p95": 10,
+      "missed": 2
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1055
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 865
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 538
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 479
+      }
+    ]
   }
 ];

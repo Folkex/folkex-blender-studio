@@ -41,6 +41,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   if(bendWaves.length!==4||!bendWaves.every(Number.isFinite))throw RangeError("Two river bend waves required");
   controls.bendWaves={value:bendWaves.slice()};controls.driftBeds={value:false};
   controls.seepFoot={value:false};
+  controls.groveSoil={value:false};
   controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
@@ -69,6 +70,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform vec4 bendWaves;
       uniform bool driftBeds;
       uniform bool seepFoot;
+      uniform bool groveSoil;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -416,6 +418,14 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             float matting=smoothstep(.28,.78,bedrock.b+.25*props.r);
             float topsoil=smoothstep(.69,.95,axis.y)*smoothstep(1.5,6.,site.y);
             vec3 duff=mix(vec3(.079,.054,.035),vec3(.042,.066,.037),matting);
+            if(groveSoil){
+              float strip=abs(sin(.025*along+.008*crossBank+.013*site.y+.75*cos(.008*along)));
+              float shade=.5+.5*sin(.032*along+.017*crossBank-.051*site.y+.77*cos(.042*crossBank));
+              float soil=clamp((strip-.18)*4.8,0.,1.)*(.16+.84*shade);
+              duff=mix(vec3(.14,.091,.041),duff*.63,soil);
+              topsoil*=.3+.7*soil;
+              diffuseColor.rgb*=1.-.42*topsoil*soil;
+            }
             strataTint=mix(strataTint,duff*(.5+.78*pore),topsoil);
             diffuseColor.rgb*=mix(1.,.68,topsoil*extent);
           }
@@ -479,6 +489,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.sortedFoot.value=!!surface.sortedFoot;
     controls.driftBeds.value=!!surface.driftBeds;
     controls.seepFoot.value=!!surface.seepFoot;
+    controls.groveSoil.value=!!surface.groveSoil;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);

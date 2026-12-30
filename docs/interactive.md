@@ -153,6 +153,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.173.0](#v173) | Fault offsets and mineral beds | [Still](preview/mir-173.png) · [Movie](video/mir-173.mp4?raw=1) | 10.0 → 10.1 |
 | [0.174.0](#v174) | Runoff channels and supported river debris | [Still](preview/mir-174.png) · [Movie](video/mir-174.mp4?raw=1) | 13.3 → 13.3 |
 | [0.175.0](#v175) | Open branch ends through the flight pass | [Still](preview/mir-175.png) · [Movie](video/mir-175.mp4?raw=1) | 10.1 → 10.0 |
+| [0.176.0](#v176) | Sheltered stands and litter along the slopes | [Still](preview/mir-176.png) · [Movie](video/mir-176.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -6582,5 +6583,82 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `frayedTips` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check175 f6c1632cf909 0.175.0 6 frayedTips`.
 
 ![Open branch ends through the flight pass at 6 s, 0.174.0 left and 0.175.0 right](preview/mir-175.png)
+
+</details>
+
+<a id="v176"></a>
+
+## 0.176.0 · Sheltered stands and litter along the slopes
+
+[![Original and fully enhanced chase](preview/mir-176-before-after.png)](video/mir-176-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-176-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-176.mp4?raw=1)** · 0.175.0 → 0.176.0 · Still at 12 s.
+
+Aligned the conifer groups, lower shrubs and leaf litter with a shared hillside contour. The dry chute stays open. A crown-area limit controls overlapping patches. Follow the right slope from the river up through the darker core and younger trees. The green strip breaks at the rock chute.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.175.0 | 6.7 | 10.0 | 2 / 2897 | 2,758,836 | 242 | 35.1% |
+| 0.176.0 | 6.7 | 10.0 | 4 / 2800 | 2,640,039 | 242 | 30.7% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 12 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.175.0 | 1 | 6.7 | 10.0 | 3 / 3047 | 41.7% |
+| 0.175.0 | 2 | 6.7 | 10.0 | 2 / 2897 | 35.1% |
+| 0.175.0 | 3 | 6.7 | 10.0 | 6 / 2809 | 30.2% |
+| 0.176.0 | 1 | 6.7 | 10.1 | 13 / 2778 | 52.0% |
+| 0.176.0 | 2 | 6.7 | 10.0 | 2 / 2987 | 36.8% |
+| 0.176.0 | 3 | 6.7 | 10.0 | 4 / 2800 | 30.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1055 frames) · Medium 6.8 ms (865 frames) · High 13.4 ms (538 frames) · Ultra 16.6 ms (479 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 2 late intervals in 2759. Tier counts {'high': 2759}.
+
+[2.6 s](preview/mir-176-at-2.6.png) · [6 s](preview/mir-176-at-6.png) · [7.7 s](preview/mir-176-at-7.7.png) · [9.8 s](preview/mir-176-at-9.8.png) · [19.25 s](preview/mir-176-at-19.25.png) · [grove 6 s before](preview/mir-176-grove-6-0.png) · [grove 6 s after](preview/mir-176-grove-6-1.png) · [grove 12 s before](preview/mir-176-grove-12-0.png) · [grove 12 s after](preview/mir-176-grove-12-1.png) · [grove 19.25 s before](preview/mir-176-grove-19.25-0.png) · [grove 19.25 s after](preview/mir-176-grove-19.25-1.png) · [plants 6 s before](preview/mir-176-plants-6-0.png) · [plants 6 s after](preview/mir-176-plants-6-1.png) · [plants 12 s before](preview/mir-176-plants-12-0.png) · [plants 12 s after](preview/mir-176-plants-12-1.png) · [plants 19.25 s before](preview/mir-176-plants-19.25-0.png) · [plants 19.25 s after](preview/mir-176-plants-19.25-1.png) · [with understory](preview/mir-176-cover.png) · [without understory](preview/mir-176-bare.png)
+
+At 12 s, 96,452 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Verified 16,093 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+Projected opaque crown coverage against the bank in a 640 x 360 diagnostic. Counts by camera range below 100 m, 100 to 235 m and beyond 235 m.
+
+| Pose | Before | After |
+| --- | --- | --- |
+| 2.6 s | 48 / 16110 / 3432 | 74 / 19966 / 2645 |
+| 6 s | 0 / 11038 / 7849 | 2413 / 7439 / 8590 |
+| 16.7 s | 3771 / 10946 / 2370 | 102 / 13059 / 2286 |
+
+After preset and layer cycling, cold return: 13 s changed 1131 channels, peak 1, first byte 18885, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 24,622 input colour channels (peak 0.0151367) and 2,004 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, crownBudget 10.1, forest 10, river 6.8, light 10, motion 10, film 9.9, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 1 / 2969 | high 2969 | 73,215,496 |
+| 40 | 10.0 | 3 / 2775 | high 2775 | 73,215,496 |
+| 60 | 13.3 | 8 / 2394 | high 2394 | 73,215,496 |
+| 80 | 13.4 | 25 / 2045 | high 2045 | 73,215,496 |
+| 100 | 16.6 | 82 / 1658 | high 1658 | 73,215,496 |
+| 120 | 13.4 | 35 / 1756 | high 1756 | 73,215,496 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shelter` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check176 c6843d398e41 0.176.0 12 shelter`.
+
+![Sheltered stands and litter along the slopes at 12 s, 0.175.0 left and 0.176.0 right](preview/mir-176.png)
 
 </details>

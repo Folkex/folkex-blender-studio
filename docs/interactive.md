@@ -140,6 +140,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.162.0](#v162) | Eroded headland and sheltered tide pools | [Still](preview/mir-162.png) · [Movie](video/mir-162.mp4?raw=1) | 10.1 → 10.1 |
 | [0.163.0](#v163) | Terraces and workshop access | [Still](preview/mir-163.png) · [Movie](video/mir-163.mp4?raw=1) | 10.0 → 10.0 |
 | [0.164.0](#v164) | District rooflines and open courts | [Still](preview/mir-164.png) · [Movie](video/mir-164.mp4?raw=1) | 10.3 → 10.1 |
+| [0.165.0](#v165) | Window returns and paired floors | [Still](preview/mir-165.png) · [Movie](video/mir-165.mp4?raw=1) | 10.1 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5604,3 +5605,57 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `skyBlocks` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check164 662d5c76d0e5 0.164.0 3.9 skyBlocks`.
 
 ![District rooflines and open courts at 3.9 s, 0.163.0 left and 0.164.0 right](preview/mir-164.png)
+
+<a id="v165"></a>
+
+## 0.165.0 · Window returns and paired floors
+
+**[coast · 20 s comparison video](video/mir-165.mp4?raw=1)** · 0.164.0 → 0.165.0 · Still at 6.5 s.
+
+A second reveal shades the room behind a fixed mullion. Paired floors share light circuits. A separate reflection rolls off bright solar peaks and follows the viewing ray. Track the corner between 5.8 and 7.7 s. The frame stays with the opening while its reflection crosses the pane.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.164.0 | 6.7 | 10.1 | 5 / 2906 | 1,148,534 | 259 | 68.6% |
+| 0.165.0 | 6.7 | 13.3 | 12 / 2718 | 1,148,534 | 259 | 76.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.164.0 | 1 | 6.6 | 10.0 | 0 / 3688 | 57.1% |
+| 0.164.0 | 2 | 6.7 | 10.1 | 5 / 2906 | 68.6% |
+| 0.164.0 | 3 | 6.7 | 13.3 | 16 / 2809 | 72.6% |
+| 0.165.0 | 1 | 6.7 | 13.3 | 16 / 2957 | 71.6% |
+| 0.165.0 | 2 | 6.7 | 13.3 | 12 / 2718 | 76.0% |
+| 0.165.0 | 3 | 6.9 | 13.4 | 30 / 2325 | 80.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1169 frames) · Medium 10.0 ms (718 frames) · High 13.3 ms (508 frames) · Ultra 13.3 ms (483 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 12.7 ms with 0 late intervals in 2728. Tier counts {'high': 2728}.
+
+[3.9 s](preview/mir-165-at-3.9.png) · [5.8 s](preview/mir-165-at-5.8.png) · [7.7 s](preview/mir-165-at-7.7.png) · [9.1 s](preview/mir-165-at-9.1.png) · [Room fill](preview/mir-165-rooms-6.5.png) · [Reflected light](preview/mir-165-glints-6.5.png) · [Combined window finish](preview/mir-165-combined-6.5.png)
+
+At 6.5 s, 19,328 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The separate moving reflection check changed at least one pixel by more than one RGB level at 32 of 34 views from 5.8 to 9.1 s. The largest channel step was 54.
+
+A second probe locks the camera, HUD, room lighting and simulation. Only the detail selection station moves from 1 mm below to 1 mm above the nearest 12 m rounding boundary and back. At 5.8 s, 2,271 pixels changed by more than one level (peak 98) at station -546 m. At 9.1 s, 5,735 changed (peak 106) at -882 m. Both directions agreed. The other five probes at 2.55, 3.9, 6.5, 7.7 and 11.5 s were identical. These two visible transitions remain open for the street pass.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 7 / 2789 | high 2789 | 14,155,100 |
+| 40 | 13.3 | 9 / 2664 | high 2664 | 14,155,100 |
+| 60 | 13.3 | 16 / 2513 | high 2513 | 14,155,100 |
+| 80 | 13.3 | 33 / 2621 | high 2621 | 14,155,100 |
+| 100 | 10.2 | 7 / 3052 | high 3052 | 14,155,100 |
+| 120 | 10.1 | 3 / 3184 | high 3184 | 14,155,100 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `baySections` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check165 99f344760299 0.165.0 6.5 baySections`.
+
+![Window returns and paired floors at 6.5 s, 0.164.0 left and 0.165.0 right](preview/mir-165.png)

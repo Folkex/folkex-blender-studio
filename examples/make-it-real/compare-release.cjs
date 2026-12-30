@@ -334,7 +334,39 @@ async function run(){
         fs.writeFileSync(path.join(out,"plants-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="suiteLights"||effect==="movingGlass"||effect==="frontFinish"){
+    if(effect==="baySections"||effect==="streetLinks"){
+      const results=await page.evaluate(()=>{
+        const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+        function read(t,z){
+          d.game.frontStudy(z);d.seek(false,t);
+          const image=new Uint8Array(w*h*4);
+          gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,image);
+          return image;
+        }
+        const rows=[];
+        try{
+          for(const t of [2.55,3.9,5.8,6.5,7.7,9.1,11.5]){
+            d.seek(false,t);
+            const z=-d.game.pose(t).d*3.23;
+            const cut=Math.floor(z/12)*12+6;
+            for(const dir of [1,-1]){
+              const a=read(t,cut-dir*.001),b=read(t,cut+dir*.001);
+              let changed=0,peak=0,total=0;
+              for(let j=0;j<a.length;j+=4){
+                const gap=Math.max(Math.abs(a[j]-b[j]),Math.abs(a[j+1]-b[j+1]),Math.abs(a[j+2]-b[j+2]));
+                if(gap>1)changed++;
+                peak=Math.max(peak,gap);total+=gap;
+              }
+              rows.push({t,cut,dir,changed,peak,total});
+            }
+          }
+        }finally{d.game.frontStudy(undefined);d.seek(false,6.5)}
+        return rows;
+      });
+      fs.writeFileSync(path.join(out,"steps.json"),JSON.stringify(results));
+      check();
+    }
+    if(effect==="baySections"||effect==="suiteLights"||effect==="movingGlass"||effect==="frontFinish"){
       const observations=await page.evaluate(()=>{
         const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
         function read(t,i){
@@ -369,7 +401,7 @@ async function run(){
         fs.writeFileSync(path.join(out,name+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["suiteLights","closeGlass","movingGlass","frontFinish"].includes(effect)){
+    if(["baySections","suiteLights","closeGlass","movingGlass","frontFinish"].includes(effect)){
       for(const t of [5.8,6.5,7.7])for(const [i,mode] of ["combined","rooms","glints"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.windowView(i);d.seek(false,t);

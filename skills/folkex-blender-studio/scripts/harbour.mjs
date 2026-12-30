@@ -516,7 +516,7 @@ export const quayReflection=`
   uniform int glassView;
   uniform vec4 traffic[46],launches[6];
   uniform sampler2D treeAtlas;
-  uniform bool movingGlass,streetTrees,portActive,suiteLights;
+  uniform bool movingGlass,streetTrees,portActive,suiteLights,baySections;
   float streetHit(vec3 offset,vec3 radius,vec3 invRay){
     vec3 a=offset*invRay,b=radius*abs(invRay);
     vec3 lo=a-b,hi=a+b;
@@ -774,13 +774,13 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const occupied={value:false},activeProfile={value:profile};
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
-  const suiteLights={value:false},skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
+  const baySections={value:false},suiteLights={value:false},skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
   const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
     shader.uniforms.inhabited=occupied;shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
-    shader.uniforms.suiteLights=suiteLights;
+    shader.uniforms.suiteLights=suiteLights;shader.uniforms.baySections=baySections;
     shader.uniforms.skinWear=skinWear;
     shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
     Object.assign(shader.uniforms,{glassView,closeGlass,streetCars,traffic,movingGlass,portActive,streetTrees,treeAtlas,launches});
@@ -949,6 +949,36 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
           interior=mix(interior,blinds,shade*.57*nearFade);
           sky*=mix(vec3(.86,.88,.94),vec3(1.04,1.03,.96),rowKey);
           fresnel=clamp(fresnel+.08*(key-.5)*nearFade,.08,.96);
+          if(baySections){
+            // The glass stays on the facade grid. Only interior rays travel
+            // through the second reveal. A paired floor shares one light strip.
+            float phase=fract(dot(floor(blockKey),vec2(.317,.193)));
+            float pairId=floor((cell.y+floor(phase*2.))*.5);
+            float rhythm=mix(2.,4.,office);
+            float spanId=floor((cell.x+floor(phase*rhythm))/rhythm);
+            float circuit=fract(sin(pairId*3.121+spanId*7.15+phase)*494.5);
+            float recess=.045+.12*step(.58,circuit)+.061*office;
+            vec2 rear=hit+roomRay.xy*recess/max(.22,facing);
+            vec2 returnEdge=min(rear,1.-rear);
+            vec2 well=smoothstep(vec2(.03)-filterSize,vec2(.074)+filterSize,returnEdge);
+            float transom=1.-smoothstep(.017,.041+filterSize.y,abs(local.y-.73));
+            float post=1.-smoothstep(.009,.026+filterSize.x,abs(local.x-.5));
+            float slabShade=1.-smoothstep(.04,.29+filterSize.y,1.-local.y);
+            float rail=max(transom*(.39+.55*office),post*(1.-.78*office));
+            float detail=nearFade*(1.-smoothstep(.08,.24,max(filterSize.x,filterSize.y)));
+            float windowLight=smoothstep(.49-.19*office,.63,circuit);
+            vec3 lamp=mix(vec3(1.1,.66,.29),vec3(.62,.77,.93),office);
+            vec3 litRoom=interior*(.29+.52*windowLight)+lamp*windowLight*open*(.14+.39*line);
+            interior=mix(interior,mix(blinds*.47,litRoom,well.x*well.y),detail);
+            pane*=1.-detail*rail*.92;
+            diffuseColor.rgb*=1.-detail*(.34*slabShade+.17*rail);
+            finishRough=mix(finishRough,.28,rail*detail);
+            metalnessFactor=mix(metalnessFactor,.65,rail*detail);
+            sky*=1.-detail*(.34*slabShade+.14*(1.-gap));
+            // Roll off isolated solar peaks without flattening a lit room.
+            sky=mix(sky,sky/(1.+.35*max(vec3(0.),sky-.76)),nearFade);
+            fresnel=clamp(fresnel+.047*detail*(circuit-.48),.08,.91);
+          }
         }
         vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
         diffuseColor.rgb=mix(sill,vec3(.026,.064,.083),pane);
@@ -1230,9 +1260,10 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     for(const {edition,regional,relief,oldBands,streetDetail} of panes){
       edition.visible=regional===editionKey;
       if(!edition.visible)continue;
-      if(e.reveals)for(const stage of streetDetail)stage(z,radius,e);
+      if(e.reveals)for(const stage of streetDetail)stage(e.frontSample??z,radius,e);
       relief.visible=!!e.reveals;oldBands.visible=!relief.visible;
     }
+    baySections.value=!!(e.baySections&&e.suiteLights);
     grain.value=!!e.quays;
     clad.value=!!e.cladding&&districts;frontFinish.value=!!e.frontFinish;skinWear.value=!!e.skinWear;suiteLights.value=!!e.suiteLights;
     neighbours.value=!!e.glints&&districts;

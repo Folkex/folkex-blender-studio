@@ -13326,5 +13326,155 @@ export const releases=[
         "frames": 540
       }
     ]
+  },
+  {
+    "id": "165",
+    "topic": "Port flight",
+    "name": "Window returns and paired floors",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.165.0",
+    "before": "0.164.0",
+    "after": "0.165.0",
+    "note": "A second reveal shades the room behind a fixed mullion. Paired floors share light circuits. A separate reflection rolls off bright solar peaks and follows the viewing ray.",
+    "tip": "Track the corner between 5.8 and 7.7 s. The frame stays with the opening while its reflection crosses the pane.",
+    "base": "99f344760299",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 5,
+        "frames": 2906
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 12,
+        "frames": 2718
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3688,
+          "systemBusy": 57.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 2906,
+          "systemBusy": 68.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 16,
+          "frames": 2809,
+          "systemBusy": 72.6
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 16,
+          "frames": 2957,
+          "systemBusy": 71.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 12,
+          "frames": 2718,
+          "systemBusy": 76
+        },
+        {
+          "medianMs": 6.9,
+          "p95Ms": 13.4,
+          "overBudget": 30,
+          "frames": 2325,
+          "systemBusy": 80.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 259,
+        "triangles": 1148534,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 259,
+        "triangles": 1148534,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2728
+      },
+      "intervals": 2728,
+      "median": 6.7,
+      "p95": 12.7,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1169
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 718
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 508
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 483
+      }
+    ]
   }
 ];

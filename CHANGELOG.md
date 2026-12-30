@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.165.0 · Window returns and paired floors · 30 December 2026
+
+- A second reveal shades the room behind a fixed mullion. Paired floors share light circuits. A separate reflection rolls off bright solar peaks and follows the viewing ray.
+- [Matched image, film and timings](docs/interactive.md#v165).
+
 ## 0.164.0 · District rooflines and open courts · 30 December 2026
 
 - Adjoining warehouse roofs, offset office towers and terraced marina wings share their plot footprints. End blocks step down to the channel. The reflection profile follows the same volumes.

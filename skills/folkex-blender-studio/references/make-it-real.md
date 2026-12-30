@@ -428,6 +428,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **District rooflines and open courts.** Use `skyline(lot,"blocks")` and the matching `bankProfile` mode. Enable `skyBlocks` with `yards` and `parcels`. Keep original landmark lots and the surveyed public squares. A floor must rest on the slab below it. [See 0.164.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v164).
 
+**Window returns and paired floors.** Use `baySections` with `suiteLights`, `depthBays`, `reveals`, and active interiors. Use `windowView(1)` for rooms, `windowView(2)` for reflections and `windowView(0)` to restore the composite. Disable `baySections` for the earlier single return. [See 0.165.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v165).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
-import {tape,advance,fresh} from "../examples/make-it-real/track.mjs";
+import {tape,advance,fresh,driver} from "../examples/make-it-real/track.mjs";
 import {winterLayers,sprayRate,treadMap,winterSky} from "../skills/folkex-blender-studio/scripts/winter.mjs";
 
 test("twelve separate switches, repeating tread and floating winter sun",()=>{
@@ -47,4 +47,27 @@ test("Frost and loose rims break a polished contact without modifying grip",asyn
   assert.equal(dry[0],1);assert.ok(ice[0]<dry[0]&&ice[1]>.12);
   assert.ok(floeContact(1,0,.7,0)[0]<dry[0]);
   assert.throws(()=>floeContact(2,0,1,.5));
+});
+
+// Baseline recorded from the 0.170.0 driving code at 60 Hz, after
+// 580 unassisted steps. The renderer does not supply tyre friction.
+test("the winter car stops on the same step with or without a steering pulse",()=>{
+  for(const [axis,direction] of [[0,""],[-1,"ArrowLeft"],[1,"ArrowRight"]]){
+    const d=driver(),idle=new Set();
+    for(let i=0;i<580;i++)d.step(1/60,idle);
+    const start=d.player().d,brake=new Set(["ArrowDown"]);
+    const turn=axis?new Set(["ArrowDown",direction]):brake;
+    let peak=0;
+    for(let i=0;i<243;i++){
+      assert.ok(d.player().speed>0);
+      d.step(1/60,i<12?turn:brake);
+      peak=Math.max(peak,d.player().slip);
+    }
+    const p=d.player();
+    assert.equal(p.speed,0);
+    assert.equal(p.contacts,0);
+    assert.ok(Math.abs(p.d-start-40.3296487511)<1e-8);
+    assert.ok(Math.abs(p.x-axis*1.8853888606)<1e-8);
+    assert.ok(Math.abs(peak-(axis?1:.7979152807))<1e-8);
+  }
 });

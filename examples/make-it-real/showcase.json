@@ -1,5 +1,5 @@
 {
-  "version": "0.183.0",
+  "version": "0.184.0",
   "source": "current build",
   "records": [
     {
@@ -28,9 +28,9 @@
       "still": 11.7,
       "fps": 30,
       "frames": 240,
-      "png": "591ba9d86afb42ed4bd24a768856df879fca9d7c62ce7a176c5ba16ab72fc46c",
-      "mp4": "52157850607e0ee84655bd0c28f4413b9817a2291cc166e2a8248d91ae9c21e0",
-      "demo": "5a3ead79f0d2224f7e4f92def212f68130dee959217ef876c12caf140a045cc3"
+      "png": "f2d96f97308029bce64ebe517565815de9544c8aa7bbb128c4c462b7283a46fb",
+      "mp4": "e81a0b163ad1af6143a845b5add390f2c6a359a601075486774a440806b9813d",
+      "demo": "23f3c98d72444cade1ea87435efeff3f3456824fe54fe9a7e010d0d0762ef0a8"
     }
   ]
 }

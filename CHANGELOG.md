@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.184.0 · Powder, compacted tracks and clear ice · 30 December 2026
+
+- Used the wheel history to shape loose ridges and compressed snow. The reflector and road share the same polished patches. Distant grain and spray are toned down.
+- [Matched image, film and timings](docs/interactive.md#v184).
+
 ## 0.183.0 · Broken winter shelves and branch snow · 30 December 2026
 
 - Cut a second fracture across the roadside rock and seated the toe below the terrain. Snow accumulates by exposure on individual boughs. Gaps use the same clipping in the depth pass.

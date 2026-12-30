@@ -16181,5 +16181,155 @@ export const releases=[
         "frames": 312
       }
     ]
+  },
+  {
+    "id": "184",
+    "topic": "Ice Run",
+    "name": "Powder, compacted tracks and clear ice",
+    "demo": "rally",
+    "time": 10.4,
+    "release": "0.184.0",
+    "before": "0.183.0",
+    "after": "0.184.0",
+    "note": "Used the wheel history to shape loose ridges and compressed snow. The reflector and road share the same polished patches. Distant grain and spray are toned down.",
+    "tip": "Track the grooves through the ice, then check the shadow behind the bumper and the spray under steering and braking.",
+    "base": "a9109ae76f26",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 9.9,
+        "overBudget": 6,
+        "frames": 4082
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 11,
+        "frames": 3516
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 3485,
+          "systemBusy": 79.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.9,
+          "overBudget": 6,
+          "frames": 4132,
+          "systemBusy": 64.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.9,
+          "overBudget": 6,
+          "frames": 4082,
+          "systemBusy": 61.6
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3858,
+          "systemBusy": 69.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 40,
+          "frames": 2850,
+          "systemBusy": 86.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 11,
+          "frames": 3516,
+          "systemBusy": 70.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 318,
+        "triangles": 2487955,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 318,
+        "triangles": 2487955,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3124
+      },
+      "intervals": 3124,
+      "median": 6.6,
+      "p95": 10.1,
+      "missed": 14
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 2,
+        "peak": 1
+      },
+      {
+        "count": 1,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 744
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 593
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 495
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 555
+      }
+    ]
   }
 ];

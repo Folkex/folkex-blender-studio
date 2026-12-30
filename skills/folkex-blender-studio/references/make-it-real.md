@@ -476,6 +476,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Broken winter shelves and branch snow.** Use leeCaps for the snow lip and firGaps for nursery branches. Keep their switches separate and inspect sharp and normal views around the bend. [See 0.183.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v183).
 
+**Powder, compacted tracks and clear ice.** Use rutGlaze with floeRelief and the wheel strip. Keep tyre history and braking untouched. Share rutState between the road and the reflector and filter fine detail in projected metres per pixel. [See 0.184.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v184).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

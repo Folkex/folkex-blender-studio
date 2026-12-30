@@ -161,6 +161,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.181.0](#v181) | Interior returns behind moving glass | [Still](preview/mir-181.png) · [Movie](video/mir-181.mp4?raw=1) | 13.4 → 16.5 |
 | [0.182.0](#v182) | From each entrance to the quay | [Still](preview/mir-182.png) · [Movie](video/mir-182.mp4?raw=1) | 13.3 → 13.4 |
 | [0.183.0](#v183) | Broken winter shelves and branch snow | [Still](preview/mir-183.png) · [Movie](video/mir-183.mp4?raw=1) | 13.1 → 10.1 |
+| [0.184.0](#v184) | Powder, compacted tracks and clear ice | [Still](preview/mir-184.png) · [Movie](video/mir-184.mp4?raw=1) | 9.9 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -7198,5 +7199,74 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `leeCaps,firGaps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check183 34fb00c336fe 0.183.0 8.1 leeCaps,firGaps`.
 
 ![Broken winter shelves and branch snow at 8.1 s, 0.182.0 left and 0.183.0 right](preview/mir-183.png)
+
+</details>
+
+<a id="v184"></a>
+
+## 0.184.0 · Powder, compacted tracks and clear ice
+
+[![Original and fully enhanced rally](preview/mir-184-before-after.png)](video/mir-184-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-184-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-184.mp4?raw=1)** · 0.183.0 → 0.184.0 · Still at 10.4 s.
+
+Used the wheel history to shape loose ridges and compressed snow. The reflector and road share the same polished patches. Distant grain and spray are toned down. Track the grooves through the ice, then check the shadow behind the bumper and the spray under steering and braking.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.183.0 | 3.4 | 9.9 | 6 / 4082 | 2,487,955 | 318 | 61.6% |
+| 0.184.0 | 6.6 | 10.0 | 11 / 3516 | 2,487,955 | 318 | 70.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 10.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 2 changed channels (peak 1), 1 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.183.0 | 1 | 6.6 | 10.0 | 3 / 3485 | 79.3% |
+| 0.183.0 | 2 | 3.4 | 9.9 | 6 / 4132 | 64.3% |
+| 0.183.0 | 3 | 3.4 | 9.9 | 6 / 4082 | 61.6% |
+| 0.184.0 | 1 | 3.4 | 10.0 | 2 / 3858 | 69.9% |
+| 0.184.0 | 2 | 6.7 | 13.3 | 40 / 2850 | 86.2% |
+| 0.184.0 | 3 | 6.6 | 10.0 | 11 / 3516 | 70.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (744 frames) · Medium 10.1 ms (593 frames) · High 16.6 ms (495 frames) · Ultra 13.4 ms (555 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 14 late intervals in 3124. Tier counts {'high': 3124}.
+
+[8.1 s](preview/mir-184-at-8.1.png) · [9.5 s](preview/mir-184-at-9.5.png) · [11.24 s](preview/mir-184-at-11.24.png) · [12 s](preview/mir-184-at-12.png) · [12.8 s](preview/mir-184-at-12.8.png) · [sharp at 10.4 s](preview/mir-184-sharp-10.4.png) · [matte at 10.4 s](preview/mir-184-matte-10.4.png) · [roughness at 10.4 s](preview/mir-184-roughness-10.4.png) · [normal at 10.4 s](preview/mir-184-normal-10.4.png) · [dry at 10.4 s](preview/mir-184-dry-10.4.png) · [wheel response: coast](preview/mir-184-wheel-coast.png) · [wheel response: brake](preview/mir-184-wheel-brake.png) · [wheel response: slip](preview/mir-184-wheel-slip.png) · [wheel response: settled](preview/mir-184-wheel-settled.png)
+
+At 10.4 s, 30,795 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 18 input colour channels (peak 0.000488281) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 1 and for a restored switch was 1.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 16.6, frostShelves 13.4, reflection 13.3, shadows 9.9, spray 10.1, blur 16.8, floeRelief 19.9, all 16.6. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+**Full stop.** After 580 idle steps at 60 Hz, hold the brake to zero speed. Repeat with left and right steering for the first 12 braking steps. All three stops took 243 steps (4.05 s) and 40.330 m from 26 m/s, with zero impacts. The steering pulses moved the car 1.885 m to either side. Speed, slip, lateral position, contacts and clock matched [the 0.170 controller](https://github.com/Folkex/folkex-blender-studio/blob/5242b1316f3c3cb23cbbc8920d06ed196aa52261/examples/make-it-real/track.mjs) on every step. The [stop test](../tests/winter.test.mjs) keeps the baseline independent of the rendered tracks.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 3 / 3911 | high 3911 | 2,006,528 |
+| 40 | 10.1 | 17 / 2815 | high 2815 | 2,006,528 |
+| 60 | 10.0 | 13 / 3239 | high 3239 | 2,006,528 |
+| 80 | 10.1 | 33 / 3114 | high 3114 | 2,006,528 |
+| 100 | 13.3 | 37 / 2423 | high 2423 | 2,006,528 |
+| 120 | 13.0 | 36 / 3106 | high 3106 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `rutGlaze` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check184 a9109ae76f26 0.184.0 10.4 rutGlaze`.
+
+![Powder, compacted tracks and clear ice at 10.4 s, 0.183.0 left and 0.184.0 right](preview/mir-184.png)
 
 </details>

@@ -43,6 +43,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   controls.seepFoot={value:false};
   controls.groveSoil={value:false};
   controls.alpineFlow={value:false};
+  controls.splitTide={value:false};
   controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
@@ -73,6 +74,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool seepFoot;
       uniform bool groveSoil;
       uniform bool alpineFlow;
+      uniform bool splitTide;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -252,10 +254,34 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             waterMark-=.58*props.b+1.32*(1.-shelter);
             float dip=site.y-.32*site.z+.14*site.x+.47*props.b;
             float crevice=smoothstep(.79,.98,cos(3.1*dip));
+            if(splitTide){
+              // The seaward wall is measured in its own strike and rise.
+              // Keep the original scan and grain. Break the old regular courses.
+              float reach=abs(site.x);
+              float strike=-site.z+.38*reach;
+              float joint=sin(.115*strike-.048*site.y+.69*sin(.22*reach));
+              float shift=smoothstep(-.13,.07,joint);
+              float warp=1.24*sin(strike*.081+reach*.09)+.73*cos(.29*site.y+.054*strike);
+              float bed=.54*site.y+.135*strike+.89*warp+2.84*shift+.74*(props.b-.5);
+              float layer=sin(1.14*bed+.83*cos(.55*bed));
+              float seam=1.-smoothstep(.052,.26+min(.17,fwidth(bed)*.46),abs(layer));
+              float life=smoothstep(.23,.69,props.r+.26*cos(.33*strike+.18*site.y));
+              float breaks=1.-smoothstep(.025,.14,abs(joint));
+              crevice=max(seam*life,breaks*(.4+.5*props.g));
+              waterMark+=.91*warp-1.38*breaks;
+              diffuseColor.rgb*=mix(vec3(.71,.82,.92),vec3(1.26,1.15,.98),.5+.5*sin(.71*bed));
+            }
             float steepEdge=(1.-smoothstep(28.,72.,site.y))*steep;
             diffuseColor.rgb=mix(diffuseColor.rgb,(.44+.86*props.b)*mix(vec3(.074,.071,.063),pigment,.42),
               .55*steepEdge);
             diffuseColor.rgb*=1.-.4*crevice*steepEdge;
+            if(splitTide){
+              // Restore local contrast from the measured rock.
+              // Keep the repeating profile out of the gain.
+              float flake=clamp((props.b-.48)*1.68+(props.r-.68)*.59,-.63,.67);
+              float visible=1.-smoothstep(.18,.83,length(fwidth(rfPoint)));
+              diffuseColor.rgb*=1.+clamp(1.84*flake,-.58,.78)*visible*steepEdge;
+            }
           }
           float spray=site.x>0.?.83:.29;
           if(surgePools){
@@ -265,6 +291,10 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           }
           float wetZone=1.-smoothstep(.41,3.4,waterMark);
           float salt=smoothstep(1.4,2.3,waterMark)*(1.-smoothstep(2.3,5.6,waterMark));
+          if(splitTide){
+            salt*=smoothstep(.19,.65,props.b+.34*sin(.44*site.x-.28*site.z));
+            roughnessFactor=mix(roughnessFactor,.87,.66*salt);
+          }
           vec3 slate=mix(vec3(.042,.061,.058),granite*.43,.5+.44*props.b);
           diffuseColor.rgb=mix(diffuseColor.rgb,slate,.87*wetZone);
           diffuseColor.rgb+=vec3(.074,.069,.051)*salt*props.r;
@@ -507,6 +537,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.seepFoot.value=!!surface.seepFoot;
     controls.groveSoil.value=!!surface.groveSoil;
     controls.alpineFlow.value=!!surface.alpineFlow;
+    controls.splitTide.value=!!surface.splitTide;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);
@@ -692,14 +723,24 @@ export function inlet(T,mesh,maps){
   const reef=tidalMesh(carved),banks=inletBanks(T,reef);
   const stone=outcrop(T,mesh.material,maps,{climate:"coast"});
   const regular=waveCuts(T,banks),eroded=waveCuts(T,banks,true);
+  // The overhanging notch closes at the existing upper and lower seams.
+  const broken=eroded.clone(),p=broken.attributes.position;
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    const span=Math.max(0,1-Math.abs(y-.87)/1.48);
+    const slip=Math.sin(.29*z+.35*Math.abs(x))+.51*Math.cos(.62*z);
+    const joint=Math.max(0,1-4.4*Math.abs(slip));
+    p.setX(i,x+Math.sign(x)*span*(.32+.88*joint));
+  }
+  broken.computeVertexNormals();broken.computeBoundingSphere();
   const apron=new T.Mesh(regular,mesh.material);
   apron.visible=false;
   const rocks=tidalRocks(T,banks,mesh.material);mesh.add(rocks,apron);
   return {geometry:carved,reef,banks,inspect:stone.inspect,update(active,local=false,ground=false,surface={}){
     rocks.visible=!!(active&&local&&surface.inletShape&&surface.tideline);
     apron.visible=!!(surface.seaSteps&&rocks.visible);
-    apron.geometry=surface.surgePools?eroded:regular;
+    apron.geometry=surface.surgePools?(surface.splitTide?broken:eroded):regular;
     mesh.geometry=active?(local?(surface.inletShape?banks:reef):carved):original;stone.update(active,true,true,local,local,ground,surface);
   },
-    dispose(){apron.removeFromParent();regular.dispose();eroded.dispose();rocks.removeFromParent();rocks.geometry.dispose();rocks.dispose();mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose();banks.dispose()}};
+    dispose(){apron.removeFromParent();regular.dispose();eroded.dispose();broken.dispose();rocks.removeFromParent();rocks.geometry.dispose();rocks.dispose();mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose();banks.dispose()}};
 }

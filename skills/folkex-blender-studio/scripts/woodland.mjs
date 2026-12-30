@@ -721,7 +721,7 @@ export function groundHabit(kind,fringe=false){
   }else throw RangeError("Ground cover type");
   return {vertices,rgb};
 }
-export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=false,centre=null){
+export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=false,centre=null,windEdge=false){
   const mixed=habits!=="legacy",coastal=habits==="coast";
   const audit={water:0,steep:0,road:0,grass:0,brush:0,moss:0};
   const noise=field(seed),stands=new Map(),root=new T.Group();
@@ -758,6 +758,12 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=f
             if(site.plant==="grass"&&belt>.58&&h>3&&q%3===0)site.plant="brush";
             if(site.plant==="moss"&&q%2)site.plant="grass";
           }
+          if(windEdge){
+            if((-z>224&&Math.abs(x)<117)||Math.abs(x)<51||h<1.18)continue;
+            const pocket=noise(x/17,z/22);
+            if(pocket<.28&&h<8)continue;
+            if(up>.62&&pocket>.48&&h<40&&q%2===0)site.plant="brush";
+          }
           audit[site.plant]++;
           if(h<.65)audit.water++;
           if(up<.52)audit.steep++;
@@ -787,6 +793,13 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=f
     const [station,kind]=String(k).split(":");
     if(kind&&!shapes.has(kind)){
       const {vertices,rgb}=groundHabit(kind,fringe),g=new T.BufferGeometry();
+      if(windEdge&&kind==="brush"){
+        for(let i=0;i<5;i++){
+          const a=i*2.4,x=Math.cos(a),z=Math.sin(a),span=.35+noise(i,52)*.42;
+          vertices.push(-z*.043,.04,x*.043, z*.043,.13,-x*.043, x*span,-.12,z*span);
+          rgb.push(.23,.11,.053,.55,.32,.16,.21,.096,.042);
+        }
+      }
       g.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
       g.setAttribute("color",new T.Float32BufferAttribute(rgb,3));g.computeVertexNormals();shapes.set(kind,g);
     }
@@ -1036,7 +1049,7 @@ export function coastalCover(x,y,d,up,patch){
   const shore=Math.min(1,(y-2)/9,(108-y)/17);
   return shore*Math.min(1,Math.max(0,wind+.63*patch+.24*up-.32));
 }
-export function shorelineCanopy(T,banks,seed=711){
+export function shorelineCanopy(T,banks,seed=711,windEdge=false){
   const n=field(seed),points=[],slopes=new Map();
   const key=(x,z)=>Math.round(8*Math.fround(x))+"/"+Math.round(8*Math.fround(z));
   for(const {geometry} of banks){
@@ -1052,10 +1065,15 @@ export function shorelineCanopy(T,banks,seed=711){
       const count=Math.min(9,Math.floor(n(61,i)+area/(a[0]<0?12:29)));
       for(let j=0;j<count;j++){
         const [x,h,z]=scatterSite(a,b,c,n(i,j+66),n(i+52,j+111));
-        const density=coastalCover(x,h,-z,up,patch);
+        let density=coastalCover(x,h,-z,up,patch);
+        const pocket=n(x/22+16,z/28);
+        if(windEdge){
+          if(z< -229&&Math.abs(x)<117)continue;
+          density*=.39+.96*pocket;
+        }
         if(n(i+121,j+8)>=density)continue;
         const age=n(x*.17,z*.21),quay=Math.min(1,Math.max(0,(250+z)/91));
-        const size=(6+19*age+6*patch)*(.54+.46*quay);
+        const size=(6+19*age+6*patch)*(.54+.46*quay)*(windEdge?.61+.59*pocket:1);
         points.push([x,h,-z,size,up]);slopes.set(key(x,z),up);
       }
     }

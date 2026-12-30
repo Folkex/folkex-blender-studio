@@ -49,9 +49,11 @@ const clusters=banks.map(b=>tideSites(b.geometry));
 const reach=clusters.flat().map(site=>Math.abs(site.x)-1.65*site.width);
 assert.ok(clusters.every(a=>a.length>0)&&Math.min(...reach)>=43);
 console.log({tidalGroups:clusters.map(c=>c.length),conservativeInsideEdge:Math.min(...reach)});
-const group=shorelineCanopy(T,banks),matrix=new T.Matrix4(),radii=new Map();
+const weathered=process.argv.includes("--margin");
+const group=shorelineCanopy(T,banks,711,weathered),matrix=new T.Matrix4(),radii=new Map();
 let margin=Infinity,n=0;
 for(let station=0;station<425;station+=7){
+  group.sprays(weathered,weathered,weathered);
   group.update(0,station,true,.88,true,true,true,true,true);
   group.root.traverseVisible(mesh=>{
     if(!mesh.isInstancedMesh)return;
@@ -68,7 +70,7 @@ for(let station=0;station<425;station+=7){
     for(let i=0;i<mesh.count;i++){
       mesh.getMatrixAt(i,matrix);
       const a=matrix.elements;
-      const radius=radii.get(g)*Math.hypot(a[0],a[8]);
+      const radius=radii.get(g)*Math.hypot(a[0],a[8])*(weathered?1.43:1);
       const slope=group.grade(a[12],a[14]);
       assert.ok(Number.isFinite(slope)&&slope>=.595&&a[13]>2);
       margin=Math.min(margin,Math.abs(a[12])-radius);n++;

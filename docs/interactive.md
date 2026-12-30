@@ -155,6 +155,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.175.0](#v175) | Open branch ends through the flight pass | [Still](preview/mir-175.png) · [Movie](video/mir-175.mp4?raw=1) | 10.1 → 10.0 |
 | [0.176.0](#v176) | Sheltered stands and litter along the slopes | [Still](preview/mir-176.png) · [Movie](video/mir-176.mp4?raw=1) | 10.0 → 10.0 |
 | [0.177.0](#v177) | Connected gullies and sheltered snow | [Still](preview/mir-177.png) · [Movie](video/mir-177.mp4?raw=1) | 10.1 → 10.0 |
+| [0.178.0](#v178) | Broken salt benches and a sheltered inlet | [Still](preview/mir-178.png) · [Movie](video/mir-178.mp4?raw=1) | 10.0 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -6732,5 +6733,92 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `alpineFlow` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check177 86ad99c90105 0.177.0 16.7 alpineFlow`.
 
 ![Connected gullies and sheltered snow at 16.7 s, 0.176.0 left and 0.177.0 right](preview/mir-177.png)
+
+</details>
+
+<a id="v178"></a>
+
+## 0.178.0 · Broken salt benches and a sheltered inlet
+
+[![Original and fully enhanced coast](preview/mir-178-before-after.png)](video/mir-178-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-178-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-178.mp4?raw=1)** · 0.177.0 → 0.178.0 · Still at 0.6 s.
+
+The timing baseline is 0.177.0. The intervening 0.177.1 guide and test update retains the same route scripts and frame history. The packages include both changes.
+
+Split the low notch and interrupted the long coastal seams. The exposed bank has lower scrub, visible roots and a setback beside the pier. Look at the right edge at water level, then follow the last trees near the workshops.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.177.0 | 6.6 | 10.0 | 1 / 3382 | 3,354,923 | 333 | 61.9% |
+| 0.178.0 | 6.6 | 10.1 | 0 / 3220 | 2,965,204 | 332 | 71.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.177.0 | 1 | 6.6 | 10.0 | 0 / 3458 | 68.0% |
+| 0.177.0 | 2 | 6.6 | 10.0 | 1 / 3382 | 61.9% |
+| 0.177.0 | 3 | 6.7 | 10.1 | 3 / 2984 | 70.4% |
+| 0.178.0 | 1 | 6.6 | 10.1 | 0 / 3220 | 71.2% |
+| 0.178.0 | 2 | 6.6 | 10.0 | 0 / 3547 | 60.6% |
+| 0.178.0 | 3 | 6.6 | 10.2 | 6 / 3092 | 68.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1024 frames) · Medium 9.9 ms (743 frames) · High 10.1 ms (589 frames) · Ultra 13.4 ms (435 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 10 late intervals in 2955. Tier counts {'high': 2955}.
+
+[0.86 s](preview/mir-178-at-0.86.png) · [1.5 s](preview/mir-178-at-1.5.png) · [2.55 s](preview/mir-178-at-2.55.png) · [wet roughness](preview/mir-178-roughness-0.6.png) · [normal](preview/mir-178-normal-0.6.png) · [albedo](preview/mir-178-albedo-0.6.png) · [rock only](preview/mir-178-without-windEdge.png) · [vegetation only](preview/mir-178-without-splitTide.png)
+
+At 0.6 s, 134,918 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Projected opaque crown coverage against the bank in a 640 x 360 diagnostic. Counts by camera range below 100 m, 100 to 235 m and beyond 235 m.
+
+| Pose | Before | After |
+| --- | --- | --- |
+| 0.6 s | 0 / 28822 / 1598 | 0 / 25123 / 1702 |
+| 1.5 s | 0 / 21863 / 0 | 0 / 14316 / 0 |
+| 2.55 s | 0 / 0 / 0 | 0 / 0 / 0 |
+| 3.9 s | 0 / 0 / 0 | 0 / 0 / 0 |
+
+Right bank at 0.6 s. Each half of the lossless 960 x 540 comparison excludes the header. Sample rectangles use exclusive upper bounds. Pearson correlation compares first vertical differences of encoded RGB luma (0.2126, 0.7152, 0.0722) with their shifted values on overlapping rows. Peak covers lags 5 to 32 px. Standard deviation of the same first differences tracks local contrast. Areas overlap and include lighting, edges and foreground foliage.
+
+| Sample | x, y | 10 px | 20 px | 30 px | Peak | Contrast |
+| --- | --- | --- | --- | --- | --- | --- |
+| Narrow Before | 855-899, 263-394 | 0.336 | 0.270 | 0.219 | 10 px (0.336) | 5.40 |
+| Narrow After | 855-899, 263-394 | -0.011 | 0.001 | 0.009 | 26 px (0.059) | 4.77 |
+| Wide Before | 844-929, 228-372 | 0.145 | 0.127 | 0.121 | 10 px (0.145) | 6.01 |
+| Wide After | 844-929, 228-372 | -0.035 | 0.017 | -0.011 | 32 px (0.037) | 6.05 |
+| Adjacent Before | 810-885, 250-365 | 0.266 | 0.144 | 0.103 | 10 px (0.266) | 5.31 |
+| Adjacent After | 810-885, 250-365 | -0.013 | -0.013 | -0.027 | 18 px (0.040) | 4.82 |
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 7 layer probes, the largest return differences were 37 input colour channels (peak 0.000976562) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, skyBlocks 9.8, reflections 6.7, portLight 9.9, screenTrees 6.8, gableYards 6.8, streetLinks 10, baySections 6.7, all 9.9. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 14 / 2408 | high 2408 | 14,645,376 |
+| 40 | 13.3 | 13 / 2689 | high 2689 | 14,645,376 |
+| 60 | 10.1 | 7 / 2838 | high 2838 | 14,645,376 |
+| 80 | 13.3 | 12 / 2676 | high 2676 | 14,645,376 |
+| 100 | 10.1 | 9 / 3103 | high 3103 | 14,645,376 |
+| 120 | 10.1 | 13 / 3063 | high 3063 | 14,645,376 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `splitTide,windEdge` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check178 5b9aac37ac38 0.178.0 0.6 splitTide,windEdge`.
+
+![Broken salt benches and a sheltered inlet at 0.6 s, 0.177.0 left and 0.178.0 right](preview/mir-178.png)
 
 </details>

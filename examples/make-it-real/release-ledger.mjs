@@ -15278,5 +15278,155 @@ export const releases=[
         "frames": 439
       }
     ]
+  },
+  {
+    "id": "178",
+    "topic": "Port flight",
+    "name": "Broken salt benches and a sheltered inlet",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.178.0",
+    "before": "0.177.0",
+    "after": "0.178.0",
+    "note": "Split the low notch and interrupted the long coastal seams. The exposed bank has lower scrub, visible roots and a setback beside the pier.",
+    "tip": "Look at the right edge at water level, then follow the last trees near the workshops.",
+    "base": "5b9aac37ac38",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 1,
+        "frames": 3382
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 0,
+        "frames": 3220
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3458,
+          "systemBusy": 68
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3382,
+          "systemBusy": 61.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 3,
+          "frames": 2984,
+          "systemBusy": 70.4
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 0,
+          "frames": 3220,
+          "systemBusy": 71.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3547,
+          "systemBusy": 60.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.2,
+          "overBudget": 6,
+          "frames": 3092,
+          "systemBusy": 68.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 333,
+        "triangles": 3354923,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 332,
+        "triangles": 2965204,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2955
+      },
+      "intervals": 2955,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 10
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1024
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.9,
+        "frames": 743
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 589
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 435
+      }
+    ]
   }
 ];

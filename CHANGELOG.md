@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.178.0 · Broken salt benches and a sheltered inlet · 30 December 2026
+
+- Split the low notch and interrupted the long coastal seams. The exposed bank has lower scrub, visible roots and a setback beside the pier.
+- [Matched image, film and timings](docs/interactive.md#v178).
+
 ## 0.177.1 · Scene measurements in Blender · 30 December 2026
 
 - Follow a change from source data to a composited pixel with [Scene review](skills/folkex-blender-studio/references/scene-review.md). Check facial proportions, motion between keys, terrain relief, plant roots, wave direction, fog coverage and transparency.

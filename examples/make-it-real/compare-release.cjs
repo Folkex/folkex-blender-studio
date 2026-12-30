@@ -26,7 +26,7 @@ if(historic)assert.ok(process.argv[8]==="--still"&&/^[0-9a-f]{12,40}$/.test(hist
 const read=(filename,revision=base)=>git("show",revision+":"+path.relative(root,filename).split(path.sep).join("/"));
 const parentVersion=JSON.parse(read(path.join(root,"directory/plugin.json"))).version;
 // The presentation patch kept 0.170.0 geometry and its measurement history.
-const prior=parentVersion==="0.170.1"?"0.170.0":parentVersion;
+const prior=parentVersion==="0.170.1"?"0.170.0":parentVersion==="0.177.1"?"0.177.0":parentVersion;
 // Estimate immutable 2D texture storage only. Uncompressed levels, no multisample or driver padding.
 function instrument(){
   const api=WebGL2RenderingContext.prototype,allocated=new Map();
@@ -330,7 +330,7 @@ async function run(){
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
       fs.writeFileSync(path.join(out,"at-"+t+".png"),Buffer.from(frame,"base64"));
     }
-    if(effect==="inletShape"||effect==="tideline"){
+    if(effect==="splitTide,windEdge"||effect==="inletShape"||effect==="tideline"){
       const closest=await page.evaluate(()=>demos[1].game.closestBank);
       assert.ok(Number.isFinite(closest)&&closest>=43);console.log("Closest bank vertex",closest);
       fs.writeFileSync(path.join(out,"inlet.json"),JSON.stringify({closest}));
@@ -357,7 +357,7 @@ async function run(){
       const attenuation=await page.evaluate(()=>[.4,4.9,6,16.7].map(t=>[t,...demos[1].game.lightStudy(t)]));
       fs.writeFileSync(path.join(out,"sun.json"),JSON.stringify(attenuation));
     }
-    if(["shelter","succession","treeline","screenTrees"].includes(effect)){
+    if(["splitTide,windEdge","shelter","succession","treeline","screenTrees"].includes(effect)){
       const areas=await page.evaluate(scene=>(scene==="coast"?[.6,1.5,2.55,3.9]:[2.6,6,16.7]).map(t=>
         [t,...demos.map((d,i)=>{
           d.seek(false,t);return views[i].ownerDocument.defaultView.measureGroves(true);
@@ -487,13 +487,24 @@ async function run(){
       },time);
       fs.writeFileSync(path.join(out,"crosslight.png"),Buffer.from(alternate,"base64"));
     }
-    if(["driftBeds","seepFoot","surgePools","dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
+    if(["driftBeds","seepFoot","splitTide","surgePools","dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
       for(const t of new Set([.4,6,time]))for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.stoneView(i);d.seek(false,t);
           const frame=views[1].toDataURL().split(",")[1];d.game.stoneView(0);return frame;
         },{i,t});
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
+      }
+    }
+    if(effect==="splitTide,windEdge"){
+      for(const feature of ["splitTide","windEdge"]){
+        const data=await page.evaluate(feature=>{
+          const c=views[1],box=c.ownerDocument.querySelector('#layers input[name="'+feature+'"]');
+          box.click();
+          try{demos[1].seek(false,.6);return c.toDataURL().split(",")[1]}
+          finally{box.click()}
+        },feature);
+        fs.writeFileSync(path.join(out,"without-"+feature+".png"),Buffer.from(data,"base64"));
       }
     }
     if(effect==="driftBeds"){

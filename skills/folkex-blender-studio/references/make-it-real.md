@@ -464,6 +464,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Connected gullies and sheltered snow.** Enable alpineFlow on the ribbed hillside. Keep the two paths in upperChannels aligned with the cliff shader in world metres. Protect every planted triangle before changing relief. [See 0.177.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v177).
 
+**Broken salt benches and a sheltered inlet.** Use splitTide and windEdge independently. Keep the scan at 2.7 m. Compare vertical differences at fixed image positions before changing the amount of filtering. [See 0.178.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v178).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

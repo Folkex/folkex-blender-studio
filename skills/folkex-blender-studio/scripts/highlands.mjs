@@ -815,14 +815,24 @@ export const riverSites=[
   [1378,1,62,26,28],[1710,-1,61,30,32],[1992,1,38,26,22],
   [2336,1,62,27,24],[2419,1,45,33,30],[2612,-1,50,31,26]
 ];
-export function riverScarps(T,bend,material,sites=riverSites,jointed=false){
+// The same named rows describe the water contact and the overhanging lip.
+// Site order follows the river. Each side contains all three landforms.
+export const bankForms=["fin","shelf","fan","shelf","fin","fin","fan","shelf","fin","shelf","fan","fan"];
+const profiles={
+  fin:[[7,-.42],[2,.01],[1,.08],[4,.18],[6,.23],[-1,.28],[-.3,.55],[1,.68],[2,.74],[2,.96],[4,1.14],[7,1.21],[10,1.09],[22,.62],[41,-.53]],
+  shelf:[[5,-.36],[1,.02],[2,.1],[6,.14],[9,.26],[-2,.32],[-1,.44],[5,.49],[6,.55],[3,.64],[4,.72],[15,.77],[23,.66],[32,.47],[43,-.4]],
+  fan:[[6,-.34],[0,.01],[1,.065],[6,.11],[7,.14],[2,.18],[5,.26],[10,.29],[11,.36],[14,.42],[19,.5],[22,.61],[25,.59],[34,.35],[44,-.42]]
+};
+export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms=false){
   const g=new T.BufferGeometry(),coords=[],colors=[],ids=[],ranges=[];
   const rock=new T.Color(),noise=field(141);
   // Height fraction, retreat, darkness. Recesses turn beneath a projecting lip.
   const section=[[-.32,7,.48],[.02,1,.58],[.14,0,.74],[.21,3,.55],
     [.27,4.5,.48],[.31,-.8,.82],[.48,1,.96],[.54,4,.72],[.59,2,.84],
     [.85,6,1],[.95,8,1.04],[1,12,.92],[.94,19,.9],[.65,26,.74],[-.4,39,.63]];
-  for(const [at,side,length,toe,height] of sites){
+  for(const [siteIndex,[at,side,length,toe,height]] of sites.entries()){
+    const form=forms?bankForms[siteIndex%bankForms.length]:null;
+    const profile=profiles[form];
     const start=coords.length/3,n=40,stride=section.length,{tilt,bed}=rockUnit(at,side);
     for(let i=0;i<=n;i++){
       const u=i*2/n-1,d=at+u*length,{joint}=rockUnit(d,side);
@@ -846,6 +856,25 @@ export function riverScarps(T,bend,material,sites=riverSites,jointed=false){
           r+=gouge*6+2*cut+slip+1.35*(f-.6)+cap*(edge*8-2);
           s+=.62*(face-.5)+tilt*cap*8;
         }
+        if(profile){
+          const [setback,rise]=profile[j];
+          const shear=Math.sin(at*.39+u*3.3),mass=noise(d*.047,side*4);
+          const ridge=form==="fin",bench=form==="shelf";
+          const fall=Math.abs(u+(ridge?.19:-.11));
+          const taper=Math.min(1,fall*fall);
+          const cleft=Math.max(0,1-Math.abs(u-.18*side)/.17);
+          const lift=(ridge?.94:bench?.97:.91)+.29*(mass-.45)+.10*shear-
+            (ridge?.24:.11)*cleft-(ridge?.15:0)*Math.abs(u);
+          // A fin leans into the valley. Shelves step back at a broken ledge.
+          // A fan spreads across the lower slope while its toe stays submerged.
+          h+=(rise*lift-v)*crest+Math.max(0,rise)*(3.2*shear-5*taper);
+          r+=setback-reach+(ridge?-4.1:bench?-1.8:2.4)*rise*shear+cleft*4.3*rise+
+            (j<3?1:2.6)*(mass-.5)+3*taper;
+          s+=rise*(ridge?5.4:bench?-3.2:1.9)*side+1.7*shear;
+          // Compress only the tallest tips in the foreground approach.
+          if(h>28)h=28+10*Math.tanh((h-28)*.1);
+          if(j===0)h=Math.min(-1,h);
+        }
         coords.push(bend(s)+side*Math.max(23.5,r),h,-s);
         rock.set(j>=11?0x797367:0x746860).multiplyScalar(tone*(.72+.48*face)*(1-.32*cut-.14*split));
         colors.push(rock.r,rock.g,rock.b);
@@ -855,7 +884,7 @@ export function riverScarps(T,bend,material,sites=riverSites,jointed=false){
         else ids.push(a-1,a,b-1,a,b,b-1);
       }
     }
-    ranges.push({at,side,start,end:coords.length/3});
+    ranges.push({at,side,start,end:coords.length/3,form,stride,toeRow:1,lipRow:5});
   }
   g.setAttribute("position",new T.Float32BufferAttribute(coords,3));
   g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
@@ -872,15 +901,15 @@ export function bankFragments(T,wall,bend,material){
   const rand=field(142),o=new T.Object3D(),anchor=new T.Vector3(),blocks=[];
   const source=talusMesh(T,1),color=new T.Color();
   source.computeBoundingSphere();
-  for(const {start,end,side,at} of wall.ranges){
-    for(let k=start+15;k<end-15;k+=15){
+  for(const {start,end,side,at,stride,toeRow,lipRow} of wall.ranges){
+    for(let k=start+stride;k<end-stride;k+=stride){
       const station=-p.getZ(k+2),{joint,tilt}=rockUnit(station,side);
       const run=rand(station*.095,at)*(.75+.25*Math.abs(joint));
       if(run<.32)continue;
       for(let j=0;j<5;j++){
-        const q=rand(k,j),v=k+(j===0&&q>.4?5:1);
+        const q=rand(k,j),v=k+(j===0&&q>.4?lipRow:toeRow);
         const a=new T.Vector3().fromBufferAttribute(p,v);
-        const b=new T.Vector3().fromBufferAttribute(p,v+15);
+        const b=new T.Vector3().fromBufferAttribute(p,v+stride);
         const c=new T.Vector3().fromBufferAttribute(p,v+1);
         anchor.copy(a).lerp(b,q).lerp(c,rand(j,k)*.87);
         if(anchor.y<-.45||anchor.y>11)continue;

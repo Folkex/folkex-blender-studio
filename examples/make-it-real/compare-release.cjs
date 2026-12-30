@@ -265,7 +265,7 @@ async function run(){
     },{effect,time});
     console.log(device,prior,version,proof);
     assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
-    const checkpoints={chase:[.4,2.6,4.9,6,9.8,16.7],rally:[5,8.1,9.5,10.4,12,12.8,16.7],coast:[.6,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5,17]};
+    const checkpoints={chase:[.4,2.6,4.9,6,7.7,9.8,12,16.7],rally:[5,8.1,9.5,10.4,12,12.8,16.7],coast:[.6,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5,17]};
     for(const t of checkpoints[scene]){
       if(t===time)continue;
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
@@ -414,12 +414,12 @@ async function run(){
       }
       check();
     }
-    if(["yards","seaSteps","riverScarps","bankJoints","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+    if(["yards","seaSteps","riverScarps","bankJoints","bankForms","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=["seaSteps","inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="parcels")targets.push(5.8);
       if(effect==="yards")targets.push(3.9,11.5);
-      if(["crests","ribs","riverScarps","bankJoints"].includes(effect))targets.push(5.75,6.25);
-      for(const t of targets)for(const mode of ["crests","ribs","riverScarps","bankJoints"].includes(effect)?["clay","outline","depth",...(effect==="bankJoints"?["debris"]:[])]:["clay","outline"]){
+      if(["crests","ribs","riverScarps","bankJoints","bankForms"].includes(effect))targets.push(5.75,6.25,7.7,12);
+      for(const t of targets)for(const mode of ["crests","ribs","riverScarps","bankJoints","bankForms"].includes(effect)?["clay","outline","depth",...(effect==="bankJoints"?["debris"]:[])]:["clay","outline"]){
         for(const i of [0,1]){
           const data=await page.evaluate(({i,t,mode,scene})=>{
             demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study(mode,scene);

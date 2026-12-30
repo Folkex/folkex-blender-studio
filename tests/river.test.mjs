@@ -32,16 +32,16 @@ for(const broken of [false,true])test((broken?"Split ":"")+"River walls fold abo
   shore.dispose();assert.equal(disposed,1);material.dispose();
 });
 
-test("Every fragment lies on a face and keeps the channel clear",()=>{
+for(const forms of [false,true])test((forms?"Profiled wall. ":"")+"Every fragment lies on a face and keeps the channel clear",()=>{
   const material=new T.MeshStandardMaterial();
-  const wall=riverScarps(T,bend,material,riverSites,true);
+  const wall=riverScarps(T,bend,material,riverSites,true,forms);
   const chips=bankFragments(T,wall,bend,material),m=chips.root;
   assert.ok(m.count>100);
   const p=wall.root.geometry.attributes.position,mat=new T.Matrix4(),a=new T.Vector3();
   const b=new T.Vector3(),q=new T.Vector3(),list=[];
-  for(const {start,end} of wall.ranges){
-    for(let k=start+15;k<end-15;k+=15)for(const j of [1,5]){
-      list.push(new T.Triangle(...[k+j,k+j+15,k+j+1].map(i=>new T.Vector3().fromBufferAttribute(p,i))));
+  for(const {start,end,stride,toeRow,lipRow} of wall.ranges){
+    for(let k=start+stride;k<end-stride;k+=stride)for(const j of [toeRow,lipRow]){
+      list.push(new T.Triangle(...[k+j,k+j+stride,k+j+1].map(i=>new T.Vector3().fromBufferAttribute(p,i))));
     }
   }
   for(let i=0;i<m.count;i++){
@@ -101,4 +101,31 @@ test("River fragment budgets keep every near centre and restore the original col
   chips.update(0,0);assert.deepEqual(capture(),full);
   assert.throws(()=>chips.update(0,NaN));assert.throws(()=>chips.update(Infinity,120));
   chips.dispose();wall.dispose();material.dispose();
+});
+
+test("Both banks contain three profiles with stable anchors and continuous channel clearance",()=>{
+  const surface=new T.MeshStandardMaterial();
+  const wall=riverScarps(T,bend,surface,riverSites,true,true);
+  const p=wall.root.geometry.attributes.position,index=wall.root.geometry.index;
+  for(const side of [-1,1]){
+    assert.deepEqual(new Set(wall.ranges.filter(r=>r.side===side).map(r=>r.form)),new Set(["fin","shelf","fan"]));
+  }
+  for(const {start,end,stride,lipRow,toeRow} of wall.ranges){
+    assert.ok(toeRow<lipRow&&lipRow<stride);
+    let crest=0;
+    for(let i=start;i<end;i+=stride){
+      assert.ok(p.getY(i)<0);
+      for(let j=i;j<i+stride;j++)crest=Math.max(crest,p.getY(j));
+    }
+    assert.ok(crest>5&&crest<48);
+  }
+  for(let i=0;i<index.count;i+=3){
+    const ids=[0,1,2].map(k=>index.getX(i+k)),d=ids.map(k=>-p.getZ(k));
+    const width=Math.max(...d)-Math.min(...d);
+    const gap=ids.map((k,j)=>Math.abs(p.getX(k)-bend(d[j])));
+    assert.ok(Math.min(...gap)-(20*.011**2+32*.0052**2)*width**2/8>=22);
+  }
+  const chips=bankFragments(T,wall,bend,surface);
+  assert.ok(chips.root.count>100);
+  chips.dispose();wall.dispose();surface.dispose();
 });

@@ -11971,5 +11971,156 @@ export const releases=[
         "frames": 510
       }
     ]
+  },
+  {
+    "id": "156",
+    "topic": "Mountain pursuit",
+    "name": "Fins, shelves and fans on both banks",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.156.0",
+    "before": "0.155.0",
+    "after": "0.156.0",
+    "note": "Twelve river sites now carry three distinct profiles. Tall fins lean into the valley, broken shelves return under a lip and low fans run into the water.",
+    "tip": "Start below the right pine. Look to the left at 7.7 s, then follow the low shelf at 12 s. Check the opening and lead jet at 6 s.",
+    "base": "cdb27def74a0",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 16.6,
+        "p95Ms": 20,
+        "overBudget": 479,
+        "frames": 1255
+      },
+      {
+        "medianMs": 15.0,
+        "p95Ms": 23.4,
+        "overBudget": 432,
+        "frames": 1228
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.4,
+          "p95Ms": 23.3,
+          "overBudget": 271,
+          "frames": 1287,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 13.5,
+          "p95Ms": 20,
+          "overBudget": 417,
+          "frames": 1296,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 479,
+          "frames": 1255,
+          "systemBusy": 100
+        }
+      ],
+      [
+        {
+          "medianMs": 15.0,
+          "p95Ms": 23.4,
+          "overBudget": 432,
+          "frames": 1228,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 13.5,
+          "p95Ms": 20,
+          "overBudget": 375,
+          "frames": 1283,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 23.4,
+          "overBudget": 550,
+          "frames": 1171,
+          "systemBusy": 100
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 224,
+        "triangles": 3318120,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 224,
+        "triangles": 3313260,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 5,
+        "medium": 1852
+      },
+      "intervals": 1857,
+      "median": 10,
+      "p95": 16.6,
+      "missed": 80
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 20.1,
+        "frames": 365
+      },
+      {
+        "level": "medium",
+        "p95Ms": 16.7,
+        "frames": 350
+      },
+      {
+        "level": "high",
+        "p95Ms": 23.3,
+        "frames": 236
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 63.4,
+        "frames": 139
+      }
+    ]
   }
 ];

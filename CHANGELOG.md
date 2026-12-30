@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.156.0 · Fins, shelves and fans on both banks · 30 December 2026
+
+- Twelve river sites now carry three distinct profiles. Tall fins lean into the valley, broken shelves return under a lip and low fans run into the water.
+- [Matched image, film and timings](docs/interactive.md#v156).
+
 ## 0.155.0 · Route detail limits and the 124-pair gallery · 30 December 2026
 
 - The three routes use projected distances for rock fragments, tree shadows, winter tips and facade detail. The quay reuses the full tile buffer and stops drawing the section behind the approach.

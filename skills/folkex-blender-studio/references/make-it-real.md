@@ -410,6 +410,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Route detail limits and the 124-pair gallery.** Enable routeFit with reach, balance, range, pixels and compact. Supply the drawing buffer height and effective field of view. Pass the signed world Z and quality.quayBack to waterfront.update. Enable wholeFront on the active yards district when quality.quayBack is set to retain complete window grids. Ultra retains the full reference. Keep simulation, controls and HUD independent of the projection and restore the preceding settings to compare. [See 0.155.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v155).
 
+**Fins, shelves and fans on both banks.** Enable `bankForms` with river scarps and joints. Pass `true` as the sixth argument of `riverScarps` and attach debris to that same wall. Each range supplies its own stride and toe and lip rows. Compare the left bank at 7.7 and 12 s with the right below the pine. Turn the switch off to restore the previous joints and anchors. [See 0.156.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v156).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

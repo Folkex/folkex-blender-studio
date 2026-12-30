@@ -131,6 +131,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.153.0](#v153) | Broken tread edges and canopy shade | [Still](preview/mir-153.png) · [Movie](video/mir-153.mp4?raw=1) | 10.1 → 10.1 |
 | [0.154.0](#v154) | River fragment budgets and repeatability probes | [Still](preview/mir-154.png) · [Movie](video/mir-154.mp4?raw=1) | 13.3 → 13.4 |
 | [0.155.0](#v155) | Route detail limits and the 124-pair gallery | [Still](preview/mir-155.png) · [Movie](video/mir-155.mp4?raw=1) | 9.9 → 9.9 |
+| [0.156.0](#v156) | Fins, shelves and fans on both banks | [Still](preview/mir-156.png) · [Movie](video/mir-156.mp4?raw=1) | 20.0 → 23.4 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5087,3 +5088,70 @@ The isolation probe reads colour before the final full-screen pass and again on 
 | Ice Run at 10.4 s | Full end | 7 | 0 | 1 | 0 | 0 |
 
 The pursuit resource check ran 12 cycles. The last four reported 388 geometry entries, 24 textures and 65,368,040 instance bytes. External allocations and GPU driver caches are outside those counters. The repository checks passed 168 JavaScript tests and 154 Python tests with 7 Python skips, plus channel, stand, bank, inlet and winter planting reviews.
+
+<a id="v156"></a>
+
+## 0.156.0 · Fins, shelves and fans on both banks
+
+**[chase · 20 s comparison video](video/mir-156.mp4?raw=1)** · 0.155.0 → 0.156.0 · Still at 0.4 s.
+
+Twelve river sites now carry three distinct profiles. Tall fins lean into the valley, broken shelves return under a lip and low fans run into the water. Start below the right pine. Look to the left at 7.7 s, then follow the low shelf at 12 s. Check the opening and lead jet at 6 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.155.0 | 16.6 | 20.0 | 479 / 1255 | 3,318,120 | 224 | 100.0% |
+| 0.156.0 | 15.0 | 23.4 | 432 / 1228 | 3,313,260 | 224 | 100.0% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.155.0 | 1 | 13.4 | 23.3 | 271 / 1287 | 100.0% |
+| 0.155.0 | 2 | 13.5 | 20.0 | 417 / 1296 | 100.0% |
+| 0.155.0 | 3 | 16.6 | 20.0 | 479 / 1255 | 100.0% |
+| 0.156.0 | 1 | 15.0 | 23.4 | 432 / 1228 | 100.0% |
+| 0.156.0 | 2 | 13.5 | 20.0 | 375 / 1283 | 100.0% |
+| 0.156.0 | 3 | 16.6 | 23.4 | 550 / 1171 | 100.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 20.1 ms (365 frames) · Medium 16.7 ms (350 frames) · High 23.3 ms (236 frames) · Ultra 63.4 ms (139 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.6 ms with 80 late intervals in 1857. Tier counts {'high': 5, 'medium': 1852}.
+
+[4.9 s](preview/mir-156-at-4.9.png) · [6 s](preview/mir-156-at-6.png) · [7.7 s](preview/mir-156-at-7.7.png) · [12 s](preview/mir-156-at-12.png) · [16.7 s](preview/mir-156-at-16.7.png) · [Clay 0.4 s on 0.155](preview/mir-156-clay-0.4-0.png) · [Clay 0.4 s on 0.156](preview/mir-156-clay-0.4-1.png) · [Clay 7.7 s on 0.155](preview/mir-156-clay-7.7-0.png) · [Clay 7.7 s on 0.156](preview/mir-156-clay-7.7-1.png) · [Outline 6 s on 0.155](preview/mir-156-outline-6-0.png) · [Outline 6 s on 0.156](preview/mir-156-outline-6-1.png) · [Depth 12 s on 0.155](preview/mir-156-depth-12-0.png) · [Depth 12 s on 0.156](preview/mir-156-depth-12-1.png)
+
+At 0.4 s, 73,869 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The taller trial blocked too much sky at 7.7 s. The accepted profile compresses elevations above 28 m with a smooth 38 m limit. The geometry test checks every triangle against the curved 22 m half-channel. Clay and depth exclude water, small meshes and instanced fragments. The system CPU counter reached 100% during all six High samples. Retain the slow run and inspect the separate Auto trace before selecting the fixed detail level.
+
+The light background fraction in the upper 240 rows of the 1280 × 720 outline views measures the opening between the upper slopes. Threshold the green channel at 128. The study excludes instances, small meshes and custom shaders. The final column counts pixels with any RGB change in the lower half of the untextured clay view.
+
+| Route time | 0.155 | 0.156 | Changed lower pixels |
+| --- | ---: | ---: | ---: |
+| 0.4 s | 41.26% | 41.26% | 129,899 |
+| 4.9 s | 36.69% | 36.70% | 146,254 |
+| 5.75 s | 43.87% | 43.87% | 22,661 |
+| 6 s | 46.74% | 46.74% | 6,055 |
+| 6.25 s | 47.25% | 47.25% | 8,491 |
+| 7.7 s | 40.91% | 38.61% | 166,232 |
+| 12 s | 40.62% | 40.62% | 162,947 |
+| 16.7 s | 37.04% | 37.13% | 124,873 |
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.6 | 77 / 1602 | high 1602 | 66,275,024 |
+| 40 | 23.3 | 143 / 1079 | high 537, medium 540, low 2 | 66,275,024 |
+| 60 | 23.3 | 130 / 1561 | low 1561 | 66,352,848 |
+| 80 | 16.6 | 105 / 2123 | low 1643, medium 480 | 66,352,848 |
+| 100 | 13.4 | 58 / 2181 | low 1054, medium 540, high 587 | 66,352,848 |
+| 120 | 16.7 | 124 / 1905 | high 1905 | 66,352,848 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bankForms` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check156 cdb27def74a0 0.156.0 0.4 bankForms`.
+
+![Fins, shelves and fans on both banks at 0.4 s, 0.155.0 left and 0.156.0 right](preview/mir-156.png)

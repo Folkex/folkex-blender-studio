@@ -267,9 +267,10 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
   }
   const packs=canopyBatches(T,root);
   return {root,sprays(enabled,shaped=false){branchGaps.value=!!enabled;exposed=!!shaped},
-    update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false,shadowEnd=110){
+    update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false,shadowEnd=110,nearLimit=Infinity){
     const blend=transition&&sites&&families&&needles;
-    projected.value=[d,165*range,blend?1:0];
+    const nearReach=Math.min(nearLimit,165*range);
+    projected.value=[d,nearReach,blend?1:0];
     root.visible=enabled;time.value=seconds;
     for(const batch of batches){
       const {mesh,station,legacy,summer,kind}=batch;
@@ -279,13 +280,13 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
       mesh.visible=enabled&&level!==-1;
       const rich=needles&&level===0;
       const mixed=enabled&&sites&&families&&!(blend&&batch.remote)&&(blend?
-        baseLevel>=0&&gap<=165*range*1.21+47:rich);
+        baseLevel>=0&&gap<=nearReach*1.21+47:rich);
       const children=all.get(batch)||(mixed?plant(batch):[]);
       for(const tree of children){
         if(mixed)tree.geometry=nearCrown(tree.userData.crown);
         tree.visible=!!mixed;tree.castShadow=gap<shadowEnd;tree.receiveShadow=gap<110;
       }
-      if(mixed&&(!blend||gap<165*range*.75-47)){mesh.visible=false;continue}
+      if(mixed&&(!blend||gap<nearReach*.75-47)){mesh.visible=false;continue}
       if(mesh.visible){
         const nextGeo=rich?nearCrown(kind):shapes[level];
         const change=batch.planted!==!!sites;

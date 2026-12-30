@@ -30,6 +30,9 @@ export function policy(scene,level,flags,projection={}){
   if(project&&scene==="rally")base.boughLimit=Math.max(22,featureReach(.088,[2.36,1.58,1.08][i],optics));
   if(trim&&scene==="rally")base.boughLimit=limit(fit?.061:.072,22,base.boughLimit);
   if(scene==="chase"){
+    // Use a separate branch width for detail. Keep far cover and the
+    // total forest horizon independent of the near crown transition.
+    if(fit&&f.crownBudget)base.crownReach=limit(.127,27,119);
     if(trim){base.shadowEnd=limit(fit?.145:.17,45,110);base.filterRelief=true}
     if(i===0){f.cover=false;f.light=false;f.river=false;f.mist=false}
     if(i===1)f.river=false;

@@ -436,6 +436,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Ice between the wheel tracks.** Use `iceReliefGLSL` in road space in both the road and planar reflection. Transform the plane back to the same route coordinates. Enable `floeRelief` with `pressedIce`, `blackIce` and `treadBreak`. Turning off reflection preserves the surface response. [See 0.168.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v168).
 
+**Projected near branches and repeatable frame probes.** Enable `crownBudget` with `routeFit`, `pixels`, `compact`, `balance`, `reach` and `range`. Feed `quality.crownReach` into `woodland.update` as the final argument. Use `history(station,guard)` only on a forward route. Omit the guard for a full view. Run `diagnose-pixels.cjs` with `--groups` separately from timings and `--isolate` on all three routes. [See 0.169.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v169).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

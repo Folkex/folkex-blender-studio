@@ -13926,5 +13926,155 @@ export const releases=[
         "frames": 453
       }
     ]
+  },
+  {
+    "id": "169",
+    "topic": "Mountain pursuit",
+    "name": "Projected near branches and repeatable frame probes",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.169.0",
+    "before": "0.168.0",
+    "after": "0.169.0",
+    "note": "Detailed branches follow an independent projected width. Complete scarp runs behind a 215 m guard can leave the draw range. Distant crowns and the Ultra reference stay intact.",
+    "tip": "Check branches around 6 s and the late approach at 16.7 s. Compare camera, HUD and frame recovery independently from timing.",
+    "base": "22601ed3df9e",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 16.6,
+        "p95Ms": 19.9,
+        "overBudget": 426,
+        "frames": 1300
+      },
+      {
+        "medianMs": 13.4,
+        "p95Ms": 16.7,
+        "overBudget": 310,
+        "frames": 1393
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.2,
+          "p95Ms": 16.7,
+          "overBudget": 89,
+          "frames": 1695,
+          "systemBusy": 88.1
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 19.9,
+          "overBudget": 426,
+          "frames": 1300,
+          "systemBusy": 98.4
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 458,
+          "frames": 1297,
+          "systemBusy": 97.1
+        }
+      ],
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 196,
+          "frames": 1440,
+          "systemBusy": 97.5
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.7,
+          "overBudget": 310,
+          "frames": 1393,
+          "systemBusy": 96.5
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 19.9,
+          "overBudget": 407,
+          "frames": 1362,
+          "systemBusy": 96.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 223,
+        "triangles": 2782985,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 223,
+        "triangles": 2765513,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1401
+      },
+      "intervals": 1401,
+      "median": 13.4,
+      "p95": 16.8,
+      "missed": 278
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.3,
+        "frames": 445
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.2,
+        "frames": 537
+      },
+      {
+        "level": "high",
+        "p95Ms": 20,
+        "frames": 266
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20,
+        "frames": 248
+      }
+    ]
   }
 ];

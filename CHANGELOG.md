@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.169.0 · Projected near branches and repeatable frame probes · 30 December 2026
+
+- Detailed branches follow an independent projected width. Complete scarp runs behind a 215 m guard can leave the draw range. Distant crowns and the Ultra reference stay intact.
+- [Matched image, film and timings](docs/interactive.md#v169).
+
 ## 0.168.0 · Ice between the wheel tracks · 30 December 2026
 
 - A shared ice field breaks up polished tracks, scuffed islands and reflected markers. Existing wheel pressure and load control the wet core and displaced lip without affecting grip.

@@ -136,3 +136,11 @@ test("Route limits only refine projected tiers and leave the full reference inta
     }
   }
 });
+
+test("Near crown limits leave the forest horizon and Ultra untouched",async()=>{
+  const {policy}=await import("../skills/folkex-blender-studio/scripts/realtime.mjs");
+  const f={range:true,balance:true,compact:true,pixels:true,reach:true,routeFit:true};
+  const plain=policy("chase","high",f),next=policy("chase","high",{...f,crownBudget:true});
+  assert.equal(next.trees,plain.trees);assert.ok(next.crownReach<plain.trees*165);
+  assert.equal(policy("chase","ultra",{...f,crownBudget:true}).crownReach,undefined);
+});

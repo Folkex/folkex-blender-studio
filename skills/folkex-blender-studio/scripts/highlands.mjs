@@ -907,7 +907,23 @@ export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms
   g.setIndex(ids);g.computeVertexNormals();g.computeBoundingBox();
   const root=new T.Mesh(g,material);
   root.name="River scarps";root.visible=false;
-  return {root,ranges,dispose(){root.removeFromParent();g.dispose()}};
+  // The index runs are contiguous by site. Cull only complete runs
+  // behind the camera, with space for the shadow receiver and mirror.
+  let first=0;
+  const ends=ranges.map(({start,end,stride})=>{
+    let far=-Infinity;
+    for(let j=start;j<end;j++)far=Math.max(far,-coords[3*j+2]);
+    first+=((end-start)/stride-1)*(stride-1)*6;
+    return {far,first};
+  });
+  return {root,ranges,history(station,guard=Infinity){
+    let skip=0;
+    for(const item of ends){
+      if(item.far>=station-guard)break;
+      skip=item.first;
+    }
+    g.setDrawRange(skip,g.index.count-skip);
+  },dispose(){root.removeFromParent();g.dispose()}};
 }
 
 // Attach fragments at exact barycentric points on the host wall. Both distance

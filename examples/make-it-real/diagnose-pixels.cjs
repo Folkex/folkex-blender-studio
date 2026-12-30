@@ -23,8 +23,8 @@ async function main(){
     const isolate=process.argv.includes("--isolate");
     const single=process.argv.find(v=>v.startsWith("--first="))?.slice(8);
     if(single&&!isolate)throw Error("Use --isolate with --first=all or a layer name");
-    if(isolate&&route==="coast")throw Error("The source probe expects a pursuit or ice post pass");
-    const result=await page.evaluate(async ({staticOnly,ice,isolate,route,single})=>{
+    const profile=process.argv.includes("--groups");
+    const result=await page.evaluate(async ({staticOnly,ice,isolate,route,single,profile})=>{
       const d=window.demo,c=document.querySelector("canvas"),gl=c.getContext("webgl2");
       const pick=document.getElementById("tier");
       await d.game.ready;
@@ -36,8 +36,40 @@ async function main(){
         if(gl.getError()!==gl.NO_ERROR)throw Error("Could not read frame");
         return a;
       }
+      if(profile){
+        // Separate from the alternating timings. Compare one disabled
+        // group at a time, over the same fixed poses and sample order.
+        const all={chase:["crownBudget","forest","river","light","motion","film"],
+          coast:["skyBlocks","reflections","portLight","screenTrees","gableYards","streetLinks","baySections"],
+          rally:["frostShelves","reflection","shadows","spray","blur","floeRelief"]};
+        const start=route==="rally"?9.4:route==="coast"?.35:5.5,results=[];
+        pick.value="high";
+        const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+        const reference=[];
+        for(const mask of [null,...all[route],null]){
+          const control=mask&&document.querySelector('#layers input[name="'+mask+'"]');
+          if(mask&&!control?.checked)throw Error("Missing group "+mask);
+          if(control)control.click();
+          for(let j=0;j<16;j++){d.seek(false,start);await tick()}
+          const ms=[];
+          let last=await tick(),calls=0,triangles=0;
+          for(let i=0;i<96;i++){
+            d.seek(false,route==="coast"&&i>=48?5.9+(i-48)/48:start+i/48);
+            const state=JSON.stringify(d.state()),stats=d.stats();
+            if(!reference[i])reference[i]=state;
+            if(reference[i]!==state)throw Error("Pose changed while profiling "+mask);
+            calls+=stats.calls;triangles+=stats.triangles;
+            const now=await tick();ms.push(now-last);last=now;
+          }
+          ms.sort((x,y)=>x-y);
+          results.push({mask,median:+ms[47].toFixed(1),p95:+ms[91].toFixed(1),
+            calls:Math.round(calls/96),triangles:Math.round(triangles/96)});
+          if(control)control.click();
+        }
+        return {start,frames:96,results};
+      }
       if(ice||isolate){
-        const time=isolate&&route==="chase"?7:10.4;
+        const time=isolate&&route!=="rally"?7:10.4;
         const button=name=>document.querySelector('#layers input[name="'+name+'"]');
         const changed=(a,b)=>{
           let count=0,peak=0,first=-1;
@@ -60,7 +92,7 @@ async function main(){
           world.onAfterRender=function(renderer,...args){
             previous.call(this,renderer,...args);
             const target=renderer.getRenderTarget();
-            if(!armed||!target?.depthTexture||target.width!==c.width||target.height!==c.height)return;
+            if(!armed||!target||(route!=="coast"&&!target.depthTexture)||target.width!==c.width||target.height!==c.height)return;
             const hdr=gl.getFramebufferAttachmentParameter(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,
               gl.FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE)===gl.FLOAT;
             const data=new (hdr?Float32Array:Uint8Array)(c.width*c.height*4);
@@ -76,7 +108,8 @@ async function main(){
           }
           function delta(a,b){return {scene:changed(a[0],b[0]),screen:changed(a[1],b[1])}}
           try{
-            const masks=single?[single==="all"?null:single]:pursuit?[null,"bankBudget","particles","light","river","motion","film",null]:
+            const masks=single?[single==="all"?null:single]:route==="coast"?
+              [null,"reflections","portLight","skyBlocks","streetLinks","baySections",null]:pursuit?[null,"bankBudget","particles","light","river","motion","film",null]:
               [null,"spray","reflection","blur","contactWake","shadows","treadBreak",null];
             for(const mask of masks){
               if(mask)button(mask).click();
@@ -97,7 +130,7 @@ async function main(){
                 if(JSON.stringify(d.state())!==pose)throw Error("Route changed on return");
                 checks.push({from:t,...delta(locked,a)});
               }
-              const layer=button(pursuit?"riverScarps":"pressedIce");
+              const layer=button(pursuit?"riverScarps":route==="coast"?"suiteLights":"pressedIce");
               layer.click();layer.click();
               const immediate=changed(locked[1],capture());
               if(!layer.checked||JSON.stringify(d.state())!==pose)throw Error("Layer did not recover");
@@ -168,7 +201,7 @@ async function main(){
         compare("return "+i+"/"+t);
       }
       return {checks,changedFrames:differences.length,differences};
-    },{staticOnly:process.argv.includes("--static"),ice,isolate,route,single});
+    },{staticOnly:process.argv.includes("--static"),ice,isolate,route,single,profile});
     if(errors.length)throw Error(errors.join(" / "));
     console.log(JSON.stringify({route,...result}));
   }finally{

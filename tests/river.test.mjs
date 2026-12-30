@@ -164,3 +164,18 @@ test("Joined winter ledges have buried roots and stand clear of the marked corri
   }
   a.dispose();mat.dispose();
 });
+
+test("Rear scarp selection is reversible and never clips a live triangle",()=>{
+  const mat=new T.MeshStandardMaterial(),wall=riverScarps(T,bend,mat,riverSites,true,true,true);
+  const g=wall.root.geometry;
+  for(const d of [0,850,1940,2650,1940,850,0]){
+    wall.history(d,215);
+    assert.equal(g.drawRange.start%3,0);
+    for(let i=0;i<g.drawRange.start;i++){
+      assert.ok(-g.attributes.position.getZ(g.index.getX(i))<d-215);
+    }
+    assert.equal(g.drawRange.start+g.drawRange.count,g.index.count);
+  }
+  wall.history(2160);assert.equal(g.drawRange.start,0);
+  wall.dispose();mat.dispose();
+});

@@ -144,6 +144,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.166.0](#v166) | Shaded shopfronts and a gradual detail transition | [Still](preview/mir-166.png) · [Movie](video/mir-166.mp4?raw=1) | 10.0 → 10.0 |
 | [0.167.0](#v167) | Loaded winter branches and broken shelves | [Still](preview/mir-167.png) · [Movie](video/mir-167.mp4?raw=1) | 10.0 → 10.0 |
 | [0.168.0](#v168) | Ice between the wheel tracks | [Still](preview/mir-168.png) · [Movie](video/mir-168.mp4?raw=1) | 10.1 → 10.1 |
+| [0.169.0](#v169) | Projected near branches and repeatable frame probes | [Still](preview/mir-169.png) · [Movie](video/mir-169.mp4?raw=1) | 19.9 → 16.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5830,3 +5831,133 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `floeRelief` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check168 c57c0c3d179a 0.168.0 10.4 floeRelief`.
 
 ![Ice between the wheel tracks at 10.4 s, 0.167.0 left and 0.168.0 right](preview/mir-168.png)
+
+<a id="v169"></a>
+
+## 0.169.0 · Projected near branches and repeatable frame probes
+
+**[chase · 20 s comparison video](video/mir-169.mp4?raw=1)** · 0.168.0 → 0.169.0 · Still at 6 s.
+
+Detailed branches follow an independent projected width. Complete scarp runs behind a 215 m guard can leave the draw range. Distant crowns and the Ultra reference stay intact. Check branches around 6 s and the late approach at 16.7 s. Compare camera, HUD and frame recovery independently from timing.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.168.0 | 16.6 | 19.9 | 426 / 1300 | 2,782,985 | 223 | 98.4% |
+| 0.169.0 | 13.4 | 16.7 | 310 / 1393 | 2,765,513 | 223 | 96.5% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.168.0 | 1 | 13.2 | 16.7 | 89 / 1695 | 88.1% |
+| 0.168.0 | 2 | 16.6 | 19.9 | 426 / 1300 | 98.4% |
+| 0.168.0 | 3 | 16.6 | 20.0 | 458 / 1297 | 97.1% |
+| 0.169.0 | 1 | 13.3 | 16.7 | 196 / 1440 | 97.5% |
+| 0.169.0 | 2 | 13.4 | 16.7 | 310 / 1393 | 96.5% |
+| 0.169.0 | 3 | 13.4 | 19.9 | 407 / 1362 | 96.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.3 ms (445 frames) · Medium 10.2 ms (537 frames) · High 20.0 ms (266 frames) · Ultra 20.0 ms (248 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.8 ms with 278 late intervals in 1401. Tier counts {'high': 1401}.
+
+[0.4 s](preview/mir-169-at-0.4.png) · [4.9 s](preview/mir-169-at-4.9.png) · [7.7 s](preview/mir-169-at-7.7.png) · [16.7 s](preview/mir-169-at-16.7.png)
+
+At 6 s, 9,115 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+### Cost by group
+
+Each High run starts with 16 warm draws per mask. The 96 measured poses use one browser frame per draw. The controller, HUD and camera match the full pass at every sample. The coastal sequence covers 0.35 to 1.33 s and 5.9 to 6.88 s. The other routes cover about two seconds starting at 5.5 and 9.4 s respectively. Frame scheduling and power variations can mask tiny savings. The first and last rows of each route keep every layer on. The two-minute runs above are independent.
+
+| Route | Layer off | Median ms | p95 ms | Mean draws | Mean triangles |
+| --- | --- | --- | --- | --- | --- |
+| Pursuit | Full start | 13.3 | 16.7 | 231 | 2,925,163 |
+| Pursuit | crownBudget | 13.3 | 16.7 | 234 | 2,994,598 |
+| Pursuit | forest | 10.1 | 16.6 | 145 | 1,252,438 |
+| Pursuit | river | 6.7 | 10.1 | 158 | 1,863,498 |
+| Pursuit | light | 10.1 | 19.9 | 164 | 2,111,332 |
+| Pursuit | motion | 13.3 | 16.7 | 231 | 2,925,163 |
+| Pursuit | film | 13.3 | 20 | 231 | 2,925,163 |
+| Pursuit | Full end | 13.3 | 16.8 | 231 | 2,925,163 |
+| Coast | Full start | 13.4 | 19.9 | 298 | 2,183,936 |
+| Coast | skyBlocks | 13.3 | 16.7 | 302 | 2,171,451 |
+| Coast | reflections | 10 | 13.4 | 196 | 1,438,404 |
+| Coast | portLight | 10 | 13.5 | 207 | 1,663,097 |
+| Coast | screenTrees | 13.4 | 20 | 300 | 1,684,428 |
+| Coast | gableYards | 13.3 | 16.7 | 295 | 2,054,744 |
+| Coast | streetLinks | 13.3 | 16.7 | 289 | 2,135,600 |
+| Coast | baySections | 13.3 | 16.7 | 298 | 2,183,936 |
+| Coast | Full end | 13.3 | 16.7 | 298 | 2,183,936 |
+| Ice Run | Full start | 10.1 | 20 | 320 | 2,343,161 |
+| Ice Run | frostShelves | 10 | 16.7 | 315 | 2,306,981 |
+| Ice Run | reflection | 6.7 | 13.3 | 251 | 1,725,457 |
+| Ice Run | shadows | 9.9 | 16.6 | 146 | 1,235,509 |
+| Ice Run | spray | 10 | 16.7 | 316 | 2,343,161 |
+| Ice Run | blur | 10 | 16.7 | 320 | 2,343,161 |
+| Ice Run | floeRelief | 10 | 16.7 | 320 | 2,343,161 |
+| Ice Run | Full end | 10 | 16.7 | 320 | 2,343,161 |
+
+### Colour before and after the final pass
+
+Read the full-sized perspective target and the screen at 7 s in pursuit and flight, and at 10.4 s on ice. Cold values count changed colour channels after 40 repeated draws. Four checks cover the fixed pose and returns from 4.9, 13 and 16.7 s against the warmed image. Restore counts are changed screen channels after an immediate layer off and on. Depth and driver internals are outside this probe.
+
+| Route | Layer off | Cold source | Cold screen | Source differences / 4 | Screen differences / 4 | Restore |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pursuit | Full start | 24546 | 1984 | 3 | 3 | 1984 |
+| Pursuit | bankBudget | 0 | 0 | 0 | 0 | 0 |
+| Pursuit | particles | 0 | 0 | 0 | 0 | 0 |
+| Pursuit | light | 0 | 0 | 0 | 0 | 0 |
+| Pursuit | river | 0 | 0 | 0 | 0 | 0 |
+| Pursuit | motion | 0 | 0 | 0 | 0 | 0 |
+| Pursuit | film | 0 | 0 | 0 | 0 | 0 |
+| Pursuit | Full end | 0 | 0 | 0 | 0 | 0 |
+| Coast | Full start | 657 | 33 | 3 | 3 | 33 |
+| Coast | reflections | 0 | 0 | 0 | 0 | 0 |
+| Coast | portLight | 0 | 0 | 3 | 3 | 33 |
+| Coast | skyBlocks | 0 | 0 | 0 | 0 | 0 |
+| Coast | streetLinks | 0 | 0 | 0 | 0 | 0 |
+| Coast | baySections | 0 | 0 | 0 | 0 | 0 |
+| Coast | Full end | 0 | 0 | 0 | 0 | 0 |
+| Ice Run | Full start | 67 | 2 | 2 | 0 | 0 |
+| Ice Run | spray | 0 | 0 | 0 | 0 | 0 |
+| Ice Run | reflection | 0 | 0 | 0 | 0 | 0 |
+| Ice Run | blur | 0 | 0 | 2 | 0 | 0 |
+| Ice Run | contactWake | 0 | 0 | 1 | 0 | 0 |
+| Ice Run | shadows | 11 | 0 | 3 | 0 | 0 |
+| Ice Run | treadBreak | 7 | 0 | 3 | 0 | 0 |
+| Ice Run | Full end | 0 | 0 | 2 | 0 | 0 |
+
+Pursuit changed on 0 of 64 static draws and 0 of 91 layer and return checks. The table reports the independent 12-sample ice sequences.
+
+| Layer off | Static differences / 12 | Toggle differences / 12 | Peak channel step |
+| --- | --- | --- | --- |
+| Full start | 0 | 0 | 0 |
+| spray | 0 | 0 | 0 |
+| reflection | 0 | 0 | 0 |
+| blur | 0 | 0 | 0 |
+| contactWake | 0 | 0 | 0 |
+| shadows | 0 | 0 | 0 |
+| Full end | 1 | 2 | 1 |
+
+Across the 42 primary route returns in 0.156 through 0.169, the number of non-identical images was 0. All pixel returns matched. The stationary warm-up pairs had 2 differences. 0.166 before (52 channels, peak 1) · 0.166 after (2 channels, peak 1)
+
+A local lossless image compression experiment overlapped part of the first sustained run. An independent two-minute repeat without that experiment recorded the following p95 frame times in consecutive 20 s windows, in milliseconds. 16.7, 13.4, 16.8, 16.6, 13.4, 16.7. Both runs are kept separate. The group timings above use independent runs.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 161 / 1519 | high 1519 | 66,401,640 |
+| 40 | 16.7 | 121 / 1626 | high 1626 | 66,401,640 |
+| 60 | 16.7 | 132 / 1777 | high 1177, medium 600 | 66,401,640 |
+| 80 | 16.7 | 198 / 1532 | high 1280, medium 252 | 66,401,640 |
+| 100 | 16.9 | 114 / 1134 | medium 888, high 240, low 6 | 66,401,640 |
+| 120 | 16.7 | 109 / 2022 | low 774, medium 1020, high 228 | 66,441,768 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `crownBudget` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check169 22601ed3df9e 0.169.0 6 crownBudget`.
+
+![Projected near branches and repeatable frame probes at 6 s, 0.168.0 left and 0.169.0 right](preview/mir-169.png)

@@ -124,6 +124,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.146.0](#v146) | Wave-cut steps at the harbour mouth | [Still](preview/mir-146.png) · [Movie](video/mir-146.mp4?raw=1) | 13.4 → 13.4 |
 | [0.147.0](#v147) | Woodland walk and three stepped workshops | [Still](preview/mir-147.png) · [Movie](video/mir-147.mp4?raw=1) | 16.5 → 16.8 |
 | [0.148.0](#v148) | Working roofs, stepped towers and open courts | [Still](preview/mir-148.png) · [Movie](video/mir-148.mp4?raw=1) | 13.4 → 16.6 |
+| [0.149.0](#v149) | Metal edges and weathered facade materials | [Still](preview/mir-149.png) · [Movie](video/mir-149.mp4?raw=1) | 13.3 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4492,3 +4493,55 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `yards` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check148 a5091cdf275d 0.148.0 3.9 yards`.
 
 ![Working roofs, stepped towers and open courts at 3.9 s, 0.147.0 left and 0.148.0 right](preview/mir-148.png)
+
+<a id="v149"></a>
+
+## 0.149.0 · Metal edges and weathered facade materials
+
+**[coast · 20 s comparison video](video/mir-149.mp4?raw=1)** · 0.148.0 → 0.149.0 · Still at 6.5 s.
+
+Concrete, clay masonry, anodized edges and glazing respond differently to the same sun. Narrow joints and runoff below sills fade as the bay grid becomes too small to resolve. Follow the dark trim on the right tower as it passes into shade. Check the cooler glass near the bridge and the warmer opaque strip beneath each floor.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.148.0 | 6.7 | 13.3 | 19 / 2708 | 1,043,870 | 253 | 74.7% |
+| 0.149.0 | 6.7 | 13.3 | 27 / 2791 | 1,043,870 | 253 | 74.4% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.148.0 | 1 | 3.4 | 6.7 | 0 / 4179 | 57.7% |
+| 0.148.0 | 2 | 6.7 | 13.3 | 19 / 2708 | 74.7% |
+| 0.148.0 | 3 | 6.7 | 13.3 | 21 / 2402 | 86.1% |
+| 0.149.0 | 1 | 6.6 | 10.0 | 0 / 3669 | 62.6% |
+| 0.149.0 | 2 | 6.7 | 13.3 | 27 / 2791 | 74.4% |
+| 0.149.0 | 3 | 10.0 | 16.6 | 78 / 1895 | 97.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (978 frames) · Medium 13.3 ms (510 frames) · High 13.4 ms (440 frames) · Ultra 16.7 ms (358 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.2 ms with 17 late intervals in 2902. Tier counts {'high': 2902}.
+
+[3.9 s](preview/mir-149-at-3.9.png) · [5.8 s](preview/mir-149-at-5.8.png) · [Roughness at 3.9 s](preview/mir-149-roughness-3.9.png) · [Roughness at 6.5 s](preview/mir-149-roughness-6.5.png) · [World normals at 6.5 s](preview/mir-149-normals-6.5.png)
+
+At 6.5 s, 82,011 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The new views isolate only the building material. Lighting, water, atmosphere and all non-facade objects remain visible. On distant blocks the change is deliberately subtle.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 2 / 2633 | high 2633 | 12,051,280 |
+| 40 | 10.2 | 5 / 2944 | high 2944 | 12,051,280 |
+| 60 | 10.1 | 0 / 2912 | high 2912 | 12,051,280 |
+| 80 | 10.1 | 1 / 2872 | high 2872 | 12,051,280 |
+| 100 | 10.0 | 1 / 3030 | high 3030 | 12,051,280 |
+| 120 | 10.1 | 2 / 2821 | high 2821 | 12,051,280 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `skinWear` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check149 91a44bdf8402 0.149.0 6.5 skinWear`.
+
+![Metal edges and weathered facade materials at 6.5 s, 0.148.0 left and 0.149.0 right](preview/mir-149.png)

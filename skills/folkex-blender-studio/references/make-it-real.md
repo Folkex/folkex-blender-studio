@@ -388,6 +388,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Working roofs, stepped towers and open courts.** Choose the yards edition of skyline alongside the parcel layout. Derive the measured bays, trim, setbacks and two bank reflection profiles from the same sections. Check support against the section below and constrain upper footprints to the podium. Keep a silhouette comparison across the arrival and the harbour exit. [See 0.148.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v148).
 
+**Metal edges and weathered facade materials.** Enable skinWear with cladding and frontFinish on the district material. Use measured bay coordinates to place jambs and sill stains. Compare windowView modes 4 and 5 for facade roughness and world normals at the same angle. Revert to mode 0 before playing the route. [See 0.149.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v149).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

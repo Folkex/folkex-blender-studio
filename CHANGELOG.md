@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.149.0 · Metal edges and weathered facade materials · 30 December 2026
+
+- Concrete, clay masonry, anodized edges and glazing respond differently to the same sun. Narrow joints and runoff below sills fade as the bay grid becomes too small to resolve.
+- [Matched image, film and timings](docs/interactive.md#v149).
+
 ## 0.148.0 · Working roofs, stepped towers and open courts · 30 December 2026
 
 - Warehouse bays, office setbacks and marina courts now have distinct upper volumes. The original podiums, street openings and three navigation landmarks stay in place.

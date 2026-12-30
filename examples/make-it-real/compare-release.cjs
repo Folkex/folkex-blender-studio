@@ -331,6 +331,17 @@ async function run(){
       assert.ok(observations.some(s=>s.affected>0));
       fs.writeFileSync(path.join(out,"glass.json"),JSON.stringify(observations));
     }
+    if(effect==="skinWear"){
+      for(const t of [3.9,6.5])for(const i of [4,5]){
+        const data=await page.evaluate(({t,i})=>{
+          const d=demos[1];d.game.windowView(i);
+          try{d.seek(false,t);return views[1].toDataURL().split(",")[1]}
+          finally{d.game.windowView(0)}
+        },{t,i});
+        const name=i===4?"roughness":"normals";
+        fs.writeFileSync(path.join(out,name+"-"+t+".png"),Buffer.from(data,"base64"));
+      }
+    }
     if(["closeGlass","movingGlass","frontFinish"].includes(effect)){
       for(const t of [5.8,6.5,7.7])for(const [i,mode] of ["combined","rooms","glints"].entries()){
         const data=await page.evaluate(({i,t})=>{

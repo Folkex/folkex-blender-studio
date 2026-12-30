@@ -10921,5 +10921,155 @@ export const releases=[
         "frames": 542
       }
     ]
+  },
+  {
+    "id": "149",
+    "topic": "Port flight",
+    "name": "Metal edges and weathered facade materials",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.149.0",
+    "before": "0.148.0",
+    "after": "0.149.0",
+    "note": "Concrete, clay masonry, anodized edges and glazing respond differently to the same sun. Narrow joints and runoff below sills fade as the bay grid becomes too small to resolve.",
+    "tip": "Follow the dark trim on the right tower as it passes into shade. Check the cooler glass near the bridge and the warmer opaque strip beneath each floor.",
+    "base": "91a44bdf8402",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 19,
+        "frames": 2708
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 27,
+        "frames": 2791
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4179,
+          "systemBusy": 57.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 19,
+          "frames": 2708,
+          "systemBusy": 74.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 21,
+          "frames": 2402,
+          "systemBusy": 86.1
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3669,
+          "systemBusy": 62.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 27,
+          "frames": 2791,
+          "systemBusy": 74.4
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 78,
+          "frames": 1895,
+          "systemBusy": 97.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 253,
+        "triangles": 1043870,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 253,
+        "triangles": 1043870,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2902
+      },
+      "intervals": 2902,
+      "median": 6.7,
+      "p95": 13.2,
+      "missed": 17
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 978
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 510
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 440
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 358
+      }
+    ]
   }
 ];

@@ -707,12 +707,13 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const occupied={value:false},activeProfile={value:profile};
   mass.geometry.setAttribute("useCode",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
-  const frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
+  const skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
   const lit={value:true},facade={value:false},rooms={value:false};
   mass.material.onBeforeCompile=shader=>{
     shader.uniforms.inhabited=occupied;shader.uniforms.modules=modules;shader.uniforms.useBays=measured;shader.uniforms.arcTable=table;
+    shader.uniforms.skinWear=skinWear;
     shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
     Object.assign(shader.uniforms,{glassView,closeGlass,streetCars,traffic,movingGlass,portActive,streetTrees,treeAtlas,launches});
     shader.uniforms.neighbours=neighbours;
@@ -721,7 +722,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
     shader.vertexShader="attribute float useCode;varying float buildingUse;uniform bool useBays;uniform highp sampler2D arcTable;attribute vec4 wallCount;attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nbuildingUse=useCode;skin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));if(useBays){if(wallCount.z>0.){int column=int(round(uv.x*wallCount.z/3.));roomUV.x=texelFetch(arcTable,ivec2(column,int(wallCount.w)),0).r;}else roomUV.x=uv.x*(abs(normal.x)>.5?wallCount.y:wallCount.x);}tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
-    shader.fragmentShader=quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
+    shader.fragmentShader="uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
       if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
         vec3 eye=normalize(vViewPosition)*mat3(viewMatrix);
@@ -820,6 +821,36 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
           sky*=mix(vec3(1.04,.91,.81),vec3(.49,.88,1.32),curtain);
           interior*=mix(vec3(1.22,.97,.74),vec3(.47,.61,.74),curtain);
           roughnessFactor=mix(roughnessFactor,.084+.074*bayAge,pane*curtain);
+          if(skinWear){
+            // Resolve narrow joints and sill runoff in the measured bay grid.
+            float localDetail=1.-smoothstep(.048,.32,max(filterSize.x,filterSize.y));
+            float mullion=1.-smoothstep(.021,.056,border.x);
+            float joint=1.-smoothstep(.018,.048,border.y);
+            float ledge=1.-smoothstep(.0,.1,abs(local.y-.19));
+            float runoff=pow(max(0.,sin(roomUV.x*12.566+bayAge*3.3)),8.);
+            runoff*=smoothstep(.48,.96,local.y)*(.55+.45*sin(tower.y+blockKey.x));
+            float stained=runoff*localDetail*(1.-curtain)+.23*dirt;
+            float line=localDetail*max(mullion,joint);
+            float headerWall=smoothstep(.55,.88,local.y)*header;
+            vec3 concrete=mix(vec3(.23,.215,.18),vec3(.41,.39,.34),bayAge);
+            vec3 clay=mix(vec3(.155,.053,.029),vec3(.36,.137,.067),bayAge);
+            vec3 shell=mix(concrete,clay,max(brick,office*(1.-curtain)));
+            vec3 trim=mix(vec3(.16,.185,.21),vec3(.055,.092,.128),bayAge);
+            shell=mix(shell,trim,curtain);
+            float contact=1.-smoothstep(2.65,8.4,tower.y);
+            shell*=1.-.52*stained-.29*contact-.25*headerWall;
+            diffuseColor.rgb=mix(diffuseColor.rgb,shell,.68);
+            diffuseColor.rgb=mix(diffuseColor.rgb,trim,.72*line);
+            float stepSlope=(.074*sign(local.x-.5)*mullion+.016*sin(roomUV.x*17.));
+            float ridge=(.13*sign(local.y-.5)*joint+.075*ledge);
+            vec3 bump=sideAxis*stepSlope+vec3(0.,ridge,0.);
+            normal=normalize(normal+mat3(viewMatrix)*bump*localDetail*(1.-pane));
+            float solidRough=mix(.69+.17*brick+.06*stained,.27+.08*bayAge,curtain);
+            finishRough=mix(solidRough,.22+.13*bayAge,line);
+            metalnessFactor=mix(mix(.025,.78,max(curtain,line)),.035,pane);
+            roughnessFactor=mix(.176+.061*bayAge,.067+.047*bayAge,curtain);
+            sky*=mix(vec3(.88,.81,.74),vec3(.68,.98,1.19),curtain);
+          }
         }
         vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
         diffuseColor.rgb=mix(sill,vec3(.026,.064,.083),pane);
@@ -854,7 +885,11 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         totalEmissiveRadiance+=pane*step(.805,light)*vec3(.92,.44,.16)*(.5+light);
         diffuseColor.rgb*=mix(vec3(1.36),vec3(.23,.42,.64),pane);
         totalEmissiveRadiance+=vec3(.12,.17,.22)*pane*max(0.,normal.y+.5);
-      }`);
+      }`).replace("#include <opaque_fragment>",`
+        if(glassView==4)outgoingLight=vec3(roughnessFactor);
+        if(glassView==5)outgoingLight=normalize(normal*mat3(viewMatrix))*.5+.5;
+        #include <opaque_fragment>
+      `);
   };
   batch(root,base,0x9b9b9d);const roof=batch(buildings,trim,0xb2bdca);
   const forms=new T.Group(),panes=[];buildings.add(forms);
@@ -1057,7 +1092,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   batch(local,designs.flatMap(b=>b.cables),0xe5cea6,.53);
   return {root,lots,squares,inspect(mode=0){
     // Mode 3 holds the room groups fixed while suppressing just the local proxies.
-    if(![0,1,2,3].includes(mode))throw RangeError("Glazing mode");
+    if(![0,1,2,3,4,5].includes(mode))throw RangeError("Glazing mode");
     glassView.value=mode;
   },update(e,z=0,radius=Infinity,time=0){
     closeGlass.value=!!(e.closeGlass&&e.interiors&&e.glints&&e.rooms);
@@ -1088,7 +1123,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       relief.visible=!!e.reveals;oldBands.visible=!relief.visible;
     }
     grain.value=!!e.quays;
-    clad.value=!!e.cladding&&districts;frontFinish.value=!!e.frontFinish;
+    clad.value=!!e.cladding&&districts;frontFinish.value=!!e.frontFinish;skinWear.value=!!e.skinWear;
     neighbours.value=!!e.glints&&districts;
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;

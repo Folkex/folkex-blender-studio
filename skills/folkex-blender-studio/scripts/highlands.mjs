@@ -1058,3 +1058,77 @@ export function snowCut(T,centre,heightAt,stone,trunks=[]){
     root.count=i;root.instanceMatrix.needsUpdate=true;
   },dispose(){root.removeFromParent();g.dispose();root.dispose()}};
 }
+
+// Build successive sections across a bank in route metres. A low crust folds
+// down behind the lip. Whole intervals disappear wherever a trunk intersects.
+export function frostShelves(T,centre,heightAt,stone,trunks=[]){
+  const xyz=[],rgb=[],ids=[],noise=field(167);
+  const profile=[[.22,-.42],[.13,.22],[.41,.38],[.04,.55],[.26,.8],
+    [.68,.86],[.66,.92],[.79,1.04],[1.75,.99],[2.45,-.38]];
+  const rows=profile.length,sections=[];
+  for(const side of [-1,1]){
+    let last=-1;
+    for(let i=0;i<752;i++){
+      const d=9+i;
+      const s=d+side*1.21;
+      const bed=Math.sin(s*.104)+.37*Math.sin(s*.227+.45*side);
+      if(bed<-.24){last=-1;continue}
+      const wind=.5+.5*Math.sin(s*.191+side);
+      const x=centre(d)+side*(6.25+.3*wind);
+      const fault=1.-Math.abs(Math.sin(s*.379));
+      const size=(.76+.92*wind+.51*bed)*(1.-.46*fault**6);
+      const clear=trunks.every(([u,,z,r=.37])=>Math.abs(d+z)>1.28+r||
+        side*(u-x)<-r-.4||side*(u-x)>2.98+r);
+      if(!clear){last=-1;continue}
+      const base=xyz.length/3;
+      for(let j=0;j<rows;j++){
+        const [span,rise]=profile[j],crust=j>=6;
+        const offset=span+(j===2||j===4?.25*fault:.07*wind)+.12*noise(Math.floor(s/3),j);
+        const u=x+side*offset;
+        const y=heightAt(u,d);
+        const cover=crust&&j<rows-1?.06+.16*(1.-wind):0;
+        xyz.push(u,y+rise*size+cover,-d);
+        const tone=.034+.064*noise(i>>1,j)+.024*bed;
+        const ice=crust?.62+.23*wind:(j===2||j===5?.21*(1.-wind):0);
+        rgb.push(tone+ice,tone*1.2+ice*1.05,tone*1.37+ice*1.11);
+        if(last<0||j===0)continue;
+        const a=last+j,b=base+j;
+        if(side===1)ids.push(a-1,a,b-1,a,b,b-1);
+        else ids.push(a-1,b-1,a,a,b-1,b);
+      }
+      sections.push({d,base,side,joined:last>=0});last=base;
+    }
+  }
+  // Bury the first and last rings where a tree or a gap interrupts the
+  // section. Ease into the bank instead of ending on a vertical open plane.
+  for(let head=0;head<sections.length;){
+    let tail=head;
+    while(sections[tail+1]?.joined)tail++;
+    for(let i=head;i<=tail;i++){
+      const {base,d,side}=sections[i],fromEnd=Math.min(i-head,tail-i);
+      const chip=noise(d,side);
+      for(let j=0;j<rows;j++){
+        const k=(base+j)*3,ground=heightAt(xyz[k],d);
+        const w=Math.min(1,fromEnd*(.42+.26*noise(d,j)));
+        const h=xyz[k+1]-ground,cap=j>=6;
+        const dip=.17*Math.sin(d*1.19+side)+.16*(chip-.54);
+        const crack=j===2||j===4?.21*chip:.025*noise(i,j);
+        xyz[k]+=.18*chip+side*crack;
+        const surface=heightAt(xyz[k],d);
+        xyz[k+1]=surface-.29*(1-w)+w*(h*(.71+.21*chip)+(j>0&&j<rows-1?dip:0));
+        if(!cap){
+          const tone=.54+.28*noise(j,d);
+          for(let c=0;c<3;c++)rgb[k+c]*=tone;
+        }
+      }
+    }
+    head=tail+1;
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute("position",new T.Float32BufferAttribute(xyz,3));
+  g.setAttribute("color",new T.Float32BufferAttribute(rgb,3));
+  g.setIndex(ids);g.computeVertexNormals();g.computeBoundingSphere();
+  const root=new T.Mesh(g,stone);root.name="Snow crust and exposed ledges";
+  root.castShadow=root.receiveShadow=true;root.visible=false;
+  return {root,sections,rows,dispose(){root.removeFromParent();g.dispose()}};
+}

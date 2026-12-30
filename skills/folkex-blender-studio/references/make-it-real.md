@@ -432,6 +432,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Shaded shopfronts and a gradual detail transition.** Enable `streetLinks` with `skyBlocks`, `quayPaving` and `routeFit`. Use the same building station for all details. The material and shadow use the same coverage rule, with a spare interval around each snapped range. Keep the former whole-building threshold by disabling `streetLinks`. [See 0.166.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v166).
 
+**Loaded winter branches and broken shelves.** Construct `frostShelves` on the final bank using the same height sampler, pole corridor and both trunk placements as `snowCut`. Enable `frostShelves` with `cutBanks`, `snowLoad` and `boughs`. The colour and shadow passes share the branch deformation. [See 0.167.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v167).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

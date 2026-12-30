@@ -148,3 +148,19 @@ test("River roots touch exposed final faces above the bare chutes",()=>{
   }
   wall.dispose();mat.dispose();
 });
+
+test("Joined winter ledges have buried roots and stand clear of the marked corridor",async()=>{
+  const {frostShelves}=await import("../skills/folkex-blender-studio/scripts/highlands.mjs");
+  const mat=new T.MeshStandardMaterial(),base=(x,d)=>.3+.13*Math.sin(.2*x+.27*d);
+  const a=frostShelves(T,center,base,mat,[[center(35)+6.9,1,-35,.5]]);
+  const p=a.root.geometry.attributes.position;
+  assert.ok(a.sections.filter(s=>s.joined).length>100);
+  for(const [idx,{base:first,side,d,joined}] of a.sections.entries()){
+    for(let j=0;j<a.rows;j++){
+      const i=first+j,x=p.getX(i),y=p.getY(i);
+      assert.ok(side*(x-center(d))>=5.93&&Number.isFinite(y));
+      if(j===0||j===a.rows-1||!joined||!a.sections[idx+1]?.joined)assert.ok(y<base(x,d));
+    }
+  }
+  a.dispose();mat.dispose();
+});

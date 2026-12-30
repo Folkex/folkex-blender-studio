@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.167.0 · Loaded winter branches and broken shelves · 30 December 2026
+
+- Connected rock sections carry a separate narrow crust across the snow bank. Wind exposure and crown height change branch deflection and the amount of snow on individual sprays.
+- [Matched image, film and timings](docs/interactive.md#v167).
+
 ## 0.166.0 · Shaded shopfronts and a gradual detail transition · 30 December 2026
 
 - Setback loading bays, awnings and low planting add depth along occupied streets. The measured jumps at two facade boundaries now use a shared transition across all parts of a building.

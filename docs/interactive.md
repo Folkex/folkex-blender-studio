@@ -142,6 +142,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.164.0](#v164) | District rooflines and open courts | [Still](preview/mir-164.png) · [Movie](video/mir-164.mp4?raw=1) | 10.3 → 10.1 |
 | [0.165.0](#v165) | Window returns and paired floors | [Still](preview/mir-165.png) · [Movie](video/mir-165.mp4?raw=1) | 10.1 → 13.3 |
 | [0.166.0](#v166) | Shaded shopfronts and a gradual detail transition | [Still](preview/mir-166.png) · [Movie](video/mir-166.mp4?raw=1) | 10.0 → 10.0 |
+| [0.167.0](#v167) | Loaded winter branches and broken shelves | [Still](preview/mir-167.png) · [Movie](video/mir-167.mp4?raw=1) | 10.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5722,3 +5723,57 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `streetLinks` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check166 f131832fd127 0.166.0 9.1 streetLinks`.
 
 ![Shaded shopfronts and a gradual detail transition at 9.1 s, 0.165.0 left and 0.166.0 right](preview/mir-166.png)
+
+<a id="v167"></a>
+
+## 0.167.0 · Loaded winter branches and broken shelves
+
+**[rally · 20 s comparison video](video/mir-167.mp4?raw=1)** · 0.166.0 → 0.167.0 · Still at 5 s.
+
+Connected rock sections carry a separate narrow crust across the snow bank. Wind exposure and crown height change branch deflection and the amount of snow on individual sprays. Inspect the road edge at 5 s without blur. Compare the bright shelf, dark rock seam and gaps in the loaded trees near 8.1 and 12 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.166.0 | 6.6 | 10.0 | 9 / 3405 | 2,301,013 | 312 | 73.4% |
+| 0.167.0 | 6.6 | 10.0 | 7 / 3607 | 2,337,193 | 317 | 62.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.166.0 | 1 | 6.6 | 10.0 | 14 / 3209 | 83.7% |
+| 0.166.0 | 2 | 6.7 | 10.2 | 28 / 2891 | 85.2% |
+| 0.166.0 | 3 | 6.6 | 10.0 | 9 / 3405 | 73.4% |
+| 0.167.0 | 1 | 6.6 | 10.0 | 15 / 3091 | 82.0% |
+| 0.167.0 | 2 | 6.8 | 13.4 | 51 / 2382 | 93.2% |
+| 0.167.0 | 3 | 6.6 | 10.0 | 7 / 3607 | 62.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.2 ms (687 frames) · Medium 13.4 ms (526 frames) · High 13.3 ms (614 frames) · Ultra 13.2 ms (636 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 25 late intervals in 3205. Tier counts {'high': 3205}.
+
+[8.1 s](preview/mir-167-at-8.1.png) · [12 s](preview/mir-167-at-12.png) · [12.8 s](preview/mir-167-at-12.8.png) · [Winter cut without blur](preview/mir-167-sharp-5.png) · [Branches without blur](preview/mir-167-sharp-8.1.png) · [Late turn without blur](preview/mir-167-sharp-12.png)
+
+At 5 s, 178,509 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The initial shelf stopped abruptly at a tree gap. The corrected mesh folds both end rings below the sampled snow surface. The unit test checks both ends and the buried cross-section edges, plus a 5.93 m minimum lateral distance for each vertex.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 52 / 2810 | high 2390, medium 420 | 2,006,528 |
+| 40 | 13.3 | 42 / 2740 | high 2734, medium 6 | 2,006,528 |
+| 60 | 20.0 | 89 / 1145 | medium 425, low 720 | 2,006,528 |
+| 80 | 10.1 | 29 / 2946 | medium 1069, high 1877 | 2,006,528 |
+| 100 | 10.1 | 11 / 2886 | high 2886 | 2,006,528 |
+| 120 | 10.1 | 26 / 2868 | high 2868 | 2,006,528 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `frostShelves` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check167 1361d16a963b 0.167.0 5 frostShelves`.
+
+![Loaded winter branches and broken shelves at 5 s, 0.166.0 left and 0.167.0 right](preview/mir-167.png)

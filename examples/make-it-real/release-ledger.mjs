@@ -13626,5 +13626,155 @@ export const releases=[
         "frames": 741
       }
     ]
+  },
+  {
+    "id": "167",
+    "topic": "Ice Run",
+    "name": "Loaded winter branches and broken shelves",
+    "demo": "rally",
+    "time": 5,
+    "release": "0.167.0",
+    "before": "0.166.0",
+    "after": "0.167.0",
+    "note": "Connected rock sections carry a separate narrow crust across the snow bank. Wind exposure and crown height change branch deflection and the amount of snow on individual sprays.",
+    "tip": "Inspect the road edge at 5 s without blur. Compare the bright shelf, dark rock seam and gaps in the loaded trees near 8.1 and 12 s.",
+    "base": "1361d16a963b",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 9,
+        "frames": 3405
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 7,
+        "frames": 3607
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 14,
+          "frames": 3209,
+          "systemBusy": 83.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 28,
+          "frames": 2891,
+          "systemBusy": 85.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 9,
+          "frames": 3405,
+          "systemBusy": 73.4
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 15,
+          "frames": 3091,
+          "systemBusy": 82
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 51,
+          "frames": 2382,
+          "systemBusy": 93.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 3607,
+          "systemBusy": 62.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 312,
+        "triangles": 2301013,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 317,
+        "triangles": 2337193,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3205
+      },
+      "intervals": 3205,
+      "median": 6.6,
+      "p95": 10.1,
+      "missed": 25
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.2,
+        "frames": 687
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 526
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 614
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.2,
+        "frames": 636
+      }
+    ]
   }
 ];

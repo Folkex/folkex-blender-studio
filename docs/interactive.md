@@ -126,6 +126,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.148.0](#v148) | Working roofs, stepped towers and open courts | [Still](preview/mir-148.png) · [Movie](video/mir-148.mp4?raw=1) | 13.4 → 16.6 |
 | [0.149.0](#v149) | Metal edges and weathered facade materials | [Still](preview/mir-149.png) · [Movie](video/mir-149.mp4?raw=1) | 13.3 → 13.3 |
 | [0.150.0](#v150) | Recessed suites and moving reflections | [Still](preview/mir-150.png) · [Movie](video/mir-150.mp4?raw=1) | 13.2 → 13.3 |
+| [0.151.0](#v151) | Quay paving and shop thresholds | [Still](preview/mir-151.png) · [Movie](video/mir-151.mp4?raw=1) | 9.9 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4600,3 +4601,55 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `suiteLights` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check150 7278363293ca 0.150.0 5.8 suiteLights`.
 
 ![Recessed suites and moving reflections at 5.8 s, 0.149.0 left and 0.150.0 right](preview/mir-150.png)
+
+<a id="v151"></a>
+
+## 0.151.0 · Quay paving and shop thresholds
+
+**[coast · 20 s comparison video](video/mir-151.mp4?raw=1)** · 0.150.0 → 0.151.0 · Still at 6.5 s.
+
+The waterfront now has individual coping stones, paved walks, drainage slots, planted edges and entry paths that match the shop setback. At 2.55 s follow the warm path beyond the landing. At 6.5 s trace the paving and entrances under the first tower. At 9.1 s follow the lighter promenade around the planted beds.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.150.0 | 6.6 | 9.9 | 0 / 3790 | 1,043,870 | 253 | 49.7% |
+| 0.151.0 | 6.6 | 10.0 | 1 / 3695 | 1,136,894 | 262 | 57.7% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.150.0 | 1 | 3.4 | 6.7 | 0 / 4247 | 51.8% |
+| 0.150.0 | 2 | 6.6 | 9.9 | 0 / 3790 | 49.7% |
+| 0.150.0 | 3 | 6.5 | 10.0 | 0 / 3798 | 41.6% |
+| 0.151.0 | 1 | 6.6 | 10.0 | 1 / 3695 | 57.7% |
+| 0.151.0 | 2 | 6.6 | 10.0 | 2 / 3518 | 58.2% |
+| 0.151.0 | 3 | 6.5 | 9.9 | 0 / 3793 | 40.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1133 frames) · Medium 6.7 ms (873 frames) · High 6.8 ms (809 frames) · Ultra 6.8 ms (785 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 7 late intervals in 3442. Tier counts {'high': 3442}.
+
+[2.55 s](preview/mir-151-at-2.55.png) · [9.1 s](preview/mir-151-at-9.1.png)
+
+At 6.5 s, 11,384 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The revised lot plan has 29 entrance paths, 72 drain grates and 102 tree beds. An initial check found raised slab bottoms and buried edging. The revised parts pass all eleven waterfront tests, including the measured contact heights and the 59.5 to 68.5 m traffic exclusion on each side. The structures are visual only.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 6.7 | 2 / 3803 | high 3803 | 12,444,048 |
+| 40 | 6.8 | 0 / 3989 | high 3989 | 12,444,048 |
+| 60 | 6.8 | 0 / 3858 | high 3858 | 12,444,048 |
+| 80 | 6.8 | 0 / 3948 | high 3948 | 12,444,048 |
+| 100 | 6.8 | 0 / 3907 | high 3907 | 12,444,048 |
+| 120 | 6.8 | 0 / 3891 | high 3891 | 12,444,048 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quayPaving` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check151 4a977dee0bd9 0.151.0 6.5 quayPaving`.
+
+![Quay paving and shop thresholds at 6.5 s, 0.150.0 left and 0.151.0 right](preview/mir-151.png)

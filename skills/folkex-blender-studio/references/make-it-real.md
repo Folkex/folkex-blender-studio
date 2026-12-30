@@ -392,6 +392,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Recessed suites and moving reflections.** Use suiteLights with deepBays and movingGlass. Group occupied panes by building and floor. Match the grid to the rooms, then compare windowView 1, 2 and 0 at one pose. Run verify-glass.mjs with the glass.json from this comparison and --yards to use the current massing. [See 0.150.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v150).
 
+**Quay paving and shop thresholds.** Enable quayPaving with life, quays, streets, quay and shops. Use publicRealm on the same lots as the active frontage. Place the slab bottoms at or below the 2.6 m quay and seat the four planter edges on each 3.02 m tree base. Keep paths and surrounds outside both traffic lanes. [See 0.151.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v151).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

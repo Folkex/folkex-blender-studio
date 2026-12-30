@@ -11221,5 +11221,155 @@ export const releases=[
         "frames": 541
       }
     ]
+  },
+  {
+    "id": "151",
+    "topic": "Port flight",
+    "name": "Quay paving and shop thresholds",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.151.0",
+    "before": "0.150.0",
+    "after": "0.151.0",
+    "note": "The waterfront now has individual coping stones, paved walks, drainage slots, planted edges and entry paths that match the shop setback.",
+    "tip": "At 2.55 s follow the warm path beyond the landing. At 6.5 s trace the paving and entrances under the first tower. At 9.1 s follow the lighter promenade around the planted beds.",
+    "base": "4a977dee0bd9",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 9.9,
+        "overBudget": 0,
+        "frames": 3790
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 1,
+        "frames": 3695
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4247,
+          "systemBusy": 51.8
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 0,
+          "frames": 3790,
+          "systemBusy": 49.7
+        },
+        {
+          "medianMs": 6.5,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3798,
+          "systemBusy": 41.6
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3695,
+          "systemBusy": 57.7
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3518,
+          "systemBusy": 58.2
+        },
+        {
+          "medianMs": 6.5,
+          "p95Ms": 9.9,
+          "overBudget": 0,
+          "frames": 3793,
+          "systemBusy": 40.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 253,
+        "triangles": 1043870,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 262,
+        "triangles": 1136894,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3442
+      },
+      "intervals": 3442,
+      "median": 6.6,
+      "p95": 10,
+      "missed": 7
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1133
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 873
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 809
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 785
+      }
+    ]
   }
 ];

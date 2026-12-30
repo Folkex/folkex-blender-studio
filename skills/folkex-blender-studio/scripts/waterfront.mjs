@@ -260,6 +260,48 @@ export function woodlandWalk(){
   }
   return {timber,trees,line,corners,rooms};
 }
+// Keep new paving within the promenade or the shop setback. The travelled
+// carriageway occupies x = 59.5 .. 68.5 m on each side of the channel.
+export function publicRealm(lots){
+  const paving=[],shade=[],accents=[];
+  for(const side of [-1,1]){
+    for(let d=302;d<1290;d+=4){
+      if([404,740,1076].some(bridge=>Math.abs(bridge-d)<9))continue;
+      const colour=d<566?0xa99582:d<970?0x78868a:0xbdb49b;
+      paving.push([side*56.69,2.696,-d,4.89,.214,3.94,0,colour],
+        [side*59.31,2.754,-d,.33,.332,3.95,0,0xd2c3a9],
+        [side*54.19,2.71,-d,.49,.34,3.95,0,0x736350]);
+      if((d-302)%28===0){
+        shade.push([side*58.69,2.81,-d,.33,.03,.94,0,0x302d2b]);
+        for(let j=-2;j<=2;j++)accents.push([side*58.69,2.829,-d+j*.17,.34,.025,.04,0,0x98968a]);
+      }
+    }
+    for(const [x,z,h] of streetPlan(side).trees){
+      const r=Math.min(2.5,2.31+.019*h);
+      shade.push([x,3.039,z,r,.067,r*1.18,.0,0x3e4538]);
+      for(const j of [-1,1]){
+        paving.push([x+j*r*.5,3.079,z,.14,.155,r*1.21,0,0x9b8772]);
+        paving.push([x,3.079,z+j*r*.59,r,.155,.14,0,0x9b8772]);
+      }
+    }
+  }
+  for(const {x,z,w,l,row,zone} of lots){
+    const side=Math.sign(x),edge=Math.abs(x)-w/2,span=edge-68.83;
+    if(row||span<1.42)continue;
+    const width=Math.min(3.8,l*.19),old=zone==="old port";
+    paving.push([side*(edge-span*.5),2.682,z,span,.186,width,0,old?0xc89968:0xc8b9a5]);
+    // Separate threshold shadow, sill, jambs and recessed warm entry.
+    shade.push([side*(edge-.63),2.782,z,1.26,.03,width+.39,0,0x39312d]);
+    accents.push([side*(edge-.45),2.838,z,.91,.09,width-.21,0,0xbdb8ad]);
+    for(const j of [-1,1]){
+      const d=z+j*width*.5;
+      accents.push([side*(edge-.21),4.48,d,.44,3.42,.24,0,0x746657]);
+      paving.push([side*(edge-span*.5),2.686,d,span,.197,.15,0,0x53473b]);
+    }
+    accents.push([side*(edge-.54),6.21,z,1.13,.23,width+.38,0,old?0xb44e29:0x405568]);
+  }
+  return {paving,shade,accents};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -284,6 +326,16 @@ export function waterfront(T,lots){
     batch(approach,path.timber,0xffffff);
     batch(approach,path.trees,0xffffff,false,new T.IcosahedronGeometry(1,1));
     landing.add(approach);shore.add(landing);
+  }
+  const streetSurface=new T.Group();
+  if(lots[0]?.zone){
+    const tiles=publicRealm(lots);
+    for(const rows of [tiles.paving,tiles.shade,tiles.accents]){
+      const m=batch(streetSurface,rows,0xffffff);
+      m.material.roughness=.84;m.material.metalness=.035;
+      m.castShadow=false;m.receiveShadow=true;
+    }
+    shore.add(streetSurface);
   }
   const stalls=new T.Group(),previous=new T.Group();
   const ribs=[],cornices=[],awnings=[],louvers=[],trees=[],stems=[],lamps=[],poles=[],berths=[];
@@ -459,6 +511,7 @@ export function waterfront(T,lots){
       }
       shade.instanceMatrix.needsUpdate=tyres.instanceMatrix.needsUpdate=true;
     }
+    streetSurface.visible=!!(e.quayPaving&&e.quays&&e.streets&&e.quay&&e.shops);
     approach.visible=!!e.ridgeWalk;
     landing.visible=!!(e.hamlet&&e.inletShape&&e.localStone&&e.outcrops);
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;

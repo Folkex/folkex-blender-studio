@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.151.0 · Quay paving and shop thresholds · 30 December 2026
+
+- The waterfront now has individual coping stones, paved walks, drainage slots, planted edges and entry paths that match the shop setback.
+- [Matched image, film and timings](docs/interactive.md#v151).
+
 ## 0.150.0 · Recessed suites and moving reflections · 30 December 2026
 
 - Office windows share wider bays, blind heights and return walls by floor. Near glass blends the view into the surroundings at shallow angles and at the end of the district.

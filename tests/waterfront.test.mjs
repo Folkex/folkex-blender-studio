@@ -139,3 +139,33 @@ test("District additions keep the podium, support the upper floors and preserve 
   }
   assert.ok(changed>40&&kept>=3);
 });
+
+import {publicRealm} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+test("Quay paving, door surrounds and tree beds stay outside the traffic lanes",()=>{
+  const tiles=publicRealm(shopPlan().lots.map(plotShop));
+  for(const parts of Object.values(tiles)){
+    assert.ok(parts.length>40);
+    for(const [x,y,z,w,h,d] of parts){
+      assert.ok(w>0&&h>0&&d>0&&Number.isFinite(z)&&y>2);
+      assert.ok(Math.abs(x)+w/2<=59.5||Math.abs(x)-w/2>=68.5);
+    }
+  }
+});
+
+test("Street slabs reach the quay and planting rims sit on the tree bases",()=>{
+  const {paving,shade}=publicRealm(shopPlan().lots.map(plotShop));
+  const beds=shade.filter(([,y])=>y>3);
+  assert.ok(beds.length>80);
+  let rims=0,slabs=0;
+  for(const [x,y,z,w,h,d] of paving){
+    if(y>3){
+      assert.ok(y-h/2<=3.02&&y+h/2>3.11);
+      assert.ok(beds.some(([a,b,c])=>Math.abs(x-a)+w/2<=1.35&&Math.abs(z-c)+d/2<=1.55&&b>3.02));
+      rims++;
+    }else{
+      assert.ok(y-h/2<=2.6&&y+h/2>2.7);
+      slabs++;
+    }
+  }
+  assert.equal(rims,beds.length*4);assert.ok(slabs>1000);
+});

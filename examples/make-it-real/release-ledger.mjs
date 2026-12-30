@@ -12122,5 +12122,156 @@ export const releases=[
         "frames": 139
       }
     ]
+  },
+  {
+    "id": "157",
+    "topic": "Mountain pursuit",
+    "name": "Fractures across the river ledges",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.157.0",
+    "before": "0.156.0",
+    "after": "0.157.0",
+    "note": "Long inclined joints now split the lip and crest while shorter cuts stop within the face. Each wall keeps a connected mesh. The rubble follows its new triangles.",
+    "tip": "Follow the left wall at 7.7 and 12 s. Compare the upper break on the right at 0.4 and 4.9 s.",
+    "base": "4b6d51c6114c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 20,
+        "overBudget": 273,
+        "frames": 1411
+      },
+      {
+        "medianMs": 16.7,
+        "p95Ms": 27.3,
+        "overBudget": 550,
+        "frames": 1099
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 20,
+          "overBudget": 273,
+          "frames": 1411,
+          "systemBusy": 92.6
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.8,
+          "overBudget": 344,
+          "frames": 1343,
+          "systemBusy": 98.3
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 20,
+          "overBudget": 351,
+          "frames": 1336,
+          "systemBusy": 94.9
+        }
+      ],
+      [
+        {
+          "medianMs": 16.7,
+          "p95Ms": 30,
+          "overBudget": 606,
+          "frames": 1010,
+          "systemBusy": 99.9
+        },
+        {
+          "medianMs": 16.7,
+          "p95Ms": 27.3,
+          "overBudget": 550,
+          "frames": 1099,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 16.4,
+          "p95Ms": 20,
+          "overBudget": 387,
+          "frames": 1274,
+          "systemBusy": 98.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 237,
+        "triangles": 2415169,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 237,
+        "triangles": 2470369,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 640,
+        "medium": 1020
+      },
+      "intervals": 1660,
+      "median": 10.1,
+      "p95": 16.8,
+      "missed": 181
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.3,
+        "frames": 436
+      },
+      {
+        "level": "medium",
+        "p95Ms": 16.7,
+        "frames": 341
+      },
+      {
+        "level": "high",
+        "p95Ms": 23.3,
+        "frames": 220
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 23.4,
+        "frames": 222
+      }
+    ]
   }
 ];

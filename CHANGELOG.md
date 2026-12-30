@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.157.0 · Fractures across the river ledges · 30 December 2026
+
+- Long inclined joints now split the lip and crest while shorter cuts stop within the face. Each wall keeps a connected mesh. The rubble follows its new triangles.
+- [Matched image, film and timings](docs/interactive.md#v157).
+
 ## 0.156.0 · Fins, shelves and fans on both banks · 30 December 2026
 
 - Twelve river sites now carry three distinct profiles. Tall fins lean into the valley, broken shelves return under a lip and low fans run into the water.

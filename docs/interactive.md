@@ -132,6 +132,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.154.0](#v154) | River fragment budgets and repeatability probes | [Still](preview/mir-154.png) · [Movie](video/mir-154.mp4?raw=1) | 13.3 → 13.4 |
 | [0.155.0](#v155) | Route detail limits and the 124-pair gallery | [Still](preview/mir-155.png) · [Movie](video/mir-155.mp4?raw=1) | 9.9 → 9.9 |
 | [0.156.0](#v156) | Fins, shelves and fans on both banks | [Still](preview/mir-156.png) · [Movie](video/mir-156.mp4?raw=1) | 20.0 → 23.4 |
+| [0.157.0](#v157) | Fractures across the river ledges | [Still](preview/mir-157.png) · [Movie](video/mir-157.mp4?raw=1) | 20.0 → 27.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -5155,3 +5156,70 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bankForms` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check156 cdb27def74a0 0.156.0 0.4 bankForms`.
 
 ![Fins, shelves and fans on both banks at 0.4 s, 0.155.0 left and 0.156.0 right](preview/mir-156.png)
+
+<a id="v157"></a>
+
+## 0.157.0 · Fractures across the river ledges
+
+**[chase · 20 s comparison video](video/mir-157.mp4?raw=1)** · 0.156.0 → 0.157.0 · Still at 7.7 s.
+
+Long inclined joints now split the lip and crest while shorter cuts stop within the face. Each wall keeps a connected mesh. The rubble follows its new triangles. Follow the left wall at 7.7 and 12 s. Compare the upper break on the right at 0.4 and 4.9 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.156.0 | 13.3 | 20.0 | 273 / 1411 | 2,415,169 | 237 | 92.6% |
+| 0.157.0 | 16.7 | 27.3 | 550 / 1099 | 2,470,369 | 237 | 100.0% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.156.0 | 1 | 13.3 | 20.0 | 273 / 1411 | 92.6% |
+| 0.156.0 | 2 | 13.4 | 16.8 | 344 / 1343 | 98.3% |
+| 0.156.0 | 3 | 13.4 | 20.0 | 351 / 1336 | 94.9% |
+| 0.157.0 | 1 | 16.7 | 30.0 | 606 / 1010 | 99.9% |
+| 0.157.0 | 2 | 16.7 | 27.3 | 550 / 1099 | 100.0% |
+| 0.157.0 | 3 | 16.4 | 20.0 | 387 / 1274 | 98.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.3 ms (436 frames) · Medium 16.7 ms (341 frames) · High 23.3 ms (220 frames) · Ultra 23.4 ms (222 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.8 ms with 181 late intervals in 1660. Tier counts {'high': 640, 'medium': 1020}.
+
+[0.4 s](preview/mir-157-at-0.4.png) · [4.9 s](preview/mir-157-at-4.9.png) · [9.8 s](preview/mir-157-at-9.8.png) · [12 s](preview/mir-157-at-12.png) · [16.7 s](preview/mir-157-at-16.7.png) · [Clay 0.4 s on 0.156](preview/mir-157-clay-0.4-0.png) · [Clay 0.4 s on 0.157](preview/mir-157-clay-0.4-1.png) · [Clay 7.7 s on 0.156](preview/mir-157-clay-7.7-0.png) · [Clay 7.7 s on 0.157](preview/mir-157-clay-7.7-1.png) · [Outline 6 s on 0.156](preview/mir-157-outline-6-0.png) · [Outline 6 s on 0.157](preview/mir-157-outline-6-1.png) · [Depth 12 s on 0.156](preview/mir-157-depth-12-0.png) · [Depth 12 s on 0.157](preview/mir-157-depth-12-1.png)
+
+At 7.7 s, 69,308 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The indexed mesh keeps adjacent sections connected. Both sides of the river use the same clearance test. The anchor test projects every piece onto a host triangle and measures the closest vertex to the curved channel.
+
+The light background fraction in the upper 240 rows of the 1280 × 720 outline views measures the opening between the upper slopes. Threshold the green channel at 128. The study excludes instances, small meshes and custom shaders. The final column counts pixels with any RGB change in the lower half of the untextured clay view.
+
+| Route time | 0.156 | 0.157 | Changed lower pixels |
+| --- | ---: | ---: | ---: |
+| 0.4 s | 41.26% | 41.26% | 105,339 |
+| 4.9 s | 36.70% | 36.70% | 121,281 |
+| 5.75 s | 43.87% | 43.87% | 22,659 |
+| 6 s | 46.74% | 46.74% | 5,805 |
+| 6.25 s | 47.25% | 47.25% | 7,249 |
+| 7.7 s | 38.61% | 38.81% | 151,787 |
+| 12 s | 40.62% | 40.62% | 142,575 |
+| 16.7 s | 37.13% | 37.13% | 86,966 |
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.5 | 58 / 1910 | high 1910 | 66,350,948 |
+| 40 | 16.6 | 85 / 1942 | high 1942 | 66,350,948 |
+| 60 | 16.7 | 97 / 1847 | high 1367, medium 480 | 66,350,948 |
+| 80 | 19.9 | 121 / 1146 | high 281, medium 445, low 420 | 66,389,860 |
+| 100 | 19.9 | 214 / 1721 | medium 875, high 600, low 246 | 66,428,772 |
+| 120 | 16.7 | 105 / 1924 | low 594, medium 840, high 490 | 66,428,772 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `cleavage` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check157 4b6d51c6114c 0.157.0 7.7 cleavage`.
+
+![Fractures across the river ledges at 7.7 s, 0.156.0 left and 0.157.0 right](preview/mir-157.png)

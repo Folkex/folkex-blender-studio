@@ -823,7 +823,7 @@ const profiles={
   shelf:[[5,-.36],[1,.02],[2,.1],[6,.14],[9,.26],[-2,.32],[-1,.44],[5,.49],[6,.55],[3,.64],[4,.72],[15,.77],[23,.66],[32,.47],[43,-.4]],
   fan:[[6,-.34],[0,.01],[1,.065],[6,.11],[7,.14],[2,.18],[5,.26],[10,.29],[11,.36],[14,.42],[19,.5],[22,.61],[25,.59],[34,.35],[44,-.42]]
 };
-export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms=false){
+export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms=false,cleavage=false){
   const g=new T.BufferGeometry(),coords=[],colors=[],ids=[],ranges=[];
   const rock=new T.Color(),noise=field(141);
   // Height fraction, retreat, darkness. Recesses turn beneath a projecting lip.
@@ -833,7 +833,7 @@ export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms
   for(const [siteIndex,[at,side,length,toe,height]] of sites.entries()){
     const form=forms?bankForms[siteIndex%bankForms.length]:null;
     const profile=profiles[form];
-    const start=coords.length/3,n=40,stride=section.length,{tilt,bed}=rockUnit(at,side);
+    const start=coords.length/3,n=profile&&cleavage?Math.ceil(length*1.64):40,stride=section.length,{tilt,bed}=rockUnit(at,side);
     for(let i=0;i<=n;i++){
       const u=i*2/n-1,d=at+u*length,{joint}=rockUnit(d,side);
       const cut=Math.max(0,1-4*Math.abs(joint)),end=Math.pow(Math.abs(u),3);
@@ -871,6 +871,22 @@ export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms
           r+=setback-reach+(ridge?-4.1:bench?-1.8:2.4)*rise*shear+cleft*4.3*rise+
             (j<3?1:2.6)*(mass-.5)+3*taper;
           s+=rise*(ridge?5.4:bench?-3.2:1.9)*side+1.7*shear;
+          if(cleavage){
+            const heightWeight=Math.min(1,Math.max(0,rise+.06));
+            // Inclined joints cross the lip and shoulder. A second, shorter
+            // fracture ends within the face. Keep the same connected index grid.
+            const strike=d+rise*side*8+tilt*reach*.72;
+            const phase=(strike+at*.31)/(.91*bed);
+            const fissure=Math.max(0,1-5.2*Math.abs(phase-Math.round(phase)));
+            const block=noise(Math.floor(phase),at*.65);
+            const sub=(d-.21*rise*height+setback*.27)/(bed*.44);
+            const secondary=Math.max(0,1-3.7*Math.abs(sub-Math.round(sub)))*
+              Math.max(0,1-Math.abs(rise-.46)*1.8);
+            const jaw=(.45+.55*heightWeight)*(1-end);
+            r+=jaw*(fissure*(3.5+4*block)+secondary*2.9+2.3*(block-.5));
+            h+=heightWeight*(1-end)*(height*((block-.61)*.38-.26*fissure)-1.9*secondary);
+            s+=heightWeight*side*(block-.5)*.9;
+          }
           // Compress only the tallest tips in the foreground approach.
           if(h>28)h=28+10*Math.tanh((h-28)*.1);
           if(j===0)h=Math.min(-1,h);
@@ -884,7 +900,7 @@ export function riverScarps(T,bend,material,sites=riverSites,jointed=false,forms
         else ids.push(a-1,a,b-1,a,b,b-1);
       }
     }
-    ranges.push({at,side,start,end:coords.length/3,form,stride,toeRow:1,lipRow:5});
+    ranges.push({at,side,start,end:coords.length/3,form,stride,cleavage,toeRow:1,lipRow:5});
   }
   g.setAttribute("position",new T.Float32BufferAttribute(coords,3));
   g.setAttribute("color",new T.Float32BufferAttribute(colors,3));

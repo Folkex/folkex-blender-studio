@@ -412,6 +412,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Fins, shelves and fans on both banks.** Enable `bankForms` with river scarps and joints. Pass `true` as the sixth argument of `riverScarps` and attach debris to that same wall. Each range supplies its own stride and toe and lip rows. Compare the left bank at 7.7 and 12 s with the right below the pine. Turn the switch off to restore the previous joints and anchors. [See 0.156.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v156).
 
+**Fractures across the river ledges.** Turn on `cleavage` after `bankForms` or pass a seventh true argument to `riverScarps`. Sample the longer faces more densely. Use the section stride for anchors and the measured bed width for cuts. Check the lit wall against the clay and depth passes. Disable cleavage to restore the three unsplit profiles. [See 0.157.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v157).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

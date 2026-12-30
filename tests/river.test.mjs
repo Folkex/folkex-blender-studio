@@ -32,9 +32,9 @@ for(const broken of [false,true])test((broken?"Split ":"")+"River walls fold abo
   shore.dispose();assert.equal(disposed,1);material.dispose();
 });
 
-for(const forms of [false,true])test((forms?"Profiled wall. ":"")+"Every fragment lies on a face and keeps the channel clear",()=>{
+for(const [forms,split] of [[false,false],[true,false],[true,true]])test((split?"Fractured. ":forms?"Profiled wall. ":"")+"Every fragment lies on a face and keeps the channel clear",()=>{
   const material=new T.MeshStandardMaterial();
-  const wall=riverScarps(T,bend,material,riverSites,true,forms);
+  const wall=riverScarps(T,bend,material,riverSites,true,forms,split);
   const chips=bankFragments(T,wall,bend,material),m=chips.root;
   assert.ok(m.count>100);
   const p=wall.root.geometry.attributes.position,mat=new T.Matrix4(),a=new T.Vector3();
@@ -103,10 +103,11 @@ test("River fragment budgets keep every near centre and restore the original col
   chips.dispose();wall.dispose();material.dispose();
 });
 
-test("Both banks contain three profiles with stable anchors and continuous channel clearance",()=>{
+for(const split of [false,true])test((split?"Fractured ":"")+"Banks contain three profiles with stable anchors and continuous channel clearance",()=>{
   const surface=new T.MeshStandardMaterial();
-  const wall=riverScarps(T,bend,surface,riverSites,true,true);
+  const wall=riverScarps(T,bend,surface,riverSites,true,true,split);
   const p=wall.root.geometry.attributes.position,index=wall.root.geometry.index;
+  assert.equal(p.count>7380,split);
   for(const side of [-1,1]){
     assert.deepEqual(new Set(wall.ranges.filter(r=>r.side===side).map(r=>r.form)),new Set(["fin","shelf","fan"]));
   }

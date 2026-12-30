@@ -113,3 +113,26 @@ test("the reach switch preserves Ultra and only shrinks resolved distance at low
     assert.ok(q.rockBands[0]>q.rockBands[1]&&q.rockBands[1]>=90);
   }
 });
+
+test("Route limits only refine projected tiers and leave the full reference intact",()=>{
+  const current=Object.freeze({balance:true,range:true,compact:true,pixels:true,reach:true});
+  const fit=Object.freeze({...current,routeFit:true});
+  for(const [scene,property] of [["chase","stoneReach"],["coast","frontage"],["rally","boughLimit"]]){
+    const full=policy(scene,"ultra",fit);
+    assert.equal(full[property],policy(scene,"ultra",current)[property]);
+    assert.equal(full.quayBack,undefined);
+    assert.ok(policy(scene,"high",fit)[property]<policy(scene,"high",current)[property]);
+    for(const k of Object.keys(current)){
+      assert.equal(policy(scene,"high",{...fit,[k]:false})[property],
+        policy(scene,"high",{...current,[k]:false})[property]);
+    }
+    for(const height of [270,540,720,1080,1440,2160]){
+      for(const level of ["low","medium","high"]){
+        const q=policy(scene,level,fit,{height});
+        assert.ok(q[property]>0&&q[property]<=policy(scene,level,current,{height})[property]);
+        if(scene==="coast")assert.ok(q.quayBack>=142&&q.quayBack<=247);
+        if(scene==="chase")assert.ok(q.rockBands[0]>q.rockBands[1]&&q.shadowEnd>=45);
+      }
+    }
+  }
+});

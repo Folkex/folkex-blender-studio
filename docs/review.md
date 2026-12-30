@@ -1,4 +1,4 @@
-# Folkex Studio · candidate 0.154.0
+# Folkex Studio · candidate 0.155.0
 
 [Review a motion change](../skills/folkex-blender-studio/references/motion-review.md) or [run the isolated Blender checks](workflows.md#verification). The motion guide patch retained the preceding gallery and timing records. Only the guide and its links ship with the skill. The 39 experiments and their runner live in the source tree.
 
@@ -6,9 +6,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.154.0](interactive.md#v154) · [0.140 validation on three routes](interactive.md#0140-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.155.0](interactive.md#v155) · [0.155 validation on three routes](interactive.md#0155-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.154.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [118 release comparisons](interactive.md#release-comparisons), three adaptive routes and a separately versioned [0.140 offline gallery with 109 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.155.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [119 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.155 offline gallery with 124 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
@@ -18,7 +18,15 @@ Latest study [version 0.154.0](interactive.md#v154) · [0.140 validation on thre
 
 ## Interactive graphics
 
-See [release comparisons](interactive.md) for the current browser tests, costs and limits. The optional [comparison gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four working demos, 109 lossless WebP pairs with identical RGBA values to the source PNGs, a review page and two notices. It is distributed separately from all three install packages.
+### Make It Real 0.141 to 0.155
+
+[Route comparisons and films](interactive.md#from-0140-to-0155) · [Performance and input checks](interactive.md#0155-desktop-and-input-checks) · [Return diagnostics](interactive.md#route-controls-and-frame-recovery-in-0155) · [Integration and rollback guide](../examples/make-it-real/README.md#using-make-it-real-0155-in-a-host)
+
+The fifteen primary comparisons use three alternating High pairs apiece. Two candidate p95 results exceeded 16.67 ms, [0.144](interactive.md#v144) at 19.9 ms and [0.147](interactive.md#v147) at 16.8 ms. Twelve of the ninety 20 s Auto windows exceeded the target across the fifteen source builds. Every primary comparison retained the same HUD, camera and controller state at 480 matched times. All 45 returns in those paired runs matched the 7 s reference.
+
+The extracted 0.155 build met the p95 target in all eighteen 20 s Auto windows. Its separate cold coastal return differed by one step at 32 channel values. Warmed checks passed in separate and shared browsers. Additional diagnostics found small differences on other redraws. These are desktop results on one RTX 2080 Super. Production game collisions, phone latency and thermal performance still need a connected host and physical devices.
+
+See [release comparisons](interactive.md) for the current browser tests, costs and limits. The optional [comparison gallery](../downloads/make-it-real-gallery.zip?raw=1) contains four working demos, 124 lossless WebP pairs with identical RGBA values to the source PNGs, a review page and two notices. It is distributed separately from all three install packages.
 
 For 0.36.0, 35 JavaScript tests passed. Of 154 Python cases, 147 passed in the default runtime. The dedicated camera suite passed 19 cases including the four camera skips. The media suite with the local depth runtime passed all 18 cases including the other three skips. The three install packages matched their source trees. Browser automation opened the extracted gallery offline and verified all five report downloads.
 

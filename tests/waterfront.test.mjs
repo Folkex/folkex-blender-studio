@@ -169,3 +169,53 @@ test("Street slabs reach the quay and planting rims sit on the tree bases",()=>{
   }
   assert.equal(rims,beds.length*4);assert.ok(slabs>1000);
 });
+
+import * as THREE from "three";
+import {waterfront} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+test("A coastal return restores the full promenade without moving or reallocating any tile",()=>{
+  const lots=shopPlan().lots.map(plotShop),land=waterfront(THREE,lots);
+  const flags={life:true,city:true,quayPaving:true,shops:true,streets:true,quay:true,quays:true};
+  const pieces=[];
+  land.update(0,flags);
+  land.root.traverseVisible(o=>{
+    if(o.isInstancedMesh&&o.material.roughness===.84&&o.material.metalness===.035)
+      pieces.push({o,slots:o.instanceMatrix.array,copy:o.instanceMatrix.array.slice()});
+  });
+  assert.equal(pieces.length,3);
+  for(const z of [-320,-1140,-705,-925,0]){
+    land.update(6.5,flags,z,162);
+    for(const {o,slots,copy} of pieces){
+      assert.equal(o.instanceMatrix.array,slots);
+      assert.deepEqual(slots,copy);
+      for(let i=0;i<slots.length/16;i++)assert.equal(i<o.count,slots[16*i+14]<=z+162);
+      if(z===-1140)assert.ok(o.count>0&&o.count<o.instanceMatrix.count);
+    }
+  }
+  land.update(6.5,flags,-1140);
+  for(const {o} of pieces)assert.equal(o.count,o.instanceMatrix.count);
+  land.dispose();
+});
+
+import {facadeStations,harbour,revealSet} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("One lot selects its window grid as a unit, including rows beyond the projected cutoff",()=>{
+  const groups=districtPlan().lots.map(lot=>({lot,parts:revealSet(lot,"yards")}));
+  const rows=groups.flatMap(({parts})=>parts.fins).sort((a,b)=>b[2]-a[2]);
+  const stations=facadeStations(rows,groups,"fins");
+  const refs=new Map(rows.map((r,i)=>[r,stations[i]]));
+  assert.ok(stations.length>200);
+  for(const {lot,parts} of groups){
+    for(const row of parts.fins)assert.equal(refs.get(row),Math.fround(lot.z+lot.l/2));
+  }
+  const city=harbour(THREE,{districts:true});
+  const options={quarters:true,shapes:true,districtForm:true,beacon:true,parcels:true,yards:true,
+    reveals:true,depthBays:true,wraps:true,cladding:true};
+  function sample(wholeFront,z){
+    city.update({...options,wholeFront},z,89,6.5);
+    const result=[];
+    city.root.traverseVisible(m=>{if(m.isInstancedMesh)result.push(m.count)});
+    return result;
+  }
+  const a=sample(true,-632);
+  sample(false,-632);sample(true,-1100);assert.deepEqual(sample(true,-632),a);
+  city.dispose();
+});

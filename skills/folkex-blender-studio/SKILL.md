@@ -31,7 +31,7 @@ Commands are relative to this skill folder and were exercised in Blender 5.3. Su
 
 ## Make It Real
 
-For terrain, foliage, glass and contact shadows, use [the moving scene procedure](references/make-it-real.md#moving-scene-procedure). Start on a matched gameplay camera. Keep the host controller, collision query, state and interface intact. Measure the still, the route and the return to the same pose.
+For terrain, foliage, glass and contact shadows, use [the moving scene procedure](references/make-it-real.md#moving-scene-procedure). Start on a matched gameplay camera. Keep the host controller, collision query, state and interface intact. Measure the still, the route and the return to the same pose. Check the [river, coastal and winter layers](references/make-it-real.md#river-coast-and-winter-integration) for projected limits and exact recovery tests.
 
 For a moving camera, follow the [route review](references/make-it-real.md#route-review). Verify scale across related objects, repeat the shot with a neutral surface and compare the exact same pose on return. Keep original art, physics and controls available. Budget quality on each target device.
 

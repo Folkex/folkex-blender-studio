@@ -643,6 +643,36 @@ export function crossing(index,z,half=54){
   }
   return {frame,cables};
 }
+// Keep the building edge and its attached details in the same distance
+// band. A cutoff through individual pieces can remove half a window grid.
+export function facadeStations(rows,groups,key){
+  const owners=new Map();
+  for(const {lot,parts} of groups){
+    const near=lot.z+.5*lot.l;
+    for(const row of parts[key]||[])owners.set(row,near);
+  }
+  const stations=Float32Array.from(rows,row=>owners.get(row));
+  if(!stations.every(Number.isFinite))throw Error("Unassigned facade part");
+  return stations;
+}
+function wholeFronts(rows,groups,key,regional,mesh,original){
+  if(regional!=="yards")return null;
+  const stations=facadeStations(rows,groups,key);
+  // These batches share a uniform finish. Keep the original matrix slots
+  // in their stable order and copy the selected runs into the same buffer.
+  if(mesh.instanceColor)throw Error("Expected a single facade finish");
+  return (z,reach)=>{
+    let count=0;
+    for(let i=0;i<stations.length;i++){
+      const at=stations[i];
+      if(at<z-reach||at>z+125)continue;
+      for(let k=0;k<16;k++)mesh.instanceMatrix.array[count*16+k]=original[i*16+k];
+      count++;
+    }
+    mesh.count=count;mesh.instanceMatrix.needsUpdate=true;
+  };
+}
+
 export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const {lots,squares}=districts?districtPlan(seed,half,blocks):{lots:parcels(seed,half,blocks),squares:[]};
   const root=new T.Group(),buildings=new T.Group(),roads=new T.Group(),bridges=new T.Group();
@@ -1013,13 +1043,16 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       inst.computeBoundingSphere();
       const original=inst.instanceMatrix.array.slice();
       let key;
-      streetDetail.push((z,radius)=>{
+      const whole=wholeFronts(rows,shells.map((parts,i)=>({parts,lot:lots[i]})),name,regional,inst,original);
+      streetDetail.push((z,radius,options)=>{
         inst.visible=physical===modules.value&&(name!=="posts"||fitting===measured.value);
         if(!inst.visible)return;
-        const centre=Math.round(z/28)*28;
-        const stamp=centre+"/"+radius;
+        const fit=whole&&options.wholeFront;
+        const centre=fit?Math.round(z/12)*12:Math.round(z/28)*28;
+        const stamp=centre+"/"+radius+"/"+!!fit;
         if(stamp===key)return;
         key=stamp;
+        if(fit)return whole(centre,radius);
         const bound=radius===Infinity?Infinity:89;
         let first=0,end=rows.length;
         while(first<end&&rows[first][2]>centre+bound)first++;
@@ -1040,12 +1073,16 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         if(!rows.length)continue;
         const group=batch(relief,rows,colour,metal),origin=group.instanceMatrix.array.slice();
         group.computeBoundingSphere();let last="";
-        streetDetail.push((z,radius)=>{
+        const whole=wholeFronts(rows,additions.map((parts,i)=>({parts,lot:lots[i]})),key,regional,group,origin);
+        streetDetail.push((z,radius,options)=>{
           group.visible=deepBays.value;
           if(!group.visible)return;
-          const centre=Math.round(z/24)*24,reach=Math.min(255,radius);
-          if(last===centre+"/"+reach)return;
-          last=centre+"/"+reach;
+          const fit=whole&&options.wholeFront;
+          const centre=fit?Math.round(z/12)*12:Math.round(z/24)*24,reach=Math.min(255,radius);
+          const stamp=centre+"/"+reach+"/"+!!fit;
+          if(last===stamp)return;
+          last=stamp;
+          if(fit)return whole(centre,reach);
           let a=0,b=rows.length;
           while(a<b&&rows[a][2]>centre+60)a++;
           while(b>a&&rows[b-1][2]<centre-reach)b--;
@@ -1054,23 +1091,29 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       }
     }
     if((regional==="beacon"||regional==="plots"||regional==="yards")){
-      const wraps=lots.filter(a=>a.row<=1).flatMap(lot=>skyline(lot,regional).sections)
-        .filter(p=>p.shape==="round"&&p.h>3).map(roundReveals);
-      const entries=lots.filter(l=>l.row===0&&l.zone==="marina").map(l=>skyline(l,regional))
-        .filter(a=>a.sections.some(p=>p.shape==="round")).map(a=>marinaEntry(a.sections[0]));
+      const wraps=lots.filter(a=>a.row<=1).flatMap(lot=>skyline(lot,regional).sections
+        .filter(p=>p.shape==="round"&&p.h>3).map(p=>({lot,parts:roundReveals(p)})));
+      const entries=lots.filter(l=>l.row===0&&l.zone==="marina").flatMap(lot=>{
+        const {sections}=skyline(lot,regional);
+        return sections.some(p=>p.shape==="round")?[{lot,parts:marinaEntry(sections[0])}]:[];
+      });
       for(const [field,tone,metal,roughness] of [["glass",0x1e3846,.54,.13],["piers",0x657c81,.77,.24],["rails",0xd4c4aa,.09,.72]]){
-        const rows=wraps.concat(entries).flatMap(r=>r[field]||[]).sort((a,b)=>b[2]-a[2]);
+        const rows=wraps.concat(entries).flatMap(r=>r.parts[field]||[]).sort((a,b)=>b[2]-a[2]);
         if(!rows.length)continue;
         const mesh=batch(relief,rows,tone,metal);
         mesh.material.roughness=roughness;
         const initial=mesh.instanceMatrix.array.slice();
         mesh.computeBoundingSphere();
         let key="";
+        const whole=wholeFronts(rows,wraps.concat(entries),field,regional,mesh,initial);
         streetDetail.push((z,radius,options)=>{
-          const centre=Math.round(z/18)*18,reach=Math.min(radius,231);
+          const fit=whole&&options.wholeFront;
+          const centre=fit?Math.round(z/12)*12:Math.round(z/18)*18,reach=Math.min(radius,231);
           mesh.visible=!!(options.wraps&&deepBays.value);
-          if(!mesh.visible||key===centre+"/"+reach)return;
-          key=centre+"/"+reach;
+          const stamp=centre+"/"+reach+"/"+!!fit;
+          if(!mesh.visible||key===stamp)return;
+          key=stamp;
+          if(fit)return whole(centre,reach);
           let a=0,b=rows.length;
           while(a<b&&rows[a][2]>centre+64)a++;
           while(b>a&&rows[b-1][2]<centre-reach)b--;

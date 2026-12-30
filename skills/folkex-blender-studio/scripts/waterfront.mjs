@@ -331,7 +331,9 @@ export function waterfront(T,lots){
   if(lots[0]?.zone){
     const tiles=publicRealm(lots);
     for(const rows of [tiles.paving,tiles.shade,tiles.accents]){
+      rows.sort((a,b)=>a[2]-b[2]);
       const m=batch(streetSurface,rows,0xffffff);
+      m.computeBoundingSphere();
       m.material.roughness=.84;m.material.metalness=.035;
       m.castShadow=false;m.receiveShadow=true;
     }
@@ -500,7 +502,7 @@ export function waterfront(T,lots){
     obj.position.set(x,y,z);obj.rotation.set(0,0,0);obj.scale.set(w,h,l);obj.updateMatrix();
     mesh.setMatrixAt(i,obj.matrix);
   }
-  return {root,update(t,e){
+  return {root,update(t,e,z=0,quayBack=Infinity){
     supports.visible=!!(e.contact&&e.quay&&e.quays&&e.streets);
     tyres.visible=shade.visible=!!e.contact;
     if(e.contact&&e.life&&e.roads){
@@ -512,6 +514,17 @@ export function waterfront(T,lots){
       shade.instanceMatrix.needsUpdate=tyres.instanceMatrix.needsUpdate=true;
     }
     streetSurface.visible=!!(e.quayPaving&&e.quays&&e.streets&&e.quay&&e.shops);
+    if(streetSurface.visible)for(const mesh of streetSurface.children){
+      // Matrix slots are in route order. Moving the end of the draw range
+      // never reallocates storage or changes a placement.
+      const matrix=mesh.instanceMatrix;
+      let a=0,b=matrix.count;
+      while(a<b){
+        const i=(a+b)>>>1;
+        if(matrix.array[16*i+14]<=z+quayBack)a=i+1;else b=i;
+      }
+      mesh.count=a;
+    }
     approach.visible=!!e.ridgeWalk;
     landing.visible=!!(e.hamlet&&e.inletShape&&e.localStone&&e.outcrops);
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;

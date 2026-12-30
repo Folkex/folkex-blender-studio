@@ -16,7 +16,7 @@ export function start(create){
   const auto=realTime({scene:game.scene,world:game.world,renderer,draw:game.draw});
   for(const layer of game.owned||[])auto.own(layer);
   game.adaptive=true;
-  game.layers.unshift(["reach","Screen limits for rocks, shadows and facades"],["pixels","Projected detail limits"],["balance","Scale effects"]);
+  game.layers.unshift(["routeFit","Route detail and quay limits"],["reach","Screen limits for rocks, shadows and facades"],["pixels","Projected detail limits"],["balance","Scale effects"]);
   let fixed=null;
   const tier=()=>fixed||($("tier").value==="auto"?auto.get():$("tier").value);
   $("tierBox").hidden=$("tuneBox").hidden=!game.adaptive;

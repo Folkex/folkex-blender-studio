@@ -14,13 +14,14 @@ class GalleryTests(unittest.TestCase):
     def test_offline_release_uses_the_published_frames_and_only_expected_members(self):
         from PIL import Image
         pairs = [f"preview/mir-{name}.webp" for name in ("replay", "rally", "harbour", "pursuit", "forest")]
-        pairs.extend(f"preview/mir-{n}.webp" for n in range(37, 141))
+        pairs.extend(f"preview/mir-{n}.webp" for n in range(37, 156))
         pages = ["index.html"] + [name + "/index.html" for name in ("flight", "rally", "coast", "chase")]
         licenses = ["Folkex-MIT.txt", "Three-MIT.txt"]
         with zipfile.ZipFile(ROOT / "downloads/make-it-real-gallery.zip") as bundle:
+            self.assertEqual(len(pairs), 124)
             self.assertCountEqual(bundle.namelist(), pairs + pages + licenses)
             self.assertIn(b"Rock Face 03", bundle.read("index.html"))
-            for label in [b"0.140", b"Rocky Terrain 02", b"Sandy Gravel 02", b"#from-0125-to-0140"]:
+            for label in [b"0.155", b"Rocky Terrain 02", b"Sandy Gravel 02", b"#from-0140-to-0155"]:
                 self.assertIn(label, bundle.read("index.html"))
             for name in pairs:
                 original = (ROOT / "docs" / name).with_suffix(".png")

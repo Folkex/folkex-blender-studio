@@ -25,18 +25,19 @@ export function policy(scene,level,flags,projection={}){
   // Trim only the detail tier of distant features. Keep the previous host
   // caps at high density, and never lower the Ultra reference tier.
   const trim=!!(project&&f.reach);
+  const fit=!!(trim&&f.routeFit);
   const limit=(width,floor,cap)=>Math.min(cap,Math.max(floor,featureReach(width,[2.28,1.58,1.09][i],optics)));
   if(project&&scene==="rally")base.boughLimit=Math.max(22,featureReach(.088,[2.36,1.58,1.08][i],optics));
-  if(trim&&scene==="rally")base.boughLimit=limit(.072,22,base.boughLimit);
+  if(trim&&scene==="rally")base.boughLimit=limit(fit?.061:.072,22,base.boughLimit);
   if(scene==="chase"){
-    if(trim){base.shadowEnd=limit(.17,45,110);base.filterRelief=true}
+    if(trim){base.shadowEnd=limit(fit?.145:.17,45,110);base.filterRelief=true}
     if(i===0){f.cover=false;f.light=false;f.river=false;f.mist=false}
     if(i===1)f.river=false;
     if(f.range&&i<2)f.stratum=false;
     if(f.compact&&f.range&&i<3)return {
-      ...base,rockBands:trim?[limit(.72,214,[285,411,563][i]),limit(.31,90,[122,181,263][i])]:
+      ...base,rockBands:trim?[limit(fit?.61:.72,214,[285,411,563][i]),limit(fit?.26:.31,90,[122,181,263][i])]:
         [[285,122],[411,181],[563,263]][i],
-      stoneReach:trim?limit(.18,51,[72,105,151][i]):[72,105,151][i],
+      stoneReach:trim?limit(fit?.155:.18,51,[72,105,151][i]):[72,105,151][i],
       trees:project?Math.min([.28,.43,.72][i],Math.max(26,featureReach(.156,[2.74,1.79,1.13][i],optics))/165):[.28,.43,.72][i],wing:[.23,.5,.8][i],fog:["low","low","medium"][i],
       strength:[0,.57,.72][i],bloom:[0,0,.14][i]};
     return {...base,rockBands:f.range?[[320,142],[488,226],[685,314],[810,415]][i]:null,
@@ -48,7 +49,10 @@ export function policy(scene,level,flags,projection={}){
     if(i===0){f.reflections=false;f.life=false;f.rooms=false;f.streets=false}
     if(f.range&&i===0)f.outcrops=false;
     const frontage=project?Math.min([84,144,231][i],Math.max(56,featureReach(.19,[2.01,1.25,.88][i],optics))):f.compact&&f.range?[84,144,231,494][i]:(f.range?[99,168,306,494]:[125,213,362,525])[i];
-    return {...base,grid:i,castPort:i>=2,frontage:trim?limit(.143,56,frontage):frontage};
+    // Preserve the continuous shoreline ahead. Trim paving that is behind
+    // the chase camera with room for bridge views and reflected geometry.
+    if(fit)base.quayBack=Math.max(142,limit(.26,142,247));
+    return {...base,grid:i,castPort:i>=2,frontage:trim?limit(fit?.122:.143,56,frontage):frontage};
   }
   if(f.range&&i===0)f.outcrops=false;
   if(i===0){f.shadows=false;f.reflection=false;f.beams=false}

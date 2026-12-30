@@ -90,8 +90,8 @@ export function create(T,renderer){
     const revised=!!(varied&&e.quarters&&e.shapes&&e.districtForm&&e.beacon&&e.parcels);
     blocks.root.visible=promenade.root.visible=false;
     if(varied){
-      port.root.visible=false;district.update(e,z,quality.frontage,t);
-      (revised?blocks:promenade).update(t,e);
+      port.root.visible=false;district.update({...e,wholeFront:quality.quayBack!==undefined},z,quality.frontage,t);
+      (revised?blocks:promenade).update(t,e,z,quality.quayBack);
     }
     else{promenade.root.visible=false;city.update(e);port.update(t,e)}
     const split=!!(e.outcrops&&e.localStone&&e.inletShape);

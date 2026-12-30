@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.155.0 · Route detail limits and the 124-pair gallery · 30 December 2026
+
+- The three routes use projected distances for rock fragments, tree shadows, winter tips and facade detail. The quay reuses the full tile buffer and stops drawing the section behind the approach.
+- Keep window grids together at the edge of a plot. Verify the [three cumulative comparisons](docs/interactive.md#from-0140-to-0155), [extracted gallery, live controls and recovery checks](docs/interactive.md#0155-desktop-and-input-checks).
+- [Matched image, film and timings](docs/interactive.md#v155).
+
 ## 0.154.0 · River fragment budgets and repeatability probes · 30 December 2026
 
 - Small river fragments taper towards their anchors at distance. Near rocks retain their placements. A source-colour probe separates redraw differences from final screen changes.

@@ -1141,3 +1141,56 @@ node examples/make-it-real/measure-quality.cjs build/play140/chase build/soak140
 ```
 
 Repeat the route checks for `coast` and `rally` with distinct output files. For sustained tests, measure-quality.cjs samples whole-system busy time every 20 s. The source comparison predates those counters. The comparison runs check both the retained original and the immediate predecessor. The film alone cannot establish 60 Hz performance. Time a fresh browser without capture. Report cold and warm returns separately even when they differ by only one channel step.
+
+## Using Make It Real 0.155 in a host
+
+Use [the host setup](#using-make-it-real-0140-in-a-host) and the [matched route films](../../docs/interactive.md#from-0140-to-0155). Start with an editable copy of the environment. Keep the simulation, input, collision queries, actor poses, field of view, exposure, render size and HUD fixed. Bind the following visual layers in order. The switches are names in the runnable examples. Supply your own terrain, survey coordinates, source maps and wheel history when adapting them.
+
+| Versions | Switches | Connect and verify |
+| --- | --- | --- |
+| 0.141–0.143 | `riverScarps`, `bankJoints`, `riverFinish` | Use the signed centreline and measured bank sections. Tie rubble to specific faces and the same geological bedding. Include instancing transforms in depth checks. Inspect the waterline, reflection and target at 0.4, 4.9, 6 and 16.7 s. |
+| 0.144–0.145 | `sprayDepth`, `forestEdge` | Match the wind and branch cuts in the colour and depth passes. Sample roots on the final rendered surface. Check crown gaps and saturation at 16.7 s. |
+| 0.146–0.148 | `seaSteps`, `ridgeWalk`, `yards` | Use one shore for both water views. Survey the boardwalk along its length, including the door and gable heights. Feed the finished plot sections to the skyline and both reflection profiles. |
+| 0.149–0.151 | `skinWear`, `suiteLights`, `quayPaving` | Carry window coordinates across material, room and reflection views. Use the same lots and planting points for footings, doors, paths and shadow strips. Recheck the traffic lanes. |
+| 0.152–0.153 | `cutBanks`, `treadBreak` | Account for every selectable trunk position before placing rocks. Bind four wheel trails in road coordinates. Compare the roughness at 10.4 s and check each plume with live steering and braking. |
+| 0.154–0.155 | `bankBudget`, `routeFit` | Supply bank station in metres and the actual projection. Pass signed world Z and `quality.quayBack` to the quay update. Set `wholeFront` on the active district when this range is present. Select an entire lot at its near edge so the window grid stays intact. Use `balance`, `range`, `compact`, `pixels` and `reach` for route limits. Keep Ultra as the full reference. |
+
+Check the [measured costs](../../docs/interactive.md#0155-desktop-and-input-checks) on each target display. Select Auto for measured adaptation or lock High for paired tests. If a layer breaks the approach, disable it, restore the preceding settings and replay the whole route. Disable `routeFit` to recover the 0.154 distances and `bankBudget` to recover the complete fragment batch. Return to the original with B. Dispose owned meshes before their shared materials.
+
+### Rebuild the 0.155 evidence
+
+Use the [dependencies and timing protocol](#release-comparisons). Run from a 0.155 checkout in fresh folders. Individual earlier pair commands require that release's checkout and the base listed in its record. A historical still can also specify both trusted Git revisions. The corrected 0.142 depth check below reads both versions from Git.
+
+```sh
+node examples/make-it-real/verify-bank.mjs
+node examples/make-it-real/verify-stands.mjs
+node examples/make-it-real/verify-channel.mjs
+node examples/make-it-real/verify-inlet.mjs
+node examples/make-it-real/verify-roots.mjs
+node examples/make-it-real/compare-release.cjs chase build/river142 539ac14a7f6d 0.142.0 9.8 bankJoints --still afe6c4f7038e
+node examples/make-it-real/compare-release.cjs chase build/p155 9212c3be44ca 0.155.0 6 routeFit
+node examples/make-it-real/compare-release.cjs coast build/step155coast 9212c3be44ca 0.155.0 6.5 routeFit
+node examples/make-it-real/compare-release.cjs rally build/step155rally 9212c3be44ca 0.155.0 8.1 routeFit
+node examples/make-it-real/compare-release.cjs chase build/all155chase d84fb9d48d16 0.155.0 0.4 riverScarps --motion
+node examples/make-it-real/compare-release.cjs coast build/all155coast d84fb9d48d16 0.155.0 3.9 yards --motion
+node examples/make-it-real/compare-release.cjs rally build/all155rally d84fb9d48d16 0.155.0 8.1 cutBanks --motion
+python -B examples/make-it-real/gallery.py build/distribution155
+python -B -m zipfile -e build/distribution155.zip build/play155
+node examples/make-it-real/verify-gallery.cjs build/play155
+node examples/make-it-real/verify-resources.cjs build/play155/chase
+node examples/make-it-real/verify-scenes.cjs build/play155 --route=chase
+node examples/make-it-real/verify-scenes.cjs build/play155 --warmup
+node examples/make-it-real/verify-scenes.cjs build/play155 --shared --warmup
+node examples/make-it-real/diagnose-pixels.cjs build/play155 chase --static
+node examples/make-it-real/diagnose-pixels.cjs build/play155 chase --isolate
+node examples/make-it-real/diagnose-pixels.cjs build/play155 rally --isolate
+node examples/make-it-real/diagnose-pixels.cjs build/play155 rally --ice
+node examples/make-it-real/verify-touch.cjs build/play155/chase
+node examples/make-it-real/measure-quality.cjs build/play155/chase build/tier155-chase.json
+node examples/make-it-real/measure-quality.cjs build/play155/chase build/auto155-chase.json --auto-only
+node examples/make-it-real/measure-quality.cjs build/play155/chase build/soak155-chase.json --sustained
+```
+
+Repeat the per-route cold, touch and timing checks on coast and rally. Extract the [0.140 archive](https://github.com/Folkex/folkex-blender-studio/blob/d84fb9d48d165d4e2abb929f7980aa4fffa8e661/downloads/make-it-real-gallery.zip) separately to `build/play140`. Run `node examples/make-it-real/verify-inputs.cjs build/play140 build/play155` for a 1,200-step live input comparison per route. The demo's boundary contacts and 20 s cap are local to this controller. Repeat collisions, timing and steering in the target game. Keep phone performance, thermals and input latency open until measured on physical hardware.
+
+Keep the first cold result even if a subsequent run passes. The isolation command reads the perspective colour target and the final screen independently. It does not read the depth buffer. A clean sample cannot guarantee bitwise stability across drivers. Keep these readbacks outside timing runs.

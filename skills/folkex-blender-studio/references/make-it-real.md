@@ -400,6 +400,16 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **River fragment budgets and repeatability probes.** Use bankBudget with range, balance and compact. Supply the distance travelled in valley metres and quality.stoneReach to bankFragments.update. Pass zero reach for the full batch. Run diagnose-pixels.cjs on a separate browser with --isolate to compare perspective colour and the final screen. Keep cold results and time without readback. [See 0.154.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v154).
 
+### River, coast and winter integration
+
+[0.155 setup and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0155-in-a-host) · [Matched films and images](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0140-to-0155) · [Device and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0155-desktop-and-input-checks).
+
+Start at a problem the player can see. Inspect the near wall in unlit geometry, test the curved channel along whole faces and include the instance matrix when checking debris depth. Use the same indexed surface to place plants. Verify every root state that a player can select. In towns, derive room grids, roof sections and reflection profiles from the same lot plan. Carry each tyre history into the snow shader without modifying the controller.
+
+Compare locked High on one route with capture off. Log a first reference and a separate warmed reference. If screen pixels drift, read the scene colour before post-processing in a separate test and repeat with one layer disabled per fresh browser. Report the full-scene repeat alongside the isolated tests. Verify the pose, HUD, contact events and finish time independently. Test the target host and phone before claiming production performance.
+
+**Route detail limits and the 124-pair gallery.** Enable routeFit with reach, balance, range, pixels and compact. Supply the drawing buffer height and effective field of view. Pass the signed world Z and quality.quayBack to waterfront.update. Enable wholeFront on the active yards district when quality.quayBack is set to retain complete window grids. Ultra retains the full reference. Keep simulation, controls and HUD independent of the projection and restore the preceding settings to compare. [See 0.155.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v155).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

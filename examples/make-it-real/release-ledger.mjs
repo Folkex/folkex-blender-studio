@@ -11821,5 +11821,155 @@ export const releases=[
         "frames": 489
       }
     ]
+  },
+  {
+    "id": "155",
+    "topic": "Mountain pursuit",
+    "name": "Route detail limits and the 124-pair gallery",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.155.0",
+    "before": "0.154.0",
+    "after": "0.155.0",
+    "note": "The three routes use projected distances for rock fragments, tree shadows, winter tips and facade detail. The quay reuses the full tile buffer and stops drawing the section behind the approach.",
+    "tip": "Watch the lead aircraft through the opening at 6 s. Compare the nearest rocks at 0.4 and 4.9 s, then check the branch tips, glass and pavement in the additional routes.",
+    "base": "9212c3be44ca",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 9.9,
+        "overBudget": 1,
+        "frames": 3061
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 9.9,
+        "overBudget": 2,
+        "frames": 3144
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 7.1,
+          "overBudget": 0,
+          "frames": 3227,
+          "systemBusy": 32.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 9.9,
+          "overBudget": 1,
+          "frames": 3061,
+          "systemBusy": 29.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 2919,
+          "systemBusy": 33.4
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 9.9,
+          "overBudget": 2,
+          "frames": 3144,
+          "systemBusy": 39
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 9.9,
+          "overBudget": 1,
+          "frames": 3167,
+          "systemBusy": 34.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2878,
+          "systemBusy": 30.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 212,
+        "triangles": 2605721,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 212,
+        "triangles": 2580581,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2851
+      },
+      "intervals": 2851,
+      "median": 6.7,
+      "p95": 10,
+      "missed": 2
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 1582,
+        "peak": 2
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1102
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 956
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 573
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 510
+      }
+    ]
   }
 ];

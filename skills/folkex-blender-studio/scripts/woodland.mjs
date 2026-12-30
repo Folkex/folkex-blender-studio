@@ -136,25 +136,55 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
   const root=new T.Group(),time={value:0},noise=field(390),chunks=new Map();
   const leaf=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.91});
   const depth=new T.MeshDepthMaterial({side:T.DoubleSide,depthPacking:T.RGBADepthPacking});
+  const branchGaps={value:false};
   const projected={value:[0,0,0]},limit={value:Math.min(1e8,sideLimit)};
   leaf.onBeforeCompile=depth.onBeforeCompile=s=>{
     s.uniforms.pineView=projected;s.uniforms.sideLimit=limit;
-    s.uniforms.pineClock=time;
-    s.vertexShader="uniform vec3 pineView; uniform float sideLimit; attribute float farCrown; varying vec2 treeBlend; uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
+    s.uniforms.pineClock=time;s.uniforms.branchGaps=branchGaps;
+    s.vertexShader="uniform bool branchGaps; varying vec4 twig; uniform vec3 pineView; uniform float sideLimit; attribute float farCrown; varying vec2 treeBlend; uniform float pineClock;\n"+s.vertexShader.replace("#include <begin_vertex>",`
       #include <begin_vertex>
       vec2 base=instanceMatrix[3].xz;
       float gust=sin(dot(base,vec2(.13,.037))+pineClock*1.61);
+      // Work in the original Blender crown frame. Keep the trunk and distant hull fixed.
+      twig=vec4(position,0.);
+      if(branchGaps&&farCrown<.5){
+        float gap=length(vec2(base.x,-base.y-pineView.x));
+        float nearWeight=1.-smoothstep(78.,174.,gap);
+        float arm=smoothstep(.019,.165,length(position.xz))*nearWeight;
+        float key=dot(base,vec2(.137,.231));
+        float angle=dot(position.xz,vec2(18.,-13.))+key;
+        float tip=sin(angle+position.y*42.)*.65+.35*sin(23.*position.z+key);
+        transformed.y+=arm*(.059*tip-.023);
+        transformed.xz*=1.+arm*(.21*sin(angle*1.24+position.y*9.)-.06);
+        twig.w=arm;
+      }
       transformed.xz+=vec2(.011,.006)*gust*pow(max(position.y,0.),2.);
       float threshold=pineView.y*clamp(length(instanceMatrix[1].xyz)/10.,.75,1.21);
       float travel=max(-base.y-pineView.x,abs(base.x)>sideLimit?1.e6:-1.e6);
       treeBlend=vec2(farCrown,pineView.z>0.?smoothstep(threshold-18.,threshold+18.,travel):-1.);
     `);
-    s.fragmentShader="varying vec2 treeBlend;\n"+s.fragmentShader.replace("#include <clipping_planes_fragment>",`
+    s.fragmentShader="varying vec4 twig; varying vec2 treeBlend;\n"+s.fragmentShader.replace("#include <clipping_planes_fragment>",`
       #include <clipping_planes_fragment>
+      if(twig.w>.01){
+        // Window clusters follow the spray, not the screen. Suppress fine cuts under minification.
+        vec2 strand=vec2(twig.x+twig.z*.68,twig.y-.37*twig.x+.65*twig.z)*81.;
+        float detail=1.-smoothstep(.4,1.7,length(fwidth(strand)));
+        float split=sin(strand.x*1.45+sin(strand.y))*.51+.49*sin(strand.y*1.71+strand.x*.39);
+        if(split>1.-.53*twig.w*detail)discard;
+      }
       if(treeBlend.y>=0.){
         float sampleKey=fract(52.982*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));
         if((treeBlend.x>.5)!=(sampleKey<treeBlend.y))discard;
       }`);
+  };
+  const previous=leaf.onBeforeCompile;
+  leaf.onBeforeCompile=s=>{
+    previous(s);
+    s.fragmentShader=s.fragmentShader.replace("#include <color_fragment>",`
+      #include <color_fragment>
+      float endLight=twig.w*(.31+.69*clamp(twig.y,0.,1.));
+      diffuseColor.rgb*=mix(vec3(1.),vec3(1.52,1.29,.94),endLight);
+    `);
   };
   const shapes=[crown(T),crown(T,false)];
   for(const g of shapes){
@@ -224,7 +254,8 @@ export function woodland(T,points,{snow=0,sideLimit=Infinity,palette=null,breadt
       trees,original:mesh.instanceMatrix.clone(),planted:false,kind:Math.floor(noise(k,75)*2.72)});
   }
   const packs=canopyBatches(T,root);
-  return {root,update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false,shadowEnd=110){
+  return {root,sprays(enabled){branchGaps.value=!!enabled},
+    update(seconds,d,enabled=true,range=1,needles=false,sites=false,families=false,transition=false,compact=false,shadowEnd=110){
     const blend=transition&&sites&&families&&needles;
     projected.value=[d,165*range,blend?1:0];
     root.visible=enabled;time.value=seconds;

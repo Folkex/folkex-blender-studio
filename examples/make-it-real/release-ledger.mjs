@@ -10170,5 +10170,156 @@ export const releases=[
         "frames": 296
       }
     ]
+  },
+  {
+    "id": "144",
+    "topic": "Mountain pursuit",
+    "name": "Uneven branch tips and crown gaps",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.144.0",
+    "before": "0.143.0",
+    "after": "0.144.0",
+    "note": "Near conifers flex away from the trunk by branch depth and tree position. Small clustered openings separate the needle sprays as a tree passes the wing.",
+    "tip": "Inspect the pine on the right at 0.4 s with motion blur disabled, then watch the approach to 4.9 s. Tall distant crowns still simplify.",
+    "base": "cd7e218ecf11",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 199,
+        "frames": 1435
+      },
+      {
+        "medianMs": 13.4,
+        "p95Ms": 19.9,
+        "overBudget": 299,
+        "frames": 1398
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 125,
+          "frames": 1582,
+          "systemBusy": 99.6
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 199,
+          "frames": 1435,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 134,
+          "frames": 1485,
+          "systemBusy": 99.3
+        }
+      ],
+      [
+        {
+          "medianMs": 13.4,
+          "p95Ms": 19.9,
+          "overBudget": 299,
+          "frames": 1398,
+          "systemBusy": 99.8
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.8,
+          "overBudget": 228,
+          "frames": 1427,
+          "systemBusy": 99.9
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 20,
+          "overBudget": 302,
+          "frames": 1348,
+          "systemBusy": 99.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 224,
+        "triangles": 3514564,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 224,
+        "triangles": 3514564,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 161,
+        "medium": 1800
+      },
+      "intervals": 1961,
+      "median": 10,
+      "p95": 16.6,
+      "missed": 93
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 20.1,
+        "frames": 359
+      },
+      {
+        "level": "medium",
+        "p95Ms": 16.7,
+        "frames": 369
+      },
+      {
+        "level": "high",
+        "p95Ms": 20,
+        "frames": 255
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20.1,
+        "frames": 239
+      }
+    ]
   }
 ];

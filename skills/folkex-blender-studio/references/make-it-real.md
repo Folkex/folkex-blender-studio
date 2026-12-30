@@ -378,6 +378,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Shared mineral beds and damp edges.** Toggle riverFinish on the valley outcrop surfaces, including the bank material. Reuse calibrated pigment, height and roughness in world metres. Compare the stone channels at fixed exposure before editing the vegetation. A bright patch that survives removal of the cover belongs to another layer. [See 0.143.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v143).
 
+**Uneven branch tips and crown gaps.** Use woodland.sprays with the original Blender crown kit and detailed branches enabled. Keep displacement zero around the trunk and fade it before the distant crown. The same local coordinates guide silhouette cuts in the color and shadow passes. Suppress tiny holes under minification to limit flicker. [See 0.144.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v144).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

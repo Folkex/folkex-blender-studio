@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.144.0 · Uneven branch tips and crown gaps · 30 December 2026
+
+- Near conifers flex away from the trunk by branch depth and tree position. Small clustered openings separate the needle sprays as a tree passes the wing.
+- [Matched image, film and timings](docs/interactive.md#v144).
+
 ## 0.143.0 · Shared mineral beds and damp edges · 30 December 2026
 
 - Wall faces and loose fragments now sample one inclined mineral field. Soil and moss collect on upward ledges. Water darkens the rock and changes the width of its highlights.

@@ -119,6 +119,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.141.0](#v141) | Undercut walls at river level | [Still](preview/mir-141.png) · [Movie](video/mir-141.mp4?raw=1) | 16.6 → 13.4 |
 | [0.142.0](#v142) | Oblique fractures and anchored rubble | [Still](preview/mir-142.png) · [Movie](video/mir-142.mp4?raw=1) | 13.4 → 13.3 |
 | [0.143.0](#v143) | Shared mineral beds and damp edges | [Still](preview/mir-143.png) · [Movie](video/mir-143.mp4?raw=1) | 13.5 → 16.6 |
+| [0.144.0](#v144) | Uneven branch tips and crown gaps | [Still](preview/mir-144.png) · [Movie](video/mir-144.mp4?raw=1) | 16.7 → 19.9 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4223,3 +4224,57 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `riverFinish` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check143 afe6c4f7038e 0.143.0 16.7 riverFinish`.
 
 ![Shared mineral beds and damp edges at 16.7 s, 0.142.0 left and 0.143.0 right](preview/mir-143.png)
+
+<a id="v144"></a>
+
+## 0.144.0 · Uneven branch tips and crown gaps
+
+**[chase · 20 s comparison video](video/mir-144.mp4?raw=1)** · 0.143.0 → 0.144.0 · Still at 0.4 s.
+
+Near conifers flex away from the trunk by branch depth and tree position. Small clustered openings separate the needle sprays as a tree passes the wing. Inspect the pine on the right at 0.4 s with motion blur disabled, then watch the approach to 4.9 s. Tall distant crowns still simplify.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.143.0 | 13.3 | 16.7 | 199 / 1435 | 3,514,564 | 224 | 100.0% |
+| 0.144.0 | 13.4 | 19.9 | 299 / 1398 | 3,514,564 | 224 | 99.8% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.143.0 | 1 | 13.3 | 16.7 | 125 / 1582 | 99.6% |
+| 0.143.0 | 2 | 13.3 | 16.7 | 199 / 1435 | 100.0% |
+| 0.143.0 | 3 | 13.3 | 16.7 | 134 / 1485 | 99.3% |
+| 0.144.0 | 1 | 13.4 | 19.9 | 299 / 1398 | 99.8% |
+| 0.144.0 | 2 | 13.3 | 16.8 | 228 / 1427 | 99.9% |
+| 0.144.0 | 3 | 13.4 | 20.0 | 302 / 1348 | 99.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 20.1 ms (359 frames) · Medium 16.7 ms (369 frames) · High 20.0 ms (255 frames) · Ultra 20.1 ms (239 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.6 ms with 93 late intervals in 1961. Tier counts {'high': 161, 'medium': 1800}.
+
+[2.6 s](preview/mir-144-at-2.6.png) · [4.9 s](preview/mir-144-at-4.9.png) · [0.4 s without blur](preview/mir-144-sharp-0.4.png) · [2.6 s without blur](preview/mir-144-sharp-2.6.png) · [4.9 s without blur](preview/mir-144-sharp-4.9.png)
+
+At 0.4 s, 22,660 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The branch pass reuses the existing planted matrices, branch meshes and depth material. The still has the same draw and triangle counts on both sides. The fragment test adds shader work even when the geometry counts stay fixed.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 87 / 1602 | high 1602 | 59,484,120 |
+| 40 | 13.4 | 18 / 2101 | high 2101 | 59,484,120 |
+| 60 | 13.4 | 10 / 2266 | high 2266 | 59,484,120 |
+| 80 | 13.3 | 5 / 2455 | high 2455 | 59,484,120 |
+| 100 | 16.7 | 115 / 1725 | high 1725 | 59,484,120 |
+| 120 | 16.7 | 153 / 1491 | high 1491 | 59,484,120 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `sprayDepth` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check144 cd7e218ecf11 0.144.0 0.4 sprayDepth`.
+
+![Uneven branch tips and crown gaps at 0.4 s, 0.143.0 left and 0.144.0 right](preview/mir-144.png)

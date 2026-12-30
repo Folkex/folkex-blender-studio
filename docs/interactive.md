@@ -120,6 +120,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.142.0](#v142) | Oblique fractures and anchored rubble | [Still](preview/mir-142.png) · [Movie](video/mir-142.mp4?raw=1) | 13.4 → 13.3 |
 | [0.143.0](#v143) | Shared mineral beds and damp edges | [Still](preview/mir-143.png) · [Movie](video/mir-143.mp4?raw=1) | 13.5 → 16.6 |
 | [0.144.0](#v144) | Uneven branch tips and crown gaps | [Still](preview/mir-144.png) · [Movie](video/mir-144.mp4?raw=1) | 16.7 → 19.9 |
+| [0.145.0](#v145) | Broken moss cushions and sheltered ground cover | [Still](preview/mir-145.png) · [Movie](video/mir-145.mp4?raw=1) | 13.4 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -4278,3 +4279,57 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `sprayDepth` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check144 cd7e218ecf11 0.144.0 0.4 sprayDepth`.
 
 ![Uneven branch tips and crown gaps at 0.4 s, 0.143.0 left and 0.144.0 right](preview/mir-144.png)
+
+<a id="v145"></a>
+
+## 0.145.0 · Broken moss cushions and sheltered ground cover
+
+**[chase · 20 s comparison video](video/mir-145.mp4?raw=1)** · 0.144.0 → 0.145.0 · Still at 6 s.
+
+Short moss clusters break up the bright pads under the pines. Brush gathers in damp patches and thins over open chutes. Leaf litter darkens sheltered shelves. Watch the right bank at 6 s. The large yellow-green wedges give way to darker, irregular ground cover. Look for exposed ground as the bank turns at 16.7 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.144.0 | 9.9 | 13.4 | 20 / 2276 | 2,825,115 | 212 | 68.9% |
+| 0.145.0 | 9.9 | 13.3 | 8 / 2290 | 2,903,261 | 212 | 64.3% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.144.0 | 1 | 13.3 | 16.7 | 158 / 1677 | 90.0% |
+| 0.144.0 | 2 | 6.7 | 13.3 | 8 / 2470 | 62.7% |
+| 0.144.0 | 3 | 9.9 | 13.4 | 20 / 2276 | 68.9% |
+| 0.145.0 | 1 | 13.3 | 16.7 | 243 / 1465 | 97.2% |
+| 0.145.0 | 2 | 6.7 | 13.3 | 1 / 2394 | 72.5% |
+| 0.145.0 | 3 | 9.9 | 13.3 | 8 / 2290 | 64.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (698 frames) · Medium 10.0 ms (571 frames) · High 13.4 ms (442 frames) · Ultra 16.6 ms (365 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 25 late intervals in 1983. Tier counts {'high': 1983}.
+
+[4.9 s](preview/mir-145-at-4.9.png) · [9.8 s](preview/mir-145-at-9.8.png) · [16.7 s](preview/mir-145-at-16.7.png) · [0.145 with cover off at 16.7 s](preview/mir-145-bare.png)
+
+At 6 s, 70,626 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Using the 0.143 color mask on the same right-hand rectangle at 6 s, 6,024 pixels in 0.144 and 878 in 0.145 fall in the bright green range. At 16.7 s the count changes from 909 to 679. Lighting, motion and projected area all affect these counts. The planted surface check measures full-resolution support independently. The independent geometry check sampled 87,776 new ground-cover pivots and 15,824 mountain tree roots. Maximum distances to the detailed bank were 0.156 and 0.148 mm respectively, rounded up. Desktop touch layout and orientation checks passed.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.4 | 11 / 2298 | high 2298 | 66,155,096 |
+| 40 | 13.3 | 7 / 2318 | high 2318 | 66,155,096 |
+| 60 | 13.3 | 6 / 2413 | high 2413 | 66,155,096 |
+| 80 | 13.3 | 11 / 2393 | high 2393 | 66,155,096 |
+| 100 | 16.6 | 79 / 1915 | high 1915 | 66,155,096 |
+| 120 | 16.7 | 225 / 1462 | high 1462 | 66,155,096 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `forestEdge` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check145 81d3e045c96a 0.145.0 6 forestEdge`.
+
+![Broken moss cushions and sheltered ground cover at 6 s, 0.144.0 left and 0.145.0 right](preview/mir-145.png)

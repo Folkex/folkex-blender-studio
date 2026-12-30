@@ -5,7 +5,7 @@
 import * as T from "three";
 import assert from "node:assert/strict";
 import {highlands,bedding,ridgeline} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
-import {montaneStands} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
+import {understory,montaneStands} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 const bend=d=>20*Math.sin(d*.011)+32*Math.sin(d*.0052);
 const valley=highlands(T,bend,{scarps:true,profile:true,skyline:ridgeline()});
 const beds=bedding(valley,bend,true);
@@ -50,4 +50,18 @@ for(const mesh of stands.root.children){
 assert.equal(tested,stands.count);
 assert.ok(low>0&&tall>0);
 console.log(JSON.stringify({tested,low,tall,maxDistance}));
-stands.dispose();beds.dispose();valley.dispose();
+const herbs=understory(T,banks,859,"river",true,true);
+let contact=0,farthest=0;
+for(const mesh of herbs.root.children)for(let i=0;i<mesh.count;i++){
+  mesh.getMatrixAt(i,m);p.setFromMatrixPosition(m);
+  let nearest=Infinity;
+  for(const [v,a,b,c] of bins.get(key(p.x,p.z))??[]){
+    face.a.fromBufferAttribute(v,a);face.b.fromBufferAttribute(v,b);face.c.fromBufferAttribute(v,c);
+    nearest=Math.min(nearest,face.closestPointToPoint(p,q).distanceTo(p));
+  }
+  assert.ok(nearest<.001&&p.y>.65);
+  farthest=Math.max(nearest,farthest);contact++;
+}
+assert.equal(contact,herbs.audit.grass+herbs.audit.brush+herbs.audit.moss);
+assert.ok(contact>0);console.log(JSON.stringify({contact,farthest}));
+herbs.dispose();stands.dispose();beds.dispose();valley.dispose();

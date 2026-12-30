@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.145.0 · Broken moss cushions and sheltered ground cover · 30 December 2026
+
+- Short moss clusters break up the bright pads under the pines. Brush gathers in damp patches and thins over open chutes. Leaf litter darkens sheltered shelves.
+- [Matched image, film and timings](docs/interactive.md#v145).
+
 ## 0.144.0 · Uneven branch tips and crown gaps · 30 December 2026
 
 - Near conifers flex away from the trunk by branch depth and tree position. Small clustered openings separate the needle sprays as a tree passes the wing.

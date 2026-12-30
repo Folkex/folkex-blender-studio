@@ -38,7 +38,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls["rf_"+name]={value:maps[name]};
   }
   const extra=maps.substrate;
-  controls.groundCover={value:false};controls.riverFinish={value:false};
+  controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
   for(const key of ["runoff","iron","polish","growth"])controls[key]={value:false};
   if(extra){
@@ -63,7 +63,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool struck,geology,bankStone,tide,facies,washEdge,runoff,iron,polish,growth;
       uniform int rockView;
       uniform float stoneSpan,province,worldMetre;
-      uniform bool fabric,chutes,tideline,filterRelief,riverFinish;
+      uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge;
       uniform sampler2D rf_colour,rf_relief,rf_surface;
       ${extra?`uniform bool groundCover;
       uniform vec2 mapRate;
@@ -326,6 +326,13 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           vec3 strataTint=mix(slate,dust,ledge*.78);
           strataTint=mix(strataTint,vec3(.062,.084,.043)*(.74+.53*props.r),moss);
           strataTint*=mix(1.,.63,seam*.83)*(1.-.54*moisture);
+          if(forestEdge){
+            float matting=smoothstep(.28,.78,bedrock.b+.25*props.r);
+            float topsoil=smoothstep(.69,.95,axis.y)*smoothstep(1.5,6.,site.y);
+            vec3 duff=mix(vec3(.079,.054,.035),vec3(.042,.066,.037),matting);
+            strataTint=mix(strataTint,duff*(.5+.78*pore),topsoil);
+            diffuseColor.rgb*=mix(1.,.68,topsoil*extent);
+          }
           float coverage=extent*(bankStone?.9:mix(.94,.53,up));
           diffuseColor.rgb=mix(diffuseColor.rgb,strataTint,coverage);
           roughnessFactor=mix(roughnessFactor,mix(.58+.19*props.g+.15*ledge,.2+.12*pore,moisture),coverage);
@@ -351,7 +358,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;
     controls.chutes.value=!!surface.chutes;
-    controls.fabric.value=!!surface.fabric;controls.riverFinish.value=!!surface.riverFinish;
+    controls.fabric.value=!!surface.fabric;controls.riverFinish.value=!!surface.riverFinish;controls.forestEdge.value=!!surface.forestEdge;
     controls.groundCover.value=!!ground;controls.washEdge.value=!!ripple;
     controls.facies.value=!!layers;controls.tide.value=!!shore;
     controls.struck.value=!!on;controls.geology.value=!!blend;

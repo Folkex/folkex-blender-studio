@@ -340,7 +340,7 @@ async function run(){
         fs.writeFileSync(path.join(out,mode+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="riverFinish"){
+    if(effect==="riverFinish"||effect==="forestEdge"){
       // Identify strong green patches with and without understory at a fixed pose.
       for(const enabled of [true,false]){
         const frame=await page.evaluate(enabled=>{

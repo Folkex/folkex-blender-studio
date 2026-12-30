@@ -246,3 +246,13 @@ test("snow mass deforms both shadow and visible fir passes without changing the 
   assert.equal(view.uniforms.loadedFir.value,false);
   controller.dispose();
 });
+
+test("Forest edge cushions stay low with open tips and subdued vertex color",async()=>{
+  const {groundHabit}=await import("../skills/folkex-blender-studio/scripts/woodland.mjs");
+  const edge=groundHabit("moss",true),old=groundHabit("moss");
+  assert.equal(edge.vertices.length,edge.rgb.length);
+  assert.ok(Math.max(...edge.rgb)<Math.max(...old.rgb));
+  const heights=edge.vertices.filter((_,i)=>i%3===1);
+  assert.ok(Math.min(...heights)<0&&Math.max(...heights)<.42);
+  assert.ok(new Set(heights).size>4);
+});

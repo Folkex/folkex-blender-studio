@@ -10321,5 +10321,155 @@ export const releases=[
         "frames": 239
       }
     ]
+  },
+  {
+    "id": "145",
+    "topic": "Mountain pursuit",
+    "name": "Broken moss cushions and sheltered ground cover",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.145.0",
+    "before": "0.144.0",
+    "after": "0.145.0",
+    "note": "Short moss clusters break up the bright pads under the pines. Brush gathers in damp patches and thins over open chutes. Leaf litter darkens sheltered shelves.",
+    "tip": "Watch the right bank at 6 s. The large yellow-green wedges give way to darker, irregular ground cover. Look for exposed ground as the bank turns at 16.7 s.",
+    "base": "81d3e045c96a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 20,
+        "frames": 2276
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.3,
+        "overBudget": 8,
+        "frames": 2290
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 158,
+          "frames": 1677,
+          "systemBusy": 90
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 8,
+          "frames": 2470,
+          "systemBusy": 62.7
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 20,
+          "frames": 2276,
+          "systemBusy": 68.9
+        }
+      ],
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 243,
+          "frames": 1465,
+          "systemBusy": 97.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 1,
+          "frames": 2394,
+          "systemBusy": 72.5
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 8,
+          "frames": 2290,
+          "systemBusy": 64.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 212,
+        "triangles": 2825115,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 212,
+        "triangles": 2903261,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1983
+      },
+      "intervals": 1983,
+      "median": 10,
+      "p95": 13.4,
+      "missed": 25
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 698
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 571
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 442
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 365
+      }
+    ]
   }
 ];

@@ -586,7 +586,7 @@ export function community(up,h,shade,patch,coastal=false){
   return {density,plant,moisture};
 }
 // Vertex colours carry the darker root contact. The local +Y axis follows the slope on moss.
-export function groundHabit(kind){
+export function groundHabit(kind,fringe=false){
   const vertices=[],rgb=[];
   const tri=(a,b,c,tone)=>{vertices.push(...a,...b,...c);rgb.push(...tone)};
   const rim=(a,r,y)=>[r*Math.sin(a),y,r*Math.cos(a)];
@@ -610,6 +610,17 @@ export function groundHabit(kind){
       }
     }
   }else if(kind==="moss"){
+    if(fringe){
+      // A low rosette of torn, overlapping cushions. Dark rims disappear into litter.
+      for(let i=0;i<11;i++){
+        const a=2.4*i,r=.22+.066*(i%7),tip=rim(a,r,-.12);
+        tri(rim(a-.68,r*.62,-.07),tip,rim(a+.24,r*.36,.08+.09*(i%4)),
+          [.14,.15,.084,.21,.23,.12,.41,.52,.28]);
+        tri([0,-.1,0],rim(a+.69,.32,.02),rim(a+.24,r*.36,.08+.09*(i%4)),
+          [.09,.11,.08,.22,.32,.16,.35,.42,.26]);
+      }
+      return {vertices,rgb};
+    }
     const pad=i=>rim(i*Math.PI/5,.68+.19*Math.cos(3*i*Math.PI/5),-.16);
     for(let i=0;i<10;i++){
       const l=.44+.12*Math.cos(i);
@@ -618,7 +629,7 @@ export function groundHabit(kind){
   }else throw RangeError("Ground cover type");
   return {vertices,rgb};
 }
-export function understory(T,banks,seed=859,habits="legacy",forms=false){
+export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=false){
   const mixed=habits!=="legacy",coastal=habits==="coast";
   const audit={water:0,steep:0,road:0,grass:0,brush:0,moss:0};
   const noise=field(seed),stands=new Map(),root=new T.Group();
@@ -634,14 +645,21 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false){
       const patch=noise(a[0]/26,a[2]/31);
       const up=Math.abs(normal.y);
       const shelter=.64*noise(a[0]/18,a[2]/41)+.36*(.5+.5*normal.x*normal.z*2);
+      const belt=fringe?noise(a[0]/13+7,a[2]/21):0;
+      if(fringe&&(belt<.22||Math.abs(Math.sin(.025*a[2]-.008*a[0]-.013*y))<.105))continue;
       const chance=mixed?(community(up,y,shelter,patch,coastal)?.density||0):habitat(up,y,patch);
-      if(chance<noise(j,4)||noise(i,127)>areaFraction)continue;
+      if(chance*(fringe?.82+1.02*belt:1)<noise(j,4)||noise(i,127)>areaFraction)continue;
       for(let q=0;q<1+Math.floor(chance*(coastal?26:mixed?8:4));q++){
         const [x,h,z]=scatterSite(a,b,c,noise(i,q),noise(i,q+7));
         if(h<.57||h>(coastal?106:65))continue;
         const site=mixed?community(up,h,shelter,patch,coastal):null;
         if(mixed){
           if(!site||site.density<.046||coastal&&(-z>257||Math.abs(x)<43))continue;
+          if(fringe){
+            if(h<.68)continue;
+            if(site.plant==="grass"&&belt>.58&&h>3&&q%3===0)site.plant="brush";
+            if(site.plant==="moss"&&q%2)site.plant="grass";
+          }
           audit[site.plant]++;
           if(h<.65)audit.water++;
           if(up<.52)audit.steep++;
@@ -670,7 +688,7 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false){
   for(const [k,items] of stands){
     const [station,kind]=String(k).split(":");
     if(kind&&!shapes.has(kind)){
-      const {vertices,rgb}=groundHabit(kind),g=new T.BufferGeometry();
+      const {vertices,rgb}=groundHabit(kind,fringe),g=new T.BufferGeometry();
       g.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
       g.setAttribute("color",new T.Float32BufferAttribute(rgb,3));g.computeVertexNormals();shapes.set(kind,g);
     }
@@ -698,8 +716,16 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false){
           const n=normal.clone().multiplyScalar(normal.y<0?-1:1);
           pose.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),n);
         }
+        if(fringe){
+          pose.scale.multiplyScalar(moss?.68:bush?.82+.24*r:.68+.41*r);
+          pose.position.y=h;
+        }
         pose.updateMatrix();
         mesh.setColorAt(i,tint.setHSL((bush?.174:.103)+.117*w+(coastal?.036:0),.36+.13*r,.18+.16*r-.03*w));
+        if(fringe){
+          const dry=.76+.22*noise(x/6,z/7);
+          mesh.setColorAt(i,tint.setRGB((bush?.11:.17)*dry,(.135+.071*w)*dry,.089+.032*r));
+        }
       }else mesh.setColorAt(i,tint.setHSL(shrub?.166+.116*r:.081+.11*r,.49,.19+.18*r));
       mesh.setMatrixAt(i,pose.matrix);
     });

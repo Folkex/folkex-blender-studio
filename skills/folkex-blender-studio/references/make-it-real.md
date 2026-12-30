@@ -380,6 +380,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 **Uneven branch tips and crown gaps.** Use woodland.sprays with the original Blender crown kit and detailed branches enabled. Keep displacement zero around the trunk and fade it before the distant crown. The same local coordinates guide silhouette cuts in the color and shadow passes. Suppress tiny holes under minification to limit flicker. [See 0.144.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v144).
 
+**Broken moss cushions and sheltered ground cover.** Create a separate fringe understory against the finished, planted bank. Sample each root on an indexed triangle and keep the slope-aligned moss close to the surface. Use the forestEdge control for both the floor tint and the new plant set. Check all three plant types and the open lanes in a clear frame before adjusting saturation. [See 0.145.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v145).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

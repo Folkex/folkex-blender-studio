@@ -522,6 +522,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **A second ridge behind the pass.** Place rearRange(T, center, climate) behind the main terrain. Use snow, valley or coast for the worked scales. Keep the crest independent of detail tier. With winterRange enable overlap in the fourth update argument. Dispose both surfaces with their owners. [See 0.203.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v203).
 
+**Stone beds that end at a fault.** Enable faultFaces with rind on the outcrop surface. Keep site coordinates in metres. The cut uses the geometric normal before relief. Inspect the three material outputs separately at the same pose. [See 0.204.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v204).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -19184,5 +19184,157 @@ export const releases=[
         "frames": 476
       }
     ]
+  },
+  {
+    "id": "204",
+    "topic": "Mountain pursuit",
+    "name": "Stone beds that end at a fault",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.204.0",
+    "before": "0.203.0",
+    "after": "0.204.0",
+    "note": "Turned mineral breaks with the rock plane on both routes. Short seams end at the displaced joint and fade before they become thinner than a pixel. Vary the fold and fade exposed beds across the scan to avoid regular rows on the sunlit bank.",
+    "tip": "Look at the large left face near 7.7 s and the return above the water. Rotate the sun to distinguish mineral colour from normal response.",
+    "base": "652e7bcc7fc9",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 19.9,
+        "p95Ms": 26.8,
+        "overBudget": 807,
+        "frames": 993
+      },
+      {
+        "medianMs": 20,
+        "p95Ms": 26.7,
+        "overBudget": 825,
+        "frames": 956
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 16.6,
+          "p95Ms": 23.3,
+          "overBudget": 579,
+          "frames": 1184,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 19.9,
+          "p95Ms": 26.8,
+          "overBudget": 807,
+          "frames": 993,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 19.9,
+          "p95Ms": 30,
+          "overBudget": 802,
+          "frames": 985,
+          "systemBusy": 100
+        }
+      ],
+      [
+        {
+          "medianMs": 16.7,
+          "p95Ms": 26.6,
+          "overBudget": 761,
+          "frames": 1069,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 29.9,
+          "overBudget": 842,
+          "frames": 959,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 26.7,
+          "overBudget": 825,
+          "frames": 956,
+          "systemBusy": 100
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 269,
+        "triangles": 2786247,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 269,
+        "triangles": 2786247,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 23,
+        "medium": 1020,
+        "low": 593
+      },
+      "intervals": 1636,
+      "median": 10.2,
+      "p95": 16.8,
+      "missed": 155
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.5,
+        "frames": 359
+      },
+      {
+        "level": "medium",
+        "p95Ms": 20,
+        "frames": 305
+      },
+      {
+        "level": "high",
+        "p95Ms": 26.7,
+        "frames": 188
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 30,
+        "frames": 175
+      }
+    ]
   }
 ];

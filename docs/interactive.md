@@ -181,6 +181,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.201.0](#v201) | A deep joint behind the left spur | [Still](preview/mir-201.png) · [Movie](video/mir-201.mp4?raw=1) | 16.9 → 16.7 |
 | [0.202.0](#v202) | Paired gullies on the right bank | [Still](preview/mir-202.png) · [Movie](video/mir-202.mp4?raw=1) | 16.7 → 16.9 |
 | [0.203.0](#v203) | A second ridge behind the pass | [Still](preview/mir-203.png) · [Movie](video/mir-203.mp4?raw=1) | 13.0 → 10.0 |
+| [0.204.0](#v204) | Stone beds that end at a fault | [Still](preview/mir-204.png) · [Movie](video/mir-204.mp4?raw=1) | 26.8 → 26.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -9182,5 +9183,88 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `rearRange` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check203 9a48d6a2ac91 0.203.0 12.8 rearRange`.
 
 ![A second ridge behind the pass at 12.8 s, 0.202.0 left and 0.203.0 right](preview/mir-203.png)
+
+</details>
+
+<a id="v204"></a>
+
+## 0.204.0 · Stone beds that end at a fault
+
+[![Original and fully enhanced chase](preview/mir-204-before-after.png)](video/mir-204-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-204-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-204.mp4?raw=1)** · 0.203.0 → 0.204.0 · Still at 7.7 s.
+
+Turned mineral breaks with the rock plane on both routes. Short seams end at the displaced joint and fade before they become thinner than a pixel. Vary the fold and fade exposed beds across the scan to avoid regular rows on the sunlit bank. Look at the large left face near 7.7 s and the return above the water. Rotate the sun to distinguish mineral colour from normal response.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.203.0 | 19.9 | 26.8 | 807 / 993 | 2,786,247 | 269 | 100.0% |
+| 0.204.0 | 20.0 | 26.7 | 825 / 956 | 2,786,247 | 269 | 100.0% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.203.0 | 1 | 16.6 | 23.3 | 579 / 1184 | 100.0% |
+| 0.203.0 | 2 | 19.9 | 26.8 | 807 / 993 | 100.0% |
+| 0.203.0 | 3 | 19.9 | 30.0 | 802 / 985 | 100.0% |
+| 0.204.0 | 1 | 16.7 | 26.6 | 761 / 1069 | 100.0% |
+| 0.204.0 | 2 | 20.0 | 29.9 | 842 / 959 | 100.0% |
+| 0.204.0 | 3 | 20.0 | 26.7 | 825 / 956 | 100.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.5 ms (359 frames) · Medium 20.0 ms (305 frames) · High 26.7 ms (188 frames) · Ultra 30.0 ms (175 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.8 ms with 155 late intervals in 1636. Tier counts {'high': 23, 'medium': 1020, 'low': 593}.
+
+[7.35 s](preview/mir-204-at-7.35.png) · [7.95 s](preview/mir-204-at-7.95.png) · [14.25 s](preview/mir-204-at-14.25.png) · [rotated sun](preview/mir-204-crosslight.png) · [lit](preview/mir-204-lit-7.7.png) · [albedo](preview/mir-204-albedo-7.7.png) · [normal](preview/mir-204-normal-7.7.png) · [roughness](preview/mir-204-roughness-7.7.png) · [clay 7.7 s before](preview/mir-204-clay-7.7-0.png) · [clay 7.7 s after](preview/mir-204-clay-7.7-1.png) · [Coast at 0.6 s](preview/mir-204-coast-0.6.png) · [Coast at 0.86 s](preview/mir-204-coast-0.86.png) · [coast clay 0.6 1](preview/mir-204-coast-clay-0.6-1.png) · [coast roughness 0.6](preview/mir-204-coast-roughness-0.6.png) · [coast normal 0.6](preview/mir-204-coast-normal-0.6.png)
+
+At 7.7 s, 105,864 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 82 registered owners. Counts do not measure total GPU memory.
+
+Verified 12,630 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 6,497 input colour channels (peak 0.0012207) and 284 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 16.7, crownBudget 13.4, forest 13.4, river 10.1, light 13.5, motion 16.7, film 16.7, all 16.6. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.200 to 0.204 on this route · [High pair](preview/mir-204-from-200.png) · [20-second replay](video/mir-204-from-200.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 13.4, 16.6, 16.6, 16.7, 13.4, 16.6 ms. Machine load can differ between passes.
+
+Across both Auto passes 8 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+The first pass produced a regular grid on the opposite bank. The published pass varies fault spacing, interrupts bed length with the surface scan and attenuates crossing seams. Review 7.7 and 7.95 s together. Measurements below use the revised material.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.4 | 29 / 1977 | high 15, medium 1962 | 74,222,572 |
+| 40 | 13.4 | 26 / 1844 | medium 1844 | 74,225,688 |
+| 60 | 16.6 | 63 / 1696 | medium 1696 | 74,225,688 |
+| 80 | 16.7 | 93 / 1625 | medium 1625 | 74,225,688 |
+| 100 | 16.7 | 104 / 1611 | medium 1611 | 74,225,688 |
+| 120 | 16.7 | 40 / 754 | medium 334, low 420 | 74,265,816 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `faultFaces` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check204 652e7bcc7fc9 0.204.0 7.7 faultFaces`.
+
+![Stone beds that end at a fault at 7.7 s, 0.203.0 left and 0.204.0 right](preview/mir-204.png)
 
 </details>

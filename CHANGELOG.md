@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.204.0 · Stone beds that end at a fault · 31 December 2026
+
+- Turned mineral breaks with the rock plane on both routes. Short seams end at the displaced joint and fade before they become thinner than a pixel. Vary the fold and fade exposed beds across the scan to avoid regular rows on the sunlit bank.
+- [Matched image, film and timings](docs/interactive.md#v204).
+
 ## 0.203.0 · A second ridge behind the pass · 31 December 2026
 
 - Set a second folded range behind the snow, valley and port routes. The same drainage field exposes ribs and retains snow inside the cuts. Coastal hills retain a lower dry profile.

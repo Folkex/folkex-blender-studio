@@ -49,6 +49,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   controls.alpineFlow={value:false};
   controls.splitTide={value:false};
   controls.rind={value:false};
+  controls.faultFaces={value:false};
   controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
@@ -82,6 +83,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool alpineFlow;
       uniform bool splitTide;
       uniform bool rind;
+      uniform bool faultFaces;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -548,6 +550,42 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
              mix(vec3(1.),vec3(.54,.63,.72),wet),opacity);
           float finish=clamp(.5+.35*mass.g+.16*edge-.19*joint.g,.33,.96);
           roughnessFactor=mix(roughnessFactor,mix(finish,.17+.16*joint.g,wet),opacity*.84);
+          if(faultFaces){
+            // Evaluate against the geometric normal. Camera motion and the
+            // normal map cannot rotate beds or move the fault cut.
+            vec3 slope=normalize(vec3(.27,1.,-.18));
+            vec3 across=cross(axis,slope);
+            float metric=max(.001,length(across));
+            vec3 tangent=across/metric;
+            vec3 dip=cross(tangent,axis);
+            float panel=dot(site,vec3(.62,-.31,.81));
+            // Offset different faces on the scale of an outcrop. Let the
+            // source texture break up each run between large fractures.
+            float turn=sin(.063*site.z-.11*site.x+.046*site.y+1.47*mass.g);
+            float fault=sin(panel*.18+1.21*turn+1.48*mass.b+.62*joint.b);
+            float breakWidth=max(.018,fwidth(fault));
+            float stopBand=smoothstep(.01,.16+breakWidth,abs(fault));
+            float ledge=dot(site,slope)*.39+.53*joint.b+.42*mass.b+.55*turn;
+            ledge+=.32*sin(.54*ledge+.15*faceUV.x+.66*mass.g);
+            ledge+=.43*smoothstep(-breakWidth,breakWidth,fault);
+            float seam=fract(ledge)-.5;
+            float aa=min(.48,.55*fwidth(ledge)*surfaceScale.z);
+            float fine=(1.-smoothstep(.055,.34,aa))*smoothstep(.23,.69,metric);
+            float line=(1.-smoothstep(.014,.071+aa,abs(seam)))*stopBand*fine;
+            float fracture=(1.-stopBand)*resolve*smoothstep(.29,.58,props.b);
+            float exposedBed=smoothstep(.29,.67,.42*joint.g+.33*mass.b+.25*props.b+.21*turn);
+            line*=.16+.77*exposedBed;
+            fracture*=.69*(1.-.73*exposedBed);
+            float cavity=max(line,fracture);
+            float bleach=smoothstep(.19,.69,joint.g*.68+edge*.32)*(.35+.65*mass.b);
+            float strength=opacity*(1.-.76*up);
+            vec3 tint=mix(vec3(.57,.66,.72),vec3(1.34,1.21,1.03),bleach);
+            diffuseColor.rgb*=mix(vec3(1.),tint*(1.-.57*cavity),strength);
+            roughnessFactor=mix(roughnessFactor,clamp(.71+.19*props.g-.23*bleach+.12*cavity,.32,.98),strength*(1.-wet));
+            vec3 plane=dip*(line*clamp(seam*14.,-1.,1.)+.27*chip.y*resolve)
+                     +tangent*(.43*fracture*sign(fault)+.18*chip.x*resolve);
+            normal=normalize(normal+mat3(viewMatrix)*plane*strength);
+          }
           vec3 chipSlope=vec3(.56*chip.x-.25*chip.y,chip.y,chip.x+.14*chip.y);
           normal=normalize(normal+mat3(viewMatrix)*(chipSlope-axis*dot(chipSlope,axis))*
              (.52+.51*vein)*opacity*resolve*(1.-.6*wet));
@@ -580,6 +618,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.alpineFlow.value=!!surface.alpineFlow;
     controls.splitTide.value=!!surface.splitTide;
     controls.rind.value=!!surface.rind;
+    controls.faultFaces.value=!!surface.faultFaces;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);

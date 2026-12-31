@@ -19033,5 +19033,156 @@ export const releases=[
         "frames": 211
       }
     ]
+  },
+  {
+    "id": "203",
+    "topic": "Ice Run",
+    "name": "A second ridge behind the pass",
+    "demo": "rally",
+    "time": 12.8,
+    "release": "0.203.0",
+    "before": "0.202.0",
+    "after": "0.203.0",
+    "note": "Set a second folded range behind the snow, valley and port routes. The same drainage field exposes ribs and retains snow inside the cuts. Coastal hills retain a lower dry profile.",
+    "tip": "Trace the snow recess above the road at 12.8 s. Find the second silhouette through the saddle, then follow its line towards the trees.",
+    "base": "9a48d6a2ac91",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13,
+        "overBudget": 27,
+        "frames": 2587
+      },
+      {
+        "medianMs": 3.5,
+        "p95Ms": 10,
+        "overBudget": 2,
+        "frames": 3782
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4288,
+          "systemBusy": 66.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13,
+          "overBudget": 27,
+          "frames": 2587,
+          "systemBusy": 87.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 113,
+          "frames": 1943,
+          "systemBusy": 97.5
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.9,
+          "overBudget": 2,
+          "frames": 3885,
+          "systemBusy": 67.6
+        },
+        {
+          "medianMs": 3.5,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3782,
+          "systemBusy": 65.5
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 123,
+          "frames": 1854,
+          "systemBusy": 98.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 251,
+        "triangles": 1968162,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 253,
+        "triangles": 1984402,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "medium": 554,
+        "high": 1920
+      },
+      "intervals": 2474,
+      "median": 6.8,
+      "p95": 13.3,
+      "missed": 43
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.4,
+        "frames": 522
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 518
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 559
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 476
+      }
+    ]
   }
 ];

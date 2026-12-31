@@ -147,7 +147,10 @@ async function render(scene, dir, take) {
   const {start, poster: still} = routes[scene];
   const base = path.join(dir, "mir-" + scene + "-before-after");
   const labels = await Promise.all(["BEFORE","AFTER"].map(name => label(name, 2)));
-  const raw = path.join(dir, "reveal.rgb");
+  // Let a high-volume capture reserve its own temporary volume.
+  const scratch = process.env.MIR_CAPTURE_TEMP;
+  const raw = scratch ? path.join(scratch, "reveal-" + require("node:crypto").randomUUID() + ".rgb")
+                      : path.join(dir, "reveal.rgb");
   const fd = fs.openSync(raw, "wx");
   try {
     for (let i = 0; i < frames; i++) {

@@ -520,6 +520,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Paired gullies on the right bank.** Use fallAprons with a regular right-bank grid, bend sampler and shared rock material in metres. Shape the drain and deposits together. Keep the rock centres on the same triangles. Dispose only the owned meshes. [See 0.202.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v202).
 
+**A second ridge behind the pass.** Place rearRange(T, center, climate) behind the main terrain. Use snow, valley or coast for the worked scales. Keep the crest independent of detail tier. With winterRange enable overlap in the fourth update argument. Dispose both surfaces with their owners. [See 0.203.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v203).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

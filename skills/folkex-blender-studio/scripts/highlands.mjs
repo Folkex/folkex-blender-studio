@@ -557,6 +557,46 @@ export function windStone(x,y,z){
   const k=.68+.18*fault;
   return {pos:[x*k+.12*ledge,level*1.15,z*(.88-.16*fault)],snow};
 }
+// A second skyline, behind the host crest. Channel relief and cover derive
+// from one station field. The two slopes never need a screen-space mask.
+export function rearRange(T,center,climate){
+  const setup={
+    snow:[-135,1020,172,160,290,.35],
+    valley:[-180,4080,413,335,410,1],
+    coast:[-420,2540,594,275,230,1.46]
+  }[climate];
+  if(!setup)throw RangeError("Unknown range climate");
+  const [start,end,offset,rise,rows,scale]=setup,root=new T.Group();
+  const wet=climate==="coast",snow=climate==="snow",noise=field(203);
+  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.98,side:T.DoubleSide,flatShading:true});
+  const cols=14;
+  for(const side of [-1,1]){
+    const g=new T.PlaneGeometry(1,1,cols,rows),p=g.attributes.position;
+    const rgb=[],rock=new T.Color(),ice=new T.Color(0xe2ebed);
+    for(let i=0;i<p.count;i++){
+      const row=Math.floor(i/(cols+1)),u=i%(cols+1)/cols;
+      const d=start+(end-start)*row/rows;
+      const station=d/scale+side*158;
+      const wave=station+Math.sin(station*.017+side)*38;
+      const fold=noise(wave/154,side+u*.33),tooth=noise(station/31,u*.85+4);
+      const depth=offset*(.74+.78*u+.13*fold+.057*tooth);
+      const h=rise*(.39+.81*fold+(wet?.13:.35)*tooth);
+      const {channel,rib}=drainage(d,depth*side,h*u,scale);
+      const shelf=Math.min(1,(rows-row)/10,row/10);
+      const arc=Math.min(1,u*1.43,4.25*(1-u));
+      const cover=Math.max(0,Math.min(1,channel*1.44+.48*u-.61*rib));
+      const y=-26+shelf*arc*(h+rise*(.18*rib-.21*channel)*(wet?.38:1));
+      p.setXYZ(i,center(d)+side*(depth+channel*scale*18),y,-d);
+      rock.set(wet?0x697368:0x706a66).multiplyScalar(.64+.42*tooth-.24*channel);
+      if(!wet)rock.lerp(ice,cover*Math.min(1,Math.max(0,(y/rise-(snow?.1:.44))*3.8)));
+      rgb.push(rock.r,rock.g,rock.b);
+    }
+    g.setAttribute("color",new T.Float32BufferAttribute(rgb,3));
+    g.computeVertexNormals();g.computeBoundingSphere();
+    root.add(new T.Mesh(g,mat));
+  }
+  return {root,dispose(){root.removeFromParent();for(const m of root.children)m.geometry.dispose();mat.dispose()}};
+}
 export function winterRange(T,center,heightAt,seed=342){
   const f=field(seed+3),peak=winterFold(seed),root=new T.Group(),folds=[];
   const cliff=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false});
@@ -600,7 +640,22 @@ export function winterRange(T,center,heightAt,seed=342){
       }
     }
     etched.computeVertexNormals();etched.computeBoundingSphere();
-    folds.push({face,original:g,etched});root.add(face);
+    const shaped=etched.clone(),q=shaped.attributes.position,t=shaped.attributes.color;
+    for(let i=0;i<q.count;i++){
+      const d=-q.getZ(i),x=q.getX(i)-center(d),y=q.getY(i);
+      const gain=Math.min(1,Math.max(0,(y-16)/45));
+      if(!gain)continue;
+      const {channel,rib}=drainage(d,x,y,.23);
+      const cut=channel+.44*upperChannels(d*2.4,x*2.4);
+      const split=Math.abs(Math.sin(d*.045+side*1.2+x*.019));
+      q.setY(i,y+gain*(11*rib-19*cut+12*split-5));
+      for(let j=0;j<3;j++){
+        const k=3*i+j,a=t.array[k]*(1-.72*rib*gain);
+        t.array[k]=a+(.84+.04*j-a)*Math.min(1,cut*gain);
+      }
+    }
+    shaped.computeVertexNormals();shaped.computeBoundingSphere();
+    folds.push({face,original:g,etched,shaped});root.add(face);
   }
   const g=new T.IcosahedronGeometry(1,1),p=g.attributes.position,colors=[];
   for(let j=0;j<p.count;j++){
@@ -645,15 +700,17 @@ export function winterRange(T,center,heightAt,seed=342){
     }
     mx.toArray(packed,i*16);
   }
-  return {root,stone,update(active,local=false,erosion=false){
-    for(const f of folds)f.face.geometry=erosion?f.etched:f.original;
+  const second=rearRange(T,center,"snow");root.add(second.root);
+  return {root,stone,update(active,local=false,erosion=false,overlap=false){
+    second.root.visible=!!overlap;
+    for(const f of folds)f.face.geometry=overlap&&erosion?f.shaped:erosion?f.etched:f.original;
     const choice=active?(local?split:cap):g;
     if(choice!==banks.geometry){
       banks.instanceMatrix.array.set(choice===split?packed:oldMatrices);banks.instanceMatrix.needsUpdate=true;
     }
     if(choice!==banks.geometry){banks.geometry=choice;banks.boundingSphere=null}
   },dispose(){
-    root.removeFromParent();for(const f of folds){f.original.dispose();f.etched.dispose()}
+    root.removeFromParent();for(const f of folds){f.original.dispose();f.etched.dispose();f.shaped.dispose()}second.dispose();
     g.dispose();cap.dispose();split.dispose();banks.dispose();stone.dispose();cliff.dispose();
   }};
 }

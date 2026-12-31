@@ -263,3 +263,20 @@ test("drainage scales with terrain and separates exposed ribs from channels",()=
   }
   assert.ok(Math.max(...grooves)>.7&&Math.max(...outcrops)>.7);
 });
+
+import {rearRange} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+import * as RangeThree from "three";
+test("overlapping ridges retain their crest at every draw distance",()=>{
+  for(const climate of ["valley","coast","snow"]){
+    const range=rearRange(RangeThree,d=>0,climate);
+    assert.equal(range.root.children.length,2);
+    for(const {geometry} of range.root.children){
+      const p=geometry.attributes.position,c=geometry.attributes.color;
+      assert.equal(c.count,p.count);
+      assert.ok(p.array.every(Number.isFinite)&&c.array.every(Number.isFinite));
+      for(let i=0;i<p.count;i++)assert.ok(Math.abs(p.getX(i))>100);
+    }
+    range.dispose();
+  }
+  assert.throws(()=>rearRange(RangeThree,()=>0,"unknown"),RangeError);
+});

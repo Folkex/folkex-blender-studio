@@ -180,6 +180,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.200.0](#v200) | Surface scale across three routes | [Still](preview/mir-200.png) · [Movie](video/mir-200.mp4?raw=1) | 10.1 → 10.0 |
 | [0.201.0](#v201) | A deep joint behind the left spur | [Still](preview/mir-201.png) · [Movie](video/mir-201.mp4?raw=1) | 16.9 → 16.7 |
 | [0.202.0](#v202) | Paired gullies on the right bank | [Still](preview/mir-202.png) · [Movie](video/mir-202.mp4?raw=1) | 16.7 → 16.9 |
+| [0.203.0](#v203) | A second ridge behind the pass | [Still](preview/mir-203.png) · [Movie](video/mir-203.mp4?raw=1) | 13.0 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -9102,5 +9103,84 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fallAprons` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check202 48752768830d 0.202.0 7.95 fallAprons`.
 
 ![Paired gullies on the right bank at 7.95 s, 0.201.0 left and 0.202.0 right](preview/mir-202.png)
+
+</details>
+
+<a id="v203"></a>
+
+## 0.203.0 · A second ridge behind the pass
+
+[![Original and fully enhanced rally](preview/mir-203-before-after.png)](video/mir-203-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-203-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-203.mp4?raw=1)** · 0.202.0 → 0.203.0 · Still at 12.8 s.
+
+Set a second folded range behind the snow, valley and port routes. The same drainage field exposes ribs and retains snow inside the cuts. Coastal hills retain a lower dry profile. Trace the snow recess above the road at 12.8 s. Find the second silhouette through the saddle, then follow its line towards the trees.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.202.0 | 6.7 | 13.0 | 27 / 2587 | 1,968,162 | 251 | 87.1% |
+| 0.203.0 | 3.5 | 10.0 | 2 / 3782 | 1,984,402 | 253 | 65.5% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 12.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.202.0 | 1 | 3.4 | 6.7 | 1 / 4288 | 66.5% |
+| 0.202.0 | 2 | 6.7 | 13.0 | 27 / 2587 | 87.1% |
+| 0.202.0 | 3 | 10.0 | 16.7 | 113 / 1943 | 97.5% |
+| 0.203.0 | 1 | 3.4 | 9.9 | 2 / 3885 | 67.6% |
+| 0.203.0 | 2 | 3.5 | 10.0 | 2 / 3782 | 65.5% |
+| 0.203.0 | 3 | 10.0 | 16.7 | 123 / 1854 | 98.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 13.4 ms (522 frames) · Medium 13.3 ms (518 frames) · High 13.3 ms (559 frames) · Ultra 16.7 ms (476 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 43 late intervals in 2474. Tier counts {'medium': 554, 'high': 1920}.
+
+[5 s](preview/mir-203-at-5.png) · [9.5 s](preview/mir-203-at-9.5.png) · [clay 5 s before](preview/mir-203-clay-5-0.png) · [clay 5 s after](preview/mir-203-clay-5-1.png) · [clay 9.5 s before](preview/mir-203-clay-9.5-0.png) · [clay 9.5 s after](preview/mir-203-clay-9.5-1.png) · [clay 12.8 s before](preview/mir-203-clay-12.8-0.png) · [clay 12.8 s after](preview/mir-203-clay-12.8-1.png) · [outline 5 s before](preview/mir-203-outline-5-0.png) · [outline 5 s after](preview/mir-203-outline-5-1.png) · [outline 9.5 s before](preview/mir-203-outline-9.5-0.png) · [outline 9.5 s after](preview/mir-203-outline-9.5-1.png) · [outline 12.8 s before](preview/mir-203-outline-12.8-0.png) · [outline 12.8 s after](preview/mir-203-outline-12.8-1.png) · [Chase at 6 s](preview/mir-203-chase-6.png) · [Chase at 19.25 s](preview/mir-203-chase-19.25.png) · [chase clay 6 1](preview/mir-203-chase-clay-6-1.png) · [chase clay 19.25 1](preview/mir-203-chase-clay-19.25-1.png) · [Coast at 9.1 s](preview/mir-203-coast-9.1.png) · [coast clay 9.1 1](preview/mir-203-coast-clay-9.1-1.png)
+
+At 12.8 s, 32,222 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The three range checks cover both slopes, finite colours and vertices, and at least 100 m lateral distance to the new mesh. The same geometry is used at every preset.
+
+Rally cold repeat in a fresh browser returned exactly. Rally held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 13 registered owners. Counts do not measure total GPU memory.
+
+After preset and layer cycling, cold return: 13 s changed 2 channels, peak 1, first byte 1622946, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 14 input colour channels (peak 0.000976562) and 2 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 0 and for a restored switch was 0.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 40, frostShelves 20.2, reflection 16.7, shadows 16.6, spray 20.1, blur 19.9, floeRelief 53.3, all 33.4. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.200 to 0.203 on this route · [High pair](preview/mir-203-from-200.png) · [20-second replay](video/mir-203-from-200.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 20.0, 16.7, 13.4, 13.4, 16.6, 16.7 ms. Machine load can differ between passes.
+
+Across both Auto passes 9 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 32 / 2352 | high 2352 | 2,006,528 |
+| 40 | 13.4 | 36 / 2244 | high 2244 | 2,006,528 |
+| 60 | 16.6 | 86 / 2027 | high 1247, medium 780 | 2,006,528 |
+| 80 | 16.6 | 72 / 2035 | high 1072, medium 963 | 2,006,528 |
+| 100 | 16.6 | 74 / 2040 | medium 897, high 1143 | 2,006,528 |
+| 120 | 13.4 | 66 / 2074 | high 57, medium 2017 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `rearRange` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check203 9a48d6a2ac91 0.203.0 12.8 rearRange`.
+
+![A second ridge behind the pass at 12.8 s, 0.202.0 left and 0.203.0 right](preview/mir-203.png)
 
 </details>

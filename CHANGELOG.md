@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.203.0 · A second ridge behind the pass · 31 December 2026
+
+- Set a second folded range behind the snow, valley and port routes. The same drainage field exposes ribs and retains snow inside the cuts. Coastal hills retain a lower dry profile.
+- [Matched image, film and timings](docs/interactive.md#v203).
+
 ## 0.202.0 · Paired gullies on the right bank · 31 December 2026
 
 - Joined a stepped exposure and a second fan of fallen stone to the right bank. The downstream failures lean back against the earlier dip.

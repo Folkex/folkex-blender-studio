@@ -538,6 +538,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Window returns around the corner.** Enable cornerBays on the district elevation with bayDepth. Keep cornerReturns within the same lot transition as the original facades. Use local wall cells for occupancy, world direction for reflection and projected size for filtering. [See 0.211.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v211).
 
+**Canopies, service bays and drain runs.** Use portWork with quayDoors and districtRise. Feed quayAccess into serviceApron. Check the ramp width, nearest road markings, berths and bridge passage before enabling roofPlant. The additional elements are fixed. [See 0.212.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v212).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

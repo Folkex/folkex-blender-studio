@@ -444,6 +444,34 @@ export function quayWear(plan){
   }
   return {wall,thresholds,shade};
 }
+export function serviceApron({routes}){
+  const drains=[],slabs=[],arches=[],beds=[];
+  for(const {side,edge,z,along,zone} of routes){
+    const dock=zone==="old port",hotel=zone==="marina";
+    const tint=dock?0xa95a37:hotel?0xdbc89b:0x437487;
+    const run=Math.min(2.85,edge-69.1);
+    arches.push([side*(edge-run/2),6.01,z,run,.205,4.84,0,tint]);
+    for(const k of [-1,1]){
+      const x=side*(edge-run+.16),port=z+k*2.19;
+      arches.push([x,4.37,port,.13,3.13,.13,0,0x424d50]);
+      // Keep drains parallel to the entry. Nothing protrudes into the ramp.
+      const strip=along+k*1.46;
+      drains.push([side*57.06,2.833,strip,3.75,.035,.24,0,0x303d41]);
+      for(let j=0;j<8;j++)drains.push([side*(55.41+.46*j),2.858,strip,.072,.027,.246,0,0x87928d]);
+      const u=side*(edge-(edge-69.42)/2);
+      for(let j=0;j<4;j++){
+        const at=z+k*(3.15+j*1.91);
+        slabs.push([u,2.71,at,edge-69.42,.071,1.86,0,(j+(k>0?1:0))%3?0x797b75:0x8c8980]);
+      }
+      if(edge>72.6&&!dock){
+        const shift=z+k*8.58;
+        beds.push([side*(edge-2.2),3.02,shift,1.51,.54,1.17,0,0x72685d],
+          [side*(edge-2.2),3.42,shift,1.27,.36,1.03,0,hotel?0x466d3b:0x355441]);
+      }
+    }
+  }
+  return {drains,slabs,arches,beds};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -476,12 +504,17 @@ export function waterfront(T,lots){
     approach.add(yards);landing.add(approach);shore.add(landing);
   }
   const streetSurface=new T.Group(),fronts=new T.Group(),access=new T.Group();
-  const kerbs=[],detailBand=new T.Group();
+  const kerbs=[],detailBand=new T.Group(),service=new T.Group();
   let lowered=false;
   if(lots[0]?.zone){
     const tiles=publicRealm(lots),plan=quayAccess(lots);
     const wear=quayWear(plan);
-    shore.add(detailBand);
+    shore.add(detailBand,service);
+    const parts=serviceApron(plan);
+    for(const rows of [parts.drains,parts.slabs,parts.arches,parts.beds]){
+      const m=batch(service,rows,0xffffff);m.material.roughness=.79;m.userData.crossing=true;
+      m.castShadow=rows===parts.arches||rows===parts.beds;m.receiveShadow=true;
+    }
     for(const list of [wear.wall,wear.thresholds,wear.shade]){
       if(!list.length)continue;
       const m=batch(detailBand,list,0xffffff);m.receiveShadow=true;
@@ -711,6 +744,7 @@ export function waterfront(T,lots){
     streetSurface.visible=!!(e.quayPaving&&e.quays&&e.streets&&e.quay&&e.shops);
     fronts.visible=!!(streetSurface.visible&&e.streetLinks);
     access.visible=!!(fronts.visible&&e.quayDoors);
+    service.visible=access.visible&&!!e.portWork;
     detailBand.visible=access.visible&&!!e.quayFinish;
     if(access.visible!==lowered){
       lowered=access.visible;

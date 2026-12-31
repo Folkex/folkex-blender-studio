@@ -436,3 +436,26 @@ test("both corner returns stay outside the harbour and use near plots",async()=>
   }
   assert.equal(groups.size,3);
 });
+
+test("working aprons keep all approaches and landmarks open",async()=>{
+  const {districtPlan,roofPlant,plotProfile}=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const {serviceApron,quayAccess}=await import("../skills/folkex-blender-studio/scripts/waterfront.mjs");
+  const {lots}=districtPlan();
+  // The legacy promenade uses unmodified lots. The live district uses the
+  // same profiled frontages as the door, curb and bridge tests above.
+  const legacy=quayAccess(lots);
+  assert.equal(legacy.routes.length,28);
+  assert.equal(serviceApron(legacy).arches.length,3*legacy.routes.length);
+  const plan=quayAccess(lots.map(plotProfile)),parts=serviceApron(plan);
+  for(const [i,{side,edge,z,along}] of plan.routes.entries()){
+    const [x,y,centre,width]=parts.arches[3*i];
+    assert.equal(centre,z);assert.ok(Math.abs(side*x+width/2-edge)<1e-6);
+    for(const post of parts.arches.slice(3*i+1,3*i+3))assert.ok(Math.abs(post[2]-z)-post[5]/2>1.16);
+    for(const drain of parts.drains.slice(18*i,18*i+18))assert.ok(Math.abs(drain[2]-along)-drain[5]/2>1.06);
+  }
+  assert.equal(plan.routes.length,29);
+  assert.equal(parts.arches.length,87);
+  for(const [x,y,z,w,h,l] of [...Object.values(parts).flat(),...lots.flatMap(roofPlant)]){
+    assert.ok(Math.abs(x)-w/2>54&&y-h/2>2.59&&Number.isFinite(z)&&Math.min(w,h,l)>0);
+  }
+});

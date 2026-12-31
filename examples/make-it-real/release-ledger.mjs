@@ -20389,5 +20389,155 @@ export const releases=[
         "frames": 444
       }
     ]
+  },
+  {
+    "id": "212",
+    "topic": "Port flight",
+    "name": "Canopies, service bays and drain runs",
+    "demo": "coast",
+    "time": 9.1,
+    "release": "0.212.0",
+    "before": "0.211.0",
+    "after": "0.212.0",
+    "note": "Joined shade canopies and weathered apron paving to the 29 entry axes. The roof plant follows the available shoulder of the occupied slab.",
+    "tip": "Follow the canopy through to the drain on the quay. Pick a warehouse roof and compare its vents with the taller office equipment.",
+    "base": "4f47eba63197",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 15,
+        "frames": 2665
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 23,
+        "frames": 2581
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3558,
+          "systemBusy": 51.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 15,
+          "frames": 2665,
+          "systemBusy": 67.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 19,
+          "frames": 2565,
+          "systemBusy": 68
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.3,
+          "overBudget": 40,
+          "frames": 2975,
+          "systemBusy": 60.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 40,
+          "frames": 2394,
+          "systemBusy": 70.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 23,
+          "frames": 2581,
+          "systemBusy": 63.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 298,
+        "triangles": 1361270,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 313,
+        "triangles": 1403858,
+        "estimatedImmutable2DMiB": 41.35
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2635
+      },
+      "intervals": 2635,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 38
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 74,
+        "peak": 1
+      },
+      {
+        "count": 13,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1128
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 620
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 525
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 517
+      }
+    ]
   }
 ];

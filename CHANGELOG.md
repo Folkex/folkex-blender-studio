@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.212.0 · Canopies, service bays and drain runs · 31 December 2026
+
+- Joined shade canopies and weathered apron paving to the 29 entry axes. The roof plant follows the available shoulder of the occupied slab.
+- [Matched image, film and timings](docs/interactive.md#v212).
+
 ## 0.211.0 · Window returns around the corner · 31 December 2026
 
 - Wrapped the corners of near bays with physical returns. Brick, aluminium and terrace openings use different widths. Room lighting groups by floor and neighbouring bays. Roof volumes receive filtered metal screens and inset service glazing.

@@ -479,6 +479,33 @@ export function plantRoom(lot,part){
 // Project real returns around nearby flat glazing. Curved walls retain their measured wrap.
 // The glazing stays on the wall grid. Build depth outwards around it so
 // neither the projection of a room nor the old collision envelope moves.
+// Keep machinery on the supporting roof. No mast is placed on a landmark.
+export function roofPlant(lot){
+  const {sections,landmark}=skyline(lot,"districts");
+  if(landmark||lot.row>2)return [];
+  const items=[],side=Math.sign(lot.x),use=districtUse(lot);
+  for(const p of sections.slice(1)){
+    const {x,y,z,w,h,l}=p;
+    if(p.shape!=="box"||w<9||l<8||h<3)continue;
+    const roof=y+h/2;
+    if(use==="warehouse"){
+      if(w<.8*lot.w)continue;
+      // Group vents on the uncovered shoulder of each shed.
+      for(let j=-1;j<=1;j++){
+        const u=x-side*w*.261,t=z+j*.238*l;
+        items.push([u,roof+.64,t,1.05,1.28,1.09],[u,roof+1.37,t,1.43,.18,1.52]);
+      }
+    }else if(use==="court"||use==="tower"){
+      if(l<14||w<13)continue;
+      const u=x-side*w*.419,t=z+l*.34;
+      items.push([u,roof+.71,t,1.64,1.42,2.87]);
+      for(let j=0;j<4;j++)items.push([u,roof+1.52,t-.96+.64*j,1.71,.21,.31]);
+    }else if(use==="terrace"){
+      items.push([x-side*w*.428,roof+.22,z,.62,.44,.64*l]);
+    }
+  }
+  return items;
+}
 export function roofServices(lot){
   const roofs=[],{sections,landmark}=skyline(lot,"districts");
   if(landmark||lot.row>2||lot.zone==="old port")return roofs;
@@ -1596,7 +1623,9 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
       }
       edition.add(crests);
     }
-    panes.push({regional,edition,relief,oldBands,streetDetail,parapet,equipment,crests});
+    const plant=regional==="districts"?batch(edition,lots.flatMap(roofPlant),0x65706e,.34):null;
+    if(plant){plant.castShadow=plant.receiveShadow=true;plant.material.roughness=.72}
+    panes.push({regional,edition,relief,oldBands,streetDetail,parapet,equipment,crests,plant});
   }
   const atlas=new T.DataTexture(Float32Array.from(arcRows.flatMap(a=>[...a])),21,arcRows.length,T.RedFormat,T.FloatType);
   table.value=atlas;atlas.needsUpdate=true;
@@ -1670,7 +1699,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     facadeMetres.value=e.surfaceProfile?.facadeMetres??1.45;
     minPixels.value=e.surfaceProfile?.detailPixels??1;
     wallFinish.value=!!e.wallFinish;bayDepth.value=!!e.bayDepth;returns.value=!!e.cornerBays;
-    for(const {edition,regional,relief,oldBands,streetDetail,parapet,equipment,crests} of panes){
+    for(const {edition,regional,relief,oldBands,streetDetail,parapet,equipment,crests,plant} of panes){
+      if(plant)plant.visible=!!e.portWork;
       crests.visible=!!e.portCrests;
       if(equipment)equipment.visible=!!e.quayFinish;
       if(parapet)parapet.visible=wallFinish.value;

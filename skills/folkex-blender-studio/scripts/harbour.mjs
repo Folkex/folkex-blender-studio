@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Folkex
 // SPDX-License-Identifier: MIT
-import {lane,streetPlan} from "./waterfront.mjs";
+import {lane,streetPlan,quaySeason} from "./waterfront.mjs";
 import {swell,crest,surfGrid,coastalSea} from "./swell.mjs";
 // Seeded waterfront layout in metres. Forward is -Z. Keep bridge decks below the flight.
 export function parcels(seed=73,half=54,blocks=18){
@@ -640,11 +640,13 @@ export function bankProfile(lots,blocks,half,regional=false,depth=2){
 }
 // Use the same stations as the rendered waterfront. Empty slots remain zero
 // at bridges, lamp posts and gaps in the planting plan.
-export function reflectedTrees(){
+export function reflectedTrees(season=false){
   const map=new Float32Array(98*2*4);
   for(const side of [-1,1])for(const [x,z,h] of streetPlan(side).trees){
     const j=Math.round((-z-300)/10.1);
-    map.set([x,z,1.12*h+1.23,1],4*(j+(side>0?98:0)));
+    const site=season?quaySeason(x,z):null;
+    if(site&&!site.present)continue;
+    map.set([x,z,(1.12*h+1.23)*(site?.scale??1),1+(site?.warmth??0)],4*(j+(side>0?98:0)));
   }
   return map;
 }
@@ -714,7 +716,8 @@ export const quayReflection=`
             vec2 canopy=(q.yz-vec2(2.69+.62*tree.z,tree.y))/tree.z;
             float silhouette=1.-smoothstep(.86,1.,length(canopy*vec2(2.4,3.1)));
             if(t>.05&&t<nearest&&silhouette>.02){
-              value=mix(value,vec3(.032,.107,.057),.93*silhouette);nearest=t;
+              vec3 tint=mix(vec3(.032,.107,.057),vec3(.165,.064,.021),clamp(tree.w-1.,0.,1.));
+              value=mix(value,tint,.93*silhouette);nearest=t;
             }
           }
         }
@@ -936,7 +939,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   beaconMap.needsUpdate=quayMap.needsUpdate=harbourMap.needsUpdate=frontageMap.needsUpdate=true;
   const glassView={value:0},closeGlass={value:false},streetCars={value:false};
   const movingGlass={value:false},streetTrees={value:false},portActive={value:false};
-  const treeAtlas={value:new T.DataTexture(reflectedTrees(),98,2,T.RGBAFormat,T.FloatType)};
+  const treeMaps=[reflectedTrees(),reflectedTrees(true)];
+  const treeAtlas={value:new T.DataTexture(treeMaps[0],98,2,T.RGBAFormat,T.FloatType)};
   treeAtlas.value.needsUpdate=true;
   const launches={value:Array.from({length:6},()=>new T.Vector4())};
   const traffic={value:Array.from({length:46},()=>new T.Vector4())};
@@ -1518,6 +1522,10 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     closeGlass.value=!!(e.closeGlass&&e.interiors&&e.glints&&e.rooms);
     streetCars.value=!!(e.life&&e.roads);
     movingGlass.value=!!(e.movingGlass&&closeGlass.value);
+    const atlas=treeMaps[e.shoreSeason?1:0];
+    if(treeAtlas.value.image.data!==atlas){
+      treeAtlas.value.image.data=atlas;treeAtlas.value.needsUpdate=true;
+    }
     portActive.value=!!e.life;streetTrees.value=!!(e.quays&&e.streets&&e.city);
     if(movingGlass.value&&portActive.value)launches.value.forEach((p,i)=>{
       const [x,y,z,dir]=lane(time,i,true);p.set(x,z,y+.19*Math.sin(2.1*time+i),dir);

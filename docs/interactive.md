@@ -186,6 +186,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.206.0](#v206) | Dark nozzle collars and weathered paint | [Still](preview/mir-206.png) · [Movie](video/mir-206.mp4?raw=1) | 16.9 → 20.0 |
 | [0.207.0](#v207) | Wooded benches and open chutes | [Still](preview/mir-207.png) · [Movie](video/mir-207.mp4?raw=1) | 20.0 → 16.7 |
 | [0.208.0](#v208) | Snow pockets on split fir sprays | [Still](preview/mir-208.png) · [Movie](video/mir-208.mp4?raw=1) | 6.7 → 6.7 |
+| [0.209.0](#v209) | Sheltered groves and seasonal quay trees | [Still](preview/mir-209.png) · [Movie](video/mir-209.mp4?raw=1) | 9.9 → 6.9 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -9602,5 +9603,97 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `openFir` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check208 276a4b7bc2fa 0.208.0 8.1 openFir`.
 
 ![Snow pockets on split fir sprays at 8.1 s, 0.207.0 left and 0.208.0 right](preview/mir-208.png)
+
+</details>
+
+<a id="v209"></a>
+
+## 0.209.0 · Sheltered groves and seasonal quay trees
+
+[![Original and fully enhanced coast](preview/mir-209-before-after.png)](video/mir-209-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-209-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-209.mp4?raw=1)** · 0.208.0 → 0.209.0 · Still at 1.5 s.
+
+Darker stands gather behind the headland. Drier crowns turn amber, and the quay uses broad irregular trees on the original planting beds. The glass samples the same gaps, tree heights and warm colours as the planted quay. Follow the gap above the inlet rocks from 0.86 to 1.5 s. Compare the streets at 3.9 and 5.8 s with the same trees in reflection.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.208.0 | 6.5 | 9.9 | 1 / 3787 | 2,404,740 | 369 | 38.2% |
+| 0.209.0 | 3.6 | 6.9 | 0 / 3871 | 2,394,476 | 374 | 41.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 1.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.4 → 41.4 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 250 changed channels (peak 1), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.208.0 | 1 | 3.4 | 6.7 | 0 / 4381 | 35.3% |
+| 0.208.0 | 2 | 6.5 | 9.9 | 1 / 3787 | 38.2% |
+| 0.208.0 | 3 | 6.6 | 10.1 | 15 / 3238 | 49.1% |
+| 0.209.0 | 1 | 3.4 | 6.8 | 0 / 4050 | 39.3% |
+| 0.209.0 | 2 | 3.6 | 6.9 | 0 / 3871 | 41.6% |
+| 0.209.0 | 3 | 6.6 | 9.9 | 0 / 3653 | 39.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1143 frames) · Medium 6.8 ms (852 frames) · High 10.0 ms (673 frames) · Ultra 10.1 ms (593 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 0 late intervals in 3645. Tier counts {'high': 3645}.
+
+[0.86 s](preview/mir-209-at-0.86.png) · [3.9 s](preview/mir-209-at-3.9.png) · [5.8 s](preview/mir-209-at-5.8.png) · [9.1 s](preview/mir-209-at-9.1.png) · [grove 0.86 s before](preview/mir-209-grove-0.86-0.png) · [grove 0.86 s after](preview/mir-209-grove-0.86-1.png) · [grove 1.5 s before](preview/mir-209-grove-1.5-0.png) · [grove 1.5 s after](preview/mir-209-grove-1.5-1.png) · [grove 3.9 s before](preview/mir-209-grove-3.9-0.png) · [grove 3.9 s after](preview/mir-209-grove-3.9-1.png)
+
+At 1.5 s, 39,059 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The inlet sweep includes the wind allowance and the full aircraft envelope. The quay check uses the same 29 access routes.
+
+Coast cold repeat in a fresh browser recorded 13 s changed 122 channels, peak 1, first byte 58064, PNG equality false. Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 29 registered owners. Counts do not measure total GPU memory.
+
+Projected opaque crown coverage against the bank in a 640 x 360 diagnostic. Counts by camera range below 100 m, 100 to 235 m and beyond 235 m.
+
+| Pose | Before | After |
+| --- | --- | --- |
+| 0.6 s | 0 / 25743 / 1737 | 0 / 22559 / 2050 |
+| 1.5 s | 0 / 14305 / 0 | 0 / 7551 / 0 |
+| 2.55 s | 0 / 0 / 0 | 0 / 0 / 0 |
+| 3.9 s | 0 / 0 / 0 | 0 / 0 / 0 |
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 120 channels, peak 1, first byte 58064, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 4 input colour channels (peak 0.000244141) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.3, skyBlocks 10, reflections 6.7, portLight 6.7, screenTrees 6.8, gableYards 6.7, streetLinks 10, baySections 9.9, all 10.1. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.200 to 0.209 on this route · [High pair](preview/mir-209-from-200.png) · [20-second replay](video/mir-209-from-200.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 13.3, 13.3, 13.2, 13.3, 10.1, 13.4 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+The first diagnostic saw only inlet trees at 3.9 s, which left the quay blank. The revised isolated pass includes the surveyed street beds on both builds. The distance table counts the inlet alone. A separate test checks every active planting slot against the seasonal reflection atlas.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 3 / 2642 | high 2642 | 19,445,620 |
+| 40 | 10.1 | 3 / 2563 | high 2563 | 19,445,620 |
+| 60 | 13.3 | 22 / 2604 | high 2604 | 19,445,620 |
+| 80 | 13.4 | 31 / 2543 | high 2543 | 19,445,620 |
+| 100 | 13.3 | 25 / 2687 | high 2687 | 19,445,620 |
+| 120 | 16.6 | 78 / 2231 | high 2231 | 19,445,620 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shoreSeason` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check209 d2a8a416d0db 0.209.0 1.5 shoreSeason`.
+
+![Sheltered groves and seasonal quay trees at 1.5 s, 0.208.0 left and 0.209.0 right](preview/mir-209.png)
 
 </details>

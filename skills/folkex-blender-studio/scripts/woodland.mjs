@@ -1228,7 +1228,14 @@ export function coastalCover(x,y,d,up,patch){
   const shore=Math.min(1,(y-2)/9,(108-y)/17);
   return shore*Math.min(1,Math.max(0,wind+.63*patch+.24*up-.32));
 }
-export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false){
+export function shoreSeason(x,y,d,n){
+  const grove=n((x-.48*d)/51,d/65+3);
+  const lee=n(x/26+2,(d+.3*x)/34);
+  const drought=Math.min(1,Math.max(0,.55+.39*Math.sin(.019*d-.037*x)+.003*y-.44*lee));
+  const group=Math.min(1,Math.max(0,1.11*grove+.68*lee-.39*drought-.25));
+  return {group,drought};
+}
+export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false,season=false){
   const n=field(seed),points=[],slopes=new Map();
   const key=(x,z)=>Math.round(8*Math.fround(x))+"/"+Math.round(8*Math.fround(z));
   for(const {geometry} of banks){
@@ -1252,15 +1259,26 @@ export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false){
           if(patches)density*=.23+1.12*forestPatch(x,h,-z,n);
 
         }
+        const growth=season?shoreSeason(x,h,-z,n):null;
+        if(season)density*=up<.625?0:.14+1.73*growth.group;
         if(n(i+121,j+8)>=density)continue;
         const age=n(x*.17,z*.21),quay=Math.min(1,Math.max(0,(250+z)/91));
         const size=(6+19*age+6*patch)*(.54+.46*quay)*(windEdge?.61+.59*pocket:1);
-        points.push([x,h,-z,size,up]);slopes.set(key(x,z),up);
+        const height=season?size*(.62+.48*growth.group-.12*growth.drought):size;
+        points.push([x,h,-z,height,up]);slopes.set(key(x,z),up);
       }
     }
   }
   function palette(tint,x,h,d){
     const patch=n(x/37,d/63);
+    if(season){
+      const {group,drought}=shoreSeason(x,h,d,n);
+      const warm=Math.min(1,Math.max(0,3.8*(drought+.44*patch-.62)));
+      tint.r*=(.64+3.6*warm)*(1-.47*group);
+      tint.g*=(1.14-.41*warm)*(1-.53*group);
+      tint.b*=(.91-.59*warm)*(1-.34*group);
+      return;
+    }
     if(patch>.69){tint.r*=2.8;tint.g*=.7;tint.b*=.55}
     else if(patch>.41){tint.r*=1.34;tint.g*=1.22;tint.b*=.64}
     else{tint.r*=.61;tint.g*=1.05;tint.b*=.84}

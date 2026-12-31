@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.209.0 · Sheltered groves and seasonal quay trees · 31 December 2026
+
+- Darker stands gather behind the headland. Drier crowns turn amber, and the quay uses broad irregular trees on the original planting beds. The glass samples the same gaps, tree heights and warm colours as the planted quay.
+- [Matched image, film and timings](docs/interactive.md#v209).
+
 ## 0.208.0 · Snow pockets on split fir sprays · 31 December 2026
 
 - Cut deeper gaps between asymmetrical tips, keeping each original branch root. Upward shelves carry snow while the underside stays dark.

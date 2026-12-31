@@ -19938,5 +19938,155 @@ export const releases=[
         "frames": 717
       }
     ]
+  },
+  {
+    "id": "209",
+    "topic": "Port flight",
+    "name": "Sheltered groves and seasonal quay trees",
+    "demo": "coast",
+    "time": 1.5,
+    "release": "0.209.0",
+    "before": "0.208.0",
+    "after": "0.209.0",
+    "note": "Darker stands gather behind the headland. Drier crowns turn amber, and the quay uses broad irregular trees on the original planting beds. The glass samples the same gaps, tree heights and warm colours as the planted quay.",
+    "tip": "Follow the gap above the inlet rocks from 0.86 to 1.5 s. Compare the streets at 3.9 and 5.8 s with the same trees in reflection.",
+    "base": "d2a8a416d0db",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.5,
+        "p95Ms": 9.9,
+        "overBudget": 1,
+        "frames": 3787
+      },
+      {
+        "medianMs": 3.6,
+        "p95Ms": 6.9,
+        "overBudget": 0,
+        "frames": 3871
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4381,
+          "systemBusy": 35.3
+        },
+        {
+          "medianMs": 6.5,
+          "p95Ms": 9.9,
+          "overBudget": 1,
+          "frames": 3787,
+          "systemBusy": 38.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 15,
+          "frames": 3238,
+          "systemBusy": 49.1
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4050,
+          "systemBusy": 39.3
+        },
+        {
+          "medianMs": 3.6,
+          "p95Ms": 6.9,
+          "overBudget": 0,
+          "frames": 3871,
+          "systemBusy": 41.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 0,
+          "frames": 3653,
+          "systemBusy": 39.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 369,
+        "triangles": 2404740,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 374,
+        "triangles": 2394476,
+        "estimatedImmutable2DMiB": 41.35
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3645
+      },
+      "intervals": 3645,
+      "median": 6.6,
+      "p95": 10,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 250,
+        "peak": 1
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1143
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 852
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 673
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 593
+      }
+    ]
   }
 ];

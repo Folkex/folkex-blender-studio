@@ -10,6 +10,12 @@ export function lane(t,index,water=false){
   return [side*(water?24+(index%3)*6:64+side*1.89),water ? .65:3.31,-322-distance,side];
 }
 // Keep the promenade inside the kerb, reserve sight lines at every bridge.
+// A single planting decision for the mesh and the reflection lookup.
+export function quaySeason(x,z){
+  const grove=.5+.5*Math.cos(z*.079+x);
+  return {present:Math.sin(z*.38+x*.053)>-.79,
+    scale:.78+.24*Math.sin(z*.62)+.16*grove,warmth:Math.max(0,2*grove-1)};
+}
 export function streetPlan(side){
   if(![-1,1].includes(side))throw RangeError("Expected a bank side");
   const trees=[],stops=[],lights=[],rails=[];
@@ -441,6 +447,7 @@ export function quayWear(plan){
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
+  let quayTrees,autumnTrees;
   const obj=new T.Object3D(),actors=[];
   function batch(parent,list,color,glow=false,geo=new T.BoxGeometry()){
     const surface=glow?new T.MeshBasicMaterial({color}):new T.MeshStandardMaterial({color,roughness:.38,metalness:.24});
@@ -646,6 +653,18 @@ export function waterfront(T,lots){
     batch(oldCanopy,trunks,0x544133);
     batch(oldCanopy,crowns,0xffffff,false,new T.IcosahedronGeometry(1,0));
     const tree=batch(garden,alders,0xffffff,false,branchMesh(T,3));
+    quayTrees=tree;
+    // Only use surveyed tree beds. Leave gaps in the canopy next to crossings.
+    const selected=alders.filter(([x,y,z])=>quaySeason(x,z).present);
+    const autumn=selected.map(([x,y,z,w,h,l,turn])=>{
+      const {scale,warmth}=quaySeason(x,z);
+      const tint=new T.Color().setRGB(.77+1.92*warmth,.93-.15*warmth,.61-.31*warmth);
+      return [x,y,z,w*scale*1.11,h*scale,l*scale,turn,tint];
+    });
+    autumnTrees=batch(garden,autumn,0xffffff,false,branchMesh(T,4));
+    quayTrees.userData.quayTree=autumnTrees.userData.quayTree=true;
+    autumnTrees.material.vertexColors=true;autumnTrees.material.side=T.DoubleSide;
+    autumnTrees.material.roughness=.92;autumnTrees.material.metalness=0;
     tree.material.vertexColors=true;tree.material.side=T.DoubleSide;
     tree.material.roughness=.9;tree.material.metalness=0;
     batch(garden,grates,0x465351);batch(garden,crossings,0xe2ded2);
@@ -713,6 +732,7 @@ export function waterfront(T,lots){
     }
     approach.visible=!!e.ridgeWalk;yards.visible=!!e.gableYards;
     landing.visible=!!(e.hamlet&&e.inletShape&&e.localStone&&e.outcrops);
+    if(quayTrees){quayTrees.visible=!e.shoreSeason;autumnTrees.visible=!!e.shoreSeason}
     garden.visible=decking.visible=!!e.quays;oldCanopy.visible=!garden.visible;
     stalls.visible=!!e.shops;previous.visible=!stalls.visible;
     walk.visible=!!(e.streets&&lots[0]?.zone);basic.visible=!walk.visible;

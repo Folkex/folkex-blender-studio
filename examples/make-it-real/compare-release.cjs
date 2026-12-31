@@ -182,7 +182,15 @@ function survey(T,renderer,game){
     game.world.traverseVisible(o=>{
       if(!o.isMesh||o.material?.transparent||o.material?.isShaderMaterial||o.material?.isMeshBasicMaterial)return;
       if(mode==="paving"&&!o.userData.crossing)return;
-      if(mode==="grove"&&!o.userData.habit&&!o.geometry.hasAttribute("farCrown"))return;
+      if(mode==="grove"&&!o.userData.habit&&!o.geometry.hasAttribute("farCrown")){
+        // Earlier releases have no quayTree flag. Identify their instanced
+        // coloured crowns on the surveyed planting strip, on either bank.
+        const m=o.instanceMatrix?.array;
+        const prior=scene==="coast"&&o.isInstancedMesh&&o.material.vertexColors&&
+          o.geometry.hasAttribute("color")&&m&&Math.abs(m[13]-2.69)<.001&&
+          Math.abs(Math.abs(m[12])-56.95)<.67;
+        if(!o.userData.quayTree&&!prior)return;
+      }
       if(mode==="plants"&&!o.userData.habit)return;
       if(mode!=="grove"&&mode!=="plants"&&mode!=="contactDepth"&&mode!=="waterline"&&scene==="chase"&&!(mode==="debris"&&o.userData.shoreFragment)&&(o.isInstancedMesh||o.geometry.attributes.position.count<800))return;
       const mesh=o.isInstancedMesh?new T.InstancedMesh(o.geometry,mat,0):new T.Mesh(o.geometry,mat);
@@ -366,7 +374,7 @@ async function run(){
       const attenuation=await page.evaluate(()=>[.4,4.9,6,16.7].map(t=>[t,...demos[1].game.lightStudy(t)]));
       fs.writeFileSync(path.join(out,"sun.json"),JSON.stringify(attenuation));
     }
-    if(["splitTide,windEdge","forestBelt","forestPatches","shelter","succession","treeline","screenTrees"].includes(effect)){
+    if(["shoreSeason","splitTide,windEdge","forestBelt","forestPatches","shelter","succession","treeline","screenTrees"].includes(effect)){
       const areas=await page.evaluate(scene=>(scene==="coast"?[.6,1.5,2.55,3.9]:[2.6,6,7.95,9.8,16.7]).map(t=>
         [t,...demos.map((d,i)=>{
           d.seek(false,t);return views[i].ownerDocument.defaultView.measureGroves(true);
@@ -561,11 +569,11 @@ async function run(){
         fs.writeFileSync(path.join(out,name+".png"),Buffer.from(bytes,"base64"));
       }
     }
-    if(effect==="shelter"||(["forestPatches","forestBelt"].includes(effect)&&scene==="chase")){
-      for(const t of [2.6,6,7.7,7.95,9.8,12,16.7,19.25])for(const mode of ["grove","plants"])for(const i of [0,1]){
-        const data=await page.evaluate(({t,mode,i})=>{
-          demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study(mode,"chase");
-        },{t,mode,i});
+    if(effect==="shoreSeason"||effect==="shelter"||(["forestPatches","forestBelt"].includes(effect)&&scene==="chase")){
+      for(const t of scene==="coast"?[.86,1.5,3.9]:[2.6,6,7.7,7.95,9.8,12,16.7,19.25])for(const mode of ["grove","plants"])for(const i of [0,1]){
+        const data=await page.evaluate(({t,mode,i,scene})=>{
+          demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study(mode,scene);
+        },{t,mode,i,scene});
         fs.writeFileSync(path.join(out,mode+"-"+t+"-"+i+".png"),Buffer.from(data,"base64"));
       }
     }

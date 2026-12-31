@@ -532,6 +532,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Snow pockets on split fir sprays.** Enable fork and feather at the end of nursery.update. Keep the same trunk transform and customDepthMaterial for the near mesh. Check both sides of the range boundary. Cache each shape separately and discard the caches on disposal. [See 0.208.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v208).
 
+**Sheltered groves and seasonal quay trees.** Use the season argument of shorelineCanopy and set shoreSeason in waterfront. Keep all entrance exclusions in the street plan. Vary tree selection at the source, leaving each retained bed at its original coordinates. Pass the same switch to the district. The atlas reuses one texture. [See 0.209.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v209).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

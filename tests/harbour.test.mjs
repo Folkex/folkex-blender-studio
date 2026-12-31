@@ -392,3 +392,21 @@ test("new quay finish can be disabled on the legacy port and the surveyed plan",
     }finally{port.dispose()}
   }
 });
+
+import {quaySeason} from "../skills/folkex-blender-studio/scripts/waterfront.mjs";
+test("the seasonal reflection atlas respects every empty bed, height and tint",()=>{
+  const initial=reflectedTrees(),later=reflectedTrees(true);
+  let retained=0,removed=0;
+  for(const side of [-1,1])for(const [x,z,h] of streetMirror(side).trees){
+    const i=4*(Math.round((-z-300)/10.1)+(side>0?98:0));
+    const {present,scale,warmth}=quaySeason(x,z);
+    assert.equal(initial[i+3],1);
+    if(!present){removed++;assert.equal(later[i+3],0);continue}
+    retained++;
+    assert.equal(later[i],initial[i]);assert.equal(later[i+1],initial[i+1]);
+    assert.ok(Math.abs(later[i+2]-(h*1.12+1.23)*scale)<.00001);
+    assert.ok(Math.abs(later[i+3]-1-warmth)<.00001);
+  }
+  assert.ok(removed>0&&retained>60);
+  assert.deepEqual(reflectedTrees(),initial);
+});

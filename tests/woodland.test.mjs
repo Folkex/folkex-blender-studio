@@ -306,3 +306,19 @@ test("contact falloff is inside the source triangle and the requested radius",()
     assert.ok(x>0&&z>0&&x/2+z/3<1&&Math.hypot(x-.4,y-4,z-.6)<=radius+1e-9);
   }
 });
+
+test("open winter whorls retain the stem endpoints across detail steps",async()=>{
+  const {forkBoughs,branchData}=await import("../skills/folkex-blender-studio/scripts/woodland.mjs");
+  let added=0;
+  for(const kind of [0,1,2,8,9,10,11,12,13]){
+    const base=branchData(kind),a=forkBoughs(base),b=forkBoughs(base,true);
+    assert.ok(a.pos.length<=b.pos.length&&b.pos.length<=2*a.pos.length);
+    assert.equal(b.pos.length,b.colors.length);
+    assert.ok(b.pos.every(Number.isFinite));
+    const points=new Set();
+    for(let i=0;i<b.pos.length;i+=3)points.add(b.pos.slice(i,i+3).join());
+    for(let i=0;i<base.pos.length;i+=3)assert.ok(points.has(base.pos.slice(i,i+3).join()));
+    added+=b.pos.length-a.pos.length;
+  }
+  assert.ok(added>0);
+});

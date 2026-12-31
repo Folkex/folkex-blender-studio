@@ -20,7 +20,7 @@ export function branchData(kind,shaped=false){
 }
 // Notch only open edges on the outer sprays. An interior edge, the trunk
 // and the two old endpoints stay intact. Coordinates are fractions of height.
-export function forkBoughs({pos,colors}){
+export function forkBoughs({pos,colors},feather=false){
   if(pos.length!==colors.length||pos.length%9)throw RangeError("Expected coloured triangles");
   const out={pos:[],colors:[]},edges=new Map(),ids=[];
   for(let i=0;i<pos.length;i+=3)ids.push(pos.slice(i,i+3).join("/"));
@@ -45,15 +45,28 @@ export function forkBoughs({pos,colors}){
     const ratio=.5+.16*Math.cos(121*pos[a*3]+87*pos[b*3+2]);
     for(const [input,dst] of [[pos,out.pos],[colors,out.colors]]){
       const v=j=>input.slice(3*j,3*j+3),u=v(a),w=v(b),stem=v(c);
+      if(feather&&span>.053){
+        // Two asymmetrical lobes share the original stem. Pull the crotch in
+        // far enough to see through the outer spray and drop one narrow tip.
+        const point=(t,reach,drop)=>stem.map((x,k)=>{
+          const base=x+(u[k]*(1-t)+w[k]*t-x)*reach;
+          return input===pos?base-(k===1?drop:0):Math.max(0,Math.min(1,base*(1-drop*8)));
+        });
+        const fork=point(ratio,.36,0),left=point(ratio*.77,1.16,.011);
+        const lower=point(ratio+(1-ratio)*.29,1.05,.018);
+        dst.push(...u,...left,...stem,...left,...fork,...stem,
+          ...fork,...lower,...stem,...lower,...w,...stem);
+        continue;
+      }
       const tip=u.map((x,k)=>(x*ratio+w[k]*(1-ratio))*.59+stem[k]*.41);
       dst.push(...u,...tip,...stem,...tip,...w,...stem);
     }
   }
   return out;
 }
-export function branchMesh(T,kind,shaped=false,fork=false){
+export function branchMesh(T,kind,shaped=false,fork=false,feather=false){
   const source=branchData(kind,shaped);
-  const {pos,colors}=fork?forkBoughs(source):source,g=new T.BufferGeometry();
+  const {pos,colors}=fork?forkBoughs(source,feather):source,g=new T.BufferGeometry();
   g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
   g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
   g.computeVertexNormals();g.computeBoundingSphere();
@@ -501,12 +514,12 @@ export function canopyDistances(tier,canopy,trim=false){
   return tier==="ultra"&&canopy?[112,545]:treeDistances(tier);
 }
 export function winterBoughs(T,foliage){
-  const firGaps={value:false},sprayForks={value:false};
+  const openFir={value:false},firGaps={value:false},sprayForks={value:false};
   const crownLoad={value:false},exposedTips={value:false},loaded={value:false},canopy={value:false},lee={value:false},tips={value:false};
   const active={value:false},clock={value:0},view={value:[0,0,0,0]};
   const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
   const motion=shader=>{
-    shader.uniforms.firGaps=firGaps;shader.uniforms.sprayForks=sprayForks;
+    shader.uniforms.openFir=openFir;shader.uniforms.firGaps=firGaps;shader.uniforms.sprayForks=sprayForks;
     shader.uniforms.crownLoad=crownLoad;shader.uniforms.exposedTips=exposedTips;
     shader.uniforms.loadedFir=loaded;shader.uniforms.torn=tips;shader.uniforms.snowLee=lee;shader.uniforms.iceFans=canopy;shader.uniforms.forestView=view;shader.uniforms.firWeather=active;shader.uniforms.firTime=clock;
     shader.vertexShader=`uniform bool firWeather,iceFans,snowLee,torn,loadedFir,exposedTips,crownLoad;
@@ -627,7 +640,7 @@ export function winterBoughs(T,foliage){
   depth.onBeforeCompile=motion;
   foliage.onBeforeCompile=shader=>{
     motion(shader);
-    shader.fragmentShader=`uniform bool firWeather,iceFans,torn,loadedFir,exposedTips,crownLoad;
+    shader.fragmentShader=`uniform bool firWeather,iceFans,torn,loadedFir,exposedTips,crownLoad,openFir;
       varying vec3 sprig;
       varying vec2 exposure;
     `+shader.fragmentShader.replace("#include <normal_fragment_maps>",`
@@ -676,6 +689,13 @@ export function winterBoughs(T,foliage){
             float shelf=smoothstep(.01,.84,upward);
             carry=clamp(carry*(.53+.59*shelf)+.26*shelf*exposure.x,0.,1.);
           }
+          if(openFir){
+            float underside=smoothstep(-.18,.57,wn.y);
+            float load=smoothstep(.19,.9,exposure.x+.29*flake+.12*upward);
+            carry*=mix(.07,1.,underside)*(.34+.66*load);
+            green*=mix(vec3(.46,.53,.59),vec3(.88,1.18,.91),underside);
+            snow*=.84+.16*load;
+          }
           diffuseColor.rgb=mix(green,snow,carry);
           float scatter=(.18+.82*light)*max(0.,dot(-wn,solar))*(1.-carry);
           totalEmissiveRadiance+=vec3(.148,.236,.077)*scatter+
@@ -684,7 +704,8 @@ export function winterBoughs(T,foliage){
         totalEmissiveRadiance+=vec3(.42,.37,.28)*light*rim*(.09+.31*cover);
       }`);
   };
-  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false,compact=false,limit=Infinity,load=false,cuts=false,shelves=false,gaps=false,fork=false){
+  return {depth,update(t,enabled,d=0,tier="high",fade=false,enhanced=false,drift=false,split=false,compact=false,limit=Infinity,load=false,cuts=false,shelves=false,gaps=false,fork=false,feather=false){
+    openFir.value=!!(feather&&fork);
     sprayForks.value=!!fork;firGaps.value=!!gaps;
     crownLoad.value=!!shelves;exposedTips.value=!!cuts;loaded.value=!!load;tips.value=!!split;lee.value=!!drift;
     canopy.value=!!enhanced;
@@ -703,13 +724,14 @@ export function nursery(T,trunks,offsets,detail){
     return geo;
   });
   const forked=new Map();
-  function forkFan(index){
-    if(!forked.has(index)){
-      const g=branchMesh(T,[0,1,2,8,9,10,11,12,13][index],false,true);
+  function forkFan(index,feather){
+    const key=index+(feather?16:0);
+    if(!forked.has(key)){
+      const g=branchMesh(T,[0,1,2,8,9,10,11,12,13][index],false,true,feather);
       g.setAttribute("simpleCrown",new T.BufferAttribute(new Float32Array(g.attributes.position.count),1));
-      forked.set(index,g);
+      forked.set(key,g);
     }
-    return forked.get(index);
+    return forked.get(key);
   }
   for(let kind=0;kind<3;kind++)for(const young of [true,false]){
     const members=[];
@@ -729,15 +751,15 @@ export function nursery(T,trunks,offsets,detail){
     }
   }
   let key="";
-  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false,skirt=false,limit=Infinity,load=false,cuts=false,shelves=false,gaps=false,fork=false){
-    frost.update(t,snow,d,tier,fade,canopy,drift,split,compact,limit,load,cuts,shelves,gaps,fork);
+  return {root,foliage,update(d,tier,enabled,bound,t=0,snow=false,fade=false,canopy=false,drift=false,trim=false,split=false,compact=false,skirt=false,limit=Infinity,load=false,cuts=false,shelves=false,gaps=false,fork=false,feather=false){
+    frost.update(t,snow,d,tier,fade,canopy,drift,split,compact,limit,load,cuts,shelves,gaps,fork,feather);
     root.visible=!!enabled;if(!enabled)return;
     const [range,far]=canopyDistances(tier,canopy,compact),near=Math.min(range,limit);
-    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split,compact,skirt,near,fork].join("/");
+    const stamp=[Math.floor(d/7),tier,bound,fade,canopy,drift,trim,split,compact,skirt,near,fork,feather].join("/");
     if(key===stamp)return;key=stamp;
     for(const {members,mesh,simple,geo,kind} of groups){
       const index=kind+(split?(skirt?6:3):0);
-      mesh.geometry=canopy&&!simple?(fork?forkFan(index):fans[index]):geo;
+      mesh.geometry=canopy&&!simple?(fork?forkFan(index,feather):fans[index]):geo;
       let j=0;
       for(const {i,x,y,z,h,station} of members){
         const mode=detail(tier,Math.max(0,Math.abs(station-7*Math.floor(d/7))-21));

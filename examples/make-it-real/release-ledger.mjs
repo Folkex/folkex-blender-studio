@@ -19788,5 +19788,155 @@ export const releases=[
         "frames": 237
       }
     ]
+  },
+  {
+    "id": "208",
+    "topic": "Ice Run",
+    "name": "Snow pockets on split fir sprays",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.208.0",
+    "before": "0.207.0",
+    "after": "0.208.0",
+    "note": "Cut deeper gaps between asymmetrical tips, keeping each original branch root. Upward shelves carry snow while the underside stays dark.",
+    "tip": "Compare the fir on the left at 8.1 s. Follow its edges against the sky and compare the ground shadows, motion blur and bough weather separately.",
+    "base": "276a4b7bc2fa",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.3,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 5196
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4787
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5196,
+          "systemBusy": 42.9
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4922,
+          "systemBusy": 40.8
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.8,
+          "overBudget": 6,
+          "frames": 4136,
+          "systemBusy": 53.2
+        }
+      ],
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5314,
+          "systemBusy": 36.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4787,
+          "systemBusy": 44.6
+        },
+        {
+          "medianMs": 3.5,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3798,
+          "systemBusy": 58.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 321,
+        "triangles": 2677583,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 321,
+        "triangles": 2869883,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 4365
+      },
+      "intervals": 4365,
+      "median": 3.4,
+      "p95": 6.8,
+      "missed": 3
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1121
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 920
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 841
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 717
+      }
+    ]
   }
 ];

@@ -530,6 +530,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Wooded benches and open chutes.** Use the belt argument on montaneStands with linked and patches active. Evaluate forestBelt in bank-relative metres. Exclude steep normals and channels at both triangle selection and final root placement. Measure visible coverage separately from tree count. [See 0.207.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v207).
 
+**Snow pockets on split fir sprays.** Enable fork and feather at the end of nursery.update. Keep the same trunk transform and customDepthMaterial for the near mesh. Check both sides of the range boundary. Cache each shape separately and discard the caches on disposal. [See 0.208.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v208).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.208.0 · Snow pockets on split fir sprays · 31 December 2026
+
+- Cut deeper gaps between asymmetrical tips, keeping each original branch root. Upward shelves carry snow while the underside stays dark.
+- [Matched image, film and timings](docs/interactive.md#v208).
+
 ## 0.207.0 · Wooded benches and open chutes · 31 December 2026
 
 - Grouped dark adult stands on the sheltered side and shorter crowns along broken edges. The paired gullies and steepest terrain remain bare.

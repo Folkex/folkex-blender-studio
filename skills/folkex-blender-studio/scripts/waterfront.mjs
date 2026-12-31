@@ -415,6 +415,29 @@ export function quayAccess(lots){
   }
   return {stone,paint,plants,cuts,routes};
 }
+export function quayWear(plan){
+  const wall=[],thresholds=[],shade=[];
+  for(const side of [-1,1])for(let j=0;j<252;j++){
+    const d=294+4*j,z=-d;
+    // No new geometry in the mooring strip. The face is just inside the
+    // old fender posts and follows the four-metre quay slabs.
+    const level=.44+.24*Math.sin(.036*d)+.14*Math.cos(.187*d+side);
+    wall.push([side*53.636,(level-.19)*.5,z,.04,level+.19,3.998,0,j%3?0x33493f:0x364439]);
+    wall.push([side*53.64,level+.096,z,.034,.19,3.998,0,j%5?0x666250:0x766e5f]);
+    if(j%4===1)wall.push([side*53.61,1.31,z+.23,.036,1.96,.28,0,0x493d32]);
+  }
+  for(const {zone,edge,z,side} of plan.routes){
+    const x=side*(edge-.34),old=zone==="old port",marina=zone==="marina";
+    thresholds.push([x,5.76,z,.83,.29,3.97,0,old?0x88462b:marina?0xd6b589:0x455460]);
+    for(const k of [-1,1]){
+      thresholds.push([x,4.25,z+k*1.73,.43,2.95,.24,0,old?0xad835b:0x80959b]);
+      shade.push([x,2.825,z+k*1.73,.81,.017,.63,0,0x403b36]);
+    }
+    if(old)for(const k of [-1,1])thresholds.push([x,3.13,z+k*2.27,.86,.73,.82,0,0x956548]);
+    if(marina)thresholds.push([x,5.42,z,.83,.34,3.41,0,0xb66947]);
+  }
+  return {wall,thresholds,shade};
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
@@ -446,10 +469,18 @@ export function waterfront(T,lots){
     approach.add(yards);landing.add(approach);shore.add(landing);
   }
   const streetSurface=new T.Group(),fronts=new T.Group(),access=new T.Group();
-  const kerbs=[];
+  const kerbs=[],detailBand=new T.Group();
   let lowered=false;
   if(lots[0]?.zone){
     const tiles=publicRealm(lots),plan=quayAccess(lots);
+    const wear=quayWear(plan);
+    shore.add(detailBand);
+    for(const list of [wear.wall,wear.thresholds,wear.shade]){
+      if(!list.length)continue;
+      const m=batch(detailBand,list,0xffffff);m.receiveShadow=true;
+      m.castShadow=list===wear.thresholds;
+      m.material.roughness=list===wear.wall?.54:.79;m.material.metalness=.035;
+    }
     // Keep the upper surface of each painted line at its surveyed height.
     // The road hides its underside. Only shrubs need to cast a shadow.
     const stripe=new T.PlaneGeometry(1,1).rotateX(-Math.PI/2).translate(0,.5,0);
@@ -661,6 +692,7 @@ export function waterfront(T,lots){
     streetSurface.visible=!!(e.quayPaving&&e.quays&&e.streets&&e.quay&&e.shops);
     fronts.visible=!!(streetSurface.visible&&e.streetLinks);
     access.visible=!!(fronts.visible&&e.quayDoors);
+    detailBand.visible=access.visible&&!!e.quayFinish;
     if(access.visible!==lowered){
       lowered=access.visible;
       for(const [mesh,index,y] of kerbs){

@@ -173,6 +173,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.193.0](#v193) | Lichen and litter on supported ledges | [Still](preview/mir-193.png) · [Movie](video/mir-193.mp4?raw=1) | 10.1 → 10.1 |
 | [0.194.0](#v194) | A low working harbour and two groups of towers | [Still](preview/mir-194.png) · [Movie](video/mir-194.mp4?raw=1) | 6.8 → 6.7 |
 | [0.195.0](#v195) | Brick piers, balcony slabs and inset glass | [Still](preview/mir-195.png) · [Movie](video/mir-195.mp4?raw=1) | 6.8 → 6.8 |
+| [0.196.0](#v196) | Rooftop services, door shadows and a tidal edge | [Still](preview/mir-196.png) · [Movie](video/mir-196.mp4?raw=1) | 6.8 → 6.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -8321,5 +8322,82 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bayDepth` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check195 b9cb35456c43 0.195.0 5.8 bayDepth`.
 
 ![Brick piers, balcony slabs and inset glass at 5.8 s, 0.194.0 left and 0.195.0 right](preview/mir-195.png)
+
+</details>
+
+<a id="v196"></a>
+
+## 0.196.0 · Rooftop services, door shadows and a tidal edge
+
+[![Original and fully enhanced coast](preview/mir-196-before-after.png)](video/mir-196-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-196-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-196.mp4?raw=1)** · 0.195.0 → 0.196.0 · Still at 9.1 s.
+
+Seated rooftop service banks over the upper slabs and grouped covered entries at the 29 pedestrian approaches. A broken damp strip follows the quay below the fenders. Follow the pier edge to a door and then look past the roof parapets. Check the waterline on both sides of the canal.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.195.0 | 3.4 | 6.8 | 0 / 4034 | 1,240,614 | 273 | 33.9% |
+| 0.196.0 | 3.4 | 6.7 | 0 / 4209 | 1,308,258 | 285 | 32.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 2 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.195.0 | 1 | 3.4 | 6.7 | 0 / 4412 | 35.7% |
+| 0.195.0 | 2 | 3.4 | 6.8 | 0 / 4034 | 33.9% |
+| 0.195.0 | 3 | 6.6 | 10.1 | 3 / 3345 | 57.2% |
+| 0.196.0 | 1 | 3.4 | 6.7 | 0 / 4343 | 33.7% |
+| 0.196.0 | 2 | 3.4 | 6.7 | 0 / 4209 | 32.8% |
+| 0.196.0 | 3 | 6.6 | 10.0 | 0 / 3616 | 45.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1152 frames) · Medium 6.8 ms (853 frames) · High 6.8 ms (789 frames) · Ultra 6.8 ms (731 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.8 ms with 0 late intervals in 3895. Tier counts {'high': 3895}.
+
+[2.55 s](preview/mir-196-at-2.55.png) · [3.9 s](preview/mir-196-at-3.9.png) · [5.8 s](preview/mir-196-at-5.8.png) · [7.7 s](preview/mir-196-at-7.7.png) · [11.5 s](preview/mir-196-at-11.5.png) · [paving 2.55 s before](preview/mir-196-paving-2.55-0.png) · [paving 2.55 s after](preview/mir-196-paving-2.55-1.png) · [paving 7.7 s before](preview/mir-196-paving-7.7-0.png) · [paving 7.7 s after](preview/mir-196-paving-7.7-1.png) · [paving 9.1 s before](preview/mir-196-paving-9.1-0.png) · [paving 9.1 s after](preview/mir-196-paving-9.1-1.png) · [paving 11.5 s before](preview/mir-196-paving-11.5-0.png) · [paving 11.5 s after](preview/mir-196-paving-11.5-1.png)
+
+At 9.1 s, 2,758 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Checked 14 frontage transitions across 7 distinct 12 m boundaries in both directions. The largest difference was 1 pixels over one RGB level and the largest channel change was 71.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 96 channels, peak 1, first byte 133142, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 59 input colour channels (peak 0.000976562) and 2 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.4, skyBlocks 6.8, reflections 6.7, portLight 9.9, screenTrees 9.9, gableYards 10.1, streetLinks 10.1, baySections 10.1, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.196 on this route · [High pair](preview/mir-196-from-185.png) · [20-second replay](video/mir-196-from-185.mp4?raw=1)
+
+The roof audit counted 143 service units on occupied upper slabs. The two water edges share 1,134 tide and stain pieces. The entrance batches contain 115 elements and 58 local shadow patches. The first candidate had an initialization error on the legacy layout. A new regression test cycles the finish on both layouts. Both the matched film and all timing runs use the corrected build.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 11 / 3030 | high 3030 | 19,104,836 |
+| 40 | 9.7 | 0 / 3631 | high 3631 | 19,104,836 |
+| 60 | 6.8 | 0 / 3750 | high 3750 | 19,104,836 |
+| 80 | 6.8 | 0 / 3753 | high 3753 | 19,104,836 |
+| 100 | 6.9 | 0 / 3660 | high 3660 | 19,104,836 |
+| 120 | 9.9 | 0 / 3508 | high 3508 | 19,104,836 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quayFinish` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check196 9f09852d0fcf 0.196.0 9.1 quayFinish`.
+
+![Rooftop services, door shadows and a tidal edge at 9.1 s, 0.195.0 left and 0.196.0 right](preview/mir-196.png)
 
 </details>

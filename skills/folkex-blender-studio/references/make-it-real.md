@@ -502,6 +502,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Brick piers, balcony slabs and inset glass.** Enable bayDepth with districtRise, deep bays, lit windows and measured walls. bayReturns outputs boxes in metres relative to the same waterfront setback. Stage a complete building at each transition and include the depth pass. [See 0.195.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v195).
 
+**Rooftop services, door shadows and a tidal edge.** Enable quayFinish with districtRise and quayDoors. roofServices uses the highest occupied slab. Pass the existing quayAccess result into quayWear, in metres, to retain the road and berth clearances. [See 0.196.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v196).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

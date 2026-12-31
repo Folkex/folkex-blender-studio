@@ -17981,5 +17981,155 @@ export const releases=[
         "frames": 729
       }
     ]
+  },
+  {
+    "id": "196",
+    "topic": "Port flight",
+    "name": "Rooftop services, door shadows and a tidal edge",
+    "demo": "coast",
+    "time": 9.1,
+    "release": "0.196.0",
+    "before": "0.195.0",
+    "after": "0.196.0",
+    "note": "Seated rooftop service banks over the upper slabs and grouped covered entries at the 29 pedestrian approaches. A broken damp strip follows the quay below the fenders.",
+    "tip": "Follow the pier edge to a door and then look past the roof parapets. Check the waterline on both sides of the canal.",
+    "base": "9f09852d0fcf",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 4034
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4209
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4412,
+          "systemBusy": 35.7
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4034,
+          "systemBusy": 33.9
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 3,
+          "frames": 3345,
+          "systemBusy": 57.2
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4343,
+          "systemBusy": 33.7
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4209,
+          "systemBusy": 32.8
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3616,
+          "systemBusy": 45.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 273,
+        "triangles": 1240614,
+        "estimatedImmutable2DMiB": 41.69
+      },
+      {
+        "draws": 285,
+        "triangles": 1308258,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3895
+      },
+      "intervals": 3895,
+      "median": 6.5,
+      "p95": 6.8,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 2,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1152
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 853
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 789
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 731
+      }
+    ]
   }
 ];

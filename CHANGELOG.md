@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.196.0 · Rooftop services, door shadows and a tidal edge · 31 December 2026
+
+- Seated rooftop service banks over the upper slabs and grouped covered entries at the 29 pedestrian approaches. A broken damp strip follows the quay below the fenders.
+- [Matched image, film and timings](docs/interactive.md#v196).
+
 ## 0.195.0 · Brick piers, balcony slabs and inset glass · 31 December 2026
 
 - Extended real sills, masonry returns and balcony rails from the two nearest rows. Finish, roughness and recess shading now follow building use, with filtered glints over distant glass.

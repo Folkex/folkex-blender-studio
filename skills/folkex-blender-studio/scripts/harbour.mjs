@@ -479,6 +479,22 @@ export function plantRoom(lot,part){
 // Project real returns around nearby flat glazing. Curved walls retain their measured wrap.
 // The glazing stays on the wall grid. Build depth outwards around it so
 // neither the projection of a room nor the old collision envelope moves.
+export function roofServices(lot){
+  const roofs=[],{sections,landmark}=skyline(lot,"districts");
+  if(landmark||lot.row>2||lot.zone==="old port")return roofs;
+  const p=sections.reduce((a,b)=>a.y+a.h/2>b.y+b.h/2?a:b);
+  const {x,z,w,l}=p,top=p.y+p.h/2;
+  if(w<5.8||l<5.5)return roofs;
+  // Opposite the existing plant enclosure, clear of the perimeter flashing.
+  const n=l>11?3:2;
+  for(let j=0;j<n;j++){
+    const u=x+(j-(n-1)*.5)*Math.min(2.15,(w-1.6)/n),run=z-.26*l;
+    const width=Math.min(1.89,(w-1.9)/n),depth=Math.min(.23*l,2.14);
+    roofs.push([u,top+.14,run,width,.28,depth],[u,top+.72,run,width*.86,.88,depth*.84],
+      [u,top+1.22,run,width,.12,depth],[u,top+1.32,run,width*.58,.08,depth*.67]);
+  }
+  return roofs;
+}
 export function bayReturns(lot){
   const piers=[],balconies=[],metal=[];
   const side=Math.sign(lot.x);
@@ -1452,7 +1468,9 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     if(roofs.length)batch(edition,roofs,0xe8dac1,.49);
     if(tiles.length)batch(edition,tiles,0x985840);
     const parapet=roofRuns.length?batch(edition,roofRuns,0x67717a,.56):null;
-    panes.push({regional,edition,relief,oldBands,streetDetail,parapet});
+    const equipment=regional==="districts"?batch(edition,lots.flatMap(roofServices),0x77858c,.54):null;
+    if(equipment){equipment.castShadow=equipment.receiveShadow=true;equipment.material.roughness=.62}
+    panes.push({regional,edition,relief,oldBands,streetDetail,parapet,equipment});
   }
   const atlas=new T.DataTexture(Float32Array.from(arcRows.flatMap(a=>[...a])),21,arcRows.length,T.RedFormat,T.FloatType);
   table.value=atlas;atlas.needsUpdate=true;
@@ -1522,7 +1540,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     facadeMetres.value=e.surfaceProfile?.facadeMetres??1.45;
     minPixels.value=e.surfaceProfile?.detailPixels??1;
     wallFinish.value=!!e.wallFinish;bayDepth.value=!!e.bayDepth;
-    for(const {edition,regional,relief,oldBands,streetDetail,parapet} of panes){
+    for(const {edition,regional,relief,oldBands,streetDetail,parapet,equipment} of panes){
+      if(equipment)equipment.visible=!!e.quayFinish;
       if(parapet)parapet.visible=wallFinish.value;
       edition.visible=regional===editionKey;
       if(!edition.visible)continue;

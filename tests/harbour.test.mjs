@@ -360,3 +360,35 @@ test("bay returns are bounded and clear the navigable channel",async()=>{
   }
   assert.ok(Object.values(counts).every(n=>n>0));
 });
+
+test("service equipment is seated and the tidal band clears the fenders",async()=>{
+  const {districtPlan,plotProfile,skyline,roofServices}=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const {quayAccess,quayWear}=await import("../skills/folkex-blender-studio/scripts/waterfront.mjs");
+  const {lots}=districtPlan(),plan=quayAccess(lots.map(plotProfile));
+  const {wall,thresholds}=quayWear(plan);
+  assert.equal(plan.routes.length,29);
+  assert.ok(wall.every(([x,,,w])=>Math.abs(x)-w/2>53.55));
+  assert.ok(thresholds.every(([x,,,w])=>Math.abs(x)-w/2>68.85));
+  let n=0;
+  for(const lot of lots){
+    const top=Math.max(...skyline(lot,"districts").sections.map(p=>p.y+p.h/2));
+    const parts=roofServices(lot);
+    for(let i=0;i<parts.length;i+=4){
+      const [,y,,,h]=parts[i];
+      assert.ok(Math.abs(y-h*.5-top)<1e-6);n++;
+    }
+  }
+  assert.ok(n>10);
+});
+
+test("new quay finish can be disabled on the legacy port and the surveyed plan",async()=>{
+  const {districtPlan,plotProfile}=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const {waterfront}=await import("../skills/folkex-blender-studio/scripts/waterfront.mjs");
+  for(const lots of [parcels(),districtPlan().lots.map(plotProfile)]){
+    const port=waterfront(T,lots);
+    try{
+      const layers={quayPaving:true,quays:true,streets:true,quay:true,shops:true,streetLinks:true,quayDoors:true};
+      for(const quayFinish of [false,true,false])port.update(9.1,{...layers,quayFinish},-984,180);
+    }finally{port.dispose()}
+  }
+});

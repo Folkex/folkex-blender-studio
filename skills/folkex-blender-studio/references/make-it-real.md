@@ -488,6 +488,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Ridges cut by branching snow gullies.** Sample drainage(distance, crossSlope, height, scale) in consistent units. Use channel to recess the surface and hold snow, and rib for the exposed shoulder. Reserve planting triangles and the low coast before deformation. Set the drainage layer on a profiled bank. [See 0.188.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v188).
 
+**Fracture patina and moisture at the inlet.** Enable rind in the outcrop surface options. Keep real-world metres and the original scan pitch. Wetness falls with height and avoids exposed upward surfaces. Filter the extra normal slope by projected footprint. Inspect channels 1, 2 and 3 separately. [See 0.189.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v189).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

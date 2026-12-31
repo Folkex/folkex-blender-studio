@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.189.0 · Fracture patina and moisture at the inlet · 31 December 2026
+
+- Separated cool recessed rock, warmer exposed grain and a rough waterline on the coast and the river. The new finish reuses the three existing scans.
+- [Matched image, film and timings](docs/interactive.md#v189).
+
 ## 0.188.0 · Ridges cut by branching snow gullies · 31 December 2026
 
 - Extended the high channels into broken ribs across the valley. The same drainage field shapes the coastal hills and catches snow on the winter range.

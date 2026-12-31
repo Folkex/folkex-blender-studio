@@ -166,6 +166,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.186.0](#v186) | A divided crest at the left bend | [Still](preview/mir-186.png) · [Movie](video/mir-186.mp4?raw=1) | 19.9 → 16.7 |
 | [0.187.0](#v187) | Dipping fracture planes on both banks | [Still](preview/mir-187.png) · [Movie](video/mir-187.mp4?raw=1) | 16.7 → 16.6 |
 | [0.188.0](#v188) | Ridges cut by branching snow gullies | [Still](preview/mir-188.png) · [Movie](video/mir-188.mp4?raw=1) | 13.3 → 10.1 |
+| [0.189.0](#v189) | Fracture patina and moisture at the inlet | [Still](preview/mir-189.png) · [Movie](video/mir-189.mp4?raw=1) | 10.1 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -7767,5 +7768,91 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `drainage` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check188 f308ea72a4c2 0.188.0 6 drainage`.
 
 ![Ridges cut by branching snow gullies at 6 s, 0.187.0 left and 0.188.0 right](preview/mir-188.png)
+
+</details>
+
+<a id="v189"></a>
+
+## 0.189.0 · Fracture patina and moisture at the inlet
+
+[![Original and fully enhanced coast](preview/mir-189-before-after.png)](video/mir-189-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-189-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-189.mp4?raw=1)** · 0.188.0 → 0.189.0 · Still at 0.6 s.
+
+Separated cool recessed rock, warmer exposed grain and a rough waterline on the coast and the river. The new finish reuses the three existing scans. Look at the lower right wall and the exposed faces above the waterline. Check the light grazing the shelves while the jet banks.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.188.0 | 6.6 | 10.1 | 6 / 3283 | 3,010,444 | 342 | 63.9% |
+| 0.189.0 | 6.6 | 10.0 | 0 / 3405 | 3,010,444 | 342 | 60.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.0 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.188.0 | 1 | 6.5 | 6.8 | 0 / 3849 | 58.1% |
+| 0.188.0 | 2 | 6.6 | 10.1 | 6 / 3283 | 63.9% |
+| 0.188.0 | 3 | 6.7 | 13.3 | 12 / 2897 | 69.0% |
+| 0.189.0 | 1 | 6.6 | 10.0 | 0 / 3536 | 62.5% |
+| 0.189.0 | 2 | 6.6 | 10.0 | 0 / 3405 | 60.6% |
+| 0.189.0 | 3 | 6.6 | 10.0 | 1 / 3328 | 57.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1113 frames) · Medium 6.7 ms (857 frames) · High 10.0 ms (624 frames) · Ultra 10.1 ms (544 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 0 late intervals in 3628. Tier counts {'high': 3628}.
+
+[0.86 s](preview/mir-189-at-0.86.png) · [1.5 s](preview/mir-189-at-1.5.png) · [5.8 s](preview/mir-189-at-5.8.png) · [9.1 s](preview/mir-189-at-9.1.png) · [rotated key light](preview/mir-189-crosslight.png) · [lit](preview/mir-189-lit-0.6.png) · [albedo](preview/mir-189-albedo-0.6.png) · [normal](preview/mir-189-normal-0.6.png) · [roughness](preview/mir-189-roughness-0.6.png) · [Chase 7.7 s](preview/mir-189-chase-7.7.png) · [Chase 14.25 s](preview/mir-189-chase-14.25.png)
+
+At 0.6 s, 51,334 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Right bank at 0.6 s. Each half of the lossless 960 x 540 comparison excludes the header. Sample rectangles use exclusive upper bounds. Pearson correlation compares first vertical differences of encoded RGB luma (0.2126, 0.7152, 0.0722) with their shifted values on overlapping rows. Peak covers lags 5 to 32 px. Standard deviation of the same first differences tracks local contrast. Areas overlap and include lighting, edges and foreground foliage.
+
+| Sample | x, y | 10 px | 20 px | 30 px | Peak | Contrast |
+| --- | --- | --- | --- | --- | --- | --- |
+| Narrow Before | 855-899, 263-394 | 0.014 | -0.024 | 0.010 | 27 px (0.042) | 4.78 |
+| Narrow After | 855-899, 263-394 | 0.014 | -0.032 | 0.010 | 26 px (0.044) | 5.02 |
+| Wide Before | 844-929, 228-372 | -0.033 | -0.019 | -0.004 | 13 px (0.021) | 6.01 |
+| Wide After | 844-929, 228-372 | -0.038 | -0.020 | -0.006 | 13 px (0.025) | 6.28 |
+| Adjacent Before | 810-885, 250-365 | -0.010 | -0.026 | -0.011 | 27 px (0.057) | 4.79 |
+| Adjacent After | 810-885, 250-365 | -0.010 | -0.032 | -0.008 | 27 px (0.055) | 5.06 |
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 1,019 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 77 channels, peak 1, first byte 133142, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 46 input colour channels (peak 0.000976562) and 2 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.3, skyBlocks 10, reflections 6.7, portLight 10, screenTrees 6.7, gableYards 6.8, streetLinks 10, baySections 6.8, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.189 on this route · [High pair](preview/mir-189-from-185.png) · [20-second replay](video/mir-189-from-185.mp4?raw=1)
+
+The absolute correlation at a 10 px lag stayed below 0.10 in all three test rectangles. Contrast increased in all three after the material change. The rotated key and isolated channel images below use identical geometry. At the river bend and the opposite plates the same switch returned the same camera and flight state.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.2 | 8 / 2414 | high 2414 | 16,618,968 |
+| 40 | 10.0 | 6 / 3224 | high 3224 | 16,618,968 |
+| 60 | 10.1 | 1 / 2859 | high 2859 | 16,618,968 |
+| 80 | 13.3 | 6 / 2569 | high 2569 | 16,618,968 |
+| 100 | 13.3 | 13 / 2766 | high 2766 | 16,618,968 |
+| 120 | 13.3 | 16 / 2487 | high 2487 | 16,618,968 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `rind` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check189 82bcb6b497fa 0.189.0 0.6 rind`.
+
+![Fracture patina and moisture at the inlet at 0.6 s, 0.188.0 left and 0.189.0 right](preview/mir-189.png)
 
 </details>

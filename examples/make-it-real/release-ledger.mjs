@@ -16931,5 +16931,155 @@ export const releases=[
         "frames": 455
       }
     ]
+  },
+  {
+    "id": "189",
+    "topic": "Port flight",
+    "name": "Fracture patina and moisture at the inlet",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.189.0",
+    "before": "0.188.0",
+    "after": "0.189.0",
+    "note": "Separated cool recessed rock, warmer exposed grain and a rough waterline on the coast and the river. The new finish reuses the three existing scans.",
+    "tip": "Look at the lower right wall and the exposed faces above the waterline. Check the light grazing the shelves while the jet banks.",
+    "base": "82bcb6b497fa",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 6,
+        "frames": 3283
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3405
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.5,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3849,
+          "systemBusy": 58.1
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 6,
+          "frames": 3283,
+          "systemBusy": 63.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 12,
+          "frames": 2897,
+          "systemBusy": 69
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3536,
+          "systemBusy": 62.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3405,
+          "systemBusy": 60.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3328,
+          "systemBusy": 57.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 342,
+        "triangles": 3010444,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 342,
+        "triangles": 3010444,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3628
+      },
+      "intervals": 3628,
+      "median": 6.6,
+      "p95": 10,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1113
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 857
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 624
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 544
+      }
+    ]
   }
 ];

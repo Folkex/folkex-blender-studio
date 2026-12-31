@@ -48,6 +48,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   controls.groveSoil={value:false};
   controls.alpineFlow={value:false};
   controls.splitTide={value:false};
+  controls.rind={value:false};
   controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
@@ -80,6 +81,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool groveSoil;
       uniform bool alpineFlow;
       uniform bool splitTide;
+      uniform bool rind;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -521,6 +523,35 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           }
           normal=normalize(normal+mat3(viewMatrix)*(grain-axis*dot(axis,grain))*.67*coverage);
         }
+        if(rind&&province!=1.){
+          // Resolve a dipping mineral face in metres. Retain the original
+          // scanning scale for grain and reuse the packed height and AO.
+          float up=smoothstep(.31,.86,axis.y);
+          vec2 faceUV=vec2(site.z+.56*site.x,site.y-.25*site.x+.14*site.z);
+          vec2 blockUV=mat2(.81,.59,-.59,.81)*faceUV*(.045*surfaceScale.x);
+          vec3 mass=texture2D(rf_surface,blockUV).rgb;
+          vec2 riftUV=faceUV*vec2(.127,.082)*surfaceScale.y+mass.rb*.19;
+          vec3 joint=texture2D(rf_surface,riftUV).rgb;
+          vec2 chip=texture2D(rf_relief,riftUV).rg*2.-1.;
+          float footprint=max(length(dFdx(riftUV)),length(dFdy(riftUV)))*surfaceScale.z;
+          float resolve=1.-smoothstep(.042,.29,footprint);
+          float ridgeCut=1.-smoothstep(.1,.39,.56*mass.b+.44*joint.b);
+          float vein=clamp(.8*ridgeCut+.77*(1.-joint.r)+.36*(1.-props.r),0.,1.);
+          float edge=clamp(.54*up+.65*joint.b+.3*mass.g-.29,0.,1.);
+          float basal=1.-smoothstep(.12,2.65,site.y+mass.b*.86-joint.g*.31);
+          float wet=basal*clamp(.48+.68*vein-.42*up,.08,1.);
+          float faciesMix=smoothstep(.23,.73,.55*mass.b+.27*joint.g+.18*props.b);
+          vec3 deposit=mix(vec3(.69,.75,.82),vec3(1.23,1.07,.86),faciesMix);
+          float opacity=clamp(exposed*(1.-.69*smoothstep(.54,.91,up))*
+             (1.-smoothstep(47.,123.,site.y)),0.,1.);
+          diffuseColor.rgb*=mix(vec3(1.),deposit*(1.06-.53*vein+.12*edge)*
+             mix(vec3(1.),vec3(.54,.63,.72),wet),opacity);
+          float finish=clamp(.5+.35*mass.g+.16*edge-.19*joint.g,.33,.96);
+          roughnessFactor=mix(roughnessFactor,mix(finish,.17+.16*joint.g,wet),opacity*.84);
+          vec3 chipSlope=vec3(.56*chip.x-.25*chip.y,chip.y,chip.x+.14*chip.y);
+          normal=normalize(normal+mat3(viewMatrix)*(chipSlope-axis*dot(chipSlope,axis))*
+             (.52+.51*vein)*opacity*resolve*(1.-.6*wet));
+        }
       }
       #include <lights_physical_fragment>
     `).replace("#include <opaque_fragment>",`
@@ -548,6 +579,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.groveSoil.value=!!surface.groveSoil;
     controls.alpineFlow.value=!!surface.alpineFlow;
     controls.splitTide.value=!!surface.splitTide;
+    controls.rind.value=!!surface.rind;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);

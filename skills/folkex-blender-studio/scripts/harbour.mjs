@@ -477,6 +477,40 @@ export function plantRoom(lot,part){
   return {plant,grilles};
 }
 // Project real returns around nearby flat glazing. Curved walls retain their measured wrap.
+// The glazing stays on the wall grid. Build depth outwards around it so
+// neither the projection of a room nor the old collision envelope moves.
+export function bayReturns(lot){
+  const piers=[],balconies=[],metal=[];
+  const side=Math.sign(lot.x);
+  if(lot.row>1)return {piers,balconies,metal};
+  for(const p of skyline(lot,"districts").sections){
+    if(p.shape!=="box"||p.h<3.6||p.l<4.2)continue;
+    const edge=p.x-side*.5*p.w,{flank}=wallGrid(p.w,p.l);
+    const floors=Math.max(1,Math.floor(p.h*.284)),step=p.h/floors;
+    const bottom=p.y-p.h*.5,pitch=p.l/flank;
+    const depth=Math.min(Math.abs(edge)-54.15,lot.zone==="marina"?1.92:lot.zone==="business"?.77:1.04);
+    if(depth<.35)continue;
+    const local=(x,y,z,w,h,l)=>[edge-side*x,bottom+y,p.z+z,w,h,l];
+    if(lot.zone==="old port"){
+      for(let i=0;i<=flank;i+=2)piers.push(local(.49*depth,p.h/2,p.l*(i/flank-.5),depth,p.h,.37));
+      for(let i=1;i<floors;i++)metal.push(local(.44*depth,i*step,0,depth*.92,.19,p.l));
+    }else if(lot.zone==="business"){
+      for(let j=1;j<floors;j+=2){
+        metal.push(local(.5*depth,j*step-.08,0,depth,.16,p.l));
+        metal.push(local(.95*depth,j*step+.04,0,.09,.24,p.l));
+      }
+    }else{
+      for(let i=0;i<floors;i++){
+        const y=i*step+.22,z=(lot.block+i)%2===0?-.18:.18;
+        const len=Math.min(.59*p.l,3*pitch);
+        balconies.push(local(.48*depth,y,z*p.l,depth,.23,len));
+        metal.push(local(.96*depth,y+1.08,z*p.l,.07,.08,len));
+        for(const dx of [-1,0,1])metal.push(local(.96*depth,y+.57,z*p.l+dx*len*.49,.07,.97,.07));
+      }
+    }
+  }
+  return {piers,balconies,metal};
+}
 export function revealSet(lot,regional="signature"){
   const fins=[],stone=[],guards=[],service=[];
   if(lot.row>1)return {fins,stone,guards,service};
@@ -895,7 +929,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   const recessView={value:false},viewOffset={value:0};
   const facadeMetres={value:1.45},minPixels={value:1};
-  const wallFinish={value:false};
+  const wallFinish={value:false},bayDepth={value:false};
   const baySections={value:false},suiteLights={value:false},skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
@@ -905,7 +939,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.suiteLights=suiteLights;shader.uniforms.baySections=baySections;
     shader.uniforms.recessView=recessView;shader.uniforms.viewOffset=viewOffset;
     shader.uniforms.facadeMetres=facadeMetres;shader.uniforms.minPixels=minPixels;
-    shader.uniforms.wallFinish=wallFinish;
+    shader.uniforms.wallFinish=wallFinish;shader.uniforms.bayDepth=bayDepth;
     shader.uniforms.skinWear=skinWear;
     shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
     Object.assign(shader.uniforms,{glassView,closeGlass,streetCars,traffic,movingGlass,portActive,streetTrees,treeAtlas,launches});
@@ -915,7 +949,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
     shader.vertexShader="attribute float useCode;varying float buildingUse;uniform bool useBays;uniform highp sampler2D arcTable;attribute vec4 wallCount;attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nbuildingUse=useCode;skin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));if(useBays){if(wallCount.z>0.){int column=int(round(uv.x*wallCount.z/3.));roomUV.x=texelFetch(arcTable,ivec2(column,int(wallCount.w)),0).r;}else roomUV.x=uv.x*(abs(normal.x)>.5?wallCount.y:wallCount.x);}tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
-    shader.fragmentShader="uniform bool recessView;uniform float viewOffset;uniform float facadeMetres,minPixels;uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
+    shader.fragmentShader="uniform bool bayDepth;uniform bool recessView;uniform float viewOffset;uniform float facadeMetres,minPixels;uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
       if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
         vec3 eye=normalize(vViewPosition)*mat3(viewMatrix);
@@ -1159,6 +1193,25 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
           finishRough=mix(mix(finishRough,.77+.13*brick,wall),.24,metal);
           metalnessFactor=mix(metalnessFactor,.81,metal);
         }
+        if(bayDepth&&deepBays){
+          float industrial=1.-step(.5,buildingUse);
+          float apartments=step(1.5,buildingUse);
+          float office=1.-industrial-apartments;
+          float footprint=max(filterSize.x,filterSize.y)*minPixels;
+          float visible=1.-smoothstep(.059,.32,footprint);
+          float edge=1.-smoothstep(.028,.111+filterSize.x,border.x);
+          float lintel=1.-smoothstep(.014,.29+filterSize.y,border.y);
+          float reveal=clamp(.63*edge+.88*lintel,0.,1.)*visible;
+          float keyTint=.89+.14*cos(dot(floor(blockKey),vec2(.11,.73)));
+          vec3 pigment=industrial*vec3(.45,.155,.081)+apartments*vec3(.58,.52,.392)+office*vec3(.094,.17,.22);
+          diffuseColor.rgb=mix(diffuseColor.rgb,pigment*keyTint,(1.-pane)*.59);
+          diffuseColor.rgb*=1.-.47*reveal;
+          finishRough=mix(finishRough,.86*industrial+.76*apartments+.35*office,.74*(1.-pane));
+          roughnessFactor=mix(.32,roughnessFactor,visible);
+          sky*=mix(vec3(.72,.85,.89),vec3(.99,.93,.82),apartments)*(1.-.41*reveal);
+          fresnel*=1.-.35*(1.-visible);
+          interior*=1.-.56*reveal;
+        }
         vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
         diffuseColor.rgb=mix(sill,vec3(.026,.064,.083),pane);
         roughnessFactor=mix(finishRough,neighbours?roughnessFactor:.148,pane);
@@ -1329,16 +1382,19 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     }
     }
     if(regional==="signature"||(regional==="beacon"||regional==="plots"||(regional==="yards"||regional==="blocks"||(regional==="courts"||regional==="districts")))){
-      const additions=lots.map(lot=>revealSet(lot,regional));
+      const additions=lots.map(lot=>({...revealSet(lot,regional),...(regional==="districts"?bayReturns(lot):{})}));
       for(const [key,colour,metal] of [["fins",0x89a9b5,.78],["stone",0xd4be9e,.05],
-        ["guards",0xf3ebd7,.21],["service",0x3a4551,.41]]){
+        ["guards",0xf3ebd7,.21],["service",0x3a4551,.41],["piers",0xa67358,.04],["balconies",0xe4d5b3,.12],["metal",0x455d67,.83]]){
+        const extension=["piers","balconies","metal"].includes(key);
+        if(extension&&regional!=="districts")continue;
         const rows=additions.flatMap(a=>a[key]).sort((a,b)=>b[2]-a[2]);
         if(!rows.length)continue;
         const group=batch(relief,rows,colour,metal),origin=group.instanceMatrix.array.slice();
+        if(extension)group.material.roughness=key==="metal"?.33:.83;
         group.computeBoundingSphere();let last="";
         const whole=wholeFronts(T,rows,additions.map((parts,i)=>({parts,lot:lots[i]})),key,regional,group,origin);
         streetDetail.push((z,radius,options)=>{
-          group.visible=deepBays.value;
+          group.visible=deepBays.value&&(!extension||bayDepth.value);
           if(!group.visible)return;
           const fit=whole&&options.wholeFront;
           const centre=fit?Math.round(z/12)*12:Math.round(z/24)*24,reach=Math.min(255,radius);
@@ -1465,7 +1521,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     recessView.value=!!e.recessView;
     facadeMetres.value=e.surfaceProfile?.facadeMetres??1.45;
     minPixels.value=e.surfaceProfile?.detailPixels??1;
-    wallFinish.value=!!e.wallFinish;
+    wallFinish.value=!!e.wallFinish;bayDepth.value=!!e.bayDepth;
     for(const {edition,regional,relief,oldBands,streetDetail,parapet} of panes){
       if(parapet)parapet.visible=wallFinish.value;
       edition.visible=regional===editionKey;

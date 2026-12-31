@@ -389,7 +389,7 @@ async function run(){
         fs.writeFileSync(path.join(out,"plants-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["quayDoors","recessView","baySections","streetLinks"].includes(effect)){
+    if(["bayDepth","quayDoors","recessView","baySections","streetLinks"].includes(effect)){
       const results=await page.evaluate(allSteps=>{
         const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
         function read(t,z){
@@ -426,11 +426,11 @@ async function run(){
           }
         }finally{d.game.frontStudy(undefined);d.seek(false,6.5)}
         return rows;
-      },effect==="recessView");
+      },effect==="recessView"||effect==="bayDepth");
       fs.writeFileSync(path.join(out,"steps.json"),JSON.stringify(results));
       check();
     }
-    if(effect==="recessView"||effect==="baySections"||effect==="suiteLights"||effect==="movingGlass"||effect==="frontFinish"){
+    if(effect==="bayDepth"||effect==="recessView"||effect==="baySections"||effect==="suiteLights"||effect==="movingGlass"||effect==="frontFinish"){
       const observations=await page.evaluate(()=>{
         const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
         function read(t,i){
@@ -454,8 +454,8 @@ async function run(){
       assert.ok(observations.some(s=>s.affected>0));
       fs.writeFileSync(path.join(out,"glass.json"),JSON.stringify(observations));
     }
-    if(effect==="wallFinish"||effect==="skinWear"){
-      for(const t of [3.9,6.5])for(const i of effect==="wallFinish"?[4,5,6]:[4,5]){
+    if(effect==="bayDepth"||effect==="wallFinish"||effect==="skinWear"){
+      for(const t of (effect==="bayDepth"?[3.9,5.8,6.5]:[3.9,6.5]))for(const i of effect==="wallFinish"||effect==="bayDepth"?[4,5,6]:[4,5]){
         const data=await page.evaluate(({t,i})=>{
           const d=demos[1];d.game.windowView(i);
           try{d.seek(false,t);return views[1].toDataURL().split(",")[1]}
@@ -465,7 +465,7 @@ async function run(){
         fs.writeFileSync(path.join(out,name+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="recessView"){
+    if(effect==="recessView"||effect==="bayDepth"){
       const directions=await page.evaluate(()=>{
         const d=demos[1],v=views[1];
         function image(mode,offset){
@@ -478,8 +478,8 @@ async function run(){
       assert.ok(directions.roomsFixed&&directions.skyMoves);
       fs.writeFileSync(path.join(out,"directions.json"),JSON.stringify(directions));
     }
-    if(["recessView","baySections","suiteLights","closeGlass","movingGlass","frontFinish"].includes(effect)){
-      for(const t of [5.8,6.5,7.7])for(const [i,mode] of ["combined","rooms","glints"].entries()){
+    if(["bayDepth","recessView","baySections","suiteLights","closeGlass","movingGlass","frontFinish"].includes(effect)){
+      for(const t of [3.9,5.8,6.5,7.7])for(const [i,mode] of ["combined","rooms","glints"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.windowView(i);d.seek(false,t);
           const frame=views[1].toDataURL().split(",")[1];d.game.windowView(0);return frame;

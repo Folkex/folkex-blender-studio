@@ -500,6 +500,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **A low working harbour and two groups of towers.** Pass districts to skyline and bankProfile, then set districtRise on the occupied courtyard edition. districtUse assigns each upper block by row and bank. All positions use metres and the existing three markers retain their sections. [See 0.194.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v194).
 
+**Brick piers, balcony slabs and inset glass.** Enable bayDepth with districtRise, deep bays, lit windows and measured walls. bayReturns outputs boxes in metres relative to the same waterfront setback. Stage a complete building at each transition and include the depth pass. [See 0.195.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v195).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

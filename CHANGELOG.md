@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.195.0 · Brick piers, balcony slabs and inset glass · 31 December 2026
+
+- Extended real sills, masonry returns and balcony rails from the two nearest rows. Finish, roughness and recess shading now follow building use, with filtered glints over distant glass.
+- [Matched image, film and timings](docs/interactive.md#v195).
+
 ## 0.194.0 · A low working harbour and two groups of towers · 31 December 2026
 
 - Rebuilt the upper blocks above the surveyed slabs. The warehouses have staggered roof lights, the marina steps down to the water and two tower clusters rise above courtyard blocks. Height strips use the same sections as the render.

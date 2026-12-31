@@ -347,3 +347,16 @@ test("districts keep occupied plots and landmarks while changing heights",async(
   }
   assert.ok(towers.length>=4&&towers.length<=18);
 });
+
+test("bay returns are bounded and clear the navigable channel",async()=>{
+  const {districtPlan,bayReturns}=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const counts={piers:0,balconies:0,metal:0};
+  for(const lot of districtPlan().lots)for(const [key,boxes] of Object.entries(bayReturns(lot))){
+    counts[key]+=boxes.length;
+    for(const [x,y,z,w,h,l] of boxes){
+      assert.ok(lot.row<=1&&Math.abs(x)-w/2>54&&y-h*.5>=2.6&&w>0&&h>0&&l>0);
+      assert.ok(Number.isFinite(z));
+    }
+  }
+  assert.ok(Object.values(counts).every(n=>n>0));
+});

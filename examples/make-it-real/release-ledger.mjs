@@ -17831,5 +17831,155 @@ export const releases=[
         "frames": 745
       }
     ]
+  },
+  {
+    "id": "195",
+    "topic": "Port flight",
+    "name": "Brick piers, balcony slabs and inset glass",
+    "demo": "coast",
+    "time": 5.8,
+    "release": "0.195.0",
+    "before": "0.194.0",
+    "after": "0.195.0",
+    "note": "Extended real sills, masonry returns and balcony rails from the two nearest rows. Finish, roughness and recess shading now follow building use, with filtered glints over distant glass.",
+    "tip": "Watch for the shadow below a balcony. Rotate the reflected direction at the corner and follow the fixed room behind the glass.",
+    "base": "b9cb35456c43",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.5,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 3982
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 1,
+        "frames": 3842
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4434,
+          "systemBusy": 32.4
+        },
+        {
+          "medianMs": 3.5,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3985,
+          "systemBusy": 34.5
+        },
+        {
+          "medianMs": 3.5,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3982,
+          "systemBusy": 31.8
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4331,
+          "systemBusy": 32.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3948,
+          "systemBusy": 40.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 3842,
+          "systemBusy": 32.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 278,
+        "triangles": 1301570,
+        "estimatedImmutable2DMiB": 41.69
+      },
+      {
+        "draws": 284,
+        "triangles": 1309814,
+        "estimatedImmutable2DMiB": 42.02
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3878
+      },
+      "intervals": 3878,
+      "median": 6.6,
+      "p95": 6.8,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 2,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 2,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 2,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1160
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 869
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 741
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 9.9,
+        "frames": 729
+      }
+    ]
   }
 ];

@@ -55,14 +55,23 @@ export function engineBand(z){
   return z>=3.92&&z<4.88?Math.floor((z-3.92+1e-9)/.16):-1;
 }
 export function patina(T,root,names){
-  const restore=panelCoordinates(T,root,names),panels={value:false};
+  const panels={value:false};
+  let restore;
   const tile=new T.DataTexture(wearPlate(),256,256);
   tile.magFilter=T.LinearFilter;tile.minFilter=T.LinearMipmapLinearFilter;
   tile.wrapS=tile.wrapT=T.RepeatWrapping;tile.generateMipmaps=true;
   tile.anisotropy=4;tile.needsUpdate=true;
   const pickup={value:[-1,-1]};
   const changes=new Map(),tempered={value:false},optics={value:false},finish={value:false},amount={value:0},salt={value:0};
-  root.traverse(o=>{
+  // Material programs may retain their first uniform bindings when a
+  // finish is restored. Keep both values and texture alive for this body.
+  let closed=false;
+  function bind(){
+    if(closed)throw Error("Disposed patina");
+    restore??=panelCoordinates(T,root,names);
+    root.traverse(install);
+  }
+  function install(o){
     const m=o.material;
     if(!o.isMesh||!m?.isMeshStandardMaterial||!names.includes(m.name)||changes.has(m))return;
     const layer=coating(m.name);
@@ -274,15 +283,22 @@ export function patina(T,root,names){
       `);
     };
     m.needsUpdate=true;
-  });
-  return {update(enabled,residue=0,lacquer=false,fit=false,flight=false,sides=null,heatFinish=false){
-      tempered.value=!!(flight&&fit&&heatFinish);
-      pickup.value[0]=sides?sides[0]:-1;pickup.value[1]=sides?sides[1]:-1;
-      optics.value=!!(flight&&fit);panels.value=!!fit;finish.value=!!lacquer;amount.value=enabled?1:0;salt.value=Math.min(1,Math.max(0,residue))},
-    dispose(){for(const [m,[hook,key,ownHook,ownKey]] of changes){
-      // An inherited hook must stay inherited so a later material pass can identify it.
+  }
+  function unbind(){
+    for(const [m,[hook,key,ownHook,ownKey]] of changes){
       if(ownHook)m.onBeforeCompile=hook;else delete m.onBeforeCompile;
       if(ownKey)m.customProgramCacheKey=key;else delete m.customProgramCacheKey;
       m.needsUpdate=true;
-    }changes.clear();restore();tile.dispose()}};
+    }
+    changes.clear();restore?.();restore=null;
+  }
+  bind();
+  return {bind,unbind,update(enabled,residue=0,lacquer=false,fit=false,flight=false,sides=null,heatFinish=false){
+      tempered.value=!!(flight&&fit&&heatFinish);
+      pickup.value[0]=sides?sides[0]:-1;pickup.value[1]=sides?sides[1]:-1;
+      optics.value=!!(flight&&fit);panels.value=!!fit;finish.value=!!lacquer;amount.value=enabled?1:0;salt.value=Math.min(1,Math.max(0,residue))},
+    dispose(){
+      if(closed)return;
+      closed=true;unbind();tile.dispose();
+    }};
 }

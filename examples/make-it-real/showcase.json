@@ -1,5 +1,5 @@
 {
-  "version": "0.196.0",
+  "version": "0.197.0",
   "source": "current build",
   "records": [
     {
@@ -14,13 +14,13 @@
     },
     {
       "scene": "coast",
-      "start": 5.1,
-      "still": 9.1,
+      "start": 12,
+      "still": 17,
       "fps": 30,
       "frames": 240,
-      "png": "1ba0260613f4a8e3e8dc1ec6fd2fb740662651e46aeed30a96300e5b6c68fbab",
-      "mp4": "befabbfd642529ef4c19924dae5227e42d390a8eb7e3c3756c041767ace8af19",
-      "demo": "11f760391f52d6304c2cd277c6f5d3fcd376bc539b658cc3eb28e86d5f161682"
+      "png": "892335c36bbd03e2155f4751e4204da025be656b20b9a042b56fe88ede0e64f2",
+      "mp4": "4d0ff5213d94d1544793d8ff28a449f81c97eef51f639db58ed0fe488e20eaac",
+      "demo": "a3d7f61f61b54ae8cf8ba67020bafa66ece9df8f10e9b9682eb072a6448b4869"
     },
     {
       "scene": "rally",

@@ -241,6 +241,8 @@ export const oceanFragment=waves+`
 varying vec4 projected;
 varying vec3 vWorld;
 uniform vec3 uSun,color,uBreeze;
+  uniform bool uRiverChop;
+  uniform float uRiverStart,uRiverCenters[9];
 uniform sampler2D tDiffuse,uField;
 #ifdef FOLKEX_BED
   uniform sampler2D uBed;
@@ -284,6 +286,16 @@ void main(){
   slope+=.067*flow2+.037*flow;
   float fade=1.-smoothstep(290.,2400.,dist);
   vec3 n=normalize(vec3(-slope.x,1.,-slope.y)+uChop*vec3(.092*ripples.x,0.,.134*ripples.y));
+  float bankBreak=0.;
+  if(uRiverChop){
+    float station=clamp((-p.y-uRiverStart)/32.,0.,7.999);
+    int index=int(floor(station));
+    float centreX=mix(uRiverCenters[index],uRiverCenters[index+1],fract(station));
+    float bank=smoothstep(17.,46.,abs(p.x-centreX))*(1.-smoothstep(5.5,7.91,station));
+    float chop=sin(.32*p.x+.58*p.y+1.3*uTime+sin(.18*p.x-.34*p.y))*cos(.19*p.y-.94*uTime);
+    bankBreak=bank*(.62+.32*chop);
+    n=normalize(n+bankBreak*vec3(.11*chop,0.,.08*cos(.71*p.x-.29*p.y-uTime)));
+  }
   float ndv=clamp(dot(v,n),.001,1.);
   float fresnel=.02037+.97963*pow(1.-ndv,5.);
   vec2 uv=projected.xy/projected.w;
@@ -292,6 +304,11 @@ void main(){
   vec3 refl=texture2D(tDiffuse,uvR).rgb;
   vec2 blur=vec2(.001,.003)*(.26+.74*fade);
   refl=(refl*2.+texture2D(tDiffuse,uvR+blur).rgb+texture2D(tDiffuse,uvR-blur).rgb)*.25;
+  if(uRiverChop){
+    vec2 edge=min(uv+duv,1.-uv-duv);
+    float cover=smoothstep(.004,.082,min(edge.x,edge.y));
+    refl=mix(vec3(.19,.29,.35),refl,cover*(1.-.61*bankBreak));
+  }
   vec3 shallow=vec3(.014,.185,.175);
   vec3 sub=mix(color*vec3(.72,1.07,1.42),shallow,coast)*(.72+.4*n.y+.34*crest);
   vec3 radiance=mix(sub,refl,clamp(.064+fresnel,0.,1.));

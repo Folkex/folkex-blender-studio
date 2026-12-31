@@ -18131,5 +18131,155 @@ export const releases=[
         "frames": 731
       }
     ]
+  },
+  {
+    "id": "197",
+    "topic": "Port flight",
+    "name": "Crosswind on the open sea and rough river margins",
+    "demo": "coast",
+    "time": 17,
+    "release": "0.197.0",
+    "before": "0.196.0",
+    "after": "0.197.0",
+    "note": "Mixed two directional wind waves with a shorter train in the lee of piers. Reflections soften toward the bank and fade out at the edge of valid lookup coordinates. River chop follows the measured centreline.",
+    "tip": "Follow the changing width of the sun trail, the water under a bridge and the rougher edge at the river bend.",
+    "base": "2f476a0b3777",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 9.9,
+        "overBudget": 1,
+        "frames": 3755
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 4172
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4403,
+          "systemBusy": 36.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 1,
+          "frames": 3755,
+          "systemBusy": 44
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3389,
+          "systemBusy": 51.2
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4217,
+          "systemBusy": 38.7
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4172,
+          "systemBusy": 38.1
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3315,
+          "systemBusy": 55.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 113,
+        "triangles": 519762,
+        "estimatedImmutable2DMiB": 41.69
+      },
+      {
+        "draws": 113,
+        "triangles": 519762,
+        "estimatedImmutable2DMiB": 41.35
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2838
+      },
+      "intervals": 2838,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 11
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 1,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1148
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 719
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.2,
+        "frames": 533
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 15,
+        "frames": 451
+      }
+    ]
   }
 ];

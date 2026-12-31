@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.197.0 · Crosswind on the open sea and rough river margins · 31 December 2026
+
+- Mixed two directional wind waves with a shorter train in the lee of piers. Reflections soften toward the bank and fade out at the edge of valid lookup coordinates. River chop follows the measured centreline.
+- [Matched image, film and timings](docs/interactive.md#v197).
+
 ## 0.196.0 · Rooftop services, door shadows and a tidal edge · 31 December 2026
 
 - Seated rooftop service banks over the upper slabs and grouped covered entries at the 29 pedestrian approaches. A broken damp strip follows the quay below the fenders.

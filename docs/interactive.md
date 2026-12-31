@@ -174,6 +174,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.194.0](#v194) | A low working harbour and two groups of towers | [Still](preview/mir-194.png) · [Movie](video/mir-194.mp4?raw=1) | 6.8 → 6.7 |
 | [0.195.0](#v195) | Brick piers, balcony slabs and inset glass | [Still](preview/mir-195.png) · [Movie](video/mir-195.mp4?raw=1) | 6.8 → 6.8 |
 | [0.196.0](#v196) | Rooftop services, door shadows and a tidal edge | [Still](preview/mir-196.png) · [Movie](video/mir-196.mp4?raw=1) | 6.8 → 6.7 |
+| [0.197.0](#v197) | Crosswind on the open sea and rough river margins | [Still](preview/mir-197.png) · [Movie](video/mir-197.mp4?raw=1) | 9.9 → 6.8 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -8399,5 +8400,82 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quayFinish` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check196 9f09852d0fcf 0.196.0 9.1 quayFinish`.
 
 ![Rooftop services, door shadows and a tidal edge at 9.1 s, 0.195.0 left and 0.196.0 right](preview/mir-196.png)
+
+</details>
+
+<a id="v197"></a>
+
+## 0.197.0 · Crosswind on the open sea and rough river margins
+
+[![Original and fully enhanced coast](preview/mir-197-before-after.png)](video/mir-197-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-197-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-197.mp4?raw=1)** · 0.196.0 → 0.197.0 · Still at 17 s.
+
+Mixed two directional wind waves with a shorter train in the lee of piers. Reflections soften toward the bank and fade out at the edge of valid lookup coordinates. River chop follows the measured centreline. Follow the changing width of the sun trail, the water under a bridge and the rougher edge at the river bend.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.196.0 | 6.6 | 9.9 | 1 / 3755 | 519,762 | 113 | 44.0% |
+| 0.197.0 | 3.4 | 6.8 | 0 / 4172 | 519,762 | 113 | 38.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 17 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 41.4 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 1 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.196.0 | 1 | 3.4 | 6.7 | 0 / 4403 | 36.2% |
+| 0.196.0 | 2 | 6.6 | 9.9 | 1 / 3755 | 44.0% |
+| 0.196.0 | 3 | 6.6 | 10.0 | 2 / 3389 | 51.2% |
+| 0.197.0 | 1 | 3.4 | 6.7 | 0 / 4217 | 38.7% |
+| 0.197.0 | 2 | 3.4 | 6.8 | 0 / 4172 | 38.1% |
+| 0.197.0 | 3 | 6.6 | 10.0 | 0 / 3315 | 55.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1148 frames) · Medium 10.0 ms (719 frames) · High 13.2 ms (533 frames) · Ultra 15.0 ms (451 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 11 late intervals in 2838. Tier counts {'high': 2838}.
+
+[0.86 s](preview/mir-197-at-0.86.png) · [3.9 s](preview/mir-197-at-3.9.png) · [6.5 s](preview/mir-197-at-6.5.png) · [9.1 s](preview/mir-197-at-9.1.png) · [11.5 s](preview/mir-197-at-11.5.png) · [Chase 7.95 s](preview/mir-197-chase-7.95.png)
+
+At 17 s, 80,286 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 112 channels, peak 1, first byte 58064, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 62 input colour channels (peak 0.000976562) and 2 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.4, skyBlocks 10, reflections 6.7, portLight 13.4, screenTrees 13.4, gableYards 10, streetLinks 10, baySections 13.3, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.197 on this route · [High pair](preview/mir-197-from-185.png) · [20-second replay](video/mir-197-from-185.mp4?raw=1)
+
+**Coastal texture ownership.** A local instrumented replay of 0.196 identified two 256 × 256 RGBA8 wear maps that were uploaded again after a paint swap, one on each side of the switch. The 512 × 512 panel maps were released. The first repair kept 279 geometries after a cycle. Restoring the local panel geometry at unbind brought this back to 169, the 0.196 count. The stable owner now retains its uniform bindings and just one wear map until teardown.
+
+The [36-cycle probe](../tests/coast-resources.cjs) ran on 0.185 and the current package. Renderer textures in 0.185 went from 24 to 25 to 26. The probe observed 40 wear-size uploads and 38 releases by teardown. Here the count stayed at 24 for every cycle. One matching texture was created and released once, with zero left after teardown. Each switch pair still created and released two panel textures. The strict first-cycle test passed. The test counts allocations and does not measure GPU bytes.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 7 / 2989 | high 2989 | 19,104,836 |
+| 40 | 6.8 | 0 / 3793 | high 3793 | 19,104,836 |
+| 60 | 6.8 | 0 / 3768 | high 3768 | 19,104,836 |
+| 80 | 10.0 | 0 / 3263 | high 3263 | 19,104,836 |
+| 100 | 10.0 | 0 / 3502 | high 3502 | 19,104,836 |
+| 120 | 13.3 | 5 / 2562 | high 2562 | 19,104,836 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `waveFetch` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check197 2f476a0b3777 0.197.0 17 waveFetch`.
+
+![Crosswind on the open sea and rough river margins at 17 s, 0.196.0 left and 0.197.0 right](preview/mir-197.png)
 
 </details>

@@ -44,3 +44,30 @@ test("the aircraft mask drives both nozzles and resets on a plain draw",async()=
   }
   jet.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});
 });
+
+test("swapping an aircraft finish retains one wear tile until teardown",async()=>{
+  const T=await import("three");
+  const {aircraft}=await import("../examples/make-it-real/plane.mjs");
+  const {surfacePass}=await import("../skills/folkex-blender-studio/scripts/physical.mjs");
+  const jet=aircraft(),wear=patina(T,jet,["Enamel white","Glass"]);
+  const tiles=new Set(),values=new Set();
+  function inspect(){
+    jet.traverse(m=>{
+      if(!m.isMesh||m.material.name!=="Enamel white")return;
+      const shader={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>"};
+      m.material.onBeforeCompile(shader);
+      tiles.add(shader.uniforms.wearTile.value);
+      values.add(shader.uniforms.tempered);
+    });
+  }
+  inspect();const [tile]=tiles;let disposed=0;tile.addEventListener("dispose",()=>disposed++);
+  for(let i=0;i<3;i++){
+    wear.unbind();const p=surfacePass(T,jet,{"Enamel white":"enamel"});
+    wear.bind();inspect();wear.unbind();p.restore();
+    wear.bind();inspect();
+  }
+  assert.equal(tiles.size,1);assert.equal(values.size,1);
+  assert.equal(disposed,0);
+  wear.dispose();wear.dispose();assert.equal(disposed,1);assert.throws(()=>wear.bind());
+  jet.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});
+});

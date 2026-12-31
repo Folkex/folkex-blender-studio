@@ -21,6 +21,14 @@ export const swell=`
     float phase=dot(p,k)-sqrt(9.81*length(k))*t;
     return amplitude*vec3(sin(phase),k*cos(phase));
   }
+  vec3 crossSea(vec2 p, float edge){
+    vec2 bend=vec2(sin(.027*p.y+.053*p.x+.31*t),cos(.061*p.x-.043*p.y-.47*t));
+    vec2 adv=p+2.16*bend+vec2(.5,-.16)*t;
+    vec3 wind=train(adv,vec2(.94,-.36),6.13,.041)+train(adv+.46*bend.yx,vec2(-.76,.66),3.24,.023);
+    float gust=.5+.5*sin(.17*p.x+.084*p.y-1.54*t+1.66*bend.x);
+    vec3 chop=train(adv*.87+bend.yx,vec2(-.33,.97),1.53,.017);
+    return wind*(.46+.49*gust)+chop*(.48+.52*gust+edge);
+  }
   vec3 sea(vec2 p){
     // Break up interference between trains with long meanders and short crosswind.
     vec2 warp=vec2(sin(dot(p,vec2(.188,.095))+t*.36),cos(dot(p,vec2(.117,-.237))-t*.27));
@@ -30,6 +38,14 @@ export const swell=`
     return a;
   }
 `;
+// River centreline in metres at nine regular stations. Neither the
+// camera rotation nor the curved jet trajectory is a river coordinate.
+export function riverStations(center,d,target=new Float32Array(9)){
+  if(target.length!==9||!Number.isFinite(d))throw RangeError("Nine water stations required");
+  const start=Math.floor(d/32)*32-64;
+  for(let j=0;j<9;j++)target[j]=center(start+j*32);
+  return start;
+}
 export const crest=`
   float foam(vec3 w,vec3 wave){
     float band=1.-smoothstep(.2,4.5,abs(abs(w.x)-54.));

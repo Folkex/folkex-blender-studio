@@ -1564,7 +1564,7 @@ export function channelWater(T,renderer,w,h){
   const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
   const u={contact:{value:false},wakes:{value:Array.from({length:6},()=>new T.Vector3())},
     t:{value:0},colour:{value:target.texture},depthMap:{value:target.depthTexture},
-    fetchWaves:{value:false},surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
+    waveFetch:{value:false},fetchWaves:{value:false},surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
   const plane=new T.Mesh(flat,new T.ShaderMaterial({uniforms:u,
     vertexShader:swell+coastalSea+`varying vec3 wp;void main(){
       wp=(modelMatrix*vec4(position,1.)).xyz;
@@ -1572,7 +1572,7 @@ export function channelWater(T,renderer,w,h){
       gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
     }`,
     fragmentShader:swell+coastalSea+crest+`varying vec3 wp;
-      uniform sampler2D depthMap,colour;uniform bool ripples,ssr,contact;
+      uniform sampler2D depthMap,colour;uniform bool ripples,ssr,contact,waveFetch;
       uniform vec3 wakes[6];
       uniform vec2 clip;uniform mat4 projectionMatrix;
       void main(){
@@ -1625,8 +1625,18 @@ export function channelWater(T,renderer,w,h){
           }
           n=normalize(n+vec3(a,0.,b)*(.06*wall+.093*wash));
         }
+        if(waveFetch){
+          float localWind=.44+.56*shelterFactor(wp.xz);
+          float resolvedWind=1.-smoothstep(.31,1.62,max(length(dFdx(wp.xz)),length(dFdy(wp.xz))));
+          vec3 fetchBand=crossSea(wp.xz,wall+wash);
+          n=normalize(n+vec3(-fetchBand.y,0.,-fetchBand.z)*localWind*resolvedWind);
+        }
         vec3 r=reflect(v,n);
         vec3 sky=mix(vec3(.34,.52,.8),vec3(1.2,.65,.32),pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),8.));
+        if(waveFetch){
+          float longBank=smoothstep(274.,346.,-wp.z)*(1.-smoothstep(1240.,1340.,-wp.z));
+          sky=mix(sky,vec3(.21,.25,.27),longBank*(.19+.42*wall)*(1.-smoothstep(.19,.77,r.y)));
+        }
         vec3 reflected=sky;
         if(ssr){
           vec3 start=(viewMatrix*vec4(wp,1.)).xyz,dir=mat3(viewMatrix)*r;
@@ -1642,6 +1652,7 @@ export function channelWater(T,renderer,w,h){
             if(hit>=0.&&hit<4.+fi*.86&&z<.99999){
               float blend=smoothstep(.0,fetchWaves?.133:.085,edge);
               if(fetchWaves)blend*=1.-smoothstep(.58,1.,hit/(4.+fi*.86));
+              if(waveFetch)blend*=smoothstep(.003,.087,edge)*(1.-.37*wall-.17*wash);
               reflected=mix(sky,texture2D(colour,uv).rgb,blend);break;
             }
           }
@@ -1670,6 +1681,7 @@ export function channelWater(T,renderer,w,h){
       }`}));
   plane.rotation.x=-Math.PI/2;plane.position.z=-1200;
   return {plane,prepare(scene,camera,time,e,quality=2){
+    u.waveFetch.value=!!(e.waveFetch&&e.surf&&e.waves);
     u.fetchWaves.value=!!(e.fetchWaves&&e.surf);
     u.contact.value=!!(e.contact&&e.life&&e.city);
     if(u.contact.value)u.wakes.value.forEach((p,i)=>{

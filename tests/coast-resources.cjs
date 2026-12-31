@@ -11,6 +11,24 @@ async function probe(browser,dir){
   try{
     page.on("pageerror",err=>errors.push(err.message));
     page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+    // Start with the first upload. Count only the 256 square, nine-level
+    // RGBA8 allocations identified by the wear-tile ownership test.
+    await page.addInitScript(()=>{
+      const proto=WebGL2RenderingContext.prototype;
+      const allocate=proto.texStorage2D,release=proto.deleteTexture,live=new Set();
+      let added=0,removed=0;
+      window.wearCounts=()=>({added,removed,live:live.size});
+      proto.texStorage2D=function(target,levels,format,w,h){
+        if(w===256&&h===256&&levels===9&&format===this.RGBA8&&target===this.TEXTURE_2D){
+          live.add(this.getParameter(this.TEXTURE_BINDING_2D));added++;
+        }
+        return allocate.call(this,target,levels,format,w,h);
+      };
+      proto.deleteTexture=function(t){
+        if(live.delete(t))removed++;
+        return release.call(this,t);
+      };
+    });
     await page.goto(pathToFileURL(resolve(dir,"coast","index.html")).href,{timeout:120000});
     await page.waitForFunction(()=>!!window.demo);
     const data=await page.evaluate(async()=>{
@@ -20,6 +38,7 @@ async function probe(browser,dir){
       document.getElementById("tier").value="high";
       d.seek(false,6);
       const ref=JSON.stringify(d.state()),before=d.resources(),cycles=[],changes=[];
+      const coldTiles=window.wearCounts();
       const proto=WebGL2RenderingContext.prototype;
       const create=proto.createTexture,release=proto.deleteTexture;
       let added=0,removed=0;
@@ -46,7 +65,9 @@ async function probe(browser,dir){
         proto.createTexture=create;
         proto.deleteTexture=release;
       }
-      return {before,cycles,changes};
+      const switchedTiles=window.wearCounts();
+      window.dispatchEvent(new PageTransitionEvent("pagehide",{persisted:false}));
+      return {before,cycles,changes,coldTiles,switchedTiles,closedTiles:window.wearCounts()};
     });
     assert.deepEqual(errors,[]);
     return data;
@@ -60,8 +81,13 @@ async function main(){
     const original=await probe(browser,archive),latest=await probe(browser,current);
     console.log(JSON.stringify({original,latest}));
     const history=z=>[z.before,...z.cycles].map(row=>row.textures);
-    assert.deepEqual(history(latest),history(original));
-    assert.deepEqual(latest.changes,original.changes);
+    assert.ok(history(latest).every(n=>n===latest.before.textures));
+    assert.ok(latest.before.textures<=Math.max(...history(original)));
+    assert.deepEqual(latest.coldTiles,latest.switchedTiles);
+    assert.equal(latest.coldTiles.live,1);
+    assert.equal(latest.closedTiles.live,0);
+    assert.equal(latest.closedTiles.added,latest.closedTiles.removed);
+    for(const {added,removed} of latest.changes)assert.equal(added,removed);
     for(const data of [original,latest]){
       assert.equal(data.cycles.length,36);
       for(const row of data.cycles){

@@ -616,13 +616,49 @@ export function envelope(lot,measured=false,regional=false,modules=false){
   return {posts,ledges,soffits,plant};
 }
 // Orthographic height strips for the first two rows on each bank.
-export function bankProfile(lots,blocks,half,regional=false,depth=2){
+// Build the caps directly on district support slabs. Preserve the three
+// navigation marks and the open plots. Returned spans also feed the port map.
+export function portCrests(lot){
+  const {sections,landmark}=skyline(lot,"districts");
+  if(landmark)return [];
+  const parts=[],use=districtUse(lot);
+  const top=p=>p.y+p.h/2;
+  const plate=sections.reduce((a,b)=>top(a)>top(b)?a:b);
+  const side=Math.sign(lot.x),code=(lot.block+3*lot.row+(side>0?2:0))%5;
+  function add(p,w,h,l,x,z,shape="box"){
+    const part={shape,x:p.x+x,y:top(p)+h/2,z:p.z+z,w,h,l};
+    parts.push(part);return part;
+  }
+  if(use==="warehouse"){
+    // Long daylight monitors with alternating sloped shoulders.
+    for(const p of sections.filter(v=>v.w>.89*lot.w&&v.h>3&&v!==sections[0])){
+      for(const k of [-1,1])add(p,.14*p.w,1.8+.34*code,.85*p.l,k*.398*p.w,.01*p.l);
+      add(p,.11*p.w,4.6+.4*code,.12*p.l,-side*.39*p.w,.28*p.l);
+    }
+  }else if(use==="tower"){
+    const core=add(plate,plate.w*.76,9+4.6*code,.71*plate.l,side*.096*plate.w,-.09*plate.l,code%2?"round":"box");
+    add(core,.57*core.w,3.3+code*1.9,.5*core.l,0,.05*core.l,"round");
+  }else if(use==="court"){
+    const roof=add(plate,.84*plate.w,3.4+1.7*code,.57*plate.l,0,(code%2?1:-1)*.176*plate.l);
+    add(roof,roof.w*.54,2.5+code*.69,.79*roof.l,side*roof.w*.15,0);
+  }else{
+    // Open pergolas frame the gaps between terraces.
+    for(const p of sections.filter((v,i)=>i>=1&&i<=3)){
+      const height=2.31+.26*code;
+      for(const k of [-1,1])for(const j of [-1,1])
+        add(p,.38,height,.38,k*p.w*.38,j*p.l*.34);
+      parts.push({shape:"box",x:p.x,y:top(p)+height+.15,z:p.z,w:.87*p.w,h:.3,l:.77*p.l});
+    }
+  }
+  return parts;
+}
+export function bankProfile(lots,blocks,half,regional=false,depth=2,crests=false){
   if(!Number.isInteger(depth)||depth<1||depth>5)throw RangeError("Invalid bank depth");
   const width=blocks*64,pixels=new Uint8Array(width*2*depth*4);
   for(const lot of lots){
     if(lot.row===undefined||lot.row>=depth)continue;
     const row=(lot.x<0?0:depth)+lot.row;
-    for(const {x,y,z,h,l,w} of skyline(lot,regional).sections){
+    for(const {x,y,z,h,l,w} of skyline(lot,regional).sections.concat(crests?portCrests(lot):[])){
       const start=Math.max(0,Math.ceil((-z-l*.5-292)*64/56));
       const end=Math.min(width,Math.ceil((-z+l*.5-292)*64/56));
       for(let u=start;u<end;u++){
@@ -931,6 +967,12 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   const courtMap=districts?new T.DataTexture(bankProfile(lots,blocks,half,"courts",5).pixels,width,10):null;
   const courtQuay=districts?new T.DataTexture(bankProfile(lots,blocks,half,"courts").pixels,width,4):null;
   if(districts)courtMap.needsUpdate=courtQuay.needsUpdate=true;
+  const crestProfile=depth=>{
+    if(!districts)return null;
+    const map=new T.DataTexture(bankProfile(lots,blocks,half,"districts",depth,true).pixels,width,depth*2);
+    map.needsUpdate=true;return map;
+  };
+  const crownMap=crestProfile(5),crownQuay=crestProfile(2);
   const districtMap=districts?new T.DataTexture(bankProfile(lots,blocks,half,"districts",5).pixels,width,10):null;
   const districtQuay=districts?new T.DataTexture(bankProfile(lots,blocks,half,"districts").pixels,width,4):null;
   if(districts)districtMap.needsUpdate=districtQuay.needsUpdate=true;
@@ -1474,7 +1516,19 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     const parapet=roofRuns.length?batch(edition,roofRuns,0x67717a,.56):null;
     const equipment=regional==="districts"?batch(edition,lots.flatMap(roofServices),0x77858c,.54):null;
     if(equipment){equipment.castShadow=equipment.receiveShadow=true;equipment.material.roughness=.62}
-    panes.push({regional,edition,relief,oldBands,streetDetail,parapet,equipment});
+    const crests=new T.Group();
+    if(regional==="districts"){
+      const parts=lots.flatMap(lot=>portCrests(lot).map(p=>({...p,zone:lot.zone})));
+      for(const shape of ["box","round"]){
+        const rows=parts.filter(p=>p.shape===shape).map(({x,y,z,w,h,l,zone})=>
+          [x,y,z,w,h,l,0,new T.Color(zone==="old port"?0x974f38:zone==="business"?0x4d7786:0xdfcb99)]);
+        if(!rows.length)continue;
+        const mesh=batch(crests,rows,0xffffff,.31,shape==="box"?new T.BoxGeometry():new T.CylinderGeometry(.5,.5,1,20));
+        mesh.castShadow=mesh.receiveShadow=true;
+      }
+      edition.add(crests);
+    }
+    panes.push({regional,edition,relief,oldBands,streetDetail,parapet,equipment,crests});
   }
   const atlas=new T.DataTexture(Float32Array.from(arcRows.flatMap(a=>[...a])),21,arcRows.length,T.RedFormat,T.FloatType);
   table.value=atlas;atlas.needsUpdate=true;
@@ -1539,7 +1593,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     const varied=!!(districts&&e.quarters&&e.shapes);
     occupied.value=!!(varied&&e.interiors&&e.rooms&&e.glints);
     const editionKey=varied&&e.districtForm?(e.beacon?(e.parcels?(e.yards?(e.skyBlocks?(e.courtyards?(e.districtRise?"districts":"courts"):"blocks"):"yards"):"plots"):"beacon"):"signature"):varied;
-    activeProfile.value=editionKey==="districts"?(occupied.value?districtMap:districtQuay):editionKey==="courts"?(occupied.value?courtMap:courtQuay):editionKey==="blocks"?(occupied.value?blockMap:blockQuay):editionKey==="yards"?(occupied.value?yardMap:yardQuay):editionKey==="plots"?(occupied.value?plotMap:plotQuay):
+    activeProfile.value=editionKey==="districts"?(e.portCrests?(occupied.value?crownMap:crownQuay):(occupied.value?districtMap:districtQuay)):editionKey==="courts"?(occupied.value?courtMap:courtQuay):editionKey==="blocks"?(occupied.value?blockMap:blockQuay):editionKey==="yards"?(occupied.value?yardMap:yardQuay):editionKey==="plots"?(occupied.value?plotMap:plotQuay):
       editionKey==="beacon"?(occupied.value?beaconMap:quayMap):
       editionKey==="signature"?(occupied.value?harbourMap:frontageMap):
       occupied.value?fullCity:varied?revised:profile;
@@ -1548,7 +1602,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     facadeMetres.value=e.surfaceProfile?.facadeMetres??1.45;
     minPixels.value=e.surfaceProfile?.detailPixels??1;
     wallFinish.value=!!e.wallFinish;bayDepth.value=!!e.bayDepth;
-    for(const {edition,regional,relief,oldBands,streetDetail,parapet,equipment} of panes){
+    for(const {edition,regional,relief,oldBands,streetDetail,parapet,equipment,crests} of panes){
+      crests.visible=!!e.portCrests;
       if(equipment)equipment.visible=!!e.quayFinish;
       if(parapet)parapet.visible=wallFinish.value;
       edition.visible=regional===editionKey;
@@ -1563,7 +1618,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;
     buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;facade.value=!!e.life;
-  },dispose(){treeAtlas.value.dispose();districtMap?.dispose();districtQuay?.dispose();courtMap?.dispose();courtQuay?.dispose();blockMap?.dispose();blockQuay?.dispose();yardMap?.dispose();yardQuay?.dispose();plotMap?.dispose();plotQuay?.dispose();beaconMap.dispose();quayMap.dispose();frontageMap.dispose();harbourMap.dispose();fullCity.dispose();revised.dispose();atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.customDepthMaterial?.dispose();o.geometry?.dispose();o.material?.dispose()})}};
+  },dispose(){treeAtlas.value.dispose();crownMap?.dispose();crownQuay?.dispose();districtMap?.dispose();districtQuay?.dispose();courtMap?.dispose();courtQuay?.dispose();blockMap?.dispose();blockQuay?.dispose();yardMap?.dispose();yardQuay?.dispose();plotMap?.dispose();plotQuay?.dispose();beaconMap.dispose();quayMap.dispose();frontageMap.dispose();harbourMap.dispose();fullCity.dispose();revised.dispose();atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.customDepthMaterial?.dispose();o.geometry?.dispose();o.material?.dispose()})}};
 }
 
 // Ray march the visible bank against its own opaque depth. Off-screen rays see sky.

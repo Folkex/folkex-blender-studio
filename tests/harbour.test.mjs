@@ -410,3 +410,19 @@ test("the seasonal reflection atlas respects every empty bed, height and tint",(
   assert.ok(removed>0&&retained>60);
   assert.deepEqual(reflectedTrees(),initial);
 });
+
+test("port crowns skip landmarks and reach the matching bank profile",async()=>{
+  const port=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const {lots}=port.districtPlan(),parts=lots.flatMap(port.portCrests);
+  assert.equal(lots.length,169);
+  assert.ok(parts.some(p=>p.shape==="round"));
+  for(const lot of lots){
+    const marks=port.portCrests(lot);
+    if(port.skyline(lot,"districts").landmark)assert.equal(marks.length,0);
+    for(const m of marks)assert.ok(m.h>0&&m.w>0&&m.l>0&&Math.abs(m.x)-m.w/2>54);
+  }
+  const base=port.bankProfile(lots,18,54,"districts",5).pixels;
+  const map=port.bankProfile(lots,18,54,"districts",5,true).pixels;
+  assert.ok(map.some((v,i)=>i%4===0&&v>base[i]));
+  for(let i=0;i<map.length;i+=4)assert.ok(map[i]>=base[i]);
+});

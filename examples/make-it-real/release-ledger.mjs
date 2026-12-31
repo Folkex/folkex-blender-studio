@@ -20088,5 +20088,155 @@ export const releases=[
         "frames": 593
       }
     ]
+  },
+  {
+    "id": "210",
+    "topic": "Port flight",
+    "name": "The port skyline by district",
+    "demo": "coast",
+    "time": 5.8,
+    "release": "0.210.0",
+    "before": "0.209.0",
+    "after": "0.210.0",
+    "note": "Gave the working port long roof monitors, the business core offset crowns and the marina open pergolas. The matching profile follows these silhouettes into the water.",
+    "tip": "Compare the three neighbourhoods without glazing. Look through the open terraces at 9.1 s and check the taller roofline and its reflection at 5.8 s.",
+    "base": "cf53bf2c212a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3366
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 9.9,
+        "overBudget": 0,
+        "frames": 3754
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4052,
+          "systemBusy": 47
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3366,
+          "systemBusy": 48
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 24,
+          "frames": 2484,
+          "systemBusy": 66.6
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4280,
+          "systemBusy": 33.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 0,
+          "frames": 3754,
+          "systemBusy": 44.4
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.3,
+          "overBudget": 19,
+          "frames": 3055,
+          "systemBusy": 57.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 300,
+        "triangles": 1376170,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 306,
+        "triangles": 1418842,
+        "estimatedImmutable2DMiB": 41.4
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3206
+      },
+      "intervals": 3206,
+      "median": 6.6,
+      "p95": 13.2,
+      "missed": 19
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 68,
+        "peak": 59
+      },
+      {
+        "count": 3,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1098
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 804
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 682
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 637
+      }
+    ]
   }
 ];

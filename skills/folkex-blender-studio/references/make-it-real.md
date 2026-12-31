@@ -534,6 +534,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Sheltered groves and seasonal quay trees.** Use the season argument of shorelineCanopy and set shoreSeason in waterfront. Keep all entrance exclusions in the street plan. Vary tree selection at the source, leaving each retained bed at its original coordinates. Pass the same switch to the district. The atlas reuses one texture. [See 0.209.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v209).
 
+**The port skyline by district.** Apply portCrests to district lots, skipping the three landmarks. Use the same spans in bankProfile and the sun occlusion query. The last bankProfile argument enables the additional parts. [See 0.210.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v210).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

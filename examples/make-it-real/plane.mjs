@@ -47,8 +47,9 @@ export function aircraft(){
   ellipsoid(dark,0,.12,2.68,.44,.4,2.42);
   ellipsoid(rim,0,.153,2.45,.386,.392,2.4);
   bar(orange,0,.87,-.37,.245,.098,2.45);
-  const plumes=[];
-  craft.userData.exhaust=(t,enabled)=>{
+  const plumes=[],burner={value:false};
+  craft.userData.exhaust=(t,enabled,graded=false)=>{
+    burner.value=!!graded;
     for(const p of plumes){
       p.visible=enabled;
       p.material.uniforms.clock.value=t;
@@ -92,11 +93,20 @@ export function aircraft(){
     cone(warm,s*.96,0,4.93,.458,.447,.02);
     cone(hot,s*.96,0,4.948,.36,.35,.02);
     const glow=add(new T.CircleGeometry(.457,36),new T.ShaderMaterial({
+      uniforms:{burner},
       vertexShader:`varying vec2 p; void main(){p=uv-.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec2 p; void main(){
+      fragmentShader:`uniform bool burner; varying vec2 p; void main(){
         float r=length(p)*2.;
         float light=pow(max(0.,1.-r),.79)*2.3+pow(.5+.5*cos(atan(p.y,p.x)*23.),3.)*.19;
         gl_FragColor=vec4(vec3(1.,.42,.125)*light+vec3(.22,.03,.005),1.);
+        if(burner){
+          float fins=.65+.35*cos(atan(p.y,p.x+.00001)*18.);
+          float core=1.-smoothstep(.11,.83,r);
+          float ring=exp(-pow(abs(r-.76)*13.,2.));
+          vec3 glow=mix(vec3(1.04,.18,.036),vec3(2.5,1.28,.46),core);
+          gl_FragColor.rgb=glow*(.85+.24*fins)*(1.-smoothstep(.81,1.,r))+
+              vec3(.67,.16,.018)*ring*fins;
+        }
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`}),s*.96,0,4.974);

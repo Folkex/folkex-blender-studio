@@ -17081,5 +17081,155 @@ export const releases=[
         "frames": 544
       }
     ]
+  },
+  {
+    "id": "190",
+    "topic": "Mountain pursuit",
+    "name": "Heat tint, painted wings and canopy reflections",
+    "demo": "chase",
+    "time": 2.6,
+    "release": "0.190.0",
+    "before": "0.189.0",
+    "after": "0.190.0",
+    "note": "Filtered fine aircraft details at flight distance and varied the heat tint of individual engine rings. The canopy follows the reflected horizon and paint retains a broader highlight.",
+    "tip": "Look for a dark rim and separate inner glow on both nozzles. Follow the reflected highlight across the banked wing.",
+    "base": "3d22b065e9c4",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 2,
+        "frames": 2690
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 11,
+        "frames": 2521
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2948,
+          "systemBusy": 38.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2690,
+          "systemBusy": 41
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 4,
+          "frames": 2608,
+          "systemBusy": 39.9
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 2,
+          "frames": 2529,
+          "systemBusy": 61.3
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 0,
+          "frames": 2767,
+          "systemBusy": 49.9
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 11,
+          "frames": 2521,
+          "systemBusy": 43.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 238,
+        "triangles": 3683360,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 238,
+        "triangles": 3683360,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2583
+      },
+      "intervals": 2583,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 11
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 224,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 922
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 788
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 485
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 452
+      }
+    ]
   }
 ];

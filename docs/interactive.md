@@ -167,6 +167,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.187.0](#v187) | Dipping fracture planes on both banks | [Still](preview/mir-187.png) · [Movie](video/mir-187.mp4?raw=1) | 16.7 → 16.6 |
 | [0.188.0](#v188) | Ridges cut by branching snow gullies | [Still](preview/mir-188.png) · [Movie](video/mir-188.mp4?raw=1) | 13.3 → 10.1 |
 | [0.189.0](#v189) | Fracture patina and moisture at the inlet | [Still](preview/mir-189.png) · [Movie](video/mir-189.mp4?raw=1) | 10.1 → 10.0 |
+| [0.190.0](#v190) | Heat tint, painted wings and canopy reflections | [Still](preview/mir-190.png) · [Movie](video/mir-190.mp4?raw=1) | 10.1 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -7854,5 +7855,80 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `rind` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check189 82bcb6b497fa 0.189.0 0.6 rind`.
 
 ![Fracture patina and moisture at the inlet at 0.6 s, 0.188.0 left and 0.189.0 right](preview/mir-189.png)
+
+</details>
+
+<a id="v190"></a>
+
+## 0.190.0 · Heat tint, painted wings and canopy reflections
+
+[![Original and fully enhanced chase](preview/mir-190-before-after.png)](video/mir-190-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-190-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-190.mp4?raw=1)** · 0.189.0 → 0.190.0 · Still at 2.6 s.
+
+Filtered fine aircraft details at flight distance and varied the heat tint of individual engine rings. The canopy follows the reflected horizon and paint retains a broader highlight. Look for a dark rim and separate inner glow on both nozzles. Follow the reflected highlight across the banked wing.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.189.0 | 6.7 | 10.1 | 2 / 2690 | 3,683,360 | 238 | 41.0% |
+| 0.190.0 | 6.7 | 13.3 | 11 / 2521 | 3,683,360 | 238 | 43.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 2.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 224 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.189.0 | 1 | 6.7 | 10.0 | 1 / 2948 | 38.5% |
+| 0.189.0 | 2 | 6.7 | 10.1 | 2 / 2690 | 41.0% |
+| 0.189.0 | 3 | 6.7 | 10.1 | 4 / 2608 | 39.9% |
+| 0.190.0 | 1 | 6.7 | 13.3 | 2 / 2529 | 61.3% |
+| 0.190.0 | 2 | 6.7 | 10.1 | 0 / 2767 | 49.9% |
+| 0.190.0 | 3 | 6.7 | 13.3 | 11 / 2521 | 43.1% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (922 frames) · Medium 6.8 ms (788 frames) · High 13.4 ms (485 frames) · Ultra 16.7 ms (452 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 11 late intervals in 2583. Tier counts {'high': 2583}.
+
+[0.4 s](preview/mir-190-at-0.4.png) · [6 s](preview/mir-190-at-6.png) · [7.7 s](preview/mir-190-at-7.7.png) · [14.25 s](preview/mir-190-at-14.25.png) · [16.7 s](preview/mir-190-at-16.7.png) · [Filmic light and velocity blur disabled](preview/mir-190-ungraded.png) · [Coast 3.9 s](preview/mir-190-coast-3.9.png) · [Coast 5.8 s](preview/mir-190-coast-5.8.png)
+
+At 2.6 s, 8,199 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Verified 16,093 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+After preset and layer cycling, cold return: 13 s changed 1476 channels, peak 1, first byte 6434, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 36,183 input colour channels (peak 0.00390625) and 2,233 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.2, crownBudget 10.1, forest 10.1, river 6.7, light 13.4, motion 13.4, film 13.4, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.190 on this route · [High pair](preview/mir-190-from-185.png) · [20-second replay](video/mir-190-from-185.mp4?raw=1)
+
+The first candidate increased near-white coverage over the left wing to 1,208 and 1,251 pixels. A continuous highlight roll-off on the outer panels brought this down to 0 and 4 pixels against 1,166 and 1,172 in 0.189. The check counts pixels with all RGB channels at least 249 in the same rectangle from (338, 270) to (458, 390), excluding the upper limits and the header, at 3.9 and 5.8 s in Coastal flight. The rectangle includes the background. The two matched views below show where the change occurs. The revised candidate was timed again. Its pursuit High p95 was 13.3 ms against 10.1 ms in 0.189.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 6 / 2865 | high 2865 | 73,301,376 |
+| 40 | 10.1 | 4 / 2689 | high 2689 | 73,301,376 |
+| 60 | 13.3 | 11 / 2473 | high 2473 | 73,301,376 |
+| 80 | 13.2 | 3 / 2447 | high 2447 | 73,301,376 |
+| 100 | 13.4 | 37 / 2229 | high 2229 | 73,301,376 |
+| 120 | 13.3 | 14 / 2421 | high 2421 | 73,301,376 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `heatFinish` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check190 3d22b065e9c4 0.190.0 2.6 heatFinish`.
+
+![Heat tint, painted wings and canopy reflections at 2.6 s, 0.189.0 left and 0.190.0 right](preview/mir-190.png)
 
 </details>

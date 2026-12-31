@@ -61,7 +61,7 @@ export function patina(T,root,names){
   tile.wrapS=tile.wrapT=T.RepeatWrapping;tile.generateMipmaps=true;
   tile.anisotropy=4;tile.needsUpdate=true;
   const pickup={value:[-1,-1]};
-  const changes=new Map(),optics={value:false},finish={value:false},amount={value:0},salt={value:0};
+  const changes=new Map(),tempered={value:false},optics={value:false},finish={value:false},amount={value:0},salt={value:0};
   root.traverse(o=>{
     const m=o.material;
     if(!o.isMesh||!m?.isMeshStandardMaterial||!names.includes(m.name)||changes.has(m))return;
@@ -72,7 +72,7 @@ export function patina(T,root,names){
     m.customProgramCacheKey=()=>cache+"|weathered-plate-v1";
     m.onBeforeCompile=function(s,r){
       hook.call(this,s,r);
-      Object.assign(s.uniforms,{carShell:{value:m.name.startsWith("Rally")||m.name==="Trim steel"&&names.includes("Rally enamel")},flightSkin:optics,fitted:panels,wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,wheelPickup:pickup,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
+      Object.assign(s.uniforms,{carShell:{value:m.name.startsWith("Rally")||m.name==="Trim steel"&&names.includes("Rally enamel")},tempered:tempered,flightSkin:optics,fitted:panels,wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,wheelPickup:pickup,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
       s.vertexShader="attribute vec3 bodyLocal; uniform bool fitted; varying vec3 surfaceP;\n"+s.vertexShader.replace("#include <begin_vertex>",`
         #include <begin_vertex>
         surfaceP=fitted?bodyLocal:position;
@@ -80,7 +80,7 @@ export function patina(T,root,names){
       s.fragmentShader=`varying vec3 surfaceP;
         uniform sampler2D wearTile;
         uniform float wearAmount,roadSalt,coatFamily;
-        uniform vec2 wheelPickup;uniform bool outerSkin,fitted,flightSkin,carShell;
+        uniform vec2 wheelPickup;uniform bool outerSkin,fitted,flightSkin,carShell,tempered;
       `+s.fragmentShader.replace("#include <color_fragment>",`
         #include <color_fragment>
         vec2 surfaceUV=vec2(surfaceP.x+surfaceP.y*.41,surfaceP.z+surfaceP.y*.8);
@@ -146,6 +146,13 @@ export function patina(T,root,names){
             rivet=1.-smoothstep(.009,.024+aa,length(vec2(seam-.047,(fract(along*6.)-.5)/6.)));
             code=.76+.15*sin(surfaceP.z*.71)+.09*wash;
           }
+          // Pixel coverage of a panel line in body-space metres. Fade the
+          // rivets before the seams as projected scale decreases.
+          float pitch=max(length(dFdx(surfaceP)),length(dFdy(surfaceP)));
+          if(tempered){
+            rivet*=1.-smoothstep(.012,.048,pitch);
+            line=mix(1.,line,1.-smoothstep(.041,.18,pitch));
+          }
           if(coatFamily>2.5){
             diffuseColor.rgb*=vec3(.24,.45,.65);
             roughnessFactor=.09;metalnessFactor=.18;
@@ -162,6 +169,12 @@ export function patina(T,root,names){
               metalnessFactor=.06;
               rim=min(.46,.034+.37*edge+.085*arc);
               diffuseColor.rgb*=vec3(.52,.83,.94);
+              if(tempered){
+                float horizon=exp(-abs(rv.y-.06)*14.);
+                vec3 skylight=mix(vec3(.018,.03,.043),vec3(.114,.215,.33),smoothstep(-.08,.4,rv.y));
+                totalEmissiveRadiance+=skylight*(.25+.72*edge)+sunset*.09*horizon;
+                rim*=.48;roughnessFactor=.076+.035*wash;
+              }
             }
             totalEmissiveRadiance+=rim*sunset;
           }else if(coatFamily>1.5){
@@ -182,6 +195,17 @@ export function patina(T,root,names){
               vec3 burnt=mix(vec3(.65,.42,.26),vec3(.25,.41,.64),.2+.12*ring);
               diffuseColor.rgb*=mix(vec3(1.12),burnt*(1.26-.45*lip),nozzle);
               roughnessFactor=mix(.119+.108*wash,.27+.052*mod(ring,2.)+.095*lip,nozzle);
+              if(tempered){
+                float arc=atan(bore.y,abs(bore.x)+.0001);
+                float seam=abs(fract(arc*3.82+.064*ring)-.5);
+                float joint=(1.-smoothstep(.035,.13,seam))*(1.-smoothstep(.03,.11,pitch));
+                vec3 oxide=mix(vec3(.32,.24,.18),vec3(.105,.135,.19),smoothstep(.1,4.9,ring));
+                float end=smoothstep(4.68,4.85,surfaceP.z);
+                vec3 steel=mix(oxide*(.74+.29*wash),vec3(.36,.32,.25),lip*(1.-end));
+                diffuseColor.rgb=mix(diffuseColor.rgb,steel*(1.-.66*joint),nozzle);
+                roughnessFactor=mix(max(.22,roughnessFactor),.27+.19*stain+.13*joint,nozzle);
+                totalEmissiveRadiance+=nozzle*end*vec3(.36,.088,.018)*(1.-.81*joint);
+              }
               totalEmissiveRadiance+=sunset*(.048+.16*edge)*(1.-.6*nozzle);
             }else totalEmissiveRadiance+=sunset*(.032+.087*edge);
           }else{
@@ -218,6 +242,15 @@ export function patina(T,root,names){
               roughnessFactor=mix(.37+.11*wash-.17*polish,.134+.048*wash,bare);
               metalnessFactor=mix(.035,.93,bare);
               diffuseColor.rgb*=.88+.105*line-.18*rivet;
+              if(tempered){
+                float fade=smoothstep(.04,.17,pitch);
+                float film=mix(.22,.39,wash)+.11*(1.-line)+.05*rivet;
+                roughnessFactor=mix(film,.37+.17*wash,bare);
+                roughnessFactor=max(roughnessFactor,.15+.18*fade);
+                metalnessFactor=mix(.018,.76,bare*(1.-.5*fade));
+                diffuseColor.rgb*=.94+.08*wash;
+                polish*=.46;
+              }
               totalEmissiveRadiance+=sunset*(.026+.14*edge)*polish;
             }
             diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.74,.81),crust);
@@ -226,11 +259,24 @@ export function patina(T,root,names){
           }
         }
         #include <lights_physical_fragment>
+      `).replace("#include <opaque_fragment>",`
+        if(tempered&&outerSkin){
+          // Broad wing panels can face the setting sun nearly head on.
+          // Use a continuous shoulder in linear light to retain the panel
+          // variation. Keep the cockpit and both engine cores untouched.
+          float wingMask=smoothstep(1.42,2.28,abs(surfaceP.x));
+          float peak=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
+          float rise=max(0.,peak-.62);
+          float fittedPeak=min(peak,.62)+.372*rise/(.372+rise);
+          outgoingLight*=mix(1.,fittedPeak/max(.0001,peak),wingMask);
+        }
+        #include <opaque_fragment>
       `);
     };
     m.needsUpdate=true;
   });
-  return {update(enabled,residue=0,lacquer=false,fit=false,flight=false,sides=null){
+  return {update(enabled,residue=0,lacquer=false,fit=false,flight=false,sides=null,heatFinish=false){
+      tempered.value=!!(flight&&fit&&heatFinish);
       pickup.value[0]=sides?sides[0]:-1;pickup.value[1]=sides?sides[1]:-1;
       optics.value=!!(flight&&fit);panels.value=!!fit;finish.value=!!lacquer;amount.value=enabled?1:0;salt.value=Math.min(1,Math.max(0,residue))},
     dispose(){for(const [m,[hook,key,ownHook,ownKey]] of changes){

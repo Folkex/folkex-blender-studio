@@ -32,3 +32,15 @@ test("Engine finish follows the six collars in body coordinates",()=>{
   for(let i=0;i<6;i++)for(const offset of [-.078,0,.078])assert.equal(engineBand(4+.16*i+offset),i);
   for(const z of [3.36,3.91,4.89,5])assert.equal(engineBand(z),-1);
 });
+
+test("the aircraft mask drives both nozzles and resets on a plain draw",async()=>{
+  const {aircraft}=await import("../examples/make-it-real/plane.mjs");
+  const jet=aircraft();
+  const rings=jet.children.filter(x=>x.material?.uniforms?.burner);
+  assert.equal(rings.length,2);
+  for(const [on,expected] of [[true,true],[undefined,false]]){
+    jet.userData.exhaust(6,false,on);
+    for(const x of rings)assert.equal(x.material.uniforms.burner.value,expected);
+  }
+  jet.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});
+});

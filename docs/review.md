@@ -1,4 +1,4 @@
-# Folkex Studio · candidate 0.189.0
+# Folkex Studio · candidate 0.190.0
 
 [Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. This patch retains the preceding interactive gallery and its timing history.
 
@@ -8,9 +8,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.189.0](interactive.md#v189) · [0.185 validation on three routes](interactive.md#0185-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.190.0](interactive.md#v190) · [0.185 validation on three routes](interactive.md#0185-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.189.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [153 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.185 offline gallery with 20 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.190.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [154 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.185 offline gallery with 20 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |

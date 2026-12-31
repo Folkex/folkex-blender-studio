@@ -342,7 +342,7 @@ async function run(){
       assert.ok(Number.isFinite(closest)&&closest>=43);console.log("Closest bank vertex",closest);
       fs.writeFileSync(path.join(out,"inlet.json"),JSON.stringify({closest}));
     }
-    if(effect==="lightBalance"&&scene!=="coast"){
+    if((effect==="heatFinish"||effect==="lightBalance")&&scene!=="coast"){
       const ungraded=await page.evaluate(({scene,time})=>{
         const labels=scene==="rally"?["grade","blur"]:["film","motion"];
         const boxes=views.flatMap(v=>labels.map(k=>v.ownerDocument.querySelector('#layers input[name="'+k+'"]')));

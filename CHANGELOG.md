@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.190.0 · Heat tint, painted wings and canopy reflections · 31 December 2026
+
+- Filtered fine aircraft details at flight distance and varied the heat tint of individual engine rings. The canopy follows the reflected horizon and paint retains a broader highlight.
+- [Matched image, film and timings](docs/interactive.md#v190).
+
 ## 0.189.0 · Fracture patina and moisture at the inlet · 31 December 2026
 
 - Separated cool recessed rock, warmer exposed grain and a rough waterline on the coast and the river. The new finish reuses the three existing scans.

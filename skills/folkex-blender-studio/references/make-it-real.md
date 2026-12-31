@@ -490,6 +490,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Fracture patina and moisture at the inlet.** Enable rind in the outcrop surface options. Keep real-world metres and the original scan pitch. Wetness falls with height and avoids exposed upward surfaces. Filter the extra normal slope by projected footprint. Inspect channels 1, 2 and 3 separately. [See 0.189.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v189).
 
+**Heat tint, painted wings and canopy reflections.** Pass heatFinish as the seventh argument to patina.update on fitted aircraft with flight optics. The six-ring shader uses body coordinates. The demo also grades both emissive discs from one shared uniform. Disable both treatments on the original draw. [See 0.190.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v190).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

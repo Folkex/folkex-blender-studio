@@ -71,3 +71,14 @@ test("swapping an aircraft finish retains one wear tile until teardown",async()=
   wear.dispose();wear.dispose();assert.equal(disposed,1);assert.throws(()=>wear.bind());
   jet.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});
 });
+
+test("thermal collars reset independently of plume visibility",async()=>{
+  const {aircraft}=await import("../examples/make-it-real/plane.mjs");
+  const jet=aircraft();
+  const rings=jet.children.filter(o=>o.material?.uniforms?.iris);
+  assert.equal(rings.length,2);
+  for(const on of [true,false,true,undefined]){
+    jet.userData.exhaust(2,false,true,on);
+    for(const o of rings)assert.equal(o.material.uniforms.iris.value,!!on);
+  }
+});

@@ -662,6 +662,15 @@ async function run(){
         fs.writeFileSync(path.join(out,"without-"+feature+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
+    if(effect==="wearZones"&&scene==="chase"){
+      for(const t of [2.6,14.25]){
+        const data=await page.evaluate(t=>{
+          const box=views[1].ownerDocument.querySelector('#layers input[name="film"]');
+          box.click();try{demos[1].seek(false,t);return views[1].toDataURL().split(",")[1]}finally{box.click()}
+        },t);
+        fs.writeFileSync(path.join(out,"without-film-"+t+".png"),Buffer.from(data,"base64"));
+      }
+    }
     if(effect==="sunAir"){
       const picks=scene==="chase"?[6,14.25]:scene==="coast"?[11.5]:[5,12.8,16.7];
       const controls=scene==="chase"?["air","mist","motion"]:scene==="coast"?["sheet"]:["shadows","spray","blur"];

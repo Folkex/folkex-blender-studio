@@ -47,8 +47,9 @@ export function aircraft(){
   ellipsoid(dark,0,.12,2.68,.44,.4,2.42);
   ellipsoid(rim,0,.153,2.45,.386,.392,2.4);
   bar(orange,0,.87,-.37,.245,.098,2.45);
-  const plumes=[],burner={value:false};
-  craft.userData.exhaust=(t,enabled,graded=false)=>{
+  const plumes=[],iris={value:false},burner={value:false};
+  craft.userData.exhaust=(t,enabled,graded=false,aged=false)=>{
+    iris.value=!!aged;
     burner.value=!!graded;
     for(const p of plumes){
       p.visible=enabled;
@@ -93,9 +94,9 @@ export function aircraft(){
     cone(warm,s*.96,0,4.93,.458,.447,.02);
     cone(hot,s*.96,0,4.948,.36,.35,.02);
     const glow=add(new T.CircleGeometry(.457,36),new T.ShaderMaterial({
-      uniforms:{burner},
+      uniforms:{burner,iris},
       vertexShader:`varying vec2 p; void main(){p=uv-.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`uniform bool burner; varying vec2 p; void main(){
+      fragmentShader:`uniform bool burner,iris; varying vec2 p; void main(){
         float r=length(p)*2.;
         float light=pow(max(0.,1.-r),.79)*2.3+pow(.5+.5*cos(atan(p.y,p.x)*23.),3.)*.19;
         gl_FragColor=vec4(vec3(1.,.42,.125)*light+vec3(.22,.03,.005),1.);
@@ -106,6 +107,15 @@ export function aircraft(){
           vec3 glow=mix(vec3(1.04,.18,.036),vec3(2.5,1.28,.46),core);
           gl_FragColor.rgb=glow*(.85+.24*fins)*(1.-smoothstep(.81,1.,r))+
               vec3(.67,.16,.018)*ring*fins;
+          if(iris){
+            float width=max(.014,fwidth(r));
+            float collar=smoothstep(.57-width,.63+width,r);
+            float tip=smoothstep(.76-width,.83+width,r);
+            float hotBand=exp(-pow(abs(r-.685)*9.,2.));
+            vec3 alloy=mix(vec3(.028,.042,.067),vec3(.28,.13,.051),fins*.7);
+            vec3 throat=alloy*(.4+.48*fins)+vec3(.78,.12,.016)*hotBand*(.45+fins*.51);
+            gl_FragColor.rgb=mix(gl_FragColor.rgb*.87,throat,collar)*(1.-.63*tip);
+          }
         }
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

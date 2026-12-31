@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.206.0 · Dark nozzle collars and weathered paint · 31 December 2026
+
+- Separated the hot core from the darker segmented collar. Panel wear changes the paint response, while the car picks up salt near its wheel arches.
+- [Matched image, film and timings](docs/interactive.md#v206).
+
 ## 0.205.0 · Stone and silt at the waterline · 31 December 2026
 
 - Linked damp colour, roughness and surface relief to a single irregular wetting height. Sheltered ledges retain a lighter sediment fringe.

@@ -19486,5 +19486,156 @@ export const releases=[
         "frames": 389
       }
     ]
+  },
+  {
+    "id": "206",
+    "topic": "Mountain pursuit",
+    "name": "Dark nozzle collars and weathered paint",
+    "demo": "chase",
+    "time": 2.6,
+    "release": "0.206.0",
+    "before": "0.205.0",
+    "after": "0.206.0",
+    "note": "Separated the hot core from the darker segmented collar. Panel wear changes the paint response, while the car picks up salt near its wheel arches.",
+    "tip": "Check the engine rims at 2.6 and 14.25 s. Follow panel joins through a bank and compare the winter rocker panels below the rear lights.",
+    "base": "78785d87e7b6",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.9,
+        "overBudget": 317,
+        "frames": 1472
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 20,
+        "overBudget": 345,
+        "frames": 1438
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 13,
+          "frames": 2324,
+          "systemBusy": 59.2
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.9,
+          "overBudget": 317,
+          "frames": 1472,
+          "systemBusy": 83.1
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 19.9,
+          "overBudget": 325,
+          "frames": 1470,
+          "systemBusy": 80
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 138,
+          "frames": 1832,
+          "systemBusy": 67.8
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 20,
+          "overBudget": 345,
+          "frames": 1438,
+          "systemBusy": 85.3
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20.1,
+          "overBudget": 593,
+          "frames": 1232,
+          "systemBusy": 88.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 264,
+        "triangles": 3742045,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 264,
+        "triangles": 3742045,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "medium": 1618,
+        "high": 240
+      },
+      "intervals": 1858,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 141
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.2,
+        "frames": 444
+      },
+      {
+        "level": "medium",
+        "p95Ms": 16.7,
+        "frames": 338
+      },
+      {
+        "level": "high",
+        "p95Ms": 23.3,
+        "frames": 221
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20.1,
+        "frames": 238
+      }
+    ]
   }
 ];

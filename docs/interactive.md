@@ -183,6 +183,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.203.0](#v203) | A second ridge behind the pass | [Still](preview/mir-203.png) · [Movie](video/mir-203.mp4?raw=1) | 13.0 → 10.0 |
 | [0.204.0](#v204) | Stone beds that end at a fault | [Still](preview/mir-204.png) · [Movie](video/mir-204.mp4?raw=1) | 26.8 → 26.7 |
 | [0.205.0](#v205) | Stone and silt at the waterline | [Still](preview/mir-205.png) · [Movie](video/mir-205.mp4?raw=1) | 13.4 → 16.5 |
+| [0.206.0](#v206) | Dark nozzle collars and weathered paint | [Still](preview/mir-206.png) · [Movie](video/mir-206.mp4?raw=1) | 16.9 → 20.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -9346,5 +9347,88 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `splashBand` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check205 3fe7a22cb06b 0.205.0 0.6 splashBand`.
 
 ![Stone and silt at the waterline at 0.6 s, 0.204.0 left and 0.205.0 right](preview/mir-205.png)
+
+</details>
+
+<a id="v206"></a>
+
+## 0.206.0 · Dark nozzle collars and weathered paint
+
+[![Original and fully enhanced chase](preview/mir-206-before-after.png)](video/mir-206-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-206-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-206.mp4?raw=1)** · 0.205.0 → 0.206.0 · Still at 2.6 s.
+
+Separated the hot core from the darker segmented collar. Panel wear changes the paint response, while the car picks up salt near its wheel arches. Check the engine rims at 2.6 and 14.25 s. Follow panel joins through a bank and compare the winter rocker panels below the rear lights.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.205.0 | 13.3 | 16.9 | 317 / 1472 | 3,742,045 | 264 | 83.1% |
+| 0.206.0 | 13.3 | 20.0 | 345 / 1438 | 3,742,045 | 264 | 85.3% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 2.6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.205.0 | 1 | 6.7 | 13.4 | 13 / 2324 | 59.2% |
+| 0.205.0 | 2 | 13.3 | 16.9 | 317 / 1472 | 83.1% |
+| 0.205.0 | 3 | 13.3 | 19.9 | 325 / 1470 | 80.0% |
+| 0.206.0 | 1 | 10.0 | 16.7 | 138 / 1832 | 67.8% |
+| 0.206.0 | 2 | 13.3 | 20.0 | 345 / 1438 | 85.3% |
+| 0.206.0 | 3 | 16.6 | 20.1 | 593 / 1232 | 88.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.2 ms (444 frames) · Medium 16.7 ms (338 frames) · High 23.3 ms (221 frames) · Ultra 20.1 ms (238 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 141 late intervals in 1858. Tier counts {'medium': 1618, 'high': 240}.
+
+[7.7 s](preview/mir-206-at-7.7.png) · [14.25 s](preview/mir-206-at-14.25.png) · [16.7 s](preview/mir-206-at-16.7.png) · [without film at 2.6 s](preview/mir-206-without-film-2.6.png) · [without film at 14.25 s](preview/mir-206-without-film-14.25.png) · [Coast at 3.9 s](preview/mir-206-coast-3.9.png) · [Coast at 5.8 s](preview/mir-206-coast-5.8.png) · [Rally at 8.1 s](preview/mir-206-rally-8.1.png) · [Rally at 12.8 s](preview/mir-206-rally-12.8.png)
+
+At 2.6 s, 10,998 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 82 registered owners. Counts do not measure total GPU memory.
+
+Verified 12,630 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 42,322 input colour channels (peak 0.0065918) and 2,458 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.4, crownBudget 13.3, forest 13.3, river 10.1, light 13.4, motion 13.4, film 13.4, all 13.3. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.200 to 0.206 on this route · [High pair](preview/mir-206-from-200.png) · [20-second replay](video/mir-206-from-200.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 16.7, 16.7, 16.7, 20.0, 16.8, 16.7 ms. Machine load can differ between passes.
+
+Across both Auto passes 1 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+The coastal wear tile remained shared across 36 round trips. The allocation probe found no live wear tiles after shutdown.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 188 / 1660 | high 1240, medium 420 | 74,226,980 |
+| 40 | 16.7 | 169 / 1775 | high 495, medium 1280 | 74,231,844 |
+| 60 | 16.7 | 128 / 1859 | medium 1619, high 240 | 74,231,844 |
+| 80 | 16.9 | 174 / 1776 | medium 1536, high 240 | 74,231,844 |
+| 100 | 13.4 | 42 / 1447 | medium 1445, low 2 | 74,231,844 |
+| 120 | 16.7 | 90 / 1569 | low 418, medium 911, high 240 | 74,231,844 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `wearZones` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check206 78785d87e7b6 0.206.0 2.6 wearZones`.
+
+![Dark nozzle collars and weathered paint at 2.6 s, 0.205.0 left and 0.206.0 right](preview/mir-206.png)
 
 </details>

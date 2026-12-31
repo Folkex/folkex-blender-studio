@@ -1244,6 +1244,76 @@ export function bankShoulder(T,wall,terrain,bend){
 
 // Attach fragments at exact barycentric points on the host wall. Both distance
 // tiers share that surface. A buried centre keeps the fragment intersecting it.
+// Connect two oblique drainages to distinct boulder aprons. The reference
+// bank stays available for gameplay and keeps all existing root coordinates.
+export function fallAprons(T,slope,bend,material){
+  const {widthSegments,heightSegments}=slope.geometry.parameters;
+  if(widthSegments<12||!heightSegments)throw RangeError("Expected an indexed bank grid");
+  const pos=slope.geometry.attributes.position,width=widthSegments+1;
+  const root=new T.Group(),noise=field(202),pieces=[],anchors=[];
+  const vertex=i=>new T.Vector3().fromBufferAttribute(pos,i);
+  const tent=(x,r)=>Math.max(0,1-Math.abs(x)/r);
+  const blocks=new T.Object3D(),shade=new T.Color();
+  // The last station dips against the first two. Every end runs into the hill.
+  for(const [station,span,dip,height] of [[1240,105,.57,23],[1407,60,.38,17],[2044,94,-.72,21],[2376,77,-.43,14]]){
+    const xyz=[],rgb=[],idx=[],rows=[],tint=new T.Color();
+    for(let row=0;row<=heightSegments;row++){
+      const k=row*width,off=-pos.getZ(k)-station;
+      if(Math.abs(off)<span)rows.push(k);
+    }
+    if(rows.length<4)throw RangeError("Missing fall apron support");
+    for(let row=0;row<rows.length;row++){
+      const edge=Math.min(1,row/4,(rows.length-1-row)/4);
+      for(let j=0;j<=11;j++){
+        const p=vertex(rows[row]+j),d=-p.z,x=p.x-bend(d),u=d-station;
+        const line=u-dip*(x-42)+.22*p.y;
+        const primary=tent(line+.19*span,.18*span);
+        const second=tent(line-.29*span+.28*(x-52),.13*span);
+        const channel=Math.max(primary,second),block=Math.floor((line+.07*p.y)/8);
+        const mask=edge*Math.min(1,j/3,(11-j)/3);
+        const ramp=tent(j-5.4,6.5),bed=noise(station+block,Math.floor(j/2))-.5;
+        const breakage=.34*tent(line,.6*span)+.36*bed;
+        const shelf=height*(.55+breakage)*(1-.96*channel)*ramp;
+        const gain=mask*(shelf+Math.floor(shelf/4)*1.7);
+        p.x=bend(d)+Math.max(26,x-mask*(3.3+5.5*ramp-6.1*channel+1.8*bed));
+        p.y+=gain-(1-mask)*1.6;
+        const i=xyz.length/3;
+        xyz.push(p.x,p.y,p.z);
+        tint.set(j<3?0x625a4b:0x897968).multiplyScalar(.79+.39*bed-.4*channel);
+        rgb.push(tint.r,tint.g,tint.b);
+        if(!j||!row)continue;
+        idx.push(i-13,i-12,i-1,i-12,i,i-1);
+        if(j>5||!edge||p.y<.35||noise(d,block)<.25)continue;
+        const a=new T.Vector3().fromArray(xyz,3*(i-12)),b=new T.Vector3().fromArray(xyz,3*(i-1));
+        const size=Math.min((p.x-bend(d)-23.5)*.28,(.5+1.9*second+.65*primary)*(1.4-.85*noise(i,station)));
+        const anchor=p.clone().lerp(a,.32).lerp(b,.25);
+        if(anchor.y<=.2||size<.12)continue;
+        const reach=anchor.x-bend(-anchor.z)-23.5;
+        const radius=Math.min(size,reach*.30);
+        if(radius<.12)continue;
+        blocks.position.copy(anchor);
+        blocks.scale.set(radius,radius*(.52+.31*primary),radius*(1+second*.54));
+        blocks.rotation.set(dip*.7+bed,dip+.18*block,.42+bed*.6);
+        blocks.updateMatrix();
+        pieces.push([blocks.matrix.clone(),.25+.18*noise(x,d)]);
+        anchors.push({anchor,face:new T.Triangle(p,a,b),radius,station});
+      }
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute("position",new T.Float32BufferAttribute(xyz,3));
+    g.setAttribute("color",new T.Float32BufferAttribute(rgb,3));
+    g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();
+    const mesh=new T.Mesh(g,slope.material);
+    mesh.name="Gullies at "+station;root.add(mesh);
+  }
+  const stones=new T.InstancedMesh(talusMesh(T,1),material,pieces.length);
+  pieces.forEach(([matrix,v],i)=>{stones.setMatrixAt(i,matrix);stones.setColorAt(i,shade.setRGB(v,.93*v,.84*v))});
+  stones.computeBoundingSphere();root.add(stones);
+  return {root,anchors,dispose(){
+    root.removeFromParent();stones.dispose();for(const mesh of root.children)mesh.geometry.dispose();
+  }};
+}
+
 export function bankFragments(T,wall,bend,material,grade=-1,drainage=false,plates=false){
   if(![-1,0,1,2].includes(grade))throw RangeError("Unknown deposit grade");
   const g=wall.root.geometry,p=g.attributes.position;

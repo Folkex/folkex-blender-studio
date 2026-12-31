@@ -45,6 +45,7 @@ async function prepare(page, html) {
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", e => { if (e.type() === "error") errors.push(e.text()); });
   page.on("request", r => { if (!/^(file|data|blob):/.test(r.url())) errors.push("External request"); });
+  page.setDefaultNavigationTimeout(150000);
   await page.goto(pathToFileURL(html).href);
   await page.waitForFunction(() => !!window.demo);
   await page.evaluate(async () => {

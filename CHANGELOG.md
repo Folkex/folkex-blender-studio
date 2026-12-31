@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.202.0 · Paired gullies on the right bank · 31 December 2026
+
+- Joined a stepped exposure and a second fan of fallen stone to the right bank. The downstream failures lean back against the earlier dip.
+- [Matched image, film and timings](docs/interactive.md#v202).
+
 ## 0.201.0 · A deep joint behind the left spur · 31 December 2026
 
 - Carved through the first crest into a lower bench. The far rib rises across the return to the original terrain seat.

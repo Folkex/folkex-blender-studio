@@ -18882,5 +18882,156 @@ export const releases=[
         "frames": 224
       }
     ]
+  },
+  {
+    "id": "202",
+    "topic": "Mountain pursuit",
+    "name": "Paired gullies on the right bank",
+    "demo": "chase",
+    "time": 7.95,
+    "release": "0.202.0",
+    "before": "0.201.0",
+    "after": "0.202.0",
+    "note": "Joined a stepped exposure and a second fan of fallen stone to the right bank. The downstream failures lean back against the earlier dip.",
+    "tip": "Follow the two cuts across the bright slope at 7.95 s. Compare the wet toe near 9.8 s and the reversed break at 14.25 s.",
+    "base": "48752768830d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 16.7,
+        "overBudget": 97,
+        "frames": 1813
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.9,
+        "overBudget": 264,
+        "frames": 1518
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 6,
+          "frames": 2207,
+          "systemBusy": 71.4
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 97,
+          "frames": 1813,
+          "systemBusy": 69.2
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 20,
+          "overBudget": 318,
+          "frames": 1445,
+          "systemBusy": 84.8
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 19,
+          "frames": 2101,
+          "systemBusy": 66.7
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.9,
+          "overBudget": 264,
+          "frames": 1518,
+          "systemBusy": 83.7
+        },
+        {
+          "medianMs": 16.7,
+          "p95Ms": 23.4,
+          "overBudget": 699,
+          "frames": 1131,
+          "systemBusy": 96.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 241,
+        "triangles": 2478641,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 253,
+        "triangles": 2686749,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "medium": 1193,
+        "high": 527
+      },
+      "intervals": 1720,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 148
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 2318,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 2318,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 2318,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 4610,
+        "peak": 2
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.2,
+        "frames": 449
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 356
+      },
+      {
+        "level": "high",
+        "p95Ms": 20.2,
+        "frames": 225
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 23.4,
+        "frames": 211
+      }
+    ]
   }
 ];

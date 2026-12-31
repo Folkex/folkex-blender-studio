@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import assert from "node:assert/strict";
 import * as T from "three";
-import {highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, blockReturns, bedding, bankForms}
+import {fallAprons, highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, blockReturns, bedding, bankForms}
   from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 
@@ -16,6 +16,25 @@ const shoulder = bankShoulder(T,wall,valley,bend);
 try {
   assert.deepEqual(wall.ranges.map(r=>r.form),bankForms);
   assert.equal(wall.ranges.length,12);
+  const fall=fallAprons(T,valley.root.children[1],bend,wall.root.material);
+  assert.equal(new Set(fall.anchors.map(a=>a.station)).size,4);
+  for(const {anchor,face} of fall.anchors){
+    assert.ok(face.closestPointToPoint(anchor,new T.Vector3()).distanceTo(anchor)<1e-6);
+    assert.ok(anchor.x-bend(-anchor.z)>23.499&&anchor.y>.19);
+  }
+  let clearanceRock=Infinity;
+  const rocks=fall.root.children.at(-1),matrix=new T.Matrix4(),point=new T.Vector3();
+  for(let i=0;i<rocks.count;i++){
+    rocks.getMatrixAt(i,matrix);
+    const v=rocks.geometry.attributes.position;
+    for(let k=0;k<v.count;k++){
+      point.fromBufferAttribute(v,k).applyMatrix4(matrix);
+      clearanceRock=Math.min(clearanceRock,point.x-bend(-point.z));
+    }
+  }
+  assert.ok(clearanceRock>23.499);
+  console.log(JSON.stringify({rocks:rocks.count,clearanceRock}));
+  fall.dispose();
   const source = initial.attributes.position;
   for(const [d,top,y] of shoulder.supports){
     assert.ok(Number.isFinite(d+top+y) && top-y > .89);

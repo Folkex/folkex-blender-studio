@@ -179,6 +179,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.199.0](#v199) | Sun across fir shadows and airborne snow | [Still](preview/mir-199.png) · [Movie](video/mir-199.mp4?raw=1) | 9.9 → 10.0 |
 | [0.200.0](#v200) | Surface scale across three routes | [Still](preview/mir-200.png) · [Movie](video/mir-200.mp4?raw=1) | 10.1 → 10.0 |
 | [0.201.0](#v201) | A deep joint behind the left spur | [Still](preview/mir-201.png) · [Movie](video/mir-201.mp4?raw=1) | 16.9 → 16.7 |
+| [0.202.0](#v202) | Paired gullies on the right bank | [Still](preview/mir-202.png) · [Movie](video/mir-202.mp4?raw=1) | 16.7 → 16.9 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -9016,5 +9017,90 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `spurReturn` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check201 8b4873cd3cf9 0.201.0 7.7 spurReturn`.
 
 ![A deep joint behind the left spur at 7.7 s, 0.200.0 left and 0.201.0 right](preview/mir-201.png)
+
+</details>
+
+<a id="v202"></a>
+
+## 0.202.0 · Paired gullies on the right bank
+
+[![Original and fully enhanced chase](preview/mir-202-before-after.png)](video/mir-202-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-202-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-202.mp4?raw=1)** · 0.201.0 → 0.202.0 · Still at 7.95 s.
+
+Joined a stepped exposure and a second fan of fallen stone to the right bank. The downstream failures lean back against the earlier dip. Follow the two cuts across the bright slope at 7.95 s. Compare the wet toe near 9.8 s and the reversed break at 14.25 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.201.0 | 10.0 | 16.7 | 97 / 1813 | 2,478,641 | 241 | 69.2% |
+| 0.202.0 | 13.3 | 16.9 | 264 / 1518 | 2,686,749 | 253 | 83.7% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.95 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (2318 channels, peak 1), 13 (2318 channels, peak 1), 16.7 (2318 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 4610 changed channels (peak 2). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.201.0 | 1 | 9.9 | 13.4 | 6 / 2207 | 71.4% |
+| 0.201.0 | 2 | 10.0 | 16.7 | 97 / 1813 | 69.2% |
+| 0.201.0 | 3 | 13.3 | 20.0 | 318 / 1445 | 84.8% |
+| 0.202.0 | 1 | 10.0 | 13.4 | 19 / 2101 | 66.7% |
+| 0.202.0 | 2 | 13.3 | 16.9 | 264 / 1518 | 83.7% |
+| 0.202.0 | 3 | 16.7 | 23.4 | 699 / 1131 | 96.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.2 ms (449 frames) · Medium 13.4 ms (356 frames) · High 20.2 ms (225 frames) · Ultra 23.4 ms (211 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 148 late intervals in 1720. Tier counts {'medium': 1193, 'high': 527}.
+
+[9.8 s](preview/mir-202-at-9.8.png) · [14.25 s](preview/mir-202-at-14.25.png) · [16.7 s](preview/mir-202-at-16.7.png) · [clay 7.95 s before](preview/mir-202-clay-7.95-0.png) · [clay 7.95 s after](preview/mir-202-clay-7.95-1.png) · [clay 9.8 s before](preview/mir-202-clay-9.8-0.png) · [clay 9.8 s after](preview/mir-202-clay-9.8-1.png) · [clay 14.25 s before](preview/mir-202-clay-14.25-0.png) · [clay 14.25 s after](preview/mir-202-clay-14.25-1.png) · [clay 16.7 s before](preview/mir-202-clay-16.7-0.png) · [clay 16.7 s after](preview/mir-202-clay-16.7-1.png) · [depth 7.95 s before](preview/mir-202-depth-7.95-0.png) · [depth 7.95 s after](preview/mir-202-depth-7.95-1.png) · [depth 9.8 s before](preview/mir-202-depth-9.8-0.png) · [depth 9.8 s after](preview/mir-202-depth-9.8-1.png) · [depth 14.25 s before](preview/mir-202-depth-14.25-0.png) · [depth 14.25 s after](preview/mir-202-depth-14.25-1.png) · [depth 16.7 s before](preview/mir-202-depth-16.7-0.png) · [depth 16.7 s after](preview/mir-202-depth-16.7-1.png)
+
+At 7.95 s, 61,352 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The test follows four exposures, verifies each buried centre against its own triangle and checks lateral clearance at every transformed rock vertex.
+
+Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 81 registered owners. Counts do not measure total GPU memory.
+
+Verified 12,630 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+After preset and layer cycling, cold return: 13 s changed 313 channels, peak 1, first byte 136198, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 0 input colour channels (peak 0) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.3, crownBudget 10, forest 10, river 10, light 13.3, motion 13.3, film 13.4, all 10.3. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.200 to 0.202 on this route · [High pair](preview/mir-202-from-200.png) · [20-second replay](video/mir-202-from-200.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 16.7, 16.7, 16.8, 16.6, 16.8, 16.7 ms. Machine load can differ between passes.
+
+Across both Auto passes 3 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+Verified 373 attached deposits in four groups and at least 27.79 m lateral clearance at their transformed vertices.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 153 / 1722 | high 1302, medium 420 | 74,231,844 |
+| 40 | 16.8 | 220 / 1671 | high 711, medium 960 | 74,231,844 |
+| 60 | 16.6 | 77 / 1816 | high 152, medium 1664 | 74,231,844 |
+| 80 | 13.4 | 28 / 1917 | medium 1917 | 74,231,844 |
+| 100 | 16.7 | 180 / 1744 | medium 439, high 1305 | 74,231,844 |
+| 120 | 16.7 | 194 / 1705 | high 1045, medium 660 | 74,231,844 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fallAprons` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check202 48752768830d 0.202.0 7.95 fallAprons`.
+
+![Paired gullies on the right bank at 7.95 s, 0.201.0 left and 0.202.0 right](preview/mir-202.png)
 
 </details>

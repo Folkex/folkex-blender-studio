@@ -518,6 +518,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **A deep joint behind the left spur.** Pass a sculpt callback to plateScars after splitSpur. Select the desired station and pass along, radius, height and weight to spurReturn in metres. Reuse the wall index order for culling and sample shelfRoots from the result before switching. [See 0.201.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v201).
 
+**Paired gullies on the right bank.** Use fallAprons with a regular right-bank grid, bend sampler and shared rock material in metres. Shape the drain and deposits together. Keep the rock centres on the same triangles. Dispose only the owned meshes. [See 0.202.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v202).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

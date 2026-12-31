@@ -267,3 +267,18 @@ test("Exposed branches share the trunk origin and keep distinct silhouettes",()=
     assert.ok(Math.min(...y)<0&&Math.max(...y)>.94&&Math.max(...y)<1.2);
   }
 });
+
+import {forestPatch} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("forest patches leave openings in active drainage strips",async()=>{
+  const {field,drainage}=await import("../skills/folkex-blender-studio/scripts/highlands.mjs");
+  const sample=field(582),core=[],open=[];
+  for(let d=0;d<3400;d+=2){
+    const q=forestPatch(-97,53,d,sample);
+    assert.ok(q>=0&&q<=1);
+    assert.equal(q,forestPatch(-97,53,d,sample));
+    if(drainage(d,-97,53).channel>.85)assert.equal(q,0);
+    if(q>.61)core.push(d);
+    if(!q)open.push(d);
+  }
+  assert.ok(core.length>20&&open.length>20);
+});

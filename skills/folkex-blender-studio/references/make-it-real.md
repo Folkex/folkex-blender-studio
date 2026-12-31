@@ -492,6 +492,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Heat tint, painted wings and canopy reflections.** Pass heatFinish as the seventh argument to patina.update on fitted aircraft with flight optics. The six-ring shader uses body coordinates. The demo also grades both emissive discs from one shared uniform. Disable both treatments on the original draw. [See 0.190.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v190).
 
+**Forest openings along drainage lines.** Enable forestPatches on the linked stand. The last argument of montaneStands uses forestPatch with bank-relative x, height, route distance and the seeded field. Keep the active bed triangles fixed across the visibility switch. [See 0.191.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v191).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

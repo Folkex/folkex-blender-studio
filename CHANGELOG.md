@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.191.0 · Forest openings along drainage lines · 31 December 2026
+
+- Grouped age classes using a shared slope and moisture field. Broader overlapping crowns occupy sheltered ground while open gullies expose the underlying stone.
+- [Matched image, film and timings](docs/interactive.md#v191).
+
 ## 0.190.0 · Heat tint, painted wings and canopy reflections · 31 December 2026
 
 - Filtered fine aircraft details at flight distance and varied the heat tint of individual engine rings. The canopy follows the reflected horizon and paint retains a broader highlight.

@@ -364,8 +364,8 @@ async function run(){
       const attenuation=await page.evaluate(()=>[.4,4.9,6,16.7].map(t=>[t,...demos[1].game.lightStudy(t)]));
       fs.writeFileSync(path.join(out,"sun.json"),JSON.stringify(attenuation));
     }
-    if(["splitTide,windEdge","shelter","succession","treeline","screenTrees"].includes(effect)){
-      const areas=await page.evaluate(scene=>(scene==="coast"?[.6,1.5,2.55,3.9]:[2.6,6,16.7]).map(t=>
+    if(["splitTide,windEdge","forestPatches","shelter","succession","treeline","screenTrees"].includes(effect)){
+      const areas=await page.evaluate(scene=>(scene==="coast"?[.6,1.5,2.55,3.9]:[2.6,6,9.8,16.7]).map(t=>
         [t,...demos.map((d,i)=>{
           d.seek(false,t);return views[i].ownerDocument.defaultView.measureGroves(true);
         })]),scene);
@@ -559,7 +559,7 @@ async function run(){
         fs.writeFileSync(path.join(out,name+".png"),Buffer.from(bytes,"base64"));
       }
     }
-    if(effect==="shelter"){
+    if(effect==="shelter"||(effect==="forestPatches"&&scene==="chase")){
       for(const t of [2.6,6,7.7,9.8,12,19.25])for(const mode of ["grove","plants"])for(const i of [0,1]){
         const data=await page.evaluate(({t,mode,i})=>{
           demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study(mode,"chase");

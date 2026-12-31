@@ -17231,5 +17231,155 @@ export const releases=[
         "frames": 452
       }
     ]
+  },
+  {
+    "id": "191",
+    "topic": "Mountain pursuit",
+    "name": "Forest openings along drainage lines",
+    "demo": "chase",
+    "time": 9.8,
+    "release": "0.191.0",
+    "before": "0.190.0",
+    "after": "0.191.0",
+    "note": "Grouped age classes using a shared slope and moisture field. Broader overlapping crowns occupy sheltered ground while open gullies expose the underlying stone.",
+    "tip": "Look for groups and gaps across the near bank and the pale slope opposite. Follow a clearing as it moves past the camera.",
+    "base": "7bb0a97a0327",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 5,
+        "frames": 2706
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 2,
+        "frames": 2878
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 2948,
+          "systemBusy": 46.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 5,
+          "frames": 2706,
+          "systemBusy": 40.3
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 8,
+          "frames": 2694,
+          "systemBusy": 39.3
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2878,
+          "systemBusy": 47.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 11,
+          "frames": 2884,
+          "systemBusy": 32.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 16,
+          "frames": 2363,
+          "systemBusy": 56
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 241,
+        "triangles": 2996437,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 237,
+        "triangles": 2696686,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2653
+      },
+      "intervals": 2653,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 4
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 3358,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 843
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 833
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 502
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 460
+      }
+    ]
   }
 ];

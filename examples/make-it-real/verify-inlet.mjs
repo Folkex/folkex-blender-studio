@@ -50,7 +50,7 @@ const reach=clusters.flat().map(site=>Math.abs(site.x)-1.65*site.width);
 assert.ok(clusters.every(a=>a.length>0)&&Math.min(...reach)>=43);
 console.log({tidalGroups:clusters.map(c=>c.length),conservativeInsideEdge:Math.min(...reach)});
 const weathered=process.argv.includes("--margin");
-const group=shorelineCanopy(T,banks,711,weathered),matrix=new T.Matrix4(),radii=new Map();
+const group=shorelineCanopy(T,banks,711,weathered,process.argv.includes("--patches")),matrix=new T.Matrix4(),radii=new Map();
 let margin=Infinity,n=0;
 for(let station=0;station<425;station+=7){
   group.sprays(weathered,weathered,weathered);

@@ -4,7 +4,7 @@ import {crowns as originalCrowns} from "./crowns.mjs";
 import {shapedCrowns} from "./shaped-crowns.mjs";
 import {winterCrowns} from "./winter-crowns.mjs";
 import {treeDistances} from "./budget.mjs";
-import {field,scatterSite} from "./highlands.mjs";
+import {field,scatterSite,drainage} from "./highlands.mjs";
 const crowns=[...originalCrowns,...winterCrowns];
 // A Blender kit baked in a shared +Y-up frame. No scene data is loaded at runtime.
 export function branchData(kind,shaped=false){
@@ -1015,7 +1015,17 @@ export function shelterStrip(x,y,d){
   const shade=.5+.5*Math.sin(d*.032+x*.017-y*.051+.77*Math.cos(.042*x));
   return Math.min(1,Math.max(0,(line-.18)*4.8))*(.16+.84*shade);
 }
-export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked=false){
+// Use a broad stand edge and a narrower opening along active runoff.
+export function forestPatch(x,y,d,noise){
+  const moisture=noise((x+.21*d)/66,(d-.28*x)/96);
+  const exposure=noise(x/34+4,d/45-8);
+  const {channel,rib}=drainage(d,x,y);
+  const edge=Math.min(1,Math.max(0,(moisture*.71+exposure*.29-.32)*3.9));
+  const stream=Math.min(1,Math.max(0,(channel-.53)*3.2));
+  const rock=Math.min(1,Math.max(0,(rib-.62)*2.6));
+  return edge*(1-stream)*(1-rock)*(.69+.31*shelterStrip(x,y,d));
+}
+export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked=false,patches=false){
   const parcels=new Map();
   const noise=field(seed),points=[],grades=new Map();
   const key=(x,z)=>Math.round(Math.fround(x)*8)+"/"+Math.round(Math.fround(z)*8);
@@ -1030,8 +1040,8 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
       const up=Math.abs(ab.cross(new T.Vector3(...c).sub(new T.Vector3(...a))).normalize().y);
       const cover=forestMargin(x,y,d,up,noise(x/47,d/87));
       const band=noise(x/49+9,d/83-2);
-      const lane=linked?shelterStrip(x,y,d):0;
-      const habitat=linked?.024+.48*lane*lane:cohorts?.06+.26*band:.18;
+      const lane=patches?forestPatch(x,y,d,noise):linked?shelterStrip(x,y,d):0;
+      const habitat=patches?.014+.46*lane*lane:linked?.024+.48*lane*lane:cohorts?.06+.26*band:.18;
       if(cover*habitat<=noise(j,18))continue;
       for(let k=0;k<1+Math.floor(3*cover);k++){
         const [u,h,z]=scatterSite(a,b,c,noise(j,k+7),noise(j,k+33));
@@ -1039,7 +1049,7 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
         if(m<=.08)continue;
         const size=(k===0?12.5:4.6)+(3+7*m)*noise(i,k+12);
         const patch=noise((u-centre(-z))/49+9,-z/83-2);
-        const soil=linked?shelterStrip(u-centre(-z),h,-z):patch;
+        const soil=patches?forestPatch(u-centre(-z),h,-z,noise):linked?shelterStrip(u-centre(-z),h,-z):patch;
         if(linked&&soil<.09)continue;
         const height=cohorts?cohortHeight(size,linked?.34*patch+.66*soil:patch,noise(j+37,k*13),m):size;
         if(height===0)continue;
@@ -1062,7 +1072,7 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
     const sun=noise(x/41,d/78);
     c.r*=.59+.65*sun;c.g*=.78+.29*sun;c.b*=.63+.18*sun+.24*y/105;
     if(linked){
-      const core=shelterStrip(x-centre(d),y,d);
+      const core=patches?forestPatch(x-centre(d),y,d,noise):shelterStrip(x-centre(d),y,d);
       c.r*=1.07-.58*core;c.g*=1.12-.48*core;c.b*=1.24-.54*core;
     }
     if(cohorts){
@@ -1070,7 +1080,7 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
       c.r*=.84+2.18*warm;c.g*=.81+.32*sun;c.b*=.94-.54*warm;
     }
   };
-  const group=woodland(T,points,{sideLimit:154,palette,breadth:cohorts?1.16:1});
+  const group=woodland(T,points,{sideLimit:154,palette,breadth:patches?1.39:cohorts?1.16:1});
   return {...group,count:points.length,grade:(x,z)=>grades.get(key(x,z))};
 }
 
@@ -1083,7 +1093,7 @@ export function coastalCover(x,y,d,up,patch){
   const shore=Math.min(1,(y-2)/9,(108-y)/17);
   return shore*Math.min(1,Math.max(0,wind+.63*patch+.24*up-.32));
 }
-export function shorelineCanopy(T,banks,seed=711,windEdge=false){
+export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false){
   const n=field(seed),points=[],slopes=new Map();
   const key=(x,z)=>Math.round(8*Math.fround(x))+"/"+Math.round(8*Math.fround(z));
   for(const {geometry} of banks){
@@ -1104,6 +1114,8 @@ export function shorelineCanopy(T,banks,seed=711,windEdge=false){
         if(windEdge){
           if(z< -229&&Math.abs(x)<117)continue;
           density*=.39+.96*pocket;
+          if(patches)density*=.23+1.12*forestPatch(x,h,-z,n);
+
         }
         if(n(i+121,j+8)>=density)continue;
         const age=n(x*.17,z*.21),quay=Math.min(1,Math.max(0,(250+z)/91));
@@ -1118,6 +1130,6 @@ export function shorelineCanopy(T,banks,seed=711,windEdge=false){
     else if(patch>.41){tint.r*=1.34;tint.g*=1.22;tint.b*=.64}
     else{tint.r*=.61;tint.g*=1.05;tint.b*=.84}
   }
-  const layer=woodland(T,points,{palette,breadth:1.65,sideLimit:123});
+  const layer=woodland(T,points,{palette,breadth:patches?1.86:1.65,sideLimit:123});
   return {...layer,count:points.length,grade:(x,z)=>slopes.get(key(x,z))};
 }

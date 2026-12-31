@@ -171,6 +171,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.191.0](#v191) | Forest openings along drainage lines | [Still](preview/mir-191.png) · [Movie](video/mir-191.mp4?raw=1) | 10.1 → 10.1 |
 | [0.192.0](#v192) | Forked boughs and snow pockets | [Still](preview/mir-192.png) · [Movie](video/mir-192.mp4?raw=1) | 6.7 → 6.7 |
 | [0.193.0](#v193) | Lichen and litter on supported ledges | [Still](preview/mir-193.png) · [Movie](video/mir-193.mp4?raw=1) | 10.1 → 10.1 |
+| [0.194.0](#v194) | A low working harbour and two groups of towers | [Still](preview/mir-194.png) · [Movie](video/mir-194.mp4?raw=1) | 6.8 → 6.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -8165,5 +8166,80 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shelfLife` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check193 6636b2855b9c 0.193.0 0.4 shelfLife`.
 
 ![Lichen and litter on supported ledges at 0.4 s, 0.192.0 left and 0.193.0 right](preview/mir-193.png)
+
+</details>
+
+<a id="v194"></a>
+
+## 0.194.0 · A low working harbour and two groups of towers
+
+[![Original and fully enhanced coast](preview/mir-194-before-after.png)](video/mir-194-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-194-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-194.mp4?raw=1)** · 0.193.0 → 0.194.0 · Still at 3.9 s.
+
+Rebuilt the upper blocks above the surveyed slabs. The warehouses have staggered roof lights, the marina steps down to the water and two tower clusters rise above courtyard blocks. Height strips use the same sections as the render. Read the change in height between the sheds, the inner canal and the open harbour. Follow the reflected skyline below the flight path.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.193.0 | 6.6 | 6.8 | 0 / 3832 | 1,272,823 | 280 | 40.0% |
+| 0.194.0 | 3.4 | 6.7 | 0 / 4197 | 1,283,515 | 280 | 35.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 3.9 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.7 → 42.1 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.193.0 | 1 | 3.4 | 6.7 | 3 / 4385 | 37.1% |
+| 0.193.0 | 2 | 6.6 | 6.8 | 0 / 3832 | 40.0% |
+| 0.193.0 | 3 | 6.6 | 10.0 | 1 / 3234 | 56.0% |
+| 0.194.0 | 1 | 3.4 | 6.7 | 0 / 4377 | 37.7% |
+| 0.194.0 | 2 | 3.4 | 6.7 | 0 / 4197 | 35.9% |
+| 0.194.0 | 3 | 6.6 | 10.0 | 0 / 3285 | 59.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1140 frames) · Medium 6.8 ms (839 frames) · High 6.8 ms (738 frames) · Ultra 6.8 ms (745 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.8 ms with 0 late intervals in 3928. Tier counts {'high': 3928}.
+
+[2.55 s](preview/mir-194-at-2.55.png) · [5.8 s](preview/mir-194-at-5.8.png) · [6.5 s](preview/mir-194-at-6.5.png) · [7.7 s](preview/mir-194-at-7.7.png) · [9.1 s](preview/mir-194-at-9.1.png) · [11.5 s](preview/mir-194-at-11.5.png) · [clay 2.55 s before](preview/mir-194-clay-2.55-0.png) · [clay 2.55 s after](preview/mir-194-clay-2.55-1.png) · [clay 3.9 s before](preview/mir-194-clay-3.9-0.png) · [clay 3.9 s after](preview/mir-194-clay-3.9-1.png) · [clay 5.8 s before](preview/mir-194-clay-5.8-0.png) · [clay 5.8 s after](preview/mir-194-clay-5.8-1.png) · [clay 9.1 s before](preview/mir-194-clay-9.1-0.png) · [clay 9.1 s after](preview/mir-194-clay-9.1-1.png) · [Unlabelled district silhouettes](preview/mir-194-review.png)
+
+At 3.9 s, 118,729 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 7 layer probes, the largest return differences were 57 input colour channels (peak 0.000976562) and 2 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.3, skyBlocks 10, reflections 6.7, portLight 10.1, screenTrees 6.8, gableYards 6.7, streetLinks 6.8, baySections 9.8, all 6.8. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.194 on this route · [High pair](preview/mir-194-from-185.png) · [20-second replay](video/mir-194-from-185.mp4?raw=1)
+
+The occupied plan includes 51 warehouses, 43 courtyard buildings, 12 towers and 60 terraces plus three unchanged markers. The warehouse tops span 14.80 to 25.21 m in world coordinates. The two high-rise groups range from 137.65 to 211.65 m. Each checked section centre samples a reflected height at least as high as the surface at that column. The narrowest sampled bridge clearance was 1.843 m. The silhouette sheet shows 9.1, 2.55 and 6.5 s in rows A, B and C.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 6.8 | 7 / 3324 | high 3324 | 18,805,456 |
+| 40 | 6.9 | 1 / 3663 | high 3663 | 18,805,456 |
+| 60 | 6.8 | 0 / 3805 | high 3805 | 18,805,456 |
+| 80 | 6.8 | 0 / 3815 | high 3815 | 18,805,456 |
+| 100 | 6.8 | 1 / 3687 | high 3687 | 18,805,456 |
+| 120 | 6.8 | 0 / 3633 | high 3633 | 18,805,456 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `districtRise` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check194 ea995eb925c7 0.194.0 3.9 districtRise`.
+
+![A low working harbour and two groups of towers at 3.9 s, 0.193.0 left and 0.194.0 right](preview/mir-194.png)
 
 </details>

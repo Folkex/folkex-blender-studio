@@ -17681,5 +17681,155 @@ export const releases=[
         "frames": 443
       }
     ]
+  },
+  {
+    "id": "194",
+    "topic": "Port flight",
+    "name": "A low working harbour and two groups of towers",
+    "demo": "coast",
+    "time": 3.9,
+    "release": "0.194.0",
+    "before": "0.193.0",
+    "after": "0.194.0",
+    "note": "Rebuilt the upper blocks above the surveyed slabs. The warehouses have staggered roof lights, the marina steps down to the water and two tower clusters rise above courtyard blocks. Height strips use the same sections as the render.",
+    "tip": "Read the change in height between the sheds, the inner canal and the open harbour. Follow the reflected skyline below the flight path.",
+    "base": "ea995eb925c7",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 3832
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4197
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 3,
+          "frames": 4385,
+          "systemBusy": 37.1
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3832,
+          "systemBusy": 40
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3234,
+          "systemBusy": 56
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4377,
+          "systemBusy": 37.7
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4197,
+          "systemBusy": 35.9
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3285,
+          "systemBusy": 59.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 280,
+        "triangles": 1272823,
+        "estimatedImmutable2DMiB": 41.68
+      },
+      {
+        "draws": 280,
+        "triangles": 1283515,
+        "estimatedImmutable2DMiB": 42.06
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3928
+      },
+      "intervals": 3928,
+      "median": 6.5,
+      "p95": 6.8,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1140
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 839
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 738
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 745
+      }
+    ]
   }
 ];

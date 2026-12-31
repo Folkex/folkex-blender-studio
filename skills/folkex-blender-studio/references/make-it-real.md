@@ -498,6 +498,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Lichen and litter on supported ledges.** The soil argument of understory.update enables a depth-tested fringe for linked river or coastal planting. Set rootFringe radius in metres. Its three falloff corners interpolate toward the support vertices without projecting onto nearby cliffs. Dispose the understory when removing the bank. [See 0.193.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v193).
 
+**A low working harbour and two groups of towers.** Pass districts to skyline and bankProfile, then set districtRise on the occupied courtyard edition. districtUse assigns each upper block by row and bank. All positions use metres and the existing three markers retain their sections. [See 0.194.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v194).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

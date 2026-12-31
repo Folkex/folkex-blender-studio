@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.194.0 · A low working harbour and two groups of towers · 31 December 2026
+
+- Rebuilt the upper blocks above the surveyed slabs. The warehouses have staggered roof lights, the marina steps down to the water and two tower clusters rise above courtyard blocks. Height strips use the same sections as the render.
+- [Matched image, film and timings](docs/interactive.md#v194).
+
 ## 0.193.0 · Lichen and litter on supported ledges · 31 December 2026
 
 - Kept the pale outer edges of moss patches and the darker centres below shrubs on their exact planting triangles. Reused the support on the wind-sheltered inlet.

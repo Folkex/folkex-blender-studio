@@ -330,3 +330,20 @@ test("Roof districts fit every plot and leave all three navigation marks intact"
   }
   assert.equal(zones.size,3);assert.equal(marks,3);
 });
+
+test("districts keep occupied plots and landmarks while changing heights",async()=>{
+  const {skyline,districtPlan,districtUse,plotProfile}=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const {lots,squares}=districtPlan(),towers=[];
+  assert.equal(lots.length,169);assert.equal(squares.length,11);
+  for(const lot of lots){
+    const original=skyline(lot,"courts"),next=skyline(lot,"districts"),p=plotProfile(lot);
+    if(original.landmark)assert.deepEqual(next,original);
+    assert.deepEqual(original.sections[0],next.sections[0]);
+    if(districtUse(lot)==="tower")towers.push(lot);
+    for(const q of next.sections){
+      assert.ok(q.h>0&&Math.abs(q.x-p.x)+q.w/2<=p.w/2+1e-6);
+      assert.ok(Math.abs(q.z-p.z)+q.l/2<=p.l/2+1e-6);
+    }
+  }
+  assert.ok(towers.length>=4&&towers.length<=18);
+});

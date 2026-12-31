@@ -14,7 +14,7 @@ const jet=aircraft();
 trim(T,jet,jetTrim);
 const {pose}=driver(),box=new T.Box3(),{lots}=districtPlan();
 assert.equal(lots.length,169);
-assert.equal(lots.filter(l=>skyline(l,"courts").landmark).length,3);
+assert.equal(lots.filter(l=>skyline(l,"districts").landmark).length,3);
 const access=quayAccess(lots.map(plotProfile));
 assert.equal(new Set(access.routes.map(p=>p.side)).size,2);
 for(const p of access.routes){
@@ -25,10 +25,10 @@ for(const [x,y,z,w] of [...access.stone,...access.plants]){
   assert.ok(Math.abs(x)-w/2>54&& (Math.abs(x)+w/2<=59.6||Math.abs(x)-w/2>=68.85));
 }
 console.log(JSON.stringify({routes:access.routes.length,kerbs:access.cuts.length}));
-const water=bankProfile(lots,18,54,"courts",5);
+const water=bankProfile(lots,18,54,"districts",5);
 let profiles=0;
 for(const lot of lots){
-  const sections=skyline(lot,"courts").sections;
+  const sections=skyline(lot,"districts").sections;
   for(const p of sections){
     assert.ok(p.h>0&&p.w>0&&p.l>0&&Math.abs(p.x)-p.w/2>=54);
     const col=Math.round((-p.z-292)*64/56);
@@ -40,7 +40,7 @@ for(const lot of lots){
 }
 console.log(JSON.stringify({plots:lots.length,squares:180-lots.length,profiles}));
 const side=Math.min(...lots.flatMap(l=>{
-  const {sections,landmark}=skyline(l,"courts");
+  const {sections,landmark}=skyline(l,"districts");
   const widths=sections.map(p=>Math.abs(p.x)-p.w/2);
   if(landmark&&l.zone==="business"){
     const {ribs,lantern}=signalGallery(sections[1]);

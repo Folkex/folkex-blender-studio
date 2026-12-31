@@ -34,7 +34,7 @@ async function main(){
         for(const quality of [null,"low","medium","high","ultra"]){
           for(let k=0;k<60;k++){
             const pose=Object.freeze({t:k*.1});
-            adapter.render(pose,{balance:true,siteScale:true},!quality,quality||"high");
+            adapter.render(pose,{balance:true,siteScale:true,sceneDetail:true},!quality,quality||"high");
           }
         }
       }finally{adapter.dispose();adapter.dispose()}

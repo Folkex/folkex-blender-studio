@@ -21,11 +21,26 @@ export function surfaceProfile(settings={}){
   if(!Number.isFinite(plantCover)||plantCover<0||plantCover>1)throw RangeError("Plant cover must be in [0, 1]");
   return {formationMetres,seamMetres,plantCover,facadeMetres,detailPixels};
 }
+// Shared projection budget. Keep physical sizes and seeded populations
+// fixed across tiers. Only the per-pixel cut-off responds to the tier.
+// A host override wins, including an explicit zero for tree cover.
+export function sceneDetail(scene,level,features={}){
+  const i=tiers.indexOf(level);
+  if(i<0||!["chase","coast","rally"].includes(scene))throw RangeError("Unknown surface preset");
+  const inland=scene==="chase",ice=scene==="rally";
+  return surfaceProfile({
+    formationMetres:features.formationMetres??(inland?38:ice?32:29),
+    seamMetres:features.seamMetres??(inland?2.73:ice?3.35:2.64),
+    plantCover:features.plantCover??(inland?.91:.97),
+    facadeMetres:features.facadeMetres??1.47,
+    detailPixels:features.detailPixels??[2.3,1.82,1.38,1.03][i]
+  });
+}
 export function policy(scene,level,flags,projection={}){
   const i=tiers.indexOf(level);
   if(i<0||!["chase","rally","coast"].includes(scene))throw RangeError("Choose a supported study and detail tier");
   const f={...flags};
-  if(f.siteScale)f.surfaceProfile=surfaceProfile(projection);
+  if(f.siteScale)f.surfaceProfile=f.sceneDetail?sceneDetail(scene,level,projection):surfaceProfile(projection);
   else delete f.surfaceProfile;
   const base={flags:f,quality:level,trees:1,wing:1,fog:level,strength:1,grid:2,bloom:.19};
   if(!f.balance)return base;

@@ -1333,6 +1333,70 @@ node examples/make-it-real/verify-host.cjs build/play185
 node tests/coast-resources.cjs build/play170 build/play185
 ```
 
-The strict first-cycle resource check for the port finds one more texture in cycle two. Keep this result alongside the longer archive comparison, which checks every allocation and deletion count. See the [measurement limits](../../docs/interactive.md#0185-desktop-and-input-checks).
+The 0.185 port retained two extra wear-size textures. See the [0.197 repair](../../docs/interactive.md#v197). The current resource check requires constant texture counts through all 36 cycles, a single shared wear allocation and its release at teardown.
 
 The independent North Passage example checks the callback, camera and plane state across five settings. Run the same input tape in the actual host and measure sustained frame times, response and thermal limits on each target phone before claiming device support.
+
+## Using Make It Real 0.200 in a host
+
+Start with the [matched route views](../../docs/interactive.md#from-0185-to-0200) and [desktop measurements](../../docs/interactive.md#0200-desktop-and-input-checks). The application owns the simulation and camera. Supply the same pose to both draws, including vehicle transforms, contact state, weather time and the HUD. Keep separately authored geometry outside collision queries. Preserve each original material, geometry, event binding and transform before installing an optional layer.
+
+~~~js
+import { realTime } from "../../skills/folkex-blender-studio/scripts/realtime.mjs"
+
+const runtime = realTime({
+  scene: "chase", world, renderer, camera, draw,
+  features: { seamMetres: 2.73, plantCover: 0.91 }
+})
+const flags = { ...hostLayers, balance: true, siteScale: true, sceneDetail: true }
+runtime.render(pose, flags, true, "high")
+runtime.render(pose, flags, false, "high")
+// Once per displayed interval during Auto playback, in milliseconds
+runtime.sample(frameMs)
+// On scene teardown, after stopping input, timers and the draw loop
+runtime.dispose()
+~~~
+
+The draw callback receives the pose, the selected flags, the original switch, the tier and the quality settings. Use runtime.own for layers the adapter should release. Register a shared owner once. Pass no overrides to accept the defaults. Setting sceneDetail to false returns to the 0.185 physical profile. Setting siteScale to false removes that profile. A host can disable each feature independently. The example applications enable their matching switches for the enhanced view.
+
+| Profile | Formation (m) | Seam (m) | Plant fraction | Facade pitch (m) |
+| --- | ---: | ---: | ---: | ---: |
+| chase | 38 | 2.73 | 0.91 | 1.47 |
+| coast | 29 | 2.64 | 0.97 | 1.47 |
+| rally | 32 | 3.35 | 0.97 | 1.47 |
+
+The default minimum resolved feature is 2.30 px in Low, 1.82 in Medium, 1.38 in High and 1.03 in Ultra. Host values take precedence. A change of tier leaves the physical dimensions and the deterministic plant selection intact. Auto starts in High and uses measured frame intervals. Explicit Low and Medium reduce distant work, lighting or reflections according to policy. The original view receives no enhancement flags.
+
+| Release and switch | Host operation and rollback |
+| --- | --- |
+| 0.186 splitSpur | Select the upper shoulder at station 1103. Keep the lower planted surface and route fixed. Retain the uncut variant. |
+| 0.187 plateScars | Select the refined wall and its own debris anchors together. Restore the lower-resolution draw offsets together with the old anchors. |
+| 0.188 drainage | Use distance, lateral position and height in metres. Keep all three corners of a support face fixed. Restore the source position and colour arrays together. |
+| 0.189 rind | Reuse the registered surface and relief scans. Reset the surface option on the existing outcrop material. |
+| 0.190 heatFinish | Pass the seventh patina.update argument for fitted aircraft and use the same flag for both nozzle discs. |
+| 0.191 forestPatches | Keep a stable seed and a separate root for each stand. Hide the inactive group. Rebuild support from actual triangles if their positions change. |
+| 0.192 boughTips | Use the final fork argument of sprays or nursery.update. Reuse fine meshes per species and share time in seconds across colour and caster passes. |
+| 0.193 shelfLife | Set the soil argument of understory.update. Release its contact meshes with the ground cover. |
+| 0.194 districtRise | Use the districts edition in both skyline and bankProfile. The lower slabs, crossings and three markers stay fixed. |
+| 0.195 bayDepth | Stage the complete frontage group in metres with its colour and depth materials. Disable its returns and shader option together. |
+| 0.196 quayFinish | Use surveyed access routes and highest slabs. Hide the tide marks, entrances and rooftop groups together. |
+| 0.197 waveFetch | In the valley reuse nine river samples 32 m apart. For paint swaps detach lighting, call patina.unbind, swap, call patina.bind and restore lighting. Dispose the shared owner at scene teardown. |
+| 0.198 iceVeil | Supply the same road coordinates and pressure field to the snow and mirror. Pass the eighth patina.update argument on the car. |
+| 0.199 sunAir | Use the current projection and depth buffer for mist. Supply signed slip for spray. Restore the previous shadow settings with the switch off. |
+| 0.200 sceneDetail | Select a surface profile per scene. Override measured sizes through features and route a single simulation snapshot to both passes. |
+
+### Rebuild the current volume
+
+Build into empty paths using the local dependencies. Keep the 0.185 volume from commit 2c6068a6db3d as the earlier input. Extract it to build/play185 before running the last two comparisons.
+
+~~~text
+python examples/make-it-real/gallery.py build/current200
+python -m zipfile -e build/current200.zip build/play200
+node examples/make-it-real/verify-gallery.cjs build/play200
+node examples/make-it-real/verify-host.cjs build/play200
+node examples/make-it-real/verify-resources.cjs build/play200/coast
+node examples/make-it-real/verify-inputs.cjs build/play185 build/play200
+node tests/coast-resources.cjs build/play185 build/play200
+~~~
+
+Open index.html locally. The stills and four demos work offline. Movie links require network access. The first image and eight-second clip show the original and upgraded game. Expand the engineering comparison to inspect the previous release at the same pose. Keep both outputs when publishing further revisions.

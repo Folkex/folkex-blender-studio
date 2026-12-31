@@ -408,6 +408,10 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 ### River, coast and winter integration
 
+[0.200 host controls, units and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0200-in-a-host) · [Three visual comparisons and all 15 releases](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/make-it-real-200.md) · [Measured desktop results](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0200-desktop-and-input-checks)
+
+When a user requests a Make It Real demonstration, show the original game and the full upgrade first. Put differences between successive releases in a separate technical comparison. For a release series, link the original and upgraded still and film for each entry from a short visual index. Check the same inputs and camera across every pair. Preserve the test results and indicate the route, tier and hardware with any timing.
+
 [0.185 host controls and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0185-in-a-host) · [Three route comparisons](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0170-to-0185) · [Desktop and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0185-desktop-and-input-checks)
 
 [0.170 host setup and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0170-in-a-host) · [Three route films](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#from-0155-to-0170) · [Performance and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0170-desktop-and-input-checks).
@@ -509,6 +513,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 **Wheel contact across the frozen stream.** Use iceWindow in the snow sheet and the planar reflector. Both inputs use road-relative metres. Enable iceVeil with rutGlaze and pass dirtySnow as the final patina option. Keep the pressure map shared across passes. [See 0.198.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v198).
 
 **Sun across fir shadows and airborne snow.** Use sunAir with the direct key. The fifth mist.update argument accepts the current world-to-clip matrix when a zMap is available. Supply signed slip to sprayProfile.update or null to restore neutral particles. Neither option advances the clock. [See 0.199.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v199).
+
+**Surface scale across three routes.** Enable siteScale and sceneDetail to select physical wavelengths per route. Pass host measurements in features. A lower render tier increases the minimum resolved feature size in pixels while preserving the physical dimensions and plant selection. Keep pose and HUD under the game clock. [See 0.200.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v200).
 
 <!-- environment-layers -->
 

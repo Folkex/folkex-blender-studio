@@ -1,6 +1,6 @@
-# Folkex Studio · candidate 0.199.0
+# Folkex Studio · candidate 0.200.0
 
-[Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. This patch retains the preceding interactive gallery and its timing history.
+[Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. The [0.200 visual index](make-it-real-200.md) links all 15 upgrades and their individual measurements.
 
 [Review a motion change](../skills/folkex-blender-studio/references/motion-review.md) or [run the isolated Blender checks](workflows.md#verification). The motion guide patch retained the preceding gallery and timing records. Only the guide and its links ship with the skill. The 39 experiments and their runner live in the source tree.
 
@@ -8,9 +8,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.199.0](interactive.md#v199) · [0.185 validation on three routes](interactive.md#0185-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.200.0](interactive.md#v200) · [0.200 validation on three routes](interactive.md#0200-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.199.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [163 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.185 offline gallery with 20 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.200.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [164 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.200 offline gallery with 35 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
@@ -19,6 +19,10 @@ Latest study [version 0.199.0](interactive.md#v199) · [0.185 validation on thre
 | [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 117 |
 
 ## Interactive graphics
+
+### Make It Real 0.186 to 0.200
+
+Start with the three [original and upgraded views](interactive.md#from-0185-to-0200). The same section contains the immediate changes from 0.199 and the cumulative changes from 0.185, each with separate matched High stills and 20-second films. Read the [timings and return checks](interactive.md#0200-desktop-and-input-checks) before drawing conclusions about frame rates. The gallery has 30 consecutive releases plus five early studies. [Host controls and disposal](../examples/make-it-real/README.md#using-make-it-real-0200-in-a-host).
 
 ### Make It Real 0.171 to 0.185
 

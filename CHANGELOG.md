@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.200.0 · Surface scale across three routes · 31 December 2026
+
+- Calibrated the shared sceneDetail profile and its host overrides. Rebuilt the offline gallery, matched two baselines across all three routes and exercised the renderer adapter on a separate host.
+- [Matched image, film and timings](docs/interactive.md#v200).
+
 ## 0.199.0 · Sun across fir shadows and airborne snow · 31 December 2026
 
 - Softened individual tree shadows, retained cool light across the road and warmed the leading edges of airborne grains with slip. Valley mist tests the active depth buffer and port haze samples the actual city blocks.

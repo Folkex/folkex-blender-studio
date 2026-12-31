@@ -18581,5 +18581,155 @@ export const releases=[
         "frames": 634
       }
     ]
+  },
+  {
+    "id": "200",
+    "topic": "Mountain pursuit",
+    "name": "Surface scale across three routes",
+    "demo": "chase",
+    "time": 7.95,
+    "release": "0.200.0",
+    "before": "0.199.0",
+    "after": "0.200.0",
+    "note": "Calibrated the shared sceneDetail profile and its host overrides. Rebuilt the offline gallery, matched two baselines across all three routes and exercised the renderer adapter on a separate host.",
+    "tip": "Check the split ridge and low trees on the inside turn. Open the other two routes for the lit window returns and the ice under the wheels.",
+    "base": "91dcf5276a87",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 3,
+        "frames": 2657
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 3,
+        "frames": 2896
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2975,
+          "systemBusy": 32.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 3,
+          "frames": 2657,
+          "systemBusy": 36
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.2,
+          "overBudget": 8,
+          "frames": 2505,
+          "systemBusy": 45.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2955,
+          "systemBusy": 29.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 2896,
+          "systemBusy": 28.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 4,
+          "frames": 2666,
+          "systemBusy": 29.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 247,
+        "triangles": 2481893,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 247,
+        "triangles": 2481893,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2585
+      },
+      "intervals": 2585,
+      "median": 6.7,
+      "p95": 10.1,
+      "missed": 6
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 1017,
+        "peak": 2
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1022
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.9,
+        "frames": 844
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 516
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 454
+      }
+    ]
   }
 ];

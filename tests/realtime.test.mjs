@@ -174,3 +174,21 @@ test("surface controls are opt-in, validated and separate from simulation",()=>{
   }
   assert.throws(()=>surfaceProfile({plantCover:1.2}),RangeError);
 });
+
+test("scene profiles preserve physical wavelengths and host values across tiers",async()=>{
+  const {sceneDetail,policy}=await import("../skills/folkex-blender-studio/scripts/realtime.mjs");
+  for(const scene of ["coast","chase","rally"]){
+    let prior=Infinity;
+    const settings=Object.freeze({plantCover:0,formationMetres:40,seamMetres:4,facadeMetres:1.35});
+    for(const level of ["low","medium","high","ultra"]){
+      const {detailPixels,...profile}=sceneDetail(scene,level,settings);
+      assert.deepEqual(profile,settings);assert.ok(detailPixels<prior);prior=detailPixels;
+      const on=policy(scene,level,{sceneDetail:true,siteScale:true},settings).flags;
+      assert.deepEqual(on.surfaceProfile,{detailPixels,...settings});
+      assert.equal(policy(scene,level,{sceneDetail:true},settings).flags.surfaceProfile,undefined);
+    }
+  }
+  assert.throws(()=>sceneDetail("other","high"),RangeError);
+  assert.throws(()=>sceneDetail("rally","invalid"),RangeError);
+  assert.throws(()=>sceneDetail("coast","high",{detailPixels:0}),RangeError);
+});

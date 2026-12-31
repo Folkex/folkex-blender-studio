@@ -176,6 +176,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.196.0](#v196) | Rooftop services, door shadows and a tidal edge | [Still](preview/mir-196.png) · [Movie](video/mir-196.mp4?raw=1) | 6.8 → 6.7 |
 | [0.197.0](#v197) | Crosswind on the open sea and rough river margins | [Still](preview/mir-197.png) · [Movie](video/mir-197.mp4?raw=1) | 9.9 → 6.8 |
 | [0.198.0](#v198) | Wheel contact across the frozen stream | [Still](preview/mir-198.png) · [Movie](video/mir-198.mp4?raw=1) | 9.9 → 6.8 |
+| [0.199.0](#v199) | Sun across fir shadows and airborne snow | [Still](preview/mir-199.png) · [Movie](video/mir-199.mp4?raw=1) | 9.9 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -8551,5 +8552,88 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `iceVeil` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check198 e6e739edcfdb 0.198.0 10.4 iceVeil`.
 
 ![Wheel contact across the frozen stream at 10.4 s, 0.197.0 left and 0.198.0 right](preview/mir-198.png)
+
+</details>
+
+<a id="v199"></a>
+
+## 0.199.0 · Sun across fir shadows and airborne snow
+
+[![Original and fully enhanced rally](preview/mir-199-before-after.png)](video/mir-199-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-199-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-199.mp4?raw=1)** · 0.198.0 → 0.199.0 · Still at 12.8 s.
+
+Softened individual tree shadows, retained cool light across the road and warmed the leading edges of airborne grains with slip. Valley mist tests the active depth buffer and port haze samples the actual city blocks. Check the shaded side of the car, powder lit above the wheels and the gaps between long tree shadows. Follow the target from open sky into the valley.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.198.0 | 3.4 | 9.9 | 2 / 3953 | 1,968,162 | 251 | 65.4% |
+| 0.199.0 | 3.4 | 10.0 | 4 / 3807 | 1,968,162 | 251 | 72.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 12.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.198.0 | 1 | 3.3 | 6.7 | 1 / 4931 | 59.0% |
+| 0.198.0 | 2 | 3.4 | 9.9 | 2 / 3953 | 65.4% |
+| 0.198.0 | 3 | 6.6 | 10.0 | 12 / 3340 | 77.0% |
+| 0.199.0 | 1 | 3.4 | 10.0 | 4 / 3807 | 72.8% |
+| 0.199.0 | 2 | 6.6 | 10.0 | 7 / 3493 | 76.9% |
+| 0.199.0 | 3 | 3.4 | 9.9 | 4 / 4027 | 59.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1028 frames) · Medium 6.8 ms (824 frames) · High 10.1 ms (656 frames) · Ultra 10.1 ms (634 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 4 late intervals in 3845. Tier counts {'high': 3845}.
+
+[5 s](preview/mir-199-at-5.png) · [8.1 s](preview/mir-199-at-8.1.png) · [9.5 s](preview/mir-199-at-9.5.png) · [10.4 s](preview/mir-199-at-10.4.png) · [11.24 s](preview/mir-199-at-11.24.png) · [16.7 s](preview/mir-199-at-16.7.png) · [spray off 5 s](preview/mir-199-without-spray-5.png) · [spray off 12.8 s](preview/mir-199-without-spray-12.8.png) · [spray off 16.7 s](preview/mir-199-without-spray-16.7.png) · [shadows off 5 s](preview/mir-199-without-shadows-5.png) · [shadows off 12.8 s](preview/mir-199-without-shadows-12.8.png) · [shadows off 16.7 s](preview/mir-199-without-shadows-16.7.png) · [blur off 5 s](preview/mir-199-without-blur-5.png) · [blur off 12.8 s](preview/mir-199-without-blur-12.8.png) · [blur off 16.7 s](preview/mir-199-without-blur-16.7.png) · [Chase 6 s](preview/mir-199-chase-6.png) · [Chase 14.25 s](preview/mir-199-chase-14.25.png) · [Coast 11.5 s](preview/mir-199-coast-11.5.png) · [Chase air off 14.25 s](preview/mir-199-without-air-14.25.png) · [Chase air off 6 s](preview/mir-199-without-air-6.png) · [Chase mist off 14.25 s](preview/mir-199-without-mist-14.25.png) · [Chase mist off 6 s](preview/mir-199-without-mist-6.png) · [Chase motion off 14.25 s](preview/mir-199-without-motion-14.25.png) · [Chase motion off 6 s](preview/mir-199-without-motion-6.png) · [Coast sheet off 11.5 s](preview/mir-199-without-sheet-11.5.png)
+
+At 12.8 s, 225,392 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+After preset and layer cycling, cold return: 13 s changed 2 channels, peak 1, first byte 1622946, PNG equality false. warm return: 13 s changed 2 channels, peak 1, first byte 1622946, PNG equality false. Across 8 layer probes, the largest return differences were 13 input colour channels (peak 0.000488281) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 0 and for a restored switch was 0.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.2, frostShelves 6.7, reflection 6.7, shadows 9.9, spray 6.7, blur 6.7, floeRelief 6.8, all 6.7. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.199 on this route · [High pair](preview/mir-199-from-185.png) · [20-second replay](video/mir-199-from-185.mp4?raw=1)
+
+The initial development build changed the global shadow filter. At 12.8 s a switch round trip changed 2,262 channels, with a peak difference of four levels. The published receiver now uses a five-texel soft footprint on snow and keeps the original three-texel branch available in the same program. Switching sunAir off and back on restored the 12.8 s frame exactly. The comparisons use the corrected build.
+
+The secondary views use the same camera and exposure on both sides. The changes in distant air are subtle. Counts below refer to the full 960 × 540 image below the labels, before any video encoding. The switch returned the 6 s and 11.5 s images exactly.
+
+| Scene | Time (s) | Changed pixels | Largest RGB step |
+| --- | --- | --- | --- |
+| chase | 6 | 3,949 | 10 |
+| chase | 14.25 | 3,375 | 14 |
+| coast | 11.5 | 134,169 | 14 |
+
+The separate full-scene sequence cycles all layers at 7 s before visiting 13 s. Its first cold and warm sessions both differed in two colour channels by one level, starting at the same byte as the intermittent change in 0.197 and 0.198. Both fresh-browser repeats returned exactly. The strict first results are retained above. These observations do not isolate a cause.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 10 / 3268 | high 3268 | 2,006,528 |
+| 40 | 10.0 | 14 / 3164 | high 3164 | 2,006,528 |
+| 60 | 6.8 | 3 / 4015 | high 4015 | 2,006,528 |
+| 80 | 10.0 | 14 / 3479 | high 3479 | 2,006,528 |
+| 100 | 10.0 | 9 / 3274 | high 3274 | 2,006,528 |
+| 120 | 9.9 | 1 / 4023 | high 4023 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `sunAir` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check199 b8ba42d1bed0 0.199.0 12.8 sunAir`.
+
+![Sun across fir shadows and airborne snow at 12.8 s, 0.198.0 left and 0.199.0 right](preview/mir-199.png)
 
 </details>

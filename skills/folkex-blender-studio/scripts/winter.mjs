@@ -255,3 +255,28 @@ export function floeContact(pressure,lip,load,frost){
   const u=Math.min(1,Math.max(0,(pressure*load-.09)/.83));
   return [u*u*(3-2*u)*(1-.83*rim),rim];
 }
+
+// Expand the 3 by 3 box on the snowy receiver only. Six taps per axis
+// account for fractional motion of the five-texel footprint. Preserve
+// the stock kernel at radius one and leave the renderer program stable.
+export function snowPenumbra(chunk){
+  const soft="#elif defined( SHADOWMAP_TYPE_PCF_SOFT )",next="#elif defined( SHADOWMAP_TYPE_VSM )";
+  const i=chunk.indexOf(soft),j=chunk.indexOf(next,i);
+  if(i<0||j<0||!chunk.includes("float shadowRadius"))throw Error("Incompatible snow shadow filter");
+  return chunk.slice(0,i+soft.length)+`
+    if(shadowRadius>1.){
+      vec2 stepUV=1./shadowMapSize;
+      vec2 blend=fract(shadowCoord.xy*shadowMapSize+.5);
+      vec2 startUV=shadowCoord.xy-(blend+2.)*stepUV;
+      float total=0.;
+      for(int sy=0;sy<6;sy++){
+        float wy=sy==0?1.-blend.y:sy==5?blend.y:1.;
+        for(int sx=0;sx<6;sx++){
+          float wx=sx==0?1.-blend.x:sx==5?blend.x:1.;
+          total+=wx*wy*texture2DCompare(shadowMap,startUV+vec2(float(sx),float(sy))*stepUV,shadowCoord.z);
+        }
+      }
+      shadow=total*.04;
+    }else{
+  `+chunk.slice(i+soft.length,j)+"}\n"+chunk.slice(j);
+}

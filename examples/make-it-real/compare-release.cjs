@@ -648,6 +648,17 @@ async function run(){
       });
       fs.writeFileSync(path.join(out,"review.png"),Buffer.from(sheet,"base64"));
     }
+    if(effect==="sunAir"){
+      const picks=scene==="chase"?[6,14.25]:scene==="coast"?[11.5]:[5,12.8,16.7];
+      const controls=scene==="chase"?["air","mist","motion"]:scene==="coast"?["sheet"]:["shadows","spray","blur"];
+      for(const t of picks)for(const feature of controls){
+        const data=await page.evaluate(({t,feature})=>{
+          const box=views[1].ownerDocument.querySelector('#layers input[name="'+feature+'"]');
+          box.click();try{demos[1].seek(false,t);return views[1].toDataURL().split(",")[1]}finally{box.click()}
+        },{t,feature});
+        fs.writeFileSync(path.join(out,"without-"+feature+"-"+t+".png"),Buffer.from(data,"base64"));
+      }
+    }
     if(effect==="iceVeil"){
       for(const t of [8.1,9.5,10.4,11.24,12.8]){
         const png=await page.evaluate(t=>{

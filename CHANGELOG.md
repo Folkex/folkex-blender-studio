@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.199.0 · Sun across fir shadows and airborne snow · 31 December 2026
+
+- Softened individual tree shadows, retained cool light across the road and warmed the leading edges of airborne grains with slip. Valley mist tests the active depth buffer and port haze samples the actual city blocks.
+- [Matched image, film and timings](docs/interactive.md#v199).
+
 ## 0.198.0 · Wheel contact across the frozen stream · 31 December 2026
 
 - Linked the width of the exposed ice to wheel load, wind and displaced powder. Scuffed ice scatters the car reflection, the tyres retain a narrow contact shadow and dirty snow stays on the lower body.

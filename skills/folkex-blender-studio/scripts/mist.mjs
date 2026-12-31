@@ -8,14 +8,21 @@ export function weatherSteps(level){
 // Share the sky's noise field. The caller keeps ownership of the 3D texture.
 export function mist(field){
   if(!field?.isData3DTexture)throw TypeError("Provide the volume from the sky layer");
+  const terrain={value:false},view={value:new Float32Array(16)};
   const clock={value:0},count={value:0},density={value:0};
-  return {call:"valleyMist",uniforms:{cloudGrid:{value:field},fogTime:clock,fogCount:count,fogDensity:density},
-    update(t,enabled,level="high",strength=1){
+  return {call:"valleyMist",uniforms:{fogWorldToClip:view,fogTerrain:terrain,cloudGrid:{value:field},fogTime:clock,fogCount:count,fogDensity:density},
+    update(t,enabled,level="high",strength=1,worldToClip=null){
+      if(worldToClip&&(worldToClip.elements?.length!==16||!worldToClip.elements.every(Number.isFinite)))
+        throw RangeError("Expected a finite world-to-clip matrix");
+      terrain.value=!!(enabled&&worldToClip);
+      if(terrain.value)view.value.set(worldToClip.elements);
       if(!Number.isFinite(t)||!Number.isFinite(strength))throw RangeError("Weather controls");
       clock.value=t;count.value=enabled?weatherSteps(level):0;
       density.value=Math.min(1,Math.max(0,strength));
     },shader:`
       uniform highp sampler3D cloudGrid;
+      uniform bool fogTerrain;
+      uniform mat4 fogWorldToClip;
       uniform int fogCount;
       uniform float fogTime,fogDensity;
       float bank(vec3 p){
@@ -43,6 +50,15 @@ export function mist(field){
           float vapor=bank(p);
           if(vapor<.002)continue;
           float lit=exp(-1.65*bank(p+lightDir*29.));
+          if(fogTerrain){
+            vec4 point=fogWorldToClip*vec4(p+lightDir*26.,1.);
+            vec3 uvz=.5+.5*point.xyz/max(.001,point.w);
+            float edge=min(min(uvz.x,1.-uvz.x),min(uvz.y,1.-uvz.y));
+            if(point.w>0.&&edge>0.){
+              float shade=smoothstep(.0003,.0023,uvz.z-texture2D(zMap,uvz.xy).x);
+              lit*=1.-.79*shade*smoothstep(.0,.06,edge);
+            }
+          }
           vec3 tone=mix(vec3(.24,.324,.4),vec3(.93,.79,.624),lit);
           tone+=lit*vec3(1.,.71,.47)*scatter*.97;
           float alpha=1.-exp(-.012*vapor*stepSize*fogDensity);

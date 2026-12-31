@@ -18431,5 +18431,155 @@ export const releases=[
         "frames": 814
       }
     ]
+  },
+  {
+    "id": "199",
+    "topic": "Ice Run",
+    "name": "Sun across fir shadows and airborne snow",
+    "demo": "rally",
+    "time": 12.8,
+    "release": "0.199.0",
+    "before": "0.198.0",
+    "after": "0.199.0",
+    "note": "Softened individual tree shadows, retained cool light across the road and warmed the leading edges of airborne grains with slip. Valley mist tests the active depth buffer and port haze samples the actual city blocks.",
+    "tip": "Check the shaded side of the car, powder lit above the wheels and the gaps between long tree shadows. Follow the target from open sky into the valley.",
+    "base": "b8ba42d1bed0",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 9.9,
+        "overBudget": 2,
+        "frames": 3953
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 10,
+        "overBudget": 4,
+        "frames": 3807
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4931,
+          "systemBusy": 59
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.9,
+          "overBudget": 2,
+          "frames": 3953,
+          "systemBusy": 65.4
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 12,
+          "frames": 3340,
+          "systemBusy": 77
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3807,
+          "systemBusy": 72.8
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 3493,
+          "systemBusy": 76.9
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.9,
+          "overBudget": 4,
+          "frames": 4027,
+          "systemBusy": 59.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 251,
+        "triangles": 1968162,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 251,
+        "triangles": 1968162,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3845
+      },
+      "intervals": 3845,
+      "median": 3.4,
+      "p95": 10,
+      "missed": 4
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1028
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 824
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 656
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10.1,
+        "frames": 634
+      }
+    ]
   }
 ];

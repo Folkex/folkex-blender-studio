@@ -508,6 +508,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Wheel contact across the frozen stream.** Use iceWindow in the snow sheet and the planar reflector. Both inputs use road-relative metres. Enable iceVeil with rutGlaze and pass dirtySnow as the final patina option. Keep the pressure map shared across passes. [See 0.198.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v198).
 
+**Sun across fir shadows and airborne snow.** Use sunAir with the direct key. The fifth mist.update argument accepts the current world-to-clip matrix when a zMap is available. Supply signed slip to sprayProfile.update or null to restore neutral particles. Neither option advances the clock. [See 0.199.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v199).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -138,14 +138,14 @@ export function throwSnow(buffer,k,wheel,age,b,c,speed,slip,load,wind=0,separate
 // Retain the particle positions, but break up their silhouettes and feather
 // the edges in the point shader. Keep a uniform bypass for the original view.
 export function sprayProfile(T,points,offsets){
-  const twoSizes={value:false},enabled={value:false},m=points.material,g=points.geometry;
+  const lightSlip={value:-1},twoSizes={value:false},enabled={value:false},m=points.material,g=points.geometry;
   if(g.attributes.position.count!==offsets.length)throw RangeError("Expected one seed per snow particle");
   const prior=m.onBeforeCompile,key=m.customProgramCacheKey,base=key.call(m);
   g.setAttribute("flakeSeed",new T.BufferAttribute(Float32Array.from(offsets,v=>v[1]),1));
   m.onBeforeCompile=function(shader,renderer){
     prior.call(this,shader,renderer);
-    shader.uniforms.twoSizes=twoSizes;shader.uniforms.splitSpray=enabled;
-    const glsl="uniform bool splitSpray,twoSizes; varying float particle;\n";
+    shader.uniforms.lightSlip=lightSlip;shader.uniforms.twoSizes=twoSizes;shader.uniforms.splitSpray=enabled;
+    const glsl="uniform float lightSlip; uniform bool splitSpray,twoSizes; varying float particle;\n";
     shader.vertexShader=glsl+"attribute float flakeSeed;\n"+shader.vertexShader.replace("gl_PointSize = size;",`
       particle=flakeSeed;
       gl_PointSize=size*(splitSpray?.37+1.22*fract(32.4*flakeSeed):1.);
@@ -159,13 +159,19 @@ export function sprayProfile(T,points,offsets){
         p.x*=1.+.74*fract(14.6*particle);
         float r=length(p)+.085*sin(p.x*8.+a)*cos(p.y*11.);
         if(r>=1.)discard;
+        if(lightSlip>=0.){
+          float glimmer=smoothstep(-.73,.88,p.x*.83-p.y*.52);
+          diffuseColor.rgb*=mix(vec3(.67,.81,1.06),vec3(1.65,1.24,.78),
+            glimmer*(.49+.51*lightSlip));
+          diffuseColor.a*=.73+.38*lightSlip;
+        }
         if(twoSizes&&particle<=.77)diffuseColor.a*=.51*(1.-smoothstep(.24,.98,r));
         diffuseColor.a*=(1.-smoothstep(.14,1.,r))*(.58+.42*particle);
       }`);
     if(!shader.vertexShader.includes("particle=flakeSeed"))throw Error("Incompatible point shader");
   };
   m.customProgramCacheKey=()=>base+"|snow-grains";m.needsUpdate=true;
-  return {update(state,dual=false){enabled.value=!!state;twoSizes.value=!!(state&&dual)},dispose(){
+  return {update(state,dual=false,slip=null){lightSlip.value=slip===null?-1:Math.min(1,Math.abs(slip));enabled.value=!!state;twoSizes.value=!!(state&&dual)},dispose(){
     m.onBeforeCompile=prior;m.customProgramCacheKey=key;g.deleteAttribute("flakeSeed");m.needsUpdate=true;
   }};
 }

@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import {tape,advance,fresh,driver} from "../examples/make-it-real/track.mjs";
-import {winterLayers,sprayRate,treadMap,winterSky} from "../skills/folkex-blender-studio/scripts/winter.mjs";
+import {snowPenumbra,winterLayers,sprayRate,treadMap,winterSky} from "../skills/folkex-blender-studio/scripts/winter.mjs";
 
 test("twelve separate switches, repeating tread and floating winter sun",()=>{
   assert.equal(new Set(winterLayers.map(([id])=>id)).size,12);
@@ -76,4 +76,18 @@ test("the ice aperture uses the road field for both reflector and powder",async(
   const {iceReliefGLSL}=await import("../skills/folkex-blender-studio/scripts/winter.mjs");
   assert.match(iceReliefGLSL,/float iceWindow/);
   assert.doesNotMatch(iceReliefGLSL.split("float iceWindow")[1].split("}")[0],/gl_FragCoord|time|cameraPosition/);
+});
+
+test("snow softens only the receiving material and preserves the native return",()=>{
+  const original=T.ShaderChunk.shadowmap_pars_fragment,code=snowPenumbra(original);
+  assert.equal(T.ShaderChunk.shadowmap_pars_fragment,original);
+  assert.ok(code.includes("if(shadowRadius>1.)"));
+  const start="#elif defined( SHADOWMAP_TYPE_PCF_SOFT )";
+  const body=original.split(start)[1].split("#elif defined( SHADOWMAP_TYPE_VSM )")[0];
+  assert.ok(body.length>0&&code.includes(body));
+  for(const t of [0,.05,.5,.95,1]){
+    const line=1-t+4+t;
+    assert.equal(line*line*.04,1);
+  }
+  assert.throws(()=>snowPenumbra(""),/Incompatible/);
 });

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.188.0 · Ridges cut by branching snow gullies · 31 December 2026
+
+- Extended the high channels into broken ribs across the valley. The same drainage field shapes the coastal hills and catches snow on the winter range.
+- [Matched image, film and timings](docs/interactive.md#v188).
+
 ## 0.187.0 · Dipping fracture planes on both banks · 31 December 2026
 
 - Broke the right bank into leaning plates, cut intersecting grooves across the left spur and turned fallen slabs along local bedding.

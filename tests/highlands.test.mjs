@@ -250,3 +250,16 @@ test("runout fans leave gaps and separate larger inland blocks from isolated sta
     assert.ok(teeth>30&&gaps>200&&crest>30);
   }
 });
+
+import {drainage} from "../skills/folkex-blender-studio/scripts/highlands.mjs";
+test("drainage scales with terrain and separates exposed ribs from channels",()=>{
+  assert.throws(()=>drainage(1,2,3,0),RangeError);
+  const grooves=[],outcrops=[];
+  for(let d=0;d<700;d+=3){
+    const p=drainage(d,-240,196);
+    assert.deepEqual(p,drainage(d*2,-480,392,2));
+    assert.ok(p.channel>=0&&p.rib>=0&&p.channel+p.rib<=1.000001);
+    grooves.push(p.channel);outcrops.push(p.rib);
+  }
+  assert.ok(Math.max(...grooves)>.7&&Math.max(...outcrops)>.7);
+});

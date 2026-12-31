@@ -723,6 +723,7 @@ export function waveCuts(T,bank,pools=false){
   g.setAttribute("position",new T.Float32BufferAttribute(vertices,3));g.setIndex(faces);
   g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
+import {drainage} from "./highlands.mjs";
 export function inlet(T,mesh,maps){
   const original=mesh.geometry,carved=original.clone(),pos=carved.attributes.position;
   for(let i=0;i<pos.count;i++){
@@ -732,6 +733,17 @@ export function inlet(T,mesh,maps){
   carved.computeVertexNormals();
   const reef=tidalMesh(carved),banks=inletBanks(T,reef);
   const stone=outcrop(T,mesh.material,maps,{climate:"coast"});
+  const escarpment=banks.clone(),high=escarpment.attributes.position;
+  // Keep the planted inlet and the moving tideline on their surveyed triangles.
+  for(let i=0;i<high.count;i++){
+    const x=high.getX(i),y=high.getY(i),d=-high.getZ(i);
+    const gain=Math.max(0,Math.min(1,(d-312)/70,(y-66)/104));
+    if(!gain)continue;
+    const {rib,channel}=drainage(d,x,y,1.58);
+    high.setX(i,x+Math.sign(x)*gain*(18*channel-12*rib));
+    high.setY(i,y+gain*(26*rib-41*channel));
+  }
+  escarpment.computeVertexNormals();escarpment.computeBoundingSphere();
   const regular=waveCuts(T,banks),eroded=waveCuts(T,banks,true);
   // The overhanging notch closes at the existing upper and lower seams.
   const broken=eroded.clone(),p=broken.attributes.position;
@@ -750,7 +762,7 @@ export function inlet(T,mesh,maps){
     rocks.visible=!!(active&&local&&surface.inletShape&&surface.tideline);
     apron.visible=!!(surface.seaSteps&&rocks.visible);
     apron.geometry=surface.surgePools?(surface.splitTide?broken:eroded):regular;
-    mesh.geometry=active?(local?(surface.inletShape?banks:reef):carved):original;stone.update(active,true,true,local,local,ground,surface);
+    mesh.geometry=active?(local?(surface.inletShape?(surface.drainage?escarpment:banks):reef):carved):original;stone.update(active,true,true,local,local,ground,surface);
   },
-    dispose(){apron.removeFromParent();regular.dispose();eroded.dispose();broken.dispose();rocks.removeFromParent();rocks.geometry.dispose();rocks.dispose();mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose();banks.dispose()}};
+    dispose(){apron.removeFromParent();regular.dispose();eroded.dispose();broken.dispose();rocks.removeFromParent();rocks.geometry.dispose();rocks.dispose();mesh.geometry=original;stone.dispose();carved.dispose();reef.dispose();escarpment.dispose();banks.dispose()}};
 }

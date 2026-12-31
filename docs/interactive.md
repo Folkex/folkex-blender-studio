@@ -165,6 +165,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.185.0](#v185) | Physical surface sizes across three routes | [Still](preview/mir-185.png) · [Movie](video/mir-185.mp4?raw=1) | 13.4 → 13.4 |
 | [0.186.0](#v186) | A divided crest at the left bend | [Still](preview/mir-186.png) · [Movie](video/mir-186.mp4?raw=1) | 19.9 → 16.7 |
 | [0.187.0](#v187) | Dipping fracture planes on both banks | [Still](preview/mir-187.png) · [Movie](video/mir-187.mp4?raw=1) | 16.7 → 16.6 |
+| [0.188.0](#v188) | Ridges cut by branching snow gullies | [Still](preview/mir-188.png) · [Movie](video/mir-188.mp4?raw=1) | 13.3 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -7691,5 +7692,80 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `plateScars` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check187 268233b2939f 0.187.0 14.25 plateScars`.
 
 ![Dipping fracture planes on both banks at 14.25 s, 0.186.0 left and 0.187.0 right](preview/mir-187.png)
+
+</details>
+
+<a id="v188"></a>
+
+## 0.188.0 · Ridges cut by branching snow gullies
+
+[![Original and fully enhanced chase](preview/mir-188-before-after.png)](video/mir-188-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-188-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-188.mp4?raw=1)** · 0.187.0 → 0.188.0 · Still at 6 s.
+
+Extended the high channels into broken ribs across the valley. The same drainage field shapes the coastal hills and catches snow on the winter range. Read the upper snowline against the sky, then follow the shadow in each gully to its lower opening.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.187.0 | 6.7 | 13.3 | 2 / 2528 | 2,963,378 | 216 | 50.7% |
+| 0.188.0 | 6.7 | 10.1 | 0 / 2556 | 2,963,378 | 216 | 58.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 357 changed channels (peak 2). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.187.0 | 1 | 6.7 | 10.1 | 0 / 2688 | 58.6% |
+| 0.187.0 | 2 | 6.8 | 13.3 | 7 / 2329 | 61.8% |
+| 0.187.0 | 3 | 6.7 | 13.3 | 2 / 2528 | 50.7% |
+| 0.188.0 | 1 | 6.7 | 10.0 | 1 / 2835 | 48.4% |
+| 0.188.0 | 2 | 6.7 | 10.1 | 0 / 2556 | 58.1% |
+| 0.188.0 | 3 | 6.7 | 13.3 | 10 / 2393 | 60.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (860 frames) · Medium 10.0 ms (776 frames) · High 13.4 ms (398 frames) · Ultra 13.4 ms (455 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 4 late intervals in 2499. Tier counts {'high': 2499}.
+
+[0.4 s](preview/mir-188-at-0.4.png) · [7.7 s](preview/mir-188-at-7.7.png) · [12 s](preview/mir-188-at-12.png) · [14.25 s](preview/mir-188-at-14.25.png) · [19.25 s](preview/mir-188-at-19.25.png) · [clay 6 s before](preview/mir-188-clay-6-0.png) · [clay 6 s after](preview/mir-188-clay-6-1.png) · [clay 19.25 s before](preview/mir-188-clay-19.25-0.png) · [clay 19.25 s after](preview/mir-188-clay-19.25-1.png) · [depth 6 s before](preview/mir-188-depth-6-0.png) · [depth 6 s after](preview/mir-188-depth-6-1.png) · [depth 19.25 s before](preview/mir-188-depth-19.25-0.png) · [depth 19.25 s after](preview/mir-188-depth-19.25-1.png) · [Coast 9.1 s](preview/mir-188-coast-9.1.png) · [Coast clay 9.1 s before](preview/mir-188-coast-clay-9.1-0.png) · [Coast clay 9.1 s after](preview/mir-188-coast-clay-9.1-1.png) · [Rally 12.8 s](preview/mir-188-rally-12.8.png) · [Rally clay 12.8 s before](preview/mir-188-rally-clay-12.8-0.png) · [Rally clay 12.8 s after](preview/mir-188-rally-clay-12.8-1.png)
+
+At 6 s, 14,954 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Verified 16,093 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+After preset and layer cycling, cold return: 13 s changed 1537 channels, peak 1, first byte 6434, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 28,495 input colour channels (peak 0.0117188) and 1,233 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.2, crownBudget 10.1, forest 9.9, river 6.8, light 13.3, motion 13.3, film 13.4, all 10.1. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.188 on this route · [High pair](preview/mir-188-from-185.png) · [20-second replay](video/mir-188-from-185.mp4?raw=1)
+
+The two supplemental still comparisons use the same renderer and the previous release. At 9.1 s the coastal change is mostly on the left skyline. At 12.8 s the winter change is visible behind the near trees. On the main route the number of triangles and draw calls at 6 s was unchanged.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 4 / 2443 | high 2443 | 73,301,376 |
+| 40 | 10.1 | 2 / 2524 | high 2524 | 73,301,376 |
+| 60 | 13.2 | 6 / 2485 | high 2485 | 73,301,376 |
+| 80 | 10.1 | 7 / 2535 | high 2535 | 73,301,376 |
+| 100 | 13.3 | 4 / 2468 | high 2468 | 73,301,376 |
+| 120 | 13.4 | 19 / 2141 | high 2141 | 73,301,376 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `drainage` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check188 f308ea72a4c2 0.188.0 6 drainage`.
+
+![Ridges cut by branching snow gullies at 6 s, 0.187.0 left and 0.188.0 right](preview/mir-188.png)
 
 </details>

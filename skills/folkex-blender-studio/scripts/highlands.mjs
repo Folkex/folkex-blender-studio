@@ -558,7 +558,7 @@ export function windStone(x,y,z){
   return {pos:[x*k+.12*ledge,level*1.15,z*(.88-.16*fault)],snow};
 }
 export function winterRange(T,center,heightAt,seed=342){
-  const f=field(seed+3),peak=winterFold(seed),root=new T.Group();
+  const f=field(seed+3),peak=winterFold(seed),root=new T.Group(),folds=[];
   const cliff=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false});
   cliff.onBeforeCompile=sh=>{
     sh.vertexShader="varying float rangeDepth;\n"+sh.vertexShader.replace("#include <project_vertex>",
@@ -584,7 +584,23 @@ export function winterRange(T,center,heightAt,seed=342){
       colors.push((.14+.78*snow)*light,(.18+.74*snow)*light,(.23+.7*snow)*light);
     }
     g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
-    root.add(new T.Mesh(g,cliff));
+    const face=new T.Mesh(g,cliff),etched=g.clone();
+    const a=etched.attributes.position,b=etched.attributes.color;
+    for(let i=0;i<a.count;i++){
+      const d=-a.getZ(i),x=a.getX(i)-center(d),y=a.getY(i);
+      const {channel,rib}=drainage(d,x,y,.31);
+      const gain=Math.min(1,Math.max(0,(y-12)/23));
+      a.setY(i,y+gain*(8.7*rib-11.4*channel));
+      a.setX(i,a.getX(i)+gain*side*(5*channel-3*rib));
+      const slope=Math.abs(n.getY(i));
+      const snow=Math.min(1,.36+.54*channel+.19*slope);
+      for(let j=0;j<3;j++){
+        const k=i*3+j,tint=b.array[k]*(1-.62*gain*rib);
+        b.array[k]=tint+gain*channel*(snow-tint);
+      }
+    }
+    etched.computeVertexNormals();etched.computeBoundingSphere();
+    folds.push({face,original:g,etched});root.add(face);
   }
   const g=new T.IcosahedronGeometry(1,1),p=g.attributes.position,colors=[];
   for(let j=0;j<p.count;j++){
@@ -629,14 +645,15 @@ export function winterRange(T,center,heightAt,seed=342){
     }
     mx.toArray(packed,i*16);
   }
-  return {root,stone,update(active,local=false){
+  return {root,stone,update(active,local=false,erosion=false){
+    for(const f of folds)f.face.geometry=erosion?f.etched:f.original;
     const choice=active?(local?split:cap):g;
     if(choice!==banks.geometry){
       banks.instanceMatrix.array.set(choice===split?packed:oldMatrices);banks.instanceMatrix.needsUpdate=true;
     }
     if(choice!==banks.geometry){banks.geometry=choice;banks.boundingSphere=null}
   },dispose(){
-    root.removeFromParent();for(const o of root.children)if(o!==banks)o.geometry.dispose();
+    root.removeFromParent();for(const f of folds){f.original.dispose();f.etched.dispose()}
     g.dispose();cap.dispose();split.dispose();banks.dispose();stone.dispose();cliff.dispose();
   }};
 }
@@ -754,6 +771,19 @@ export function wallRib(d,x,y,bare=false){
 }
 // Two tributaries draining towards each group of lower scarps. The
 // material evaluates the same metre field after the vertex displacement.
+// Normalized ridge and drainage weights. The same field drives erosion and
+// snow retention, with physical wavelengths chosen by each landscape.
+export function drainage(d,x,height,scale=1){
+  if(!Number.isFinite(scale)||scale<=0)throw RangeError("Positive drainage scale required");
+  const r=Math.abs(x)/scale,h=height/scale,side=Math.sign(x);
+  const u=d/scale-.44*r+.19*h+side*(8*Math.sin(.052*r)+4*Math.sin(.08*h));
+  const parent=upperChannels(d/scale,x/scale);
+  const fork=Math.abs(Math.sin(.053*u+.007*r+side*1.7));
+  const spur=Math.abs(Math.sin(.119*u+.054*h+.034*r));
+  const channel=Math.max(parent*(.8+.2*spur),(1-fork)**3*(.57+.43*parent));
+  const rib=Math.min(1,fork*1.66)*(.36+.64*(1-spur)**2)*(1-channel);
+  return {channel,rib};
+}
 export function upperChannels(d,x){
   const side=Math.sign(x),across=Math.abs(x);
   const u=d-.39*across+13*Math.sin(across*.022+side);
@@ -768,6 +798,7 @@ export function bedding(valley,bend,split=false){
     const fluted=split?initial.slice():null;
     const color=g.attributes.color,base=split&&color?color.array.slice():null;
     const relief=base?.slice(),drained=fluted?.slice(),oxide=base?.slice();
+    const carved=fluted?.slice(),cover=base?.slice(),guard=split?new Uint8Array(v.count):null;
     for(let i=0;i<v.count;i++){
       const d=-v.getZ(i),origin=bend(d);
       const [x,h]=bedSection(d,v.getX(i)-origin,v.getY(i),Math.abs(n.getY(i)));
@@ -780,7 +811,7 @@ export function bedding(valley,bend,split=false){
     if(split){
       // Reserve all three corners of every plantable triangle. A point
       // scattered by barycentric weights stays on its original face.
-      const guard=new Uint8Array(v.count),ids=g.index.array;
+      const ids=g.index.array;
       for(let j=0;j<ids.length;j+=3){
         const a=3*ids[j],b=3*ids[j+1],c=3*ids[j+2];
         if(Math.min(jointed[a+1],jointed[b+1],jointed[c+1])>111)continue;
@@ -814,20 +845,39 @@ export function bedding(valley,bend,split=false){
         const a=ids[j],b=ids[j+1],c=ids[j+2];
         if(Math.min(fluted[a*3+1],fluted[b*3+1],fluted[c*3+1])>111)continue;
         for(const k of [a,b,c]){
-          drained[3*k]=fluted[3*k];drained[3*k+1]=fluted[3*k+1];
+          guard[k]=1;drained[3*k]=fluted[3*k];drained[3*k+1]=fluted[3*k+1];
           if(oxide)for(let v=0;v<3;v++)oxide[3*k+v]=relief[3*k+v];
+        }
+      }
+    }
+    if(split){
+      carved.set(drained);
+      if(cover)cover.set(oxide);
+      for(let i=0;i<v.count;i++){
+        const k=i*3,d=-drained[k+2],x=drained[k]-bend(d),y=drained[k+1];
+        const gain=guard[i]?0:Math.max(0,Math.min(1,(y-119)/48,(Math.abs(x)-125)/85));
+        if(gain===0)continue;
+        const {channel,rib}=drainage(d,x,y);
+        carved[k]+=Math.sign(x)*gain*(17*channel-10*rib);
+        carved[k+1]+=gain*(24*rib-29*channel);
+        if(cover){
+          const ice=Math.max(0,Math.min(1,(y-185)/102))*channel;
+          for(let j=0;j<3;j++){
+            const tint=oxide[k+j]*(1-.45*rib*gain);
+            cover[k+j]=tint+(.77+.06*j-tint)*ice*.86*gain;
+          }
         }
       }
     }
     // Flat shading derives its normals from the final triangle. Keep planting normals untouched.
     return active=>{
-      if(base){color.array.set(active===4?oxide:active===3?relief:base);color.needsUpdate=true}
-      v.array.set(active===4?drained:active===3?fluted:active===2?jointed:active?cut:initial);v.needsUpdate=true;g.computeBoundingSphere();
+      if(base){color.array.set(active===5?cover:active===4?oxide:active===3?relief:base);color.needsUpdate=true}
+      v.array.set(active===5?carved:active===4?drained:active===3?fluted:active===2?jointed:active?cut:initial);v.needsUpdate=true;g.computeBoundingSphere();
     };
   });
   let last=false;
-  function update(active,faults=false,ribs=false,channels=false){
-    const state=active?(split&&faults?(ribs?(channels?4:3):2):1):0;
+  function update(active,faults=false,ribs=false,channels=false,erosion=false){
+    const state=active?(split&&faults?(ribs?(channels?(erosion?5:4):3):2):1):0;
     if(last===state)return;
     last=state;skins.forEach(change=>change(last));
   }

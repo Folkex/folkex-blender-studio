@@ -13,7 +13,7 @@ beds.update(true,true,true);
 const banks=valley.root.children.slice(0,2);
 const linked=process.argv.includes("--linked");
 const stands=montaneStands(T,banks,bend,582,true,linked);
-if(process.argv.includes("--channels"))beds.update(true,true,true,true);
+if(process.argv.includes("--channels"))beds.update(true,true,true,true,process.argv.includes("--drainage"));
 const bins=new Map(),face=new T.Triangle(),q=new T.Vector3(),p=new T.Vector3();
 const key=(x,z)=>Math.floor(x/18)+"/"+Math.floor(z/18);
 for(const {geometry:g} of banks){

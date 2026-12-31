@@ -16781,5 +16781,155 @@ export const releases=[
         "frames": 251
       }
     ]
+  },
+  {
+    "id": "188",
+    "topic": "Mountain pursuit",
+    "name": "Ridges cut by branching snow gullies",
+    "demo": "chase",
+    "time": 6,
+    "release": "0.188.0",
+    "before": "0.187.0",
+    "after": "0.188.0",
+    "note": "Extended the high channels into broken ribs across the valley. The same drainage field shapes the coastal hills and catches snow on the winter range.",
+    "tip": "Read the upper snowline against the sky, then follow the shadow in each gully to its lower opening.",
+    "base": "f308ea72a4c2",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 2,
+        "frames": 2528
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 0,
+        "frames": 2556
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 0,
+          "frames": 2688,
+          "systemBusy": 58.6
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 7,
+          "frames": 2329,
+          "systemBusy": 61.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 2,
+          "frames": 2528,
+          "systemBusy": 50.7
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2835,
+          "systemBusy": 48.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 0,
+          "frames": 2556,
+          "systemBusy": 58.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 10,
+          "frames": 2393,
+          "systemBusy": 60.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 216,
+        "triangles": 2963378,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 216,
+        "triangles": 2963378,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2499
+      },
+      "intervals": 2499,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 4
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 357,
+        "peak": 2
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 860
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 776
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 398
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 455
+      }
+    ]
   }
 ];

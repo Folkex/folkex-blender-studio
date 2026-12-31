@@ -486,6 +486,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Dipping fracture planes on both banks.** Use plateScars on a complete indexed wall and select site stations. Reuse edge midpoints on adjacent faces. Translate the source draw range with range(first), then update shelfRoots from the refined mesh. Retain the original lip triangles for the debris anchors. [See 0.187.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v187).
 
+**Ridges cut by branching snow gullies.** Sample drainage(distance, crossSlope, height, scale) in consistent units. Use channel to recess the surface and hold snow, and rib for the exposed shoulder. Reserve planting triangles and the low coast before deformation. Set the drainage layer on a profiled bank. [See 0.188.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v188).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -18731,5 +18731,156 @@ export const releases=[
         "frames": 454
       }
     ]
+  },
+  {
+    "id": "201",
+    "topic": "Mountain pursuit",
+    "name": "A deep joint behind the left spur",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.201.0",
+    "before": "0.200.0",
+    "after": "0.201.0",
+    "note": "Carved through the first crest into a lower bench. The far rib rises across the return to the original terrain seat.",
+    "tip": "Follow the front edge at 7.35 s, the opening at 7.7 s and the rear wall at 7.95 s. Check the river and lead aircraft through the turn.",
+    "base": "8b4873cd3cf9",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.9,
+        "overBudget": 264,
+        "frames": 1541
+      },
+      {
+        "medianMs": 10.1,
+        "p95Ms": 16.7,
+        "overBudget": 213,
+        "frames": 1707
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 4,
+          "frames": 2555,
+          "systemBusy": 57.3
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.9,
+          "overBudget": 264,
+          "frames": 1541,
+          "systemBusy": 81.4
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 19.9,
+          "overBudget": 367,
+          "frames": 1349,
+          "systemBusy": 92.3
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 18,
+          "frames": 2381,
+          "systemBusy": 55.4
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.7,
+          "overBudget": 213,
+          "frames": 1707,
+          "systemBusy": 77.9
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 508,
+          "frames": 1270,
+          "systemBusy": 94.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 263,
+        "triangles": 2538021,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 254,
+        "triangles": 2533143,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "medium": 1189,
+        "low": 659
+      },
+      "intervals": 1848,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 94
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 312,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 1544,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 1544,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 520
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 412
+      },
+      {
+        "level": "high",
+        "p95Ms": 20.1,
+        "frames": 229
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20.1,
+        "frames": 224
+      }
+    ]
   }
 ];

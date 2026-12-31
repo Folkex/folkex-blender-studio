@@ -516,6 +516,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Surface scale across three routes.** Enable siteScale and sceneDetail to select physical wavelengths per route. Pass host measurements in features. A lower render tier increases the minimum resolved feature size in pixels while preserving the physical dimensions and plant selection. Keep pose and HUD under the game clock. [See 0.200.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v200).
 
+**A deep joint behind the left spur.** Pass a sculpt callback to plateScars after splitSpur. Select the desired station and pass along, radius, height and weight to spurReturn in metres. Reuse the wall index order for culling and sample shelfRoots from the result before switching. [See 0.201.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v201).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

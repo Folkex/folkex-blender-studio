@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.201.0 · A deep joint behind the left spur · 31 December 2026
+
+- Carved through the first crest into a lower bench. The far rib rises across the return to the original terrain seat.
+- [Matched image, film and timings](docs/interactive.md#v201).
+
 ## 0.200.0 · Surface scale across three routes · 31 December 2026
 
 - Calibrated the shared sceneDetail profile and its host overrides. Rebuilt the offline gallery, matched two baselines across all three routes and exercised the renderer adapter on a separate host.

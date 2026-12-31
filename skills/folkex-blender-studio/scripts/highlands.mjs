@@ -1045,7 +1045,23 @@ export function blockReturns(T,wall,bend,base){
 // Break large rock planes along a dipping joint. Each edge receives one
 // shared midpoint, even on the boundary of a neighbouring refined triangle.
 // The first six rows and their barycentric debris anchors stay unchanged.
-export function plateScars(T,wall,bend,base,sites){
+// Carve the subdivided return, keeping the toe and the terrain seam pinned.
+// Project into the plane of the joint so its trace walks across the crest.
+export function spurReturn(along,radius,height,weight){
+  if(![along,radius,height,weight].every(Number.isFinite))throw RangeError("Invalid bank coordinates");
+  const wedge=(u,w)=>Math.max(0,1-Math.abs(u)/w);
+  const mask=weight*Math.min(1,Math.max(0,(height-2)/6),Math.max(0,(radius-23.5)/3));
+  const rake=along+24.7-.42*(radius-32)+.16*(height-21);
+  const core=wedge(rake,3.4),valley=wedge(rake,9.3);
+  const rib=wedge(rake-13.5,13),shoulder=wedge(rake-22,15);
+  const back=Math.max(0,Math.min(1,(radius-32)/12));
+  const offset=mask*(3.1*core+4.6*valley-rib*2.7);
+  const cut=mask*(11.8*core+7.5*valley);
+  const lift=mask*(rib*(7+back*14)+shoulder*back*10);
+  return [Math.max(23.5,radius+offset),Math.max(Math.min(height,2),height-cut+lift),1-mask*(.38*core+.16*valley)];
+}
+
+export function plateScars(T,wall,bend,base,sites,sculpt=null){
   const p=Array.from(base.attributes.position.array),c=Array.from(base.attributes.color.array);
   const noise=field(187),selected=new Set(sites),offsets=new Map(),indices=[];
   let offset=0;
@@ -1107,6 +1123,17 @@ export function plateScars(T,wall,bend,base,sites){
           else next.push(a,b,d);
         }
         faces=next;
+      }
+      // Work on shared vertices once, after subdivision, before normals and rooting.
+      if(sculpt)for(const [i,w] of weight){
+        if(!w)continue;
+        const k=i*3,d=-p[k+2],axis=bend(d),r=side*(p[k]-axis);
+        const result=sculpt(at,d-at,r,p[k+1],w,side);
+        if(!result)continue;
+        const [radius,height,gain]=result;
+        if(!(radius>=23.5&&Number.isFinite(radius+height+gain)&&gain>=0))throw RangeError("Invalid wall displacement");
+        p[k]=axis+side*radius;p[k+1]=height;
+        for(let j=0;j<3;j++)c[k+j]*=gain;
       }
     }
     for(const id of faces)indices.push(id);

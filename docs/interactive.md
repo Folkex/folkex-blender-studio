@@ -178,6 +178,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.198.0](#v198) | Wheel contact across the frozen stream | [Still](preview/mir-198.png) · [Movie](video/mir-198.mp4?raw=1) | 9.9 → 6.8 |
 | [0.199.0](#v199) | Sun across fir shadows and airborne snow | [Still](preview/mir-199.png) · [Movie](video/mir-199.mp4?raw=1) | 9.9 → 10.0 |
 | [0.200.0](#v200) | Surface scale across three routes | [Still](preview/mir-200.png) · [Movie](video/mir-200.mp4?raw=1) | 10.1 → 10.0 |
+| [0.201.0](#v201) | A deep joint behind the left spur | [Still](preview/mir-201.png) · [Movie](video/mir-201.mp4?raw=1) | 16.9 → 16.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -8934,3 +8935,86 @@ The independent input check compared 1,200 simulation steps, 40 camera samples, 
 The full live input tape matched the archived 0.185 gallery on each route. The browser checks include touch, release, HUD and layout. North Passage ran as an independent local host through the adapter using 60 camera and plane poses and 300 draws, with disposal checked twice. It exercises the callback and parameter boundary. It does not measure a production game or a physical phone. The desktop readings cannot establish thermal behaviour on a handset. No physical phones or integrated GPUs were tested.
 
 [Current gallery, 0.171 to 0.200](../downloads/make-it-real-gallery.zip?raw=1) and [archive through 0.170](../downloads/make-it-real-archive.zip?raw=1) each include the five early studies and four playable demos. The offline checks opened both downloads and the 0.185 baseline separately. The movies open online.
+
+<a id="v201"></a>
+
+## 0.201.0 · A deep joint behind the left spur
+
+[![Original and fully enhanced chase](preview/mir-201-before-after.png)](video/mir-201-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-201-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-201.mp4?raw=1)** · 0.200.0 → 0.201.0 · Still at 7.7 s.
+
+Carved through the first crest into a lower bench. The far rib rises across the return to the original terrain seat. Follow the front edge at 7.35 s, the opening at 7.7 s and the rear wall at 7.95 s. Check the river and lead aircraft through the turn.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.200.0 | 13.3 | 16.9 | 264 / 1541 | 2,538,021 | 263 | 81.4% |
+| 0.201.0 | 10.1 | 16.7 | 213 / 1707 | 2,533,143 | 254 | 77.9% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (312 channels, peak 1), 13 (1544 channels, peak 1), 16.7 (1544 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.200.0 | 1 | 6.7 | 13.3 | 4 / 2555 | 57.3% |
+| 0.200.0 | 2 | 13.3 | 16.9 | 264 / 1541 | 81.4% |
+| 0.200.0 | 3 | 13.4 | 19.9 | 367 / 1349 | 92.3% |
+| 0.201.0 | 1 | 6.7 | 13.3 | 18 / 2381 | 55.4% |
+| 0.201.0 | 2 | 10.1 | 16.7 | 213 / 1707 | 77.9% |
+| 0.201.0 | 3 | 16.6 | 20.0 | 508 / 1270 | 94.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (520 frames) · Medium 13.4 ms (412 frames) · High 20.1 ms (229 frames) · Ultra 20.1 ms (224 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 94 late intervals in 1848. Tier counts {'medium': 1189, 'low': 659}.
+
+[7.35 s](preview/mir-201-at-7.35.png) · [7.95 s](preview/mir-201-at-7.95.png) · [9.8 s](preview/mir-201-at-9.8.png) · [clay 7.35 s before](preview/mir-201-clay-7.35-0.png) · [clay 7.35 s after](preview/mir-201-clay-7.35-1.png) · [clay 7.7 s before](preview/mir-201-clay-7.7-0.png) · [clay 7.7 s after](preview/mir-201-clay-7.7-1.png) · [clay 7.95 s before](preview/mir-201-clay-7.95-0.png) · [clay 7.95 s after](preview/mir-201-clay-7.95-1.png) · [depth 7.35 s before](preview/mir-201-depth-7.35-0.png) · [depth 7.35 s after](preview/mir-201-depth-7.35-1.png) · [depth 7.7 s before](preview/mir-201-depth-7.7-0.png) · [depth 7.7 s after](preview/mir-201-depth-7.7-1.png) · [depth 7.95 s before](preview/mir-201-depth-7.95-0.png) · [depth 7.95 s after](preview/mir-201-depth-7.95-1.png)
+
+At 7.7 s, 43,424 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The shoulder test checks the new cut and rear rise, unchanged contact rows, fixed site boundaries, shared triangle indices, tree seats and the 23.5 m lateral limit within mesh precision.
+
+Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 80 registered owners. Counts do not measure total GPU memory.
+
+Verified 12,630 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 0 input colour channels (peak 0) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 20.1, crownBudget 20, forest 16.9, river 13.4, light 19.8, motion 20, film 20, all 19.9. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+A second sustained pass in a fresh browser recorded p95 values of 16.7, 16.6, 13.5, 16.5, 16.5, 13.4 ms. Machine load can differ between passes.
+
+Across both Auto passes 8 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+At station 1103 the largest downward and upward changes are 19.28 and 23.50 m. The active surface supplies 61 shelf anchors. All 90 rear seats remain embedded.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.6 | 56 / 1177 | medium 218, low 959 | 74,049,216 |
+| 40 | 16.6 | 82 / 2100 | low 661, medium 420, high 1019 | 74,273,264 |
+| 60 | 16.7 | 181 / 1798 | high 661, medium 720, low 417 | 74,282,536 |
+| 80 | 16.7 | 117 / 1983 | low 1083, medium 780, high 120 | 74,282,536 |
+| 100 | 16.7 | 108 / 1902 | high 120, medium 900, low 882 | 74,282,536 |
+| 120 | 13.4 | 53 / 2054 | low 1338, medium 716 | 74,282,536 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `spurReturn` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check201 8b4873cd3cf9 0.201.0 7.7 spurReturn`.
+
+![A deep joint behind the left spur at 7.7 s, 0.200.0 left and 0.201.0 right](preview/mir-201.png)
+
+</details>

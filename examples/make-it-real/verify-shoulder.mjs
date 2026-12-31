@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import assert from "node:assert/strict";
 import * as T from "three";
-import {highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, blockReturns, bedding, bankForms}
+import {highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, blockReturns, bedding, bankForms}
   from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 
@@ -94,6 +94,28 @@ try {
   cut.range(prefix);assert.equal(face.drawRange.count,0);
   assert.throws(()=>cut.range(1),RangeError);
   console.log(JSON.stringify({sharedEdges:edges.size,extra:points.count-q.count}));
+  const rear=plateScars(T,wall,bend,spur,[691,754,1103,1992,2336],
+    (at,...p)=>at===1103?spurReturn(...p):null);
+  const rv=rear.geometry.attributes.position;
+  assert.deepEqual(rear.geometry.index.array,face.index.array);
+  let depth=0,rise=0;
+  for(let i=0;i<rv.count;i++){
+    const d=-rv.getZ(i),y=rv.getY(i);
+    assert.equal(rv.getZ(i),points.getZ(i));
+    assert.ok(Math.abs(rv.getX(i)-bend(d))>=23.499);
+    depth=Math.max(depth,points.getY(i)-y);rise=Math.max(rise,y-points.getY(i));
+  }
+  for(const {at,start,end,stride} of wall.ranges)for(let i=start;i<end;i++){
+    const j=(i-start)%stride;
+    if(at!==1103||j<=6||j===14){
+      assert.equal(rv.getX(i),points.getX(i));assert.equal(rv.getY(i),points.getY(i));
+    }
+  }
+  assert.ok(depth>15&&rise>18);
+  const seats=shelfRoots(T,{...wall,root:{geometry:rear.geometry}},bend);
+  assert.ok(seats.length);
+  console.log(JSON.stringify({depth,rise,anchors:seats.length}));
+  rear.dispose();
   cut.dispose();
   spur.dispose();
   blocks.dispose();

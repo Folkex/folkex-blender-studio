@@ -50,6 +50,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   controls.splitTide={value:false};
   controls.rind={value:false};
   controls.faultFaces={value:false};
+  controls.splashBand={value:false};
   controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
@@ -84,6 +85,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool splitTide;
       uniform bool rind;
       uniform bool faultFaces;
+      uniform bool splashBand;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -586,6 +588,26 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
                      +tangent*(.43*fracture*sign(fault)+.18*chip.x*resolve);
             normal=normalize(normal+mat3(viewMatrix)*plane*strength);
           }
+          if(splashBand){
+            // Capillary uptake reaches higher on porous, sheltered faces.
+            // The shoreline, roughness and normal response use one film.
+            float swash=.26*sin(site.z*1.37+site.x*.44)+.12*sin(site.x*2.3-site.z*2.7);
+            float pore=clamp(.54*joint.b+.31*props.g+.37*vein,0.,1.);
+            float ledge=clamp(.33+.82*axis.y+.42*(1.-mass.r),0.,1.);
+            float limit=.28+swash+.94*pore+.71*vein+.62*ledge*mass.b;
+            float aa=max(.09,.66*fwidth(site.y));
+            float contact=1.-smoothstep(limit-aa,limit+.18+aa,site.y);
+            float damp=1.-smoothstep(limit-.1,limit+1.78+.72*pore,site.y);
+            float fines=ledge*damp*(1.-.69*contact)*smoothstep(.13,.62,joint.g);
+            float moss=vein*ledge*(damp-contact)*.46;
+            float flow=clamp(contact*.68+.3*damp,0.,1.)*opacity;
+            vec3 film=diffuseColor.rgb*mix(vec3(1.),vec3(.52,.65,.71),flow);
+            vec3 silt=vec3(.152,.115,.072)*(.63+.7*mass.g);
+            diffuseColor.rgb=mix(film,silt*vec3(1.-moss,1.,1.-moss),opacity*fines);
+            roughnessFactor=mix(roughnessFactor,.102+.16*joint.g+.14*fines,flow);
+            wet=max(wet,flow);
+            chip*=1.-.56*flow;
+          }
           vec3 chipSlope=vec3(.56*chip.x-.25*chip.y,chip.y,chip.x+.14*chip.y);
           normal=normalize(normal+mat3(viewMatrix)*(chipSlope-axis*dot(chipSlope,axis))*
              (.52+.51*vein)*opacity*resolve*(1.-.6*wet));
@@ -619,6 +641,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.splitTide.value=!!surface.splitTide;
     controls.rind.value=!!surface.rind;
     controls.faultFaces.value=!!surface.faultFaces;
+    controls.splashBand.value=!!surface.splashBand;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);

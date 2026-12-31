@@ -524,6 +524,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Stone beds that end at a fault.** Enable faultFaces with rind on the outcrop surface. Keep site coordinates in metres. The cut uses the geometric normal before relief. Inspect the three material outputs separately at the same pose. [See 0.204.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v204).
 
+**Stone and silt at the waterline.** Use splashBand with rind in outcrop. Set worldMetre to the host scale and measure height above the local water plane. Keep the moisture mask in world space for both the camera and reflection pass. [See 0.205.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v205).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

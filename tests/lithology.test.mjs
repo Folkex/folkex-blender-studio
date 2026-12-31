@@ -315,3 +315,19 @@ test("faultFaces is reversible and keeps the scan binding",()=>{
   rock.update(true);assert.equal(flag.value,false);
   rock.dispose();
 });
+
+test("wet stone controls the film independently of the stone scan",()=>{
+  const m={onBeforeCompile(){},customProgramCacheKey:()=>"patina"};
+  const maps=Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}]));
+  const rock=outcrop(null,m,maps,{climate:"coast"});
+  const shader={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>"};
+  m.onBeforeCompile(shader,null);
+  const flag=shader.uniforms.splashBand;
+  assert.equal(flag.value,false);
+  rock.update(true,true,true,true,true,true,{splashBand:true});
+  assert.equal(flag.value,true);
+  assert.equal(shader.uniforms.rf_surface.value,maps.surface);
+  assert.match(shader.fragmentShader,/swash/);
+  rock.update(true);assert.equal(flag.value,false);
+  rock.dispose();
+});

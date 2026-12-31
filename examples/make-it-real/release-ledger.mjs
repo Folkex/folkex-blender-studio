@@ -19336,5 +19336,155 @@ export const releases=[
         "frames": 175
       }
     ]
+  },
+  {
+    "id": "205",
+    "topic": "Port flight",
+    "name": "Stone and silt at the waterline",
+    "demo": "coast",
+    "time": 0.6,
+    "release": "0.205.0",
+    "before": "0.204.0",
+    "after": "0.205.0",
+    "note": "Linked damp colour, roughness and surface relief to a single irregular wetting height. Sheltered ledges retain a lighter sediment fringe.",
+    "tip": "Follow the boundary across the near inlet wall. Compare the shelf and vertical face under the same light, then turn off water reflections.",
+    "base": "3fe7a22cb06b",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 9.9,
+        "p95Ms": 13.4,
+        "overBudget": 54,
+        "frames": 2209
+      },
+      {
+        "medianMs": 9.9,
+        "p95Ms": 16.5,
+        "overBudget": 68,
+        "frames": 2165
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 19,
+          "frames": 2351,
+          "systemBusy": 84.9
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 54,
+          "frames": 2209,
+          "systemBusy": 76.7
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.5,
+          "overBudget": 67,
+          "frames": 2182,
+          "systemBusy": 79.5
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 16.5,
+          "overBudget": 68,
+          "frames": 2165,
+          "systemBusy": 86.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 30,
+          "frames": 2074,
+          "systemBusy": 83.5
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 110,
+          "frames": 1889,
+          "systemBusy": 85.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 378,
+        "triangles": 2917104,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 378,
+        "triangles": 2917104,
+        "estimatedImmutable2DMiB": 41.35
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2277
+      },
+      "intervals": 2277,
+      "median": 9.9,
+      "p95": 13.4,
+      "missed": 26
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 898
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.1,
+        "frames": 558
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 424
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 389
+      }
+    ]
   }
 ];

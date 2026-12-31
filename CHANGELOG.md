@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.205.0 · Stone and silt at the waterline · 31 December 2026
+
+- Linked damp colour, roughness and surface relief to a single irregular wetting height. Sheltered ledges retain a lighter sediment fringe.
+- [Matched image, film and timings](docs/interactive.md#v205).
+
 ## 0.204.0 · Stone beds that end at a fault · 31 December 2026
 
 - Turned mineral breaks with the rock plane on both routes. Short seams end at the displaced joint and fade before they become thinner than a pixel. Vary the fold and fade exposed beds across the scan to avoid regular rows on the sunlit bank.

@@ -19,6 +19,10 @@ Identify each object by name, selection and a distinctive row of edges. A compar
 
 Manual and automatically generated meshes need the same review. An all-quad target can simplify editing in a particular pipeline. Review the position and motion of any exception before predicting failure.
 
+## Check both margins before the next loop cut
+
+Trace the proposed route across a temporary closure. If a new row leaves the mouth for the cheek, stop at the corner and lay out the corresponding cut on the opposite lip. Inspect the open mouth and the sealed pose before resolving the interior. See [paired cuts and moving attachments](character-and-shot.md#a-feature-slips-during-an-expression) for the temporary midpoint technique and its cleanup.
+
 ## Follow the contact line
 
 | Question | Follow in the supplied views | Keep open until shown |

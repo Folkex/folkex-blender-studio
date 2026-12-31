@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.214.1 · Character fit and shot continuity · 31 December 2026
+
+- Trace a broken blink, a slipping garment or a mistimed cut with [Character fit and shot continuity](skills/folkex-blender-studio/references/character-and-shot.md). Compare contact during movement, check how a subject reads at delivery size and locate every reuse of a changed source frame.
+- Add 60 [isolated Blender experiments](docs/workflows.md#verification) for facial controls, clothing, repeated details, camera moves, lighting and edits. The scene runner now has 139 cases. Test the example commands against the catalog.
+- Include the guide in all three installation archives. Keep the [interactive gallery from 0.214.0](docs/interactive.md#v214) and verify its unchanged archive and measurement ledger.
+
 ## 0.214.0 · Clear central ice and pressure ridges · 31 December 2026
 
 - Opened a calmer centre between rough shoulders. Compressed tyre paths retain their occlusion, loose snow catches on the edges and the car reflection loses red saturation.

@@ -167,6 +167,66 @@ SPDX-License-Identifier: GPL-3.0-or-later
     tests/probes/weather_masks.py
     tests/probes/weight_paint.py
     tests/probes/world_alpha.py
+    tests/probes/adjusted_neutral.py
+    tests/probes/anchored_resize.py
+    tests/probes/array_opening.py
+    tests/probes/band_clearance.py
+    tests/probes/camera_marker.py
+    tests/probes/camera_shutter.py
+    tests/probes/clasp_frame.py
+    tests/probes/coil_fit.py
+    tests/probes/collection_routes.py
+    tests/probes/composition_crop.py
+    tests/probes/corner_paint.py
+    tests/probes/crossing_impressions.py
+    tests/probes/crosslight.py
+    tests/probes/dof_blades.py
+    tests/probes/facing_rows.py
+    tests/probes/fitted_cord.py
+    tests/probes/focus_edge.py
+    tests/probes/follower_range.py
+    tests/probes/group_travel.py
+    tests/probes/height_bias.py
+    tests/probes/horizon_roll.py
+    tests/probes/hsv_mask.py
+    tests/probes/hsv_meter.py
+    tests/probes/illuminant.py
+    tests/probes/iris_loop.py
+    tests/probes/join_angles.py
+    tests/probes/light_direction.py
+    tests/probes/light_links.py
+    tests/probes/linked_cuts.py
+    tests/probes/merge_scale.py
+    tests/probes/mirror_bake.py
+    tests/probes/mist_curve.py
+    tests/probes/motion_tail.py
+    tests/probes/open_projection.py
+    tests/probes/output_rim.py
+    tests/probes/panel_gap.py
+    tests/probes/path_aim.py
+    tests/probes/pitch_budget.py
+    tests/probes/protected_rim.py
+    tests/probes/refit_span.py
+    tests/probes/reflection_reference.py
+    tests/probes/rim_order.py
+    tests/probes/scene_strip.py
+    tests/probes/seam_selection.py
+    tests/probes/shadow_blend.py
+    tests/probes/silhouette_gap.py
+    tests/probes/sleeve_extract.py
+    tests/probes/slot_fit.py
+    tests/probes/split_shell.py
+    tests/probes/strand.py
+    tests/probes/strap_lift.py
+    tests/probes/tab_walls.py
+    tests/probes/taper_order.py
+    tests/probes/trim_copy.py
+    tests/probes/two_supports.py
+    tests/probes/up_mask.py
+    tests/probes/value_distribution.py
+    tests/probes/voxel_channel.py
+    tests/probes/vse_speed.py
+    tests/probes/wardrobe_visibility.py
     tests/check_dependencies.py
     tests/check_scene.py
     tests/check_studio.py

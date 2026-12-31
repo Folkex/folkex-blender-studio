@@ -2,6 +2,10 @@
 
 Start with the attention change. Describe what a viewer should notice first, what makes their gaze move and where it should settle. Treat camera choices, performance, lighting, sound and editing as independent evidence. Use a recording and existing project data for study. Reserve new shots for a production request.
 
+## Protect the action across a cut
+
+Mark the subject's position and direction on the outgoing frame and the point that should catch the eye in the incoming shot. Check the actual camera binding and the exposure on each side. When a shot is reused, [trace every edit that reads the changed frame](character-and-shot.md#the-edit-shows-the-wrong-frame). For a new delivery aspect ratio, [compare the new projection with the intended crop](character-and-shot.md#the-camera-loses-the-subject).
+
 ## Fit the story to available production time
 
 Before committing to a shot list, describe the moment the audience needs to understand. Record three constraints separately. Count hands-on hours after other commitments, usable machine time on the available hardware, and funds actually approved for this film. Leave unknowns open. A person's occupation says little about any of these.

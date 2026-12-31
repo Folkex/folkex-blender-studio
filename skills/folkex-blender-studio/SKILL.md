@@ -124,6 +124,8 @@ Reopen the resulting Blender file and inspect the matching PNG. For motion, play
 
 ## Animation, shots and physical effects
 
+When a blink breaks contact, a garment clips or a shot changes at a cut, use [Character fit and shot continuity](references/character-and-shot.md). Find the source time in the edit, check the visible evaluated surfaces at that time and compare the camera result on adjacent frames. Keep a nearby control point in the report.
+
 For a changed silhouette, misplaced scatter, flat terrain, frozen water, shifting fog or a dark composite edge, use [Scene review](references/scene-review.md). Track one affected point and one control from source data through evaluation, rendering and compositing. Report the earliest measured difference with its frame, space and units.
 
 When contact slides, a turn flips or a loop catches, use [Motion review](references/motion-review.md). Track a named point in the support space. Compare evaluated joints and skin at and between keys, check the repeat interval, then verify the exported result. For a held pose check the load and silhouette from the shot camera.

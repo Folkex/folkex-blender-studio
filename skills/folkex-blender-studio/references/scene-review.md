@@ -14,7 +14,11 @@ Compare the silhouette and a section through the same landmarks. Record whether 
 
 If a brush cuts into the flat middle of a stamp, read the numeric midpoint before adjusting strength. The 16-bit PNG in `gray_profile` gives roughly 0.50001 as Non-Color and 0.21404 when interpreted as sRGB. For discrete labels inspect a texel center and a boundary. `discrete_labels` shows intermediate codes with linear filtering. Use nearest sampling when those mixtures have no meaning. A painted reference may already contain mixed values.
 
+For a changing neutral pose or a follower that stops early, see [expression controls](character-and-shot.md#a-feature-slips-during-an-expression).
+
 ## A fitted detail disappears or moves away
+
+Check [the inner wall of a garment](character-and-shot.md#a-garment-passes-through-the-body) and [spacing along curved supports](character-and-shot.md#a-repeated-detail-drifts) on the evaluated mesh.
 
 **A strip sinks into a curved surface.** Inspect the center and ends from a grazing angle. Compare the support and the outer skin along the same rays before and after smoothing. In `shell_seating` a band is buried at all 257 samples when both subdivision levels come after projection and thickness. Putting one level before projection and one after thickness exposes the entire sampled row. Quadrupling the thickness also exposes that row, with a much taller profile. Check thickness and edge clearance separately. A row of rays cannot rule out intersections elsewhere.
 

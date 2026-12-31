@@ -12,6 +12,10 @@ Use this guide to read a recorded sculpt or inspect a supplied file. In study mo
 | Iris appears flat or missing | Identify both surfaces in wireframe and check the shading mode. | A solid outer shell can hide a detailed inner mesh. Color, transparency and reflections require separate evidence. |
 | A second eye appears in the wrong place | Check the origin, local axes and Mirror Object field before judging spacing. | A reflection through the source eye can overlap it. A tilted plane can shift the copy in height or depth. |
 
+## Isolate an eyelid that lifts at mid-blink
+
+Record the center of the globe and the pivot used by each half of the lid. Sample the inside wall and the leading edge before and after adding thickness. A small pivot error can send one into the globe as the other lifts away. Check [the full sweep and follower range](character-and-shot.md#a-feature-slips-during-an-expression) before editing the neutral pose.
+
 ## Read the globe from the pole outward
 
 1. **Find the socket.** Track the brow, cheek and jaw turn under the coat. A shallow depression locates the opening. A [surface-projected 3D Cursor](https://docs.blender.org/manual/en/3.6/editors/3dview/3d_cursor.html) lands on the visible surface, so treat it as a starting point. Compare the proposed center from a perpendicular view. The [Snap menu](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/snap.html) moves the selected sphere with Selection to Cursor. Cursor to Selected moves the marker.

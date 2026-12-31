@@ -10,7 +10,7 @@ Bring a character to life. Give a product convincing materials. Match light acro
   &nbsp; · &nbsp; <a href="#install">Install</a>
   &nbsp; · &nbsp; <a href="#studio-gallery">Gallery</a>
   &nbsp; · &nbsp; <a href="#make-it-real">Make It Real</a>
-  &nbsp; · &nbsp; <a href="docs/workflows.md#choose-a-guide">21 field guides</a>
+  &nbsp; · &nbsp; <a href="docs/workflows.md#choose-a-guide">22 field guides</a>
 </p>
 
 ## Make It Real
@@ -222,7 +222,9 @@ Trace the path to the teal door as trees, flowers and a cottage fill the little 
 
 All six studies share a camera, three lights and a linen floor. The bundled scripts create editable scenes and matching previews in Blender 5.3. [Rebuild the six studies](docs/workflows.md#rebuild-the-gallery) · [Explore the portrait garden](docs/workflows.md#portrait-garden)
 
-[Trace a scene change](skills/folkex-blender-studio/references/scene-review.md) from a missing ridge, a drifting plant or a dark edge to the first stage that changes the image. Use the [79 Blender experiments](docs/workflows.md#verification) in the source checkout to isolate the cause.
+[Check character fit and shot continuity](skills/folkex-blender-studio/references/character-and-shot.md) when an eyelid lifts, a strap clips or a cut shows the wrong frame. Follow the edited shot back to its camera, source time and evaluated geometry. The [scene runner](docs/workflows.md#verification) includes 60 new experiments for these checks.
+
+[Trace a scene change](skills/folkex-blender-studio/references/scene-review.md) from a missing ridge, a drifting plant or a dark edge to the first stage that changes the image. Use the [139 Blender experiments](docs/workflows.md#verification) in the source checkout to isolate the cause.
 
 [Trace a motion problem](skills/folkex-blender-studio/references/motion-review.md) from a sliding toe, a flipped turn or a rough loop to the first place the motion changes. The [source checkout](docs/workflows.md#verification) includes 39 motion experiments.
 
@@ -287,6 +289,6 @@ Open `Expression.blend` beside `Expression.png`. The cover is a custom pose. The
 
 ---
 
-**Folkex** · Public preview 0.214.0 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
+**Folkex** · Public preview 0.214.1 · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Support](https://folkex.com/contact) · [Test results](docs/review.md) · [Release review](docs/publishing.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Contributing](CONTRIBUTING.md)
 
 Independent project. The Blender scripts and their Blender tests use [GPL-3.0-or-later](skills/folkex-blender-studio/LICENSES/GPL-3.0-or-later.txt). Guides and standalone tools use [MIT](skills/folkex-blender-studio/LICENSES/MIT.txt). See the [license map](LICENSE) for scope and artwork exclusions.

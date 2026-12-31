@@ -19,9 +19,12 @@ class SceneProbeTests(unittest.TestCase):
     def test_measured_cases_and_guide_agree(self):
         folder = run_motion.HERE / "probes"
         refs = folder.parents[1] / "skills/folkex-blender-studio/references"
-        guide = (refs / "scene-review.md").read_text(encoding="utf-8")
+        guide = "\n".join(
+            (refs / name).read_text(encoding="utf-8")
+            for name in ("scene-review.md", "character-and-shot.md")
+        )
         self.assertCountEqual((p.stem for p in folder.glob("*.py")), run_probes.CASES)
-        self.assertGreaterEqual(len(run_probes.CASES), 79)
+        self.assertGreaterEqual(len(run_probes.CASES), 139)
         markers = {m for _, m in run_motion.CASES.values()}
         for name, (title, marker) in run_probes.CASES.items():
             with self.subTest(case=name):
@@ -38,6 +41,21 @@ class SceneProbeTests(unittest.TestCase):
                 self.assertIn("bpy.app.online_access", source)
                 self.assertIn("bpy.context.preferences.filepaths.use_scripts_auto_execute", source)
                 self.assertIn("bpy.data.filepath", source)
+
+    def test_character_and_shot_examples_are_runnable(self):
+        refs = run_motion.HERE.parent / "skills/folkex-blender-studio/references"
+        guide = (refs / "character-and-shot.md").read_text(encoding="utf-8")
+        examples = [
+            line.split()[3:] for line in guide.splitlines()
+            if line.startswith("python tests/run_probes.py --details ")
+        ]
+        self.assertGreaterEqual(len(examples), 3)
+        for group in examples:
+            with self.subTest(group=group):
+                self.assertGreaterEqual(len(group), 2)
+                with contextlib.redirect_stdout(io.StringIO()) as listing:
+                    self.assertEqual(run_probes.main(["--list", *group]), 0)
+                self.assertEqual([line.split()[0] for line in listing.getvalue().splitlines()], group)
 
     def test_subset_is_separate_from_motion(self):
         cases = ["height_gain", "height_order", "height_gain"]

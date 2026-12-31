@@ -71,3 +71,9 @@ test("the winter car stops on the same step with or without a steering pulse",()
     assert.ok(Math.abs(peak-(axis?1:.7979152807))<1e-8);
   }
 });
+
+test("the ice aperture uses the road field for both reflector and powder",async()=>{
+  const {iceReliefGLSL}=await import("../skills/folkex-blender-studio/scripts/winter.mjs");
+  assert.match(iceReliefGLSL,/float iceWindow/);
+  assert.doesNotMatch(iceReliefGLSL.split("float iceWindow")[1].split("}")[0],/gl_FragCoord|time|cameraPosition/);
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.198.0 · Wheel contact across the frozen stream · 31 December 2026
+
+- Linked the width of the exposed ice to wheel load, wind and displaced powder. Scuffed ice scatters the car reflection, the tyres retain a narrow contact shadow and dirty snow stays on the lower body.
+- [Matched image, film and timings](docs/interactive.md#v198).
+
 ## 0.197.0 · Crosswind on the open sea and rough river margins · 31 December 2026
 
 - Mixed two directional wind waves with a shorter train in the lee of piers. Reflections soften toward the bank and fade out at the edge of valid lookup coordinates. River chop follows the measured centreline.

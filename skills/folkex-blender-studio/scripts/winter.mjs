@@ -213,7 +213,15 @@ export function rutFraction(extent,grain,drift,pressure,lip,crust){
 // The first two channels are local slopes. The third is a frosted island mask.
 export const iceReliefGLSL=`
   uniform float snowPixels;
-  uniform bool floeRelief,rutGlaze;
+  uniform bool floeRelief,rutGlaze,iceVeil;
+  // Fixed road coordinates, shared by the snow sheet and the reflection.
+  float iceWindow(vec2 road,vec3 stateIce,vec3 field){
+    float crosswind=.48*sin(.62*road.y+.7*field.x)+.22*cos(road.y*1.63-.72*road.x);
+    float reach=1.-smoothstep(1.7,4.56,abs(road.x)+crosswind+.58*field.z);
+    float rough=.5+.5*cos(3.7*road.x+.72*road.y+1.14*field.y);
+    float opening=clamp(.71+.38*stateIce.x-.61*stateIce.y-.38*rough-.22*field.z,0.,1.);
+    return reach*opening;
+  }
   // Read the same metre-based wheel history for surface and reflector.
   // Return compacted track, loose rim, and the local polish fraction.
   vec3 rutState(vec2 q,vec2 wheel,vec3 field){

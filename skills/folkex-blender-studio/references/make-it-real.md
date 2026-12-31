@@ -506,6 +506,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Crosswind on the open sea and rough river margins.** Enable waveFetch on the coastal surface. For a detailed Reflector mesh set uRiverChop and update the nine uRiverCenters using riverStations with the centreline and the distance in metres. Store its return in uRiverStart. Reuse the same buffer each frame. For material swaps detach patina with unbind, replace the finish, then call bind. This keeps one wear map and one set of uniforms. Dispose the owner once on teardown. [See 0.197.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v197).
 
+**Wheel contact across the frozen stream.** Use iceWindow in the snow sheet and the planar reflector. Both inputs use road-relative metres. Enable iceVeil with rutGlaze and pass dirtySnow as the final patina option. Keep the pressure map shared across passes. [See 0.198.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v198).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

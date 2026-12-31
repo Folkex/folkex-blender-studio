@@ -536,6 +536,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **The port skyline by district.** Apply portCrests to district lots, skipping the three landmarks. Use the same spans in bankProfile and the sun occlusion query. The last bankProfile argument enables the additional parts. [See 0.210.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v210).
 
+**Window returns around the corner.** Enable cornerBays on the district elevation with bayDepth. Keep cornerReturns within the same lot transition as the original facades. Use local wall cells for occupancy, world direction for reflection and projected size for filtering. [See 0.211.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v211).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

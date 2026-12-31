@@ -495,6 +495,31 @@ export function roofServices(lot){
   }
   return roofs;
 }
+// Metal office fins wrap the two corners, deep brick piers and terrace
+// returns cast real shadows. Keep staging on the existing whole-lot boundary.
+export function cornerReturns(lot){
+  const spans=[],side=Math.sign(lot.x);
+  if(lot.row>1)return spans;
+  for(const p of skyline(lot,"districts").sections){
+    if(p.shape!=="box"||p.h<4.6||p.l<6||p.w<4.1)continue;
+    const edge=p.x-side*p.w/2,zone=lot.zone;
+    const thick=zone==="old port"?.61:zone==="marina"?.37:.155;
+    const shade=zone==="marina"?1.27:zone==="business"?.52:.83;
+    const depth=Math.min(shade,Math.abs(edge)-54.28);
+    if(depth<.23)continue;
+    for(const sign of [-1,1]){
+      const end=p.z+sign*(p.l-thick)*.5;
+      spans.push([edge-side*depth/2,p.y,end,depth,p.h,thick]);
+      spans.push([edge+side*p.w*.23,p.y,end+sign*thick*.87,p.w*.46,p.h,thick]);
+    }
+    const count=wallGrid(p.w,p.l).flank;
+    for(let j=1;j<count;j+=zone==="business"?2:3){
+      const z=p.z+(j/count-.5)*p.l;
+      spans.push([edge-side*depth*.32,p.y,z,.64*depth,p.h,thick*.68]);
+    }
+  }
+  return spans;
+}
 export function bayReturns(lot){
   const piers=[],balconies=[],metal=[];
   const side=Math.sign(lot.x);
@@ -991,7 +1016,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   const recessView={value:false},viewOffset={value:0};
   const facadeMetres={value:1.45},minPixels={value:1};
-  const wallFinish={value:false},bayDepth={value:false};
+  const wallFinish={value:false},bayDepth={value:false},returns={value:false};
   const baySections={value:false},suiteLights={value:false},skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
@@ -1001,7 +1026,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.suiteLights=suiteLights;shader.uniforms.baySections=baySections;
     shader.uniforms.recessView=recessView;shader.uniforms.viewOffset=viewOffset;
     shader.uniforms.facadeMetres=facadeMetres;shader.uniforms.minPixels=minPixels;
-    shader.uniforms.wallFinish=wallFinish;shader.uniforms.bayDepth=bayDepth;
+    shader.uniforms.wallFinish=wallFinish;shader.uniforms.bayDepth=bayDepth;shader.uniforms.cornerBays=returns;
     shader.uniforms.skinWear=skinWear;
     shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
     Object.assign(shader.uniforms,{glassView,closeGlass,streetCars,traffic,movingGlass,portActive,streetTrees,treeAtlas,launches});
@@ -1011,7 +1036,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
     shader.vertexShader="attribute float useCode;varying float buildingUse;uniform bool useBays;uniform highp sampler2D arcTable;attribute vec4 wallCount;attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nbuildingUse=useCode;skin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));if(useBays){if(wallCount.z>0.){int column=int(round(uv.x*wallCount.z/3.));roomUV.x=texelFetch(arcTable,ivec2(column,int(wallCount.w)),0).r;}else roomUV.x=uv.x*(abs(normal.x)>.5?wallCount.y:wallCount.x);}tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
-    shader.fragmentShader="uniform bool bayDepth;uniform bool recessView;uniform float viewOffset;uniform float facadeMetres,minPixels;uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
+    shader.fragmentShader="uniform bool cornerBays,bayDepth;uniform bool recessView;uniform float viewOffset;uniform float facadeMetres,minPixels;uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
       if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
         vec3 eye=normalize(vViewPosition)*mat3(viewMatrix);
@@ -1272,6 +1297,24 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
           roughnessFactor=mix(.32,roughnessFactor,visible);
           sky*=mix(vec3(.72,.85,.89),vec3(.99,.93,.82),apartments)*(1.-.41*reveal);
           fresnel*=1.-.35*(1.-visible);
+          if(cornerBays){
+            vec2 bay=floor(roomUV);
+            float groupWidth=2.+mod(abs(floor(blockKey.x*.21)),3.);
+            float row=floor(bay.y/(1.+industrial));
+            float group=floor(bay.x/groupWidth);
+            // Keep occupancy in the local wall grid as the eye moves.
+            float occupiedRow=fract(sin(dot(vec2(row,group)+floor(blockKey),vec2(21.72,5.83)))*1275.2);
+            float stile=mix(.036,.13,industrial)+.044*apartments;
+            float frame=(1.-smoothstep(stile,stile+.055+filterSize.x,border.x))*visible;
+            float hood=(1.-smoothstep(.09,.31+filterSize.y,border.y))*visible;
+            float occlusion=max(frame,.69*hood);
+            pane*=1.-.71*frame;
+            diffuseColor.rgb=mix(diffuseColor.rgb,pigment*(.71+.16*keyTint),occlusion*.7);
+            finishRough=mix(finishRough,.87-.59*office,occlusion);
+            interior*=mix(vec3(.29,.35,.39),vec3(1.29,1.18,.98),smoothstep(.46,.67,occupiedRow));
+            interior*=1.-occlusion*.72;
+            sky*=1.-.54*occlusion;
+          }
           interior*=1.-.56*reveal;
         }
         vec3 sill=mix(vec3(.075,.092,.115),diffuseColor.rgb,.72);
@@ -1444,10 +1487,10 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     }
     }
     if(regional==="signature"||(regional==="beacon"||regional==="plots"||(regional==="yards"||regional==="blocks"||(regional==="courts"||regional==="districts")))){
-      const additions=lots.map(lot=>({...revealSet(lot,regional),...(regional==="districts"?bayReturns(lot):{})}));
+      const additions=lots.map(lot=>({...revealSet(lot,regional),...(regional==="districts"?{...bayReturns(lot),corners:cornerReturns(lot)}:{})}));
       for(const [key,colour,metal] of [["fins",0x89a9b5,.78],["stone",0xd4be9e,.05],
-        ["guards",0xf3ebd7,.21],["service",0x3a4551,.41],["piers",0xa67358,.04],["balconies",0xe4d5b3,.12],["metal",0x455d67,.83]]){
-        const extension=["piers","balconies","metal"].includes(key);
+        ["guards",0xf3ebd7,.21],["service",0x3a4551,.41],["piers",0xa67358,.04],["balconies",0xe4d5b3,.12],["metal",0x455d67,.83],["corners",0x5e6261,.29]]){
+        const extension=["piers","balconies","metal","corners"].includes(key);
         if(extension&&regional!=="districts")continue;
         const rows=additions.flatMap(a=>a[key]).sort((a,b)=>b[2]-a[2]);
         if(!rows.length)continue;
@@ -1456,7 +1499,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         group.computeBoundingSphere();let last="";
         const whole=wholeFronts(T,rows,additions.map((parts,i)=>({parts,lot:lots[i]})),key,regional,group,origin);
         streetDetail.push((z,radius,options)=>{
-          group.visible=deepBays.value&&(!extension||bayDepth.value);
+          group.visible=deepBays.value&&(!extension||bayDepth.value)&&(key!=="corners"||returns.value);
           if(!group.visible)return;
           const fit=whole&&options.wholeFront;
           const centre=fit?Math.round(z/12)*12:Math.round(z/24)*24,reach=Math.min(255,radius);
@@ -1524,6 +1567,31 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
           [x,y,z,w,h,l,0,new T.Color(zone==="old port"?0x974f38:zone==="business"?0x4d7786:0xdfcb99)]);
         if(!rows.length)continue;
         const mesh=batch(crests,rows,0xffffff,.31,shape==="box"?new T.BoxGeometry():new T.CylinderGeometry(.5,.5,1,20));
+        // Corrugated screens and inset service glazing on the roof volumes.
+        // Use local metres so adjacent crowns do not share one floor line.
+        mesh.material.customProgramCacheKey=()=>"folkex-roof-screens-1";
+        mesh.material.onBeforeCompile=shader=>{
+          shader.uniforms.cornerBays=returns;
+          shader.vertexShader="varying vec3 screenSite; varying vec2 screenRoof;\n"+shader.vertexShader.replace(
+            "#include <begin_vertex>",`#include <begin_vertex>
+            screenSite=(instanceMatrix*vec4(position,1.)).xyz;
+            screenRoof=vec2((position.y+.5)*length(instanceMatrix[1].xyz),abs(normal.y));`);
+          shader.fragmentShader="uniform bool cornerBays; varying vec3 screenSite; varying vec2 screenRoof;\n"+shader.fragmentShader.replace(
+            "#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
+            if(cornerBays){
+              vec2 cell=vec2(.33*(screenSite.x+screenSite.z),screenRoof.x*.34);
+              vec2 pixel=max(fwidth(cell),vec2(.001));
+              vec2 frame=abs(fract(cell)-.5);
+              vec2 lines=1.-smoothstep(vec2(.31,.21),vec2(.45,.39)+pixel*.37,frame);
+              float clear=1.-smoothstep(.23,.69,max(pixel.x,pixel.y));
+              float panel=lines.x*lines.y*clear*(1.-screenRoof.y);
+              float slat=.5+.5*sin(screenRoof.x*13.);
+              float metal=slat*(1.-smoothstep(.038,.11,pixel.y))*(1.-screenRoof.y);
+              diffuseColor.rgb*=.93+.42*metal;
+              diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.056,.122,.15),panel*.84);
+              roughnessFactor=mix(.54-.19*metal,.21,panel);
+            }`);
+        };
         mesh.castShadow=mesh.receiveShadow=true;
       }
       edition.add(crests);
@@ -1601,7 +1669,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     recessView.value=!!e.recessView;
     facadeMetres.value=e.surfaceProfile?.facadeMetres??1.45;
     minPixels.value=e.surfaceProfile?.detailPixels??1;
-    wallFinish.value=!!e.wallFinish;bayDepth.value=!!e.bayDepth;
+    wallFinish.value=!!e.wallFinish;bayDepth.value=!!e.bayDepth;returns.value=!!e.cornerBays;
     for(const {edition,regional,relief,oldBands,streetDetail,parapet,equipment,crests} of panes){
       crests.visible=!!e.portCrests;
       if(equipment)equipment.visible=!!e.quayFinish;

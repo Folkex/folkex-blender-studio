@@ -20238,5 +20238,156 @@ export const releases=[
         "frames": 637
       }
     ]
+  },
+  {
+    "id": "211",
+    "topic": "Port flight",
+    "name": "Window returns around the corner",
+    "demo": "coast",
+    "time": 5.8,
+    "release": "0.211.0",
+    "before": "0.210.0",
+    "after": "0.211.0",
+    "note": "Wrapped the corners of near bays with physical returns. Brick, aluminium and terrace openings use different widths. Room lighting groups by floor and neighbouring bays. Roof volumes receive filtered metal screens and inset service glazing.",
+    "tip": "Track a corner from 3.9 through 6.5 s. Inspect walls, rooms and glints separately. The room remains on the same side of the frame as the sky slides across the pane.",
+    "base": "276746530dd8",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 12,
+        "frames": 2813
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.2,
+        "overBudget": 6,
+        "frames": 2918
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4166,
+          "systemBusy": 35.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 12,
+          "frames": 2813,
+          "systemBusy": 61.2
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 27,
+          "frames": 2157,
+          "systemBusy": 76.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3201,
+          "systemBusy": 56.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.2,
+          "overBudget": 6,
+          "frames": 2918,
+          "systemBusy": 57.6
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 16.6,
+          "overBudget": 79,
+          "frames": 2318,
+          "systemBusy": 73.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 306,
+        "triangles": 1418842,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 309,
+        "triangles": 1430146,
+        "estimatedImmutable2DMiB": 41.35
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2167,
+        "medium": 420
+      },
+      "intervals": 2587,
+      "median": 6.7,
+      "p95": 13.4,
+      "missed": 61
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 3,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 3,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 3,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 938
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 534
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.5,
+        "frames": 442
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 444
+      }
+    ]
   }
 ];

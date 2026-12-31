@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.211.0 · Window returns around the corner · 31 December 2026
+
+- Wrapped the corners of near bays with physical returns. Brick, aluminium and terrace openings use different widths. Room lighting groups by floor and neighbouring bays. Roof volumes receive filtered metal screens and inset service glazing.
+- [Matched image, film and timings](docs/interactive.md#v211).
+
 ## 0.210.0 · The port skyline by district · 31 December 2026
 
 - Gave the working port long roof monitors, the business core offset crowns and the marina open pergolas. The matching profile follows these silhouettes into the water.

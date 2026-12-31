@@ -426,3 +426,13 @@ test("port crowns skip landmarks and reach the matching bank profile",async()=>{
   assert.ok(map.some((v,i)=>i%4===0&&v>base[i]));
   for(let i=0;i<map.length;i+=4)assert.ok(map[i]>=base[i]);
 });
+
+test("both corner returns stay outside the harbour and use near plots",async()=>{
+  const {districtPlan,cornerReturns}=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const groups=new Set();
+  for(const lot of districtPlan().lots)for(const [x,y,z,w,h,l] of cornerReturns(lot)){
+    assert.ok(lot.row<=1&&Math.abs(x)-w/2>54&&y-h/2>2.6&&Number.isFinite(z)&&l>0);
+    groups.add(lot.zone);
+  }
+  assert.equal(groups.size,3);
+});

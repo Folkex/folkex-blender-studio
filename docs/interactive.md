@@ -188,6 +188,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.208.0](#v208) | Snow pockets on split fir sprays | [Still](preview/mir-208.png) · [Movie](video/mir-208.mp4?raw=1) | 6.7 → 6.7 |
 | [0.209.0](#v209) | Sheltered groves and seasonal quay trees | [Still](preview/mir-209.png) · [Movie](video/mir-209.mp4?raw=1) | 9.9 → 6.9 |
 | [0.210.0](#v210) | The port skyline by district | [Still](preview/mir-210.png) · [Movie](video/mir-210.mp4?raw=1) | 10.0 → 9.9 |
+| [0.211.0](#v211) | Window returns around the corner | [Still](preview/mir-211.png) · [Movie](video/mir-211.mp4?raw=1) | 13.3 → 10.2 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -9775,5 +9776,88 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `portCrests` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check210 cf53bf2c212a 0.210.0 5.8 portCrests`.
 
 ![The port skyline by district at 5.8 s, 0.209.0 left and 0.210.0 right](preview/mir-210.png)
+
+</details>
+
+<a id="v211"></a>
+
+## 0.211.0 · Window returns around the corner
+
+[![Original and fully enhanced coast](preview/mir-211-before-after.png)](video/mir-211-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-211-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-211.mp4?raw=1)** · 0.210.0 → 0.211.0 · Still at 5.8 s.
+
+Wrapped the corners of near bays with physical returns. Brick, aluminium and terrace openings use different widths. Room lighting groups by floor and neighbouring bays. Roof volumes receive filtered metal screens and inset service glazing. Track a corner from 3.9 through 6.5 s. Inspect walls, rooms and glints separately. The room remains on the same side of the frame as the sky slides across the pane.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.210.0 | 6.7 | 13.3 | 12 / 2813 | 1,418,842 | 306 | 61.2% |
+| 0.211.0 | 6.7 | 10.2 | 6 / 2918 | 1,430,146 | 309 | 57.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.4 → 41.4 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (3 channels, peak 1), 13 (3 channels, peak 1), 16.7 (3 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.210.0 | 1 | 3.4 | 6.8 | 0 / 4166 | 35.8% |
+| 0.210.0 | 2 | 6.7 | 13.3 | 12 / 2813 | 61.2% |
+| 0.210.0 | 3 | 9.9 | 13.4 | 27 / 2157 | 76.2% |
+| 0.211.0 | 1 | 6.6 | 10.0 | 1 / 3201 | 56.5% |
+| 0.211.0 | 2 | 6.7 | 10.2 | 6 / 2918 | 57.6% |
+| 0.211.0 | 3 | 6.8 | 16.6 | 79 / 2318 | 73.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (938 frames) · Medium 13.3 ms (534 frames) · High 13.5 ms (442 frames) · Ultra 13.4 ms (444 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 61 late intervals in 2587. Tier counts {'high': 2167, 'medium': 420}.
+
+[2.55 s](preview/mir-211-at-2.55.png) · [3.9 s](preview/mir-211-at-3.9.png) · [6.5 s](preview/mir-211-at-6.5.png) · [9.1 s](preview/mir-211-at-9.1.png) · [albedo 3.9 s](preview/mir-211-albedo-3.9.png) · [albedo 5.8 s](preview/mir-211-albedo-5.8.png) · [albedo 6.5 s](preview/mir-211-albedo-6.5.png) · [rooms 3.9 s](preview/mir-211-rooms-3.9.png) · [rooms 5.8 s](preview/mir-211-rooms-5.8.png) · [rooms 6.5 s](preview/mir-211-rooms-6.5.png) · [glints 3.9 s](preview/mir-211-glints-3.9.png) · [glints 5.8 s](preview/mir-211-glints-5.8.png) · [glints 6.5 s](preview/mir-211-glints-6.5.png) · [roughness 3.9 s](preview/mir-211-roughness-3.9.png) · [roughness 5.8 s](preview/mir-211-roughness-5.8.png) · [roughness 6.5 s](preview/mir-211-roughness-6.5.png)
+
+At 5.8 s, 62,602 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 29 registered owners. Counts do not measure total GPU memory.
+
+Checked 348 frontage transitions across 167 distinct 12 m boundaries in both directions. The largest difference was 113 pixels over one RGB level and the largest channel change was 112.
+
+Rotating the reflected direction alone at 6.5 s left the isolated room image identical and changed the reflected sky. During the moving pass 32 of 34 samples changed with local reflections.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 7 layer probes, the largest return differences were 0 input colour channels (peak 0) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 16.7, skyBlocks 16.6, reflections 10, portLight 10.1, screenTrees 13.3, gableYards 10.1, streetLinks 10.1, baySections 10.1, all 13.3. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.200 to 0.211 on this route · [High pair](preview/mir-211-from-200.png) · [20-second replay](video/mir-211-from-200.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 10.1, 13.2, 13.3, 13.3, 13.4, 13.4 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 19 / 2827 | high 2827 | 19,588,044 |
+| 40 | 13.3 | 6 / 2757 | high 2757 | 19,588,044 |
+| 60 | 13.3 | 23 / 2816 | high 2816 | 19,588,044 |
+| 80 | 13.3 | 28 / 2806 | high 2806 | 19,588,044 |
+| 100 | 13.4 | 22 / 2455 | high 2455 | 19,588,044 |
+| 120 | 13.3 | 15 / 2862 | high 2862 | 19,588,044 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `cornerBays` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check211 276746530dd8 0.211.0 5.8 cornerBays`.
+
+![Window returns around the corner at 5.8 s, 0.210.0 left and 0.211.0 right](preview/mir-211.png)
 
 </details>

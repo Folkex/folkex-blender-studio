@@ -814,8 +814,18 @@ export function groundHabit(kind,fringe=false){
   }else throw RangeError("Ground cover type");
   return {vertices,rgb};
 }
+// Keep the contact fringe on the same triangle. The three corner samples
+// lie on segments from the actual root to the host vertices, in metres.
+export function rootFringe(point,triangle,radius){
+  if(!(radius>0&&Number.isFinite(radius)))throw RangeError("Expected root radius in metres");
+  return triangle.map(end=>{
+    const r=Math.min(.86,radius/Math.max(.001,Math.hypot(...end.map((x,i)=>x-point[i]))));
+    return point.map((x,i)=>x+(end[i]-x)*r);
+  });
+}
 export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=false,centre=null,windEdge=false){
   const mixed=habits!=="legacy",coastal=habits==="coast";
+  const floors=new Map(),contacts=[];
   const audit={water:0,steep:0,road:0,grass:0,brush:0,moss:0};
   const noise=field(seed),stands=new Map(),root=new T.Group();
   for(const {geometry,areaFraction=1} of banks){
@@ -856,6 +866,23 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=f
             const pocket=noise(x/17,z/22);
             if(pocket<.28&&h<8)continue;
             if(up>.62&&pocket>.48&&h<40&&q%2===0)site.plant="brush";
+          }
+          if(fringe&&(centre||windEdge)&&site.plant!=="grass"&&Math.min(a[1],b[1],c[1])>.68){
+            const side=centre?Math.abs(x-centre(-z)):Math.abs(x);
+            const depth=Math.min(1,Math.max(0,(up-.53)*2.7))*(.38+.62*shelter);
+            if(side>(centre?34:54)&&depth>.12){
+              const radius=(.96+depth*3.2)*(site.plant==="brush"?1.14:1);
+              const center=[x,h,z],corners=rootFringe(center,[a,b,c],radius);
+              const bin=Math.floor(-z/80);
+              if(!floors.has(bin))floors.set(bin,{vertices:[],colors:[]});
+              const {vertices,colors}=floors.get(bin);
+              for(let edge=0;edge<3;edge++){
+                const p=corners[edge],q=corners[(edge+1)%3];
+                const moss=site.plant==="moss",shade=moss?[.11,.14,.043,.79]:[.019,.012,.007,.93];
+                const outer=[.17+.093*patch,.132+.07*depth,.067,.035];
+                vertices.push(...center,...p,...q);colors.push(...shade,...outer,...outer);
+              }
+            }
           }
           audit[site.plant]++;
           if(h<.65)audit.water++;
@@ -935,8 +962,18 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=f
     });
     root.add(mesh);
   }
+  const litter=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,
+    depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  for(const [station,{vertices,colors}] of floors){
+    const g=new T.BufferGeometry();
+    g.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
+    g.setAttribute("color",new T.Float32BufferAttribute(colors,4));
+    const m=new T.Mesh(g,litter);m.userData.station=station*80+40;
+    m.visible=false;contacts.push(m);root.add(m);
+  }
+  floors.clear();
   let receives=false;
-  return {root,audit,census(camera){
+  return {root,audit,contacts,census(camera){
     const active={grass:0,brush:0,moss:0},inFrame={...active};
     const projection=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     const frustum=new T.Frustum().setFromProjectionMatrix(projection);
@@ -953,16 +990,16 @@ export function understory(T,banks,seed=859,habits="legacy",forms=false,fringe=f
   },shadow(enabled){
     if(receives===!!enabled)return;
     receives=!!enabled;
-    for(const mesh of root.children)mesh.receiveShadow=receives;
+    for(const mesh of root.children)if(mesh.isInstancedMesh)mesh.receiveShadow=receives;
     mat.color.setRGB(...(receives?[.68,.79,.69]:[1,1,1]));
-  },update(d,on,range=1){
+  },update(d,on,range=1,soil=false){
     root.visible=!!on;
     for(const mesh of root.children){
       const gap=mesh.userData.station-d;
       mesh.castShadow=gap<96&&mesh.receiveShadow;
-      mesh.visible=gap>=-100&&gap<227*range+40;
+      mesh.visible=gap>=-100&&gap<227*range+40&&(mesh.isInstancedMesh||!!soil);
     }
-  },dispose(){root.removeFromParent();for(const m of root.children)m.dispose();geom.dispose();for(const g of shapes.values())g.dispose();mat.dispose()}};
+  },dispose(){root.removeFromParent();for(const m of root.children)if(m.isInstancedMesh)m.dispose();else m.geometry.dispose();litter.dispose();geom.dispose();for(const g of shapes.values())g.dispose();mat.dispose()}};
 }
 
 // Regenerate after sculpting the banks. Clumps follow sheltered ledges and avoid open shore.

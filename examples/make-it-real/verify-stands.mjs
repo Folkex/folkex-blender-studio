@@ -54,7 +54,7 @@ assert.ok(low>0&&tall>0);
 console.log(JSON.stringify({tested,low,tall,maxDistance}));
 const herbs=understory(T,banks,859,"river",true,true,linked?bend:null);
 let contact=0,farthest=0;
-for(const mesh of herbs.root.children)for(let i=0;i<mesh.count;i++){
+for(const mesh of herbs.root.children)if(mesh.isInstancedMesh)for(let i=0;i<mesh.count;i++){
   mesh.getMatrixAt(i,m);p.setFromMatrixPosition(m);
   let nearest=Infinity;
   for(const [v,a,b,c] of bins.get(key(p.x,p.z))??[]){
@@ -65,5 +65,23 @@ for(const mesh of herbs.root.children)for(let i=0;i<mesh.count;i++){
   farthest=Math.max(nearest,farthest);contact++;
 }
 assert.equal(contact,herbs.audit.grass+herbs.audit.brush+herbs.audit.moss);
-assert.ok(contact>0);console.log(JSON.stringify({contact,farthest}));
+assert.ok(contact>0);
+let corners=0,fringeDistance=0;
+for(const mesh of herbs.contacts){
+  const position=mesh.geometry.attributes.position;
+  for(let i=0;i<position.count;i++){
+    p.fromBufferAttribute(position,i);
+    let nearest=Infinity;
+    for(const [v,a,b,c] of bins.get(key(p.x,p.z))??[]){
+      face.a.fromBufferAttribute(v,a);face.b.fromBufferAttribute(v,b);face.c.fromBufferAttribute(v,c);
+      nearest=Math.min(nearest,face.closestPointToPoint(p,q).distanceTo(p));
+    }
+    assert.ok(nearest<.0002&&p.y>.65&&Math.abs(p.x-bend(-p.z))>24,
+      "Fringe outside support at "+p.toArray()+" distance "+nearest);
+    fringeDistance=Math.max(fringeDistance,nearest);corners++;
+  }
+}
+assert.equal(corners%9,0);
+if(linked)assert.ok(corners>0);
+console.log(JSON.stringify({contact,farthest,corners,fringeDistance}));
 herbs.dispose();stands.dispose();beds.dispose();valley.dispose();

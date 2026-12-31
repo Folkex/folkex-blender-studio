@@ -170,6 +170,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.190.0](#v190) | Heat tint, painted wings and canopy reflections | [Still](preview/mir-190.png) · [Movie](video/mir-190.mp4?raw=1) | 10.1 → 13.3 |
 | [0.191.0](#v191) | Forest openings along drainage lines | [Still](preview/mir-191.png) · [Movie](video/mir-191.mp4?raw=1) | 10.1 → 10.1 |
 | [0.192.0](#v192) | Forked boughs and snow pockets | [Still](preview/mir-192.png) · [Movie](video/mir-192.mp4?raw=1) | 6.7 → 6.7 |
+| [0.193.0](#v193) | Lichen and litter on supported ledges | [Still](preview/mir-193.png) · [Movie](video/mir-193.mp4?raw=1) | 10.1 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -8089,5 +8090,80 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `boughTips` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check192 6421da334520 0.192.0 8.1 boughTips`.
 
 ![Forked boughs and snow pockets at 8.1 s, 0.191.0 left and 0.192.0 right](preview/mir-192.png)
+
+</details>
+
+<a id="v193"></a>
+
+## 0.193.0 · Lichen and litter on supported ledges
+
+[![Original and fully enhanced chase](preview/mir-193-before-after.png)](video/mir-193-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-193-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-193.mp4?raw=1)** · 0.192.0 → 0.193.0 · Still at 0.4 s.
+
+Kept the pale outer edges of moss patches and the darker centres below shrubs on their exact planting triangles. Reused the support on the wind-sheltered inlet. Check the green and brown pockets on the river ledges, then compare the slope at the entrance to the port.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.192.0 | 6.7 | 10.1 | 2 / 2622 | 3,623,681 | 248 | 47.8% |
+| 0.193.0 | 6.7 | 10.1 | 2 / 2515 | 3,686,813 | 264 | 43.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 0.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (1096 channels, peak 1), 13 (2218 channels, peak 1), 16.7 (2218 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 936 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.192.0 | 1 | 6.7 | 10.0 | 1 / 2997 | 40.2% |
+| 0.192.0 | 2 | 6.7 | 10.1 | 2 / 2622 | 47.8% |
+| 0.192.0 | 3 | 6.7 | 13.3 | 3 / 2541 | 53.6% |
+| 0.193.0 | 1 | 6.7 | 10.0 | 1 / 2819 | 39.8% |
+| 0.193.0 | 2 | 9.9 | 13.4 | 17 / 2223 | 61.5% |
+| 0.193.0 | 3 | 6.7 | 10.1 | 2 / 2515 | 43.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (605 frames) · Medium 6.8 ms (763 frames) · High 13.4 ms (419 frames) · Ultra 13.4 ms (443 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 19 late intervals in 2321. Tier counts {'high': 2321}.
+
+[4.9 s](preview/mir-193-at-4.9.png) · [6 s](preview/mir-193-at-6.png) · [7.7 s](preview/mir-193-at-7.7.png) · [12 s](preview/mir-193-at-12.png) · [16.7 s](preview/mir-193-at-16.7.png) · [Plant study at 0.4 s](preview/mir-193-plants-0.4.png) · [Plant study at 4.9 s](preview/mir-193-plants-4.9.png) · [Plant study at 12 s](preview/mir-193-plants-12.png) · [Coast 0.86 s](preview/mir-193-coast-0.86.png)
+
+At 0.4 s, 9,214 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Verified 12,630 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+After preset and layer cycling, cold return: 13 s changed 1484 channels, peak 1, first byte 6434, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 35,507 input colour channels (peak 0.00390625) and 2,229 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.4, crownBudget 13.4, forest 13.2, river 10, light 16.7, motion 13.3, film 10.1, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.193 on this route · [High pair](preview/mir-193-from-185.png) · [20-second replay](video/mir-193-from-185.mp4?raw=1)
+
+The 56,333 fringes use 506,997 stored triangle corners. The closest active face was less than 0.176 mm from every corner. All corners stayed above 0.65 m and more than 24 m from the route axis. The initial diagnostic showed a one-level colour change on return to 7 s. The warmed replay, 64 stationary redraws and both independent captures of the new High view at 0.4 s matched exactly.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.1 | 5 / 2671 | high 2671 | 74,199,012 |
+| 40 | 13.4 | 25 / 2273 | high 2273 | 74,199,012 |
+| 60 | 13.3 | 13 / 2404 | high 2404 | 74,199,012 |
+| 80 | 13.4 | 32 / 2228 | high 2228 | 74,199,012 |
+| 100 | 13.3 | 8 / 2356 | high 2356 | 74,199,012 |
+| 120 | 13.4 | 16 / 2286 | high 2286 | 74,199,012 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shelfLife` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check193 6636b2855b9c 0.193.0 0.4 shelfLife`.
+
+![Lichen and litter on supported ledges at 0.4 s, 0.192.0 left and 0.193.0 right](preview/mir-193.png)
 
 </details>

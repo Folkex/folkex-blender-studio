@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.193.0 · Lichen and litter on supported ledges · 31 December 2026
+
+- Kept the pale outer edges of moss patches and the darker centres below shrubs on their exact planting triangles. Reused the support on the wind-sheltered inlet.
+- [Matched image, film and timings](docs/interactive.md#v193).
+
 ## 0.192.0 · Forked boughs and snow pockets · 31 December 2026
 
 - Forked long outer edges on near crowns. A shared branch profile carries the snow load and wind phase through the winter detail transition, including the depth pass.

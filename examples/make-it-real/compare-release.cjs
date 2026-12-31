@@ -381,8 +381,8 @@ async function run(){
       fs.writeFileSync(path.join(out,"groves.json"),JSON.stringify(samples));
       check();
     }
-    if(effect==="forms"){
-      for(const t of scene==="chase"?[6,16.7]:[.6,1.5]){
+    if(effect==="forms"||effect==="shelfLife"){
+      for(const t of scene==="chase"?[.4,4.9,6,12,16.7]:[.6,.86,1.5]){
         const data=await page.evaluate(({t,scene})=>{
           demos[1].seek(false,t);return views[1].ownerDocument.defaultView.study("plants",scene);
         },{t,scene});

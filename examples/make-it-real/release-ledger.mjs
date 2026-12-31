@@ -17531,5 +17531,155 @@ export const releases=[
         "frames": 903
       }
     ]
+  },
+  {
+    "id": "193",
+    "topic": "Mountain pursuit",
+    "name": "Lichen and litter on supported ledges",
+    "demo": "chase",
+    "time": 0.4,
+    "release": "0.193.0",
+    "before": "0.192.0",
+    "after": "0.193.0",
+    "note": "Kept the pale outer edges of moss patches and the darker centres below shrubs on their exact planting triangles. Reused the support on the wind-sheltered inlet.",
+    "tip": "Check the green and brown pockets on the river ledges, then compare the slope at the entrance to the port.",
+    "base": "6636b2855b9c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 2,
+        "frames": 2622
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 2,
+        "frames": 2515
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2997,
+          "systemBusy": 40.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2622,
+          "systemBusy": 47.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 3,
+          "frames": 2541,
+          "systemBusy": 53.6
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2819,
+          "systemBusy": 39.8
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 17,
+          "frames": 2223,
+          "systemBusy": 61.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2515,
+          "systemBusy": 43.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 248,
+        "triangles": 3623681,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 264,
+        "triangles": 3686813,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2321
+      },
+      "intervals": 2321,
+      "median": 6.8,
+      "p95": 13.3,
+      "missed": 19
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 1096,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 2218,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 2218,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 936,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 605
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 763
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 419
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 443
+      }
+    ]
   }
 ];

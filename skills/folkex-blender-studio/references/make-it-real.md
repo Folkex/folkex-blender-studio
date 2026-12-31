@@ -496,6 +496,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Forked boughs and snow pockets.** Append the fork boolean to sprays or nursery.update. Use branchMesh(T, kind, shaped, true) for a static crown. Widths in forkBoughs are fractions of tree height. Reuse the returned mesh across instances. [See 0.192.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v192).
 
+**Lichen and litter on supported ledges.** The soil argument of understory.update enables a depth-tested fringe for linked river or coastal planting. Set rootFringe radius in metres. Its three falloff corners interpolate toward the support vertices without projecting onto nearby cliffs. Dispose the understory when removing the bank. [See 0.193.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v193).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

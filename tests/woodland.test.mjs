@@ -296,3 +296,13 @@ test("forked tips preserve source points, colours and centreline",async()=>{
     for(let i=0;i<source.pos.length;i+=3)assert.ok(vertices.has(source.pos.slice(i,i+3).join()));
   }
 });
+
+import {rootFringe} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("contact falloff is inside the source triangle and the requested radius",()=>{
+  const f=[[0,3,0],[2,5,0],[0,6,3]],a=[.4,4,.6];
+  assert.throws(()=>rootFringe(a,f,0),RangeError);
+  for(const radius of [.2,.7,1,5])for(const [x,y,z] of rootFringe(a,f,radius)){
+    assert.ok(Math.abs(y-3-x-z)<1e-12);
+    assert.ok(x>0&&z>0&&x/2+z/3<1&&Math.hypot(x-.4,y-4,z-.6)<=radius+1e-9);
+  }
+});

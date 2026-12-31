@@ -20539,5 +20539,155 @@ export const releases=[
         "frames": 517
       }
     ]
+  },
+  {
+    "id": "213",
+    "topic": "Port flight",
+    "name": "Long swell, crossing ripples and eddies",
+    "demo": "coast",
+    "time": 17,
+    "release": "0.213.0",
+    "before": "0.212.0",
+    "after": "0.213.0",
+    "note": "Separated broad rollers from the short waves that break up highlights away from the sun path. River chop turns with the local channel.",
+    "tip": "Compare long bright rows at 17 s, the sheltered side of the bridge at 6.5 s and the river margin at 7.95 s. Check the reflection separately.",
+    "base": "bedc96df8af7",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 26,
+        "frames": 2822
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 22,
+        "frames": 2999
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.5,
+          "p95Ms": 10.1,
+          "overBudget": 32,
+          "frames": 3531,
+          "systemBusy": 57
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 26,
+          "frames": 2822,
+          "systemBusy": 60.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 32,
+          "frames": 2620,
+          "systemBusy": 63.9
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 0,
+          "frames": 3754,
+          "systemBusy": 40.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 22,
+          "frames": 2999,
+          "systemBusy": 60.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 23,
+          "frames": 2722,
+          "systemBusy": 58.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 120,
+        "triangles": 564554,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 120,
+        "triangles": 564554,
+        "estimatedImmutable2DMiB": 41.35
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2515
+      },
+      "intervals": 2515,
+      "median": 6.7,
+      "p95": 13.4,
+      "missed": 32
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1162
+      },
+      {
+        "level": "medium",
+        "p95Ms": 9.9,
+        "frames": 733
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.1,
+        "frames": 533
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 483
+      }
+    ]
   }
 ];

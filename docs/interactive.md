@@ -190,6 +190,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.210.0](#v210) | The port skyline by district | [Still](preview/mir-210.png) · [Movie](video/mir-210.mp4?raw=1) | 10.0 → 9.9 |
 | [0.211.0](#v211) | Window returns around the corner | [Still](preview/mir-211.png) · [Movie](video/mir-211.mp4?raw=1) | 13.3 → 10.2 |
 | [0.212.0](#v212) | Canopies, service bays and drain runs | [Still](preview/mir-212.png) · [Movie](video/mir-212.mp4?raw=1) | 13.3 → 13.3 |
+| [0.213.0](#v213) | Long swell, crossing ripples and eddies | [Still](preview/mir-213.png) · [Movie](video/mir-213.mp4?raw=1) | 13.3 → 10.1 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -9943,5 +9944,88 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `portWork` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check212 4f47eba63197 0.212.0 9.1 portWork`.
 
 ![Canopies, service bays and drain runs at 9.1 s, 0.211.0 left and 0.212.0 right](preview/mir-212.png)
+
+</details>
+
+<a id="v213"></a>
+
+## 0.213.0 · Long swell, crossing ripples and eddies
+
+[![Original and fully enhanced coast](preview/mir-213-before-after.png)](video/mir-213-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-213-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-213.mp4?raw=1)** · 0.212.0 → 0.213.0 · Still at 17 s.
+
+Separated broad rollers from the short waves that break up highlights away from the sun path. River chop turns with the local channel. Compare long bright rows at 17 s, the sheltered side of the bridge at 6.5 s and the river margin at 7.95 s. Check the reflection separately.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.212.0 | 6.7 | 13.3 | 26 / 2822 | 564,554 | 120 | 60.8% |
+| 0.213.0 | 6.7 | 10.1 | 22 / 2999 | 564,554 | 120 | 60.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 17 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.4 → 41.4 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.212.0 | 1 | 6.5 | 10.1 | 32 / 3531 | 57.0% |
+| 0.212.0 | 2 | 6.7 | 13.3 | 26 / 2822 | 60.8% |
+| 0.212.0 | 3 | 6.7 | 13.4 | 32 / 2620 | 63.9% |
+| 0.213.0 | 1 | 6.6 | 9.9 | 0 / 3754 | 40.8% |
+| 0.213.0 | 2 | 6.7 | 10.1 | 22 / 2999 | 60.6% |
+| 0.213.0 | 3 | 6.7 | 13.3 | 23 / 2722 | 58.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1162 frames) · Medium 9.9 ms (733 frames) · High 10.1 ms (533 frames) · Ultra 13.4 ms (483 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 32 late intervals in 2515. Tier counts {'high': 2515}.
+
+[0.86 s](preview/mir-213-at-0.86.png) · [5.8 s](preview/mir-213-at-5.8.png) · [6.5 s](preview/mir-213-at-6.5.png) · [11.5 s](preview/mir-213-at-11.5.png) · [without reflections at 6.5 s](preview/mir-213-without-reflections-6.5.png) · [without reflections at 17 s](preview/mir-213-without-reflections-17.png) · [Chase at 7.95 s](preview/mir-213-chase-7.95.png) · [Chase at 16.7 s](preview/mir-213-chase-16.7.png) · [chase without river 7.95](preview/mir-213-chase-without-river-7.95.png)
+
+At 17 s, 232,747 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Coast cold repeat in a fresh browser returned exactly. Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 29 registered owners. Counts do not measure total GPU memory.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 30 channels, peak 1, first byte 3105549, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 0 input colour channels (peak 0) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 9.9, skyBlocks 6.8, reflections 6.7, portLight 6.8, screenTrees 6.7, gableYards 9.9, streetLinks 6.8, baySections 6.8, all 13.4. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.200 to 0.213 on this route · [High pair](preview/mir-213-from-200.png) · [20-second replay](video/mir-213-from-200.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 10.0, 10.0, 10.0, 10.1, 10.1, 10.1 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+Open water in the encoded High replay, 24 frames from 16.5 s. In the 640 × 360 image below each header, the left sample starts at (36, 193) and spans 96 × 56. The right starts at (526, 192) and spans 92 × 52. Mean absolute differences between adjacent row averages on a 0 to 255 scale went from 1.54 to 1.43 on the left and 1.43 to 1.63 on the right. Mean frame changes per pixel went from 6.27 to 7.79 and 5.75 to 6.79 respectively. Mean sunlight at (360, 110) over 71 × 42 pixels went from 216.91 to 210.47. These measurements include compression, camera motion and wave phase. They describe the film and cannot establish temporal aliasing on their own.
+
+In the same two regions, take vertical differences of row averages, apply a Hann window and sum Fourier power across the 24 frames. Among frequencies of at least three cycles per patch, the strongest frequency contributed 26.5% to 23.7% on the left and 33.0% to 30.0% on the right. The right patch still has strong ripples and a higher adjacent-row difference. The reduction concerns concentration at one frequency, not overall contrast.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 13 / 2500 | high 2500 | 19,741,688 |
+| 40 | 13.3 | 22 / 2687 | high 2687 | 19,741,688 |
+| 60 | 10.0 | 2 / 3113 | high 3113 | 19,741,688 |
+| 80 | 13.3 | 14 / 2735 | high 2735 | 19,741,688 |
+| 100 | 13.3 | 9 / 2629 | high 2629 | 19,741,688 |
+| 120 | 10.1 | 56 / 2593 | high 2591, medium 2 | 19,741,688 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `crossSwell` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check213 bedc96df8af7 0.213.0 17 crossSwell`.
+
+![Long swell, crossing ripples and eddies at 17 s, 0.212.0 left and 0.213.0 right](preview/mir-213.png)
 
 </details>

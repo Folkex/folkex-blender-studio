@@ -540,6 +540,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Canopies, service bays and drain runs.** Use portWork with quayDoors and districtRise. Feed quayAccess into serviceApron. Check the ramp width, nearest road markings, berths and bridge passage before enabling roofPlant. The additional elements are fixed. [See 0.212.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v212).
 
+**Long swell, crossing ripples and eddies.** Enable crossSwell with waveFetch and waves on channelWater. Bind uCrossSwell alongside the sampled uRiverCenters in the valley. Retain projected filtering and the edge fallback where no reflection is available. [See 0.213.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v213).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

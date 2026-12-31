@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.213.0 · Long swell, crossing ripples and eddies · 31 December 2026
+
+- Separated broad rollers from the short waves that break up highlights away from the sun path. River chop turns with the local channel.
+- [Matched image, film and timings](docs/interactive.md#v213).
+
 ## 0.212.0 · Canopies, service bays and drain runs · 31 December 2026
 
 - Joined shade canopies and weathered apron paving to the 29 entry axes. The roof plant follows the available shoulder of the occupied slab.

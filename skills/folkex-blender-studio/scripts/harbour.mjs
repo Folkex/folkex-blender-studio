@@ -1725,7 +1725,7 @@ export function channelWater(T,renderer,w,h){
   const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
   const u={contact:{value:false},wakes:{value:Array.from({length:6},()=>new T.Vector3())},
     t:{value:0},colour:{value:target.texture},depthMap:{value:target.depthTexture},
-    waveFetch:{value:false},fetchWaves:{value:false},surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
+    crossSwell:{value:false},waveFetch:{value:false},fetchWaves:{value:false},surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
   const plane=new T.Mesh(flat,new T.ShaderMaterial({uniforms:u,
     vertexShader:swell+coastalSea+`varying vec3 wp;void main(){
       wp=(modelMatrix*vec4(position,1.)).xyz;
@@ -1733,7 +1733,7 @@ export function channelWater(T,renderer,w,h){
       gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
     }`,
     fragmentShader:swell+coastalSea+crest+`varying vec3 wp;
-      uniform sampler2D depthMap,colour;uniform bool ripples,ssr,contact,waveFetch;
+      uniform sampler2D depthMap,colour;uniform bool ripples,ssr,contact,waveFetch,crossSwell;
       uniform vec3 wakes[6];
       uniform vec2 clip;uniform mat4 projectionMatrix;
       void main(){
@@ -1792,6 +1792,20 @@ export function channelWater(T,renderer,w,h){
           vec3 fetchBand=crossSea(wp.xz,wall+wash);
           n=normalize(n+vec3(-fetchBand.y,0.,-fetchBand.z)*localWind*resolvedWind);
         }
+        float churn=0.;
+        if(crossSwell){
+          // Keep long gravity waves legible past the short-wave cutoff.
+          vec2 at=wp.xz;
+          vec2 eddy=vec2(sin(.058*at.x+.024*at.y+.23*t),cos(.017*at.x-.034*at.y-.14*t));
+          vec2 warp=at+eddy*5.21;
+          float cover=1.-smoothstep(.19,1.23,max(length(dFdx(at)),length(dFdy(at))));
+          float onshore=clamp(.73*wall+.62*wash,0.,1.);
+          vec3 rollers=train(warp,vec2(-.24,.97),33.2,.31)+train(at+eddy.yx*2.67,vec2(.71,.55),17.1,.12);
+          vec3 capillary=train(warp+.16*t,vec2(.93,-.31),2.31,.018)+train(warp.yx,vec2(-.63,.72),1.07,.008);
+          vec2 tilt=rollers.yz*(1.-.76*onshore)+cover*capillary.yz*(.43+onshore);
+          churn=clamp(.21*onshore+.76*cover*length(capillary.yz)+.14*abs(rollers.x),0.,.43);
+          n=normalize(vec3(n.x*.71-tilt.x,1.,n.z*.68-tilt.y));
+        }
         vec3 r=reflect(v,n);
         vec3 sky=mix(vec3(.34,.52,.8),vec3(1.2,.65,.32),pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),8.));
         if(waveFetch){
@@ -1814,6 +1828,7 @@ export function channelWater(T,renderer,w,h){
               float blend=smoothstep(.0,fetchWaves?.133:.085,edge);
               if(fetchWaves)blend*=1.-smoothstep(.58,1.,hit/(4.+fi*.86));
               if(waveFetch)blend*=smoothstep(.003,.087,edge)*(1.-.37*wall-.17*wash);
+              blend*=1.-churn;
               reflected=mix(sky,texture2D(colour,uv).rgb,blend);break;
             }
           }
@@ -1829,6 +1844,10 @@ export function channelWater(T,renderer,w,h){
             vec3 h=normalize(normalize(vec3(.18,.25,-1.))-v);
             vec2 spread=(n.xz-h.xz)*vec2(10.8,6.4);
             glint=.58*exp(-dot(spread,spread))+.21*glint;
+            if(crossSwell){
+              float path=smoothstep(.90,.995,dot(normalize(-v.xz),normalize(vec2(.18,-1.))));
+              glint*=mix(.56,1.04,path)*(1.-.35*churn);
+            }
           }else glint=glint*.49+.19*pow(max(0.,dot(r,normalize(vec3(.18,.25,-1.)))),92.);
         }
         if(contact){
@@ -1842,6 +1861,7 @@ export function channelWater(T,renderer,w,h){
       }`}));
   plane.rotation.x=-Math.PI/2;plane.position.z=-1200;
   return {plane,prepare(scene,camera,time,e,quality=2){
+    u.crossSwell.value=!!(e.crossSwell&&e.waveFetch&&e.surf&&e.waves);
     u.waveFetch.value=!!(e.waveFetch&&e.surf&&e.waves);
     u.fetchWaves.value=!!(e.fetchWaves&&e.surf);
     u.contact.value=!!(e.contact&&e.life&&e.city);

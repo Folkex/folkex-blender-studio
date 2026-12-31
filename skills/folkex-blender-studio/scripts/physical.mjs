@@ -241,7 +241,7 @@ export const oceanFragment=waves+`
 varying vec4 projected;
 varying vec3 vWorld;
 uniform vec3 uSun,color,uBreeze;
-  uniform bool uRiverChop;
+  uniform bool uRiverChop,uCrossSwell;
   uniform float uRiverStart,uRiverCenters[9];
 uniform sampler2D tDiffuse,uField;
 #ifdef FOLKEX_BED
@@ -294,6 +294,17 @@ void main(){
     float bank=smoothstep(17.,46.,abs(p.x-centreX))*(1.-smoothstep(5.5,7.91,station));
     float chop=sin(.32*p.x+.58*p.y+1.3*uTime+sin(.18*p.x-.34*p.y))*cos(.19*p.y-.94*uTime);
     bankBreak=bank*(.62+.32*chop);
+    if(uCrossSwell){
+      // Follow the river in local tangent coordinates rather than the camera.
+      vec2 tangent=normalize(vec2(uRiverCenters[index+1]-uRiverCenters[index],-32.));
+      vec2 crossAxis=vec2(tangent.y,-tangent.x);
+      float along=-p.y-1.61*uTime,across=p.x-centreX;
+      vec2 wave=tangent*cos(.57*along+.25*across+1.6*chop)*.027
+              +crossAxis*sin(1.35*across+.39*along+.77*uTime)*.048;
+      float gain=bank*(1.-smoothstep(1.1,6.8,pixel));
+      n=normalize(n+vec3(wave.x,0.,wave.y)*gain);
+      bankBreak=clamp(bankBreak+gain*(.19+.14*chop),0.,1.);
+    }
     n=normalize(n+bankBreak*vec3(.11*chop,0.,.08*cos(.71*p.x-.29*p.y-uTime)));
   }
   float ndv=clamp(dot(v,n),.001,1.);

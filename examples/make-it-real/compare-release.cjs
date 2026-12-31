@@ -89,7 +89,7 @@ function survey(T,renderer,game){
       bins[byHeight?(buffer[i]<90?0:buffer[i]<170?1:2):Number(buffer[i]>128)][buffer[i+1]<90?0:buffer[i+1]<170?1:2]++;
     return {bins,planted:layer.count};
   };
-  window.branchPass=enabled=>{
+  window.branchPass=(enabled,fork=false,seconds=6,fine=false)=>{
     const tree=game.crownStudy(),frame=new T.Scene(),camera=new T.OrthographicCamera(-7,7,8,-8,.2,80);
     camera.position.set(0,10,-154);camera.lookAt(0,10,-180);
     frame.background=new T.Color(0);
@@ -99,9 +99,11 @@ function survey(T,renderer,game){
     const prior=renderer.getRenderTarget(),result=[];
     renderer.setRenderTarget(target);
     try{
-      for(const range of [112,140,162,180,208,180,162,140,112]){
-        tree.sprays(true,true,enabled);
-        tree.update(6,180-range,true,1,true,true,true,true,false,240);
+      const outward=Array.from({length:49},(_,i)=>112+2*i);
+      const ranges=fine?[...outward,...outward.slice(0,-1).reverse()]:[112,140,162,180,208,180,162,140,112];
+      for(const range of ranges){
+        tree.sprays(true,true,enabled,1,fork);
+        tree.update(seconds,180-range,true,1,true,true,true,true,false,240);
         const row={range},restore=[];
         for(const pass of ["colour","shadow"]){
           if(pass==="shadow")tree.root.traverseVisible(o=>{
@@ -567,6 +569,16 @@ async function run(){
         fs.writeFileSync(path.join(out,mode+"-"+t+"-"+i+".png"),Buffer.from(data,"base64"));
       }
     }
+    if(effect==="boughTips"&&scene==="chase"){
+      const phases=await page.evaluate(()=>[0,6].map(t=>[false,true].map(k=>
+        views[1].ownerDocument.defaultView.branchPass(true,k,t,true))));
+      for(const pair of phases)for(const rows of pair){
+        assert.equal(rows.length,97);
+        assert.deepEqual(rows.slice(0,48),rows.slice(-48).reverse());
+        assert.ok(rows.every(r=>r.colour[0]&&r.shadow[0]));
+      }
+      fs.writeFileSync(path.join(out,"branch-levels.json"),JSON.stringify(phases));
+    }
     if(effect==="frayedTips"){
       const sweep=await page.evaluate(()=>[false,true].map(k=>views[1].ownerDocument.defaultView.branchPass(k)));
       for(const rows of sweep)assert.deepEqual(rows.slice(0,4),rows.slice(-4).reverse());
@@ -735,7 +747,7 @@ async function run(){
         fs.writeFileSync(path.join(out,"without-"+feature+"-"+t+".png"),Buffer.from(png,"base64"));
       }
     }
-    if(["rutGlaze","leeCaps,firGaps","floeRelief","frostShelves","treadBreak","cutBanks","ridgeCrowns","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
+    if(["boughTips","rutGlaze","leeCaps,firGaps","floeRelief","frostShelves","treadBreak","cutBanks","ridgeCrowns","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
       for(const t of scene==="chase"?[.4,2.6,4.9,6]:[5,8.1,10.4,12,12.8]){
         const still=await page.evaluate(({scene,t})=>{
           const boxes=views.map(v=>v.ownerDocument.querySelector('#layers input[name="'+(scene==="rally"?"blur":"motion")+'"]'));

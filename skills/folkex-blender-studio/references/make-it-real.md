@@ -494,6 +494,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Forest openings along drainage lines.** Enable forestPatches on the linked stand. The last argument of montaneStands uses forestPatch with bank-relative x, height, route distance and the seeded field. Keep the active bed triangles fixed across the visibility switch. [See 0.191.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v191).
 
+**Forked boughs and snow pockets.** Append the fork boolean to sprays or nursery.update. Use branchMesh(T, kind, shaped, true) for a static crown. Widths in forkBoughs are fractions of tree height. Reuse the returned mesh across instances. [See 0.192.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v192).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -282,3 +282,17 @@ test("forest patches leave openings in active drainage strips",async()=>{
   }
   assert.ok(core.length>20&&open.length>20);
 });
+
+import {forkBoughs} from "../skills/folkex-blender-studio/scripts/woodland.mjs";
+test("forked tips preserve source points, colours and centreline",async()=>{
+  const {branchData}=await import("../skills/folkex-blender-studio/scripts/woodland.mjs");
+  for(const kind of [0,2,11,12,13]){
+    const source=branchData(kind,kind<8),sprays=forkBoughs(source);
+    assert.deepEqual(sprays,forkBoughs(source));
+    assert.ok(sprays.pos.length>=source.pos.length&&sprays.pos.length<source.pos.length*1.4);
+    assert.equal(sprays.colors.length,sprays.pos.length);
+    const vertices=new Set();
+    for(let i=0;i<sprays.pos.length;i+=3)vertices.add(sprays.pos.slice(i,i+3).join());
+    for(let i=0;i<source.pos.length;i+=3)assert.ok(vertices.has(source.pos.slice(i,i+3).join()));
+  }
+});

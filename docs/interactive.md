@@ -169,6 +169,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.189.0](#v189) | Fracture patina and moisture at the inlet | [Still](preview/mir-189.png) · [Movie](video/mir-189.mp4?raw=1) | 10.1 → 10.0 |
 | [0.190.0](#v190) | Heat tint, painted wings and canopy reflections | [Still](preview/mir-190.png) · [Movie](video/mir-190.mp4?raw=1) | 10.1 → 13.3 |
 | [0.191.0](#v191) | Forest openings along drainage lines | [Still](preview/mir-191.png) · [Movie](video/mir-191.mp4?raw=1) | 10.1 → 10.1 |
+| [0.192.0](#v192) | Forked boughs and snow pockets | [Still](preview/mir-192.png) · [Movie](video/mir-192.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -8015,5 +8016,78 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `forestPatches` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check191 7bb0a97a0327 0.191.0 9.8 forestPatches`.
 
 ![Forest openings along drainage lines at 9.8 s, 0.190.0 left and 0.191.0 right](preview/mir-191.png)
+
+</details>
+
+<a id="v192"></a>
+
+## 0.192.0 · Forked boughs and snow pockets
+
+[![Original and fully enhanced rally](preview/mir-192-before-after.png)](video/mir-192-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-192-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-192.mp4?raw=1)** · 0.191.0 → 0.192.0 · Still at 8.1 s.
+
+Forked long outer edges on near crowns. A shared branch profile carries the snow load and wind phase through the winter detail transition, including the depth pass. Watch the gaps at the fir tips, the snow above the branch and the shaded underside as the car passes.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.191.0 | 3.3 | 6.7 | 0 / 5351 | 2,548,953 | 317 | 46.4% |
+| 0.192.0 | 3.4 | 6.7 | 0 / 4886 | 2,645,103 | 317 | 46.7% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.191.0 | 1 | 3.3 | 6.7 | 0 / 5351 | 46.4% |
+| 0.191.0 | 2 | 3.3 | 6.7 | 0 / 5125 | 41.3% |
+| 0.191.0 | 3 | 3.4 | 6.8 | 7 / 4470 | 53.4% |
+| 0.192.0 | 1 | 3.3 | 6.7 | 0 / 5519 | 35.0% |
+| 0.192.0 | 2 | 3.4 | 6.7 | 0 / 4886 | 46.7% |
+| 0.192.0 | 3 | 3.4 | 6.8 | 1 / 4387 | 57.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1088 frames) · Medium 6.7 ms (1053 frames) · High 6.8 ms (912 frames) · Ultra 6.8 ms (903 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.7 ms with 0 late intervals in 5097. Tier counts {'high': 5097}.
+
+[5 s](preview/mir-192-at-5.png) · [9.5 s](preview/mir-192-at-9.5.png) · [10.4 s](preview/mir-192-at-10.4.png) · [12.8 s](preview/mir-192-at-12.8.png) · [16.7 s](preview/mir-192-at-16.7.png) · [Without motion blur at 5 s](preview/mir-192-sharp-5.png) · [Without motion blur at 8.1 s](preview/mir-192-sharp-8.1.png) · [Without motion blur at 12.8 s](preview/mir-192-sharp-12.8.png) · [Chase 7.35 s](preview/mir-192-chase-7.35.png)
+
+At 8.1 s, 144,362 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+After preset and layer cycling, cold return: 13 s changed 2 channels, peak 1, first byte 1622946, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 10 input colour channels (peak 0.000488281) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 1 and for a restored switch was 1.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, frostShelves 6.7, reflection 3.4, shadows 6.8, spray 6.7, blur 6.8, floeRelief 6.7, all 6.7. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.192 on this route · [High pair](preview/mir-192-from-185.png) · [20-second replay](video/mir-192-from-185.mp4?raw=1)
+
+The independent single-crown probe swept from 112 to 208 m in two-metre increments and back, using two fixed wind phases at 0 and 6 s. A 168 by 192 pixel target recorded coverage and mean summed RGB for both the colour material and the depth material. All 192 return positions across the two phases and both options reproduced their outward readings. With the new tips, the largest relative change between successive occupancy counts in either direction was 1.15% at 0 s and 1.08% at 6 s. Both materials retained nonzero coverage. These readings describe the caster silhouette. The winter shadows are visible in the paired driving capture.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 6.9 | 0 / 4155 | high 4155 | 2,006,528 |
+| 40 | 7.0 | 1 / 4272 | high 4272 | 2,006,528 |
+| 60 | 6.7 | 1 / 4654 | high 4654 | 2,006,528 |
+| 80 | 6.7 | 0 / 4657 | high 4657 | 2,006,528 |
+| 100 | 6.9 | 1 / 4451 | high 4451 | 2,006,528 |
+| 120 | 6.8 | 1 / 4443 | high 4443 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `boughTips` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check192 6421da334520 0.192.0 8.1 boughTips`.
+
+![Forked boughs and snow pockets at 8.1 s, 0.191.0 left and 0.192.0 right](preview/mir-192.png)
 
 </details>

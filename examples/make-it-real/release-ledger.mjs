@@ -17381,5 +17381,155 @@ export const releases=[
         "frames": 460
       }
     ]
+  },
+  {
+    "id": "192",
+    "topic": "Ice Run",
+    "name": "Forked boughs and snow pockets",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.192.0",
+    "before": "0.191.0",
+    "after": "0.192.0",
+    "note": "Forked long outer edges on near crowns. A shared branch profile carries the snow load and wind phase through the winter detail transition, including the depth pass.",
+    "tip": "Watch the gaps at the fir tips, the snow above the branch and the shaded underside as the car passes.",
+    "base": "6421da334520",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.3,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 5351
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4886
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5351,
+          "systemBusy": 46.4
+        },
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5125,
+          "systemBusy": 41.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 7,
+          "frames": 4470,
+          "systemBusy": 53.4
+        }
+      ],
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5519,
+          "systemBusy": 35
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4886,
+          "systemBusy": 46.7
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 4387,
+          "systemBusy": 57.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 317,
+        "triangles": 2548953,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 317,
+        "triangles": 2645103,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 5097
+      },
+      "intervals": 5097,
+      "median": 3.3,
+      "p95": 6.7,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1088
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 1053
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.8,
+        "frames": 912
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 903
+      }
+    ]
   }
 ];

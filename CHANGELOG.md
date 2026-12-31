@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.192.0 · Forked boughs and snow pockets · 31 December 2026
+
+- Forked long outer edges on near crowns. A shared branch profile carries the snow load and wind phase through the winter detail transition, including the depth pass.
+- [Matched image, film and timings](docs/interactive.md#v192).
+
 ## 0.191.0 · Forest openings along drainage lines · 31 December 2026
 
 - Grouped age classes using a shared slope and moisture field. Broader overlapping crowns occupy sheltered ground while open gullies expose the underlying stone.

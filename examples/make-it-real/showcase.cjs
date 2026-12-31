@@ -172,9 +172,15 @@ async function render(scene, dir, take) {
 async function run() {
   const args = process.argv.slice(2);
   const gallery = args.includes("--gallery");
-  const [source, output, route] = args.filter(arg => arg !== "--gallery");
+  const [source, output, route, focus] = args.filter(arg => arg !== "--gallery");
   if (!source || !output || (route && !Object.hasOwn(routes, route)))
-    throw Error("Usage: node showcase.cjs DEMO_FOLDER NEW_FOLDER [chase|coast|rally] [--gallery]");
+    throw Error("Usage: node showcase.cjs DEMO_FOLDER NEW_FOLDER [chase|coast|rally] [--gallery] [focusSeconds]");
+  if (focus !== undefined) {
+    const t = Number(focus);
+    if (!route || !Number.isFinite(t) || t < 0 || t >= 20) throw Error("Expected one route and a pose in [0,20)");
+    const start = Math.max(0, Math.min(12, t - 4));
+    routes[route] = {start, poster: Math.min(frames - 1, Math.round((t - start) * fps))};
+  }
   const scenes = route ? [route] : Object.keys(routes);
   const records = [];
   const root = path.resolve(output);

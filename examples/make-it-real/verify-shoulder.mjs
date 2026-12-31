@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import assert from "node:assert/strict";
 import * as T from "three";
-import {highlands, ridgeline, riverScarps, bankShoulder, splitSpur, blockReturns, bedding, bankForms}
+import {highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, blockReturns, bedding, bankForms}
   from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 
@@ -68,6 +68,33 @@ try {
   assert.deepEqual(spur.index.array,blocks.index.array);
   assert.throws(()=>splitSpur(wall,bend,blocks,1103,1),RangeError);
   console.log(JSON.stringify({deep,raised}));
+  const cut=plateScars(T,wall,bend,spur,[691,754,1103,1992,2336]);
+  const face=cut.geometry,points=face.attributes.position;
+  assert.ok(points.count>q.count);
+  for(let i=0;i<points.count;i++){
+    const d=-points.getZ(i),x=points.getX(i),y=points.getY(i);
+    assert.ok(Number.isFinite(d+x+y)&&Math.abs(x-bend(d))>=23.499);
+  }
+  const edges=new Map();
+  for(let k=0;k<face.index.count;k+=3)for(let j=0;j<3;j++){
+    const a=face.index.getX(k+j),b=face.index.getX(k+(j+1)%3);
+    const key=Math.min(a,b)*1000000+Math.max(a,b);
+    edges.set(key,(edges.get(key)||0)+1);
+  }
+  for(const [edge,count] of edges){
+    assert.ok(count===1||count===2);
+    if(edge%1000000>=q.count)assert.equal(count,2);
+  }
+  let prefix=0;
+  for(const {start,end,stride} of wall.ranges){
+    cut.range(prefix);
+    assert.equal(face.index.getX(face.drawRange.start),start);
+    prefix+=((end-start)/stride-1)*(stride-1)*6;
+  }
+  cut.range(prefix);assert.equal(face.drawRange.count,0);
+  assert.throws(()=>cut.range(1),RangeError);
+  console.log(JSON.stringify({sharedEdges:edges.size,extra:points.count-q.count}));
+  cut.dispose();
   spur.dispose();
   blocks.dispose();
   const roots=shelfRoots(T,wall,bend);

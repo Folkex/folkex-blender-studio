@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.187.0 · Dipping fracture planes on both banks · 31 December 2026
+
+- Broke the right bank into leaning plates, cut intersecting grooves across the left spur and turned fallen slabs along local bedding.
+- [Matched image, film and timings](docs/interactive.md#v187).
+
 ## 0.186.0 · A divided crest at the left bend · 30 December 2026
 
 - Carved an oblique saddle in the leading fin. A lower lip exposes the rear rib as the aircraft approaches the left bend.

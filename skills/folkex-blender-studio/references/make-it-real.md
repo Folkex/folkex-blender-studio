@@ -484,6 +484,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **A divided crest at the left bend.** Call splitSpur(wall, bend, source, station, side) on the joined, fractured geometry. The returned clone owns its buffers. Resample shelfRoots on this surface and carry the current draw range when switching. Dispose the clone with the scene. [See 0.186.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v186).
 
+**Dipping fracture planes on both banks.** Use plateScars on a complete indexed wall and select site stations. Reuse edge midpoints on adjacent faces. Translate the source draw range with range(first), then update shelfRoots from the refined mesh. Retain the original lip triangles for the debris anchors. [See 0.187.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v187).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -49,7 +49,7 @@ async function main(){
           readings.push(window.machineTimes());
           ms.sort((a,b)=>a-b);
           const intervals=ms.length;
-          windows.push({end:20*i,intervals,levels,p95:+ms[Math.ceil(.95*intervals)-1].toFixed(1),
+          windows.push({end:20*i,intervals,levels,p95Raw:ms[Math.ceil(.95*intervals)-1],p95:+ms[Math.ceil(.95*intervals)-1].toFixed(1),
             missed:ms.filter(v=>v>1000/60).length,...d.resources()});
         }
         play.click();d.seek(true,6);d.seek(false,6);

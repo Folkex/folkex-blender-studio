@@ -16631,5 +16631,155 @@ export const releases=[
         "frames": 392
       }
     ]
+  },
+  {
+    "id": "187",
+    "topic": "Mountain pursuit",
+    "name": "Dipping fracture planes on both banks",
+    "demo": "chase",
+    "time": 14.25,
+    "release": "0.187.0",
+    "before": "0.186.0",
+    "after": "0.187.0",
+    "note": "Broke the right bank into leaning plates, cut intersecting grooves across the left spur and turned fallen slabs along local bedding.",
+    "tip": "Follow the right edge at 14.25 s. Check the nearby cut below the left shoulder at 7.7 s and the plate fan below the right bank at 4.9 s.",
+    "base": "268233b2939f",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10.1,
+        "p95Ms": 16.7,
+        "overBudget": 108,
+        "frames": 1763
+      },
+      {
+        "medianMs": 10.1,
+        "p95Ms": 16.6,
+        "overBudget": 89,
+        "frames": 1785
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 4,
+          "frames": 2829,
+          "systemBusy": 50.4
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 116,
+          "frames": 1847,
+          "systemBusy": 73
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.7,
+          "overBudget": 108,
+          "frames": 1763,
+          "systemBusy": 80.5
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 9,
+          "frames": 2244,
+          "systemBusy": 72
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.6,
+          "overBudget": 89,
+          "frames": 1785,
+          "systemBusy": 78.8
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.6,
+          "overBudget": 67,
+          "frames": 1781,
+          "systemBusy": 81.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 232,
+        "triangles": 2642633,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 233,
+        "triangles": 2711943,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1485
+      },
+      "intervals": 1485,
+      "median": 13.3,
+      "p95": 16.7,
+      "missed": 159
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 4353,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 596
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 576
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.8,
+        "frames": 271
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20,
+        "frames": 251
+      }
+    ]
   }
 ];

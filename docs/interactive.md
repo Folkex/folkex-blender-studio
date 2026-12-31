@@ -164,6 +164,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.184.0](#v184) | Powder, compacted tracks and clear ice | [Still](preview/mir-184.png) · [Movie](video/mir-184.mp4?raw=1) | 9.9 → 10.0 |
 | [0.185.0](#v185) | Physical surface sizes across three routes | [Still](preview/mir-185.png) · [Movie](video/mir-185.mp4?raw=1) | 13.4 → 13.4 |
 | [0.186.0](#v186) | A divided crest at the left bend | [Still](preview/mir-186.png) · [Movie](video/mir-186.mp4?raw=1) | 19.9 → 16.7 |
+| [0.187.0](#v187) | Dipping fracture planes on both banks | [Still](preview/mir-187.png) · [Movie](video/mir-187.mp4?raw=1) | 16.7 → 16.6 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -7613,5 +7614,82 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `splitSpur` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check186 2c6068a6db3d 0.186.0 7.7 splitSpur`.
 
 ![A divided crest at the left bend at 7.7 s, 0.185.0 left and 0.186.0 right](preview/mir-186.png)
+
+</details>
+
+<a id="v187"></a>
+
+## 0.187.0 · Dipping fracture planes on both banks
+
+[![Original and fully enhanced chase](preview/mir-187-before-after.png)](video/mir-187-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-187-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-187.mp4?raw=1)** · 0.186.0 → 0.187.0 · Still at 14.25 s.
+
+Broke the right bank into leaning plates, cut intersecting grooves across the left spur and turned fallen slabs along local bedding. Follow the right edge at 14.25 s. Check the nearby cut below the left shoulder at 7.7 s and the plate fan below the right bank at 4.9 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.186.0 | 10.1 | 16.7 | 108 / 1763 | 2,642,633 | 232 | 80.5% |
+| 0.187.0 | 10.1 | 16.6 | 89 / 1785 | 2,711,943 | 233 | 78.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 14.25 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 4353 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.186.0 | 1 | 6.7 | 10.1 | 4 / 2829 | 50.4% |
+| 0.186.0 | 2 | 10.0 | 16.7 | 116 / 1847 | 73.0% |
+| 0.186.0 | 3 | 10.1 | 16.7 | 108 / 1763 | 80.5% |
+| 0.187.0 | 1 | 9.9 | 13.4 | 9 / 2244 | 72.0% |
+| 0.187.0 | 2 | 10.1 | 16.6 | 89 / 1785 | 78.8% |
+| 0.187.0 | 3 | 10.1 | 16.6 | 67 / 1781 | 81.6% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (596 frames) · Medium 10.0 ms (576 frames) · High 16.8 ms (271 frames) · Ultra 20.0 ms (251 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 159 late intervals in 1485. Tier counts {'high': 1485}.
+
+[4.9 s](preview/mir-187-at-4.9.png) · [6 s](preview/mir-187-at-6.png) · [7.7 s](preview/mir-187-at-7.7.png) · [12 s](preview/mir-187-at-12.png) · [16.7 s](preview/mir-187-at-16.7.png) · [clay 7.7 s before](preview/mir-187-clay-7.7-0.png) · [clay 7.7 s after](preview/mir-187-clay-7.7-1.png) · [clay 14.25 s before](preview/mir-187-clay-14.25-0.png) · [clay 14.25 s after](preview/mir-187-clay-14.25-1.png) · [depth 7.7 s before](preview/mir-187-depth-7.7-0.png) · [depth 7.7 s after](preview/mir-187-depth-7.7-1.png) · [depth 14.25 s before](preview/mir-187-depth-14.25-0.png) · [depth 14.25 s after](preview/mir-187-depth-14.25-1.png)
+
+At 14.25 s, 52,337 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The mesh check counts shared edges and tests every site boundary for culling. The deposit test compares all three families against their original barycentric centres.
+
+Verified 16,093 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000169 m.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 28,304 input colour channels (peak 0.0117188) and 2,079 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.4, crownBudget 13.3, forest 10, river 6.7, light 13.2, motion 13.3, film 13.4, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.185 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.185 to 0.187 on this route · [High pair](preview/mir-187-from-185.png) · [20-second replay](video/mir-187-from-185.mp4?raw=1)
+
+Refinement added 26,419 shared vertex positions across five sites. Mesh tests checked 121,135 edges and complete-site draw offsets. Each new edge has two adjacent triangles. The minimum clearance of all transformed fragments was 23.179 m, compared with 23.151 m before. All 999 centres retained their anchors.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.4 | 44 / 2058 | high 2058 | 73,301,376 |
+| 40 | 16.6 | 86 / 1779 | high 1779 | 73,301,376 |
+| 60 | 16.6 | 78 / 1938 | high 1938 | 73,301,376 |
+| 80 | 16.6 | 85 / 1976 | high 1976 | 73,301,376 |
+| 100 | 13.4 | 52 / 2094 | high 2094 | 73,301,376 |
+| 120 | 10.1 | 5 / 2561 | high 2561 | 73,301,376 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `plateScars` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check187 268233b2939f 0.187.0 14.25 plateScars`.
+
+![Dipping fracture planes on both banks at 14.25 s, 0.186.0 left and 0.187.0 right](preview/mir-187.png)
 
 </details>

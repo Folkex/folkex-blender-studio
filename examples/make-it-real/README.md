@@ -916,7 +916,11 @@ The 1080 × 720 still shows two 540 × 720 crops. The 810 × 1080 film runs for 
 3. After review, copy each approved PNG into <code>docs/preview/</code> and MP4 into <code>docs/video/</code> under its existing name. A complete run produces a new [showcase.json](showcase.json) in the output folder. Copy it beside the script after checking the three comparison records and package version. Keep intermediate frames, local paths and encoder logs out of Git.
 4. Run <code>python -m unittest discover -s tests -p "test_gallery.py"</code>. Confirm all three links in the rendered README. Preserve the original evidence and technical timings for each release.
 
-### Release comparisons
+### Choosing the public reveal
+
+For a single game, pass an optional focus time in seconds to the capture script. For example, run `node examples/make-it-real/showcase.cjs build/game build/reveal187 chase 14.25` with the matching game in the source directory and a new output folder. The eight-second reveal centres that pose when possible, stays inside the 20-second route and keeps the same crop for both looks. The default three-route gallery keeps its editorial poses. The sustained measurement file also records p95Raw in milliseconds for comparisons before rounding.
+
+## Release comparisons
 
 Use the dependencies under Interactive review plus an FFmpeg build with libx264 and MJPEG decoding on PATH or in `FFMPEG`. From the root run the command below against a trusted local checkout with the earlier commit in its history. Replace the arguments after the script name with those supplied for each [release](../../docs/interactive.md#release-comparisons). The earlier scene and its local imports are read from Git. Both views share the same installed Three.js version. Always use an unused output folder.
 

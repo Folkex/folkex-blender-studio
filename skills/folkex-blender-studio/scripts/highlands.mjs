@@ -992,6 +992,87 @@ export function blockReturns(T,wall,bend,base){
 
 // Project the backslope onto the actual bedded bank triangles. Unlike the
 // analytic terrain sampler, these include the local ribs and bench offsets.
+// Break large rock planes along a dipping joint. Each edge receives one
+// shared midpoint, even on the boundary of a neighbouring refined triangle.
+// The first six rows and their barycentric debris anchors stay unchanged.
+export function plateScars(T,wall,bend,base,sites){
+  const p=Array.from(base.attributes.position.array),c=Array.from(base.attributes.color.array);
+  const noise=field(187),selected=new Set(sites),offsets=new Map(),indices=[];
+  let offset=0;
+  for(const {at,start,end,stride,side} of wall.ranges){
+    offsets.set(offset,indices.length);
+    const length=((end-start)/stride-1)*(stride-1)*6;
+    let faces=Array.from(base.index.array.subarray(offset,offset+length));
+    offset+=length;
+    if(selected.has(at)){
+      const weight=new Map();
+      for(let i=start;i<end;i++){
+        const j=(i-start)%stride,k=i*3;
+        const w=Math.max(0,Math.min(1,(j-6)*.58,(14-j)*.6,(p[k+1]-1)*.14));
+        weight.set(i,w);
+        if(!w||side<0)continue;
+        const d=-p[k+2],r=side*(p[k]-bend(d)),y=p[k+1];
+        const u=d-at+.4*y-.27*r;
+        const cleft=Math.max(0,1-Math.abs(u+16)/8);
+        const nose=Math.max(0,1-Math.abs(u+24)/7);
+        const slip=Math.floor((u+2.4)/6.7);
+        const retreat=4*(noise(at,slip)-.46)+cleft*7-nose*3;
+        p[k]=bend(d)+side*Math.max(23.5,r+w*retreat);
+        p[k+1]=y-w*(9*cleft+retreat*.69-2.3*nose);
+        const value=1-.28*w*cleft;
+        for(let j=0;j<3;j++)c[k+j]*=value;
+      }
+      for(const pitch of [5.2,2.9,1.85]){
+        const cache=new Map(),next=[];
+        function mid(i,j){
+          const lo=Math.min(i,j),hi=Math.max(i,j),key=lo*1000000+hi;
+          if(cache.has(key))return cache.get(key);
+          const a=i*3,b=j*3,w=(weight.get(i)+weight.get(j))*.5;
+          if(w<.18||Math.hypot(p[a]-p[b],p[a+1]-p[b+1],p[a+2]-p[b+2])<pitch)return -1;
+          const d=-(p[a+2]+p[b+2])*.5,y=(p[a+1]+p[b+1])*.5;
+          const r=side*((p[a]+p[b])*.5-bend(d));
+          const plane=d+.32*y+side*.39*r;
+          const seam=plane/5.6+.22*noise(.26*d,.25*y);
+          const groove=Math.max(0,1-6*Math.abs(seam-Math.round(seam)));
+          const tilt=noise(Math.floor(seam),Math.floor((y-.27*r)/3.1))-.5;
+          const lip=noise(.84*r+.32*d,y*.48)-.5;
+          const drop=w*pitch*(.38*groove+.21*tilt+.16*lip);
+          const retreat=w*pitch*(.37*groove+.34*tilt+.19*lip);
+          const k=p.length/3;
+          p.push(bend(d)+side*Math.max(23.5,r+retreat),y-drop,-d);
+          const cast=1+w*(.13*tilt-.24*groove);
+          for(let j=0;j<3;j++)c.push(.5*(c[a+j]+c[b+j])*cast);
+          weight.set(k,w);cache.set(key,k);return k;
+        }
+        for(let i=0;i<faces.length;i+=3){
+          const a=faces[i],b=faces[i+1],d=faces[i+2];
+          const x=mid(a,b),y=mid(b,d),z=mid(d,a);
+          if(x>=0&&y>=0&&z>=0)next.push(a,x,z,x,b,y,z,y,d,x,y,z);
+          else if(x>=0&&y>=0)next.push(a,x,d,x,y,d,x,b,y);
+          else if(y>=0&&z>=0)next.push(b,y,a,y,z,a,y,d,z);
+          else if(z>=0&&x>=0)next.push(d,z,b,z,x,b,z,a,x);
+          else if(x>=0)next.push(a,x,d,x,b,d);
+          else if(y>=0)next.push(b,y,a,y,d,a);
+          else if(z>=0)next.push(d,z,b,z,a,b);
+          else next.push(a,b,d);
+        }
+        faces=next;
+      }
+    }
+    for(const id of faces)indices.push(id);
+  }
+  if(offset!==base.index.count)throw RangeError("Expected contiguous river sections");
+  offsets.set(offset,indices.length);
+  const g=new T.BufferGeometry();
+  g.setAttribute("position",new T.Float32BufferAttribute(p,3));
+  g.setAttribute("color",new T.Float32BufferAttribute(c,3));
+  g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+  return {geometry:g,range(first){
+    if(!offsets.has(first))throw RangeError("Expected a whole site");
+    const begin=offsets.get(first);g.setDrawRange(begin,g.index.count-begin);
+  },dispose(){g.dispose()}};
+}
+
 // A saddle cuts across the exposed crest and dies out above the rooted lip.
 // Stations belong to the host. Work in bank-relative metres as the river bends.
 export function splitSpur(wall,bend,base,station,side){
@@ -1086,7 +1167,7 @@ export function bankShoulder(T,wall,terrain,bend){
 
 // Attach fragments at exact barycentric points on the host wall. Both distance
 // tiers share that surface. A buried centre keeps the fragment intersecting it.
-export function bankFragments(T,wall,bend,material,grade=-1,drainage=false){
+export function bankFragments(T,wall,bend,material,grade=-1,drainage=false,plates=false){
   if(![-1,0,1,2].includes(grade))throw RangeError("Unknown deposit grade");
   const g=wall.root.geometry,p=g.attributes.position;
   const rand=field(142),o=new T.Object3D(),anchor=new T.Vector3(),blocks=[];
@@ -1140,6 +1221,16 @@ export function bankFragments(T,wall,bend,material,grade=-1,drainage=false){
             if(!grade)o.scale.multiplyScalar(.62+lee*.5);
             if(grade===1)o.scale.y*=.76+.21*up;
             tint*=.78+.28*up-.19*lee+.18*Number(grade===1);
+            if(plates&&side>0){
+              const faceDip=.22+tilt+.17*joint;
+              o.rotation.x+=faceDip;
+              o.rotation.z+=.22*rake;
+              if(grade){
+                o.scale.z*=1.24+.18*lee;
+                o.scale.y*=.71+.15*up;
+              }else o.scale.multiplyScalar(.66+.18*lee);
+              tint*=.88+.24*lee;
+            }
           }
           o.updateMatrix();
           blocks.push([o.matrix.clone(),tint,span]);

@@ -184,6 +184,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.204.0](#v204) | Stone beds that end at a fault | [Still](preview/mir-204.png) · [Movie](video/mir-204.mp4?raw=1) | 26.8 → 26.7 |
 | [0.205.0](#v205) | Stone and silt at the waterline | [Still](preview/mir-205.png) · [Movie](video/mir-205.mp4?raw=1) | 13.4 → 16.5 |
 | [0.206.0](#v206) | Dark nozzle collars and weathered paint | [Still](preview/mir-206.png) · [Movie](video/mir-206.mp4?raw=1) | 16.9 → 20.0 |
+| [0.207.0](#v207) | Wooded benches and open chutes | [Still](preview/mir-207.png) · [Movie](video/mir-207.mp4?raw=1) | 20.0 → 16.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -9430,5 +9431,98 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `wearZones` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check206 78785d87e7b6 0.206.0 2.6 wearZones`.
 
 ![Dark nozzle collars and weathered paint at 2.6 s, 0.205.0 left and 0.206.0 right](preview/mir-206.png)
+
+</details>
+
+<a id="v207"></a>
+
+## 0.207.0 · Wooded benches and open chutes
+
+[![Original and fully enhanced chase](preview/mir-207-before-after.png)](video/mir-207-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-207-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-207.mp4?raw=1)** · 0.206.0 → 0.207.0 · Still at 9.8 s.
+
+Grouped dark adult stands on the sheltered side and shorter crowns along broken edges. The paired gullies and steepest terrain remain bare. Trace the break between stand and chute at 7.95 and 9.8 s. Compare the canopy alone against the terrain at two distances.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.206.0 | 13.3 | 20.0 | 353 / 1462 | 3,039,572 | 270 | 83.5% |
+| 0.207.0 | 13.3 | 16.7 | 212 / 1562 | 3,179,657 | 272 | 80.3% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.206.0 | 1 | 10.1 | 16.6 | 86 / 1724 | 79.2% |
+| 0.206.0 | 2 | 13.3 | 20.0 | 353 / 1462 | 83.5% |
+| 0.206.0 | 3 | 13.3 | 20.0 | 343 / 1513 | 81.5% |
+| 0.207.0 | 1 | 13.3 | 16.7 | 168 / 1587 | 83.0% |
+| 0.207.0 | 2 | 13.3 | 16.7 | 212 / 1562 | 80.3% |
+| 0.207.0 | 3 | 13.4 | 19.9 | 353 / 1411 | 84.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (531 frames) · Medium 13.3 ms (416 frames) · High 20.1 ms (258 frames) · Ultra 20.1 ms (237 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 113 late intervals in 2040. Tier counts {'high': 840, 'medium': 1200}.
+
+[2.6 s](preview/mir-207-at-2.6.png) · [7.95 s](preview/mir-207-at-7.95.png) · [16.7 s](preview/mir-207-at-16.7.png) · [grove 2.6 s before](preview/mir-207-grove-2.6-0.png) · [grove 2.6 s after](preview/mir-207-grove-2.6-1.png) · [grove 7.95 s before](preview/mir-207-grove-7.95-0.png) · [grove 7.95 s after](preview/mir-207-grove-7.95-1.png) · [grove 9.8 s before](preview/mir-207-grove-9.8-0.png) · [grove 9.8 s after](preview/mir-207-grove-9.8-1.png) · [grove 16.7 s before](preview/mir-207-grove-16.7-0.png) · [grove 16.7 s after](preview/mir-207-grove-16.7-1.png)
+
+At 9.8 s, 29,489 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Chase cold repeat in a fresh browser recorded 13 s changed 1483 channels, peak 1, first byte 37510, PNG equality false. Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 83 registered owners. Counts do not measure total GPU memory.
+
+Verified 15,521 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000156 m.
+
+Projected opaque crown coverage against the bank in a 640 x 360 diagnostic. Counts by camera range below 100 m, 100 to 235 m and beyond 235 m.
+
+| Pose | Before | After |
+| --- | --- | --- |
+| 2.6 s | 3744 / 20093 / 4544 | 5212 / 27589 / 2634 |
+| 6 s | 332 / 15239 / 5897 | 173 / 23219 / 7261 |
+| 7.95 s | 0 / 7080 / 2612 | 0 / 14935 / 2459 |
+| 9.8 s | 0 / 4191 / 5461 | 75 / 14701 / 5723 |
+| 16.7 s | 4093 / 14352 / 3050 | 5203 / 19604 / 3065 |
+
+After preset and layer cycling, cold return: 13 s changed 1231 channels, peak 1, first byte 37510, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 0 input colour channels (peak 0) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, crownBudget 10, forest 10, river 6.7, light 13.4, motion 16.5, film 16.4, all 16.6. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.200 to 0.207 on this route · [High pair](preview/mir-207-from-200.png) · [20-second replay](video/mir-207-from-200.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 16.6, 16.6, 16.5, 16.7, 13.4, 13.4 ms. Machine load can differ between passes.
+
+Across both Auto passes 10 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+The first export skipped the isolated canopy. A second capture with the diagnostic switch corrected matched all four paired stills and the projected tree measurements exactly. Root checks sampled 15,521 placements on the revised banks.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.4 | 44 / 2120 | high 2120 | 75,572,712 |
+| 40 | 16.5 | 58 / 1997 | high 1997 | 75,572,712 |
+| 60 | 13.4 | 46 / 2047 | high 2047 | 75,572,712 |
+| 80 | 16.6 | 78 / 1982 | high 1562, medium 420 | 75,572,712 |
+| 100 | 13.4 | 26 / 2163 | high 2163 | 75,572,712 |
+| 120 | 16.7 | 114 / 2089 | high 1669, medium 420 | 75,572,712 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `forestBelt` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check207 905c119a495d 0.207.0 9.8 forestBelt`.
+
+![Wooded benches and open chutes at 9.8 s, 0.206.0 left and 0.207.0 right](preview/mir-207.png)
 
 </details>

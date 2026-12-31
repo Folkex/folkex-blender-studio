@@ -1,4 +1,4 @@
-# Folkex Studio · candidate 0.206.0
+# Folkex Studio · candidate 0.207.0
 
 [Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. The [0.200 visual index](make-it-real-200.md) links all 15 upgrades and their individual measurements.
 
@@ -8,9 +8,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.206.0](interactive.md#v206) · [0.200 validation on three routes](interactive.md#0200-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.207.0](interactive.md#v207) · [0.200 validation on three routes](interactive.md#0200-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.206.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [170 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.200 offline gallery with 35 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.207.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [171 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.200 offline gallery with 35 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |

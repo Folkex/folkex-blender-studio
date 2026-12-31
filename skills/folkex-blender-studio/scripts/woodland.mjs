@@ -1121,7 +1121,20 @@ export function forestPatch(x,y,d,noise){
   const rock=Math.min(1,Math.max(0,(rib-.62)*2.6));
   return edge*(1-stream)*(1-rock)*(.69+.31*shelterStrip(x,y,d));
 }
-export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked=false,patches=false){
+// Bank-relative gaps in metres. The two streams leave unplanted toes.
+export function forestBelt(x,y,d,up,n){
+  const pocket=forestPatch(x,y,d,n);
+  const long=n(x/87-d*.0027,d/164+7);
+  const core=n((x+.37*d)/32,d/51+.08*y);
+  const breakage=n(x/18,d/26);
+  const head=x>0&&Math.abs(d-1240)<108;
+  const drainage=head?Math.min(Math.abs(d-1220-.57*(x-42)+.22*y),
+    Math.abs(d-1271-.29*(x-42)+.22*y)):Infinity;
+  if(up<.62||Math.abs(x)<39||y<=4.5||drainage<9||(head&&x<94&&y<26))return 0;
+  const access=Math.min(1,(drainage-9)/14,(up-.62)*6.4);
+  return Math.max(0,Math.min(1,access*(.46*pocket+.64*long+.39*core+.19*breakage-.36)));
+}
+export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked=false,patches=false,belt=false){
   const parcels=new Map();
   const noise=field(seed),points=[],grades=new Map();
   const key=(x,z)=>Math.round(Math.fround(x)*8)+"/"+Math.round(Math.fround(z)*8);
@@ -1136,8 +1149,8 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
       const up=Math.abs(ab.cross(new T.Vector3(...c).sub(new T.Vector3(...a))).normalize().y);
       const cover=forestMargin(x,y,d,up,noise(x/47,d/87));
       const band=noise(x/49+9,d/83-2);
-      const lane=patches?forestPatch(x,y,d,noise):linked?shelterStrip(x,y,d):0;
-      const habitat=patches?.014+.46*lane*lane:linked?.024+.48*lane*lane:cohorts?.06+.26*band:.18;
+      const lane=belt?forestBelt(x,y,d,up,noise):patches?forestPatch(x,y,d,noise):linked?shelterStrip(x,y,d):0;
+      const habitat=belt?.88*lane*lane:patches?.014+.46*lane*lane:linked?.024+.48*lane*lane:cohorts?.06+.26*band:.18;
       if(cover*habitat<=noise(j,18))continue;
       for(let k=0;k<1+Math.floor(3*cover);k++){
         const [u,h,z]=scatterSite(a,b,c,noise(j,k+7),noise(j,k+33));
@@ -1145,9 +1158,9 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
         if(m<=.08)continue;
         const size=(k===0?12.5:4.6)+(3+7*m)*noise(i,k+12);
         const patch=noise((u-centre(-z))/49+9,-z/83-2);
-        const soil=patches?forestPatch(u-centre(-z),h,-z,noise):linked?shelterStrip(u-centre(-z),h,-z):patch;
+        const soil=belt?forestBelt(u-centre(-z),h,-z,up,noise):patches?forestPatch(u-centre(-z),h,-z,noise):linked?shelterStrip(u-centre(-z),h,-z):patch;
         if(linked&&soil<.09)continue;
-        const height=cohorts?cohortHeight(size,linked?.34*patch+.66*soil:patch,noise(j+37,k*13),m):size;
+        const height=cohorts?cohortHeight(belt?size*(.68+.68*soil):size,linked?.34*patch+.66*soil:patch,noise(j+37,k*13),m):size;
         if(height===0)continue;
         if(linked){
           // Limit aggregate projected crown area per 24 m cell as seen
@@ -1169,6 +1182,10 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
     c.r*=.59+.65*sun;c.g*=.78+.29*sun;c.b*=.63+.18*sun+.24*y/105;
     if(linked){
       const core=patches?forestPatch(x-centre(d),y,d,noise):shelterStrip(x-centre(d),y,d);
+      if(belt){
+        const shade=forestBelt(x-centre(d),y,d,.95,noise);
+        c.r*=1.12-.58*shade;c.g*=1.2-.53*shade;c.b*=1.17-.4*shade;
+      }
       c.r*=1.07-.58*core;c.g*=1.12-.48*core;c.b*=1.24-.54*core;
     }
     if(cohorts){
@@ -1176,7 +1193,7 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
       c.r*=.84+2.18*warm;c.g*=.81+.32*sun;c.b*=.94-.54*warm;
     }
   };
-  const group=woodland(T,points,{sideLimit:154,palette,breadth:patches?1.39:cohorts?1.16:1});
+  const group=woodland(T,points,{sideLimit:154,palette,breadth:belt?1.53:patches?1.39:cohorts?1.16:1});
   return {...group,count:points.length,grade:(x,z)=>grades.get(key(x,z))};
 }
 

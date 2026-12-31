@@ -12,7 +12,7 @@ const beds=bedding(valley,bend,true);
 beds.update(true,true,true);
 const banks=valley.root.children.slice(0,2);
 const linked=process.argv.includes("--linked");
-const stands=montaneStands(T,banks,bend,582,true,linked,process.argv.includes("--patches"));
+const stands=montaneStands(T,banks,bend,582,true,linked,process.argv.includes("--patches"),process.argv.includes("--belts"));
 if(process.argv.includes("--channels"))beds.update(true,true,true,true,process.argv.includes("--drainage"));
 const bins=new Map(),face=new T.Triangle(),q=new T.Vector3(),p=new T.Vector3();
 const key=(x,z)=>Math.floor(x/18)+"/"+Math.floor(z/18);
@@ -43,7 +43,7 @@ for(const mesh of stands.root.children){
       face.closestPointToPoint(p,q);
       closest=Math.min(closest,q.distanceTo(p));
     }
-    assert.ok(closest<.001&&p.y>4&&p.y<=103);
+    assert.ok(closest<(process.argv.includes("--belts")?.0002:.001)&&p.y>4&&p.y<=103);
     if(scale.y<5)low++;
     if(scale.y>16)tall++;
     maxDistance=Math.max(maxDistance,closest);tested++;

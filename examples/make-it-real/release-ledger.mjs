@@ -19637,5 +19637,156 @@ export const releases=[
         "frames": 238
       }
     ]
+  },
+  {
+    "id": "207",
+    "topic": "Mountain pursuit",
+    "name": "Wooded benches and open chutes",
+    "demo": "chase",
+    "time": 9.8,
+    "release": "0.207.0",
+    "before": "0.206.0",
+    "after": "0.207.0",
+    "note": "Grouped dark adult stands on the sheltered side and shorter crowns along broken edges. The paired gullies and steepest terrain remain bare.",
+    "tip": "Trace the break between stand and chute at 7.95 and 9.8 s. Compare the canopy alone against the terrain at two distances.",
+    "base": "905c119a495d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 20,
+        "overBudget": 353,
+        "frames": 1462
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 212,
+        "frames": 1562
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.6,
+          "overBudget": 86,
+          "frames": 1724,
+          "systemBusy": 79.2
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 20,
+          "overBudget": 353,
+          "frames": 1462,
+          "systemBusy": 83.5
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 20,
+          "overBudget": 343,
+          "frames": 1513,
+          "systemBusy": 81.5
+        }
+      ],
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 168,
+          "frames": 1587,
+          "systemBusy": 83
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 212,
+          "frames": 1562,
+          "systemBusy": 80.3
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 19.9,
+          "overBudget": 353,
+          "frames": 1411,
+          "systemBusy": 84.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 270,
+        "triangles": 3039572,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 272,
+        "triangles": 3179657,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 840,
+        "medium": 1200
+      },
+      "intervals": 2040,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 113
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 531
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 416
+      },
+      {
+        "level": "high",
+        "p95Ms": 20.1,
+        "frames": 258
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20.1,
+        "frames": 237
+      }
+    ]
   }
 ];

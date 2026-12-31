@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.207.0 · Wooded benches and open chutes · 31 December 2026
+
+- Grouped dark adult stands on the sheltered side and shorter crowns along broken edges. The paired gullies and steepest terrain remain bare.
+- [Matched image, film and timings](docs/interactive.md#v207).
+
 ## 0.206.0 · Dark nozzle collars and weathered paint · 31 December 2026
 
 - Separated the hot core from the darker segmented collar. Panel wear changes the paint response, while the car picks up salt near its wheel arches.

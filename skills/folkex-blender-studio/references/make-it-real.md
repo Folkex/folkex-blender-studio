@@ -528,6 +528,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Dark nozzle collars and weathered paint.** Pass age as the last weather.update argument with fitted panels. For aircraft, use the same flag as the fourth exhaust argument. Plume visibility remains independent. Keep car residue driven by the existing wheel samples. [See 0.206.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v206).
 
+**Wooded benches and open chutes.** Use the belt argument on montaneStands with linked and patches active. Evaluate forestBelt in bank-relative metres. Exclude steep normals and channels at both triangle selection and final root placement. Measure visible coverage separately from tree count. [See 0.207.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v207).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.214.0 · Clear central ice and pressure ridges · 31 December 2026
+
+- Opened a calmer centre between rough shoulders. Compressed tyre paths retain their occlusion, loose snow catches on the edges and the car reflection loses red saturation.
+- [Matched image, film and timings](docs/interactive.md#v214).
+
 ## 0.213.0 · Long swell, crossing ripples and eddies · 31 December 2026
 
 - Separated broad rollers from the short waves that break up highlights away from the sun path. River chop turns with the local channel.

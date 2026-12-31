@@ -91,3 +91,11 @@ test("snow softens only the receiving material and preserves the native return",
   }
   assert.throws(()=>snowPenumbra(""),/Incompatible/);
 });
+
+test("clear sheet uses the same pressure fields as the reflector",async()=>{
+  const {iceReliefGLSL}=await import("../skills/folkex-blender-studio/scripts/winter.mjs");
+  const window=iceReliefGLSL.split("float iceWindow")[1].split("return reach*opening")[0];
+  assert.match(window,/if\(calmIce\)/);
+  assert.match(window,/shoulder/);
+  assert.doesNotMatch(window,/gl_FragCoord|time|cameraPosition/);
+});

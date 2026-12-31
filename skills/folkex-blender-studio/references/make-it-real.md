@@ -542,6 +542,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Long swell, crossing ripples and eddies.** Enable crossSwell with waveFetch and waves on channelWater. Bind uCrossSwell alongside the sampled uRiverCenters in the valley. Retain projected filtering and the edge fallback where no reflection is available. [See 0.213.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v213).
 
+**Clear central ice and pressure ridges.** Enable calmIce with iceVeil in both road and mirror. Keep the road-relative coordinates and pressure sampler shared across passes. Use the live slip magnitude only for spray opacity. [See 0.214.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v214).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

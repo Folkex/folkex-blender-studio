@@ -20689,5 +20689,155 @@ export const releases=[
         "frames": 483
       }
     ]
+  },
+  {
+    "id": "214",
+    "topic": "Ice Run",
+    "name": "Clear central ice and pressure ridges",
+    "demo": "rally",
+    "time": 10.4,
+    "release": "0.214.0",
+    "before": "0.213.0",
+    "after": "0.214.0",
+    "note": "Opened a calmer centre between rough shoulders. Compressed tyre paths retain their occlusion, loose snow catches on the edges and the car reflection loses red saturation.",
+    "tip": "Follow both wheel marks from 8.1 to 12.8 s. Compare the red reflection, the dark tyre contact and the matte ridges with spray, blur and reflection isolated.",
+    "base": "f450199ef46f",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 16,
+        "frames": 3117
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.9,
+        "overBudget": 2,
+        "frames": 4325
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5015,
+          "systemBusy": 44.9
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.3,
+          "overBudget": 24,
+          "frames": 3081,
+          "systemBusy": 75.7
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 16,
+          "frames": 3117,
+          "systemBusy": 69.8
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.9,
+          "overBudget": 2,
+          "frames": 4325,
+          "systemBusy": 60.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4550,
+          "systemBusy": 49.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 9.7,
+          "overBudget": 1,
+          "frames": 3924,
+          "systemBusy": 55.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 322,
+        "triangles": 2780130,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 322,
+        "triangles": 2780130,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3460
+      },
+      "intervals": 3460,
+      "median": 6.6,
+      "p95": 10.1,
+      "missed": 7
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 9.9,
+        "frames": 826
+      },
+      {
+        "level": "medium",
+        "p95Ms": 12.9,
+        "frames": 584
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 572
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 597
+      }
+    ]
   }
 ];

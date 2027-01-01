@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.235.0 · Sheltered groves and open drainage channels · 1 January 2027
+
+- Shifted young trees from exposed ground into sheltered groups on the same mountain banks. Older crowns rise above a shorter fringe. The planted shelf and open channels remain distinct.
+- [Matched image, film and timings](docs/interactive.md#v235).
+
 ## 0.234.0 · Wet stone at the measured river edge · 1 January 2027
 
 - Sampled the meeting line of the terrain and the water on both sides of the river. Broken ripples and darker reflections follow the bank. Shallow grit settles on the flatter shelves.

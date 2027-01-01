@@ -588,6 +588,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Wet stone at the measured river edge.** Map the still water plane to the same local frame as the indexed banks. Rebuild bankContour when the active geometry changes. Supply its 65 width pairs from the camera window to uToeWidths. Enable footSilt on the rock and river passes together. [See 0.234.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v234).
 
+**Sheltered groves and open drainage channels.** Enable gullyShelter on the fully sculpted bank. Use the clumps option on montaneStands with the local centreline and seeded noise. Check supports on the active triangles before reducing the distance bands. Keep the total instance budget fixed. [See 0.235.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v235).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

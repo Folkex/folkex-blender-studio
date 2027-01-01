@@ -1209,7 +1209,17 @@ export function apronRoots(T,apron,centre,seed=222){
   }
   return roots;
 }
-export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked=false,patches=false,belt=false,apron=null){
+// Screen exposed drainage corridors and retain low growth at the grove edge.
+export function gullyShelter(x,y,d,up,n){
+  const fold=n((x-.56*d)/37+8,d/72+3);
+  const runoff=Math.abs(Math.sin(.042*d+.059*x+.024*y+1.28*fold));
+  const wet=Math.max(0,Math.min(1,(runoff-.16)*2.23));
+  return Math.max(0,Math.min(1,(up-.62)*5))*
+    Math.max(0,Math.min(1,(.84*fold+.57*n(x/20+3,d/29)-.18)*wet));
+}
+export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked=false,patches=false,belt=false,apron=null,clumps=false){
+  const pockets=[],openings=[];
+  let moved=0;
   const parcels=new Map();
   const noise=field(seed),points=[],grades=new Map();
   const key=(x,z)=>Math.round(Math.fround(x)*8)+"/"+Math.round(Math.fround(z)*8);
@@ -1247,10 +1257,32 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
           if(area+cover>(24/view)**2*(.15+.56*soil))continue;
           parcels.set(cell,area+cover);
         }
-        points.push([u,h,-z,height,up]);
+        let stature=height;
+        if(clumps&&belt){
+          const core=gullyShelter(u-centre(-z),h,-z,up,noise);
+          const age=noise(u/8,z/9);
+          stature*=.42+.62*core+.31*age;
+          if(core<.18&&Math.abs(u-centre(-z))<162)openings.push(points.length);
+          if(k===0&&core>.58&&Math.abs(u-centre(-z))<154){
+            const [px,py,pz]=scatterSite(a,b,c,noise(j,62),noise(j,84));
+            const cross=px-centre(-pz);
+            if(Math.hypot(px-u,pz-z)>2.2&&py>=5&&py<101&&
+                forestBelt(cross,py,-pz,up,noise)>.2&&gullyShelter(cross,py,-pz,up,noise)>.46)
+              pockets.push([px,py,-pz,Math.min(8.7,height*(.42+.34*age)),up]);
+          }
+        }
+        points.push([u,h,-z,stature,up]);
         grades.set(key(u,z),up);
       }
     }
+  }
+  // Move a limited number of existing trees. Sample the same support triangle
+  // as a mature tree, leaving space between trunks and avoiding exposed cuts.
+  for(const slot of openings){
+    if(moved===pockets.length)break;
+    const [x,,d]=points[slot],next=pockets[moved++];
+    grades.delete(key(x,-d));
+    points[slot]=next;grades.set(key(next[0],-next[2]),next[4]);
   }
   if(apron){
     const candidates=apronRoots(T,apron,centre);
@@ -1270,6 +1302,10 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
     c.r*=.59+.65*sun;c.g*=.78+.29*sun;c.b*=.63+.18*sun+.24*y/105;
     if(linked){
       const core=patches?forestPatch(x-centre(d),y,d,noise):shelterStrip(x-centre(d),y,d);
+      if(clumps&&belt){
+        const shade=gullyShelter(x-centre(d),y,d,1,noise);
+        c.r*=1.46-.64*shade;c.g*=1.07-.32*shade;c.b*=.75+.12*shade;
+      }
       if(belt){
         const shade=forestBelt(x-centre(d),y,d,.95,noise);
         c.r*=1.12-.58*shade;c.g*=1.2-.53*shade;c.b*=1.17-.4*shade;
@@ -1282,7 +1318,7 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
     }
   };
   const group=woodland(T,points,{sideLimit:154,palette,breadth:belt?1.53:patches?1.39:cohorts?1.16:1});
-  return {...group,count:points.length,grade:(x,z)=>grades.get(key(x,z))};
+  return {...group,count:points.length,moved,grade:(x,z)=>grades.get(key(x,z))};
 }
 
 // A sheltered slope leads into a lower planted quay. The opposite headland

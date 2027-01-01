@@ -212,6 +212,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.232.0](#v232) | A recessed saddle beyond the foreground scarp | [Still](preview/mir-232.png) · [Movie](video/mir-232.mp4?raw=1) | 16.7 → 16.8 |
 | [0.233.0](#v233) | Broken grain along displaced rock joints | [Still](preview/mir-233.png) · [Movie](video/mir-233.mp4?raw=1) | 30.0 → 26.5 |
 | [0.234.0](#v234) | Wet stone at the measured river edge | [Still](preview/mir-234.png) · [Movie](video/mir-234.mp4?raw=1) | 23.4 → 20.2 |
+| [0.235.0](#v235) | Sheltered groves and open drainage channels | [Still](preview/mir-235.png) · [Movie](video/mir-235.mp4?raw=1) | 13.4 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -12310,5 +12311,102 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `footSilt` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check234 5ccec1f7e00b 0.234.0 16.7 footSilt`.
 
 ![Wet stone at the measured river edge at 16.7 s, 0.233.0 left and 0.234.0 right](preview/mir-234.png)
+
+</details>
+
+<a id="v235"></a>
+
+## 0.235.0 · Sheltered groves and open drainage channels
+
+[![Original and fully enhanced chase](preview/mir-235-before-after.png)](video/mir-235-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-235-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-235.mp4?raw=1)** · 0.234.0 → 0.235.0 · Still at 12 s.
+
+Shifted young trees from exposed ground into sheltered groups on the same mountain banks. Older crowns rise above a shorter fringe. The planted shelf and open channels remain distinct. Follow the forest edge above the right wing at 12 s, then check the opposite side and the open end of the valley. Use the grove views to separate small crowns from the rock.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.234.0 | 10.0 | 13.4 | 28 / 2140 | 3,159,414 | 264 | 53.2% |
+| 0.235.0 | 9.6 | 13.3 | 2 / 2343 | 3,145,775 | 264 | 49.4% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 12 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.234.0 | 1 | 6.7 | 10.0 | 0 / 2858 | 41.1% |
+| 0.234.0 | 2 | 10.0 | 13.4 | 28 / 2140 | 53.2% |
+| 0.234.0 | 3 | 10.0 | 13.4 | 17 / 2149 | 50.9% |
+| 0.235.0 | 1 | 9.6 | 13.3 | 2 / 2343 | 49.4% |
+| 0.235.0 | 2 | 9.9 | 13.3 | 8 / 2293 | 47.6% |
+| 0.235.0 | 3 | 9.9 | 13.3 | 11 / 2234 | 44.9% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (849 frames) · Medium 10.0 ms (638 frames) · High 13.4 ms (409 frames) · Ultra 13.1 ms (442 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 22 late intervals in 2401. Tier counts {'high': 2401}.
+
+[0.4 s](preview/mir-235-at-0.4.png) · [9.8 s](preview/mir-235-at-9.8.png) · [14.25 s](preview/mir-235-at-14.25.png) · [19.25 s](preview/mir-235-at-19.25.png) · [grove 9.8 s before](preview/mir-235-grove-9.8-0.png) · [grove 9.8 s after](preview/mir-235-grove-9.8-1.png) · [grove 12 s before](preview/mir-235-grove-12-0.png) · [grove 12 s after](preview/mir-235-grove-12-1.png) · [grove 19.25 s before](preview/mir-235-grove-19.25-0.png) · [grove 19.25 s after](preview/mir-235-grove-19.25-1.png)
+
+At 12 s, 29,867 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The seeded bank check verifies contact for the redistributed trees and compares the total count with the previous layout.
+
+Chase cold repeat in a fresh browser recorded 13 s changed 1479 channels, peak 1, first byte 14562, PNG equality false. Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 95 registered owners. Counts do not measure total GPU memory.
+
+Verified 15,521 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000156 m.
+
+Projected opaque crown coverage against the bank in a 640 x 360 diagnostic. Counts by camera range below 100 m, 100 to 235 m and beyond 235 m.
+
+| Pose | Before | After |
+| --- | --- | --- |
+| 2.6 s | 5212 / 27589 / 2476 | 4300 / 21784 / 2459 |
+| 6 s | 173 / 23219 / 5450 | 62 / 20239 / 3518 |
+| 7.95 s | 0 / 16870 / 3163 | 0 / 7478 / 3189 |
+| 9.8 s | 2879 / 15391 / 5667 | 2858 / 12884 / 4548 |
+| 16.7 s | 7210 / 19757 / 2814 | 5285 / 16217 / 2699 |
+
+After preset and layer cycling, cold return: 13 s changed 1479 channels, peak 1, first byte 14562, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 41,094 input colour channels (peak 0.0117188) and 2,354 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 16.6, crownBudget 13.3, forest 13.4, river 10, light 10.7, motion 13.3, film 10.1, all 10.1. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.235 on this route · [High pair](preview/mir-235-from-230.png) · [20-second replay](video/mir-235-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 16.7, 16.7, 16.7, 16.7, 13.5, 16.6 ms. Machine load can differ between passes.
+
+Across both Auto passes 7 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 93.2 ms, p95 109.9 ms over 217 intervals. Hardware measurements include system load.
+
+The verified population held at 15,521 trees. The new shelter rule moved 378 on the test bank. The largest measured separation from the active surface was 0.146 mm.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 4 / 2783 | high 2783 | 81,661,832 |
+| 40 | 10.0 | 0 / 2742 | high 2742 | 81,661,832 |
+| 60 | 10.1 | 13 / 2561 | high 2561 | 81,661,832 |
+| 80 | 16.7 | 211 / 1659 | high 1463, medium 196 | 81,661,832 |
+| 100 | 13.3 | 4 / 2230 | medium 2230 | 81,661,832 |
+| 120 | 13.3 | 10 / 2265 | medium 2265 | 81,661,832 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `gullyShelter` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check235 edc325efa18f 0.235.0 12 gullyShelter`.
+
+![Sheltered groves and open drainage channels at 12 s, 0.234.0 left and 0.235.0 right](preview/mir-235.png)
 
 </details>

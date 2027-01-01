@@ -23854,5 +23854,155 @@ export const releases=[
         "frames": 192
       }
     ]
+  },
+  {
+    "id": "235",
+    "topic": "Mountain pursuit",
+    "name": "Sheltered groves and open drainage channels",
+    "demo": "chase",
+    "time": 12,
+    "release": "0.235.0",
+    "before": "0.234.0",
+    "after": "0.235.0",
+    "note": "Shifted young trees from exposed ground into sheltered groups on the same mountain banks. Older crowns rise above a shorter fringe. The planted shelf and open channels remain distinct.",
+    "tip": "Follow the forest edge above the right wing at 12 s, then check the opposite side and the open end of the valley. Use the grove views to separate small crowns from the rock.",
+    "base": "edc325efa18f",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 28,
+        "frames": 2140
+      },
+      {
+        "medianMs": 9.6,
+        "p95Ms": 13.3,
+        "overBudget": 2,
+        "frames": 2343
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 2858,
+          "systemBusy": 41.1
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 28,
+          "frames": 2140,
+          "systemBusy": 53.2
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 17,
+          "frames": 2149,
+          "systemBusy": 50.9
+        }
+      ],
+      [
+        {
+          "medianMs": 9.6,
+          "p95Ms": 13.3,
+          "overBudget": 2,
+          "frames": 2343,
+          "systemBusy": 49.4
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 8,
+          "frames": 2293,
+          "systemBusy": 47.6
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.3,
+          "overBudget": 11,
+          "frames": 2234,
+          "systemBusy": 44.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 264,
+        "triangles": 3159414,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 264,
+        "triangles": 3145775,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2401
+      },
+      "intervals": 2401,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 22
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 849
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 638
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 409
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.1,
+        "frames": 442
+      }
+    ]
   }
 ];

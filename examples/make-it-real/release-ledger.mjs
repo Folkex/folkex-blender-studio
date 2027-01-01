@@ -21744,5 +21744,155 @@ export const releases=[
         "frames": 578
       }
     ]
+  },
+  {
+    "id": "221",
+    "topic": "Ice Run",
+    "name": "Patchy slush and brushed exhaust panels",
+    "demo": "rally",
+    "time": 12,
+    "release": "0.221.0",
+    "before": "0.220.0",
+    "after": "0.221.0",
+    "note": "Built a broken slush edge along the lower body using separate wheel pickup. Rubber, exposed metal and paint have distinct responses. On the jets the panel edges catch light across darkened exhaust paths.",
+    "tip": "Check the bumper and wheel arches at 10.4 and 12 s. Follow soot through the banking wing at 7.7 s and check the second jet near the bridge.",
+    "base": "03ed732dc155",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 13.3,
+        "overBudget": 32,
+        "frames": 3265
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 34,
+        "frames": 2545
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.2,
+          "overBudget": 24,
+          "frames": 2812,
+          "systemBusy": 81
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 55,
+          "frames": 2585,
+          "systemBusy": 80.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.3,
+          "overBudget": 32,
+          "frames": 3265,
+          "systemBusy": 68.4
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 34,
+          "frames": 2545,
+          "systemBusy": 83.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 67,
+          "frames": 2374,
+          "systemBusy": 89.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 48,
+          "frames": 2923,
+          "systemBusy": 72.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 327,
+        "triangles": 3005153,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 327,
+        "triangles": 3005153,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3895
+      },
+      "intervals": 3895,
+      "median": 3.4,
+      "p95": 10,
+      "missed": 9
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 749
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 577
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 543
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 526
+      }
+    ]
   }
 ];

@@ -558,6 +558,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Snow islands in the wheel tracks.** Share brokenGlaze with calmIce on the road and the mirror. Evaluate packedCrust from the same road coordinates, rutState and floeSample. Keep all relief in the material so steering and tire grip stay fixed. [See 0.220.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v220).
 
+**Patchy slush and brushed exhaust panels.** Pass runoff as the final patina update flag with fitted panels and live left and right wheel pickup. Reuse bodyLocal coordinates across batches and exclude lights. Restore tire colour and roughness on rollback. [See 0.221.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v221).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

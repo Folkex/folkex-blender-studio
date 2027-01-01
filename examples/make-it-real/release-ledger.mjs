@@ -20839,5 +20839,156 @@ export const releases=[
         "frames": 597
       }
     ]
+  },
+  {
+    "id": "215",
+    "topic": "Mountain pursuit",
+    "name": "Projected detail across three games",
+    "demo": "chase",
+    "time": 7.95,
+    "release": "0.215.0",
+    "before": "0.214.0",
+    "after": "0.215.0",
+    "note": "Tuned the smallest resolved surface feature per route, reduced rock tessellation below Ultra and tested host overrides. Rebuilt the offline gallery for all three routes.",
+    "tip": "Check the stepped river, the harbour corners and the ice around the wheels. Compare with both the previous release and the starting build.",
+    "base": "c2508689cc92",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10.2,
+        "p95Ms": 16.7,
+        "overBudget": 119,
+        "frames": 1714
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 88,
+        "frames": 1871
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 0,
+          "frames": 2570,
+          "systemBusy": 51
+        },
+        {
+          "medianMs": 10.2,
+          "p95Ms": 16.7,
+          "overBudget": 119,
+          "frames": 1714,
+          "systemBusy": 75.9
+        },
+        {
+          "medianMs": 16.5,
+          "p95Ms": 20,
+          "overBudget": 421,
+          "frames": 1361,
+          "systemBusy": 89.1
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.2,
+          "overBudget": 1,
+          "frames": 2456,
+          "systemBusy": 49.4
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 88,
+          "frames": 1871,
+          "systemBusy": 66.1
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 483,
+          "frames": 1340,
+          "systemBusy": 87.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 260,
+        "triangles": 2931346,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 260,
+        "triangles": 2752306,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 1296,
+        "medium": 540
+      },
+      "intervals": 1836,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 153
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 535
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 418
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.9,
+        "frames": 274
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 23.2,
+        "frames": 237
+      }
+    ]
   }
 ];

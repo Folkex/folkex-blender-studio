@@ -1,8 +1,8 @@
-# Folkex Studio · candidate 0.214.1
+# Folkex Studio · candidate 0.215.0
 
 [Check character fit and shot continuity](../skills/folkex-blender-studio/references/character-and-shot.md) with 60 additional Blender experiments. The scene runner now covers 139 cases. The three installation archives include the guide. The checks use generated fixtures in the source checkout. This patch keeps the existing gallery and timing records.
 
-[Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. The [0.200 visual index](make-it-real-200.md) links all 15 upgrades and their individual measurements.
+[Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. The [0.215 visual index](make-it-real-215.md) links all 15 upgrades and their individual measurements.
 
 [Review a motion change](../skills/folkex-blender-studio/references/motion-review.md) or [run the isolated Blender checks](workflows.md#verification). The motion guide patch retained the preceding gallery and timing records. Only the guide and its links ship with the skill. The 39 experiments and their runner live in the source tree.
 
@@ -10,9 +10,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.214.0](interactive.md#v214) · [0.200 validation on three routes](interactive.md#0200-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.215.0](interactive.md#v215) · [0.215 validation on three routes](interactive.md#0215-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.214.1 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [178 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.200 offline gallery with 35 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.215.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [179 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.215 offline gallery with 50 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
@@ -21,6 +21,12 @@ Latest study [version 0.214.0](interactive.md#v214) · [0.200 validation on thre
 | [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 118 |
 
 ## Interactive graphics
+
+### Make It Real 0.201 to 0.215
+
+[Original and full upgrades](make-it-real-215.md) · [Measurements and return checks](interactive.md#0215-desktop-and-input-checks) · [Host controls](../examples/make-it-real/README.md#using-make-it-real-0215-in-a-host)
+
+The current gallery includes 45 release pairs and five early studies. The three current routes have matched High views against both 0.214 and 0.200.
 
 ### Make It Real 0.186 to 0.200
 

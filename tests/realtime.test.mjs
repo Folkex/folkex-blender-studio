@@ -192,3 +192,17 @@ test("scene profiles preserve physical wavelengths and host values across tiers"
   assert.throws(()=>sceneDetail("rally","invalid"),RangeError);
   assert.throws(()=>sceneDetail("coast","high",{detailPixels:0}),RangeError);
 });
+
+test("the three footprint curves respect host settings without moving surfaces",async()=>{
+  const {routeFootprint,sceneDetail}=await import("../skills/folkex-blender-studio/scripts/realtime.mjs");
+  for(const name of ["chase","coast","rally"]){
+    let previous=Infinity;
+    for(const level of ["low","medium","high","ultra"]){
+      const settings=routeFootprint(name,level);
+      assert.ok(settings.detailPixels<previous);
+      previous=settings.detailPixels;
+      assert.deepEqual({...settings,detailPixels:1},{...sceneDetail(name,level),detailPixels:1});
+      assert.equal(routeFootprint(name,level,{detailPixels:1.42}).detailPixels,1.42);
+    }
+  }
+});

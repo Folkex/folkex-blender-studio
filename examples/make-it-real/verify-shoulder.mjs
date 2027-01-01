@@ -24,13 +24,18 @@ try {
   }
   let clearanceRock=Infinity;
   const rocks=fall.root.children.at(-1),matrix=new T.Matrix4(),point=new T.Vector3();
-  for(let i=0;i<rocks.count;i++){
+  const originalRock=rocks.geometry;
+  for(const compact of [false,true,false]){
+    fall.compact(compact);
+    assert.equal(rocks.geometry===originalRock,!compact);
+    for(let i=0;i<rocks.count;i++){
     rocks.getMatrixAt(i,matrix);
     const v=rocks.geometry.attributes.position;
     for(let k=0;k<v.count;k++){
       point.fromBufferAttribute(v,k).applyMatrix4(matrix);
       clearanceRock=Math.min(clearanceRock,point.x-bend(-point.z));
     }
+  }
   }
   assert.ok(clearanceRock>23.499);
   console.log(JSON.stringify({rocks:rocks.count,clearanceRock}));

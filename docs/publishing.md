@@ -1,6 +1,6 @@
-# Release review · 31 December 2026
+# Release review · 1 January 2027
 
-**Public source preview 0.214.1.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Folkex authorized public GitHub access separately from listing or submitting to either directory.
+**Public source preview 0.215.0.** Folkex approved the license split and confirmed that its commercial licenses cover both botanical libraries and the exact editions used. The [distribution table](review.md) distinguishes the personal archive and two platform packages. No directory submission has been made. Folkex authorized public GitHub access separately from listing or submitting to either directory.
 
 [Installation](install.md) · [Test results and listing draft](review.md) · [Release checklist](roadmap.md) · [Privacy](../PRIVACY.md) · [Security](../SECURITY.md)
 

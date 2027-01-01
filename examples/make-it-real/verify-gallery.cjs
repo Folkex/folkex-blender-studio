@@ -24,7 +24,7 @@ async function main(){
     assert.ok(Number.isSafeInteger(newest)&&newest>=170);
     const first=newest>170?171:37;
     assert.equal(await page.locator("#release option").evaluateAll(rows=>rows.filter(row=>/^\d+$/.test(row.value)).length),newest-first+1);
-    assert.equal(await page.locator(newest>=200?'a[href$="#from-0185-to-0200"]':newest>170?'a[href$="#from-0170-to-0185"]':'a[href$="#from-0155-to-0170"]').count(),1);
+    assert.equal(await page.locator(newest>=215?'a[href$="#from-0200-to-0215"]':newest>=200?'a[href$="#from-0185-to-0200"]':newest>170?'a[href$="#from-0170-to-0185"]':'a[href$="#from-0155-to-0170"]').count(),1);
     await page.screenshot({path:path.join(dir,"comparison-"+newest+".png"),fullPage:true});
     for(let n=first;n<=newest;n++){
       await page.selectOption("#release",String(n));

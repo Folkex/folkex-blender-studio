@@ -1400,3 +1400,28 @@ node tests/coast-resources.cjs build/play185 build/play200
 ~~~
 
 Open index.html locally. The stills and four demos work offline. Movie links require network access. The first image and eight-second clip show the original and upgraded game. Expand the engineering comparison to inspect the previous release at the same pose. Keep both outputs when publishing further revisions.
+
+## Using Make It Real 0.215 in a host
+
+Keep the [0.200 host contract](#using-make-it-real-0200-in-a-host). Pass the same pose, camera, contact samples, lighting and replay time to both draws. Add each control to the host adapter only after installing its corresponding scene layer. The gallery starts with all enhanced controls on. An unregistered layer in a separate game has no effect until its adapter handles the flag.
+
+| Scene | Controls | Binding and rollback |
+| --- | --- | --- |
+| River | spurReturn, fallAprons | Use a bank station and a lateral offset in metres. Preserve toe, seat and flight envelope. Select the uncut mesh and hide the additional fans on rollback. |
+| Terrain | rearRange, faultFaces, splashBand | Keep ridge units and wet height in metres. Pass the last two controls through outcrop. Disable overlays before restoring the source material. |
+| Vehicles | wearZones | Use the existing wear tile, pressure and exhaust clock. Restore the material binding before releasing the shared texture. |
+| Vegetation | forestBelt, openFir, shoreSeason | Select one rooted population. Keep branch pivots, shadow geometry, wind time and the control population. Dispose inactive geometry on exit. |
+| Buildings | portCrests, cornerBays, portWork | Use the same occupied parcels for roofs, reflection and shade. Keep door axes, streets and clearance queries unchanged. |
+| Water | crossSwell, calmIce | Use the channel tangent and time, or the wheel pressure field in road coordinates. Restore the original water samples when off. |
+| All routes | routeFootprint | Use siteScale and sceneDetail. Only the projected cutoff changes. The river example also uses lower triangle counts on the same deposit anchors below Ultra. |
+
+~~~js
+import { routeFootprint } from "../../skills/folkex-blender-studio/scripts/realtime.mjs"
+const detail = routeFootprint("chase", "high", { formationMetres: 38 })
+adapter.render(pose, { balance: true, siteScale: true, sceneDetail: true,
+  routeFootprint: true, spurReturn: true }, false, "high")
+~~~
+
+The returned detailPixels value is a minimum projected size in render pixels. An explicit host value overrides each default. At High the defaults are 1.65 for pursuit, 1.54 for coast and 1.73 for ice. Publish captures at one fixed tier. Use the original branch for recovery and compare steering, HUD and contact state. Call adapter.dispose() once at shutdown. Keep ownership of host geometry and externally supplied maps.
+
+[Original and upgraded films](../../docs/make-it-real-215.md) · [Tests and desktop measurements](../../docs/interactive.md#0215-desktop-and-input-checks)

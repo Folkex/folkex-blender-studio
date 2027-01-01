@@ -6,7 +6,7 @@ These are original WebGL studies. Each pair uses one clock, one camera and the s
 
 ## Release comparisons
 
-[0.185 to 0.200 with films](#from-0185-to-0200) · [0.200 desktop and input](#0200-desktop-and-input-checks) · [0.170 to 0.185 with films](#from-0170-to-0185) · [0.185 desktop and input](#0185-desktop-and-input-checks) · [0.155 to 0.170 with films](#from-0155-to-0170) · [0.170 performance and input](#0170-desktop-and-input-checks) · [0.140 to 0.155 with films](#from-0140-to-0155) · [0.155 performance and input](#0155-desktop-and-input-checks) · [0.125 to 0.140 with films](#from-0125-to-0140) · [0.140 performance and input](#0140-desktop-and-input-checks) · [0.110 to 0.125 with films](#from-0110-to-0125) · [0.125 performance and input](#0125-desktop-and-input-checks) · [0.95 to 0.110 with films](#from-095-to-0110) · [0.110 performance and input](#0110-desktop-and-input-checks) · [0.80 to 0.95 with films](#from-080-to-095) · [0.95 performance and input](#095-desktop-and-input-checks) · [0.65 to 0.80](#from-065-to-080) · [0.80 performance and input tests](#080-desktop-and-input-checks) · [0.50 to 0.65](#from-050-to-065) · [0.65 measurements](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
+[0.200 to 0.215 with films](#from-0200-to-0215) · [0.215 desktop and input](#0215-desktop-and-input-checks) · [0.185 to 0.200 with films](#from-0185-to-0200) · [0.200 desktop and input](#0200-desktop-and-input-checks) · [0.170 to 0.185 with films](#from-0170-to-0185) · [0.185 desktop and input](#0185-desktop-and-input-checks) · [0.155 to 0.170 with films](#from-0155-to-0170) · [0.170 performance and input](#0170-desktop-and-input-checks) · [0.140 to 0.155 with films](#from-0140-to-0155) · [0.155 performance and input](#0155-desktop-and-input-checks) · [0.125 to 0.140 with films](#from-0125-to-0140) · [0.140 performance and input](#0140-desktop-and-input-checks) · [0.110 to 0.125 with films](#from-0110-to-0125) · [0.125 performance and input](#0125-desktop-and-input-checks) · [0.95 to 0.110 with films](#from-095-to-0110) · [0.110 performance and input](#0110-desktop-and-input-checks) · [0.80 to 0.95 with films](#from-080-to-095) · [0.95 performance and input](#095-desktop-and-input-checks) · [0.65 to 0.80](#from-065-to-080) · [0.80 performance and input tests](#080-desktop-and-input-checks) · [0.50 to 0.65](#from-050-to-065) · [0.65 measurements](#final-desktop-and-input-checks) · [Offline gallery](../downloads/make-it-real-gallery.zip?raw=1)
 
 Each row compares the previous release with the next on the same enhanced route. The offline Chrome tests use Windows, an RTX 2080 Super, Three.js r180 and 1280 × 720. Each version runs alone for 20 seconds after two seconds of warm-up. The fixed High tier applies wherever quality tiers are available. Timings measure browser animation intervals, including scheduling. Compare within a row. Through 0.80 each row uses one pair. From 0.81 the summary shows the median-p95 run for each side across three alternating pairs. Small differences can still reflect scheduling noise. The target p95 is at most 16.67 ms.
 
@@ -192,6 +192,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.212.0](#v212) | Canopies, service bays and drain runs | [Still](preview/mir-212.png) · [Movie](video/mir-212.mp4?raw=1) | 13.3 → 13.3 |
 | [0.213.0](#v213) | Long swell, crossing ripples and eddies | [Still](preview/mir-213.png) · [Movie](video/mir-213.mp4?raw=1) | 13.3 → 10.1 |
 | [0.214.0](#v214) | Clear central ice and pressure ridges | [Still](preview/mir-214.png) · [Movie](video/mir-214.mp4?raw=1) | 10.1 → 6.9 |
+| [0.215.0](#v215) | Projected detail across three games | [Still](preview/mir-215.png) · [Movie](video/mir-215.mp4?raw=1) | 16.7 → 16.6 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -10107,3 +10108,312 @@ Matched 480 states, cameras and HUD readings. Verified steering, original recove
 ![Clear central ice and pressure ridges at 10.4 s, 0.213.0 left and 0.214.0 right](preview/mir-214.png)
 
 </details>
+
+<a id="v215"></a>
+
+## 0.215.0 · Projected detail across three games
+
+[![Original and fully enhanced chase](preview/mir-215-before-after.png)](video/mir-215-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-215-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-215.mp4?raw=1)** · 0.214.0 → 0.215.0 · Still at 7.95 s.
+
+Tuned the smallest resolved surface feature per route, reduced rock tessellation below Ultra and tested host overrides. Rebuilt the offline gallery for all three routes. Check the stepped river, the harbour corners and the ice around the wheels. Compare with both the previous release and the starting build.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.214.0 | 10.2 | 16.7 | 119 / 1714 | 2,931,346 | 260 | 75.9% |
+| 0.215.0 | 10.0 | 16.6 | 88 / 1871 | 2,752,306 | 260 | 66.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.95 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.214.0 | 1 | 6.7 | 10.1 | 0 / 2570 | 51.0% |
+| 0.214.0 | 2 | 10.2 | 16.7 | 119 / 1714 | 75.9% |
+| 0.214.0 | 3 | 16.5 | 20.0 | 421 / 1361 | 89.1% |
+| 0.215.0 | 1 | 6.7 | 13.2 | 1 / 2456 | 49.4% |
+| 0.215.0 | 2 | 10.0 | 16.6 | 88 / 1871 | 66.1% |
+| 0.215.0 | 3 | 16.6 | 20.0 | 483 / 1340 | 87.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (535 frames) · Medium 13.4 ms (418 frames) · High 16.9 ms (274 frames) · Ultra 23.2 ms (237 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 153 late intervals in 1836. Tier counts {'high': 1296, 'medium': 540}.
+
+[0.4 s](preview/mir-215-at-0.4.png) · [2.6 s](preview/mir-215-at-2.6.png) · [6 s](preview/mir-215-at-6.png) · [7.35 s](preview/mir-215-at-7.35.png) · [7.7 s](preview/mir-215-at-7.7.png) · [9.8 s](preview/mir-215-at-9.8.png) · [14.25 s](preview/mir-215-at-14.25.png) · [16.7 s](preview/mir-215-at-16.7.png) · [19.25 s](preview/mir-215-at-19.25.png)
+
+At 7.95 s, 1,889 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Chase cold repeat in a fresh browser returned exactly. Coast cold repeat in a fresh browser returned exactly. Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 83 registered owners. Counts do not measure total GPU memory. Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 29 registered owners. Counts do not measure total GPU memory. Rally held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 13 registered owners. Counts do not measure total GPU memory.
+
+Verified 15,521 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000156 m.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 1487 channels, peak 1, first byte 21062, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 42,306 input colour channels (peak 0.0065918) and 2,472 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 1 and for a restored switch was 1.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 20, crownBudget 13.4, forest 13.4, river 9.9, light 13.4, motion 13.4, film 13.3, all 10.1. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.200 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+A second sustained pass in a fresh browser recorded p95 values of 16.7, 16.8, 16.7, 16.7, 16.8, 16.5 ms. Machine load can differ between passes.
+
+Across both Auto passes 5 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested.
+
+The game comparison uses 0.214.0 (c2508689cc92). The intervening Studio 0.214.1 update (548b219e3dbe) added the character and shot guide without changing the JavaScript, the gallery archive or the three demo fingerprints. The published packages include that guide. The coastal preset test was interrupted and restarted from the same source. Measurements span two sessions with varying system load.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 115 / 1918 | high 238, medium 1680 | 75,479,308 |
+| 40 | 16.7 | 102 / 1807 | high 64, medium 1743 | 75,482,424 |
+| 60 | 13.4 | 42 / 1079 | medium 1077, low 2 | 75,482,424 |
+| 80 | 13.4 | 58 / 1716 | low 718, medium 998 | 75,522,552 |
+| 100 | 16.6 | 93 / 1979 | medium 779, low 1200 | 75,561,464 |
+| 120 | 16.6 | 83 / 1841 | medium 1583, low 258 | 75,561,464 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `routeFootprint` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check215 c2508689cc92 0.215.0 7.95 routeFootprint`.
+
+![Projected detail across three games at 7.95 s, 0.214.0 left and 0.215.0 right](preview/mir-215.png)
+
+</details>
+
+## From 0.200 to 0.215
+
+Choose the original and upgraded view or open a matched High comparison below it. The two views share the same input, pose and camera. The public clips run for eight seconds. Each technical comparison below is a separate 20-second replay.
+
+### Mountain pursuit from 0.200
+
+[![Mountain pursuit, original and fully upgraded at the same pose](preview/mir-215-before-after.png)](video/mir-215-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-215-before-after.mp4?raw=1)
+
+<details>
+<summary>Engineering comparisons at 7.95 s</summary>
+
+| Change | Matched image | Synchronized video |
+| --- | --- | --- |
+| 0.214 to 0.215 | [Still](preview/mir-215.png) | [Film](video/mir-215.mp4?raw=1) |
+| 0.200 to 0.215 | [Still](preview/mir-200-215-chase.png) | [Film](video/mir-200-215-chase.mp4?raw=1) |
+
+</details>
+
+### Coastal flight from 0.200
+
+[![Coastal flight, original and fully upgraded at the same pose](preview/mir-215-coast-before-after.png)](video/mir-215-coast-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-215-coast-before-after.mp4?raw=1)
+
+<details>
+<summary>Engineering comparisons at 5.8 s</summary>
+
+| Change | Matched image | Synchronized video |
+| --- | --- | --- |
+| 0.214 to 0.215 | [Still](preview/mir-215-coast.png) | [Film](video/mir-215-coast.mp4?raw=1) |
+| 0.200 to 0.215 | [Still](preview/mir-200-215-coast.png) | [Film](video/mir-200-215-coast.mp4?raw=1) |
+
+</details>
+
+### Ice Run from 0.200
+
+[![Ice Run, original and fully upgraded at the same pose](preview/mir-215-rally-before-after.png)](video/mir-215-rally-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-215-rally-before-after.mp4?raw=1)
+
+<details>
+<summary>Engineering comparisons at 10.4 s</summary>
+
+| Change | Matched image | Synchronized video |
+| --- | --- | --- |
+| 0.214 to 0.215 | [Still](preview/mir-215-rally.png) | [Film](video/mir-215-rally.mp4?raw=1) |
+| 0.200 to 0.215 | [Still](preview/mir-200-215-rally.png) | [Film](video/mir-200-215-rally.mp4?raw=1) |
+
+</details>
+
+[View all 15 releases side by side](make-it-real-215.md)
+
+## 0.215 desktop and input checks
+
+Auto met the 60 Hz target in 19 of 36 windows across both runs. Mountain pursuit reached it in 5 of 12 windows, coastal flight in 6 of 12 and Ice Run in 8 of 12. The first Ice Run timing in the table coincided with 100% system CPU use. The [repeat on the same builds](#ice-run-repeat-under-system-load) measured 10.1 ms on both. Cold returns in pursuit and flight showed one-level colour differences. Both matched exactly in a fresh browser.
+
+The game comparison uses 0.214.0 (c2508689cc92). The intervening Studio 0.214.1 update (548b219e3dbe) added the character and shot guide without changing the JavaScript, the gallery archive or the three demo fingerprints. The published packages include that guide. The coastal preset test was interrupted and restarted from the same source. Measurements span two sessions with varying system load.
+
+The High columns compare 0.214 to 0.215 on the same RTX 2080 Super. Each is the middle p95 of three alternating 20-second samples at 1280 x 720. Preset columns use separate 20-second samples in the extracted demo code after a two-second warm-up. Each of the two adaptive passes contains six consecutive 20-second windows. A 16.67 ms goal applies to each window. Values are rounded to 0.1 ms. Counts refer to the immediate and cumulative technical films.
+
+| Route | High p95 before / after (ms) | Low / Medium / High / Ultra (ms) | Six Auto p95 windows (ms) | Matched video frames |
+| --- | --- | --- | --- | --- |
+| Mountain pursuit | 16.7 / 16.6 | 6.7 / 6.8 / 10.0 / 13.4 | 16.7 / 16.7 / 13.4 / 13.4 / 16.6 / 16.6 | 480 + 480 |
+| Coastal flight | 13.4 / 13.3 | 6.7 / 13.4 / 26.6 / 20.1 | 13.4 / 13.4 / 16.7 / 13.4 / 16.7 / 16.7 | 480 + 480 |
+| Ice Run | 33.3 / 66.7 | 10.0 / 13.2 / 20.0 / 16.6 | 13.4 / 13.4 / 16.6 / 20.0 / 43.3 / 36.6 | 480 + 480 |
+
+10 of 18 Auto windows met the desktop p95 goal using the recorded precision. The CPU column includes unrelated system load. Texture estimates cover immutable 2D levels and exclude driver overhead.
+
+A fresh browser repeated each route. Counts use unrounded intervals and the 60 Hz frame budget. Mountain pursuit met the target in 1 of six repeat windows. Coastal flight met the target in 3 of six repeat windows. Ice Run met the target in 5 of six repeat windows.
+
+<details>
+<summary>Adaptive windows and whole-system load</summary>
+
+| Route | Run | End (s) | p95 (ms) | Late / frames | System busy | Frames per active tier |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mountain pursuit | First | 20 | 16.7 | 115 / 1918 | 98.2% | high 238, medium 1680 |
+| Mountain pursuit | First | 40 | 16.7 | 102 / 1807 | 99.0% | high 64, medium 1743 |
+| Mountain pursuit | First | 60 | 13.4 | 42 / 1079 | 98.9% | medium 1077, low 2 |
+| Mountain pursuit | First | 80 | 13.4 | 58 / 1716 | 99.6% | low 718, medium 998 |
+| Mountain pursuit | First | 100 | 16.6 | 93 / 1979 | 99.5% | medium 779, low 1200 |
+| Mountain pursuit | First | 120 | 16.6 | 83 / 1841 | 98.1% | medium 1583, low 258 |
+| Mountain pursuit | Repeat | 20 | 16.7 | 168 / 1647 | 95.3% | high 699, medium 948 |
+| Mountain pursuit | Repeat | 40 | 16.8 | 180 / 1634 | 97.3% | medium 1392, high 240, low 2 |
+| Mountain pursuit | Repeat | 60 | 16.7 | 59 / 1085 | 77.0% | low 418, medium 420, high 247 |
+| Mountain pursuit | Repeat | 80 | 16.7 | 173 / 1780 | 74.2% | high 1240, medium 540 |
+| Mountain pursuit | Repeat | 100 | 16.8 | 175 / 1816 | 89.0% | high 373, medium 1443 |
+| Mountain pursuit | Repeat | 120 | 16.5 | 62 / 1840 | 88.8% | medium 1497, high 343 |
+| Coastal flight | First | 20 | 13.4 | 21 / 1939 | 77.9% | high 1939 |
+| Coastal flight | First | 40 | 13.4 | 45 / 2313 | 73.2% | high 2313 |
+| Coastal flight | First | 60 | 16.7 | 124 / 1685 | 77.3% | high 1683, medium 2 |
+| Coastal flight | First | 80 | 13.4 | 10 / 881 | 83.0% | medium 478, high 403 |
+| Coastal flight | First | 100 | 16.7 | 154 / 1803 | 89.6% | high 1697, medium 106 |
+| Coastal flight | First | 120 | 16.7 | 110 / 1977 | 86.4% | medium 794, high 1183 |
+| Coastal flight | Repeat | 20 | 16.6 | 75 / 1639 | 79.9% | high 1639 |
+| Coastal flight | Repeat | 40 | 16.6 | 29 / 698 | 85.5% | high 84, medium 614 |
+| Coastal flight | Repeat | 60 | 16.7 | 92 / 1592 | 93.0% | medium 812, high 780 |
+| Coastal flight | Repeat | 80 | 16.7 | 106 / 1941 | 99.9% | medium 1521, low 420 |
+| Coastal flight | Repeat | 100 | 19.9 | 148 / 1806 | 93.0% | medium 833, high 973 |
+| Coastal flight | Repeat | 120 | 16.6 | 65 / 2079 | 75.8% | high 2079 |
+| Ice Run | First | 20 | 13.4 | 65 / 2142 | 100.0% | high 2142 |
+| Ice Run | First | 40 | 13.4 | 65 / 2081 | 100.0% | high 226, medium 1855 |
+| Ice Run | First | 60 | 16.6 | 95 / 1939 | 100.0% | medium 1339, high 600 |
+| Ice Run | First | 80 | 20.0 | 74 / 768 | 100.0% | medium 766, low 2 |
+| Ice Run | First | 100 | 43.3 | 157 / 1270 | 100.0% | low 1270 |
+| Ice Run | First | 120 | 36.6 | 217 / 1727 | 100.0% | low 1727 |
+| Ice Run | Repeat | 20 | 13.4 | 68 / 2289 | 92.4% | high 2289 |
+| Ice Run | Repeat | 40 | 16.7 | 103 / 1986 | 99.5% | high 315, medium 1671 |
+| Ice Run | Repeat | 60 | 13.5 | 71 / 2091 | 99.4% | medium 1449, high 642 |
+| Ice Run | Repeat | 80 | 13.3 | 44 / 2564 | 85.2% | high 2144, medium 420 |
+| Ice Run | Repeat | 100 | 13.4 | 55 / 2243 | 88.0% | high 2243 |
+| Ice Run | Repeat | 120 | 13.4 | 47 / 2479 | 85.0% | high 2231, medium 248 |
+
+</details>
+
+<details>
+<summary>All alternating High runs and independent fixed presets</summary>
+
+| Route | Build | Run | Median / p95 (ms) | Late / frames | System busy | Calls / triangles at still | Texture estimate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Mountain pursuit | 0.214 | 1 | 6.7 / 10.1 | 0 / 2570 | 51.0% | 260 / 2,931,346 | 44.30 MiB |
+| Mountain pursuit | 0.214 | 2 | 10.2 / 16.7 | 119 / 1714 | 75.9% | 260 / 2,931,346 | 44.30 MiB |
+| Mountain pursuit | 0.214 | 3 | 16.5 / 20.0 | 421 / 1361 | 89.1% | 260 / 2,931,346 | 44.30 MiB |
+| Mountain pursuit | 0.215 | 1 | 6.7 / 13.2 | 1 / 2456 | 49.4% | 260 / 2,752,306 | 44.30 MiB |
+| Mountain pursuit | 0.215 | 2 | 10.0 / 16.6 | 88 / 1871 | 66.1% | 260 / 2,752,306 | 44.30 MiB |
+| Mountain pursuit | 0.215 | 3 | 16.6 / 20.0 | 483 / 1340 | 87.2% | 260 / 2,752,306 | 44.30 MiB |
+| Coastal flight | 0.214 | 1 | 3.4 / 6.8 | 0 / 4131 | 36.3% | 324 / 1,472,734 | 41.35 MiB |
+| Coastal flight | 0.214 | 2 | 6.8 / 13.4 | 32 / 2358 | 74.4% | 324 / 1,472,734 | 41.35 MiB |
+| Coastal flight | 0.214 | 3 | 6.7 / 13.4 | 49 / 2572 | 67.7% | 324 / 1,472,734 | 41.35 MiB |
+| Coastal flight | 0.215 | 1 | 3.4 / 6.8 | 1 / 3931 | 36.6% | 324 / 1,472,734 | 41.35 MiB |
+| Coastal flight | 0.215 | 2 | 6.7 / 13.3 | 8 / 2850 | 61.2% | 324 / 1,472,734 | 41.35 MiB |
+| Coastal flight | 0.215 | 3 | 6.7 / 13.4 | 65 / 2536 | 66.2% | 324 / 1,472,734 | 41.35 MiB |
+| Ice Run | 0.214 | 1 | 13.3 / 33.3 | 384 / 1256 | 100.0% | 322 / 2,780,130 | 18.20 MiB |
+| Ice Run | 0.214 | 2 | 13.3 / 39.9 | 380 / 1222 | 100.0% | 322 / 2,780,130 | 18.20 MiB |
+| Ice Run | 0.214 | 3 | 13.3 / 29.9 | 273 / 1374 | 100.0% | 322 / 2,780,130 | 18.20 MiB |
+| Ice Run | 0.215 | 1 | 13.3 / 66.7 | 312 / 907 | 100.0% | 322 / 2,780,130 | 18.20 MiB |
+| Ice Run | 0.215 | 2 | 19.9 / 116.6 | 342 / 569 | 100.0% | 322 / 2,780,130 | 18.20 MiB |
+| Ice Run | 0.215 | 3 | 13.3 / 40.2 | 320 / 1063 | 100.0% | 322 / 2,780,130 | 18.20 MiB |
+
+| Route | Tier | Median / p95 (ms) | Late / frames | System busy | Draws / triangles at 6 s |
+| --- | --- | --- | --- | --- | --- |
+| Mountain pursuit | low | 3.3 / 6.7 | 8 / 5419 | 34.8% | 85 / 736,669 |
+| Mountain pursuit | medium | 3.4 / 6.8 | 0 / 4158 | 39.8% | 150 / 1,746,553 |
+| Mountain pursuit | high | 6.7 / 10.0 | 2 / 2863 | 36.5% | 242 / 3,109,235 |
+| Mountain pursuit | ultra | 10.0 / 13.4 | 27 / 2097 | 54.0% | 271 / 4,491,857 |
+| Coastal flight | low | 3.4 / 6.7 | 0 / 4601 | 100.0% | 54 / 168,118 |
+| Coastal flight | medium | 10.0 / 13.4 | 66 / 1997 | 100.0% | 216 / 967,722 |
+| Coastal flight | high | 13.3 / 26.6 | 352 / 1441 | 100.0% | 324 / 1,507,792 |
+| Coastal flight | ultra | 13.3 / 20.1 | 317 / 1499 | 100.0% | 324 / 1,697,794 |
+| Ice Run | low | 6.6 / 10.0 | 31 / 3507 | 100.0% | 76 / 569,597 |
+| Ice Run | medium | 6.7 / 13.2 | 28 / 2456 | 100.0% | 253 / 1,808,938 |
+| Ice Run | high | 10.0 / 20.0 | 159 / 1848 | 100.0% | 321 / 2,766,375 |
+| Ice Run | ultra | 9.9 / 16.6 | 93 / 2095 | 100.0% | 321 / 4,518,604 |
+
+</details>
+
+### Ice Run repeat under system load
+
+The initial alternating High run measured 33.3 ms on 0.214 and 66.7 ms on 0.215. A fresh browser using the same render sources, camera, geometry and three samples per version measured 10.1 ms on 0.214 and 10.1 ms on 0.215. The first six samples ran at 100% system CPU use. The combined figures do not isolate the effect of the shader change. Keep both measurements when assessing frame stability.
+
+| Session | Version | p95 in ms for three runs | System CPU busy in each run | Late / total intervals |
+| --- | --- | --- | --- | --- |
+| Initial | 0.214 | 33.3 / 39.9 / 29.9 | 100.0% / 100.0% / 100.0% | 1037 / 3852 |
+| Initial | 0.215 | 66.7 / 116.6 / 40.2 | 100.0% / 100.0% / 100.0% | 974 / 2539 |
+| Repeat | 0.214 | 10.0 / 10.1 / 10.1 | 70.4% / 71.0% / 67.9% | 57 / 10284 |
+| Repeat | 0.215 | 10.1 / 10.0 / 13.3 | 72.7% / 68.2% / 73.4% | 49 / 9898 |
+
+Mountain pursuit group check. High p95 in ms over 96 frames with each named group disabled in turn, all 20, crownBudget 13.4, forest 13.4, river 9.9, light 13.4, motion 13.4, film 13.3, all 10.1. These are short runs across part of the route.
+
+Mountain pursuit at 7 s. A separate test recorded 0 different frames across 120 comparisons with the first High view after cycling the four tiers. It includes three static redraws, one return per layer toggle and nine trips to other poses. Simulation state matched throughout.
+
+Mountain pursuit against 0.200. The largest change in matched mean luma was 7.31 levels. The maximum fraction at 249 or above was 1.11% before and 1.20% after.
+
+Mountain pursuit against 0.214. The largest change in matched mean luma was 0.16 levels. The maximum fraction at 249 or above was 1.20% before and 1.20% after.
+
+**Mountain pursuit.** cold return from 13 s changed 1487 channels, peak 1, first byte 21062, PNG equality false, warm exact. Returns from 4.9, 13 and 16.7 s changed 0 (0) / 0 (0) / 0 (0) colour channels (peak step in parentheses). The layer probes recorded peak differences of 0.0065918 at source and 1 at screen. The final pass averaged between 93.6 and 128.7 encoded luma levels with a maximum adjacent change of 2.8 and a peak of 1.20% sampled values above 248. Renderer resource counts stabilized across 12 cycles.
+
+Coastal flight group check. High p95 in ms over 96 frames with each named group disabled in turn, all 13.4, skyBlocks 13.4, reflections 10.1, portLight 10.2, screenTrees 13.3, gableYards 10.1, streetLinks 13.3, baySections 13.3, all 16.7. These are short runs across part of the route.
+
+Coastal flight at 7 s. A separate test recorded 0 different frames across 116 comparisons with the first High view after cycling the four tiers. It includes three static redraws, one return per layer toggle and nine trips to other poses. Simulation state matched throughout.
+
+Coastal texture counts were 24 at the first measured pose, 24 after the first round trip and 24 after two. They remained at 24 through round trip 36. The strict first-cycle test passed. See the [allocation probe](../tests/coast-resources.cjs) and [0.197 notes](#v197). Counts are renderer resources, not memory in bytes.
+
+Coastal flight against 0.200. The largest change in matched mean luma was 3.33 levels. The maximum fraction at 249 or above was 3.43% before and 3.10% after.
+
+Coastal flight against 0.214. The largest change in matched mean luma was 0.08 levels. The maximum fraction at 249 or above was 3.10% before and 3.10% after.
+
+**Coastal flight.** cold return from 13 s changed 30 channels, peak 1, first byte 3105549, PNG equality false, warm exact. Returns from 4.9, 13 and 16.7 s changed 0 (0) / 0 (0) / 0 (0) colour channels (peak step in parentheses). The layer probes recorded peak differences of 0.00384521 at source and 2 at screen. The final pass averaged between 120.1 and 164.8 encoded luma levels with a maximum adjacent change of 2.0 and a peak of 3.10% sampled values above 248. Renderer resource counts stabilized across 36 cycles.
+
+Ice Run group check. High p95 in ms over 96 frames with each named group disabled in turn, all 10, frostShelves 9.9, reflection 3.4, shadows 6.8, spray 10.1, blur 6.7, floeRelief 6.7, all 6.7. These are short runs across part of the route.
+
+Ice Run at 7 s. A separate test recorded 0 different frames across 76 comparisons with the first High view after cycling the four tiers. It includes three static redraws, one return per layer toggle and nine trips to other poses. Simulation state matched throughout.
+
+Ice Run, 7 conditions. Among 84 stationary comparisons and 84 switch returns, 7 and 6 respectively changed any colour values. Peak channel steps were 1 and 1.
+
+Ice Run against 0.200. The largest change in matched mean luma was 8.19 levels. The maximum fraction at 249 or above was 0.00% before and 0.00% after.
+
+Ice Run against 0.214. The largest change in matched mean luma was 0.04 levels. The maximum fraction at 249 or above was 0.00% before and 0.00% after.
+
+**Ice Run.** cold exact, warm exact. Returns from 4.9, 13 and 16.7 s changed 0 (0) / 0 (0) / 0 (0) colour channels (peak step in parentheses). The layer probes recorded peak differences of 0.000488281 at source and 1 at screen. The final pass averaged between 140.6 and 171.0 encoded luma levels with a maximum adjacent change of 5.0 and a peak of 0.00% sampled values above 248. Renderer resource counts stabilized across 12 cycles.
+
+### First draw and two independent captures
+
+All three routes were rendered against each baseline in separate browser sessions. These counts are RGB channels, excluding the technical labels. The final column uses pixels with a difference of at least five in any one channel.
+
+| Scene | Cold vs 40 draws beside 0.214 | Cold vs 40 draws beside 0.200 | Different channels between final stills | Peak step | Pixels at five or more |
+| --- | --- | --- | --- | --- | --- |
+| chase | 0 | 128 | 0 | 0 | 0 |
+| coast | 3 | 0 | 0 | 0 | 0 |
+| rally | 0 | 0 | 0 | 0 | 0 |
+
+The independent input check reported the following counts.
+
+- chase 1200 steps 40 views 77 contacts 20 seconds
+- coast 1200 steps 40 views 77 contacts 20 seconds
+- rally 1200 steps 40 views 77 contacts 20 seconds
+
+The full live input tape matched the archived 0.200 gallery on each route. The browser checks include touch, release, HUD and layout. North Passage ran as an independent local host through the adapter using 60 camera and plane poses and 300 draws, with disposal checked twice. It exercises the callback and parameter boundary. It does not measure a production game or a physical phone. The desktop readings cannot establish thermal behaviour on a handset.
+
+[Current gallery, 0.171 to 0.215](../downloads/make-it-real-gallery.zip?raw=1) and [archive through 0.170](../downloads/make-it-real-archive.zip?raw=1) each include the five early studies and four playable demos. The offline checks opened both downloads and the 0.200 baseline separately. The movies open online.

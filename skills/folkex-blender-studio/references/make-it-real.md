@@ -408,6 +408,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 ### River, coast and winter integration
 
+[0.215 controls, dimensions and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0215-in-a-host) · [15 before and after comparisons](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/make-it-real-215.md) · [Matched trials and device limits](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0215-desktop-and-input-checks)
+
 [0.200 host controls, units and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0200-in-a-host) · [Three visual comparisons and all 15 releases](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/make-it-real-200.md) · [Measured desktop results](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0200-desktop-and-input-checks)
 
 When a user requests a Make It Real demonstration, show the original game and the full upgrade first. Put differences between successive releases in a separate technical comparison. For a release series, link the original and upgraded still and film for each entry from a short visual index. Check the same inputs and camera across every pair. Preserve the test results and indicate the route, tier and hardware with any timing.
@@ -543,6 +545,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 **Long swell, crossing ripples and eddies.** Enable crossSwell with waveFetch and waves on channelWater. Bind uCrossSwell alongside the sampled uRiverCenters in the valley. Retain projected filtering and the edge fallback where no reflection is available. [See 0.213.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v213).
 
 **Clear central ice and pressure ridges.** Enable calmIce with iceVeil in both road and mirror. Keep the road-relative coordinates and pressure sampler shared across passes. Use the live slip magnitude only for spray opacity. [See 0.214.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v214).
+
+**Projected detail across three games.** Enable routeFootprint with sceneDetail and siteScale. Preserve world scale, seed and geometry anchors. Supply detailPixels when a host has its own display budget. Verify per-tier rendering and dispose the adapter with its registered layers. [See 0.215.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v215).
 
 <!-- environment-layers -->
 

@@ -1365,8 +1365,14 @@ export function fallAprons(T,slope,bend,material){
   }
   const stones=new T.InstancedMesh(talusMesh(T,1),material,pieces.length);
   pieces.forEach(([matrix,v],i)=>{stones.setMatrixAt(i,matrix);stones.setColorAt(i,shade.setRGB(v,.93*v,.84*v))});
+  const detailed=stones.geometry,coarse=talusMesh(T,0);
   stones.computeBoundingSphere();root.add(stones);
-  return {root,anchors,dispose(){
+  return {root,anchors,compact(enabled){
+    const next=enabled?coarse:detailed;
+    if(stones.geometry===next)return;
+    stones.geometry=next;stones.computeBoundingSphere();
+  },dispose(){
+    (stones.geometry===coarse?detailed:coarse).dispose();
     root.removeFromParent();stones.dispose();for(const mesh of root.children)mesh.geometry.dispose();
   }};
 }

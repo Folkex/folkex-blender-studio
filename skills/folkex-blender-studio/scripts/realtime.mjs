@@ -36,11 +36,22 @@ export function sceneDetail(scene,level,features={}){
     detailPixels:features.detailPixels??[2.3,1.82,1.38,1.03][i]
   });
 }
+// Keep physical assets invariant. The minimum resolved width is in
+// rendered pixels. An explicit host setting takes precedence at every tier.
+export function routeFootprint(scene,level,projection={}){
+  const sizes=sceneDetail(scene,level,projection);
+  const pitch={chase:[2.68,2.17,1.65,1.14],coast:[2.57,2.04,1.54,1.12],rally:[2.83,2.25,1.73,1.19]};
+  if(projection.detailPixels==null)sizes.detailPixels=pitch[scene][tiers.indexOf(level)];
+  return sizes;
+}
 export function policy(scene,level,flags,projection={}){
   const i=tiers.indexOf(level);
   if(i<0||!["chase","rally","coast"].includes(scene))throw RangeError("Choose a supported study and detail tier");
   const f={...flags};
-  if(f.siteScale)f.surfaceProfile=f.sceneDetail?sceneDetail(scene,level,projection):surfaceProfile(projection);
+  if(f.siteScale){
+    const resolve=f.routeFootprint?routeFootprint:sceneDetail;
+    f.surfaceProfile=f.sceneDetail?resolve(scene,level,projection):surfaceProfile(projection);
+  }
   else delete f.surfaceProfile;
   const base={flags:f,quality:level,trees:1,wing:1,fog:level,strength:1,grid:2,bloom:.19};
   if(!f.balance)return base;

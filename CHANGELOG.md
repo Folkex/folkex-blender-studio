@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.215.0 · Projected detail across three games · 1 January 2027
+
+- Tuned the smallest resolved surface feature per route, reduced rock tessellation below Ultra and tested host overrides. Rebuilt the offline gallery for all three routes.
+- [Matched image, film and timings](docs/interactive.md#v215).
+
 ## 0.214.1 · Character fit and shot continuity · 31 December 2026
 
 - Trace a broken blink, a slipping garment or a mistimed cut with [Character fit and shot continuity](skills/folkex-blender-studio/references/character-and-shot.md). Compare contact during movement, check how a subject reads at delivery size and locate every reuse of a changed source frame.

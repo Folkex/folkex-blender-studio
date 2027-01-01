@@ -728,11 +728,11 @@ export function bankProfile(lots,blocks,half,regional=false,depth=2,crests=false
 }
 // Use the same stations as the rendered waterfront. Empty slots remain zero
 // at bridges, lamp posts and gaps in the planting plan.
-export function reflectedTrees(season=false){
+export function reflectedTrees(season=false,pockets=false){
   const map=new Float32Array(98*2*4);
   for(const side of [-1,1])for(const [x,z,h] of streetPlan(side).trees){
     const j=Math.round((-z-300)/10.1);
-    const site=season?quaySeason(x,z):null;
+    const site=season?quaySeason(x,z,pockets):null;
     if(site&&!site.present)continue;
     map.set([x,z,(1.12*h+1.23)*(site?.scale??1),1+(site?.warmth??0)],4*(j+(side>0?98:0)));
   }
@@ -1033,7 +1033,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   beaconMap.needsUpdate=quayMap.needsUpdate=harbourMap.needsUpdate=frontageMap.needsUpdate=true;
   const glassView={value:0},closeGlass={value:false},streetCars={value:false};
   const movingGlass={value:false},streetTrees={value:false},portActive={value:false};
-  const treeMaps=[reflectedTrees(),reflectedTrees(true)];
+  const treeMaps=[reflectedTrees(),reflectedTrees(true),reflectedTrees(true,true)];
   const treeAtlas={value:new T.DataTexture(treeMaps[0],98,2,T.RGBAFormat,T.FloatType)};
   treeAtlas.value.needsUpdate=true;
   const launches={value:Array.from({length:6},()=>new T.Vector4())};
@@ -1673,7 +1673,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     closeGlass.value=!!(e.closeGlass&&e.interiors&&e.glints&&e.rooms);
     streetCars.value=!!(e.life&&e.roads);
     movingGlass.value=!!(e.movingGlass&&closeGlass.value);
-    const atlas=treeMaps[e.shoreSeason?1:0];
+    const atlas=treeMaps[e.shoreSeason?(e.shorePockets?2:1):0];
     if(treeAtlas.value.image.data!==atlas){
       treeAtlas.value.image.data=atlas;treeAtlas.value.needsUpdate=true;
     }

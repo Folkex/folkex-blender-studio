@@ -1,4 +1,4 @@
-# Folkex Studio · candidate 0.223.0
+# Folkex Studio · candidate 0.224.0
 
 [Check character fit and shot continuity](../skills/folkex-blender-studio/references/character-and-shot.md) with 60 additional Blender experiments. The scene runner now covers 139 cases. The three installation archives include the guide. The checks use generated fixtures in the source checkout. This patch keeps the existing gallery and timing records.
 
@@ -10,9 +10,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.223.0](interactive.md#v223) · [0.215 validation on three routes](interactive.md#0215-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.224.0](interactive.md#v224) · [0.215 validation on three routes](interactive.md#0215-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.223.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [187 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.215 offline gallery with 50 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.224.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [188 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.215 offline gallery with 50 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |

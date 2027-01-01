@@ -564,6 +564,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Drooping branch tips on winter firs.** Pass the last sprigs flag to nursery.update with fork and feather active. Limit the detailed mesh to the near groups. Colour and shadow must use the same vertices, stem and wind phase. [See 0.223.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v223).
 
+**Salt exposure from inlet to quay.** Use shorePockets with shoreSeason in the inlet and waterfront. Cache the third reflectedTrees table and select it with the same controls as the visible beds. Keep landing paths and crossings open. [See 0.224.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v224).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

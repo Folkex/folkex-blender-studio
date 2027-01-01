@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.224.0 · Salt exposure from inlet to quay · 1 January 2027
+
+- Lower wind-battered growth borders taller pockets on the shore. Groups of trees shade the quay while the same surveyed beds control reflected position, height and seasonal colour.
+- [Matched image, film and timings](docs/interactive.md#v224).
+
 ## 0.223.0 · Drooping branch tips on winter firs · 1 January 2027
 
 - Split broad evergreen edges into uneven sprays. Narrow openings let the sky show through and the lowest needles catch light under a snow pocket.

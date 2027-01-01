@@ -1301,7 +1301,16 @@ export function shoreSeason(x,y,d,n){
   const group=Math.min(1,Math.max(0,1.11*grove+.68*lee-.39*drought-.25));
   return {group,drought};
 }
-export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false,season=false){
+// Salt exposure splits taller pockets from low scrub. Keep the original
+// tested terrain samples so a new crown never shifts a trunk into the inlet.
+export function shorePockets(x,y,d,n){
+  const raw=shoreSeason(x,y,d,n);
+  const salt=Math.max(0,Math.min(1,(17-y)/15+.38*n(x/22,d/31)));
+  const patch=n((x-d*.69)/14,d/19);
+  const depth=Math.max(0,Math.min(1,.81*raw.group+patch*.88-.44*salt-.27));
+  return {depth,salt};
+}
+export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false,season=false,pockets=false){
   const n=field(seed),points=[],slopes=new Map();
   const key=(x,z)=>Math.round(8*Math.fround(x))+"/"+Math.round(8*Math.fround(z));
   for(const {geometry} of banks){
@@ -1330,7 +1339,11 @@ export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false,se
         if(n(i+121,j+8)>=density)continue;
         const age=n(x*.17,z*.21),quay=Math.min(1,Math.max(0,(250+z)/91));
         const size=(6+19*age+6*patch)*(.54+.46*quay)*(windEdge?.61+.59*pocket:1);
-        const height=season?size*(.62+.48*growth.group-.12*growth.drought):size;
+        let height=season?size*(.62+.48*growth.group-.12*growth.drought):size;
+        if(pockets&&season){
+          const {depth,salt}=shorePockets(x,h,-z,n);
+          height*=.58+.69*depth+.13*n(i+521,j)-.12*salt;
+        }
         points.push([x,h,-z,height,up]);slopes.set(key(x,z),up);
       }
     }
@@ -1340,6 +1353,11 @@ export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false,se
     if(season){
       const {group,drought}=shoreSeason(x,h,d,n);
       const warm=Math.min(1,Math.max(0,3.8*(drought+.44*patch-.62)));
+      if(pockets){
+        const {depth,salt}=shorePockets(x,h,d,n);
+        tint.multiplyScalar(.88+.38*salt-.28*depth);
+        tint.g*=1.14-.19*salt;
+      }
       tint.r*=(.64+3.6*warm)*(1-.47*group);
       tint.g*=(1.14-.41*warm)*(1-.53*group);
       tint.b*=(.91-.59*warm)*(1-.34*group);

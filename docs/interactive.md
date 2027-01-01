@@ -201,6 +201,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.221.0](#v221) | Patchy slush and brushed exhaust panels | [Still](preview/mir-221.png) · [Movie](video/mir-221.mp4?raw=1) | 13.3 → 13.3 |
 | [0.222.0](#v222) | Saplings rooted in the new rock shelves | [Still](preview/mir-222.png) · [Movie](video/mir-222.mp4?raw=1) | 20.1 → 23.2 |
 | [0.223.0](#v223) | Drooping branch tips on winter firs | [Still](preview/mir-223.png) · [Movie](video/mir-223.mp4?raw=1) | 10.1 → 13.3 |
+| [0.224.0](#v224) | Salt exposure from inlet to quay | [Still](preview/mir-224.png) · [Movie](video/mir-224.mp4?raw=1) | 13.4 → 13.4 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -11075,5 +11076,95 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fineFir` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check223 46bfd49c60c2 0.223.0 8.1 fineFir`.
 
 ![Drooping branch tips on winter firs at 8.1 s, 0.222.0 left and 0.223.0 right](preview/mir-223.png)
+
+</details>
+
+<a id="v224"></a>
+
+## 0.224.0 · Salt exposure from inlet to quay
+
+[![Original and fully enhanced coast](preview/mir-224-before-after.png)](video/mir-224-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-224-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-224.mp4?raw=1)** · 0.223.0 → 0.224.0 · Still at 1.5 s.
+
+Lower wind-battered growth borders taller pockets on the shore. Groups of trees shade the quay while the same surveyed beds control reflected position, height and seasonal colour. Inspect the exposed bank at 0.86 s and the change to the first urban trees at 1.5 and 3.9 s. Follow the reflections under the bridge.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.223.0 | 10.0 | 13.4 | 54 / 2108 | 2,479,736 | 395 | 74.1% |
+| 0.224.0 | 6.7 | 13.4 | 57 / 2551 | 2,480,432 | 395 | 61.3% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 1.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.4 → 41.4 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.223.0 | 1 | 6.6 | 10.0 | 4 / 3340 | 52.0% |
+| 0.223.0 | 2 | 10.0 | 13.4 | 54 / 2108 | 74.1% |
+| 0.223.0 | 3 | 6.7 | 13.4 | 62 / 2550 | 66.5% |
+| 0.224.0 | 1 | 6.7 | 10.1 | 1 / 3050 | 55.3% |
+| 0.224.0 | 2 | 9.9 | 16.5 | 75 / 2189 | 76.7% |
+| 0.224.0 | 3 | 6.7 | 13.4 | 57 / 2551 | 61.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1099 frames) · Medium 10.0 ms (594 frames) · High 20.0 ms (363 frames) · Ultra 13.3 ms (498 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.2 ms with 21 late intervals in 3009. Tier counts {'high': 3009}.
+
+[0.86 s](preview/mir-224-at-0.86.png) · [2.55 s](preview/mir-224-at-2.55.png) · [3.9 s](preview/mir-224-at-3.9.png) · [5.8 s](preview/mir-224-at-5.8.png) · [grove 0.86 s before](preview/mir-224-grove-0.86-0.png) · [grove 0.86 s after](preview/mir-224-grove-0.86-1.png) · [grove 1.5 s before](preview/mir-224-grove-1.5-0.png) · [grove 1.5 s after](preview/mir-224-grove-1.5-1.png) · [grove 3.9 s before](preview/mir-224-grove-3.9-0.png) · [grove 3.9 s after](preview/mir-224-grove-3.9-1.png)
+
+At 1.5 s, 15,788 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 30 registered owners. Counts do not measure total GPU memory.
+
+Projected opaque crown coverage against the bank in a 640 x 360 diagnostic. Counts by camera range below 100 m, 100 to 235 m and beyond 235 m.
+
+| Pose | Before | After |
+| --- | --- | --- |
+| 0.6 s | 0 / 22559 / 2050 | 0 / 25396 / 1831 |
+| 1.5 s | 0 / 7551 / 0 | 0 / 7399 / 0 |
+| 2.55 s | 0 / 0 / 0 | 0 / 0 / 0 |
+| 3.9 s | 0 / 0 / 0 | 0 / 0 / 0 |
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 7 layer probes, the largest return differences were 0 input colour channels (peak 0) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 16.7, skyBlocks 13.4, reflections 10.1, portLight 13.4, screenTrees 13.3, gableYards 10.1, streetLinks 13.4, baySections 13.3, all 13.4. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.215 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.215 to 0.224 on this route · [High pair](preview/mir-224-from-215.png) · [20-second replay](video/mir-224-from-215.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 10.1, 10.1, 13.3, 13.3, 13.4, 16.7 ms. Machine load can differ between passes.
+
+Across both Auto passes 10 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested for this build.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 2 / 2914 | high 2914 | 20,077,836 |
+| 40 | 10.0 | 4 / 3344 | high 3344 | 20,077,836 |
+| 60 | 13.3 | 31 / 2687 | high 2687 | 20,077,836 |
+| 80 | 13.3 | 70 / 3138 | high 3138 | 20,077,836 |
+| 100 | 16.7 | 128 / 2052 | high 2052 | 20,077,836 |
+| 120 | 13.4 | 64 / 2228 | high 2228 | 20,077,836 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shorePockets` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check224 b8d77a1ca436 0.224.0 1.5 shorePockets`.
+
+![Salt exposure from inlet to quay at 1.5 s, 0.223.0 left and 0.224.0 right](preview/mir-224.png)
 
 </details>

@@ -22196,5 +22196,155 @@ export const releases=[
         "frames": 263
       }
     ]
+  },
+  {
+    "id": "224",
+    "topic": "Port flight",
+    "name": "Salt exposure from inlet to quay",
+    "demo": "coast",
+    "time": 1.5,
+    "release": "0.224.0",
+    "before": "0.223.0",
+    "after": "0.224.0",
+    "note": "Lower wind-battered growth borders taller pockets on the shore. Groups of trees shade the quay while the same surveyed beds control reflected position, height and seasonal colour.",
+    "tip": "Inspect the exposed bank at 0.86 s and the change to the first urban trees at 1.5 and 3.9 s. Follow the reflections under the bridge.",
+    "base": "b8d77a1ca436",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 13.4,
+        "overBudget": 54,
+        "frames": 2108
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.4,
+        "overBudget": 57,
+        "frames": 2551
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3340,
+          "systemBusy": 52
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 54,
+          "frames": 2108,
+          "systemBusy": 74.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 62,
+          "frames": 2550,
+          "systemBusy": 66.5
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 3050,
+          "systemBusy": 55.3
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 16.5,
+          "overBudget": 75,
+          "frames": 2189,
+          "systemBusy": 76.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 57,
+          "frames": 2551,
+          "systemBusy": 61.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 395,
+        "triangles": 2479736,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 395,
+        "triangles": 2480432,
+        "estimatedImmutable2DMiB": 41.35
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3009
+      },
+      "intervals": 3009,
+      "median": 6.7,
+      "p95": 13.2,
+      "missed": 21
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1099
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 594
+      },
+      {
+        "level": "high",
+        "p95Ms": 20,
+        "frames": 363
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 498
+      }
+    ]
   }
 ];

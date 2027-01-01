@@ -459,3 +459,19 @@ test("working aprons keep all approaches and landmarks open",async()=>{
     assert.ok(Math.abs(x)-w/2>54&&y-h/2>2.59&&Number.isFinite(z)&&Math.min(w,h,l)>0);
   }
 });
+
+test("salt pockets keep every quay reflection at its surveyed bed",async()=>{
+  const {quaySeason}=await import("../skills/folkex-blender-studio/scripts/waterfront.mjs");
+  const old=reflectedTrees(true),map=reflectedTrees(true,true);
+  assert.notDeepEqual(map,old);
+  assert.deepEqual(map,reflectedTrees(true,true));
+  for(let i=0;i<map.length;i+=4)assert.deepEqual(map.slice(i,i+2),old.slice(i,i+2));
+  for(const side of [-1,1]){
+    for(const [x,z,h] of streetMirror(side).trees){
+      const cell=4*(Math.round((-z-300)/10.1)+(side>0?98:0));
+      const site=quaySeason(x,z,true);
+      assert.equal(map[cell+2],site.present?Math.fround((1.12*h+1.23)*site.scale):0);
+      assert.equal(map[cell+3],site.present?Math.fround(1+site.warmth):0);
+    }
+  }
+});

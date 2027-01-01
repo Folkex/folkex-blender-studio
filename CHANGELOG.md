@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.217.0 · Two cross joints in the left spur · 1 January 2027
+
+- Offset the back face of the left spur and cut two sloping breaks across its projecting edge. The lower apron and its buried boundary stay in place.
+- [Matched image, film and timings](docs/interactive.md#v217).
+
 ## 0.216.0 · An oblique recess in the right bank · 1 January 2027
 
 - The sunlit wall drops from a high nose through a diagonal cut to a lower bench. Smaller rock steps follow the fold. Stones are seated on the revised faces.

@@ -550,6 +550,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **An oblique recess in the right bank.** Supply a station callback to fallAprons. Return bendWall(along, radius, height, phase) in local metres on the exposed bank. Preserve the base strip for rollback and share the stone material. Switch both draw and shadow geometry together. [See 0.216.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v216).
 
+**Two cross joints in the left spur.** Pass spurLedges to plateScars for a selected return. It includes spurReturn. Cache the original and ledged surfaces separately, update the draw range on both and bind shelfRoots to the active geometry. [See 0.217.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v217).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

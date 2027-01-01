@@ -1118,6 +1118,24 @@ export function spurReturn(along,radius,height,weight){
   return [Math.max(23.5,radius+offset),Math.max(Math.min(height,2),height-cut+lift),1-mask*(.38*core+.16*valley)];
 }
 
+// Offset the rear fracture away from the approaching camera. The two
+// cross joints die out before the waterline and the planted back seam.
+export function spurLedges(along,radius,height,weight){
+  const [r,y,tint]=spurReturn(along,radius,height,weight);
+  const tent=(u,w)=>Math.max(0,1-Math.abs(u)/w);
+  const m=weight*Math.min(1,Math.max(0,(y-3)/7));
+  const u=along-.36*(radius-34)+.22*(height-19);
+  const seam=tent(u+23,6.1),back=tent(u+8,14),nose=tent(u+34,10);
+  const bedding=y-.37*u+.18*(r-32);
+  const shear=tent(bedding-27,3.6)+.85*tent(bedding-39,4.6);
+  const notch=tent(u+12-.13*y,4.1)*tent(y-35,20);
+  const rib=tent(u+4,9)*Math.min(1,Math.max(0,(r-26)/8));
+  const shift=7.2*seam+4.7*shear+3.6*back-4.5*nose+2*notch;
+  const top=10.7*rib-8.8*notch-3.5*shear-4.2*seam+2.6*nose;
+  return [Math.max(23.5,r+m*shift),Math.max(Math.min(y,3),y+m*top),
+    tint*(1+m*(.07*nose-.27*shear-.24*seam-.14*notch))];
+}
+
 export function plateScars(T,wall,bend,base,sites,sculpt=null){
   const p=Array.from(base.attributes.position.array),c=Array.from(base.attributes.color.array);
   const noise=field(187),selected=new Set(sites),offsets=new Map(),indices=[];

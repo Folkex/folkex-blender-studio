@@ -21141,5 +21141,156 @@ export const releases=[
         "frames": 225
       }
     ]
+  },
+  {
+    "id": "217",
+    "topic": "Mountain pursuit",
+    "name": "Two cross joints in the left spur",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.217.0",
+    "before": "0.216.0",
+    "after": "0.217.0",
+    "note": "Offset the back face of the left spur and cut two sloping breaks across its projecting edge. The lower apron and its buried boundary stay in place.",
+    "tip": "Watch the overlap change at 7.35, 7.7 and 7.95 s. Follow both edges under the wing and around the existing cut.",
+    "base": "8b843a7308dc",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.7,
+        "overBudget": 248,
+        "frames": 1554
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 16.7,
+        "overBudget": 132,
+        "frames": 1789
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 13.4,
+          "overBudget": 47,
+          "frames": 1954,
+          "systemBusy": 61.8
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 248,
+          "frames": 1554,
+          "systemBusy": 73.4
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 20,
+          "overBudget": 323,
+          "frames": 1488,
+          "systemBusy": 76.1
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 88,
+          "frames": 1800,
+          "systemBusy": 68.6
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 132,
+          "frames": 1789,
+          "systemBusy": 67.4
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20.1,
+          "overBudget": 565,
+          "frames": 1242,
+          "systemBusy": 88.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 269,
+        "triangles": 2841853,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 275,
+        "triangles": 2844637,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "medium": 1511,
+        "high": 240
+      },
+      "intervals": 1751,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 104
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 2462,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 2462,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 2462,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 3709,
+        "peak": 2
+      },
+      {
+        "count": 3667,
+        "peak": 2
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 453
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 415
+      },
+      {
+        "level": "high",
+        "p95Ms": 20,
+        "frames": 264
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 23.4,
+        "frames": 211
+      }
+    ]
   }
 ];

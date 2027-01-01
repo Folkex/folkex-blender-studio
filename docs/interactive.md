@@ -194,6 +194,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.214.0](#v214) | Clear central ice and pressure ridges | [Still](preview/mir-214.png) · [Movie](video/mir-214.mp4?raw=1) | 10.1 → 6.9 |
 | [0.215.0](#v215) | Projected detail across three games | [Still](preview/mir-215.png) · [Movie](video/mir-215.mp4?raw=1) | 16.7 → 16.6 |
 | [0.216.0](#v216) | An oblique recess in the right bank | [Still](preview/mir-216.png) · [Movie](video/mir-216.mp4?raw=1) | 16.9 → 16.7 |
+| [0.217.0](#v217) | Two cross joints in the left spur | [Still](preview/mir-217.png) · [Movie](video/mir-217.mp4?raw=1) | 16.7 → 16.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -10499,5 +10500,90 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bendWall` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check216 c7c41b31f884 0.216.0 9.8 bendWall`.
 
 ![An oblique recess in the right bank at 9.8 s, 0.215.0 left and 0.216.0 right](preview/mir-216.png)
+
+</details>
+
+<a id="v217"></a>
+
+## 0.217.0 · Two cross joints in the left spur
+
+[![Original and fully enhanced chase](preview/mir-217-before-after.png)](video/mir-217-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-217-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-217.mp4?raw=1)** · 0.216.0 → 0.217.0 · Still at 7.7 s.
+
+Offset the back face of the left spur and cut two sloping breaks across its projecting edge. The lower apron and its buried boundary stay in place. Watch the overlap change at 7.35, 7.7 and 7.95 s. Follow both edges under the wing and around the existing cut.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.216.0 | 13.3 | 16.7 | 248 / 1554 | 2,841,853 | 269 | 73.4% |
+| 0.217.0 | 10.0 | 16.7 | 132 / 1789 | 2,844,637 | 275 | 67.4% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 7.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (2462 channels, peak 1), 13 (2462 channels, peak 1), 16.7 (2462 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 3709 changed channels (peak 2), 3667 changed channels (peak 2). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.216.0 | 1 | 10.0 | 13.4 | 47 / 1954 | 61.8% |
+| 0.216.0 | 2 | 13.3 | 16.7 | 248 / 1554 | 73.4% |
+| 0.216.0 | 3 | 13.3 | 20.0 | 323 / 1488 | 76.1% |
+| 0.217.0 | 1 | 10.0 | 16.6 | 88 / 1800 | 68.6% |
+| 0.217.0 | 2 | 10.0 | 16.7 | 132 / 1789 | 67.4% |
+| 0.217.0 | 3 | 16.6 | 20.1 | 565 / 1242 | 88.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (453 frames) · Medium 13.4 ms (415 frames) · High 20.0 ms (264 frames) · Ultra 23.4 ms (211 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 104 late intervals in 1751. Tier counts {'medium': 1511, 'high': 240}.
+
+[7.35 s](preview/mir-217-at-7.35.png) · [7.95 s](preview/mir-217-at-7.95.png) · [8.4 s](preview/mir-217-at-8.4.png) · [clay 7.35 s before](preview/mir-217-clay-7.35-0.png) · [clay 7.35 s after](preview/mir-217-clay-7.35-1.png) · [clay 7.7 s before](preview/mir-217-clay-7.7-0.png) · [clay 7.7 s after](preview/mir-217-clay-7.7-1.png) · [clay 7.95 s before](preview/mir-217-clay-7.95-0.png) · [clay 7.95 s after](preview/mir-217-clay-7.95-1.png) · [depth 7.35 s before](preview/mir-217-depth-7.35-0.png) · [depth 7.35 s after](preview/mir-217-depth-7.35-1.png) · [depth 7.7 s before](preview/mir-217-depth-7.7-0.png) · [depth 7.7 s after](preview/mir-217-depth-7.7-1.png) · [depth 7.95 s before](preview/mir-217-depth-7.95-0.png) · [depth 7.95 s after](preview/mir-217-depth-7.95-1.png)
+
+At 7.7 s, 66,521 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The mesh test checks site isolation, the original hole-free index topology, fixed stone attachment rows, the backslope and the 23.5 m lateral envelope.
+
+Chase cold repeat in a fresh browser recorded 13 s changed 1500 channels, peak 1, first byte 21062, PNG equality false. Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 86 registered owners. Counts do not measure total GPU memory.
+
+Verified 15,521 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000156 m.
+
+After preset and layer cycling, cold return: 13 s changed 1500 channels, peak 1, first byte 21062, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 43,530 input colour channels (peak 0.00610352) and 2,466 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, crownBudget 10.1, forest 6.8, river 6.7, light 13.4, motion 10, film 13.3, all 16.7. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.215 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.215 to 0.217 on this route · [High pair](preview/mir-217-from-215.png) · [20-second replay](video/mir-217-from-215.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 16.7, 16.7, 16.6, 16.6, 13.4, 13.3 ms. Machine load can differ between passes.
+
+Across both Auto passes 4 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested for this build.
+
+The second surface retreats by up to 11.07 m with a maximum lift of 10.30 m. The shelf sampler found 63 support points.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 143 / 1671 | high 1251, medium 420 | 75,606,076 |
+| 40 | 16.7 | 162 / 1815 | high 375, medium 1440 | 75,606,076 |
+| 60 | 19.9 | 272 / 1558 | high 1078, medium 480 | 75,606,076 |
+| 80 | 16.7 | 108 / 1972 | high 441, medium 1531 | 75,606,076 |
+| 100 | 16.7 | 160 / 1887 | medium 1527, high 360 | 75,606,076 |
+| 120 | 16.8 | 180 / 1719 | medium 1479, high 240 | 75,606,076 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `spurLedges` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check217 8b843a7308dc 0.217.0 7.7 spurLedges`.
+
+![Two cross joints in the left spur at 7.7 s, 0.216.0 left and 0.217.0 right](preview/mir-217.png)
 
 </details>

@@ -99,3 +99,27 @@ test("clear sheet uses the same pressure fields as the reflector",async()=>{
   assert.match(window,/shoulder/);
   assert.doesNotMatch(window,/gl_FragCoord|time|cameraPosition/);
 });
+
+test("snow channels refine across the slope without detaching the edges",async()=>{
+  const {snowCatchment}=await import("../skills/folkex-blender-studio/scripts/highlands.mjs");
+  const grid=new T.PlaneGeometry(84,80,7,5).rotateX(-Math.PI/2).translate(51,72,-50);
+  grid.setAttribute("color",new T.Float32BufferAttribute(new Float32Array(grid.attributes.position.count*3).fill(.48),3));
+  const original=grid.attributes.position.array.slice();
+  const cut=snowCatchment(T,grid,()=>0),copy=snowCatchment(T,grid,()=>0);
+  assert.deepEqual(grid.attributes.position.array,original);
+  assert.equal(cut.attributes.position.count,22*6);
+  assert.equal(cut.index.count,6*21*5);
+  for(const k of ["position","color","normal"]){
+    assert.ok(cut.attributes[k].array.every(Number.isFinite));
+    assert.deepEqual(cut.attributes[k].array,copy.attributes[k].array);
+  }
+  for(let row=0;row<6;row++){
+    for(const side of [0,7]){
+      const i=row*8+side,j=row*22+side*3;
+      assert.deepEqual(cut.attributes.position.array.slice(3*j,3*j+3),original.slice(3*i,3*i+3));
+    }
+  }
+  assert.ok(cut.attributes.position.array.some((c,i)=>i%3===1&&c<71));
+  assert.throws(()=>snowCatchment(T,grid,()=>0,0),RangeError);
+  for(const g of [cut,copy,grid])g.dispose();
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.218.0 · Branching gullies and sheltered snow · 1 January 2027
+
+- Cut connected channels into the broad ridge faces. The darkest rock stays exposed on steep ground. Snow gathers on the sheltered side and rounds the tops of roadside stones.
+- [Matched image, film and timings](docs/interactive.md#v218).
+
 ## 0.217.0 · Two cross joints in the left spur · 1 January 2027
 
 - Offset the back face of the left spur and cut two sloping breaks across its projecting edge. The lower apron and its buried boundary stay in place.

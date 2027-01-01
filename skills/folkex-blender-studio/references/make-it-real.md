@@ -552,6 +552,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Two cross joints in the left spur.** Pass spurLedges to plateScars for a selected return. It includes spurReturn. Cache the original and ledged surfaces separately, update the draw range on both and bind shelfRoots to the active geometry. [See 0.217.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v217).
 
+**Branching gullies and sheltered snow.** Use snowCatchment with an indexed terrain grid, a centreline and a world scale. Store both geometries for rollback. On a winterRange host pass the final scour switch with erosion and overlap enabled. Preserve the tire surface and packed stone transforms. [See 0.218.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v218).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

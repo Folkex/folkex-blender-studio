@@ -21292,5 +21292,155 @@ export const releases=[
         "frames": 211
       }
     ]
+  },
+  {
+    "id": "218",
+    "topic": "Ice Run",
+    "name": "Branching gullies and sheltered snow",
+    "demo": "rally",
+    "time": 12.8,
+    "release": "0.218.0",
+    "before": "0.217.0",
+    "after": "0.218.0",
+    "note": "Cut connected channels into the broad ridge faces. The darkest rock stays exposed on steep ground. Snow gathers on the sheltered side and rounds the tops of roadside stones.",
+    "tip": "Compare the crest on the left and the shoulder stone on the right at 12.8 s. Inspect the distant saddle in pursuit at 5.75 s.",
+    "base": "0a0c967d3ba3",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 32,
+        "frames": 2859
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 8,
+        "frames": 3037
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5254,
+          "systemBusy": 37.9
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 54,
+          "frames": 2311,
+          "systemBusy": 89.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 32,
+          "frames": 2859,
+          "systemBusy": 77.7
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4637,
+          "systemBusy": 51.7
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 8,
+          "frames": 3037,
+          "systemBusy": 75.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 28,
+          "frames": 2661,
+          "systemBusy": 81.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 253,
+        "triangles": 2123242,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 253,
+        "triangles": 2179242,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3814
+      },
+      "intervals": 3814,
+      "median": 3.5,
+      "p95": 10,
+      "missed": 5
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 2,
+        "peak": 1
+      },
+      {
+        "count": 2,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 9.9,
+        "frames": 831
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 674
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 619
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.3,
+        "frames": 581
+      }
+    ]
   }
 ];

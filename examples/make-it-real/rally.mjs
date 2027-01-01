@@ -7,6 +7,7 @@ import {sprayProfile,throwSnow,wheelAt,wheelSnow,trackGLSL} from "../../skills/f
 import {patina} from "../../skills/folkex-blender-studio/scripts/patina.mjs";
 import {trim} from "../../skills/folkex-blender-studio/scripts/trim.mjs";
 import {carTrim} from "./trim-data.mjs";
+import {lightBalance} from "../../skills/folkex-blender-studio/scripts/alpine-light.mjs";
 import {frostShelves,snowCut,winterRange} from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {planting,nursery,bankHeight} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 import {detail} from "../../skills/folkex-blender-studio/scripts/budget.mjs";
@@ -521,12 +522,23 @@ export function create(T,renderer){
     snow.normalScale.setScalar(v.tracks?1.12:0);
     const dome=v.sunlight?winterSun:sky;
     world.background=v.sky?dome:bg;world.environment=v.sky?dome:null;
-    bounce.intensity=v.sunlight?.96:.86;
+    const linked=!!(v.linkedSun&&v.sunAir&&v.sunlight);
+    const lightRatio=lightBalance(direction.y);
+    bounce.intensity=linked?.96*lightRatio.shade:v.sunlight?.96:.86;
+    bounce.color.setHex(linked?0xafcffe:0xd1e8ff);
+    bounce.groundColor.setHex(linked?0x849ec3:0xa6c8e5);
+    sun.color.setHex(linked?0xffce89:0xffdfad);
+    sun.intensity=linked?2.2*lightRatio.rim:2.2;
+    // Scatter warm light into the plume along the same solar vector.
+    const backlight=Math.max(0,camera.getWorldDirection(new T.Vector3()).dot(direction));
+    spray.material.color.setHex(linked?0xffe8c5:0xf6fbff);
+    if(linked)spray.material.color.multiplyScalar(1+.25*backlight);
     world.fog.density=v.sunlight?.00435:.0052;
     if(v.sunlight)sun.position.copy(direction);else sun.position.set(40,29,-60);
     snowAir.update(v.sunlight&&v.beams&&v.spray,t,d);
     sun.visible=!v.shadows;
     for(const l of csm.lights){
+      l.color.copy(sun.color);l.intensity=linked?3.1*lightRatio.rim:3.1;
       l.visible=!!v.shadows;l.shadow.radius=v.sunAir&&v.sunlight?5/3:1;
     }
     renderer.shadowMap.enabled=!!v.shadows;
@@ -558,7 +570,7 @@ export function create(T,renderer){
     if(v.sheet&&v.sunlight&&v.sky)world.fog.density*=.948;
     post.render(world,camera,v,p.speed);
   }
-  return {world,scene:"rally",ready:library.ready,owned:[shelves,outcrops,grainSpray,shade,snowAir,winterSun,library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["fineFir","Drooping tips and light through needles"],["runoffWear","Slush at the wheel arches"],["brokenGlaze","Snow islands across the polished track"],["snowCatchment","Windward rock and sheltered snow"],["routeFootprint","Projected detail and deposit budget"],["calmIce","Clear ice and displaced powder"],["openFir","Forked sprays and broken snow pockets"],["wearZones","Road salt and arch wear"],["rearRange","Overlapping ridges and recessed snowfields"],["sceneDetail","Surface scale by landscape and tier"],["sunAir","Sunlit spray, directional shadows and local haze"],["iceVeil","Scuffed wheel paths and rough ice shoulders"],["boughTips","Forked boughs and weighted branch tips"],["drainage","Eroded ridges and branching gullies"],["siteScale","Physical feature sizes and pixel thresholds"],["rutGlaze","Compacted grooves, loose rims and polished ice"],["leeCaps","Split winter rock and wind-loaded caps"],["firGaps","Snow pockets and shaded fir gaps"],["floeRelief","Fractured ice between the tracks"],["frostShelves","Wind-loaded branches and exposed shelves"],["treadBreak","Broken ruts and blue canopy shade"],["cutBanks","Exposed stone and winter crown gaps"],["contactWake","Wheel contact and separate powder plumes"],["pressedIce","Polished tracks and frost islands"],["snowLoad","Uneven branch loads and exposed needles"],["lightBalance","Cloud shade and surface highlights"],["skirts","Low snow-laden boughs"],["throwSnow","Wheel spray and rear pickup"],["blackIce","Frost, ruts and clear ice"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["glaze","Glaze and wheel deposits"],["tips","Broken boughs and lee snow"],["localStone","Wind-cut snow caps"],["range","Distance budgets"],["sunlight","Snow in headlight beams"],["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
+  return {world,scene:"rally",ready:library.ready,owned:[shelves,outcrops,grainSpray,shade,snowAir,winterSun,library,glacial,ridges,firs,kit,weather,cuts],...player,step:cuts.step,reset:cuts.reset,adaptive:true,title:"Juniper · Ice Run",help:"Drive with arrows · B to compare",layers:[["linkedSun","Amber tips and blue snow shade"],["fineFir","Drooping tips and light through needles"],["runoffWear","Slush at the wheel arches"],["brokenGlaze","Snow islands across the polished track"],["snowCatchment","Windward rock and sheltered snow"],["routeFootprint","Projected detail and deposit budget"],["calmIce","Clear ice and displaced powder"],["openFir","Forked sprays and broken snow pockets"],["wearZones","Road salt and arch wear"],["rearRange","Overlapping ridges and recessed snowfields"],["sceneDetail","Surface scale by landscape and tier"],["sunAir","Sunlit spray, directional shadows and local haze"],["iceVeil","Scuffed wheel paths and rough ice shoulders"],["boughTips","Forked boughs and weighted branch tips"],["drainage","Eroded ridges and branching gullies"],["siteScale","Physical feature sizes and pixel thresholds"],["rutGlaze","Compacted grooves, loose rims and polished ice"],["leeCaps","Split winter rock and wind-loaded caps"],["firGaps","Snow pockets and shaded fir gaps"],["floeRelief","Fractured ice between the tracks"],["frostShelves","Wind-loaded branches and exposed shelves"],["treadBreak","Broken ruts and blue canopy shade"],["cutBanks","Exposed stone and winter crown gaps"],["contactWake","Wheel contact and separate powder plumes"],["pressedIce","Polished tracks and frost islands"],["snowLoad","Uneven branch loads and exposed needles"],["lightBalance","Cloud shade and surface highlights"],["skirts","Low snow-laden boughs"],["throwSnow","Wheel spray and rear pickup"],["blackIce","Frost, ruts and clear ice"],["compact","Visible detail budgets"],["sheet","Cloud transmission by position"],["glaze","Glaze and wheel deposits"],["tips","Broken boughs and lee snow"],["localStone","Wind-cut snow caps"],["range","Distance budgets"],["sunlight","Snow in headlight beams"],["spindrift","Winter surface and shutter"],["panels","Fitted panel wear"],["outcrops","Regional stone"],["canopy","Frosted sprays"],["powder","Granular snow"],["lacquer","Enamel and glazing"],["talus","Capped boulders"],["alpine","Snowy escarpments"],["fade","Tree transitions"],["boughs","Snow and wind"],["species","Conifer varieties"],["roots","Surface planting"],["ruts","Fresh ruts"],["wear","Surface wear"],["trim","Coachwork"],...winterLayers],draw,
     state:()=>({camera:camera.matrixWorld.toArray(),car:car.root.matrixWorld.toArray()}),
     hud:p=>Math.round(p.speed*3.6)+" km/h    ·    "+Math.round(p.d)+" m    ·    "+p.t.toFixed(1)+" s"};
 }

@@ -101,8 +101,23 @@ export function skyTransmission(sky,p){
   }
   return 1-.088*occlusion;
 }
-export function daylight(sun,fill,world,sky,point){
+// Direct and sky light remain separate. Evaluate after restoring the
+// scene lights each frame, before the atmospheric transmission pass.
+export function lightBalance(elevation,transmission=1){
+  if(![elevation,transmission].every(Number.isFinite))throw RangeError("Invalid illumination");
+  const sat=t=>Math.max(0,Math.min(1,t));
+  const grazing=(1-sat(elevation))**1.4;
+  const clear=sat(transmission);
+  return {rim:1+(.12+.26*grazing)*clear,shade:1-.13*clear,blue:1+.13*grazing};
+}
+export function daylight(sun,fill,world,sky,point,linked=false){
   const k=skyTransmission(sky,point);
+  if(linked){
+    const solar=sun.position.clone().sub(sun.target.position).normalize();
+    const {rim,shade,blue}=lightBalance(solar.y,k);
+    sun.color.r*=rim;sun.color.g*=1.025;sun.color.b*=.9;
+    fill.color.r*=.85;fill.color.b*=blue;fill.intensity*=shade;
+  }
   sun.intensity*=k;
   fill.intensity*=1.06+.52*(1-k);
   world.environmentIntensity*=.87+.13*k;

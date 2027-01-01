@@ -206,6 +206,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.226.0](#v226) | Room-scale blinds and inset window heads | [Still](preview/mir-226.png) · [Movie](video/mir-226.mp4?raw=1) | 6.8 → 10.0 |
 | [0.227.0](#v227) | Sheltered shop walks and loading platforms | [Still](preview/mir-227.png) · [Movie](video/mir-227.mp4?raw=1) | 10.1 → 13.3 |
 | [0.228.0](#v228) | Broken reflections at the river edge | [Still](preview/mir-228.png) · [Movie](video/mir-228.mp4?raw=1) | 10.1 → 16.6 |
+| [0.229.0](#v229) | Sunlit tips and cool shadows under the canopy | [Still](preview/mir-229.png) · [Movie](video/mir-229.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -11500,5 +11501,91 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `bankCurrent` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check228 f1053f1d15cb 0.228.0 7.95 bankCurrent`.
 
 ![Broken reflections at the river edge at 7.95 s, 0.227.0 left and 0.228.0 right](preview/mir-228.png)
+
+</details>
+
+<a id="v229"></a>
+
+## 0.229.0 · Sunlit tips and cool shadows under the canopy
+
+[![Original and fully enhanced rally](preview/mir-229-before-after.png)](video/mir-229-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-229-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-229.mp4?raw=1)** · 0.228.0 → 0.229.0 · Still at 16.7 s.
+
+Balanced direct light with the ambient fill using solar elevation. Warm branch tips, car highlights and powder contrast with cooler shaded ruts. Both flights follow the cloud transmission. Follow the shadow line at 8.1 and 16.7 s. Compare the lamps, marker posts, aircraft and opposing banks. Inspect highlight clipping and silhouette contrast in motion.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.228.0 | 3.4 | 6.7 | 0 / 4871 | 2,303,394 | 253 | 37.4% |
+| 0.229.0 | 3.3 | 6.7 | 2 / 4856 | 2,303,394 | 253 | 47.8% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 16.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.228.0 | 1 | 3.3 | 6.7 | 0 / 5429 | 32.5% |
+| 0.228.0 | 2 | 3.4 | 6.7 | 0 / 4871 | 37.4% |
+| 0.228.0 | 3 | 3.4 | 6.7 | 2 / 4601 | 45.0% |
+| 0.229.0 | 1 | 3.3 | 6.7 | 2 / 4856 | 47.8% |
+| 0.229.0 | 2 | 3.3 | 6.7 | 0 / 5026 | 42.5% |
+| 0.229.0 | 3 | 3.4 | 6.9 | 2 / 4297 | 49.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (978 frames) · Medium 10.0 ms (713 frames) · High 10.0 ms (838 frames) · Ultra 10.0 ms (805 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 12 late intervals in 3924. Tier counts {'high': 3924}.
+
+[5 s](preview/mir-229-at-5.png) · [8.1 s](preview/mir-229-at-8.1.png) · [10.4 s](preview/mir-229-at-10.4.png) · [12.8 s](preview/mir-229-at-12.8.png) · [without shadows at 5 s](preview/mir-229-without-shadows-5.png) · [without shadows at 12.8 s](preview/mir-229-without-shadows-12.8.png) · [without shadows at 16.7 s](preview/mir-229-without-shadows-16.7.png) · [without spray at 5 s](preview/mir-229-without-spray-5.png) · [without spray at 12.8 s](preview/mir-229-without-spray-12.8.png) · [without spray at 16.7 s](preview/mir-229-without-spray-16.7.png) · [without blur at 5 s](preview/mir-229-without-blur-5.png) · [without blur at 12.8 s](preview/mir-229-without-blur-12.8.png) · [without blur at 16.7 s](preview/mir-229-without-blur-16.7.png) · [Chase at 19.25 s](preview/mir-229-chase-19.25.png) · [Chase at 7.7 s](preview/mir-229-chase-7.7.png) · [Coast at 6.5 s](preview/mir-229-coast-6.5.png) · [Coast at 5.8 s](preview/mir-229-coast-5.8.png)
+
+At 16.7 s, 188,404 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Rally cold repeat in a fresh browser recorded 13 s changed 1 channels, peak 1, first byte 2714930, PNG equality false. Rally held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 13 registered owners. Counts do not measure total GPU memory.
+
+After preset and layer cycling, cold return: 13 s changed 2 channels, peak 1, first byte 2714930, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 11 input colour channels (peak 0.000488281) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 0 and for a restored switch was 0.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10, frostShelves 6.7, reflection 6.8, shadows 6.7, spray 9.9, blur 10, floeRelief 10, all 6.7. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.215 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.215 to 0.229 on this route · [High pair](preview/mir-229-from-215.png) · [20-second replay](video/mir-229-from-215.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 6.7, 10.0, 10.1, 10.0, 10.0, 13.3 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested for this build.
+
+Matched High frames, excluding the labels. Mean luma uses Rec.709 weights on 8-bit display RGB. The last column counts pixels with at least one channel at 255. It measures output clipping, including bright sky and highlights.
+
+| Route and pose | Mean luma before → after | Saturated pixels before → after |
+| --- | ---: | ---: |
+| Ice Run 8.1 s | 154.8 → 152.4 | 0 → 0 |
+| Ice Run 16.7 s | 151.7 → 148.8 | 0 → 0 |
+| Pursuit 19.25 s | 107.1 → 106.9 | 1,073 → 1,073 |
+| Coast 6.5 s | 124.6 → 124.3 | 18,064 → 18,324 |
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 6.8 | 1 / 4333 | high 4333 | 2,006,528 |
+| 40 | 6.8 | 3 / 4250 | high 4250 | 2,006,528 |
+| 60 | 9.9 | 4 / 4122 | high 4122 | 2,006,528 |
+| 80 | 9.9 | 5 / 4255 | high 4255 | 2,006,528 |
+| 100 | 6.8 | 2 / 4375 | high 4375 | 2,006,528 |
+| 120 | 6.8 | 1 / 4284 | high 4284 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `linkedSun` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check229 8b1662b1334a 0.229.0 16.7 linkedSun`.
+
+![Sunlit tips and cool shadows under the canopy at 16.7 s, 0.228.0 left and 0.229.0 right](preview/mir-229.png)
 
 </details>

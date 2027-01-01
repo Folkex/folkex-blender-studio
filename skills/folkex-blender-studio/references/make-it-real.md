@@ -574,6 +574,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Broken reflections at the river edge.** Bind uBankCurrent alongside uRiverCenters, uRiverChop and uCrossSwell. Set bankCurrent on channelWater with waveFetch and the crossing swell. Keep the offscreen blend and suppress short waves at coarse pixel footprints. [See 0.228.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v228).
 
+**Sunlit tips and cool shadows under the canopy.** Use lightBalance on the restored sun and hemisphere intensities. Link the sun to the shadow cascades and sample the camera direction for powder light before postprocessing. Keep the HUD outside the pass. [See 0.229.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v229).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

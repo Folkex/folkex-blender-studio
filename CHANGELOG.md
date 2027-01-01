@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.229.0 · Sunlit tips and cool shadows under the canopy · 1 January 2027
+
+- Balanced direct light with the ambient fill using solar elevation. Warm branch tips, car highlights and powder contrast with cooler shaded ruts. Both flights follow the cloud transmission.
+- [Matched image, film and timings](docs/interactive.md#v229).
+
 ## 0.228.0 · Broken reflections at the river edge · 1 January 2027
 
 - Steered short ripples across the current near irregular banks. Shaded water near the rock foot interrupts the reflected sky. The harbour pass breaks highlights at the pier lines.

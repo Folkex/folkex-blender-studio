@@ -132,3 +132,11 @@ test("the crust follows world space across the road and mirror",async()=>{
   assert.doesNotMatch(mask,/gl_FragCoord|cameraPosition|time/);
   assert.match(iceReliefGLSL,/sheet\*=1.-.84\*packedCrust/);
 });
+
+test("shadow fill stays bounded under a grazing key",async()=>{
+  const {lightBalance}=await import("../skills/folkex-blender-studio/scripts/alpine-light.mjs");
+  assert.ok(lightBalance(.19).rim>lightBalance(.87).rim);
+  assert.equal(lightBalance(0,0).rim,1);
+  assert.ok(lightBalance(.4).shade>.8);
+  assert.throws(()=>lightBalance(NaN));
+});

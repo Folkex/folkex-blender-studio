@@ -22948,5 +22948,155 @@ export const releases=[
         "frames": 381
       }
     ]
+  },
+  {
+    "id": "229",
+    "topic": "Ice Run",
+    "name": "Sunlit tips and cool shadows under the canopy",
+    "demo": "rally",
+    "time": 16.7,
+    "release": "0.229.0",
+    "before": "0.228.0",
+    "after": "0.229.0",
+    "note": "Balanced direct light with the ambient fill using solar elevation. Warm branch tips, car highlights and powder contrast with cooler shaded ruts. Both flights follow the cloud transmission.",
+    "tip": "Follow the shadow line at 8.1 and 16.7 s. Compare the lamps, marker posts, aircraft and opposing banks. Inspect highlight clipping and silhouette contrast in motion.",
+    "base": "8b1662b1334a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4871
+      },
+      {
+        "medianMs": 3.3,
+        "p95Ms": 6.7,
+        "overBudget": 2,
+        "frames": 4856
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5429,
+          "systemBusy": 32.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4871,
+          "systemBusy": 37.4
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 2,
+          "frames": 4601,
+          "systemBusy": 45
+        }
+      ],
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 2,
+          "frames": 4856,
+          "systemBusy": 47.8
+        },
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5026,
+          "systemBusy": 42.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.9,
+          "overBudget": 2,
+          "frames": 4297,
+          "systemBusy": 49.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 253,
+        "triangles": 2303394,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 253,
+        "triangles": 2303394,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3924
+      },
+      "intervals": 3924,
+      "median": 3.4,
+      "p95": 10,
+      "missed": 12
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 978
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 713
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 838
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 805
+      }
+    ]
   }
 ];

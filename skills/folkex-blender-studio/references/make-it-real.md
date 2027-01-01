@@ -554,6 +554,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Branching gullies and sheltered snow.** Use snowCatchment with an indexed terrain grid, a centreline and a world scale. Store both geometries for rollback. On a winterRange host pass the final scour switch with erosion and overlap enabled. Preserve the tire surface and packed stone transforms. [See 0.218.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v218).
 
+**Mineral fronts across wet rock.** Pass mineralStrike to outcrop with rind enabled and a measured worldMetre. Keep source coordinates shared by colour, packed roughness and normal scans. The broad mineral front uses the existing three-axis projections. [See 0.219.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v219).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -506,7 +506,7 @@ async function run(){
         fs.writeFileSync(path.join(out,enabled?"cover.png":"bare.png"),Buffer.from(frame,"base64"));
       }
     }
-    if(effect==="rind"||effect==="driftBeds"||effect==="seepFoot"||effect==="faultFaces"||effect==="splashBand"||effect==="chutes"||effect==="dipGrain"){
+    if(effect==="rind"||effect==="driftBeds"||effect==="seepFoot"||effect==="faultFaces"||effect==="splashBand"||effect==="mineralStrike"||effect==="chutes"||effect==="dipGrain"){
       // Change the direct key alone. Keep environment, sky and replay time fixed.
       const alternate=await page.evaluate(t=>{
         const restore=[];
@@ -526,7 +526,7 @@ async function run(){
       },time);
       fs.writeFileSync(path.join(out,"crosslight.png"),Buffer.from(alternate,"base64"));
     }
-    if(["rind","driftBeds","seepFoot","splitTide","faultFaces","splashBand","surgePools","dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
+    if(["rind","driftBeds","seepFoot","splitTide","faultFaces","splashBand","mineralStrike","surgePools","dipGrain","riverFinish","tideline","chutes","fabric","substrate","facies","runoff"].includes(effect.split(",")[0])){
       for(const t of new Set([.4,6,time]))for(const [i,channel] of ["lit","albedo","normal","roughness"].entries()){
         const data=await page.evaluate(({i,t})=>{
           const d=demos[1];d.game.stoneView(i);d.seek(false,t);

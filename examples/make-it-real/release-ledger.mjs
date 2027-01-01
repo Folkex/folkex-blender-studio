@@ -21442,5 +21442,157 @@ export const releases=[
         "frames": 581
       }
     ]
+  },
+  {
+    "id": "219",
+    "topic": "Mountain pursuit",
+    "name": "Mineral fronts across wet rock",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.219.0",
+    "before": "0.218.0",
+    "after": "0.219.0",
+    "note": "Turned the grain across the ridge and varied oxidation, recessed seams and roughness on the canyon and inlet. Exposed faces fade to cooler wet stone near the water.",
+    "tip": "Check the stripe around the left nose at 7.7 s, the broad right mass at 9.8 s and the first inlet wall. Inspect the diffuse, normal and roughness outputs under a second sun angle.",
+    "base": "8bda553fe248",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 16.7,
+        "p95Ms": 20.1,
+        "overBudget": 642,
+        "frames": 1203
+      },
+      {
+        "medianMs": 16.7,
+        "p95Ms": 20.1,
+        "overBudget": 646,
+        "frames": 1204
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 479,
+          "frames": 1292,
+          "systemBusy": 94.5
+        },
+        {
+          "medianMs": 16.7,
+          "p95Ms": 20.1,
+          "overBudget": 642,
+          "frames": 1203,
+          "systemBusy": 86.7
+        },
+        {
+          "medianMs": 19.9,
+          "p95Ms": 23.3,
+          "overBudget": 792,
+          "frames": 1082,
+          "systemBusy": 96.1
+        }
+      ],
+      [
+        {
+          "medianMs": 13.4,
+          "p95Ms": 20,
+          "overBudget": 365,
+          "frames": 1378,
+          "systemBusy": 83.5
+        },
+        {
+          "medianMs": 16.7,
+          "p95Ms": 20.1,
+          "overBudget": 646,
+          "frames": 1204,
+          "systemBusy": 91.8
+        },
+        {
+          "medianMs": 19.9,
+          "p95Ms": 23.3,
+          "overBudget": 879,
+          "frames": 1037,
+          "systemBusy": 99.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 275,
+        "triangles": 2936477,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 275,
+        "triangles": 2936477,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 37,
+        "medium": 240,
+        "low": 1010
+      },
+      "intervals": 1287,
+      "median": 10.1,
+      "p95": 40,
+      "missed": 249
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 245,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 245,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 245,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.4,
+        "frames": 407
+      },
+      {
+        "level": "medium",
+        "p95Ms": 26.6,
+        "frames": 283
+      },
+      {
+        "level": "high",
+        "p95Ms": 36.6,
+        "frames": 175
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 40,
+        "frames": 155
+      }
+    ]
   }
 ];

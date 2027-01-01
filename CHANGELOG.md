@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.219.0 · Mineral fronts across wet rock · 1 January 2027
+
+- Turned the grain across the ridge and varied oxidation, recessed seams and roughness on the canyon and inlet. Exposed faces fade to cooler wet stone near the water.
+- [Matched image, film and timings](docs/interactive.md#v219).
+
 ## 0.218.0 · Branching gullies and sheltered snow · 1 January 2027
 
 - Cut connected channels into the broad ridge faces. The darkest rock stays exposed on steep ground. Snow gathers on the sheltered side and rounds the tops of roadside stones.

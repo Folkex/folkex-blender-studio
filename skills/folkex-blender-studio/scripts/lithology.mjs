@@ -51,6 +51,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   controls.rind={value:false};
   controls.faultFaces={value:false};
   controls.splashBand={value:false};
+  controls.mineralStrike={value:false};
   controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
@@ -86,6 +87,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool rind;
       uniform bool faultFaces;
       uniform bool splashBand;
+      uniform bool mineralStrike;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -117,6 +119,22 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           big=(strata+fold*3.9)*vec3(.029,.044,.026);
           axis.xz=rake*axis.xz;
           weights=pow(abs(axis),vec3(6.));weights/=max(.001,dot(weights,vec3(1.)));
+        }
+        if(mineralStrike&&province!=1.){
+          // Bend the local strike slowly. The three scan channels use the same
+          // coordinate field. A rotation preserves the grain pitch on the cliff.
+          float roll=.31*sin(.026*site.z+.019*site.x)+.19*cos(.069*site.y);
+          float co=cos(roll),si=sin(roll);
+          vec3 local=site;
+          local.xz=rake*local.xz;
+          local.y+=2.4*sin(.086*local.z+.037*site.y)+.81*sin(.19*local.x+.15*local.y);
+          local.x+=2.1*si;
+          local.z+=1.7*co;
+          p=local*(stoneSpan/worldMetre);
+          if(!fabric){
+            axis.xz=rake*axis.xz;
+            weights=pow(abs(axis),vec3(6.));weights/=max(.001,dot(weights,vec3(1.)));
+          }
         }
         vec2 x=p.zy,y=p.xz,z=p.xy;
         vec3 pigment=texture2D(rf_colour,x).rgb*weights.x+texture2D(rf_colour,y).rgb*weights.y+texture2D(rf_colour,z).rgb*weights.z;
@@ -150,6 +168,10 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
         if(fabric){
           // Transform normal slopes back through the shear and the rotation.
           ridge.xz+=vec2(.105,-.14)*ridge.y;
+          ridge.xz=transpose(rake)*ridge.xz;
+          axis=normalize(normal*mat3(viewMatrix));
+        }
+        if(mineralStrike&&!fabric&&province!=1.){
           ridge.xz=transpose(rake)*ridge.xz;
           axis=normalize(normal*mat3(viewMatrix));
         }
@@ -539,6 +561,27 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
           vec2 chip=texture2D(rf_relief,riftUV).rg*2.-1.;
           float footprint=max(length(dFdx(riftUV)),length(dFdy(riftUV)))*surfaceScale.z;
           float resolve=1.-smoothstep(.042,.29,footprint);
+          if(mineralStrike){
+            // Broad oxidation fronts cross a displaced joint. The existing
+            // triplanar scan supplies the fine chips on the fracture faces.
+            float station=dot(site,vec3(.49,-.14,.82));
+            float slope=.18*sin(station*.051)+.14*cos(.096*site.y);
+            float seamHeight=site.y+4.7*sin(station*.12)+.18*site.x+2.2*mass.b;
+            float veinPhase=.46*seamHeight+1.34*joint.b+.72*sin(station*.3);
+            float band=sin(veinPhase),grad=max(.005,fwidth(veinPhase));
+            float erode=1.-smoothstep(.21,.93,grad);
+            float notch=(1.-smoothstep(.018,.16+min(.33,grad),abs(band)))*erode;
+            float oxide=smoothstep(.22,.78,.52*mass.b+.22*props.g+.19*band*erode+.23*joint.b);
+            float damp=1.-smoothstep(.09,2.35,site.y+.8*(joint.b-.56));
+            float strength=(1.-.78*up)*(1.-smoothstep(88.,215.,site.y));
+            vec3 patchColor=mix(vec3(.55,.64,.77),vec3(1.24,1.04,.77),oxide);
+            vec3 stone=mix(diffuseColor.rgb,pigment*(.46+.67*props.r),.33);
+            diffuseColor.rgb=mix(diffuseColor.rgb,stone*patchColor*(1.-.35*notch-.21*damp),strength);
+            roughnessFactor=mix(roughnessFactor,mix(.54+.34*props.g+.08*notch,.16+.17*mass.g,damp),.81*strength);
+            vec3 bed=normalize(vec3(.18,1.,slope));
+            vec3 edgeNormal=bed-axis*dot(axis,bed);
+            normal=normalize(normal+mat3(viewMatrix)*edgeNormal*notch*clamp(band*9.,-1.,1.)*.62*strength);
+          }
           float ridgeCut=1.-smoothstep(.1,.39,.56*mass.b+.44*joint.b);
           float vein=clamp(.8*ridgeCut+.77*(1.-joint.r)+.36*(1.-props.r),0.,1.);
           float edge=clamp(.54*up+.65*joint.b+.3*mass.g-.29,0.,1.);
@@ -642,6 +685,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.rind.value=!!surface.rind;
     controls.faultFaces.value=!!surface.faultFaces;
     controls.splashBand.value=!!surface.splashBand;
+    controls.mineralStrike.value=!!surface.mineralStrike;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);

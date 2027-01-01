@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.236.0 · Sheltered autumn crowns at the inlet · 1 January 2027
+
+- Low scrub opens up the windward rock. Taller olive crowns and groups of rusty leaves carry the sheltered bank into the first roofs without moving paths or quay beds.
+- [Matched image, film and timings](docs/interactive.md#v236).
+
 ## 0.235.0 · Sheltered groves and open drainage channels · 1 January 2027
 
 - Shifted young trees from exposed ground into sheltered groups on the same mountain banks. Older crowns rise above a shorter fringe. The planted shelf and open channels remain distinct.

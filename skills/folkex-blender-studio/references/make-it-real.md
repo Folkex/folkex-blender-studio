@@ -590,6 +590,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Sheltered groves and open drainage channels.** Enable gullyShelter on the fully sculpted bank. Use the clumps option on montaneStands with the local centreline and seeded noise. Check supports on the active triangles before reducing the distance bands. Keep the total instance budget fixed. [See 0.235.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v235).
 
+**Sheltered autumn crowns at the inlet.** Use inletShelter with the seeded shorelineCanopy strips option after shorePockets. Vary tree height, width and hue from the same shelter field. Keep each accepted trunk at its surveyed triangle and remove the most exposed candidates. [See 0.236.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v236).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -24004,5 +24004,156 @@ export const releases=[
         "frames": 442
       }
     ]
+  },
+  {
+    "id": "236",
+    "topic": "Port flight",
+    "name": "Sheltered autumn crowns at the inlet",
+    "demo": "coast",
+    "time": 1.5,
+    "release": "0.236.0",
+    "before": "0.235.0",
+    "after": "0.236.0",
+    "note": "Low scrub opens up the windward rock. Taller olive crowns and groups of rusty leaves carry the sheltered bank into the first roofs without moving paths or quay beds.",
+    "tip": "Compare the two headlands at 0.6 and 0.86 s and the groups on the left at 1.5 s. Pass the first bridge to check that the distant inlet leaves the city view clean.",
+    "base": "dd6e07ca480a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 4,
+        "frames": 3348
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 13.2,
+        "overBudget": 16,
+        "frames": 3049
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 3579,
+          "systemBusy": 46.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.2,
+          "overBudget": 17,
+          "frames": 3023,
+          "systemBusy": 50.7
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3348,
+          "systemBusy": 40
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 3251,
+          "systemBusy": 45.6
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 7,
+          "frames": 2634,
+          "systemBusy": 57.1
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.2,
+          "overBudget": 16,
+          "frames": 3049,
+          "systemBusy": 48.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 401,
+        "triangles": 2474456,
+        "estimatedImmutable2DMiB": 40.68
+      },
+      {
+        "draws": 399,
+        "triangles": 2424335,
+        "estimatedImmutable2DMiB": 40.68
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2361,
+        "medium": 720
+      },
+      "intervals": 3081,
+      "median": 6.6,
+      "p95": 13.3,
+      "missed": 55
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 915
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 504
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 476
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.5,
+        "frames": 490
+      }
+    ]
   }
 ];

@@ -338,3 +338,12 @@ test("fine winter tips preserve stem endpoints and use a bounded near mesh",asyn
   }
   assert.ok(extra>0);
 });
+
+test("wind shelter opens the low shore, bounded across both banks",async()=>{
+  const {inletShelter}=await import("../skills/folkex-blender-studio/scripts/woodland.mjs");
+  for(const x of [-1,1]){
+    const n=()=>.48,coast=inletShelter(x*61,4,37,n),inland=inletShelter(x*125,28,37,n);
+    assert.ok(inland.lee>coast.lee&&coast.wind>inland.wind);
+    for(const s of [coast,inland])assert.ok(Object.values(s).every(q=>q>=0&&q<=1));
+  }
+});

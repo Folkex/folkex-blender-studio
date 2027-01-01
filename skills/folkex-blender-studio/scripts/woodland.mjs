@@ -1346,7 +1346,17 @@ export function shorePockets(x,y,d,n){
   const depth=Math.max(0,Math.min(1,.81*raw.group+patch*.88-.44*salt-.27));
   return {depth,salt};
 }
-export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false,season=false,pockets=false){
+// Windward scrub and leeward crowns share an exposure field with the
+// autumn tint. The height opens gaps along the cliff and falls near the quay.
+export function inletShelter(x,h,d,n){
+  const band=n((x-.27*d)/24+5,d/52);
+  const coast=Math.max(0,Math.min(1,(Math.abs(x)-60)/63+(h-13)/84));
+  const lee=Math.max(0,Math.min(1,.62*coast+band*.76-.22));
+  const wind=Math.max(0,Math.min(1,(16-h)/14+.62*(1-lee)));
+  const rust=Math.max(0,Math.min(1,(n((x+.31*d)/19,d/35+6)+.33*band-.63)*4));
+  return {lee,wind,rust};
+}
+export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false,season=false,pockets=false,strips=false){
   const n=field(seed),points=[],slopes=new Map();
   const key=(x,z)=>Math.round(8*Math.fround(x))+"/"+Math.round(8*Math.fround(z));
   for(const {geometry} of banks){
@@ -1380,6 +1390,11 @@ export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false,se
           const {depth,salt}=shorePockets(x,h,-z,n);
           height*=.58+.69*depth+.13*n(i+521,j)-.12*salt;
         }
+        if(strips){
+          const {lee,wind}=inletShelter(x,h,-z,n);
+          if(wind>.75&&n(i+63,j+33)>.59)continue;
+          height*=Math.max(.26,Math.min(1.19,.66+.69*lee-.36*wind+.08*age));
+        }
         points.push([x,h,-z,height,up]);slopes.set(key(x,z),up);
       }
     }
@@ -1397,12 +1412,18 @@ export function shorelineCanopy(T,banks,seed=711,windEdge=false,patches=false,se
       tint.r*=(.64+3.6*warm)*(1-.47*group);
       tint.g*=(1.14-.41*warm)*(1-.53*group);
       tint.b*=(.91-.59*warm)*(1-.34*group);
+      if(strips){
+        const {lee,wind,rust}=inletShelter(x,h,d,n);
+        tint.r*=1.06+.68*rust+.14*wind;
+        tint.g*=1.03+.62*rust-.09*lee;
+        tint.b*=.97-.17*rust-.09*wind;
+      }
       return;
     }
     if(patch>.69){tint.r*=2.8;tint.g*=.7;tint.b*=.55}
     else if(patch>.41){tint.r*=1.34;tint.g*=1.22;tint.b*=.64}
     else{tint.r*=.61;tint.g*=1.05;tint.b*=.84}
   }
-  const layer=woodland(T,points,{palette,breadth:patches?1.86:1.65,sideLimit:123});
+  const layer=woodland(T,points,{palette,breadth:strips?2.12:patches?1.86:1.65,sideLimit:123});
   return {...layer,count:points.length,grade:(x,z)=>slopes.get(key(x,z))};
 }

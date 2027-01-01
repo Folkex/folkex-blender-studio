@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import * as T from "three";
 import {bendWall, fallAprons, highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, spurLedges, blockReturns, bedding, bankForms}
   from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
-import {shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
+import {apronRoots, shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 
 const bend = d => 20*Math.sin(d*.011) + 32*Math.sin(d*.0052);
 const valley = highlands(T,bend,{scarps:true,profile:true,skyline:ridgeline()});
@@ -73,6 +73,13 @@ try {
   }
   assert.ok(minimum<-8&&maximum>7&&nearest>23.499);
   console.log(JSON.stringify({minimum,maximum,nearest,seated:carved.anchors.length}));
+  const shrubs=apronRoots(T,carved,bend);
+  assert.ok(shrubs.length>20);
+  for(const {p,tri,up} of shrubs){
+    assert.ok(up>=.58&&p.y>4.99);
+    assert.ok(tri.closestPointToPoint(p,new T.Vector3()).distanceTo(p)<1e-6);
+  }
+  console.log(JSON.stringify({apronRoots:shrubs.length}));
   carved.dispose();
   fall.dispose();
   const source = initial.attributes.position;

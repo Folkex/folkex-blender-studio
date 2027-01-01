@@ -374,7 +374,7 @@ async function run(){
       const attenuation=await page.evaluate(()=>[.4,4.9,6,16.7].map(t=>[t,...demos[1].game.lightStudy(t)]));
       fs.writeFileSync(path.join(out,"sun.json"),JSON.stringify(attenuation));
     }
-    if(["shoreSeason","splitTide,windEdge","forestBelt","forestPatches","shelter","succession","treeline","screenTrees"].includes(effect)){
+    if(["shoreSeason","splitTide,windEdge","apronRoots","forestBelt","forestPatches","shelter","succession","treeline","screenTrees"].includes(effect)){
       const areas=await page.evaluate(scene=>(scene==="coast"?[.6,1.5,2.55,3.9]:[2.6,6,7.95,9.8,16.7]).map(t=>
         [t,...demos.map((d,i)=>{
           d.seek(false,t);return views[i].ownerDocument.defaultView.measureGroves(true);
@@ -495,7 +495,7 @@ async function run(){
         fs.writeFileSync(path.join(out,mode+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="forestBelt"||effect==="shelter"||effect==="riverFinish"||effect==="forestEdge"){
+    if(effect==="apronRoots"||effect==="forestBelt"||effect==="shelter"||effect==="riverFinish"||effect==="forestEdge"){
       // Identify strong green patches with and without understory at a fixed pose.
       for(const enabled of [true,false]){
         const frame=await page.evaluate(enabled=>{
@@ -569,8 +569,8 @@ async function run(){
         fs.writeFileSync(path.join(out,name+".png"),Buffer.from(bytes,"base64"));
       }
     }
-    if(effect==="shoreSeason"||effect==="shelter"||(["forestPatches","forestBelt"].includes(effect)&&scene==="chase")){
-      for(const t of scene==="coast"?[.86,1.5,3.9]:[2.6,6,7.7,7.95,9.8,12,16.7,19.25])for(const mode of ["grove","plants"])for(const i of [0,1]){
+    if(effect==="shoreSeason"||effect==="shelter"||(["apronRoots","forestPatches","forestBelt"].includes(effect)&&scene==="chase")){
+      for(const t of scene==="coast"?[.86,1.5,3.9]:[2.6,6,6.25,7.7,7.95,9.8,12,14.25,16.7,19.25])for(const mode of ["grove","plants"])for(const i of [0,1]){
         const data=await page.evaluate(({t,mode,i,scene})=>{
           demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study(mode,scene);
         },{t,mode,i,scene});

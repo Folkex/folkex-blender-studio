@@ -21894,5 +21894,156 @@ export const releases=[
         "frames": 526
       }
     ]
+  },
+  {
+    "id": "222",
+    "topic": "Mountain pursuit",
+    "name": "Saplings rooted in the new rock shelves",
+    "demo": "chase",
+    "time": 14.25,
+    "release": "0.222.0",
+    "before": "0.221.0",
+    "after": "0.222.0",
+    "note": "Reassigned distant plants to the sheltered faces of the rock aprons. Clusters include short growth, taller young trees and open gaps along the exposed cuts.",
+    "tip": "Follow the trees on the right bank from 7.95 through 9.8 s. Check the second deposit at 14.25 s. Use the isolated grove to separate ground cover from background trees.",
+    "base": "4a3d92441c4d",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 16.6,
+        "p95Ms": 20.1,
+        "overBudget": 607,
+        "frames": 1217
+      },
+      {
+        "medianMs": 16.7,
+        "p95Ms": 23.2,
+        "overBudget": 734,
+        "frames": 1132
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 105,
+          "frames": 1902,
+          "systemBusy": 68.3
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20.1,
+          "overBudget": 607,
+          "frames": 1217,
+          "systemBusy": 91.9
+        },
+        {
+          "medianMs": 19.9,
+          "p95Ms": 23.3,
+          "overBudget": 809,
+          "frames": 1075,
+          "systemBusy": 96.2
+        }
+      ],
+      [
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 133,
+          "frames": 1857,
+          "systemBusy": 66.6
+        },
+        {
+          "medianMs": 16.7,
+          "p95Ms": 23.2,
+          "overBudget": 734,
+          "frames": 1132,
+          "systemBusy": 95.5
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 26.7,
+          "overBudget": 902,
+          "frames": 952,
+          "systemBusy": 100
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 261,
+        "triangles": 2932496,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 261,
+        "triangles": 3085708,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 740,
+        "medium": 1105
+      },
+      "intervals": 1845,
+      "median": 10,
+      "p95": 19.9,
+      "missed": 254
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 13.3,
+        "frames": 405
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 364
+      },
+      {
+        "level": "high",
+        "p95Ms": 20.1,
+        "frames": 249
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 20,
+        "frames": 290
+      }
+    ]
   }
 ];

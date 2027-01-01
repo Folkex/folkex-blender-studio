@@ -1156,7 +1156,42 @@ export function forestBelt(x,y,d,up,n){
   const access=Math.min(1,(drainage-9)/14,(up-.62)*6.4);
   return Math.max(0,Math.min(1,access*(.46*pocket+.64*long+.39*core+.19*breakage-.36)));
 }
-export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked=false,patches=false,belt=false){
+// Plant small groups in pockets on exposed talus. Cast down through the
+// actual folded apron to discard hidden faces and retain the source triangle.
+export function apronRoots(T,apron,centre,seed=222){
+  const noise=field(seed),roots=[],cells=new Set();
+  for(const mesh of apron.root.children){
+    if(mesh.isInstancedMesh)continue;
+    const geo=mesh.geometry,ix=geo.index.array,v=geo.attributes.position;
+    const point=i=>new T.Vector3().fromBufferAttribute(v,i);
+    const ray=new T.Raycaster(),top=new T.Vector3(),down=new T.Vector3(0,-1,0);
+    const triangles=[];
+    for(let j=0;j<ix.length;j+=3){
+      const tri=new T.Triangle(point(ix[j]),point(ix[j+1]),point(ix[j+2]));
+      const up=Math.abs(tri.getNormal(top).y);
+      if(up<.58||tri.getArea()<.19)continue;
+      const p=tri.getMidpoint(new T.Vector3()),d=-p.z,x=p.x-centre(d);
+      if(p.y<5||p.y>68||x<29||x>108)continue;
+      const damp=noise(x/14,d/17);
+      const bed=.62*damp+.38*noise(d/28+4,x/22);
+      if(bed<.43||noise(j,d)<.17)continue;
+      const size=(.75+noise(d,x)*3.5)*(.81+bed)+(up>.85&&noise(x,d)>.78?3:0);
+      triangles.push({p,tri,up,bed,size});
+    }
+    triangles.sort((a,b)=>b.bed-a.bed);
+    for(const {p,tri,up,bed,size} of triangles){
+      const cell=Math.floor(p.x/2.5)+"/"+Math.floor(p.z/2.5);
+      if(cells.has(cell))continue;
+      top.copy(p);top.y+=75;ray.set(top,down);
+      const hit=ray.intersectObject(mesh,false)[0];
+      if(!hit||Math.abs(hit.point.y-p.y)>.001)continue;
+      if(roots.some(k=>p.distanceToSquared(k.p)<(.26*(size+k.size)+.68)**2))continue;
+      cells.add(cell);roots.push({p,tri,up,bed,size});
+    }
+  }
+  return roots;
+}
+export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked=false,patches=false,belt=false,apron=null){
   const parcels=new Map();
   const noise=field(seed),points=[],grades=new Map();
   const key=(x,z)=>Math.round(Math.fround(x)*8)+"/"+Math.round(Math.fround(z)*8);
@@ -1197,6 +1232,19 @@ export function montaneStands(T,banks,centre=()=>0,seed=582,cohorts=false,linked
         points.push([u,h,-z,height,up]);
         grades.set(key(u,z),up);
       }
+    }
+  }
+  if(apron){
+    const candidates=apronRoots(T,apron,centre);
+    let next=0;
+    // Reassign distant plants without growing the live stand count.
+    for(let i=0;i<points.length&&next<candidates.length;i++){
+      const [x,,d]=points[i];
+      if(Math.abs(x-centre(d))<196)continue;
+      const {p,size,up}=candidates[next++];
+      grades.delete(key(x,-d));
+      points[i]=[p.x,p.y,-p.z,size,up];
+      grades.set(key(p.x,p.z),up);
     }
   }
   const palette=(c,x,y,d)=>{

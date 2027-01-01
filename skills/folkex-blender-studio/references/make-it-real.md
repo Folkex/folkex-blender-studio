@@ -560,6 +560,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Patchy slush and brushed exhaust panels.** Pass runoff as the final patina update flag with fitted panels and live left and right wheel pickup. Reuse bodyLocal coordinates across batches and exclude lights. Restore tire colour and roughness on rollback. [See 0.221.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v221).
 
+**Saplings rooted in the new rock shelves.** Pass an apron to montaneStands after selecting the final rock mesh. apronRoots rejects steep and buried faces by casting down on each candidate and spacing by crown size. Switch back to the original stand when disabling the rock layer. [See 0.222.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v222).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

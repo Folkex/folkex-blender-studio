@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.222.0 · Saplings rooted in the new rock shelves · 1 January 2027
+
+- Reassigned distant plants to the sheltered faces of the rock aprons. Clusters include short growth, taller young trees and open gaps along the exposed cuts.
+- [Matched image, film and timings](docs/interactive.md#v222).
+
 ## 0.221.0 · Patchy slush and brushed exhaust panels · 1 January 2027
 
 - Built a broken slush edge along the lower body using separate wheel pickup. Rubber, exposed metal and paint have distinct responses. On the jets the panel edges catch light across darkened exhaust paths.

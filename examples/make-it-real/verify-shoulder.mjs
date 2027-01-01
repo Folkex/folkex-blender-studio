@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import assert from "node:assert/strict";
 import * as T from "three";
-import {splitCrown, bendWall, fallAprons, highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, spurLedges, blockReturns, bedding, bankForms}
+import {rearSaddle, splitCrown, bendWall, fallAprons, highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, spurLedges, blockReturns, bedding, bankForms}
   from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {apronRoots, shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 
@@ -103,6 +103,33 @@ try {
   const newRoots=apronRoots(T,upper,bend);
   assert.ok(newRoots.length>0);
   console.log(JSON.stringify({lower,higher,crownChanged,crownRoots:newRoots.length}));
+  const later=fallAprons(T,valley.root.children[1],bend,wall.root.material,
+    (site,u,r,h)=>site===1407?bendWall(u,r,h):site===1240?bendWall(u,r,h,27):null,[1240,1407,2044],
+    (site,...args)=>site===1407?splitCrown(...args):site===2044?rearSaddle(...args):null);
+  for(const i of [0,1,3]){
+    const positions=apron=>apron.root.children[i].geometry.attributes.position.array;
+    assert.deepEqual(positions(upper),positions(later));
+  }
+  const prev=upper.root.children[2].geometry.attributes.position;
+  const revised=later.root.children[2].geometry.attributes.position;
+  let setback=0,drop=0,riseBack=0,nearBack=Infinity;
+  for(let i=0;i<revised.count;i++){
+    const row=Math.floor(i/34),col=i%34;
+    assert.ok(Number.isFinite(revised.getY(i)));
+    const d=-revised.getZ(i);
+    nearBack=Math.min(nearBack,revised.getX(i)-bend(d));
+    if(row%3||col%3)continue;
+    const j=row/3*12+col/3;
+    const diff=revised.getY(i)-prev.getY(j);
+    if(col===0||col===33||!row||row===revised.count/34-1)assert.ok(Math.abs(diff)<.001);
+    drop=Math.min(drop,diff);riseBack=Math.max(riseBack,diff);
+    setback=Math.max(setback,revised.getX(i)-prev.getX(j));
+  }
+  for(const {anchor,face} of later.anchors)
+    assert.ok(face.closestPointToPoint(anchor,new T.Vector3()).distanceTo(anchor)<1e-6);
+  assert.ok(nearBack>25.999&&drop< -3&&riseBack>2&&setback>2);
+  console.log(JSON.stringify({drop,riseBack,setback,nearBack,apronSeats:later.anchors.length}));
+  later.dispose();
   upper.dispose();
   carved.dispose();
   fall.dispose();

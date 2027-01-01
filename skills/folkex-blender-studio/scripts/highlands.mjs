@@ -1405,6 +1405,25 @@ export function splitCrown(along,radius,height){
     depth:gain*(6.2*slot+2*seam+3.7*shoulder-3.5*blade+2.3*joint),
     shade:1+gain*(.1*blade-.31*slot-.23*seam-.18*joint+.046*lip)};
 }
+// Leave a broad oblique saddle between two unequal bedding planes.
+// Distances are relative to the deposit centre, independently of camera time.
+export function rearSaddle(along,radius,height){
+  if(![along,radius,height].every(Number.isFinite))throw RangeError("Invalid saddle position");
+  const ridge=(q,w)=>Math.max(0,1-Math.abs(q)/w);
+  const v=along+.52*(radius-58)-.26*(height-23);
+  const saddle=ridge(v-5,20),rift=ridge(v-2,5.5),wing=ridge(v+23,24);
+  const plane=ridge(v-42,31),slant=radius-.18*along+.23*height;
+  const split=ridge(slant-64,7);
+  const seam=Math.floor((v-.25*radius)/7.8);
+  const edge=Math.sin(seam*2.17)*1.65+.8*Math.sin(slant*.31);
+  const h=Math.min(1,Math.max(0,(height-9)/15)),w=h*h*(3-2*h);
+  return {
+    depth:w*(2.4*saddle-3.6*wing+1.4*plane),
+    retreat:w*(7.8*saddle+3.3*rift-1.6*wing+3.6*split+.51*edge),
+    lift:w*(9*wing-13*saddle-4*rift-6*split+4*plane+edge),
+    shade:1+w*(.07*wing-.22*saddle-.17*rift-.15*split+.02*edge)
+  };
+}
 export function fallAprons(T,slope,bend,material,sculpt=null,stations=null,finish=null){
   const {widthSegments,heightSegments}=slope.geometry.parameters;
   if(widthSegments<12||!heightSegments)throw RangeError("Expected an indexed bank grid");

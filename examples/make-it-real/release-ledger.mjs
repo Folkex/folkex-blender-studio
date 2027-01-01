@@ -23400,5 +23400,156 @@ export const releases=[
         "frames": 186
       }
     ]
+  },
+  {
+    "id": "232",
+    "topic": "Mountain pursuit",
+    "name": "A recessed saddle beyond the foreground scarp",
+    "demo": "chase",
+    "time": 14.25,
+    "release": "0.232.0",
+    "before": "0.231.0",
+    "after": "0.232.0",
+    "note": "The near ledge passes in front of two uneven planes in the rear deposit. A diagonal channel drops between them while fallen blocks retain their seats.",
+    "tip": "Follow the second bend from 13.8 to 14.7 s. Compare the moving gap between the foreground scarp and the back wall in clay and silhouette. Use 16.7 s to check the next bank.",
+    "base": "40f78cf90e6c",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10.1,
+        "p95Ms": 16.7,
+        "overBudget": 91,
+        "frames": 1751
+      },
+      {
+        "medianMs": 13.3,
+        "p95Ms": 16.8,
+        "overBudget": 291,
+        "frames": 1515
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 10.1,
+          "p95Ms": 16.7,
+          "overBudget": 91,
+          "frames": 1751,
+          "systemBusy": 76.5
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 20,
+          "overBudget": 332,
+          "frames": 1452,
+          "systemBusy": 81.9
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 133,
+          "frames": 1737,
+          "systemBusy": 67.5
+        }
+      ],
+      [
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.8,
+          "overBudget": 291,
+          "frames": 1515,
+          "systemBusy": 80.9
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.7,
+          "overBudget": 209,
+          "frames": 1606,
+          "systemBusy": 69.8
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.8,
+          "overBudget": 287,
+          "frames": 1500,
+          "systemBusy": 74.8
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 261,
+        "triangles": 3085708,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 261,
+        "triangles": 3330868,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 598,
+        "medium": 1761
+      },
+      "intervals": 2359,
+      "median": 6.7,
+      "p95": 16.7,
+      "missed": 189
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 2513,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 2513,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 2513,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 7410,
+        "peak": 7
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 620
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10.2,
+        "frames": 533
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 388
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 376
+      }
+    ]
   }
 ];

@@ -341,7 +341,7 @@ async function run(){
     },{effect,time});
     console.log(device,prior,version,proof);
     assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
-    const checkpoints={chase:[.4,2.6,4.9,5.75,6,6.25,7.35,7.7,7.95,8.4,9.1,9.8,10.2,12,14.25,16.7,19.25],rally:[5,8.1,9.5,10.4,11.24,12,12.8,16.7],coast:[.6,.86,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5,17]};
+    const checkpoints={chase:[.4,2.6,4.9,5.75,6,6.25,7.35,7.7,7.95,8.4,9.1,9.8,10.2,12,13.8,14.25,14.7,16.7,19.25],rally:[5,8.1,9.5,10.4,11.24,12,12.8,16.7],coast:[.6,.86,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5,17]};
     for(const t of checkpoints[scene]){
       if(t===time)continue;
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
@@ -618,7 +618,7 @@ async function run(){
       }
       check();
     }
-    if(["splitCrown","blockShape","snowCatchment","spurLedges","bendWall","portCrests","faultFaces","rearRange","fallAprons","spurReturn","districtRise","drainage","plateScars","splitSpur","blockBreak","alpineFlow","courtyards","joinFin","skyBlocks","yards","surgePools","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+    if(["rearSaddle","splitCrown","blockShape","snowCatchment","spurLedges","bendWall","portCrests","faultFaces","rearRange","fallAprons","spurReturn","districtRise","drainage","plateScars","splitSpur","blockBreak","alpineFlow","courtyards","joinFin","skyBlocks","yards","surgePools","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=["surgePools","seaSteps","inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="faultFaces")targets.push(...(scene==="chase"?[7.35,7.7,14.25]:[.6,.86]));
       if(effect==="snowCatchment")targets.splice(0,targets.length,...(scene==="rally"?[5,12.8]:[5.75,19.25]));
@@ -626,6 +626,7 @@ async function run(){
       if(effect==="rearRange"||effect==="drainage")targets.push(...(scene==="rally"?[12.8]:scene==="coast"?[]:[12,19.25]));
       if(effect==="alpineFlow")targets.push(12,19.25);
       if(effect==="blockBreak"||effect==="plateScars")targets.push(5.75,6.25,7.7,12,14.25);
+      if(effect==="rearSaddle")targets.splice(0,targets.length,13.8,14.25,14.7);
       if(effect==="splitCrown")targets.splice(0,targets.length,9.1,9.8,10.2);
       if(effect==="bendWall")targets.splice(0,targets.length,7.95,8.4,9.1,9.8);
       if(effect==="fallAprons")targets.push(7.95,9.8,14.25);

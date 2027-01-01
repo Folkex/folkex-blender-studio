@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.232.0 · A recessed saddle beyond the foreground scarp · 1 January 2027
+
+- The near ledge passes in front of two uneven planes in the rear deposit. A diagonal channel drops between them while fallen blocks retain their seats.
+- [Matched image, film and timings](docs/interactive.md#v232).
+
 ## 0.231.0 · A cleft through the right crest · 1 January 2027
 
 - A forward rock blade separates from a lower shoulder on the upper right bank. The cut recedes into the mountain above the existing bench. Loose stones and trees follow the selected triangles.

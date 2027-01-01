@@ -582,6 +582,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **A cleft through the right crest.** Pass splitCrown as the final surface callback of fallAprons at a host-selected site. Feed the resulting apron to montaneStands. Preserve the buried perimeter, lower bank and flight path. Prebuild both variants and dispose its plants with the parent scene. [See 0.231.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v231).
 
+**A recessed saddle beyond the foreground scarp.** Select a rear station in fallAprons and apply rearSaddle in bank coordinates. Refine only that strip and recompute stone and plant support from its displaced vertices. Keep neighbouring stations and the foreground scarp fixed. [See 0.232.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v232).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

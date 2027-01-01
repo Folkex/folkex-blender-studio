@@ -209,6 +209,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.229.0](#v229) | Sunlit tips and cool shadows under the canopy | [Still](preview/mir-229.png) · [Movie](video/mir-229.mp4?raw=1) | 6.7 → 6.7 |
 | [0.230.0](#v230) | Reflection budgets and adaptive hold | [Still](preview/mir-230.png) · [Movie](video/mir-230.mp4?raw=1) | 10.1 → 10.0 |
 | [0.231.0](#v231) | A cleft through the right crest | [Still](preview/mir-231.png) · [Movie](video/mir-231.mp4?raw=1) | 26.6 → 30.0 |
+| [0.232.0](#v232) | A recessed saddle beyond the foreground scarp | [Still](preview/mir-232.png) · [Movie](video/mir-232.mp4?raw=1) | 16.7 → 16.8 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -12052,5 +12053,92 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `splitCrown` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check231 3f9e249a1776 0.231.0 9.8 splitCrown`.
 
 ![A cleft through the right crest at 9.8 s, 0.230.0 left and 0.231.0 right](preview/mir-231.png)
+
+</details>
+
+<a id="v232"></a>
+
+## 0.232.0 · A recessed saddle beyond the foreground scarp
+
+[![Original and fully enhanced chase](preview/mir-232-before-after.png)](video/mir-232-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-232-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-232.mp4?raw=1)** · 0.231.0 → 0.232.0 · Still at 14.25 s.
+
+The near ledge passes in front of two uneven planes in the rear deposit. A diagonal channel drops between them while fallen blocks retain their seats. Follow the second bend from 13.8 to 14.7 s. Compare the moving gap between the foreground scarp and the back wall in clay and silhouette. Use 16.7 s to check the next bank.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.231.0 | 10.1 | 16.7 | 91 / 1751 | 3,085,708 | 261 | 76.5% |
+| 0.232.0 | 13.3 | 16.8 | 291 / 1515 | 3,330,868 | 261 | 80.9% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 14.25 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (2513 channels, peak 1), 13 (2513 channels, peak 1), 16.7 (2513 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 7410 changed channels (peak 7). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.231.0 | 1 | 10.1 | 16.7 | 91 / 1751 | 76.5% |
+| 0.231.0 | 2 | 13.3 | 20.0 | 332 / 1452 | 81.9% |
+| 0.231.0 | 3 | 10.0 | 16.7 | 133 / 1737 | 67.5% |
+| 0.232.0 | 1 | 13.3 | 16.8 | 291 / 1515 | 80.9% |
+| 0.232.0 | 2 | 13.3 | 16.7 | 209 / 1606 | 69.8% |
+| 0.232.0 | 3 | 13.3 | 16.8 | 287 / 1500 | 74.8% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (620 frames) · Medium 10.2 ms (533 frames) · High 16.7 ms (388 frames) · Ultra 16.7 ms (376 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.7 ms with 189 late intervals in 2359. Tier counts {'high': 598, 'medium': 1761}.
+
+[13.8 s](preview/mir-232-at-13.8.png) · [14.7 s](preview/mir-232-at-14.7.png) · [16.7 s](preview/mir-232-at-16.7.png) · [clay 13.8 s before](preview/mir-232-clay-13.8-0.png) · [clay 13.8 s after](preview/mir-232-clay-13.8-1.png) · [clay 14.25 s before](preview/mir-232-clay-14.25-0.png) · [clay 14.25 s after](preview/mir-232-clay-14.25-1.png) · [clay 14.7 s before](preview/mir-232-clay-14.7-0.png) · [clay 14.7 s after](preview/mir-232-clay-14.7-1.png) · [outline 13.8 s before](preview/mir-232-outline-13.8-0.png) · [outline 13.8 s after](preview/mir-232-outline-13.8-1.png) · [outline 14.25 s before](preview/mir-232-outline-14.25-0.png) · [outline 14.25 s after](preview/mir-232-outline-14.25-1.png) · [outline 14.7 s before](preview/mir-232-outline-14.7-0.png) · [outline 14.7 s after](preview/mir-232-outline-14.7-1.png)
+
+At 14.25 s, 45,712 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The support test compares the other three aprons vertex by vertex, then checks the revised strip perimeter, lateral clearance and all loose stone seats.
+
+Chase cold repeat in a fresh browser returned exactly. Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 94 registered owners. Counts do not measure total GPU memory.
+
+Verified 15,521 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000156 m.
+
+After preset and layer cycling, cold return: 13 s changed 1538 channels, peak 1, first byte 14562, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 47,998 input colour channels (peak 0.00671387) and 2,517 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 20.1, crownBudget 13.4, forest 13.3, river 10, light 16.6, motion 16.6, film 16.7, all 13.4. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.232 on this route · [High pair](preview/mir-232-from-230.png) · [20-second replay](video/mir-232-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 16.6, 16.6, 16.7, 16.7, 16.7, 16.6 ms. Machine load can differ between passes.
+
+Across both Auto passes 7 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 96.6 ms, p95 110.1 ms over 208 intervals. Hardware measurements include system load.
+
+The rear strip moved up to 7.49 m inland. The low point fell 14.05 m and the high shoulder rose 10.08 m at the matched sample points. All 375 block seats remain on their new triangles.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 112 / 2027 | high 568, medium 1459 | 80,487,252 |
+| 40 | 13.2 | 14 / 2409 | medium 2409 | 80,487,252 |
+| 60 | 13.3 | 55 / 2552 | medium 2252, high 300 | 80,487,252 |
+| 80 | 13.4 | 79 / 2690 | high 470, medium 2220 | 80,487,252 |
+| 100 | 16.7 | 104 / 2052 | high 192, medium 1860 | 80,487,252 |
+| 120 | 16.6 | 86 / 2298 | high 1038, medium 1260 | 80,487,252 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `rearSaddle` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check232 40f78cf90e6c 0.232.0 14.25 rearSaddle`.
+
+![A recessed saddle beyond the foreground scarp at 14.25 s, 0.231.0 left and 0.232.0 right](preview/mir-232.png)
 
 </details>

@@ -1387,7 +1387,25 @@ export function bendWall(along,radius,height,phase=0){
     shade:1-.39*cleft-.19*fissure+.06*s-.18*lip
   };
 }
-export function fallAprons(T,slope,bend,material,sculpt=null,stations=null){
+// Shape only the exposed upper bank, in metres after the first wall cut.
+// A tilted slot runs between a narrow forward blade and a setback shoulder.
+export function splitCrown(along,radius,height){
+  if(![along,radius,height].every(Number.isFinite))throw RangeError("Invalid crest position");
+  const ridge=(d,w)=>Math.max(0,1-Math.abs(d)/w);
+  const t=Math.min(1,Math.max(0,(height-24)/23));
+  const gain=t*t*(3-2*t)*Math.min(1,ridge(along-2,39)*1.65);
+  const cross=radius-52-.21*(height-40)-.12*along;
+  const slot=ridge(cross,12),seam=ridge(cross-1,4.6);
+  const blade=Math.min(1,1.72*ridge(cross+14,10)),shoulder=ridge(cross-20,16);
+  const joint=ridge(cross+19+.11*along,3.4),bed=ridge(cross-26,6);
+  const step=Math.floor((along+.4*radius-.35*height)/5.4);
+  const lip=Math.sin(step*3.9+radius*.32);
+  return {retreat:gain*(2*slot-2.8*blade+1.1*lip),
+    lift:gain*(5.7*blade-5.3*joint-18*slot-6*seam-6*shoulder+3.7*bed+2.1*lip),
+    depth:gain*(6.2*slot+2*seam+3.7*shoulder-3.5*blade+2.3*joint),
+    shade:1+gain*(.1*blade-.31*slot-.23*seam-.18*joint+.046*lip)};
+}
+export function fallAprons(T,slope,bend,material,sculpt=null,stations=null,finish=null){
   const {widthSegments,heightSegments}=slope.geometry.parameters;
   if(widthSegments<12||!heightSegments)throw RangeError("Expected an indexed bank grid");
   const pos=slope.geometry.attributes.position,width=widthSegments+1;
@@ -1432,8 +1450,19 @@ export function fallAprons(T,slope,bend,material,sculpt=null,stations=null){
           p.x=Math.max(bend(d)+26,p.x+cut.retreat*blend);
           p.y=Math.max(Math.min(1.5,p.y),p.y+cut.lift*blend);
         }
+        let shade=1;
+        const crown=finish&&blend>0?finish(station,u,p.x-bend(d),p.y):null;
+        if(crown){
+          if(![crown.depth,crown.retreat,crown.lift,crown.shade].every(Number.isFinite)||crown.shade<0)
+            throw RangeError("Invalid crest relief");
+          const radius=p.x-bend(d),next=d+blend*crown.depth;
+          p.x=bend(next)+Math.max(26,radius+blend*crown.retreat);
+          p.z=-next;
+          p.y=Math.max(Math.min(1.5,p.y),p.y+blend*crown.lift);
+          shade+=blend*(crown.shade-1);
+        }
         xyz.push(p.x,p.y,p.z);
-        tint.set(j<3?0x625a4b:0x897968).multiplyScalar((.79+.39*bed-.4*channel)*(cut?1+blend*(cut.shade-1):1));
+        tint.set(j<3?0x625a4b:0x897968).multiplyScalar((.79+.39*bed-.4*channel)*(cut?1+blend*(cut.shade-1):1)*shade);
         rgb.push(tint.r,tint.g,tint.b);
         if(!j||!row)continue;
         idx.push(i-columns-1,i-columns,i-1,i-columns,i,i-1);

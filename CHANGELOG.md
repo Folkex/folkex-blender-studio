@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.231.0 · A cleft through the right crest · 1 January 2027
+
+- A forward rock blade separates from a lower shoulder on the upper right bank. The cut recedes into the mountain above the existing bench. Loose stones and trees follow the selected triangles.
+- [Matched image, film and timings](docs/interactive.md#v231).
+
 ## 0.230.0 · Reflection budgets and adaptive hold · 1 January 2027
 
 - Scaled reflection targets below Ultra, shortened the distant branch transition and delayed upgrades after heavy turns. The subject, simulation, contact samples and full-resolution reference remain unchanged.

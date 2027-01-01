@@ -580,6 +580,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Reflection budgets and adaptive hold.** Enable steadyPass with balance in realTime. Forward the tier reflectionScale to host-owned reflection targets without resizing the primary canvas. Keep the original pass available. Reset timing samples after a pause. [See 0.230.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v230).
 
+**A cleft through the right crest.** Pass splitCrown as the final surface callback of fallAprons at a host-selected site. Feed the resulting apron to montaneStands. Preserve the buried perimeter, lower bank and flight path. Prebuild both variants and dispose its plants with the parent scene. [See 0.231.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v231).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

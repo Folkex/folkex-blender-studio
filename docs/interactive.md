@@ -208,6 +208,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.228.0](#v228) | Broken reflections at the river edge | [Still](preview/mir-228.png) · [Movie](video/mir-228.mp4?raw=1) | 10.1 → 16.6 |
 | [0.229.0](#v229) | Sunlit tips and cool shadows under the canopy | [Still](preview/mir-229.png) · [Movie](video/mir-229.mp4?raw=1) | 6.7 → 6.7 |
 | [0.230.0](#v230) | Reflection budgets and adaptive hold | [Still](preview/mir-230.png) · [Movie](video/mir-230.mp4?raw=1) | 10.1 → 10.0 |
+| [0.231.0](#v231) | A cleft through the right crest | [Still](preview/mir-231.png) · [Movie](video/mir-231.mp4?raw=1) | 26.6 → 30.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -11966,3 +11967,90 @@ The independent input check reported the following counts.
 The full live input tape matched the archived 0.215 gallery on each route. The browser checks include touch, release, HUD and layout. North Passage ran as an independent local host through the adapter using 60 camera and plane poses and 300 draws, with disposal checked twice. It exercises the callback and parameter boundary. It does not measure a production game or a physical phone. The desktop readings cannot establish thermal behaviour on a handset.
 
 [Current gallery, 0.171 to 0.230](../downloads/make-it-real-gallery.zip?raw=1) and [archive through 0.170](../downloads/make-it-real-archive.zip?raw=1) each include the five early studies and four playable demos. The offline checks opened both downloads and the 0.215 baseline separately. The movies open online.
+
+<a id="v231"></a>
+
+## 0.231.0 · A cleft through the right crest
+
+[![Original and fully enhanced chase](preview/mir-231-before-after.png)](video/mir-231-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-231-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-231.mp4?raw=1)** · 0.230.0 → 0.231.0 · Still at 9.8 s.
+
+A forward rock blade separates from a lower shoulder on the upper right bank. The cut recedes into the mountain above the existing bench. Loose stones and trees follow the selected triangles. Compare the two overlapping walls at 9.1 s and the crest above the wing at 9.8 s. Follow the notch through 10.2 s with the surface colour disabled.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.230.0 | 19.9 | 26.6 | 797 / 1035 | 3,927,766 | 274 | 100.0% |
+| 0.231.0 | 19.9 | 30.0 | 734 / 989 | 3,914,948 | 276 | 100.0% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. Pixels differed after 4.9 (1540 channels, peak 1), 13 (2517 channels, peak 1), 16.7 (2517 channels, peak 1) s. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.230.0 | 1 | 16.6 | 23.4 | 554 / 1135 | 100.0% |
+| 0.230.0 | 2 | 20.0 | 43.4 | 728 / 822 | 100.0% |
+| 0.230.0 | 3 | 19.9 | 26.6 | 797 / 1035 | 100.0% |
+| 0.231.0 | 1 | 19.9 | 30.0 | 734 / 989 | 100.0% |
+| 0.231.0 | 2 | 20.0 | 33.3 | 803 / 926 | 100.0% |
+| 0.231.0 | 3 | 20.0 | 26.5 | 867 / 997 | 100.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 16.6 ms (383 frames) · Medium 16.7 ms (309 frames) · High 23.4 ms (208 frames) · Ultra 26.7 ms (186 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 23.1 ms with 141 late intervals in 1744. Tier counts {'high': 12, 'medium': 480, 'low': 1252}.
+
+[9.1 s](preview/mir-231-at-9.1.png) · [10.2 s](preview/mir-231-at-10.2.png) · [14.25 s](preview/mir-231-at-14.25.png) · [clay 9.1 s before](preview/mir-231-clay-9.1-0.png) · [clay 9.1 s after](preview/mir-231-clay-9.1-1.png) · [clay 9.8 s before](preview/mir-231-clay-9.8-0.png) · [clay 9.8 s after](preview/mir-231-clay-9.8-1.png) · [clay 10.2 s before](preview/mir-231-clay-10.2-0.png) · [clay 10.2 s after](preview/mir-231-clay-10.2-1.png) · [outline 9.1 s before](preview/mir-231-outline-9.1-0.png) · [outline 9.1 s after](preview/mir-231-outline-9.1-1.png) · [outline 9.8 s before](preview/mir-231-outline-9.8-0.png) · [outline 9.8 s after](preview/mir-231-outline-9.8-1.png) · [outline 10.2 s before](preview/mir-231-outline-10.2-0.png) · [outline 10.2 s after](preview/mir-231-outline-10.2-1.png)
+
+At 9.8 s, 51,118 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The bank test compares every original vertex at the other three stations, locks the foot below 24 m and checks deposit support and flight clearance.
+
+Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 90 registered owners. Counts do not measure total GPU memory.
+
+Verified 15,521 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000156 m.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 47,974 input colour channels (peak 0.00671387) and 1,332 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 16.7, crownBudget 10.1, forest 10.1, river 6.8, light 10.1, motion 10.1, film 10.1, all 10.1. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+A second sustained pass in a fresh browser recorded p95 values of 16.7, 13.4, 16.7, 19.9, 16.6, 13.4 ms. Machine load can differ between passes.
+
+Across both Auto passes 7 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 99.9 ms, p95 116.7 ms over 201 intervals. Hardware measurements include system load.
+
+A fresh browser repeated High on the same build with the new switch off, on, on, off. The four 20 s p95 results were 19.9, 20, 20.1, 23.3 ms. System activity was 87.5, 93.9, 96, 99.5 percent. Compare both series before attributing any change to the layer.
+
+On the upper apron, 564 vertices moved vertically by over 0.2 m. The measured extremes were -20.90 m and +7.17 m. Across the aprons 1,168 planting candidates passed the slope and surface checks.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.6 | 74 / 1898 | high 15, medium 1883 | 77,961,544 |
+| 40 | 16.6 | 67 / 1694 | medium 1694 | 77,961,544 |
+| 60 | 16.7 | 88 / 1670 | medium 1670 | 77,961,544 |
+| 80 | 16.6 | 85 / 1708 | medium 1708 | 77,961,544 |
+| 100 | 16.7 | 46 / 667 | medium 665, low 2 | 77,961,544 |
+| 120 | 13.3 | 11 / 1823 | low 1823 | 78,001,672 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `splitCrown` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check231 3f9e249a1776 0.231.0 9.8 splitCrown`.
+
+![A cleft through the right crest at 9.8 s, 0.230.0 left and 0.231.0 right](preview/mir-231.png)
+
+</details>

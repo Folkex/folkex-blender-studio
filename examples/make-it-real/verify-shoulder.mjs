@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import assert from "node:assert/strict";
 import * as T from "three";
-import {bendWall, fallAprons, highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, spurLedges, blockReturns, bedding, bankForms}
+import {splitCrown, bendWall, fallAprons, highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, spurLedges, blockReturns, bedding, bankForms}
   from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {apronRoots, shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 
@@ -80,6 +80,30 @@ try {
     assert.ok(tri.closestPointToPoint(p,new T.Vector3()).distanceTo(p)<1e-6);
   }
   console.log(JSON.stringify({apronRoots:shrubs.length}));
+  const upper=fallAprons(T,valley.root.children[1],bend,wall.root.material,
+    (site,u,r,h)=>site===1407?bendWall(u,r,h):bendWall(u,r,h,27),[1240,1407],
+    (site,...args)=>site===1407?splitCrown(...args):null);
+  let lower=0,higher=0,crownChanged=0;
+  for(let k=0;k<4;k++){
+    const v=upper.root.children[k].geometry.attributes.position;
+    const orig=carved.root.children[k].geometry.attributes.position;
+    assert.equal(v.count,orig.count);
+    for(let i=0;i<v.count;i++){
+      const delta=v.getY(i)-orig.getY(i);
+      if(k!==1||orig.getY(i)<23.999||i%34===0||i%34===33){
+        assert.equal(delta,0);assert.equal(v.getZ(i),orig.getZ(i));assert.equal(v.getX(i),orig.getX(i));
+      }
+      assert.ok(v.getX(i)-bend(-v.getZ(i))>25.999);
+      lower=Math.min(lower,delta);higher=Math.max(higher,delta);
+      if(Math.abs(delta)>.2)crownChanged++;
+    }
+  }
+  assert.ok(lower< -8&&higher>3&&crownChanged>25);
+  for(const {anchor,face} of upper.anchors)assert.ok(face.closestPointToPoint(anchor,new T.Vector3()).distanceTo(anchor)<1e-6);
+  const newRoots=apronRoots(T,upper,bend);
+  assert.ok(newRoots.length>0);
+  console.log(JSON.stringify({lower,higher,crownChanged,crownRoots:newRoots.length}));
+  upper.dispose();
   carved.dispose();
   fall.dispose();
   const source = initial.attributes.position;

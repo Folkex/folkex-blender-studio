@@ -23248,5 +23248,157 @@ export const releases=[
         "frames": 451
       }
     ]
+  },
+  {
+    "id": "231",
+    "topic": "Mountain pursuit",
+    "name": "A cleft through the right crest",
+    "demo": "chase",
+    "time": 9.8,
+    "release": "0.231.0",
+    "before": "0.230.0",
+    "after": "0.231.0",
+    "note": "A forward rock blade separates from a lower shoulder on the upper right bank. The cut recedes into the mountain above the existing bench. Loose stones and trees follow the selected triangles.",
+    "tip": "Compare the two overlapping walls at 9.1 s and the crest above the wing at 9.8 s. Follow the notch through 10.2 s with the surface colour disabled.",
+    "base": "3f9e249a1776",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 19.9,
+        "p95Ms": 26.6,
+        "overBudget": 797,
+        "frames": 1035
+      },
+      {
+        "medianMs": 19.9,
+        "p95Ms": 30,
+        "overBudget": 734,
+        "frames": 989
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 16.6,
+          "p95Ms": 23.4,
+          "overBudget": 554,
+          "frames": 1135,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 43.4,
+          "overBudget": 728,
+          "frames": 822,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 19.9,
+          "p95Ms": 26.6,
+          "overBudget": 797,
+          "frames": 1035,
+          "systemBusy": 100
+        }
+      ],
+      [
+        {
+          "medianMs": 19.9,
+          "p95Ms": 30,
+          "overBudget": 734,
+          "frames": 989,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 33.3,
+          "overBudget": 803,
+          "frames": 926,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 26.5,
+          "overBudget": 867,
+          "frames": 997,
+          "systemBusy": 100
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 274,
+        "triangles": 3927766,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 276,
+        "triangles": 3914948,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 12,
+        "medium": 480,
+        "low": 1252
+      },
+      "intervals": 1744,
+      "median": 10,
+      "p95": 23.1,
+      "missed": 141
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": false,
+        "count": 1540,
+        "peak": 1
+      },
+      {
+        "from": 13,
+        "exact": false,
+        "count": 2517,
+        "peak": 1
+      },
+      {
+        "from": 16.7,
+        "exact": false,
+        "count": 2517,
+        "peak": 1
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 16.6,
+        "frames": 383
+      },
+      {
+        "level": "medium",
+        "p95Ms": 16.7,
+        "frames": 309
+      },
+      {
+        "level": "high",
+        "p95Ms": 23.4,
+        "frames": 208
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 26.7,
+        "frames": 186
+      }
+    ]
   }
 ];

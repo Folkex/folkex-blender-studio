@@ -167,6 +167,8 @@ export function outdoorLayers(T,{direction=[-.28,.13,-1],cover=.53,altitude=2400
       lake.material.uniforms.uRiverChop={value:false};
       lake.material.uniforms.uCrossSwell={value:false};
       lake.material.uniforms.uBankCurrent={value:false};
+      lake.material.uniforms.uFootSilt={value:false};
+      lake.material.uniforms.uToeWidths={value:new Float32Array(130)};
       lake.material.uniforms.uRiverStart={value:0};
       lake.material.uniforms.uRiverCenters={value:new Float32Array(9)};
       lake.material.uniforms.uLevel={value:water.height??0};

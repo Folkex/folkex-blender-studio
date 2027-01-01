@@ -665,9 +665,9 @@ async function run(){
       });
       fs.writeFileSync(path.join(out,"review.png"),Buffer.from(sheet,"base64"));
     }
-    if(effect==="splashBand"||["bankCurrent","crossSwell"].includes(effect)){
+    if(effect==="footSilt"||effect==="splashBand"||["bankCurrent","crossSwell"].includes(effect)){
       const controls=scene==="chase"?["river"]:["reflections"];
-      const picks=scene==="chase"?[7.95,16.7]:["bankCurrent","crossSwell"].includes(effect)?[6.5,17]:[.6,.86,1.5];
+      const picks=scene==="chase"?(effect==="footSilt"?[8.4,14.25,16.7]:[7.95,16.7]):["bankCurrent","crossSwell"].includes(effect)?[6.5,17]:[.6,.86,1.5];
       for(const t of picks)for(const feature of controls){
         const data=await page.evaluate(({t,feature})=>{
           const box=views[1].ownerDocument.querySelector('#layers input[name="'+feature+'"]');

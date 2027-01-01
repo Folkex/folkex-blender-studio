@@ -211,6 +211,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.231.0](#v231) | A cleft through the right crest | [Still](preview/mir-231.png) · [Movie](video/mir-231.mp4?raw=1) | 26.6 → 30.0 |
 | [0.232.0](#v232) | A recessed saddle beyond the foreground scarp | [Still](preview/mir-232.png) · [Movie](video/mir-232.mp4?raw=1) | 16.7 → 16.8 |
 | [0.233.0](#v233) | Broken grain along displaced rock joints | [Still](preview/mir-233.png) · [Movie](video/mir-233.mp4?raw=1) | 30.0 → 26.5 |
+| [0.234.0](#v234) | Wet stone at the measured river edge | [Still](preview/mir-234.png) · [Movie](video/mir-234.mp4?raw=1) | 23.4 → 20.2 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -12224,5 +12225,90 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `jointGrain` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check233 dd64c61cf981 0.233.0 7.7 jointGrain`.
 
 ![Broken grain along displaced rock joints at 7.7 s, 0.232.0 left and 0.233.0 right](preview/mir-233.png)
+
+</details>
+
+<a id="v234"></a>
+
+## 0.234.0 · Wet stone at the measured river edge
+
+[![Original and fully enhanced chase](preview/mir-234-before-after.png)](video/mir-234-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-234-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[chase · 20 s comparison video](video/mir-234.mp4?raw=1)** · 0.233.0 → 0.234.0 · Still at 16.7 s.
+
+Sampled the meeting line of the terrain and the water on both sides of the river. Broken ripples and darker reflections follow the bank. Shallow grit settles on the flatter shelves. Compare the sunlit toe at 8.4 s, the overlapping shelf at 14.25 s and the last bright bank at 16.7 s. Disable the river to see the damp stone without its reflection.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.233.0 | 19.9 | 23.4 | 799 / 1040 | 3,253,247 | 242 | 95.9% |
+| 0.234.0 | 16.7 | 20.2 | 774 / 1112 | 3,253,247 | 242 | 96.6% |
+
+The new run exceeded the 16.67 ms p95 target. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 16.7 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 44.3 → 44.3 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.233.0 | 1 | 13.4 | 16.8 | 337 / 1389 | 86.0% |
+| 0.233.0 | 2 | 19.9 | 23.4 | 799 / 1040 | 95.9% |
+| 0.233.0 | 3 | 20.0 | 26.6 | 859 / 1003 | 96.9% |
+| 0.234.0 | 1 | 16.6 | 20.0 | 474 / 1290 | 89.3% |
+| 0.234.0 | 2 | 16.7 | 20.2 | 774 / 1112 | 96.6% |
+| 0.234.0 | 3 | 19.9 | 26.6 | 779 / 1054 | 96.3% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (468 frames) · Medium 13.4 ms (372 frames) · High 23.3 ms (220 frames) · Ultra 33.3 ms (192 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 26.7 ms with 179 late intervals in 1477. Tier counts {'high': 20, 'medium': 360, 'low': 1097}.
+
+[8.4 s](preview/mir-234-at-8.4.png) · [14.25 s](preview/mir-234-at-14.25.png) · [19.25 s](preview/mir-234-at-19.25.png) · [without river at 8.4 s](preview/mir-234-without-river-8.4.png) · [without river at 14.25 s](preview/mir-234-without-river-14.25.png) · [without river at 16.7 s](preview/mir-234-without-river-16.7.png)
+
+At 16.7 s, 12,138 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+The contour samples indexed slopes, aprons and scarps every four metres. Small detached stones and wave crests remain outside this still-water calculation.
+
+Chase cold repeat in a fresh browser recorded 13 s changed 1496 channels, peak 1, first byte 14562, PNG equality false. Chase held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 94 registered owners. Counts do not measure total GPU memory.
+
+Verified 15,521 linked tree positions and 72,918 ground plants. Largest root distance from the active triangles was 0.000156 m.
+
+After preset and layer cycling, cold return: 13 s changed 1495 channels, peak 1, first byte 14562, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 40,334 input colour channels (peak 0.0117188) and 2,358 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Pursuit static series: 0 of 64 redraws varied.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, crownBudget 10, forest 9.9, river 6.7, light 10.1, motion 13.4, film 10.1, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.234 on this route · [High pair](preview/mir-234-from-230.png) · [20-second replay](video/mir-234-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 16.6, 13.3, 13.3, 13.4, 13.4, 10.1 ms. Machine load can differ between passes.
+
+Across both Auto passes 9 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 93.4 ms, p95 113.3 ms over 211 intervals. Hardware measurements include system load.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 146 / 1909 | high 1909 | 80,493,104 |
+| 40 | 16.7 | 131 / 2154 | high 1254, medium 900 | 80,493,104 |
+| 60 | 16.6 | 92 / 2338 | high 1438, medium 900 | 80,493,104 |
+| 80 | 16.7 | 159 / 2081 | high 1361, medium 720 | 80,493,104 |
+| 100 | 16.6 | 112 / 2417 | high 1282, medium 1135 | 80,493,104 |
+| 120 | 13.4 | 64 / 2540 | medium 1205, high 1335 | 80,493,104 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `footSilt` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check234 5ccec1f7e00b 0.234.0 16.7 footSilt`.
+
+![Wet stone at the measured river edge at 16.7 s, 0.233.0 left and 0.234.0 right](preview/mir-234.png)
 
 </details>

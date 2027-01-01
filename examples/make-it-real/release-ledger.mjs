@@ -23702,5 +23702,157 @@ export const releases=[
         "frames": 171
       }
     ]
+  },
+  {
+    "id": "234",
+    "topic": "Mountain pursuit",
+    "name": "Wet stone at the measured river edge",
+    "demo": "chase",
+    "time": 16.7,
+    "release": "0.234.0",
+    "before": "0.233.0",
+    "after": "0.234.0",
+    "note": "Sampled the meeting line of the terrain and the water on both sides of the river. Broken ripples and darker reflections follow the bank. Shallow grit settles on the flatter shelves.",
+    "tip": "Compare the sunlit toe at 8.4 s, the overlapping shelf at 14.25 s and the last bright bank at 16.7 s. Disable the river to see the damp stone without its reflection.",
+    "base": "5ccec1f7e00b",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 19.9,
+        "p95Ms": 23.4,
+        "overBudget": 799,
+        "frames": 1040
+      },
+      {
+        "medianMs": 16.7,
+        "p95Ms": 20.2,
+        "overBudget": 774,
+        "frames": 1112
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.8,
+          "overBudget": 337,
+          "frames": 1389,
+          "systemBusy": 86
+        },
+        {
+          "medianMs": 19.9,
+          "p95Ms": 23.4,
+          "overBudget": 799,
+          "frames": 1040,
+          "systemBusy": 95.9
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 26.6,
+          "overBudget": 859,
+          "frames": 1003,
+          "systemBusy": 96.9
+        }
+      ],
+      [
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 474,
+          "frames": 1290,
+          "systemBusy": 89.3
+        },
+        {
+          "medianMs": 16.7,
+          "p95Ms": 20.2,
+          "overBudget": 774,
+          "frames": 1112,
+          "systemBusy": 96.6
+        },
+        {
+          "medianMs": 19.9,
+          "p95Ms": 26.6,
+          "overBudget": 779,
+          "frames": 1054,
+          "systemBusy": 96.3
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 242,
+        "triangles": 3253247,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 242,
+        "triangles": 3253247,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 20,
+        "medium": 360,
+        "low": 1097
+      },
+      "intervals": 1477,
+      "median": 10,
+      "p95": 26.7,
+      "missed": 179
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 468
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 372
+      },
+      {
+        "level": "high",
+        "p95Ms": 23.3,
+        "frames": 220
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 33.3,
+        "frames": 192
+      }
+    ]
   }
 ];

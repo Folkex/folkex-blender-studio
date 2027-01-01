@@ -53,6 +53,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
   controls.splashBand={value:false};
   controls.mineralStrike={value:false};
   controls.jointGrain={value:false};
+  controls.footSilt={value:false};
   controls.dipGrain={value:false};controls.sortedFoot={value:false};controls.ledgeGrowth={value:false};
   controls.groundCover={value:false};controls.riverFinish={value:false};controls.forestEdge={value:false};
   controls.filterRelief={value:false};controls.tideline={value:false};controls.seaSteps={value:false};controls.surgePools={value:false};controls.chutes={value:false};controls.fabric={value:false};controls.worldMetre={value:1/unitsPerMetre};
@@ -90,6 +91,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
       uniform bool splashBand;
       uniform bool mineralStrike;
       uniform bool jointGrain;
+      uniform bool footSilt;
       uniform bool dipGrain,sortedFoot,ledgeGrowth;
       uniform float stoneSpan,province,worldMetre;
       uniform bool fabric,chutes,tideline,filterRelief,riverFinish,forestEdge,seaSteps,surgePools;
@@ -614,6 +616,15 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
             vec3 cutDir=faultAxis-axis*dot(faultAxis,axis);
             normal=normalize(normal+mat3(viewMatrix)*cutDir*jointCut*bedSlip*1.62);
           }
+          if(footSilt){
+            float grains=.6*props.b+.4*joint.b;
+            float tide=site.y+.84*(grains-.5)+.38*sin(.32*site.z+.54*site.x);
+            float wet=1.-smoothstep(.14,1.43+.75*(1.-up),tide);
+            float grit=up*(1.-smoothstep(.7,3.4,tide))*smoothstep(.18,.69,grains);
+            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.19,.109)*(.53+props.r),.65*grit);
+            diffuseColor.rgb*=1.-.39*wet;
+            roughnessFactor=mix(roughnessFactor,.12+.23*props.g+.19*grit,wet);
+          }
           float ridgeCut=1.-smoothstep(.1,.39,.56*mass.b+.44*joint.b);
           float vein=clamp(.8*ridgeCut+.77*(1.-joint.r)+.36*(1.-props.r),0.,1.);
           float edge=clamp(.54*up+.65*joint.b+.3*mass.g-.29,0.,1.);
@@ -719,6 +730,7 @@ export function outcrop(T,m,maps,{width=2.7,unitsPerMetre=1,bank=false,climate="
     controls.splashBand.value=!!surface.splashBand;
     controls.mineralStrike.value=!!surface.mineralStrike;
     controls.jointGrain.value=!!surface.jointGrain;
+    controls.footSilt.value=!!surface.footSilt;
     controls.dipGrain.value=!!surface.dipGrain;
     controls.filterRelief.value=!!surface.filterRelief;
     controls.tideline.value=!!surface.tideline;controls.seaSteps.value=!!surface.seaSteps;controls.surgePools.value=!!(surface.surgePools&&surface.seaSteps);

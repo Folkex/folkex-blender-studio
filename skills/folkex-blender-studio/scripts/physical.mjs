@@ -241,7 +241,8 @@ export const oceanFragment=waves+`
 varying vec4 projected;
 varying vec3 vWorld;
 uniform vec3 uSun,color,uBreeze;
-  uniform bool uRiverChop,uCrossSwell,uBankCurrent;
+  uniform bool uRiverChop,uCrossSwell,uBankCurrent,uFootSilt;
+  uniform vec2 uToeWidths[65];
   uniform float uRiverStart,uRiverCenters[9];
 uniform sampler2D tDiffuse,uField;
 #ifdef FOLKEX_BED
@@ -286,7 +287,7 @@ void main(){
   slope+=.067*flow2+.037*flow;
   float fade=1.-smoothstep(290.,2400.,dist);
   vec3 n=normalize(vec3(-slope.x,1.,-slope.y)+uChop*vec3(.092*ripples.x,0.,.134*ripples.y));
-  float bankBreak=0.,eddyShade=0.;
+  float bankBreak=0.,eddyShade=0.,washLine=0.;
   if(uRiverChop){
     float station=clamp((-p.y-uRiverStart)/32.,0.,7.999);
     int index=int(floor(station));
@@ -316,6 +317,23 @@ void main(){
         eddyShade=clamp(shadow+.18*lee*turn,0.,1.);
       }
     }
+    if(uFootSilt){
+      float slice=clamp((-p.y-uRiverStart)*.25,0.,63.999);
+      int base=int(floor(slice));
+      vec2 widths=mix(uToeWidths[base],uToeWidths[base+1],fract(slice));
+      float lateral=p.x-centreX;
+      float margin=(lateral>0.?widths.y:widths.x)-abs(lateral);
+      float reach=smoothstep(.1,1.5,station)*(1.-smoothstep(6.,7.98,station));
+      // A submerged ledge darkens a wider area than the broken foam.
+      float pocket=sin(.89*p.y+.73*p.x+1.2*chop-.55*uTime);
+      float shoal=reach*(1.-smoothstep(.06,3.4,abs(margin+.32*chop+.21*pocket)));
+      float swash=sin(3.1*p.y+1.7*p.x+1.26*uTime+3.3*chop)*cos(2.19*p.x-.53*p.y-.93*uTime);
+      float lip=1.-smoothstep(.035,1.37,abs(margin+.5*chop+.29*swash));
+      float streak=smoothstep(.18,.85,.63*pocket+.51*chop+.72*swash+.21*crest);
+      washLine=lip*reach*streak*.39*(1.-smoothstep(.19,1.45,pixel));
+      eddyShade=max(eddyShade,(.76+.15*pocket)*shoal);
+      bankBreak=clamp(bankBreak+.42*shoal,0.,1.);
+    }
     n=normalize(n+bankBreak*vec3(.11*chop,0.,.08*cos(.71*p.x-.29*p.y-uTime)));
   }
   float ndv=clamp(dot(v,n),.001,1.);
@@ -343,6 +361,7 @@ void main(){
   radiance+=sun*(.024*D+.14*pow(nh,105.));
   float foam=(1.-smoothstep(.15,2.5,depth+.72*sin(dot(p,vec2(.54,.31))-1.7*uTime)))
              *smoothstep(-.38,.34,ripples.x+.5*ripples.y+crest*.76);
+  foam=clamp(foam+max(0.,washLine),0.,1.);
   radiance*=1.-.26*eddyShade;
   radiance=mix(radiance,vec3(.76,.88,.94),foam*.43);
   radiance=mix(radiance,vec3(.265,.365,.51),1.-exp(-dist*.000098));

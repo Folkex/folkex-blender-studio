@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.234.0 · Wet stone at the measured river edge · 1 January 2027
+
+- Sampled the meeting line of the terrain and the water on both sides of the river. Broken ripples and darker reflections follow the bank. Shallow grit settles on the flatter shelves.
+- [Matched image, film and timings](docs/interactive.md#v234).
+
 ## 0.233.0 · Broken grain along displaced rock joints · 1 January 2027
 
 - The near rock grain shifts at each fracture while the colour, normal and packed surface maps stay registered. Edges darken inside the crack and fine relief fades with distance.

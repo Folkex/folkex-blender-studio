@@ -40,6 +40,39 @@ export const swell=`
 `;
 // River centreline in metres at nine regular stations. Neither the
 // camera rotation nor the curved jet trajectory is a river coordinate.
+// Intersect the bank triangles with the still-water plane once per surface.
+// Store the inside edge on each side of the channel every four host metres.
+export function bankContour(meshes,centre,water=0,start=-160,rows=1151){
+  if(!Number.isFinite(water+start)||!Number.isInteger(rows)||rows<65)throw RangeError("Invalid river section");
+  const table=new Float32Array(rows*2).fill(1e4);
+  for(const mesh of meshes){
+    const g=mesh.geometry,p=g.attributes.position,ix=g.index.array;
+    for(let k=0;k<ix.length;k+=3){
+      const a=ix[k],b=ix[k+1],c=ix[k+2];
+      const A=p.getY(a)>water,B=p.getY(b)>water,C=p.getY(c)>water;
+      if(A===B&&B===C)continue;
+      // Select the isolated corner so both incident edges cross the plane.
+      const i=A===B?c:B===C?a:b,j=i===a?b:i===b?c:a,l=i===a?c:i===b?a:b;
+      const y=p.getY(i),u=(water-y)/(p.getY(j)-y),v=(water-y)/(p.getY(l)-y);
+      const x=p.getX(i),d=-p.getZ(i);
+      const x0=x+u*(p.getX(j)-x),x1=x+v*(p.getX(l)-x);
+      const d0=d-u*(p.getZ(j)+d),d1=d-v*(p.getZ(l)+d);
+      if(Math.abs(d1-d0)<1e-7)continue;
+      const lo=Math.max(0,Math.ceil((Math.min(d0,d1)-start)/4));
+      const hi=Math.min(rows-1,Math.floor((Math.max(d0,d1)-start)/4));
+      for(let m=lo;m<=hi;m++){
+        const r=start+m*4,off=x0+(r-d0)*(x1-x0)/(d1-d0)-centre(r);
+        const cell=2*m+Number(off>0);
+        if(Number.isFinite(off))table[cell]=Math.min(table[cell],Math.abs(off));
+      }
+    }
+  }
+  return {table,window(origin,out){
+    if(out.length!==130||!Number.isFinite(origin))throw RangeError("Expected 65 bank pairs");
+    const first=2*Math.round((origin-start)/4);
+    for(let i=0;i<130;i++)out[i]=table[first+i]??1e4;
+  }};
+}
 export function riverStations(center,d,target=new Float32Array(9)){
   if(target.length!==9||!Number.isFinite(d))throw RangeError("Nine water stations required");
   const start=Math.floor(d/32)*32-64;

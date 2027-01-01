@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.228.0 · Broken reflections at the river edge · 1 January 2027
+
+- Steered short ripples across the current near irregular banks. Shaded water near the rock foot interrupts the reflected sky. The harbour pass breaks highlights at the pier lines.
+- [Matched image, film and timings](docs/interactive.md#v228).
+
 ## 0.227.0 · Sheltered shop walks and loading platforms · 1 January 2027
 
 - Extended the doorway approaches with shaded walks, low planting beds and raised warehouse loading platforms. Each pair of structures leaves a central opening.

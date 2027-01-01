@@ -572,6 +572,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Sheltered shop walks and loading platforms.** Call entranceWalk with the current quayAccess plan. Use the original door axes, keep the centre ramp and traffic lanes open, and attach the result to the portWork group. [See 0.227.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v227).
 
+**Broken reflections at the river edge.** Bind uBankCurrent alongside uRiverCenters, uRiverChop and uCrossSwell. Set bankCurrent on channelWater with waveFetch and the crossing swell. Keep the offscreen blend and suppress short waves at coarse pixel footprints. [See 0.228.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v228).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

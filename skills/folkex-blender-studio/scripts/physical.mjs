@@ -241,7 +241,7 @@ export const oceanFragment=waves+`
 varying vec4 projected;
 varying vec3 vWorld;
 uniform vec3 uSun,color,uBreeze;
-  uniform bool uRiverChop,uCrossSwell;
+  uniform bool uRiverChop,uCrossSwell,uBankCurrent;
   uniform float uRiverStart,uRiverCenters[9];
 uniform sampler2D tDiffuse,uField;
 #ifdef FOLKEX_BED
@@ -286,7 +286,7 @@ void main(){
   slope+=.067*flow2+.037*flow;
   float fade=1.-smoothstep(290.,2400.,dist);
   vec3 n=normalize(vec3(-slope.x,1.,-slope.y)+uChop*vec3(.092*ripples.x,0.,.134*ripples.y));
-  float bankBreak=0.;
+  float bankBreak=0.,eddyShade=0.;
   if(uRiverChop){
     float station=clamp((-p.y-uRiverStart)/32.,0.,7.999);
     int index=int(floor(station));
@@ -304,6 +304,17 @@ void main(){
       float gain=bank*(1.-smoothstep(1.1,6.8,pixel));
       n=normalize(n+vec3(wave.x,0.,wave.y)*gain);
       bankBreak=clamp(bankBreak+gain*(.19+.14*chop),0.,1.);
+      if(uBankCurrent){
+        // Advect ripples downstream but pin sheltered water to the bank.
+        float margin=abs(across)+2.1*sin(.079*p.y+.062*across)+1.4*sin(.33*p.y-.14*across);
+        float lee=smoothstep(13.,36.,margin)*(1.-smoothstep(5.9,7.9,station));
+        float shoal=1.-smoothstep(.45,3.1,depth);
+        float shadow=lee*(.71+.19*sin(.09*p.y+.26*across)+.1*shoal);
+        float turn=sin(.71*along-.42*abs(across)+.78*chop);
+        vec2 swirl=crossAxis*turn+tangent*cos(.68*along+.33*across+.87*turn);
+        n=normalize(n+vec3(swirl.x,0.,swirl.y)*(.041*lee+.018*shoal)*(1.-smoothstep(.35,2.3,pixel)));
+        eddyShade=clamp(shadow+.18*lee*turn,0.,1.);
+      }
     }
     n=normalize(n+bankBreak*vec3(.11*chop,0.,.08*cos(.71*p.x-.29*p.y-uTime)));
   }
@@ -319,6 +330,7 @@ void main(){
     vec2 edge=min(uv+duv,1.-uv-duv);
     float cover=smoothstep(.004,.082,min(edge.x,edge.y));
     refl=mix(vec3(.19,.29,.35),refl,cover*(1.-.61*bankBreak));
+    if(uBankCurrent)refl=mix(refl,vec3(.031,.079,.094),.62*eddyShade);
   }
   vec3 shallow=vec3(.014,.185,.175);
   vec3 sub=mix(color*vec3(.72,1.07,1.42),shallow,coast)*(.72+.4*n.y+.34*crest);
@@ -331,6 +343,7 @@ void main(){
   radiance+=sun*(.024*D+.14*pow(nh,105.));
   float foam=(1.-smoothstep(.15,2.5,depth+.72*sin(dot(p,vec2(.54,.31))-1.7*uTime)))
              *smoothstep(-.38,.34,ripples.x+.5*ripples.y+crest*.76);
+  radiance*=1.-.26*eddyShade;
   radiance=mix(radiance,vec3(.76,.88,.94),foam*.43);
   radiance=mix(radiance,vec3(.265,.365,.51),1.-exp(-dist*.000098));
   gl_FragColor=vec4(radiance,1.);

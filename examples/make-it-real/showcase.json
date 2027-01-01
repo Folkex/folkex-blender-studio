@@ -1,16 +1,16 @@
 {
-  "version": "0.227.0",
+  "version": "0.228.0",
   "source": "current build",
   "records": [
     {
       "scene": "chase",
-      "start": 10.25,
-      "still": 14.25,
+      "start": 3.95,
+      "still": 7.95,
       "fps": 30,
       "frames": 240,
-      "png": "aeddf698424e532cc9f47b3100a76a0fe14e80f3dc7b1fc4e52e8524dceded8c",
-      "mp4": "d82ea74a8c623dda604b6cc064331e1aa16ff460d9bfe349810ec8f1381b887a",
-      "demo": "97e5d497efb87dc1612ce2db459efbc06fd8ccf68b93e11930fb64fa9dcd9bcf"
+      "png": "3d95cd62854b6c930666eb66d41668856f42e8883f4b3fdc9ee61448bf356303",
+      "mp4": "cff165a9a3d15b335cc1dee0e9dd983d7377297291df097075e9b024e8ef432c",
+      "demo": "e0f3f6e55bf474df29760508df03355d4aabd53cfff2b896d20fc866792f501a"
     },
     {
       "scene": "coast",

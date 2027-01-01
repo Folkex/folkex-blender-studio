@@ -22798,5 +22798,155 @@ export const releases=[
         "frames": 451
       }
     ]
+  },
+  {
+    "id": "228",
+    "topic": "Mountain pursuit",
+    "name": "Broken reflections at the river edge",
+    "demo": "chase",
+    "time": 7.95,
+    "release": "0.228.0",
+    "before": "0.227.0",
+    "after": "0.228.0",
+    "note": "Steered short ripples across the current near irregular banks. Shaded water near the rock foot interrupts the reflected sky. The harbour pass breaks highlights at the pier lines.",
+    "tip": "Follow the right shore from 7.7 to 9.8 s. Compare the shaded water at 16.7 s and the coast near the bridge. Look for reflection breakup without a dark line at the screen edge.",
+    "base": "f1053f1d15cb",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.8,
+        "p95Ms": 10.1,
+        "overBudget": 13,
+        "frames": 2369
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 72,
+        "frames": 1934
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 2707,
+          "systemBusy": 30.5
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 161,
+          "frames": 1864,
+          "systemBusy": 65.4
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 10.1,
+          "overBudget": 13,
+          "frames": 2369,
+          "systemBusy": 38.8
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 51,
+          "frames": 2186,
+          "systemBusy": 54.7
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 72,
+          "frames": 1934,
+          "systemBusy": 61.1
+        },
+        {
+          "medianMs": 10.1,
+          "p95Ms": 20,
+          "overBudget": 361,
+          "frames": 1590,
+          "systemBusy": 70.9
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 267,
+        "triangles": 3108280,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 267,
+        "triangles": 3108280,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2211
+      },
+      "intervals": 2211,
+      "median": 9.9,
+      "p95": 13.4,
+      "missed": 25
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 5332,
+        "peak": 10
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 483
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 584
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.6,
+        "frames": 358
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.6,
+        "frames": 381
+      }
+    ]
   }
 ];

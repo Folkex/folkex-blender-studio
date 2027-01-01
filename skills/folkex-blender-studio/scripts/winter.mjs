@@ -213,7 +213,15 @@ export function rutFraction(extent,grain,drift,pressure,lip,crust){
 // The first two channels are local slopes. The third is a frosted island mask.
 export const iceReliefGLSL=`
   uniform float snowPixels;
-  uniform bool floeRelief,rutGlaze,iceVeil,calmIce;
+  uniform bool floeRelief,rutGlaze,iceVeil,calmIce,brokenGlaze;
+  // Wind-packed powder interrupts the mirror along the travel direction.
+  // Both passes read the same pressure history without screen-space noise.
+  float packedCrust(vec2 q,vec3 stateIce,vec3 field){
+    float drift=sin(3.1*q.x+.75*q.y+1.7*field.y)+.63*sin(8.6*q.x-.37*q.y+field.x);
+    float rake=sin(.87*q.y+2.7*q.x+1.1*sin(.41*q.y));
+    float deposit=clamp(.27+.22*drift+.21*rake+.49*field.z+.3*stateIce.y-.29*stateIce.z,0.,1.);
+    return smoothstep(.29,.81,deposit);
+  }
   // Fixed road coordinates, shared by the snow sheet and the reflection.
   float iceWindow(vec2 road,vec3 stateIce,vec3 field){
     float crosswind=.48*sin(.62*road.y+.7*field.x)+.22*cos(road.y*1.63-.72*road.x);
@@ -226,6 +234,7 @@ export const iceReliefGLSL=`
       float shoulder=smoothstep(1.48,3.94,border+.24*field.z);
       float crust=clamp(stateIce.y+.28*field.z,0.,1.);
       float sheet=.86+.09*stateIce.x-.37*crust-.11*rough;
+      if(brokenGlaze)sheet*=1.-.84*packedCrust(road,stateIce,field);
       return clamp(mix(sheet,.36*opening,shoulder)*smoothstep(.0,.3,reach),0.,1.);
     }
     return reach*opening;

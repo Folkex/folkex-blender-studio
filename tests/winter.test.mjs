@@ -123,3 +123,12 @@ test("snow channels refine across the slope without detaching the edges",async()
   assert.throws(()=>snowCatchment(T,grid,()=>0,0),RangeError);
   for(const g of [cut,copy,grid])g.dispose();
 });
+
+test("the crust follows world space across the road and mirror",async()=>{
+  const {iceReliefGLSL}=await import("../skills/folkex-blender-studio/scripts/winter.mjs");
+  const mask=iceReliefGLSL.split("float packedCrust")[1].split("float iceWindow")[0];
+  assert.match(mask,/stateIce.y/);
+  assert.match(mask,/stateIce.z/);
+  assert.doesNotMatch(mask,/gl_FragCoord|cameraPosition|time/);
+  assert.match(iceReliefGLSL,/sheet\*=1.-.84\*packedCrust/);
+});

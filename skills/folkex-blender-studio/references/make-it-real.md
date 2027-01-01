@@ -556,6 +556,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Mineral fronts across wet rock.** Pass mineralStrike to outcrop with rind enabled and a measured worldMetre. Keep source coordinates shared by colour, packed roughness and normal scans. The broad mineral front uses the existing three-axis projections. [See 0.219.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v219).
 
+**Snow islands in the wheel tracks.** Share brokenGlaze with calmIce on the road and the mirror. Evaluate packedCrust from the same road coordinates, rutState and floeSample. Keep all relief in the material so steering and tire grip stay fixed. [See 0.220.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v220).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -21594,5 +21594,155 @@ export const releases=[
         "frames": 155
       }
     ]
+  },
+  {
+    "id": "220",
+    "topic": "Ice Run",
+    "name": "Snow islands in the wheel tracks",
+    "demo": "rally",
+    "time": 10.4,
+    "release": "0.220.0",
+    "before": "0.219.0",
+    "after": "0.220.0",
+    "note": "Wind-packed snow interrupts the broad car reflection. The pressed surface, raised loose edges and polished ice respond separately to wheel pressure.",
+    "tip": "Follow the red reflection from 9.5 through 11.24 s and the broken rims at 12.8 s. Compare motion and spray at the same wheel position.",
+    "base": "9bd8c9359f48",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 10,
+        "overBudget": 10,
+        "frames": 4026
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 10,
+        "overBudget": 5,
+        "frames": 4176
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 14,
+          "frames": 3955,
+          "systemBusy": 72.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 10,
+          "frames": 4026,
+          "systemBusy": 57.4
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.2,
+          "overBudget": 36,
+          "frames": 3119,
+          "systemBusy": 74.2
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 4,
+          "frames": 4679,
+          "systemBusy": 53.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 5,
+          "frames": 4176,
+          "systemBusy": 56.9
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 20,
+          "frames": 3760,
+          "systemBusy": 59
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 322,
+        "triangles": 2892130,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 322,
+        "triangles": 2892130,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2496
+      },
+      "intervals": 2496,
+      "median": 6.7,
+      "p95": 13.4,
+      "missed": 47
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 726
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 567
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.3,
+        "frames": 655
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.5,
+        "frames": 578
+      }
+    ]
   }
 ];

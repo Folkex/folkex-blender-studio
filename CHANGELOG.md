@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.220.0 · Snow islands in the wheel tracks · 1 January 2027
+
+- Wind-packed snow interrupts the broad car reflection. The pressed surface, raised loose edges and polished ice respond separately to wheel pressure.
+- [Matched image, film and timings](docs/interactive.md#v220).
+
 ## 0.219.0 · Mineral fronts across wet rock · 1 January 2027
 
 - Turned the grain across the ridge and varied oxidation, recessed seams and roughness on the canyon and inlet. Exposed faces fade to cooler wet stone near the water.

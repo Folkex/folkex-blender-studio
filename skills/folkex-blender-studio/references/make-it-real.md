@@ -566,6 +566,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Salt exposure from inlet to quay.** Use shorePockets with shoreSeason in the inlet and waterfront. Cache the third reflectedTrees table and select it with the same controls as the visible beds. Keep landing paths and crossings open. [See 0.224.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v224).
 
+**Open courts and offset towers along the canal.** Use blockShape on district lots after plotProfile selection. Reuse those lots in skyline, roof services, window returns, bank profiles and the sun visibility query. Retain the original lot ID, foundation and street access. [See 0.225.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v225).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

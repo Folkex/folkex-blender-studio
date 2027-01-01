@@ -202,6 +202,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.222.0](#v222) | Saplings rooted in the new rock shelves | [Still](preview/mir-222.png) · [Movie](video/mir-222.mp4?raw=1) | 20.1 → 23.2 |
 | [0.223.0](#v223) | Drooping branch tips on winter firs | [Still](preview/mir-223.png) · [Movie](video/mir-223.mp4?raw=1) | 10.1 → 13.3 |
 | [0.224.0](#v224) | Salt exposure from inlet to quay | [Still](preview/mir-224.png) · [Movie](video/mir-224.mp4?raw=1) | 13.4 → 13.4 |
+| [0.225.0](#v225) | Open courts and offset towers along the canal | [Still](preview/mir-225.png) · [Movie](video/mir-225.mp4?raw=1) | 16.7 → 13.4 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -11166,5 +11167,90 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `shorePockets` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check224 b8d77a1ca436 0.224.0 1.5 shorePockets`.
 
 ![Salt exposure from inlet to quay at 1.5 s, 0.223.0 left and 0.224.0 right](preview/mir-224.png)
+
+</details>
+
+<a id="v225"></a>
+
+## 0.225.0 · Open courts and offset towers along the canal
+
+[![Original and fully enhanced coast](preview/mir-225-before-after.png)](video/mir-225-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-225-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-225.mp4?raw=1)** · 0.224.0 → 0.225.0 · Still at 9.1 s.
+
+Replaced repeated receding floors with long warehouse spans, narrow offset office towers and low open courts overlooking the marina. The three navigation landmarks retain their profiles. Compare the first roofs at 3.9 s, the tower group at 5.8 s and the marina at 9.1 s. Check the negative space between wings in the flat views.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.224.0 | 10.0 | 16.7 | 104 / 1774 | 1,403,858 | 313 | 85.6% |
+| 0.225.0 | 6.8 | 13.4 | 29 / 2334 | 1,319,438 | 316 | 75.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.4 → 41.4 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 47 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.224.0 | 1 | 6.6 | 13.3 | 9 / 3085 | 62.5% |
+| 0.224.0 | 2 | 10.0 | 16.7 | 104 / 1774 | 85.6% |
+| 0.224.0 | 3 | 10.0 | 16.7 | 187 / 1761 | 87.1% |
+| 0.225.0 | 1 | 6.8 | 13.4 | 29 / 2334 | 75.9% |
+| 0.225.0 | 2 | 6.9 | 13.3 | 26 / 2301 | 71.1% |
+| 0.225.0 | 3 | 6.7 | 16.6 | 115 / 2303 | 69.4% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.8 ms (856 frames) · Medium 29.8 ms (234 frames) · High 30.2 ms (206 frames) · Ultra 33.3 ms (225 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 20 ms with 172 late intervals in 1899. Tier counts {'medium': 1059, 'low': 840}.
+
+[3.9 s](preview/mir-225-at-3.9.png) · [5.8 s](preview/mir-225-at-5.8.png) · [7.7 s](preview/mir-225-at-7.7.png) · [11.5 s](preview/mir-225-at-11.5.png) · [clay 3.9 s before](preview/mir-225-clay-3.9-0.png) · [clay 3.9 s after](preview/mir-225-clay-3.9-1.png) · [clay 5.8 s before](preview/mir-225-clay-5.8-0.png) · [clay 5.8 s after](preview/mir-225-clay-5.8-1.png) · [clay 9.1 s before](preview/mir-225-clay-9.1-0.png) · [clay 9.1 s after](preview/mir-225-clay-9.1-1.png) · [outline 3.9 s before](preview/mir-225-outline-3.9-0.png) · [outline 3.9 s after](preview/mir-225-outline-3.9-1.png) · [outline 5.8 s before](preview/mir-225-outline-5.8-0.png) · [outline 5.8 s after](preview/mir-225-outline-5.8-1.png) · [outline 9.1 s before](preview/mir-225-outline-9.1-0.png) · [outline 9.1 s after](preview/mir-225-outline-9.1-1.png)
+
+At 9.1 s, 46,143 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Parcel checks retain the three landmarks and compare both reflected depth tables with and without the roof layer.
+
+Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 30 registered owners. Counts do not measure total GPU memory.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 7 layer probes, the largest return differences were 0 input colour channels (peak 0) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, skyBlocks 6.7, reflections 9.9, portLight 10, screenTrees 13.2, gableYards 10.1, streetLinks 13.2, baySections 13.3, all 13.3. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.215 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.215 to 0.225 on this route · [High pair](preview/mir-225-from-215.png) · [20-second replay](video/mir-225-from-215.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 16.8, 19.9, 16.1, 16.6, 20.0, 19.9 ms. Machine load can differ between passes.
+
+Across both Auto passes 4 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested for this build.
+
+One Auto repeat was interrupted when a 20-second interval contained no frame samples. It did not produce six valid windows. The tables count the two complete runs and exclude that interrupted attempt.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 33 / 1671 | high 1669, medium 2 | 21,693,348 |
+| 40 | 16.5 | 44 / 1362 | medium 538, high 824 | 21,693,956 |
+| 60 | 16.7 | 139 / 1902 | high 1902 | 21,693,956 |
+| 80 | 16.8 | 182 / 1943 | high 814, medium 600, low 529 | 21,693,956 |
+| 100 | 16.7 | 127 / 2060 | low 980, medium 1080 | 21,693,956 |
+| 120 | 20.0 | 176 / 2019 | low 1251, medium 768 | 21,693,956 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `blockShape` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check225 e74c72288eb6 0.225.0 9.1 blockShape`.
+
+![Open courts and offset towers along the canal at 9.1 s, 0.224.0 left and 0.225.0 right](preview/mir-225.png)
 
 </details>

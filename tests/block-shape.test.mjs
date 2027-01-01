@@ -1,0 +1,27 @@
+// SPDX-FileCopyrightText: 2027 Folkex
+// SPDX-License-Identifier: MIT
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {districtPlan,skyline,bankProfile,portCrests} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+test("the shore plan retains its addresses and landmarks and mirrors the new spans",()=>{
+  const {lots}=districtPlan(73,54,18);
+  const revised=lots.map(l=>({...l,blockShape:true}));
+  let frozen=0;
+  for(const l of revised){
+    const old=skyline({...l,blockShape:false},"districts"),next=skyline(l,"districts");
+    assert.deepEqual(old.sections[0],next.sections[0]);
+    if(old.landmark){assert.deepEqual(next,old);frozen++;continue}
+    const p=next.sections[0];
+    for(const k of next.sections.slice(1)){
+      assert.ok(Math.abs(k.x-p.x)+k.w/2<=p.w/2+.0001);
+      assert.ok(Math.abs(k.z-p.z)+k.l/2<=p.l/2+.0001);
+      assert.ok(k.h>0&&k.w>0&&k.l>0);
+    }
+    for(const k of portCrests(l))assert.ok(Number.isFinite(k.x+k.y+k.z));
+  }
+  assert.equal(frozen,3);
+  for(const depth of [2,5])for(const roofs of [true,false]){
+    const profile=a=>bankProfile(a,18,54,"districts",depth,roofs).pixels;
+    assert.notDeepEqual(profile(lots),profile(revised));
+  }
+});

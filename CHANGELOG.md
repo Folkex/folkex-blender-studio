@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.225.0 · Open courts and offset towers along the canal · 1 January 2027
+
+- Replaced repeated receding floors with long warehouse spans, narrow offset office towers and low open courts overlooking the marina. The three navigation landmarks retain their profiles.
+- [Matched image, film and timings](docs/interactive.md#v225).
+
 ## 0.224.0 · Salt exposure from inlet to quay · 1 January 2027
 
 - Lower wind-battered growth borders taller pockets on the shore. Groups of trees shade the quay while the same surveyed beds control reflected position, height and seasonal colour.

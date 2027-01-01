@@ -22346,5 +22346,156 @@ export const releases=[
         "frames": 498
       }
     ]
+  },
+  {
+    "id": "225",
+    "topic": "Port flight",
+    "name": "Open courts and offset towers along the canal",
+    "demo": "coast",
+    "time": 9.1,
+    "release": "0.225.0",
+    "before": "0.224.0",
+    "after": "0.225.0",
+    "note": "Replaced repeated receding floors with long warehouse spans, narrow offset office towers and low open courts overlooking the marina. The three navigation landmarks retain their profiles.",
+    "tip": "Compare the first roofs at 3.9 s, the tower group at 5.8 s and the marina at 9.1 s. Check the negative space between wings in the flat views.",
+    "base": "e74c72288eb6",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 16.7,
+        "overBudget": 104,
+        "frames": 1774
+      },
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.4,
+        "overBudget": 29,
+        "frames": 2334
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.3,
+          "overBudget": 9,
+          "frames": 3085,
+          "systemBusy": 62.5
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 104,
+          "frames": 1774,
+          "systemBusy": 85.6
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 187,
+          "frames": 1761,
+          "systemBusy": 87.1
+        }
+      ],
+      [
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 29,
+          "frames": 2334,
+          "systemBusy": 75.9
+        },
+        {
+          "medianMs": 6.9,
+          "p95Ms": 13.3,
+          "overBudget": 26,
+          "frames": 2301,
+          "systemBusy": 71.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 16.6,
+          "overBudget": 115,
+          "frames": 2303,
+          "systemBusy": 69.4
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 313,
+        "triangles": 1403858,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 316,
+        "triangles": 1319438,
+        "estimatedImmutable2DMiB": 41.4
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "medium": 1059,
+        "low": 840
+      },
+      "intervals": 1899,
+      "median": 10,
+      "p95": 20,
+      "missed": 172
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 47,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.8,
+        "frames": 856
+      },
+      {
+        "level": "medium",
+        "p95Ms": 29.8,
+        "frames": 234
+      },
+      {
+        "level": "high",
+        "p95Ms": 30.2,
+        "frames": 206
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 33.3,
+        "frames": 225
+      }
+    ]
   }
 ];

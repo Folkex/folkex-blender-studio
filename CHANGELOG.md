@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.233.0 · Broken grain along displaced rock joints · 1 January 2027
+
+- The near rock grain shifts at each fracture while the colour, normal and packed surface maps stay registered. Edges darken inside the crack and fine relief fades with distance.
+- [Matched image, film and timings](docs/interactive.md#v233).
+
 ## 0.232.0 · A recessed saddle beyond the foreground scarp · 1 January 2027
 
 - The near ledge passes in front of two uneven planes in the rear deposit. A diagonal channel drops between them while fallen blocks retain their seats.

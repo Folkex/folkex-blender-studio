@@ -348,3 +348,20 @@ test("mineral strike reuses triplanar maps across a wet joint",()=>{
   rock.update(true);assert.equal(flag.value,false);
   rock.dispose();
 });
+
+test("joint grain shares its offset across packed surface maps",()=>{
+  const m={onBeforeCompile(){},customProgramCacheKey:()=>"patina"};
+  const maps=Object.fromEntries(Object.keys(face).map(k=>[k,{isTexture:true}]));
+  const rock=outcrop(null,m,maps,{climate:"coast"});
+  const shader={uniforms:{},vertexShader:"#include <begin_vertex>",fragmentShader:"#include <lights_physical_fragment>"};
+  m.onBeforeCompile(shader,null);
+  const flag=shader.uniforms.jointGrain;
+  assert.equal(flag.value,false);
+  rock.update(true,true,true,true,true,true,{jointGrain:true});
+  assert.equal(flag.value,true);
+  assert.equal(shader.uniforms.rf_surface.value,maps.surface);
+  assert.match(shader.fragmentShader,/bedSlip/);
+  assert.match(shader.fragmentShader,/exposedBed/);
+  rock.update(true);assert.equal(flag.value,false);
+  rock.dispose();
+});

@@ -23551,5 +23551,156 @@ export const releases=[
         "frames": 376
       }
     ]
+  },
+  {
+    "id": "233",
+    "topic": "Mountain pursuit",
+    "name": "Broken grain along displaced rock joints",
+    "demo": "chase",
+    "time": 7.7,
+    "release": "0.233.0",
+    "before": "0.232.0",
+    "after": "0.233.0",
+    "note": "The near rock grain shifts at each fracture while the colour, normal and packed surface maps stay registered. Edges darken inside the crack and fine relief fades with distance.",
+    "tip": "Watch the near left wall at 7.7 s and the bright face across the bend at 8.4 s. Check the right crest at 9.8 s, then compare the isolated material channels and the second sun angle.",
+    "base": "dd64c61cf981",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 20,
+        "p95Ms": 30,
+        "overBudget": 847,
+        "frames": 905
+      },
+      {
+        "medianMs": 20,
+        "p95Ms": 26.5,
+        "overBudget": 928,
+        "frames": 941
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 556,
+          "frames": 1240,
+          "systemBusy": 96.5
+        },
+        {
+          "medianMs": 23.2,
+          "p95Ms": 33.4,
+          "overBudget": 806,
+          "frames": 842,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 30,
+          "overBudget": 847,
+          "frames": 905,
+          "systemBusy": 100
+        }
+      ],
+      [
+        {
+          "medianMs": 16.8,
+          "p95Ms": 23.4,
+          "overBudget": 792,
+          "frames": 1064,
+          "systemBusy": 97.9
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 30,
+          "overBudget": 844,
+          "frames": 908,
+          "systemBusy": 100
+        },
+        {
+          "medianMs": 20,
+          "p95Ms": 26.5,
+          "overBudget": 928,
+          "frames": 941,
+          "systemBusy": 100
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 261,
+        "triangles": 2876118,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 261,
+        "triangles": 2876118,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 27,
+        "medium": 1513
+      },
+      "intervals": 1540,
+      "median": 13.3,
+      "p95": 16.7,
+      "missed": 121
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 23.3,
+        "frames": 321
+      },
+      {
+        "level": "medium",
+        "p95Ms": 20,
+        "frames": 268
+      },
+      {
+        "level": "high",
+        "p95Ms": 30,
+        "frames": 177
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 26.8,
+        "frames": 171
+      }
+    ]
   }
 ];

@@ -584,6 +584,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **A recessed saddle beyond the foreground scarp.** Select a rear station in fallAprons and apply rearSaddle in bank coordinates. Refine only that strip and recompute stone and plant support from its displaced vertices. Keep neighbouring stations and the foreground scarp fixed. [See 0.232.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v232).
 
+**Broken grain along displaced rock joints.** Enable jointGrain with the river material, rock fabric and mineral strike. Set worldMetre from the host scale. Shift the shared projection before all three reads and filter the offset by its screen footprint. Use the existing calibrated maps. [See 0.233.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v233).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -1,4 +1,4 @@
-# Folkex Studio · candidate 0.232.0
+# Folkex Studio · candidate 0.233.0
 
 [Surface fit, UVs and baking](../skills/folkex-blender-studio/references/surface-fit.md) adds 15 experiments to the source checkout. The scene runner now covers 154 cases. All three installation archives include the guide. This patch preserves the gallery and timing records.
 
@@ -12,9 +12,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.232.0](interactive.md#v232) · [0.230 validation on three routes](interactive.md#0230-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.233.0](interactive.md#v233) · [0.230 validation on three routes](interactive.md#0230-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.232.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [196 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.230 offline gallery with 65 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.233.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [197 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.230 offline gallery with 65 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |

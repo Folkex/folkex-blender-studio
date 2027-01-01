@@ -1937,7 +1937,9 @@ export function channelWater(T,renderer,w,h){
         #include <colorspace_fragment>
       }`}));
   plane.rotation.x=-Math.PI/2;plane.position.z=-1200;
-  return {plane,prepare(scene,camera,time,e,quality=2){
+  return {plane,prepare(scene,camera,time,e,quality=2,scale=1){
+    const width=Math.round(w*scale),height=Math.round(h*scale);
+    if(e.reflections&&target.width!==width)target.setSize(width,height);
     u.bankCurrent.value=!!(e.bankCurrent&&e.crossSwell);
     u.crossSwell.value=!!(e.crossSwell&&e.waveFetch&&e.surf&&e.waves);
     u.waveFetch.value=!!(e.waveFetch&&e.surf&&e.waves);

@@ -1,10 +1,10 @@
-# Folkex Studio · candidate 0.229.1
+# Folkex Studio · candidate 0.230.0
 
 [Surface fit, UVs and baking](../skills/folkex-blender-studio/references/surface-fit.md) adds 15 experiments to the source checkout. The scene runner now covers 154 cases. All three installation archives include the guide. This patch preserves the gallery and timing records.
 
 [Check character fit and shot continuity](../skills/folkex-blender-studio/references/character-and-shot.md) with 60 additional Blender experiments. That update brought the scene runner to 139 cases. The three installation archives include the guide. The checks use generated fixtures in the source checkout. This patch keeps the existing gallery and timing records.
 
-[Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. The [0.215 visual index](make-it-real-215.md) links all 15 upgrades and their individual measurements.
+[Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. The [0.230 visual index](make-it-real-230.md) links all 15 upgrades and their individual measurements.
 
 [Review a motion change](../skills/folkex-blender-studio/references/motion-review.md) or [run the isolated Blender checks](workflows.md#verification). The motion guide patch retained the preceding gallery and timing records. Only the guide and its links ship with the skill. The 39 experiments and their runner live in the source tree.
 
@@ -12,9 +12,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.229.0](interactive.md#v229) · [0.215 validation on three routes](interactive.md#0215-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.230.0](interactive.md#v230) · [0.230 validation on three routes](interactive.md#0230-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.229.1 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [193 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.215 offline gallery with 50 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.230.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [194 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.230 offline gallery with 65 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
@@ -24,11 +24,17 @@ Latest study [version 0.229.0](interactive.md#v229) · [0.215 validation on thre
 
 ## Interactive graphics
 
+### Make It Real 0.216 to 0.230
+
+[Three before and after films](make-it-real-230.md) · [Device measurements](interactive.md#0230-desktop-and-input-checks) · [Host controls](../examples/make-it-real/README.md#using-make-it-real-0230-in-a-host)
+
+The gallery includes 60 release pairs and five early studies. Each latest route has separate matched High runs against 0.229 and 0.215.
+
 ### Make It Real 0.201 to 0.215
 
 [Original and full upgrades](make-it-real-215.md) · [Measurements and return checks](interactive.md#0215-desktop-and-input-checks) · [Host controls](../examples/make-it-real/README.md#using-make-it-real-0215-in-a-host)
 
-The current gallery includes 45 release pairs and five early studies. The three current routes have matched High views against both 0.214 and 0.200.
+The 0.215 gallery included 45 release pairs and five early studies. Its three routes have matched High views against both 0.214 and 0.200.
 
 ### Make It Real 0.186 to 0.200
 
@@ -42,7 +48,7 @@ For each release, review the full transformation before looking at the previous 
 
 [Matched route films](interactive.md#from-0170-to-0185) · [Desktop and input checks](interactive.md#0185-desktop-and-input-checks) · [Host settings](../examples/make-it-real/README.md#using-make-it-real-0185-in-a-host)
 
-The [current gallery](../downloads/make-it-real-gallery.zip?raw=1) has 15 consecutive releases, five earlier studies and four demos. The [archive](../downloads/make-it-real-archive.zip?raw=1) keeps the earlier 134 releases. Extract each into its own folder. Verify all 480 poses in each technical film and check the two build identifiers for the cumulative comparison. Check the return differences and device scope in the desktop report before adopting a preset.
+The 0.185 gallery included 15 consecutive releases, five earlier studies and four demos. The [current gallery](../downloads/make-it-real-gallery.zip?raw=1) retains these examples. The [archive](../downloads/make-it-real-archive.zip?raw=1) keeps the earlier 134 releases. Extract each into its own folder. Verify all 480 poses in each technical film and check the two build identifiers for the cumulative comparison. Check the return differences and device scope in the desktop report before adopting a preset.
 
 ### Make It Real 0.156 to 0.170
 

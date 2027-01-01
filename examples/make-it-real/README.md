@@ -1425,3 +1425,24 @@ adapter.render(pose, { balance: true, siteScale: true, sceneDetail: true,
 The returned detailPixels value is a minimum projected size in render pixels. An explicit host value overrides each default. At High the defaults are 1.65 for pursuit, 1.54 for coast and 1.73 for ice. Publish captures at one fixed tier. Use the original branch for recovery and compare steering, HUD and contact state. Call adapter.dispose() once at shutdown. Keep ownership of host geometry and externally supplied maps.
 
 [Original and upgraded films](../../docs/make-it-real-215.md) · [Tests and desktop measurements](../../docs/interactive.md#0215-desktop-and-input-checks)
+
+## Using Make It Real 0.230 in a host
+
+Keep the [0.215 adapter](#using-make-it-real-0215-in-a-host). Share the host clock, input, camera, lighting and seed between both draws. Register only the layers that the host uses. The following controls are independent switches inside the named parent layers.
+
+| Scene | Controls | Setup and rollback |
+| --- | --- | --- |
+| Pursuit | bendWall, spurLedges | Choose the two visible apron sites in the host and pass a bank-relative cut in metres. Use the same final shelf for root samples and culling. Restore the original mesh and plant set together. |
+| Both mountains | snowCatchment | Give the refined plane the original centreline and scale. Keep the unchanged contact surface for the vehicle. Dispose both geometry variants. |
+| Rock and snow | mineralStrike, brokenGlaze | Keep fixed world coordinates on the rock scans. Supply one road-space crust mask to the actual wheel path and reflection. Disable the respective material switch to compare. |
+| Vehicles | runoffWear | Pass body-local wear after the age flag. Keep lighting and tire grip independent. |
+| Habitat | apronRoots, fineFir, shorePockets | Reassign distant plants to tested support points. Couple the near branch geometry to its shadow caster. Use a common selection of quay beds in the reflection table and street. |
+| Harbour | blockShape, roomGroups, entranceWalk | Apply the same lot transform to spans, roofs, shadow proxies and water. Keep the existing street axes and switch the original profiles back as a group. |
+| Weather | bankCurrent, linkedSun | Restore the base lighting before sampling solar elevation. Use the same bank stations for the water and the current. Keep offscreen reflection fallback active. |
+| Frame budget | steadyPass | Enable with balance on an adaptive host. Feed actual frame intervals in milliseconds to sample. Resize only owned reflection targets at a tier change. The Ultra target and explicit detailPixels are preserved. |
+
+Deliver the original and Ultra pair first with only BEFORE and AFTER. Keep separate 20-second High replays for the preceding build and the cumulative baseline. Record the exact renderer, viewport, time, cold and warm results. Do not infer phone performance from the desktop tests.
+
+To measure a specific GPU with measure-quality.cjs, set MIR_EXPECT_RENDERER to a distinctive part of its WebGL renderer name. On Windows, MIR_GPU_LUID optionally selects an adapter using its high and low words separated by a comma. Measure with the same viewport, without encoding. The script prints the actual WebGL renderer, rejects mismatched adapters and rejects an empty Auto window. Keep the machine-specific identifier outside the project.
+
+[Release comparisons](../../docs/make-it-real-230.md) · [Measurements](../../docs/interactive.md#0230-desktop-and-input-checks)

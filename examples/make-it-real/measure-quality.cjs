@@ -14,7 +14,16 @@ function cpu(){
   return [idle,total];
 }
 async function main(){
-  const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome"});
+  // A hardware request is a hint. Require the actual WebGL renderer
+  // to match before accepting measurements on a specified adapter.
+  const adapter=process.env.MIR_GPU_LUID,expected=process.env.MIR_EXPECT_RENDERER;
+  const args=[];
+  if(adapter){
+    assert.match(adapter,/^-?[0-9]+,[0-9]+$/);
+    assert.ok(expected,"Name the expected GPU when selecting a Windows adapter");
+    args.push("--use-adapter-luid="+adapter);
+  }
+  const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome",args});
   try{
     const page=await browser.newPage({offline:true,viewport:{width:1440,height:970}});
     const errors=[],runs=[];
@@ -24,6 +33,13 @@ async function main(){
     await page.goto(pathToFileURL(resolve(process.argv[2],"index.html")).href);
     await page.waitForFunction(()=>!!window.demo);
     await page.evaluate(async()=>{await window.demo.game.ready});
+    const actual=await page.evaluate(()=>{
+      const gl=document.querySelector("#stage canvas")?.getContext("webgl2");
+      const ext=gl?.getExtension("WEBGL_debug_renderer_info");
+      return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):"unknown";
+    });
+    console.error("WebGL renderer",actual);
+    if(expected)assert.ok(actual.toLowerCase().includes(expected.toLowerCase()),"Unexpected WebGL renderer");
     if(process.argv.includes("--sustained")){
       await page.exposeFunction("machineTimes",cpu);
       const report=await page.evaluate(async()=>{
@@ -49,6 +65,7 @@ async function main(){
           readings.push(window.machineTimes());
           ms.sort((a,b)=>a-b);
           const intervals=ms.length;
+          if(!intervals)throw Error("No animation frames in Auto window "+i+". Repeat the complete run.");
           windows.push({end:20*i,intervals,levels,p95Raw:ms[Math.ceil(.95*intervals)-1],p95:+ms[Math.ceil(.95*intervals)-1].toFixed(1),
             missed:ms.filter(v=>v>1000/60).length,...d.resources()});
         }

@@ -44,6 +44,13 @@ export function routeFootprint(scene,level,projection={}){
   if(projection.detailPixels==null)sizes.detailPixels=pitch[scene][tiers.indexOf(level)];
   return sizes;
 }
+// Target sizes only change at a tier boundary. Leave the host canvas,
+ // route, simulation, texture scale and the full Ultra reference untouched.
+export function reflectionBudget(level){
+  const i=tiers.indexOf(level);
+  if(i<0)throw RangeError("Unknown reflection tier");
+  return [.5,.625,.8125,1][i];
+}
 export function policy(scene,level,flags,projection={}){
   const i=tiers.indexOf(level);
   if(i<0||!["chase","rally","coast"].includes(scene))throw RangeError("Choose a supported study and detail tier");
@@ -55,6 +62,11 @@ export function policy(scene,level,flags,projection={}){
   else delete f.surfaceProfile;
   const base={flags:f,quality:level,trees:1,wing:1,fog:level,strength:1,grid:2,bloom:.19};
   if(!f.balance)return base;
+  if(f.steadyPass&&i<3){
+    base.reflectionScale=reflectionBudget(level);
+    if(f.surfaceProfile&&projection.detailPixels==null)
+      f.surfaceProfile.detailPixels*=[1.18,1.13,1.08][i];
+  }
   const project=f.pixels&&f.range&&f.compact&&i<3;
   // These example scenes work in metres. A host using other world units
   // converts the returned distances at its boundary, never the pose.
@@ -80,6 +92,10 @@ export function policy(scene,level,flags,projection={}){
     // Use a separate branch width for detail. Keep far cover and the
     // total forest horizon independent of the near crown transition.
     if(fit&&f.crownBudget)base.crownReach=limit(width(projection.sprayMetres,scaled?.142:.127),27,119);
+    // Shorten the branch-detail transition on the far bank. The base
+    // tree envelope, its planted roots and the whole skyline stay visible.
+    if(f.steadyPass&&base.crownReach!==undefined&&projection.sprayMetres==null)
+      base.crownReach=Math.max(27,base.crownReach*[.84,.86,.89][i]);
     if(trim){base.shadowEnd=limit(fit?.145:.17,45,110);base.filterRelief=true}
     if(i===0){f.cover=false;f.light=false;f.river=false;f.mist=false}
     if(i===1)f.river=false;
@@ -114,10 +130,10 @@ export function policy(scene,level,flags,projection={}){
 export function realTime({scene,world,renderer,draw,target=60,camera=null,features={}}){
   if(typeof draw!=="function")throw TypeError("Expected a host draw callback");
   const budget=governor({start:"high",ceiling:"high",target});
-  let ended=false;
+  let ended=false,settle=false;
   const cleanups=[];
   const api={
-    get:budget.get,sample:budget.sample,reset:budget.reset,
+    get:budget.get,sample:ms=>budget.sample(ms,settle),reset:budget.reset,
     inspect:p95Ms=>inspectScene(world,{renderer,p95Ms,budgetMs:1000/target}),
     own(layer){
       if(ended||typeof layer?.dispose!=="function")throw TypeError("Need a disposable layer");
@@ -129,6 +145,7 @@ export function realTime({scene,world,renderer,draw,target=60,camera=null,featur
           ...features,height:renderer?.domElement?.height||720,
           fov:camera?.getEffectiveFOV?.()??camera?.fov
         });
+      settle=!!(q.flags.steadyPass&&q.flags.balance);
       return draw(pose,q.flags,original,level,q);
     },
     dispose(){

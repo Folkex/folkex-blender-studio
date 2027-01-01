@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.230.0 · Reflection budgets and adaptive hold · 1 January 2027
+
+- Scaled reflection targets below Ultra, shortened the distant branch transition and delayed upgrades after heavy turns. The subject, simulation, contact samples and full-resolution reference remain unchanged.
+- [Matched image, film and timings](docs/interactive.md#v230).
+- Include the 0.229.1 surface guide and all three rebuilt installation packages. The gallery compares the last game changes in 0.229.0. [See all 15 steps, the three routes and both GPUs](docs/make-it-real-230.md).
+
 ## 0.229.1 · Surface fit, UVs and baking · 1 January 2027
 
 - Track a collapsed joint, a broken texture boundary or a changed highlight with [Surface fit, UVs and baking](skills/folkex-blender-studio/references/surface-fit.md). Check array counts before joining, review dark faces before removal, check atlas destinations per material and compare oriented triangles on export.

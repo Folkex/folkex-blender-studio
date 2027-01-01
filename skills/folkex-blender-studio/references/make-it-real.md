@@ -408,6 +408,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 ### River, coast and winter integration
 
+[0.230 terrain, material, habitat and building controls](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0230-in-a-host) · [15 releases with stills and films](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/make-it-real-230.md) · [Measured performance](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0230-desktop-and-input-checks)
+
 [0.215 controls, dimensions and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0215-in-a-host) · [15 before and after comparisons](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/make-it-real-215.md) · [Matched trials and device limits](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0215-desktop-and-input-checks)
 
 [0.200 host controls, units and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0200-in-a-host) · [Three visual comparisons and all 15 releases](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/make-it-real-200.md) · [Measured desktop results](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0200-desktop-and-input-checks)
@@ -575,6 +577,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 **Broken reflections at the river edge.** Bind uBankCurrent alongside uRiverCenters, uRiverChop and uCrossSwell. Set bankCurrent on channelWater with waveFetch and the crossing swell. Keep the offscreen blend and suppress short waves at coarse pixel footprints. [See 0.228.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v228).
 
 **Sunlit tips and cool shadows under the canopy.** Use lightBalance on the restored sun and hemisphere intensities. Link the sun to the shadow cascades and sample the camera direction for powder light before postprocessing. Keep the HUD outside the pass. [See 0.229.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v229).
+
+**Reflection budgets and adaptive hold.** Enable steadyPass with balance in realTime. Forward the tier reflectionScale to host-owned reflection targets without resizing the primary canvas. Keep the original pass available. Reset timing samples after a pause. [See 0.230.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v230).
 
 <!-- environment-layers -->
 

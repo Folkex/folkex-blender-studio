@@ -10,6 +10,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class GalleryTests(unittest.TestCase):
+    def test_230_visual_index_pairs(self):
+        index = (ROOT / "docs/make-it-real-230.md").read_text(encoding="utf-8")
+        front = index.split("## Release index", 1)[0]
+        self.assertEqual(front.count("[!["), 3)
+        self.assertIn("docs/make-it-real-230.md", (ROOT / "README.md").read_text(encoding="utf-8"))
+        for key in ["chase", "coast", "rally"]:
+            for name in ["mir-215-230-" + key, "mir-230" + ("" if key == "chase" else "-" + key) + "-before-after"]:
+                for asset in [f"preview/{name}.png", f"video/{name}.mp4?raw=1"]:
+                    self.assertIn(f"]({asset})", front)
+                    self.assertTrue((ROOT / "docs" / asset.split("?")[0]).is_file())
+        for n in range(216, 231):
+            with self.subTest(release=n):
+                self.assertIn(f"](interactive.md#v{n})", index)
+                for name in [f"mir-{n}", f"mir-{n}-before-after"]:
+                    for asset in [f"preview/{name}.png", f"video/{name}.mp4?raw=1"]:
+                        self.assertIn(f"]({asset})", index)
+                        self.assertTrue((ROOT / "docs" / asset.split("?")[0]).is_file())
+
+
+
     def test_215_visual_index_pairs(self):
         index = (ROOT / "docs/make-it-real-215.md").read_text(encoding="utf-8")
         front = index.split("## Release index", 1)[0]
@@ -97,7 +117,7 @@ class GalleryTests(unittest.TestCase):
 
     def test_offline_release_uses_the_published_frames_and_only_expected_members(self):
         self.check_gallery("archive", 37, 170, b"#from-0155-to-0170")
-        self.check_gallery("gallery", 171, 215, b"#from-0200-to-0215")
+        self.check_gallery("gallery", 171, 230, b"#from-0215-to-0230")
 
     def check_gallery(self, volume, first, last, anchor):
         from PIL import Image
@@ -114,6 +134,9 @@ class GalleryTests(unittest.TestCase):
             self.assertEqual(len(pairs), 5 + last - first + 1)
             self.assertCountEqual(bundle.namelist(), pairs + pages + licenses)
             self.assertIn(b"Rock Face 03", bundle.read("index.html"))
+            if last == 230:
+                self.assertIn(b"Three full-route comparisons from 0.215 to 0.230", bundle.read("index.html"))
+                self.assertIn(b"/docs/make-it-real-230.md", bundle.read("index.html"))
             if last == 215:
                 self.assertIn(b"Three full-route comparisons from 0.200 to 0.215", bundle.read("index.html"))
                 self.assertIn(b"/docs/make-it-real-215.md", bundle.read("index.html"))
@@ -184,7 +207,7 @@ class GalleryTests(unittest.TestCase):
         docs = (ROOT / "docs/interactive.md").read_text(encoding="utf-8")
         for route in ("chase", "coast", "rally"):
             for folder, suffix, sig in (("preview", "png", b"PNG"), ("video", "mp4", b"ftyp")):
-                for start, end in ((140, 155), (155, 170), (170, 185), (185, 200), (200, 215)):
+                for start, end in ((140, 155), (155, 170), (170, 185), (185, 200), (200, 215), (215, 230)):
                     cumulative = f"{folder}/mir-{start}-{end}-{route}.{suffix}"
                     self.assertIn(cumulative, docs)
                     with (ROOT / "docs" / cumulative).open("rb") as src:

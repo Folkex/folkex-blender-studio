@@ -23098,5 +23098,155 @@ export const releases=[
         "frames": 805
       }
     ]
+  },
+  {
+    "id": "230",
+    "topic": "Mountain pursuit",
+    "name": "Reflection budgets and adaptive hold",
+    "demo": "chase",
+    "time": 7.95,
+    "release": "0.230.0",
+    "before": "0.229.0",
+    "after": "0.230.0",
+    "note": "Scaled reflection targets below Ultra, shortened the distant branch transition and delayed upgrades after heavy turns. The subject, simulation, contact samples and full-resolution reference remain unchanged.",
+    "tip": "Check shoreline detail, window reflections and wheel contact across the three routes. Compare response through a long turn on fixed High and Auto.",
+    "base": "d82018d57c6a",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10.1,
+        "overBudget": 2,
+        "frames": 2706
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 1,
+        "frames": 2844
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2953,
+          "systemBusy": 25
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 2,
+          "frames": 2706,
+          "systemBusy": 38.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 1,
+          "frames": 2674,
+          "systemBusy": 31.3
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 9.9,
+          "overBudget": 1,
+          "frames": 3133,
+          "systemBusy": 26
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 25,
+          "frames": 2731,
+          "systemBusy": 39.4
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 2844,
+          "systemBusy": 31.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 267,
+        "triangles": 3108280,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 267,
+        "triangles": 3108280,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2839
+      },
+      "intervals": 2839,
+      "median": 6.7,
+      "p95": 10,
+      "missed": 1
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 5336,
+        "peak": 10
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1014
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 866
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 567
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 451
+      }
+    ]
   }
 ];

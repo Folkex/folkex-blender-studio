@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.216.0 · An oblique recess in the right bank · 1 January 2027
+
+- The sunlit wall drops from a high nose through a diagonal cut to a lower bench. Smaller rock steps follow the fold. Stones are seated on the revised faces.
+- [Matched image, film and timings](docs/interactive.md#v216).
+
 ## 0.215.0 · Projected detail across three games · 1 January 2027
 
 - Tuned the smallest resolved surface feature per route, reduced rock tessellation below Ultra and tested host overrides. Rebuilt the offline gallery for all three routes.

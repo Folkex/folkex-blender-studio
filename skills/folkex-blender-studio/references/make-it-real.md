@@ -548,6 +548,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Projected detail across three games.** Enable routeFootprint with sceneDetail and siteScale. Preserve world scale, seed and geometry anchors. Supply detailPixels when a host has its own display budget. Verify per-tier rendering and dispose the adapter with its registered layers. [See 0.215.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v215).
 
+**An oblique recess in the right bank.** Supply a station callback to fallAprons. Return bendWall(along, radius, height, phase) in local metres on the exposed bank. Preserve the base strip for rollback and share the stone material. Switch both draw and shadow geometry together. [See 0.216.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v216).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

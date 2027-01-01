@@ -20990,5 +20990,156 @@ export const releases=[
         "frames": 237
       }
     ]
+  },
+  {
+    "id": "216",
+    "topic": "Mountain pursuit",
+    "name": "An oblique recess in the right bank",
+    "demo": "chase",
+    "time": 9.8,
+    "release": "0.216.0",
+    "before": "0.215.0",
+    "after": "0.216.0",
+    "note": "The sunlit wall drops from a high nose through a diagonal cut to a lower bench. Smaller rock steps follow the fold. Stones are seated on the revised faces.",
+    "tip": "Follow the approach at 7.95 s, the recess at 8.4 and 9.1 s and the cap above the right wing at 9.8 s. Compare the dark return in the water.",
+    "base": "c7c41b31f884",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 13.4,
+        "p95Ms": 16.9,
+        "overBudget": 346,
+        "frames": 1414
+      },
+      {
+        "medianMs": 10,
+        "p95Ms": 16.7,
+        "overBudget": 183,
+        "frames": 1808
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 29,
+          "frames": 2395,
+          "systemBusy": 59.1
+        },
+        {
+          "medianMs": 13.4,
+          "p95Ms": 16.9,
+          "overBudget": 346,
+          "frames": 1414,
+          "systemBusy": 83.9
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 465,
+          "frames": 1341,
+          "systemBusy": 85.3
+        }
+      ],
+      [
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 20,
+          "frames": 2143,
+          "systemBusy": 69
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 183,
+          "frames": 1808,
+          "systemBusy": 73
+        },
+        {
+          "medianMs": 16.6,
+          "p95Ms": 20,
+          "overBudget": 524,
+          "frames": 1283,
+          "systemBusy": 89.6
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 272,
+        "triangles": 3000617,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 272,
+        "triangles": 3035057,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 250,
+        "medium": 1620
+      },
+      "intervals": 1870,
+      "median": 10,
+      "p95": 16.7,
+      "missed": 110
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 4938,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 453
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.5,
+        "frames": 363
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.8,
+        "frames": 297
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 23.3,
+        "frames": 225
+      }
+    ]
   }
 ];

@@ -1303,7 +1303,24 @@ export function bankShoulder(T,wall,terrain,bend){
 // tiers share that surface. A buried centre keeps the fragment intersecting it.
 // Connect two oblique drainages to distinct boulder aprons. The reference
 // bank stays available for gameplay and keeps all existing root coordinates.
-export function fallAprons(T,slope,bend,material){
+// Break a continuous wall at the bend. Inputs are bank-local metres.
+// The oblique fault cuts back from a high nose to an exposed lower bench.
+export function bendWall(along,radius,height,phase=0){
+  if(![along,radius,height,phase].every(Number.isFinite))throw RangeError("Invalid wall coordinates");
+  const ridge=(v,r)=>Math.max(0,1-Math.abs(v)/r);
+  const u=along-.39*(radius-50)+.31*(height-26)+phase;
+  const cleft=ridge(u+15,11.5),fissure=ridge(u+15,3.7);
+  const head=ridge(u-1,18),bench=ridge(u+38,20),rear=ridge(u-28,16);
+  const step=Math.floor((height+.24*u+.28*radius)/4.35);
+  const s=Math.sin(2.21*step+.17*u)+.6*Math.cos(.89*u+1.42*step);
+  const lip=ridge(height+.22*u-21,3.2);
+  return {
+    retreat:11*cleft+4*fissure-9.4*head+2*bench-4*rear+1.9*s+2.3*lip,
+    lift:13*head+6.2*rear-14*cleft-5*fissure-7.2*bench+1.8*s,
+    shade:1-.39*cleft-.19*fissure+.06*s-.18*lip
+  };
+}
+export function fallAprons(T,slope,bend,material,sculpt=null,stations=null){
   const {widthSegments,heightSegments}=slope.geometry.parameters;
   if(widthSegments<12||!heightSegments)throw RangeError("Expected an indexed bank grid");
   const pos=slope.geometry.attributes.position,width=widthSegments+1;
@@ -1319,10 +1336,16 @@ export function fallAprons(T,slope,bend,material){
       if(Math.abs(off)<span)rows.push(k);
     }
     if(rows.length<4)throw RangeError("Missing fall apron support");
-    for(let row=0;row<rows.length;row++){
-      const edge=Math.min(1,row/4,(rows.length-1-row)/4);
-      for(let j=0;j<=11;j++){
-        const p=vertex(rows[row]+j),d=-p.z,x=p.x-bend(d),u=d-station;
+    // Each new column shares the same edge as its neighbour. Retain the
+    // perimeter of the buried strip and build deposit anchors on final faces.
+    const density=sculpt&&(!stations||stations.includes(station))?3:1,columns=11*density+1,last=(rows.length-1)*density;
+    for(let row=0;row<=last;row++){
+      const edge=Math.min(1,row/(4*density),(last-row)/(4*density));
+      const lineAt=row/density,lo=Math.floor(lineAt),hi=Math.ceil(lineAt);
+      for(let column=0;column<columns;column++){
+        const j=column/density;
+        const sample=i=>vertex(rows[i]+Math.floor(j)).lerp(vertex(rows[i]+Math.ceil(j)),j%1);
+        const p=sample(lo).lerp(sample(hi),lineAt%1),d=-p.z,x=p.x-bend(d),u=d-station;
         const line=u-dip*(x-42)+.22*p.y;
         const primary=tent(line+.19*span,.18*span);
         const second=tent(line-.29*span+.28*(x-52),.13*span);
@@ -1335,13 +1358,20 @@ export function fallAprons(T,slope,bend,material){
         p.x=bend(d)+Math.max(26,x-mask*(3.3+5.5*ramp-6.1*channel+1.8*bed));
         p.y+=gain-(1-mask)*1.6;
         const i=xyz.length/3;
+        const cut=density>1&&mask?sculpt(station,u,x,p.y):null;
+        const blend=mask*Math.max(0,Math.min(1,(p.y-1.5)/8));
+        if(cut){
+          if(!Number.isFinite(cut.retreat+cut.lift+cut.shade)||cut.shade<0)throw RangeError("Invalid bank relief");
+          p.x=Math.max(bend(d)+26,p.x+cut.retreat*blend);
+          p.y=Math.max(Math.min(1.5,p.y),p.y+cut.lift*blend);
+        }
         xyz.push(p.x,p.y,p.z);
-        tint.set(j<3?0x625a4b:0x897968).multiplyScalar(.79+.39*bed-.4*channel);
+        tint.set(j<3?0x625a4b:0x897968).multiplyScalar((.79+.39*bed-.4*channel)*(cut?1+blend*(cut.shade-1):1));
         rgb.push(tint.r,tint.g,tint.b);
         if(!j||!row)continue;
-        idx.push(i-13,i-12,i-1,i-12,i,i-1);
-        if(j>5||!edge||p.y<.35||noise(d,block)<.25)continue;
-        const a=new T.Vector3().fromArray(xyz,3*(i-12)),b=new T.Vector3().fromArray(xyz,3*(i-1));
+        idx.push(i-columns-1,i-columns,i-1,i-columns,i,i-1);
+        if(row%density||column%density||j>5||!edge||p.y<.35||noise(d,block)<.25)continue;
+        const a=new T.Vector3().fromArray(xyz,3*(i-columns)),b=new T.Vector3().fromArray(xyz,3*(i-1));
         const size=Math.min((p.x-bend(d)-23.5)*.28,(.5+1.9*second+.65*primary)*(1.4-.85*noise(i,station)));
         const anchor=p.clone().lerp(a,.32).lerp(b,.25);
         if(anchor.y<=.2||size<.12)continue;

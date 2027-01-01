@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import assert from "node:assert/strict";
 import * as T from "three";
-import {fallAprons, highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, blockReturns, bedding, bankForms}
+import {bendWall, fallAprons, highlands, ridgeline, riverScarps, bankShoulder, plateScars, splitSpur, spurReturn, blockReturns, bedding, bankForms}
   from "../../skills/folkex-blender-studio/scripts/highlands.mjs";
 import {shelfRoots} from "../../skills/folkex-blender-studio/scripts/woodland.mjs";
 
@@ -39,6 +39,41 @@ try {
   }
   assert.ok(clearanceRock>23.499);
   console.log(JSON.stringify({rocks:rocks.count,clearanceRock}));
+  const carved=fallAprons(T,valley.root.children[1],bend,wall.root.material,
+    (site,u,r,h)=>site===1407?bendWall(u,r,h):bendWall(u,r,h,27),[1240,1407]);
+  let nearest=Infinity,minimum=Infinity,maximum=-Infinity;
+  for(const {anchor,face} of carved.anchors)
+    assert.ok(face.closestPointToPoint(anchor,new T.Vector3()).distanceTo(anchor)<1e-6);
+  for(let k=0;k<4;k++){
+    const v=carved.root.children[k].geometry.attributes.position,base=fall.root.children[k].geometry.attributes.position;
+    if(k>1){assert.deepEqual(v.array,base.array);continue}
+    for(let i=0;i<v.count;i++){
+      nearest=Math.min(nearest,v.getX(i)-bend(-v.getZ(i)));
+      const row=Math.floor(i/34),col=i%34;
+      if(row%3||col%3)continue;
+      const id=row/3*12+col/3;
+      const dy=v.getY(i)-base.getY(id);
+      if(!row||!col||col===33||row===v.count/34-1||k>1){
+        assert.equal(dy,0);assert.equal(v.getX(i),base.getX(id));
+      }
+      minimum=Math.min(minimum,dy);maximum=Math.max(maximum,dy);
+    }
+  }
+  const rubble=carved.root.children.at(-1);
+  for(const compact of [false,true]){
+    carved.compact(compact);
+    const pts=rubble.geometry.attributes.position;
+    for(let i=0;i<rubble.count;i++){
+      rubble.getMatrixAt(i,matrix);
+      for(let j=0;j<pts.count;j++){
+        point.fromBufferAttribute(pts,j).applyMatrix4(matrix);
+        nearest=Math.min(nearest,point.x-bend(-point.z));
+      }
+    }
+  }
+  assert.ok(minimum<-8&&maximum>7&&nearest>23.499);
+  console.log(JSON.stringify({minimum,maximum,nearest,seated:carved.anchors.length}));
+  carved.dispose();
   fall.dispose();
   const source = initial.attributes.position;
   for(const [d,top,y] of shoulder.supports){

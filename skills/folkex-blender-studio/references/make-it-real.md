@@ -592,6 +592,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Sheltered autumn crowns at the inlet.** Use inletShelter with the seeded shorelineCanopy strips option after shorePockets. Vary tree height, width and hue from the same shelter field. Keep each accepted trunk at its surveyed triangle and remove the most exposed candidates. [See 0.236.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v236).
 
+**Daylight through the winter firs.** Enable needleFans with the forked, feathered winter branch option. Use the final openings argument on nursery.update for the near representations. Keep the original stem and reuse the same mesh in the colour and depth passes. [See 0.237.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v237).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

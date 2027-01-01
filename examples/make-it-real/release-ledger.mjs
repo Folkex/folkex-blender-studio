@@ -24155,5 +24155,155 @@ export const releases=[
         "frames": 490
       }
     ]
+  },
+  {
+    "id": "237",
+    "topic": "Ice Run",
+    "name": "Daylight through the winter firs",
+    "demo": "rally",
+    "time": 5,
+    "release": "0.237.0",
+    "before": "0.236.0",
+    "after": "0.237.0",
+    "note": "Divided broad branch fans into three tufts with uneven droop and open gaps. The near tree and its shadow share the same geometry without increasing the number of triangles.",
+    "tip": "Study the nearest right branches at 5 s, the shaded left edge at 8.1 s and the bright gaps through the turn. Compare with motion blur, shadows and the branch layer individually disabled.",
+    "base": "a8aceb445623",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.9,
+        "overBudget": 7,
+        "frames": 4457
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 10,
+        "overBudget": 8,
+        "frames": 4360
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4834,
+          "systemBusy": 49.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 13,
+          "frames": 3808,
+          "systemBusy": 57.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.9,
+          "overBudget": 7,
+          "frames": 4457,
+          "systemBusy": 48.8
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 3,
+          "frames": 4535,
+          "systemBusy": 51.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 8,
+          "frames": 4360,
+          "systemBusy": 54.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 10,
+          "overBudget": 7,
+          "frames": 4020,
+          "systemBusy": 53.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 321,
+        "triangles": 3068410,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 321,
+        "triangles": 3068410,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3752
+      },
+      "intervals": 3752,
+      "median": 3.4,
+      "p95": 10,
+      "missed": 11
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1012
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 863
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 650
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 821
+      }
+    ]
   }
 ];

@@ -347,3 +347,17 @@ test("wind shelter opens the low shore, bounded across both banks",async()=>{
     for(const s of [coast,inland])assert.ok(Object.values(s).every(q=>q>=0&&q<=1));
   }
 });
+
+test("needle tufts leave daylight while preserving the winter triangle budget",async()=>{
+  const {forkBoughs,branchData}=await import("../skills/folkex-blender-studio/scripts/woodland.mjs");
+  let changed=0;
+  for(const kind of [0,1,2,8,9,10,11,12,13]){
+    const data=branchData(kind),previous=forkBoughs(data,true,true),tips=forkBoughs(data,true,true,true);
+    assert.equal(tips.pos.length,previous.pos.length);
+    assert.equal(tips.pos.length,tips.colors.length);
+    assert.ok(tips.pos.every(Number.isFinite)&&tips.colors.every(Number.isFinite));
+    assert.deepEqual(tips,forkBoughs(data,true,true,true));
+    if(tips.pos.some((v,i)=>v!==previous.pos[i]))changed++;
+  }
+  assert.ok(changed>0);
+});

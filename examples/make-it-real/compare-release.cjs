@@ -685,9 +685,9 @@ async function run(){
         fs.writeFileSync(path.join(out,"without-film-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["openFir","fineFir"].includes(effect)||effect==="linkedSun"||effect==="sunAir"){
-      const picks=["openFir","fineFir"].includes(effect)?[5,8.1,11.24]:scene==="chase"?[6,14.25]:scene==="coast"?[11.5]:[5,12.8,16.7];
-      const controls=["openFir","fineFir"].includes(effect)?["shadows","blur","boughs"]:scene==="chase"?["air","mist","motion"]:scene==="coast"?["sheet"]:["shadows","spray","blur"];
+    if(["openFir","fineFir","needleFans"].includes(effect)||effect==="linkedSun"||effect==="sunAir"){
+      const picks=["openFir","fineFir","needleFans"].includes(effect)?[5,8.1,11.24]:scene==="chase"?[6,14.25]:scene==="coast"?[11.5]:[5,12.8,16.7];
+      const controls=["openFir","fineFir","needleFans"].includes(effect)?["shadows","blur","boughs"]:scene==="chase"?["air","mist","motion"]:scene==="coast"?["sheet"]:["shadows","spray","blur"];
       for(const t of picks)for(const feature of controls){
         const data=await page.evaluate(({t,feature})=>{
           const box=views[1].ownerDocument.querySelector('#layers input[name="'+feature+'"]');
@@ -805,7 +805,7 @@ async function run(){
         fs.writeFileSync(path.join(out,"without-"+feature+"-"+t+".png"),Buffer.from(png,"base64"));
       }
     }
-    if(["brokenGlaze","calmIce","fineFir","openFir","iceVeil","boughTips","rutGlaze","leeCaps,firGaps","floeRelief","frostShelves","treadBreak","cutBanks","ridgeCrowns","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
+    if(["brokenGlaze","calmIce","needleFans","fineFir","openFir","iceVeil","boughTips","rutGlaze","leeCaps,firGaps","floeRelief","frostShelves","treadBreak","cutBanks","ridgeCrowns","sprayDepth","contactWake","pressedIce","snowLoad","skirts","windDetail","spindrift","tips"].includes(effect)){
       for(const t of scene==="chase"?[.4,2.6,4.9,6]:[5,8.1,10.4,12,12.8]){
         const still=await page.evaluate(({scene,t})=>{
           const boxes=views.map(v=>v.ownerDocument.querySelector('#layers input[name="'+(scene==="rally"?"blur":"motion")+'"]'));

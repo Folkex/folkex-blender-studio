@@ -214,6 +214,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.234.0](#v234) | Wet stone at the measured river edge | [Still](preview/mir-234.png) · [Movie](video/mir-234.mp4?raw=1) | 23.4 → 20.2 |
 | [0.235.0](#v235) | Sheltered groves and open drainage channels | [Still](preview/mir-235.png) · [Movie](video/mir-235.mp4?raw=1) | 13.4 → 13.3 |
 | [0.236.0](#v236) | Sheltered autumn crowns at the inlet | [Still](preview/mir-236.png) · [Movie](video/mir-236.mp4?raw=1) | 10.0 → 13.2 |
+| [0.237.0](#v237) | Daylight through the winter firs | [Still](preview/mir-237.png) · [Movie](video/mir-237.mp4?raw=1) | 6.9 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -12503,5 +12504,86 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `inletShelter` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check236 dd6e07ca480a 0.236.0 1.5 inletShelter`.
 
 ![Sheltered autumn crowns at the inlet at 1.5 s, 0.235.0 left and 0.236.0 right](preview/mir-236.png)
+
+</details>
+
+<a id="v237"></a>
+
+## 0.237.0 · Daylight through the winter firs
+
+[![Original and fully enhanced rally](preview/mir-237-before-after.png)](video/mir-237-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-237-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-237.mp4?raw=1)** · 0.236.0 → 0.237.0 · Still at 5 s.
+
+Divided broad branch fans into three tufts with uneven droop and open gaps. The near tree and its shadow share the same geometry without increasing the number of triangles. Study the nearest right branches at 5 s, the shaded left edge at 8.1 s and the bright gaps through the turn. Compare with motion blur, shadows and the branch layer individually disabled.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.236.0 | 3.4 | 6.9 | 7 / 4457 | 3,068,410 | 321 | 48.8% |
+| 0.237.0 | 3.4 | 10.0 | 8 / 4360 | 3,068,410 | 321 | 54.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.236.0 | 1 | 3.4 | 6.7 | 1 / 4834 | 49.6% |
+| 0.236.0 | 2 | 3.4 | 10.0 | 13 / 3808 | 57.5% |
+| 0.236.0 | 3 | 3.4 | 6.9 | 7 / 4457 | 48.8% |
+| 0.237.0 | 1 | 3.4 | 6.8 | 3 / 4535 | 51.3% |
+| 0.237.0 | 2 | 3.4 | 10.0 | 8 / 4360 | 54.2% |
+| 0.237.0 | 3 | 3.4 | 10.0 | 7 / 4020 | 53.1% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1012 frames) · Medium 6.8 ms (863 frames) · High 10.0 ms (650 frames) · Ultra 6.8 ms (821 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10 ms with 11 late intervals in 3752. Tier counts {'high': 3752}.
+
+[8.1 s](preview/mir-237-at-8.1.png) · [9.5 s](preview/mir-237-at-9.5.png) · [11.24 s](preview/mir-237-at-11.24.png) · [12.8 s](preview/mir-237-at-12.8.png) · [without shadows at 5 s](preview/mir-237-without-shadows-5.png) · [without shadows at 8.1 s](preview/mir-237-without-shadows-8.1.png) · [without shadows at 11.24 s](preview/mir-237-without-shadows-11.24.png) · [without blur at 5 s](preview/mir-237-without-blur-5.png) · [without blur at 8.1 s](preview/mir-237-without-blur-8.1.png) · [without blur at 11.24 s](preview/mir-237-without-blur-11.24.png) · [without boughs at 5 s](preview/mir-237-without-boughs-5.png) · [without boughs at 8.1 s](preview/mir-237-without-boughs-8.1.png) · [without boughs at 11.24 s](preview/mir-237-without-boughs-11.24.png)
+
+At 5 s, 38,213 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Rally held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 13 registered owners. Counts do not measure total GPU memory.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 10 input colour channels (peak 0.000976562) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 1 and for a restored switch was 1.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.3, frostShelves 10, reflection 6.7, shadows 6.7, spray 6.8, blur 6.8, floeRelief 6.8, all 6.8. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.237 on this route · [High pair](preview/mir-237-from-230.png) · [20-second replay](video/mir-237-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 13.4, 13.4, 13.3, 13.3, 13.4, 13.5 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 30.1 ms, p95 36.6 ms over 620 intervals. Hardware measurements include system load.
+
+A fresh browser repeated High on the same build with the new switch off, on, on, off. The four 20 s p95 results were 6.7, 6.7, 6.7, 6.7 ms. System activity was 37.8, 38.4, 41.8, 40.4 percent. Compare both series before attributing any change to the layer.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 6.9 | 6 / 3984 | high 3984 | 2,006,528 |
+| 40 | 10.0 | 1 / 3710 | high 3710 | 2,006,528 |
+| 60 | 10.0 | 4 / 3602 | high 3602 | 2,006,528 |
+| 80 | 10.0 | 4 / 4001 | high 4001 | 2,006,528 |
+| 100 | 10.0 | 8 / 3383 | high 3383 | 2,006,528 |
+| 120 | 10.0 | 7 / 3457 | high 3457 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `needleFans` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check237 a8aceb445623 0.237.0 5 needleFans`.
+
+![Daylight through the winter firs at 5 s, 0.236.0 left and 0.237.0 right](preview/mir-237.png)
 
 </details>

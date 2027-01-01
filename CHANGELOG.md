@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.237.0 · Daylight through the winter firs · 1 January 2027
+
+- Divided broad branch fans into three tufts with uneven droop and open gaps. The near tree and its shadow share the same geometry without increasing the number of triangles.
+- [Matched image, film and timings](docs/interactive.md#v237).
+
 ## 0.236.0 · Sheltered autumn crowns at the inlet · 1 January 2027
 
 - Low scrub opens up the windward rock. Taller olive crowns and groups of rusty leaves carry the sheltered bank into the first roofs without moving paths or quay beds.

@@ -562,6 +562,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Saplings rooted in the new rock shelves.** Pass an apron to montaneStands after selecting the final rock mesh. apronRoots rejects steep and buried faces by casting down on each candidate and spacing by crown size. Switch back to the original stand when disabling the rock layer. [See 0.222.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v222).
 
+**Drooping branch tips on winter firs.** Pass the last sprigs flag to nursery.update with fork and feather active. Limit the detailed mesh to the near groups. Colour and shadow must use the same vertices, stem and wind phase. [See 0.223.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v223).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

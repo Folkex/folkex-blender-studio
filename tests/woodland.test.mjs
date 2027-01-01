@@ -322,3 +322,19 @@ test("open winter whorls retain the stem endpoints across detail steps",async()=
   }
   assert.ok(added>0);
 });
+
+test("fine winter tips preserve stem endpoints and use a bounded near mesh",async()=>{
+  const {forkBoughs,branchData}=await import("../skills/folkex-blender-studio/scripts/woodland.mjs");
+  let extra=0;
+  for(const kind of [0,1,2,8,9,10,11,12,13]){
+    const data=branchData(kind),base=forkBoughs(data,true),tips=forkBoughs(data,true,true);
+    assert.ok(tips.pos.length<=base.pos.length*1.5);
+    assert.equal(tips.pos.length,tips.colors.length);
+    assert.ok(tips.pos.every(Number.isFinite));
+    const vertices=new Set();
+    for(let i=0;i<tips.pos.length;i+=3)vertices.add(tips.pos.slice(i,i+3).join());
+    for(let i=0;i<data.pos.length;i+=3)assert.ok(vertices.has(data.pos.slice(i,i+3).join()));
+    extra+=tips.pos.length-base.pos.length;
+  }
+  assert.ok(extra>0);
+});

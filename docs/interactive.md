@@ -200,6 +200,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.220.0](#v220) | Snow islands in the wheel tracks | [Still](preview/mir-220.png) · [Movie](video/mir-220.mp4?raw=1) | 10.0 → 10.0 |
 | [0.221.0](#v221) | Patchy slush and brushed exhaust panels | [Still](preview/mir-221.png) · [Movie](video/mir-221.mp4?raw=1) | 13.3 → 13.3 |
 | [0.222.0](#v222) | Saplings rooted in the new rock shelves | [Still](preview/mir-222.png) · [Movie](video/mir-222.mp4?raw=1) | 20.1 → 23.2 |
+| [0.223.0](#v223) | Drooping branch tips on winter firs | [Still](preview/mir-223.png) · [Movie](video/mir-223.mp4?raw=1) | 10.1 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -10995,5 +10996,84 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `apronRoots` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `chase build/check222 4a3d92441c4d 0.222.0 14.25 apronRoots`.
 
 ![Saplings rooted in the new rock shelves at 14.25 s, 0.221.0 left and 0.222.0 right](preview/mir-222.png)
+
+</details>
+
+<a id="v223"></a>
+
+## 0.223.0 · Drooping branch tips on winter firs
+
+[![Original and fully enhanced rally](preview/mir-223-before-after.png)](video/mir-223-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-223-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-223.mp4?raw=1)** · 0.222.0 → 0.223.0 · Still at 8.1 s.
+
+Split broad evergreen edges into uneven sprays. Narrow openings let the sky show through and the lowest needles catch light under a snow pocket. Study the silhouettes against the snow at 5 and 8.1 s. Compare the shadow boundary through the curve and the thin tips before and after the detail transition.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.222.0 | 6.6 | 10.1 | 32 / 3071 | 2,981,883 | 321 | 69.8% |
+| 0.223.0 | 6.6 | 13.3 | 48 / 2844 | 3,174,183 | 321 | 75.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 8.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.222.0 | 1 | 6.6 | 10.0 | 3 / 3523 | 70.5% |
+| 0.222.0 | 2 | 6.6 | 10.1 | 32 / 3071 | 69.8% |
+| 0.222.0 | 3 | 6.6 | 13.3 | 31 / 3045 | 69.5% |
+| 0.223.0 | 1 | 6.7 | 10.1 | 28 / 2925 | 80.6% |
+| 0.223.0 | 2 | 6.6 | 13.3 | 48 / 2844 | 75.0% |
+| 0.223.0 | 3 | 10.0 | 16.7 | 102 / 1941 | 94.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 16.5 ms (460 frames) · Medium 16.6 ms (408 frames) · High 20.2 ms (328 frames) · Ultra 26.6 ms (263 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.4 ms with 59 late intervals in 2283. Tier counts {'medium': 783, 'high': 1500}.
+
+[5 s](preview/mir-223-at-5.png) · [9.5 s](preview/mir-223-at-9.5.png) · [11.24 s](preview/mir-223-at-11.24.png) · [12.8 s](preview/mir-223-at-12.8.png) · [without shadows at 5 s](preview/mir-223-without-shadows-5.png) · [without shadows at 8.1 s](preview/mir-223-without-shadows-8.1.png) · [without shadows at 11.24 s](preview/mir-223-without-shadows-11.24.png) · [without blur at 5 s](preview/mir-223-without-blur-5.png) · [without blur at 8.1 s](preview/mir-223-without-blur-8.1.png) · [without blur at 11.24 s](preview/mir-223-without-blur-11.24.png) · [without boughs at 5 s](preview/mir-223-without-boughs-5.png) · [without boughs at 8.1 s](preview/mir-223-without-boughs-8.1.png) · [without boughs at 11.24 s](preview/mir-223-without-boughs-11.24.png)
+
+At 8.1 s, 102,838 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Rally held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 13 registered owners. Counts do not measure total GPU memory.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 13 input colour channels (peak 0.000488281) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 1 and for a restored switch was 1.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10, frostShelves 9.9, reflection 6.7, shadows 10, spray 10.1, blur 13.4, floeRelief 10.1, all 9.9. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.215 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.215 to 0.223 on this route · [High pair](preview/mir-223-from-215.png) · [20-second replay](video/mir-223-from-215.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 13.2, 13.5, 16.6, 13.4, 13.4, 13.3 ms. Machine load can differ between passes.
+
+Across both Auto passes 10 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested for this build.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 4 / 3601 | high 3601 | 2,006,528 |
+| 40 | 13.3 | 29 / 2916 | high 2916 | 2,006,528 |
+| 60 | 16.9 | 72 / 1007 | high 465, medium 540, low 2 | 2,006,528 |
+| 80 | 13.4 | 64 / 1680 | low 1438, medium 242 | 2,006,528 |
+| 100 | 19.9 | 143 / 2099 | medium 178, low 1921 | 2,006,528 |
+| 120 | 16.6 | 105 / 2112 | low 1092, medium 1020 | 2,006,528 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `fineFir` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check223 46bfd49c60c2 0.223.0 8.1 fineFir`.
+
+![Drooping branch tips on winter firs at 8.1 s, 0.222.0 left and 0.223.0 right](preview/mir-223.png)
 
 </details>

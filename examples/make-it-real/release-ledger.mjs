@@ -22045,5 +22045,156 @@ export const releases=[
         "frames": 290
       }
     ]
+  },
+  {
+    "id": "223",
+    "topic": "Ice Run",
+    "name": "Drooping branch tips on winter firs",
+    "demo": "rally",
+    "time": 8.1,
+    "release": "0.223.0",
+    "before": "0.222.0",
+    "after": "0.223.0",
+    "note": "Split broad evergreen edges into uneven sprays. Narrow openings let the sky show through and the lowest needles catch light under a snow pocket.",
+    "tip": "Study the silhouettes against the snow at 5 and 8.1 s. Compare the shadow boundary through the curve and the thin tips before and after the detail transition.",
+    "base": "46bfd49c60c2",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 32,
+        "frames": 3071
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 13.3,
+        "overBudget": 48,
+        "frames": 2844
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 3523,
+          "systemBusy": 70.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 32,
+          "frames": 3071,
+          "systemBusy": 69.8
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.3,
+          "overBudget": 31,
+          "frames": 3045,
+          "systemBusy": 69.5
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 28,
+          "frames": 2925,
+          "systemBusy": 80.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 13.3,
+          "overBudget": 48,
+          "frames": 2844,
+          "systemBusy": 75
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.7,
+          "overBudget": 102,
+          "frames": 1941,
+          "systemBusy": 94.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 321,
+        "triangles": 2981883,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 321,
+        "triangles": 3174183,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "medium": 783,
+        "high": 1500
+      },
+      "intervals": 2283,
+      "median": 6.9,
+      "p95": 13.4,
+      "missed": 59
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 16.5,
+        "frames": 460
+      },
+      {
+        "level": "medium",
+        "p95Ms": 16.6,
+        "frames": 408
+      },
+      {
+        "level": "high",
+        "p95Ms": 20.2,
+        "frames": 328
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 26.6,
+        "frames": 263
+      }
+    ]
   }
 ];

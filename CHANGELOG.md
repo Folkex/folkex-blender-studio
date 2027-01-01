@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.223.0 · Drooping branch tips on winter firs · 1 January 2027
+
+- Split broad evergreen edges into uneven sprays. Narrow openings let the sky show through and the lowest needles catch light under a snow pocket.
+- [Matched image, film and timings](docs/interactive.md#v223).
+
 ## 0.222.0 · Saplings rooted in the new rock shelves · 1 January 2027
 
 - Reassigned distant plants to the sheltered faces of the rock aprons. Clusters include short growth, taller young trees and open gaps along the exposed cuts.

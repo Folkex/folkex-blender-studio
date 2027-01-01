@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.229.1 · Surface fit, UVs and baking · 1 January 2027
+
+- Track a collapsed joint, a broken texture boundary or a changed highlight with [Surface fit, UVs and baking](skills/folkex-blender-studio/references/surface-fit.md). Check array counts before joining, review dark faces before removal, check atlas destinations per material and compare oriented triangles on export.
+- Add 15 [isolated Blender experiments](docs/workflows.md#verification) to the source checkout for a total of 154 scene cases. Verify that the example commands exercise each new case exactly once.
+- Package the guide in all three archives. Verify that the [gallery from 0.229.0](docs/interactive.md#v229) and its measurements are unchanged.
+
 ## 0.229.0 · Sunlit tips and cool shadows under the canopy · 1 January 2027
 
 - Balanced direct light with the ambient fill using solar elevation. Warm branch tips, car highlights and powder contrast with cooler shaded ruts. Both flights follow the cloud transmission.

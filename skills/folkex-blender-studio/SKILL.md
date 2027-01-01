@@ -124,6 +124,8 @@ Reopen the resulting Blender file and inspect the matching PNG. For motion, play
 
 ## Animation, shots and physical effects
 
+If a joint collapses, a texture seam opens or a highlight shifts on export, use [Surface fit, UVs and baking](references/surface-fit.md). Compare the same location through deformation, triangulation, UV layout, bake targets and delivery. Check one nearby point that still looks right.
+
 When a blink breaks contact, a garment clips or a shot changes at a cut, use [Character fit and shot continuity](references/character-and-shot.md). Find the source time in the edit, check the visible evaluated surfaces at that time and compare the camera result on adjacent frames. Keep a nearby control point in the report.
 
 For a changed silhouette, misplaced scatter, flat terrain, frozen water, shifting fog or a dark composite edge, use [Scene review](references/scene-review.md). Track one affected point and one control from source data through evaluation, rendering and compositing. Report the earliest measured difference with its frame, space and units.

@@ -19,6 +19,10 @@ Identify each object by name, selection and a distinctive row of edges. A compar
 
 Manual and automatically generated meshes need the same review. An all-quad target can simplify editing in a particular pipeline. Review the position and motion of any exception before predicting failure.
 
+## Check the patch between projected vertices
+
+Clip the view across the steepest ridge. Inspect the midpoint of the longest edge and the interior of its adjacent triangles. Add a cut only where the span loses the profile. Verify that the diagonal actually divides the face. See [surface cleanup](surface-fit.md#a-ridge-disappears-during-cleanup) for the loose-edge check.
+
 ## Check both margins before the next loop cut
 
 Trace the proposed route across a temporary closure. If a new row leaves the mouth for the cheek, stop at the corner and lay out the corresponding cut on the opposite lip. Inspect the open mouth and the sealed pose before resolving the interior. See [paired cuts and moving attachments](character-and-shot.md#a-feature-slips-during-an-expression) for the temporary midpoint technique and its cleanup.

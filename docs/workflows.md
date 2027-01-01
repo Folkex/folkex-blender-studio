@@ -89,6 +89,7 @@ Read `review/audit/catalog.json` first. Resolve any archive differences or unrea
 | [Sculpting and surface fitting](../skills/folkex-blender-studio/references/sculpting.md) | Brush footprints, protected regions, projection and uneven topology |
 | [Anatomy](../skills/folkex-blender-studio/references/anatomy.md) | Skull landmarks, eye closure, silhouette and bending regions |
 | [Creature shots](../skills/folkex-blender-studio/references/creature-shots.md) | Sculpt clearance, projection, tiled paint, acting, conflicting tracks, light groups and missed preview frames |
+| [Surface fit, UVs and baking](../skills/folkex-blender-studio/references/surface-fit.md) | Joint volume, projection, UV seams, texture targets, cage reach and export shading |
 | [Character fit and shot continuity](../skills/folkex-blender-studio/references/character-and-shot.md) | Expression controls, garment clearance, framing, lighting and frame reuse |
 | [Scene review](../skills/folkex-blender-studio/references/scene-review.md) | Sculpt comparison, camera and motion, relief, scatter, water, atmosphere and compositing |
 | [Motion review](../skills/folkex-blender-studio/references/motion-review.md) | Contact and support, loop seams, aim, binding, export and camera visibility |
@@ -105,9 +106,11 @@ Read `review/audit/catalog.json` first. Resolve any archive differences or unrea
 
 ## Verification
 
+For an incomplete texture, run `python tests/run_probes.py --details bake_slots bake_ray_window ao_transfer`. Check the destination image for each material, where the rays start and which objects still contribute to ambient occlusion. For a split in a tapered strip, try `python tests/run_probes.py --details seam_intent quad_spacing`.
+
 For a clipping or timing issue, use the scene runner on a small group first. These checks use generated data and print the measured result. For example, `python tests/run_probes.py --details panel_gap refit_span` checks a garment wall and the span between contact points. Try `python tests/run_probes.py --details camera_marker linked_cuts` for the camera and source time.
 
-For a scene issue, run `python tests/run_probes.py --list` in a source checkout. Try `python tests/run_probes.py --details sculpt_compare projected_outline` to compare a surface change with a silhouette change. To inspect a dark edge use `alpha_over alpha_factor` instead. With no case names the runner starts 139 separate Blender sessions. Some generate temporary renders and cache files. Use a writable working directory and Blender 5.3.
+For a scene issue, run `python tests/run_probes.py --list` in a source checkout. Try `python tests/run_probes.py --details sculpt_compare projected_outline` to compare a surface change with a silhouette change. To inspect a dark edge use `alpha_over alpha_factor` instead. With no case names the runner starts 154 separate Blender sessions. Some generate temporary renders and cache files. Use a writable working directory and Blender 5.3.
 
 In a source checkout, `python tests/run_motion.py --list` shows the cases. To investigate a slip, try `python tests/run_motion.py --details planted support_change bake_contact`. Use `--blender` with the executable path if needed. The full motion command starts 39 fresh Blender processes in sequence. They use generated data, including temporary files for reload and export tests. Each process requires both a successful exit and the expected result line.
 

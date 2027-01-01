@@ -213,6 +213,9 @@ class GalleryTests(unittest.TestCase):
         last = json.loads((ROOT / "directory/plugin.json").read_text(encoding="utf-8"))["version"]
         # A skill-only patch must preserve its parent gallery and measurement history.
         patches = {
+            "0.229.1": ("0.229.0",
+                        "b1fb9848c91850d6f3d1a38e61ff91046acbd0caa88b2b68abd38ee4090c1a79",
+                        "b49ba69b7cc3192e52b7e786f40bfebf35d5bb8544083aec54c4b58dc721a78a"),
             "0.214.1": ("0.214.0",
                         "0b263239af5c05afae57018dcbca34ecae8971e9890e3db0008af301f165aa5b",
                         "19d68ac10b8fd29275eae9e1148edc921bb339c6f22045a7210676ba551b1666"),

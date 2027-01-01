@@ -36,6 +36,8 @@ Follow the motion through the driver and the output geometry. Inspect the input 
 
 ## A garment passes through the body
 
+If the fold reverses direction, [measure its inner and outer paths](surface-fit.md#a-fold-closes-on-itself) through the bend. Check the body ring separately to isolate a loss of section area.
+
 1. **Confirm the visible version.** Revisit a visible frame from either end of the shot. A hidden object returned different evaluated face counts depending on seek order in `wardrobe_visibility`. Record hidden samples as unavailable. Check the render switches and view layer separately. One surviving collection path kept a card in the image in `collection_routes`.
 2. **Inspect the extracted boundary.** Count collapsed faces as well as open edges. A closed sleeve in `sleeve_extract` still had 144 collapsed faces with an unsmoothed border. Four passes cleared them on that cylinder. Recheck hem shape and radius after smoothing and again after projection. For region selection, a gap in the nearest seam doubled the selected area in `seam_selection`.
 3. **Find which support owns each row.** Show the raw positions and the evaluated hits from the side with display overrides off. Test a front hit, a reverse hit and a deliberate miss through an opening. A projection limit that works at unit scale can catch the rear wall after scaling (`open_projection`). Reverse two projection steps on a copy. In `two_supports` a shared row jumped between 2 and 22 mm. Assign the free bridge separately when it should follow neither anchor.

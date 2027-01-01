@@ -227,6 +227,21 @@ SPDX-License-Identifier: GPL-3.0-or-later
     tests/probes/voxel_channel.py
     tests/probes/vse_speed.py
     tests/probes/wardrobe_visibility.py
+    tests/probes/ao_transfer.py
+    tests/probes/bake_precision.py
+    tests/probes/bake_ray_window.py
+    tests/probes/bake_roughness.py
+    tests/probes/bake_slots.py
+    tests/probes/cube_support.py
+    tests/probes/diagonal_faces.py
+    tests/probes/hinge_rings.py
+    tests/probes/knee_fold.py
+    tests/probes/quad_spacing.py
+    tests/probes/relief_scale.py
+    tests/probes/repeat_join.py
+    tests/probes/seam_intent.py
+    tests/probes/shadow_mask.py
+    tests/probes/shoe_offsets.py
     tests/check_dependencies.py
     tests/check_scene.py
     tests/check_studio.py

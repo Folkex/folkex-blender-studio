@@ -42,9 +42,29 @@ CASES = {
         "Isolate a volume boundary from a terrain mask",
         "PASS: local AO ignored a separate enclosing boundary while absorption remained",
     ),
+    "ao_transfer": (
+        "Separate ambient visibility from source selection",
+        "PASS: an unselected renderable object still occludes the bake",
+    ),
     "array_opening": (
         "Measure clear openings between repeated boards",
         "PASS: measure spacing and the free opening separately",
+    ),
+    "bake_precision": (
+        "Measure normal precision and rotated pattern coverage",
+        "PASS: precision and sampling solve different problems",
+    ),
+    "bake_ray_window": (
+        "Measure the start and end of a projection ray",
+        "PASS: the local cage controls which surface is reached",
+    ),
+    "bake_roughness": (
+        "Compare material passes with explicit scalar values",
+        "PASS: closure roughness and scalar mixing differ",
+    ),
+    "bake_slots": (
+        "Find a bake sent to a different image",
+        "PASS: a finished operation can miss two target regions",
     ),
     "band_clearance": (
         "Measure along a strap, including raised folds",
@@ -138,6 +158,10 @@ CASES = {
         "Do leaf roots travel with the branch?",
         "PASS: an assigned envelope upstream of instancing moves just the bound roots",
     ),
+    "cube_support": (
+        "Separate display density from the sculpted surface",
+        "PASS: display settings preserve the evaluated positions",
+    ),
     "culling_shadows": (
         "Check offscreen shadows before reducing a scatter",
         "PASS: A fully off-camera object still casts a visible shadow. Camera-ray exclusion preserves it and render exclusion loses it.",
@@ -145,6 +169,10 @@ CASES = {
     "depth_range": (
         "Stabilize a depth threshold across changing visible distances",
         "PASS: the same middle depth changed only under per-frame normalization",
+    ),
+    "diagonal_faces": (
+        "Distinguish a loose diagonal from a split",
+        "PASS: only the connected path divides the quad",
     ),
     "discrete_labels": (
         "Sampling a two-color label map",
@@ -231,6 +259,10 @@ CASES = {
         "Height precision on a shallow ramp",
         "PASS: identical UV resolution preserved different height increments",
     ),
+    "hinge_rings": (
+        "Measure area inside a bending ring",
+        "PASS: a center ring loses area in a linear bend",
+    ),
     "horizon_roll": (
         "Find a horizon outside the crop",
         "PASS: solve two ground directions and validate independent eye-level points",
@@ -251,6 +283,10 @@ CASES = {
     "join_angles": (
         "Audit bevel thresholds before joining",
         "PASS: the active bevel threshold changes only the other folded strip",
+    ),
+    "knee_fold": (
+        "Compare ridges inside and outside a bend",
+        "PASS: opposing ridges change length in different directions",
     ),
     "knee_profile": (
         "Examine the knee in two spaces near maximum reach",
@@ -360,6 +396,10 @@ CASES = {
         "Check the projection surface inside an overlap",
         "PASS: a union removes the nearer internal wall in the overlapping blocks",
     ),
+    "quad_spacing": (
+        "Check UV continuity across a tapered strip",
+        "PASS: spacing and seed shape affect propagation",
+    ),
     "quat_branch": (
         "Follow a quaternion repair through adjacent pose keys",
         "PASS: keyed pose flips moved and then removed a subframe turn",
@@ -383,6 +423,14 @@ CASES = {
     "relief_neutral": (
         "Check the direction and mask before calling a midlevel change sharpening",
         "PASS: shifting the neutral level preserved one angle, narrowed three and widened two",
+    ),
+    "relief_scale": (
+        "Retain relief when applying object scale",
+        "PASS: one gain cannot repair the curved nonuniform case",
+    ),
+    "repeat_join": (
+        "Check both active objects before joining an array",
+        "PASS: converting preserves five separate pieces with either active object",
     ),
     "rim_order": (
         "Follow the rim weights into smoothing",
@@ -416,6 +464,10 @@ CASES = {
         "Pin the contact row of a bent surface",
         "PASS: a weight mask holds the first row under B-spline interpolation",
     ),
+    "seam_intent": (
+        "Recover a UV boundary before another unwrap",
+        "PASS: a detached edge rejoins unless it is marked",
+    ),
     "seam_selection": (
         "Selection across marked edges",
         "PASS: seam boundaries isolate face selection only when the reachable border is complete",
@@ -428,6 +480,10 @@ CASES = {
         "Distinguish beam blend from projected shadow softness",
         "PASS: beam blend alone leaves the cast edge sharp while a larger emitter spreads both",
     ),
+    "shadow_mask": (
+        "Compare a dark exterior with an enclosed face",
+        "PASS: a black bake flags both an exterior and an interior face",
+    ),
     "shape_chord": (
         "Relative shape motion and masks",
         "PASS: morph chords and masked relative deltas at thirty-three settings",
@@ -435,6 +491,10 @@ CASES = {
     "shell_seating": (
         "Keep a thin strip visible on a curved support",
         "PASS: fitting density and final smoothing affect different parts of the shell",
+    ),
+    "shoe_offsets": (
+        "Space a new row at a rim and in the interior",
+        "PASS: spacing opens the collapsed offset faces",
     ),
     "signed_waves": (
         "Preserve negative displacement during crossfades",

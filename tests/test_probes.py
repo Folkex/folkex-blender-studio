@@ -21,10 +21,10 @@ class SceneProbeTests(unittest.TestCase):
         refs = folder.parents[1] / "skills/folkex-blender-studio/references"
         guide = "\n".join(
             (refs / name).read_text(encoding="utf-8")
-            for name in ("scene-review.md", "character-and-shot.md")
+            for name in ("scene-review.md", "character-and-shot.md", "surface-fit.md")
         )
         self.assertCountEqual((p.stem for p in folder.glob("*.py")), run_probes.CASES)
-        self.assertGreaterEqual(len(run_probes.CASES), 139)
+        self.assertGreaterEqual(len(run_probes.CASES), 154)
         markers = {m for _, m in run_motion.CASES.values()}
         for name, (title, marker) in run_probes.CASES.items():
             with self.subTest(case=name):
@@ -50,6 +50,27 @@ class SceneProbeTests(unittest.TestCase):
             if line.startswith("python tests/run_probes.py --details ")
         ]
         self.assertGreaterEqual(len(examples), 3)
+        for group in examples:
+            with self.subTest(group=group):
+                self.assertGreaterEqual(len(group), 2)
+                with contextlib.redirect_stdout(io.StringIO()) as listing:
+                    self.assertEqual(run_probes.main(["--list", *group]), 0)
+                self.assertEqual([line.split()[0] for line in listing.getvalue().splitlines()], group)
+
+    def test_surface_examples_cover_the_new_measurements_once(self):
+        refs = run_motion.HERE.parent / "skills/folkex-blender-studio/references"
+        guide = (refs / "surface-fit.md").read_text(encoding="utf-8")
+        examples = [
+            line.split()[3:] for line in guide.splitlines()
+            if line.startswith("python tests/run_probes.py --details ")
+        ]
+        expected = {
+            "hinge_rings", "knee_fold", "shoe_offsets", "cube_support", "relief_scale",
+            "repeat_join", "shadow_mask",
+            "diagonal_faces", "seam_intent", "quad_spacing", "bake_slots", "bake_ray_window",
+            "ao_transfer", "bake_roughness", "bake_precision",
+        }
+        self.assertCountEqual([name for group in examples for name in group], expected)
         for group in examples:
             with self.subTest(group=group):
                 self.assertGreaterEqual(len(group), 2)

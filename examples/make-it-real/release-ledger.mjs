@@ -22648,5 +22648,155 @@ export const releases=[
         "frames": 661
       }
     ]
+  },
+  {
+    "id": "227",
+    "topic": "Port flight",
+    "name": "Sheltered shop walks and loading platforms",
+    "demo": "coast",
+    "time": 11.5,
+    "release": "0.227.0",
+    "before": "0.226.0",
+    "after": "0.227.0",
+    "note": "Extended the doorway approaches with shaded walks, low planting beds and raised warehouse loading platforms. Each pair of structures leaves a central opening.",
+    "tip": "Trace the service side of the street beneath the towers at 5.8 s and the marina entrances at 9.1 and 11.5 s. Check that the new overhangs cast shadows onto the paths.",
+    "base": "30546662762e",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10.1,
+        "overBudget": 3,
+        "frames": 3083
+      },
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 4,
+        "frames": 2856
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.5,
+          "p95Ms": 6.8,
+          "overBudget": 3,
+          "frames": 3906,
+          "systemBusy": 39
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10.1,
+          "overBudget": 3,
+          "frames": 3083,
+          "systemBusy": 49.5
+        },
+        {
+          "medianMs": 13.3,
+          "p95Ms": 16.8,
+          "overBudget": 296,
+          "frames": 1528,
+          "systemBusy": 93.1
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 4,
+          "frames": 2856,
+          "systemBusy": 59.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 4,
+          "frames": 3634,
+          "systemBusy": 41.8
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.4,
+          "overBudget": 39,
+          "frames": 2511,
+          "systemBusy": 64.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 308,
+        "triangles": 1259214,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 314,
+        "triangles": 1296366,
+        "estimatedImmutable2DMiB": 41.35
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2873
+      },
+      "intervals": 2873,
+      "median": 6.7,
+      "p95": 13.3,
+      "missed": 44
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 1050
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 705
+      },
+      {
+        "level": "high",
+        "p95Ms": 13.4,
+        "frames": 467
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 451
+      }
+    ]
   }
 ];

@@ -570,6 +570,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Room-scale blinds and inset window heads.** Keep roomGroups with cornerBays, reveal geometry and bayDepth enabled. Use insetRooms on the measured ground row. Bind occupancy to the lot and cell and move the reflected sky with the view direction. [See 0.226.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v226).
 
+**Sheltered shop walks and loading platforms.** Call entranceWalk with the current quayAccess plan. Use the original door axes, keep the centre ramp and traffic lanes open, and attach the result to the portWork group. [See 0.227.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v227).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

@@ -397,7 +397,7 @@ async function run(){
         fs.writeFileSync(path.join(out,"plants-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(["roomGroups","portWork","cornerBays","quayFinish","bayDepth","quayDoors","recessView","baySections","streetLinks"].includes(effect)){
+    if(["entranceWalk","roomGroups","portWork","cornerBays","quayFinish","bayDepth","quayDoors","recessView","baySections","streetLinks"].includes(effect)){
       const results=await page.evaluate(allSteps=>{
         const d=demos[1],gl=views[1].getContext("webgl2"),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
         function read(t,z){
@@ -535,7 +535,7 @@ async function run(){
         fs.writeFileSync(path.join(out,channel+"-"+t+".png"),Buffer.from(data,"base64"));
       }
     }
-    if(effect==="portWork"||effect==="quayDoors"||effect==="quayFinish"){
+    if(effect==="entranceWalk"||effect==="portWork"||effect==="quayDoors"||effect==="quayFinish"){
       for(const t of [2.55,3.9,6.5,7.7,9.1,11.5])for(const i of [0,1]){
         const png=await page.evaluate(({t,i})=>{
           demos[i].seek(false,t);return views[i].ownerDocument.defaultView.study("paving","coast");

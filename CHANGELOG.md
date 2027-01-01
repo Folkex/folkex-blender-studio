@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.227.0 · Sheltered shop walks and loading platforms · 1 January 2027
+
+- Extended the doorway approaches with shaded walks, low planting beds and raised warehouse loading platforms. Each pair of structures leaves a central opening.
+- [Matched image, film and timings](docs/interactive.md#v227).
+
 ## 0.226.0 · Room-scale blinds and inset window heads · 1 January 2027
 
 - Grouped blind heights by floor and occupancy. Recessed the near glazing behind physical heads and sills along the channel. Distant floors filter down to broad bands.

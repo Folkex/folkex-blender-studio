@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {districtPlan,skyline,bankProfile,portCrests} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
+import {plotProfile,districtPlan,skyline,bankProfile,portCrests} from "../skills/folkex-blender-studio/scripts/harbour.mjs";
 test("the shore plan retains its addresses and landmarks and mirrors the new spans",()=>{
   const {lots}=districtPlan(73,54,18);
   const revised=lots.map(l=>({...l,blockShape:true}));
@@ -36,4 +36,19 @@ test("real window returns remain on supported near lots outside the canal",async
     }
   }
   assert.equal(zones.size,3);
+});
+
+test("the approach to each occupied door remains open",async()=>{
+  const {quayAccess,entranceWalk}=await import("../skills/folkex-blender-studio/scripts/waterfront.mjs");
+  const {lots}=districtPlan(73,54,18);
+  for(const [parcels,count] of [[lots,28],[lots.map(plotProfile),29]]){
+    const plan=quayAccess(parcels);
+    assert.equal(plan.routes.length,count);
+    const {parts,foliage}=entranceWalk(plan);
+    assert.ok(parts.length&&foliage.length);
+    for(const [x,y,z,w,h,l] of [...parts,...foliage]){
+      assert.ok(Math.abs(x)-w/2>=69.5&&y-h/2>2.6&&Math.min(w,h,l)>0);
+      for(const r of plan.routes)if(r.side*x>0)assert.ok(Math.abs(r.z-z)-l/2>=2.4);
+    }
+  }
 });

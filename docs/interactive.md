@@ -204,6 +204,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.224.0](#v224) | Salt exposure from inlet to quay | [Still](preview/mir-224.png) · [Movie](video/mir-224.mp4?raw=1) | 13.4 → 13.4 |
 | [0.225.0](#v225) | Open courts and offset towers along the canal | [Still](preview/mir-225.png) · [Movie](video/mir-225.mp4?raw=1) | 16.7 → 13.4 |
 | [0.226.0](#v226) | Room-scale blinds and inset window heads | [Still](preview/mir-226.png) · [Movie](video/mir-226.mp4?raw=1) | 6.8 → 10.0 |
+| [0.227.0](#v227) | Sheltered shop walks and loading platforms | [Still](preview/mir-227.png) · [Movie](video/mir-227.mp4?raw=1) | 10.1 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -11336,5 +11337,86 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `roomGroups` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check226 277ff3098c81 0.226.0 5.8 roomGroups`.
 
 ![Room-scale blinds and inset window heads at 5.8 s, 0.225.0 left and 0.226.0 right](preview/mir-226.png)
+
+</details>
+
+<a id="v227"></a>
+
+## 0.227.0 · Sheltered shop walks and loading platforms
+
+[![Original and fully enhanced coast](preview/mir-227-before-after.png)](video/mir-227-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-227-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-227.mp4?raw=1)** · 0.226.0 → 0.227.0 · Still at 11.5 s.
+
+Extended the doorway approaches with shaded walks, low planting beds and raised warehouse loading platforms. Each pair of structures leaves a central opening. Trace the service side of the street beneath the towers at 5.8 s and the marina entrances at 9.1 and 11.5 s. Check that the new overhangs cast shadows onto the paths.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.226.0 | 6.6 | 10.1 | 3 / 3083 | 1,259,214 | 308 | 49.5% |
+| 0.227.0 | 6.7 | 13.3 | 4 / 2856 | 1,296,366 | 314 | 59.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 11.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.4 → 41.4 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.226.0 | 1 | 3.5 | 6.8 | 3 / 3906 | 39.0% |
+| 0.226.0 | 2 | 6.6 | 10.1 | 3 / 3083 | 49.5% |
+| 0.226.0 | 3 | 13.3 | 16.8 | 296 / 1528 | 93.1% |
+| 0.227.0 | 1 | 6.7 | 13.3 | 4 / 2856 | 59.6% |
+| 0.227.0 | 2 | 6.6 | 10.0 | 4 / 3634 | 41.8% |
+| 0.227.0 | 3 | 6.7 | 13.4 | 39 / 2511 | 64.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (1050 frames) · Medium 10.0 ms (705 frames) · High 13.4 ms (467 frames) · Ultra 13.4 ms (451 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 44 late intervals in 2873. Tier counts {'high': 2873}.
+
+[2.55 s](preview/mir-227-at-2.55.png) · [5.8 s](preview/mir-227-at-5.8.png) · [7.7 s](preview/mir-227-at-7.7.png) · [9.1 s](preview/mir-227-at-9.1.png) · [paving 2.55 s before](preview/mir-227-paving-2.55-0.png) · [paving 2.55 s after](preview/mir-227-paving-2.55-1.png) · [paving 7.7 s before](preview/mir-227-paving-7.7-0.png) · [paving 7.7 s after](preview/mir-227-paving-7.7-1.png) · [paving 9.1 s before](preview/mir-227-paving-9.1-0.png) · [paving 9.1 s after](preview/mir-227-paving-9.1-1.png) · [paving 11.5 s before](preview/mir-227-paving-11.5-0.png) · [paving 11.5 s after](preview/mir-227-paving-11.5-1.png)
+
+At 11.5 s, 498 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 30 registered owners. Counts do not measure total GPU memory.
+
+Checked 14 frontage transitions across 7 distinct 12 m boundaries in both directions. The largest difference was 3 pixels over one RGB level and the largest channel change was 80.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 7 layer probes, the largest return differences were 0 input colour channels (peak 0) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10, skyBlocks 9.9, reflections 6.8, portLight 10.1, screenTrees 10, gableYards 10.1, streetLinks 10.1, baySections 10, all 13.3. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.215 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.215 to 0.227 on this route · [High pair](preview/mir-227-from-215.png) · [20-second replay](video/mir-227-from-215.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 10.0, 10.0, 10.0, 13.3, 13.4, 13.4 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested for this build.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 13.3 | 26 / 2405 | high 2405 | 21,817,156 |
+| 40 | 13.3 | 35 / 2947 | high 2947 | 21,817,156 |
+| 60 | 13.3 | 29 / 3061 | high 3061 | 21,817,156 |
+| 80 | 13.3 | 19 / 2970 | high 2970 | 21,817,156 |
+| 100 | 10.1 | 16 / 3015 | high 3015 | 21,817,156 |
+| 120 | 10.0 | 0 / 3148 | high 3148 | 21,817,156 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `entranceWalk` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check227 30546662762e 0.227.0 11.5 entranceWalk`.
+
+![Sheltered shop walks and loading platforms at 11.5 s, 0.226.0 left and 0.227.0 right](preview/mir-227.png)
 
 </details>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.226.0 · Room-scale blinds and inset window heads · 1 January 2027
+
+- Grouped blind heights by floor and occupancy. Recessed the near glazing behind physical heads and sills along the channel. Distant floors filter down to broad bands.
+- [Matched image, film and timings](docs/interactive.md#v226).
+
 ## 0.225.0 · Open courts and offset towers along the canal · 1 January 2027
 
 - Replaced repeated receding floors with long warehouse spans, narrow offset office towers and low open courts overlooking the marina. The three navigation landmarks retain their profiles.

@@ -22497,5 +22497,156 @@ export const releases=[
         "frames": 225
       }
     ]
+  },
+  {
+    "id": "226",
+    "topic": "Port flight",
+    "name": "Room-scale blinds and inset window heads",
+    "demo": "coast",
+    "time": 5.8,
+    "release": "0.226.0",
+    "before": "0.225.0",
+    "after": "0.226.0",
+    "note": "Grouped blind heights by floor and occupancy. Recessed the near glazing behind physical heads and sills along the channel. Distant floors filter down to broad bands.",
+    "tip": "Watch bay depth at 3.9 and 5.8 s. Rotate the reflected sky without moving the blinds. Check the far grid for shimmer at 6.5 and 7.7 s.",
+    "base": "277ff3098c81",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.6,
+        "p95Ms": 6.8,
+        "overBudget": 1,
+        "frames": 3747
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 3578
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 3631,
+          "systemBusy": 51.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 3747,
+          "systemBusy": 34.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3844,
+          "systemBusy": 33.3
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 21,
+          "frames": 3297,
+          "systemBusy": 58.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 3578,
+          "systemBusy": 41.6
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3406,
+          "systemBusy": 41.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 324,
+        "triangles": 1400698,
+        "estimatedImmutable2DMiB": 41.35
+      },
+      {
+        "draws": 327,
+        "triangles": 1407466,
+        "estimatedImmutable2DMiB": 41.35
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2827,
+        "medium": 420
+      },
+      "intervals": 3247,
+      "median": 6.6,
+      "p95": 13.3,
+      "missed": 79
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 100,
+        "peak": 1
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1147
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 888
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 667
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 661
+      }
+    ]
   }
 ];

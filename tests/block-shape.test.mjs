@@ -25,3 +25,15 @@ test("the shore plan retains its addresses and landmarks and mirrors the new spa
     assert.notDeepEqual(profile(lots),profile(revised));
   }
 });
+
+test("real window returns remain on supported near lots outside the canal",async()=>{
+  const {insetRooms}=await import("../skills/folkex-blender-studio/scripts/harbour.mjs");
+  const zones=new Set();
+  for(const lot of districtPlan(73,54,18).lots){
+    for(const [x,y,z,w,h,l] of insetRooms({...lot,blockShape:true})){
+      assert.ok(lot.row===0&&Math.abs(x)-w/2>54&&y-h/2>2.6&&Number.isFinite(z)&&l>0);
+      zones.add(lot.zone);
+    }
+  }
+  assert.equal(zones.size,3);
+});

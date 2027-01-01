@@ -573,6 +573,28 @@ export function cornerReturns(lot){
   }
   return spans;
 }
+// Deep head and sill reveals at the canal-facing rooms. Share the
+// structural pitch with the window grid and stop outside the clear channel.
+export function insetRooms(lot){
+  const rows=[],side=Math.sign(lot.x);
+  if(lot.row!==0)return rows;
+  for(const p of skyline(lot,"districts").sections){
+    if(p.shape!=="box"||p.h<4.4||p.l<7)continue;
+    const count=Math.max(1,Math.floor(p.h*.284)),step=p.h/count;
+    const edge=p.x-side*p.w*.5,flank=wallGrid(p.w,p.l).flank;
+    const pitch=p.l/flank,span=lot.zone==="business"?3:2;
+    for(let floor=0;floor<count;floor++)for(let i=0;i+span<=flank;i+=span){
+      if((floor+i+lot.block)%3===0)continue;
+      const depth=Math.min(Math.abs(edge)-54.2,lot.zone==="marina"?.83:lot.zone==="business"?.39:.55);
+      if(depth<.12)continue;
+      const bottom=p.y-p.h*.5+step*floor,z=p.z-p.l*.5+(i+span*.5)*pitch;
+      const width=span*pitch-.19;
+      rows.push([edge-side*depth*.5,bottom+step-.14,z,depth,.22,width],
+        [edge-side*depth*.31,bottom+.19,z,depth*.62,.16,width]);
+    }
+  }
+  return rows;
+}
 export function bayReturns(lot){
   const piers=[],balconies=[],metal=[];
   const side=Math.sign(lot.x);
@@ -1071,7 +1093,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   mass.geometry.setAttribute("finishType",new T.InstancedBufferAttribute(new Float32Array(items.length),1));
   const recessView={value:false},viewOffset={value:0};
   const facadeMetres={value:1.45},minPixels={value:1};
-  const wallFinish={value:false},bayDepth={value:false},returns={value:false};
+  const roomGroups={value:false},wallFinish={value:false},bayDepth={value:false},returns={value:false};
   const baySections={value:false},suiteLights={value:false},skinWear={value:false},frontFinish={value:false},deepBays={value:false},modules={value:false},measured={value:false},arcRows=[new Float32Array(21)];
   const table={value:null};
   mass.geometry.setAttribute("wallCount",new T.InstancedBufferAttribute(new Float32Array(items.length*4),4));
@@ -1081,7 +1103,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.suiteLights=suiteLights;shader.uniforms.baySections=baySections;
     shader.uniforms.recessView=recessView;shader.uniforms.viewOffset=viewOffset;
     shader.uniforms.facadeMetres=facadeMetres;shader.uniforms.minPixels=minPixels;
-    shader.uniforms.wallFinish=wallFinish;shader.uniforms.bayDepth=bayDepth;shader.uniforms.cornerBays=returns;
+    shader.uniforms.roomGroups=roomGroups;shader.uniforms.wallFinish=wallFinish;shader.uniforms.bayDepth=bayDepth;shader.uniforms.cornerBays=returns;
     shader.uniforms.skinWear=skinWear;
     shader.uniforms.frontFinish=frontFinish;shader.uniforms.deepBays=deepBays;
     Object.assign(shader.uniforms,{glassView,closeGlass,streetCars,traffic,movingGlass,portActive,streetTrees,treeAtlas,launches});
@@ -1091,7 +1113,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     shader.uniforms.clad=clad;shader.uniforms.roomDepth=rooms;shader.uniforms.windowsOn=lit;shader.uniforms.facade=facade;
     shader.vertexShader="attribute float useCode;varying float buildingUse;uniform bool useBays;uniform highp sampler2D arcTable;attribute vec4 wallCount;attribute float finishType;varying float skin;varying vec2 roomUV;varying vec3 tower;varying vec2 blockKey;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\nbuildingUse=useCode;skin=finishType;roomUV=uv*max(vec2(1.),floor(vec2(length(instanceMatrix[0].xyz)*.296,length(instanceMatrix[1].xyz)*.284)));if(useBays){if(wallCount.z>0.){int column=int(round(uv.x*wallCount.z/3.));roomUV.x=texelFetch(arcTable,ivec2(column,int(wallCount.w)),0).r;}else roomUV.x=uv.x*(abs(normal.x)>.5?wallCount.y:wallCount.x);}tower=(instanceMatrix*vec4(position,1.)).xyz;blockKey=instanceMatrix[3].xz;");
-    shader.fragmentShader="uniform bool cornerBays,bayDepth;uniform bool recessView;uniform float viewOffset;uniform float facadeMetres,minPixels;uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
+    shader.fragmentShader="uniform bool roomGroups,cornerBays,bayDepth;uniform bool recessView;uniform float viewOffset;uniform float facadeMetres,minPixels;uniform bool wallFinish;uniform bool skinWear;\n"+quayReflection+facingShader+roomShader+"varying vec2 roomUV;uniform bool roomDepth,windowsOn,facade;varying vec3 tower;varying vec2 blockKey;\n"+shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",`#include <emissivemap_fragment>
       if(windowsOn&&roomDepth&&abs((normal*mat3(viewMatrix)).y)<.85){
         vec3 eye=normalize(vViewPosition)*mat3(viewMatrix);
@@ -1369,6 +1391,20 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
             interior*=mix(vec3(.29,.35,.39),vec3(1.29,1.18,.98),smoothstep(.46,.67,occupiedRow));
             interior*=1.-occlusion*.72;
             sky*=1.-.54*occlusion;
+            if(roomGroups){
+              // Group shades by room, preserving the view-independent key.
+              vec2 room=vec2(floor((bay.x+mod(row,2.))/groupWidth),row);
+              float occupancyKey=fract(sin(dot(room+floor(blockKey),vec2(31.21,79.53)))*22317.);
+              float head=.23+.63*occupancyKey;
+              float shadeLine=smoothstep(head-.057,head+.057,local.y)*visible;
+              float blind=shadeLine*(.52+.36*office);
+              vec3 linen=mix(vec3(.083,.079,.073),vec3(.39,.31,.21),occupiedRow);
+              interior=mix(interior,linen,blind);
+              float slab=(1.-smoothstep(.06,.14+filterSize.y,border.y))*visible;
+              pane*=1.-.87*slab;
+              sky*=mix(vec3(.53,.68,.71),vec3(1.06,1.03,.92),occupancyKey)*(.94-.39*shadeLine);
+              roughnessFactor=mix(roughnessFactor,.16+.27*shadeLine,visible);
+            }
           }
           interior*=1.-.56*reveal;
         }
@@ -1545,10 +1581,10 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     }
     }
     if(regional==="signature"||(regional==="beacon"||regional==="plots"||(regional==="yards"||regional==="blocks"||(regional==="courts"||regional==="districts")))){
-      const additions=lots.map(lot=>({...revealSet(lot,regional),...(regional==="districts"?{...bayReturns(lot),corners:cornerReturns(lot)}:{})}));
+      const additions=lots.map(lot=>({...revealSet(lot,regional),...(regional==="districts"?{...bayReturns(lot),corners:cornerReturns(lot),insets:insetRooms(lot)}:{})}));
       for(const [key,colour,metal] of [["fins",0x89a9b5,.78],["stone",0xd4be9e,.05],
-        ["guards",0xf3ebd7,.21],["service",0x3a4551,.41],["piers",0xa67358,.04],["balconies",0xe4d5b3,.12],["metal",0x455d67,.83],["corners",0x5e6261,.29]]){
-        const extension=["piers","balconies","metal","corners"].includes(key);
+        ["guards",0xf3ebd7,.21],["service",0x3a4551,.41],["piers",0xa67358,.04],["balconies",0xe4d5b3,.12],["metal",0x455d67,.83],["corners",0x5e6261,.29],["insets",0x726e63,.24]]){
+        const extension=["piers","balconies","metal","corners","insets"].includes(key);
         if(extension&&regional!=="districts")continue;
         const rows=additions.flatMap(a=>a[key]).sort((a,b)=>b[2]-a[2]);
         if(!rows.length)continue;
@@ -1557,7 +1593,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
         group.computeBoundingSphere();let last="";
         const whole=wholeFronts(T,rows,additions.map((parts,i)=>({parts,lot:lots[i]})),key,regional,group,origin);
         streetDetail.push((z,radius,options)=>{
-          group.visible=deepBays.value&&(!extension||bayDepth.value)&&(key!=="corners"||returns.value);
+          group.visible=deepBays.value&&(!extension||bayDepth.value)&&(key!=="corners"||returns.value)&&(key!=="insets"||roomGroups.value);
           if(!group.visible)return;
           const fit=whole&&options.wholeFront;
           const centre=fit?Math.round(z/12)*12:Math.round(z/24)*24,reach=Math.min(255,radius);
@@ -1730,7 +1766,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     recessView.value=!!e.recessView;
     facadeMetres.value=e.surfaceProfile?.facadeMetres??1.45;
     minPixels.value=e.surfaceProfile?.detailPixels??1;
-    wallFinish.value=!!e.wallFinish;bayDepth.value=!!e.bayDepth;returns.value=!!e.cornerBays;
+    wallFinish.value=!!e.wallFinish;bayDepth.value=!!e.bayDepth;returns.value=!!e.cornerBays;roomGroups.value=!!(e.cornerBays&&e.roomGroups);
     for(const {edition,regional,relief,oldBands,streetDetail,parapet,equipment,crests,plant} of panes){
       if(plant)plant.visible=!!e.portWork;
       crests.visible=!!e.portCrests;

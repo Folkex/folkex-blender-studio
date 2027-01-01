@@ -203,6 +203,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.223.0](#v223) | Drooping branch tips on winter firs | [Still](preview/mir-223.png) · [Movie](video/mir-223.mp4?raw=1) | 10.1 → 13.3 |
 | [0.224.0](#v224) | Salt exposure from inlet to quay | [Still](preview/mir-224.png) · [Movie](video/mir-224.mp4?raw=1) | 13.4 → 13.4 |
 | [0.225.0](#v225) | Open courts and offset towers along the canal | [Still](preview/mir-225.png) · [Movie](video/mir-225.mp4?raw=1) | 16.7 → 13.4 |
+| [0.226.0](#v226) | Room-scale blinds and inset window heads | [Still](preview/mir-226.png) · [Movie](video/mir-226.mp4?raw=1) | 6.8 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -11252,5 +11253,88 @@ At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed 
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `blockShape` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check225 e74c72288eb6 0.225.0 9.1 blockShape`.
 
 ![Open courts and offset towers along the canal at 9.1 s, 0.224.0 left and 0.225.0 right](preview/mir-225.png)
+
+</details>
+
+<a id="v226"></a>
+
+## 0.226.0 · Room-scale blinds and inset window heads
+
+[![Original and fully enhanced coast](preview/mir-226-before-after.png)](video/mir-226-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-226-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-226.mp4?raw=1)** · 0.225.0 → 0.226.0 · Still at 5.8 s.
+
+Grouped blind heights by floor and occupancy. Recessed the near glazing behind physical heads and sills along the channel. Distant floors filter down to broad bands. Watch bay depth at 3.9 and 5.8 s. Rotate the reflected sky without moving the blinds. Check the far grid for shimmer at 6.5 and 7.7 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.225.0 | 6.6 | 6.8 | 1 / 3747 | 1,400,698 | 324 | 34.2% |
+| 0.226.0 | 6.6 | 10.0 | 0 / 3578 | 1,407,466 | 327 | 41.6% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 41.4 → 41.4 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 100 changed channels (peak 1), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.225.0 | 1 | 6.6 | 10.0 | 2 / 3631 | 51.5% |
+| 0.225.0 | 2 | 6.6 | 6.8 | 1 / 3747 | 34.2% |
+| 0.225.0 | 3 | 6.6 | 6.8 | 0 / 3844 | 33.3% |
+| 0.226.0 | 1 | 6.6 | 10.0 | 21 / 3297 | 58.3% |
+| 0.226.0 | 2 | 6.6 | 10.0 | 0 / 3578 | 41.6% |
+| 0.226.0 | 3 | 6.6 | 10.0 | 1 / 3406 | 41.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1147 frames) · Medium 6.7 ms (888 frames) · High 10.0 ms (667 frames) · Ultra 10.0 ms (661 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 13.3 ms with 79 late intervals in 3247. Tier counts {'high': 2827, 'medium': 420}.
+
+[3.9 s](preview/mir-226-at-3.9.png) · [6.5 s](preview/mir-226-at-6.5.png) · [7.7 s](preview/mir-226-at-7.7.png) · [9.1 s](preview/mir-226-at-9.1.png) · [albedo 3.9 s](preview/mir-226-albedo-3.9.png) · [albedo 5.8 s](preview/mir-226-albedo-5.8.png) · [albedo 6.5 s](preview/mir-226-albedo-6.5.png) · [rooms 3.9 s](preview/mir-226-rooms-3.9.png) · [rooms 5.8 s](preview/mir-226-rooms-5.8.png) · [rooms 6.5 s](preview/mir-226-rooms-6.5.png) · [glints 3.9 s](preview/mir-226-glints-3.9.png) · [glints 5.8 s](preview/mir-226-glints-5.8.png) · [glints 6.5 s](preview/mir-226-glints-6.5.png) · [roughness 3.9 s](preview/mir-226-roughness-3.9.png) · [roughness 5.8 s](preview/mir-226-roughness-5.8.png) · [roughness 6.5 s](preview/mir-226-roughness-6.5.png)
+
+At 5.8 s, 42,837 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Coast cold repeat in a fresh browser recorded 13 s changed 30 channels, peak 1, first byte 3105549, PNG equality false. Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 30 registered owners. Counts do not measure total GPU memory.
+
+Checked 348 frontage transitions across 167 distinct 12 m boundaries in both directions. The largest difference was 112 pixels over one RGB level and the largest channel change was 112.
+
+Rotating the reflected direction alone at 6.5 s left the isolated room image identical and changed the reflected sky. During the moving pass 33 of 34 samples changed with local reflections.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 30 channels, peak 1, first byte 3105549, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 0 input colour channels (peak 0) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 13.4, skyBlocks 10.1, reflections 6.8, portLight 6.8, screenTrees 10, gableYards 10, streetLinks 10, baySections 13.4, all 10.1. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.215 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.215 to 0.226 on this route · [High pair](preview/mir-226-from-215.png) · [20-second replay](video/mir-226-from-215.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 10.0, 10.0, 10.1, 10.0, 10.0, 10.0 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding. Integrated graphics and phone hardware remain untested for this build.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 2 / 2987 | high 2987 | 21,764,868 |
+| 40 | 10.0 | 3 / 3320 | high 3320 | 21,764,868 |
+| 60 | 10.0 | 2 / 3378 | high 3378 | 21,764,868 |
+| 80 | 10.0 | 1 / 3205 | high 3205 | 21,764,868 |
+| 100 | 10.0 | 1 / 3383 | high 3383 | 21,764,868 |
+| 120 | 10.1 | 4 / 2697 | high 2697 | 21,764,868 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `roomGroups` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check226 277ff3098c81 0.226.0 5.8 roomGroups`.
+
+![Room-scale blinds and inset window heads at 5.8 s, 0.225.0 left and 0.226.0 right](preview/mir-226.png)
 
 </details>

@@ -568,6 +568,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Open courts and offset towers along the canal.** Use blockShape on district lots after plotProfile selection. Reuse those lots in skyline, roof services, window returns, bank profiles and the sun visibility query. Retain the original lot ID, foundation and street access. [See 0.225.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v225).
 
+**Room-scale blinds and inset window heads.** Keep roomGroups with cornerBays, reveal geometry and bayDepth enabled. Use insetRooms on the measured ground row. Bind occupancy to the lot and cell and move the reflected sky with the view direction. [See 0.226.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v226).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

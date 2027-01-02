@@ -1446,3 +1446,23 @@ Deliver the original and Ultra pair first with only BEFORE and AFTER. Keep separ
 To measure a specific GPU with measure-quality.cjs, set MIR_EXPECT_RENDERER to a distinctive part of its WebGL renderer name. On Windows, MIR_GPU_LUID optionally selects an adapter using its high and low words separated by a comma. Measure with the same viewport, without encoding. The script prints the actual WebGL renderer, rejects mismatched adapters and rejects an empty Auto window. Keep the machine-specific identifier outside the project.
 
 [Release comparisons](../../docs/make-it-real-230.md) · [Measurements](../../docs/interactive.md#0230-desktop-and-input-checks)
+
+## Using Make It Real 0.245 in a host
+
+Start by recording the unmodified scene. Save the input, simulation state, lens, transforms, lights, time of day and render dimensions for each test. Give the presentation adapter the original pose. Keep collisions, steering, timing and HUD text in the host.
+
+| Surface | Integration | Inspection |
+| --- | --- | --- |
+| River rock | Use splitCrown and rearSaddle as local fallAprons callbacks on two host-selected stations. Pass the surface and its new triangle anchors to the rock and tree builders. | Check the lower perimeter, supported blocks and the gap in silhouette from both sides. The sample station numbers are specific to Mountain pursuit. |
+| River material | Enable jointGrain on shared scan projections. Feed bankContour the active bank triangles and the still-water level. Update the 65 sample pairs for footSilt as the near section changes. | Check the stone and water together, then inspect albedo, normals, roughness and the bank with the river hidden. |
+| Vegetation | Bind gullyShelter to active valley triangles and inletShelter to the shore. Use needleFans for the winter crown. | Inspect roots, high branches, approach clearance and the shadow transition. |
+| Snow and wear | Enable buriedStone on the winter bank, icePores on exposed ice and finishWear on vehicle panels. | Review the snow edge at 12.8 s and the tire paths at 10.4 s. Inspect glass, numbers and engine rings under a second sun direction. |
+| Waterfront | Use districtCuts with blockShape. Set floorLife on occupied bays, quaySteps under portWork and channelReturn on reflected water. | Preserve the landmark lots, all crossings and both views of the bridge. Check reflection and room masks independently. |
+
+Enable fastStart with balance to limit Low scene colour and depth to half width and half height. Pass quality.sceneScale to velocityPass.draw or roadFinish.render as the last argument. Apply the same scale to the coastal scene target. The final canvas, interface and High and Ultra scene buffers retain the host dimensions. Forward reflectionScale separately. The maximum reflection size is unchanged on Ultra. Keep manual levels fixed.
+
+Feed only visible playback intervals to realTime.sample. Reset after a pause. Nine of twelve intervals over 1.8 times the budget trigger an early drop of one tier. Nine over three times the budget allow two steps. Normal recovery still uses the longer observation windows. Disable fastStart to recover the preceding budget. Switch off individual effects in reverse order to isolate a change and retain the unmodified scene for the public Before view.
+
+Run verify-scenes.cjs on an extracted gallery and repeat with --warmup. Use verify-water-return.cjs on the same directory for a separate coast depth and colour probe. Readbacks and video recording stay out of timing trials. Use a physical phone before making mobile performance claims.
+
+[Original and upgraded views](../../docs/make-it-real-245.md) · [Hardware and replay results](../../docs/interactive.md#0245-desktop-and-input-checks)

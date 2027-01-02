@@ -113,7 +113,7 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filt
   });
   const scene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),m);scene.add(quad);
-  function draw(renderer,world,camera,previous){
+  function draw(renderer,world,camera,previous,scale=1){
     if(!camera.isPerspectiveCamera||previous&&!previous.isPerspectiveCamera)
       throw new Error("Provide a perspective view");
     camera.updateWorldMatrix(true,false);previous?.updateWorldMatrix(true,false);
@@ -127,6 +127,9 @@ export function velocityPass(T,width,height,{protectedMetres=0,maxPixels=22,filt
     if(grade?.value&&!linear&&renderer.extensions.has("EXT_color_buffer_float"))
       linear=new T.WebGLRenderTarget(width,height,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(width,height)});
     const active=grade?.value&&linear?linear:target;
+    if(!(scale>0&&scale<=1))throw RangeError("Invalid scene resolution");
+    const w=Math.max(1,Math.round(width*scale)),h=Math.max(1,Math.round(height*scale));
+    if(active.width!==w||active.height!==h)active.setSize(w,h);
     u.source.value=active.texture;u.zMap.value=active.depthTexture;
     try{renderer.setRenderTarget(active);renderer.render(world,camera)}
     finally{renderer.setRenderTarget(dest)}

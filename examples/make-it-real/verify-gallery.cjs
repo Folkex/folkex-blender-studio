@@ -24,7 +24,7 @@ async function main(){
     assert.ok(Number.isSafeInteger(newest)&&newest>=170);
     const first=newest>170?171:37;
     assert.equal(await page.locator("#release option").evaluateAll(rows=>rows.filter(row=>/^\d+$/.test(row.value)).length),newest-first+1);
-    assert.equal(await page.locator(newest>=230?'a[href$="#from-0215-to-0230"]':newest>=215?'a[href$="#from-0200-to-0215"]':newest>=200?'a[href$="#from-0185-to-0200"]':newest>170?'a[href$="#from-0170-to-0185"]':'a[href$="#from-0155-to-0170"]').count(),1);
+    assert.equal(await page.locator(newest>=245?'a[href$="#from-0230-to-0245"]':newest>=230?'a[href$="#from-0215-to-0230"]':newest>=215?'a[href$="#from-0200-to-0215"]':newest>=200?'a[href$="#from-0185-to-0200"]':newest>170?'a[href$="#from-0170-to-0185"]':'a[href$="#from-0155-to-0170"]').count(),1);
     await page.screenshot({path:path.join(dir,"comparison-"+newest+".png"),fullPage:true});
     for(let n=first;n<=newest;n++){
       await page.selectOption("#release",String(n));
@@ -75,7 +75,14 @@ async function main(){
       assert.ok((await page.locator("#metrics tr").nth(1).textContent()).includes(expected[i][1].toFixed(1)));
       if(!demos.has(report.demo)){
         const [demo]=await Promise.all([context.waitForEvent("page"),page.click("#open")]);
-        await demo.waitForFunction(()=>!!window.demo||!!window.compareFlight);
+        // A new demo has its own startup timeout. Large offline scenes
+        // may still be compiling shaders after the gallery is ready.
+        try{
+          await demo.waitForFunction(()=>!!window.demo||!!window.compareFlight,undefined,{timeout:120000});
+        }catch(error){
+          console.error("Could not start offline demo",report.demo,problems);
+          throw error;
+        }
         assert.ok(demo.url().endsWith("/"+report.demo+"/index.html"));
         assert.ok(await demo.locator("canvas").first().isVisible());
         await demo.close();demos.add(report.demo);

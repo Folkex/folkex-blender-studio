@@ -408,6 +408,8 @@ The worked routes use metres. Keep effect state independent of the input tape. C
 
 ### River, coast and winter integration
 
+[0.245 host setup and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0245-in-a-host) · [15 releases in pictures and video](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/make-it-real-245.md) · [Two desktop adapters and input checks](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0245-desktop-and-input-checks)
+
 [0.230 terrain, material, habitat and building controls](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0230-in-a-host) · [15 releases with stills and films](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/make-it-real-230.md) · [Measured performance](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0230-desktop-and-input-checks)
 
 [0.215 controls, dimensions and rollback](https://github.com/Folkex/folkex-blender-studio/blob/main/examples/make-it-real/README.md#using-make-it-real-0215-in-a-host) · [15 before and after comparisons](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/make-it-real-215.md) · [Matched trials and device limits](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#0215-desktop-and-input-checks)
@@ -607,6 +609,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 **Stepped terraces and stone quay caps.** Feed quayAccess into quaySteps. Attach two instanced batches under portWork so each bank culls separately. Keep the existing inclined slabs and test the approach at both the curb and the doorway. [See 0.243.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v243).
 
 **Depth support for channel reflections.** Enable channelReturn on the coastal water pass with a depth texture and SSR. Keep its depth and base colour at the same dimensions. Run verify-water-return.cjs on an extracted gallery and again with --warmup. Never perform the readbacks in the live rendering loop. [See 0.244.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v244).
+
+**Earlier fallback on slow starts.** Use fastStart with balance. Forward the scene and reflection scales independently and sample only visible playback. Keep the final interface at host resolution and leave manual presets under player control. [See 0.245.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v245).
 
 <!-- environment-layers -->
 

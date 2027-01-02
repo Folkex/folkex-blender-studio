@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.245.0 · Earlier fallback on slow starts · 2 January 2027
+
+- Respond to sustained overload inside the first twelve samples. Reduce reflection dimensions below Ultra and draw the Low scene at half the canvas width and height before compositing at full output size.
+- [Matched image, film and timings](docs/interactive.md#v245).
+
 ## 0.244.0 · Depth support for channel reflections · 2 January 2027
 
 - Sample the reflection depth at integer texels. Check four neighbours at a hit, filter the colour along a short axis and fade unsupported edges below bridges and rooflines. The separate return probe reads the linear passes, depth and displayed output.

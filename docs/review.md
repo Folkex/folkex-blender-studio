@@ -1,10 +1,10 @@
-# Folkex Studio · candidate 0.244.0
+# Folkex Studio · candidate 0.245.0
 
 [Surface fit, UVs and baking](../skills/folkex-blender-studio/references/surface-fit.md) adds 15 experiments to the source checkout. The scene runner now covers 154 cases. All three installation archives include the guide. This patch preserves the gallery and timing records.
 
 [Check character fit and shot continuity](../skills/folkex-blender-studio/references/character-and-shot.md) with 60 additional Blender experiments. That update brought the scene runner to 139 cases. The three installation archives include the guide. The checks use generated fixtures in the source checkout. This patch keeps the existing gallery and timing records.
 
-[Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. The [0.230 visual index](make-it-real-230.md) links all 15 upgrades and their individual measurements.
+[Trace a scene change](../skills/folkex-blender-studio/references/scene-review.md) with 79 Blender experiments in the source checkout. The installation archives include the guide. The [0.245 visual index](make-it-real-245.md) links all 15 upgrades and their individual measurements.
 
 [Review a motion change](../skills/folkex-blender-studio/references/motion-review.md) or [run the isolated Blender checks](workflows.md#verification). The motion guide patch retained the preceding gallery and timing records. Only the guide and its links ship with the skill. The 39 experiments and their runner live in the source tree.
 
@@ -12,9 +12,9 @@ See the [directory handoff](directory.md) for the source, exercises, data handli
 
 [License and artwork review](publishing.md) · [Privacy](../PRIVACY.md) · [Terms](../TERMS.md) · [Security](../SECURITY.md) · [Support](https://folkex.com/contact)
 
-Latest study [version 0.244.0](interactive.md#v244) · [0.230 validation on three routes](interactive.md#0230-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
+Latest study [version 0.245.0](interactive.md#v245) · [0.245 validation on three routes](interactive.md#0245-desktop-and-input-checks) · [Release comparisons](interactive.md#release-comparisons)
 
-**Version 0.244.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [208 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.230 offline gallery with 65 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
+**Version 0.245.0 includes an [environment workflow](../examples/make-it-real/README.md#environment-workflow), [209 release comparisons](interactive.md#release-comparisons), three adaptive routes and a [0.245 offline gallery with 80 pairs](../downloads/make-it-real-gallery.zip?raw=1).** The table lists current archives. Hosted tests and portal snapshots below cover earlier releases. Recheck the new archives before submission. Neither directory has received a public submission. A private upload, local schema validation and directory approval are separate steps.
 
 | Package | Intended use | Files |
 | --- | --- | ---: |
@@ -23,6 +23,12 @@ Latest study [version 0.244.0](interactive.md#v244) · [0.230 validation on thre
 | [OpenAI draft](../downloads/folkex-studio-openai.zip?raw=1) | Skills-only Agent Plugins 1.0 submission draft with Folkex metadata | 119 |
 
 ## Interactive graphics
+
+### Make It Real 0.231 to 0.245
+
+[Three before and after films](make-it-real-245.md) · [Device measurements](interactive.md#0245-desktop-and-input-checks) · [Host controls](../examples/make-it-real/README.md#using-make-it-real-0245-in-a-host)
+
+The gallery includes 75 release pairs and five early studies. Each latest route has separate matched High runs against 0.244 and 0.230.
 
 ### Make It Real 0.216 to 0.230
 

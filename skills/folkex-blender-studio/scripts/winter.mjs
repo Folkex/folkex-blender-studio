@@ -104,7 +104,10 @@ export function roadFinish(T,renderer,w,h){
       #include <colorspace_fragment>
     }`});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),mat); scene.add(quad);
-  return {render(world,camera,e,speed){
+  return {render(world,camera,e,speed,scale=1){
+    if(!(scale>0&&scale<=1))throw RangeError("Invalid road resolution");
+    const x=Math.max(1,Math.round(w*scale)),y=Math.max(1,Math.round(h*scale));
+    if(target.width!==x||target.height!==y)target.setSize(x,y);
     const prior=renderer.getRenderTarget();
     u.clip.value.set(camera.near,camera.far);
     u.limited.value=!!e.spindrift;

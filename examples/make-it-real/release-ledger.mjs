@@ -25355,5 +25355,155 @@ export const releases=[
         "frames": 679
       }
     ]
+  },
+  {
+    "id": "245",
+    "topic": "Mountain pursuit",
+    "name": "Earlier fallback on slow starts",
+    "demo": "chase",
+    "time": 7.95,
+    "release": "0.245.0",
+    "before": "0.244.0",
+    "after": "0.245.0",
+    "note": "Respond to sustained overload inside the first twelve samples. Reduce reflection dimensions below Ultra and draw the Low scene at half the canvas width and height before compositing at full output size.",
+    "tip": "Follow the canyon reflection at 7.95 s, the bridge at 5.8 s and exposed ice at 10.4 s. Compare fixed Low and both Auto sessions on each measured adapter.",
+    "base": "de3d2fddcda8",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 10,
+        "overBudget": 0,
+        "frames": 2987
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 9.9,
+        "overBudget": 1,
+        "frames": 3186
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 0,
+          "frames": 3202,
+          "systemBusy": 25
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 2987,
+          "systemBusy": 29.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 2,
+          "frames": 2919,
+          "systemBusy": 27.3
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.8,
+          "overBudget": 0,
+          "frames": 3250,
+          "systemBusy": 23.2
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 9.9,
+          "overBudget": 1,
+          "frames": 3186,
+          "systemBusy": 25.2
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10,
+          "overBudget": 0,
+          "frames": 2997,
+          "systemBusy": 24
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 267,
+        "triangles": 2997969,
+        "estimatedImmutable2DMiB": 44.3
+      },
+      {
+        "draws": 267,
+        "triangles": 2997969,
+        "estimatedImmutable2DMiB": 44.3
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2820
+      },
+      "intervals": 2820,
+      "median": 6.7,
+      "p95": 10,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 796
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 755
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 568
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 465
+      }
+    ]
   }
 ];

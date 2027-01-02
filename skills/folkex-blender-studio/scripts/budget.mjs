@@ -11,9 +11,20 @@ export function governor({target=60,start="high",ceiling="ultra",windowSize=60}=
   let index=initial,slow=0,fast=0,hold=0,samples=[];
   const get=()=>tiers[index];
   function reset(){slow=fast=hold=0;samples.length=0}
-  function sample(ms,settle=false){
+  function sample(ms,settle=false,early=false){
     if(!Number.isFinite(ms)||ms<=0)throw new TypeError("Expected a positive frame interval");
     samples.push(ms);
+    // React only to sustained overload. One compile stall or a tab switch
+    // must never decide the quality for a whole route.
+    if(early&&index>0&&samples.length===Math.min(12,windowSize)){
+      const debt=samples.filter(t=>t*target>1800).length;
+      if(debt>=Math.ceil(samples.length*.75)){
+        const severe=samples.filter(t=>t*target>3000).length;
+        index=Math.max(0,index-(severe>=Math.ceil(samples.length*.75)?2:1));
+        reset();hold=settle?4:2;
+        return get();
+      }
+    }
     if(samples.length<windowSize)return get();
     const load=frameStats(samples).p95Ms*target/1000;
     samples.length=0;

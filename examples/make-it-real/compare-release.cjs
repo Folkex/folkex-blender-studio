@@ -267,7 +267,7 @@ async function run(){
           ctx.fillText(d.state().hud,(i+1)*width-230,26);
         }
         if(states[0]!==states[1])throw Error("Simulation or camera drift at "+t);
-        if(!still&&["0.94.0","0.109.0","0.124.0","0.185.0","0.200.0","0.215.0","0.230.0"].includes(labels[1])){
+        if(!still&&["0.94.0","0.109.0","0.124.0","0.185.0","0.200.0","0.215.0","0.230.0","0.245.0"].includes(labels[1])){
           // Sample both rendered halves at identical offsets. The header
           // is outside the measurement and timing passes do no readback.
           function sample(left){
@@ -280,7 +280,7 @@ async function run(){
             return {mean:lum/n,hot:100*white/n};
           }
           const current=sample(width);
-          exposureTrace.push(["0.185.0","0.200.0","0.215.0","0.230.0"].includes(labels[1])?{t,...current,before:sample(0)}:{t,...current});
+          exposureTrace.push(["0.185.0","0.200.0","0.215.0","0.230.0","0.245.0"].includes(labels[1])?{t,...current,before:sample(0)}:{t,...current});
         }
         return surface.toDataURL(still?"image/png":"image/jpeg",.94).split(",")[1];
       };
@@ -981,7 +981,7 @@ async function run(){
     encoder.stdin.end();assert.equal((await done)[0],0);encoder=null;
     const log=cp.execFileSync(ff,["-v","error","-xerror","-i",movie,"-progress","pipe:1","-f","null","-"],{encoding:"utf8"});
     assert.match(log,/frame=480\s/);assert.match(log,/out_time=00:00:20\.000000/);
-    if(["0.94.0","0.109.0","0.124.0","0.185.0","0.200.0","0.215.0","0.230.0"].includes(version))fs.writeFileSync(path.join(out,"trace.json"),
+    if(["0.94.0","0.109.0","0.124.0","0.185.0","0.200.0","0.215.0","0.230.0","0.245.0"].includes(version))fs.writeFileSync(path.join(out,"trace.json"),
       JSON.stringify(await page.evaluate(()=>exposureTrace)));
     const input=await page.evaluate(()=>{
       const d=demos[1],p=d.game.player();d.game.reset();

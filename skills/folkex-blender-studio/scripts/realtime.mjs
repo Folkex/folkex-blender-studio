@@ -67,6 +67,12 @@ export function policy(scene,level,flags,projection={}){
     if(f.surfaceProfile&&projection.detailPixels==null)
       f.surfaceProfile.detailPixels*=[1.18,1.13,1.08][i];
   }
+  if(f.fastStart&&i<3){
+    // Scale only offscreen work. Leave the host drawing buffer, camera,
+    // inputs and overlay at their original resolution.
+    base.sceneScale=i===0?.5:1;
+    base.reflectionScale=[.375,.5625,.75][i];
+  }
   const project=f.pixels&&f.range&&f.compact&&i<3;
   // These example scenes work in metres. A host using other world units
   // converts the returned distances at its boundary, never the pose.
@@ -130,10 +136,10 @@ export function policy(scene,level,flags,projection={}){
 export function realTime({scene,world,renderer,draw,target=60,camera=null,features={}}){
   if(typeof draw!=="function")throw TypeError("Expected a host draw callback");
   const budget=governor({start:"high",ceiling:"high",target});
-  let ended=false,settle=false;
+  let ended=false,settle=false,early=false;
   const cleanups=[];
   const api={
-    get:budget.get,sample:ms=>budget.sample(ms,settle),reset:budget.reset,
+    get:budget.get,sample:ms=>budget.sample(ms,settle,early),reset:budget.reset,
     inspect:p95Ms=>inspectScene(world,{renderer,p95Ms,budgetMs:1000/target}),
     own(layer){
       if(ended||typeof layer?.dispose!=="function")throw TypeError("Need a disposable layer");
@@ -146,6 +152,7 @@ export function realTime({scene,world,renderer,draw,target=60,camera=null,featur
           fov:camera?.getEffectiveFOV?.()??camera?.fov
         });
       settle=!!(q.flags.steadyPass&&q.flags.balance);
+      early=!!(q.flags.fastStart&&q.flags.balance);
       return draw(pose,q.flags,original,level,q);
     },
     dispose(){

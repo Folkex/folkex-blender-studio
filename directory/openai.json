@@ -28,7 +28,7 @@
     "commerce_description": "The skill is free. It offers no purchases and processes no payments."
   },
   "publication": {
-    "release_notes": "Sample the reflection depth at integer texels. Check four neighbours at a hit, filter the colour along a short axis and fade unsupported edges below bridges and rooflines. The separate return probe reads the linear passes, depth and displayed output.",
+    "release_notes": "Respond to sustained overload inside the first twelve samples. Reduce reflection dimensions below Ultra and draw the Low scene at half the canvas width and height before compositing at full output size.",
     "countries": []
   }
 }

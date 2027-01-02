@@ -1,36 +1,36 @@
 {
-  "version": "0.244.0",
-  "source": "current build",
+  "version": "0.245.0",
+  "source": "downloads/make-it-real-gallery.zip",
   "records": [
     {
       "scene": "chase",
-      "start": 3.95,
-      "still": 7.95,
+      "start": 3,
+      "still": 7.6,
       "fps": 30,
       "frames": 240,
-      "png": "717497c95b492b598ce43d68b8411cbc604403d6f722bf8251ff5ca5ed98617d",
-      "mp4": "81aa37cb1950172346a60464fb63d909490ed7f680c4356630b2599e1469466f",
-      "demo": "8ab1713f6420b8ae7c132a4ccdfb5b9edfb4846526547118acaee686d2458c67"
+      "png": "ba3ab9b49d9fe2f2174f0fe521506db18ff28de270f509282e958037f445f93c",
+      "mp4": "57cf4cbc0cf239602a74a7e1b928c08bac250349c40838786f6a9870cf0c82f3",
+      "demo": "3112e12709ad2571ac7f32d77728e12108316b3d4c89a6dd51cd88cbe684472c"
     },
     {
       "scene": "coast",
-      "start": 2.5,
-      "still": 6.5,
+      "start": 0,
+      "still": 2.7,
       "fps": 30,
       "frames": 240,
-      "png": "059a6f52207045931e957a7ddd20ae895f3db4d00782001d469fbd34ef647cb7",
-      "mp4": "2fa4d19c885d471e8c1a4ac5057e4cd06616d3b1da1cb3a34cf9498aaf80456d",
-      "demo": "1c43581f265aab6665a0ddd9eceabdccc052c504558606d1d118d05b07b362aa"
+      "png": "0be742551cfddc569a6a8b007eabfc02e456528e3617f62de660be514f8f1f1e",
+      "mp4": "6a0be7f145dbadeec7e5bd4851038ca0ed75a230dcf5fe351362bf777c6e6e00",
+      "demo": "70a8b3cb15e70c6cf3a086ff78d38127804a5697858140f6aed59fe2ad2cdc6e"
     },
     {
       "scene": "rally",
-      "start": 7.2333333333333325,
-      "still": 11.233333333333333,
+      "start": 6.4,
+      "still": 11.7,
       "fps": 30,
       "frames": 240,
-      "png": "763b7551a1057b548e0bb1324b63a976e0345ce640201ca59b971f25ae04ea57",
-      "mp4": "df7b2861db1cd2bda4c262378ee00aa67b3cd6c56df902322a8bff0b9d49b1b4",
-      "demo": "8b3ed719c0371a402f67089301ee09480dea4a682dde8d2168f0878f72f08433"
+      "png": "902bae4455df06095fe403b083392a88b878f90c092ecea3861dd6293782aa98",
+      "mp4": "f3b71fcc4c1fbb1dccb91d191184c599ac9b1c704ccbf958d2293a7df24465d1",
+      "demo": "7d8108833b7918d43b88def40484b041b08dc23a3b71f19097ecf27451fe56cb"
     }
   ]
 }

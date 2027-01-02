@@ -596,6 +596,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Wind-blown snow around buried stones.** Pass buriedStone through winterRange and snowCut. Lower the instance in world height and preserve its horizontal support and projected road clearance. Bake the soft cap in object space and share the packed positions with the shadow pass. [See 0.238.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v238).
 
+**Short glints between compacted tire tracks.** Share icePores and bareIce between the road surface and the planar reflector. Use the existing pressure, raised rim and polish channels in road space. Keep the reflector gated by the host ice stretch and preserve the underlying tire grip. [See 0.239.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v239).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

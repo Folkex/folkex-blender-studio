@@ -216,6 +216,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.236.0](#v236) | Sheltered autumn crowns at the inlet | [Still](preview/mir-236.png) · [Movie](video/mir-236.mp4?raw=1) | 10.0 → 13.2 |
 | [0.237.0](#v237) | Daylight through the winter firs | [Still](preview/mir-237.png) · [Movie](video/mir-237.mp4?raw=1) | 6.9 → 10.0 |
 | [0.238.0](#v238) | Wind-blown snow around buried stones | [Still](preview/mir-238.png) · [Movie](video/mir-238.mp4?raw=1) | 6.7 → 6.7 |
+| [0.239.0](#v239) | Short glints between compacted tire tracks | [Still](preview/mir-239.png) · [Movie](video/mir-239.mp4?raw=1) | 13.3 → 10.0 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -12669,5 +12670,95 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `buriedStone` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check238 fcf43adf7978 0.238.0 12.8 buriedStone`.
 
 ![Wind-blown snow around buried stones at 12.8 s, 0.237.0 left and 0.238.0 right](preview/mir-238.png)
+
+</details>
+
+<a id="v239"></a>
+
+## 0.239.0 · Short glints between compacted tire tracks
+
+[![Original and fully enhanced rally](preview/mir-239-before-after.png)](video/mir-239-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-239-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-239.mp4?raw=1)** · 0.238.0 → 0.239.0 · Still at 10.4 s.
+
+Separated the polished patches from the dry centre of the tread and softened the white raised rims. The reflected bumper breaks up as the wheels leave the ice. Follow the wet transition from 9.5 to 11.24 s. Compare the bumper and the raised rim with spray disabled. At 12.8 s check that the exit restores dry tread and that the steering still matches.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.238.0 | 6.7 | 13.3 | 24 / 2946 | 3,065,260 | 322 | 74.2% |
+| 0.239.0 | 6.6 | 10.0 | 3 / 3650 | 3,065,260 | 322 | 64.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 10.4 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.238.0 | 1 | 6.6 | 10.0 | 13 / 3327 | 76.3% |
+| 0.238.0 | 2 | 6.7 | 13.3 | 34 / 2810 | 79.5% |
+| 0.238.0 | 3 | 6.7 | 13.3 | 24 / 2946 | 74.2% |
+| 0.239.0 | 1 | 6.6 | 10.0 | 9 / 3280 | 75.3% |
+| 0.239.0 | 2 | 6.6 | 10.0 | 3 / 3650 | 64.0% |
+| 0.239.0 | 3 | 6.7 | 10.1 | 15 / 2977 | 73.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.0 ms (819 frames) · Medium 10.0 ms (694 frames) · High 10.2 ms (662 frames) · Ultra 13.4 ms (536 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 10.1 ms with 13 late intervals in 3418. Tier counts {'high': 3418}.
+
+[8.1 s](preview/mir-239-at-8.1.png) · [9.5 s](preview/mir-239-at-9.5.png) · [11.24 s](preview/mir-239-at-11.24.png) · [12 s](preview/mir-239-at-12.png) · [12.8 s](preview/mir-239-at-12.8.png) · [matte 9.5 s](preview/mir-239-matte-9.5.png) · [matte 10.4 s](preview/mir-239-matte-10.4.png) · [matte 11.24 s](preview/mir-239-matte-11.24.png) · [matte 12.8 s](preview/mir-239-matte-12.8.png) · [sharp 9.5 s](preview/mir-239-sharp-9.5.png) · [sharp 10.4 s](preview/mir-239-sharp-10.4.png) · [sharp 11.24 s](preview/mir-239-sharp-11.24.png) · [sharp 12.8 s](preview/mir-239-sharp-12.8.png) · [dry 9.5 s](preview/mir-239-dry-9.5.png) · [dry 10.4 s](preview/mir-239-dry-10.4.png) · [dry 11.24 s](preview/mir-239-dry-11.24.png) · [dry 12.8 s](preview/mir-239-dry-12.8.png)
+
+At 10.4 s, 67,108 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Rally held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 13 registered owners. Counts do not measure total GPU memory.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 10 input colour channels (peak 0.000976562) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 0 and for a restored switch was 0.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 16.7, frostShelves 13.4, reflection 13.4, shadows 10, spray 10.1, blur 10.1, floeRelief 10.1, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.239 on this route · [High pair](preview/mir-239-from-230.png) · [20-second replay](video/mir-239-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 10.0, 10.0, 13.3, 20.1, 13.3, 13.4 ms. Machine load can differ between passes.
+
+Across both Auto passes 11 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 33.3 ms, p95 36.6 ms over 604 intervals. Hardware measurements include system load.
+
+Matched 960 × 540 High images excluding the header. Counts cover the whole output, including indirect shading and motion. They measure visible change and cannot be read as the physical area of ice. The matte, sharp and dry views below turn off reflection, motion blur and snow spray respectively.
+
+| Time (s) | Pixels with RGB change over four levels | Largest channel step |
+| --- | ---: | ---: |
+| 8.1 | 2,094 | 42 |
+| 9.5 | 63,324 | 169 |
+| 10.4 | 67,108 | 118 |
+| 11.24 | 61,135 | 125 |
+| 12.8 | 1,037 | 35 |
+| 16.7 | 1,940 | 118 |
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 10 / 3338 | high 3338 | 2,006,528 |
+| 40 | 13.3 | 34 / 2862 | high 2862 | 2,006,528 |
+| 60 | 10.1 | 28 / 3051 | high 3051 | 2,006,528 |
+| 80 | 10.1 | 18 / 3234 | high 3234 | 2,006,528 |
+| 100 | 13.4 | 33 / 2392 | high 2392 | 2,006,528 |
+| 120 | 13.3 | 29 / 2679 | high 2679 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `icePores` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check239 51571355fb70 0.239.0 10.4 icePores`.
+
+![Short glints between compacted tire tracks at 10.4 s, 0.238.0 left and 0.239.0 right](preview/mir-239.png)
 
 </details>

@@ -24455,5 +24455,155 @@ export const releases=[
         "frames": 699
       }
     ]
+  },
+  {
+    "id": "239",
+    "topic": "Ice Run",
+    "name": "Short glints between compacted tire tracks",
+    "demo": "rally",
+    "time": 10.4,
+    "release": "0.239.0",
+    "before": "0.238.0",
+    "after": "0.239.0",
+    "note": "Separated the polished patches from the dry centre of the tread and softened the white raised rims. The reflected bumper breaks up as the wheels leave the ice.",
+    "tip": "Follow the wet transition from 9.5 to 11.24 s. Compare the bumper and the raised rim with spray disabled. At 12.8 s check that the exit restores dry tread and that the steering still matches.",
+    "base": "51571355fb70",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.3,
+        "overBudget": 24,
+        "frames": 2946
+      },
+      {
+        "medianMs": 6.6,
+        "p95Ms": 10,
+        "overBudget": 3,
+        "frames": 3650
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 13,
+          "frames": 3327,
+          "systemBusy": 76.3
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 34,
+          "frames": 2810,
+          "systemBusy": 79.5
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 24,
+          "frames": 2946,
+          "systemBusy": 74.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 9,
+          "frames": 3280,
+          "systemBusy": 75.3
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 3,
+          "frames": 3650,
+          "systemBusy": 64
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 10.1,
+          "overBudget": 15,
+          "frames": 2977,
+          "systemBusy": 73.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 322,
+        "triangles": 3065260,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 322,
+        "triangles": 3065260,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 3418
+      },
+      "intervals": 3418,
+      "median": 6.6,
+      "p95": 10.1,
+      "missed": 13
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10,
+        "frames": 819
+      },
+      {
+        "level": "medium",
+        "p95Ms": 10,
+        "frames": 694
+      },
+      {
+        "level": "high",
+        "p95Ms": 10.2,
+        "frames": 662
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 13.4,
+        "frames": 536
+      }
+    ]
   }
 ];

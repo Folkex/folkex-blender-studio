@@ -1,5 +1,5 @@
 {
-  "version": "0.238.0",
+  "version": "0.239.0",
   "source": "current build",
   "records": [
     {
@@ -24,13 +24,13 @@
     },
     {
       "scene": "rally",
-      "start": 8.8,
-      "still": 12.8,
+      "start": 6.4,
+      "still": 10.4,
       "fps": 30,
       "frames": 240,
-      "png": "c2d1b8566a6f0154c9fcb27c1e185096c2ad6aabdc8259b265f1c64c5c53d5dd",
-      "mp4": "81d96106689a7b9b75ade065dd9a9c20f2d3df4c552f32f1733a340213c712fe",
-      "demo": "f4f8ffc9a0701b7af98abb0d89df4b67157de112214b8e8b8a79a74ce40f3088"
+      "png": "8b76e5d7eb0333991dc830a59ff884588e37d54bd4c5f9b1f430dc6e1581ab33",
+      "mp4": "ee9609392aa56da8d0910bd51000c23a1fde75c8806ef0e41dd1fff32ee652b7",
+      "demo": "008a6112385269d3ddf3db6dcfd3951c6cc493d30d26ce187c4388b5d5226e7e"
     }
   ]
 }

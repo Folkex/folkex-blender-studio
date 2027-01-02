@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.239.0 · Short glints between compacted tire tracks · 2 January 2027
+
+- Separated the polished patches from the dry centre of the tread and softened the white raised rims. The reflected bumper breaks up as the wheels leave the ice.
+- [Matched image, film and timings](docs/interactive.md#v239).
+
 ## 0.238.0 · Wind-blown snow around buried stones · 2 January 2027
 
 - Partially buried the winter rocks according to their local height. One side catches soft snow and the exposed facet loses its rigid cap. The same wind breaks up the high white range.

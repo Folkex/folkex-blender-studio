@@ -140,3 +140,11 @@ test("shadow fill stays bounded under a grazing key",async()=>{
   assert.ok(lightBalance(.4).shade>.8);
   assert.throws(()=>lightBalance(NaN));
 });
+
+test("ice openings use wheel contact without a moving screen pattern",async()=>{
+  const {iceReliefGLSL}=await import("../skills/folkex-blender-studio/scripts/winter.mjs");
+  const mask=iceReliefGLSL.split("float bareIce")[1].split("float packedCrust")[0];
+  for(const p of ["pressure.x","pressure.y","pressure.z","relief.z"])assert.ok(mask.includes(p));
+  assert.doesNotMatch(mask,/gl_FragCoord|cameraPosition|uTime/);
+  assert.ok(iceReliefGLSL.includes("exposed*=bareIce(road,stateIce,field)"));
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.244.0 · Depth support for channel reflections · 2 January 2027
+
+- Sample the reflection depth at integer texels. Check four neighbours at a hit, filter the colour along a short axis and fade unsupported edges below bridges and rooflines. The separate return probe reads the linear passes, depth and displayed output.
+- [Matched image, film and timings](docs/interactive.md#v244).
+
 ## 0.243.0 · Stepped terraces and stone quay caps · 2 January 2027
 
 - Lateral steps, narrow runoff channels and planting beds separate the service side of the podiums from the long banks. Inset skirts support segmented coping stones at the water.

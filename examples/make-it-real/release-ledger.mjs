@@ -25205,5 +25205,155 @@ export const releases=[
         "frames": 764
       }
     ]
+  },
+  {
+    "id": "244",
+    "topic": "Port flight",
+    "name": "Depth support for channel reflections",
+    "demo": "coast",
+    "time": 6.5,
+    "release": "0.244.0",
+    "before": "0.243.0",
+    "after": "0.244.0",
+    "note": "Sample the reflection depth at integer texels. Check four neighbours at a hit, filter the colour along a short axis and fade unsupported edges below bridges and rooflines. The separate return probe reads the linear passes, depth and displayed output.",
+    "tip": "Follow the bridge at 6.5 s and the reflection at 7 s. Return from 13 s. Check the edge of the open sea at 17 s with and without reflection.",
+    "base": "8424743d0ff6",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4431
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4521
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4816,
+          "systemBusy": 28.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4431,
+          "systemBusy": 27.7
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4232,
+          "systemBusy": 31.2
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4489,
+          "systemBusy": 32.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4521,
+          "systemBusy": 29.9
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4258,
+          "systemBusy": 27
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 341,
+        "triangles": 1472134,
+        "estimatedImmutable2DMiB": 40.69
+      },
+      {
+        "draws": 341,
+        "triangles": 1472134,
+        "estimatedImmutable2DMiB": 40.69
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 4002
+      },
+      "intervals": 4002,
+      "median": 3.4,
+      "p95": 6.8,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.5,
+        "frames": 1131
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 992
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.7,
+        "frames": 788
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 679
+      }
+    ]
   }
 ];

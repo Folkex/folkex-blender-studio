@@ -1841,7 +1841,7 @@ export function channelWater(T,renderer,w,h){
   const target=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(w,h)});
   const u={contact:{value:false},wakes:{value:Array.from({length:6},()=>new T.Vector3())},
     t:{value:0},colour:{value:target.texture},depthMap:{value:target.depthTexture},
-    bankCurrent:{value:false},crossSwell:{value:false},waveFetch:{value:false},fetchWaves:{value:false},surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
+    channelReturn:{value:false},bankCurrent:{value:false},crossSwell:{value:false},waveFetch:{value:false},fetchWaves:{value:false},surf:{value:false},ripples:{value:false},ssr:{value:false},clip:{value:new T.Vector2()}};
   const plane=new T.Mesh(flat,new T.ShaderMaterial({uniforms:u,
     vertexShader:swell+coastalSea+`varying vec3 wp;void main(){
       wp=(modelMatrix*vec4(position,1.)).xyz;
@@ -1849,7 +1849,7 @@ export function channelWater(T,renderer,w,h){
       gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
     }`,
     fragmentShader:swell+coastalSea+crest+`varying vec3 wp;
-      uniform sampler2D depthMap,colour;uniform bool ripples,ssr,contact,waveFetch,crossSwell,bankCurrent;
+      uniform sampler2D depthMap,colour;uniform bool ripples,ssr,contact,waveFetch,crossSwell,bankCurrent,channelReturn;
       uniform vec3 wakes[6];
       uniform vec2 clip;uniform mat4 projectionMatrix;
       void main(){
@@ -1939,21 +1939,45 @@ export function channelWater(T,renderer,w,h){
         vec3 reflected=sky;
         if(ssr){
           vec3 start=(viewMatrix*vec4(wp,1.)).xyz,dir=mat3(viewMatrix)*r;
+          // Nearest depth and explicit base-level colour avoid implicit
+          // derivatives inside the divergent reflection search.
+          ivec2 extent=textureSize(depthMap,0);
           for(int i=1;i<=30;i++){
             float fi=float(i);
             vec3 p=start+dir*(fi*1.1+fi*fi*.38);
             vec4 q=projectionMatrix*vec4(p,1.);
+            if(channelReturn&&q.w<=.001)break;
             vec2 uv=.5+.5*q.xy/q.w;
             float edge=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
             if(edge<=0.||q.w<=0.)break;
-            float z=texture2D(depthMap,uv).x;
+            ivec2 cell=clamp(ivec2(uv*vec2(extent)),ivec2(0),extent-1);
+            float z=channelReturn?texelFetch(depthMap,cell,0).x:texture2D(depthMap,uv).x;
             float hit=-p.z-clip.x*clip.y/(clip.y-z*(clip.y-clip.x));
             if(hit>=0.&&hit<4.+fi*.86&&z<.99999){
               float blend=smoothstep(.0,fetchWaves?.133:.085,edge);
               if(fetchWaves)blend*=1.-smoothstep(.58,1.,hit/(4.+fi*.86));
               if(waveFetch)blend*=smoothstep(.003,.087,edge)*(1.-.37*wall-.17*wash);
               blend*=1.-churn;
-              reflected=mix(sky,texture2D(colour,uv).rgb,blend);break;
+              if(channelReturn){
+                // The nearest ray can graze a roof or a bridge. Reject
+                // unsupported depth at a silhouette and soften long hits.
+                ivec2 nearCell=clamp(cell,ivec2(1),extent-2);
+                vec2 side=vec2(texelFetch(depthMap,nearCell+ivec2(-1,0),0).x,
+                               texelFetch(depthMap,nearCell+ivec2(1,0),0).x);
+                vec2 up=vec2(texelFetch(depthMap,nearCell+ivec2(0,-1),0).x,
+                             texelFetch(depthMap,nearCell+ivec2(0,1),0).x);
+                vec4 neighbours=vec4(side,up);
+                vec4 relative=abs(neighbours-vec4(z))/max(1.-z,.00001);
+                float support=dot(1.-smoothstep(vec4(.04),vec4(.28),relative),vec4(.25));
+                float foot=smoothstep(0.,.16+.047*fi,hit);
+                float falloff=1.-smoothstep(17.,30.,fi);
+                blend*=foot*falloff*support*support;
+                vec2 axis=vec2(.36,.68)/vec2(extent);
+                vec3 plate=.5*textureLod(colour,uv,0.).rgb+
+                  .25*(textureLod(colour,uv+axis,0.).rgb+textureLod(colour,uv-axis,0.).rgb);
+                reflected=mix(sky,plate,clamp(blend,0.,1.));
+              }else reflected=mix(sky,texture2D(colour,uv).rgb,blend);
+              break;
             }
           }
         }
@@ -1988,6 +2012,7 @@ export function channelWater(T,renderer,w,h){
   return {plane,prepare(scene,camera,time,e,quality=2,scale=1){
     const width=Math.round(w*scale),height=Math.round(h*scale);
     if(e.reflections&&target.width!==width)target.setSize(width,height);
+    u.channelReturn.value=!!e.channelReturn;
     u.bankCurrent.value=!!(e.bankCurrent&&e.crossSwell);
     u.crossSwell.value=!!(e.crossSwell&&e.waveFetch&&e.surf&&e.waves);
     u.waveFetch.value=!!(e.waveFetch&&e.surf&&e.waves);

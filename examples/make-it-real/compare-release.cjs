@@ -341,7 +341,7 @@ async function run(){
     },{effect,time});
     console.log(device,prior,version,proof);
     assert.ok(proof.diff&&proof.restored&&proof.tests.every(row=>row[1]&&row[2]));check();
-    const checkpoints={chase:[.4,2.6,4.9,5.75,6,6.25,7.35,7.7,7.95,8.4,9.1,9.8,10.2,12,13.8,14.25,14.7,16.7,19.25],rally:[5,8.1,9.5,10.4,11.24,12,12.8,16.7],coast:[.6,.86,1.5,2.55,3.9,5.8,6.5,7.7,9.1,11.5,17]};
+    const checkpoints={chase:[.4,2.6,4.9,5.75,6,6.25,7.35,7.7,7.95,8.4,9.1,9.8,10.2,12,13.8,14.25,14.7,16.7,19.25],rally:[5,8.1,9.5,10.4,11.24,12,12.8,16.7],coast:[.6,.86,1.5,2.55,3.9,5.8,6.5,7,7.7,9.1,11.5,17]};
     for(const t of checkpoints[scene]){
       if(t===time)continue;
       const frame=await page.evaluate(t=>drawPair(t,960,true),t);
@@ -667,9 +667,9 @@ async function run(){
       });
       fs.writeFileSync(path.join(out,"review.png"),Buffer.from(sheet,"base64"));
     }
-    if(effect==="footSilt"||effect==="splashBand"||["bankCurrent","crossSwell"].includes(effect)){
+    if(effect==="footSilt"||effect==="splashBand"||["channelReturn","bankCurrent","crossSwell"].includes(effect)){
       const controls=scene==="chase"?["river"]:["reflections"];
-      const picks=scene==="chase"?(effect==="footSilt"?[8.4,14.25,16.7]:[7.95,16.7]):["bankCurrent","crossSwell"].includes(effect)?[6.5,17]:[.6,.86,1.5];
+      const picks=scene==="chase"?(effect==="footSilt"?[8.4,14.25,16.7]:[7.95,16.7]):["channelReturn","bankCurrent","crossSwell"].includes(effect)?(effect==="channelReturn"?[6.5,7,17]:[6.5,17]):[.6,.86,1.5];
       for(const t of picks)for(const feature of controls){
         const data=await page.evaluate(({t,feature})=>{
           const box=views[1].ownerDocument.querySelector('#layers input[name="'+feature+'"]');

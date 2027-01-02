@@ -221,6 +221,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.241.0](#v241) | Rounded office wings and split towers | [Still](preview/mir-241.png) · [Movie](video/mir-241.mp4?raw=1) | 6.8 → 6.8 |
 | [0.242.0](#v242) | Occupied floors and dark service belts | [Still](preview/mir-242.png) · [Movie](video/mir-242.mp4?raw=1) | 16.6 → 13.3 |
 | [0.243.0](#v243) | Stepped terraces and stone quay caps | [Still](preview/mir-243.png) · [Movie](video/mir-243.mp4?raw=1) | 6.7 → 6.7 |
+| [0.244.0](#v244) | Depth support for channel reflections | [Still](preview/mir-244.png) · [Movie](video/mir-244.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -13106,5 +13107,120 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quaySteps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check243 d16be39b9eff 0.243.0 9.1 quaySteps`.
 
 ![Stepped terraces and stone quay caps at 9.1 s, 0.242.0 left and 0.243.0 right](preview/mir-243.png)
+
+</details>
+
+<a id="v244"></a>
+
+## 0.244.0 · Depth support for channel reflections
+
+[![Original and fully enhanced coast](preview/mir-244-before-after.png)](video/mir-244-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-244-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-244.mp4?raw=1)** · 0.243.0 → 0.244.0 · Still at 6.5 s.
+
+Sample the reflection depth at integer texels. Check four neighbours at a hit, filter the colour along a short axis and fade unsupported edges below bridges and rooflines. The separate return probe reads the linear passes, depth and displayed output. Follow the bridge at 6.5 s and the reflection at 7 s. Return from 13 s. Check the edge of the open sea at 17 s with and without reflection.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.243.0 | 3.4 | 6.7 | 0 / 4431 | 1,472,134 | 341 | 27.7% |
+| 0.244.0 | 3.4 | 6.7 | 0 / 4521 | 1,472,134 | 341 | 29.9% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 6.5 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 40.7 → 40.7 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.243.0 | 1 | 3.4 | 6.7 | 0 / 4816 | 28.6% |
+| 0.243.0 | 2 | 3.4 | 6.7 | 0 / 4431 | 27.7% |
+| 0.243.0 | 3 | 3.4 | 6.7 | 0 / 4232 | 31.2% |
+| 0.244.0 | 1 | 3.4 | 6.7 | 0 / 4489 | 32.2% |
+| 0.244.0 | 2 | 3.4 | 6.7 | 0 / 4521 | 29.9% |
+| 0.244.0 | 3 | 3.4 | 6.7 | 0 / 4258 | 27.0% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.5 ms (1131 frames) · Medium 6.7 ms (992 frames) · High 6.7 ms (788 frames) · Ultra 10.0 ms (679 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.8 ms with 0 late intervals in 4002. Tier counts {'high': 4002}.
+
+[5.8 s](preview/mir-244-at-5.8.png) · [7 s](preview/mir-244-at-7.png) · [7.7 s](preview/mir-244-at-7.7.png) · [17 s](preview/mir-244-at-17.png) · [without reflection at 6.5 s](preview/mir-244-without-reflections-6.5.png) · [without reflection at 7 s](preview/mir-244-without-reflections-7.png) · [without reflection at 17 s](preview/mir-244-without-reflections-17.png)
+
+At 6.5 s, 14,679 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Coast cold repeat in a fresh browser recorded 13 s changed 31 channels, peak 1, first byte 1195870, PNG equality false. Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 31 registered owners. Counts do not measure total GPU memory.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 31 channels, peak 1, first byte 1195870, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 258 input colour channels (peak 0.00195312) and 10 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 6.8, skyBlocks 6.7, reflections 6.7, portLight 6.7, screenTrees 6.8, gableYards 6.7, streetLinks 6.8, baySections 6.7, all 6.8. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.244 on this route · [High pair](preview/mir-244-from-230.png) · [20-second replay](video/mir-244-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 6.7, 6.7, 6.8, 6.8, 10.0, 9.9 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 63.0 ms, p95 130.0 ms over 321 intervals. Hardware measurements include system load.
+
+### Seven-second frame after a jump to 13 seconds
+
+Each row starts its own offline Chrome process. Cycle Low, Medium, High, Ultra and High. Capture the first frame at 7 s or warm that pose for 40 redraws. Switch to original, jump to 13 s and return to 7 s. The pose must match. The table records changed components and the largest absolute step. The first four columns use floating-point units. The last uses 8-bit output levels. Depth values are normalized device depth. Both depth copies must contain a nonconstant range. These readbacks run apart from all timing tests. The separate preset test also toggles every layer.
+
+| Version and run | Reflection RGB+A | Reflection depth | Scene RGB+A | Scene depth | Output |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.243 cold 1 | 65 / 0.000976562 | 0 / 0 | 1573 / 0.0786133 | 0 / 0 | 92 / 14 |
+| 0.243 cold 2 | 233 / 0.00195312 | 0 / 0 | 1980 / 0.0786133 | 0 / 0 | 112 / 14 |
+| 0.243 cold 3 | 233 / 0.00195312 | 0 / 0 | 1980 / 0.0786133 | 0 / 0 | 112 / 14 |
+| 0.243 warm 1 | 276 / 0.00195312 | 0 / 0 | 2202 / 0.0786133 | 0 / 0 | 122 / 14 |
+| 0.243 warm 2 | 278 / 0.00195312 | 0 / 0 | 2205 / 0.0786133 | 0 / 0 | 122 / 14 |
+| 0.243 warm 3 | 233 / 0.00195312 | 0 / 0 | 1980 / 0.0786133 | 0 / 0 | 112 / 14 |
+| 0.244 cold 1 | 10 / 0.000976562 | 0 / 0 | 17 / 0.00195312 | 0 / 0 | 1 / 1 |
+| 0.244 cold 2 | 278 / 0.00195312 | 0 / 0 | 899 / 0.00195312 | 0 / 0 | 41 / 1 |
+| 0.244 cold 3 | 276 / 0.00195312 | 0 / 0 | 895 / 0.00195312 | 0 / 0 | 41 / 1 |
+| 0.244 warm 1 | 233 / 0.00195312 | 0 / 0 | 1875 / 0.0197754 | 0 / 0 | 84 / 3 |
+| 0.244 warm 2 | 278 / 0.00195312 | 0 / 0 | 2098 / 0.0197754 | 0 / 0 | 94 / 3 |
+| 0.244 warm 3 | 233 / 0.00195312 | 0 / 0 | 1875 / 0.0197754 | 0 / 0 | 84 / 3 |
+
+The sampled reflection dimensions were low off, medium 600 × 338, high 780 × 439, ultra 960 × 540. The reflection renders on each enabled draw. The scene output remains 1280 × 720.
+
+In 0.243 an immediate redraw after the return changed 0 output channels across six runs. The largest step was 0.
+
+In 0.244 an immediate redraw after the return changed 0 output channels across six runs. The largest step was 0.
+
+0.243 cold. Exact output on 0 of 3 returns. The largest displayed step was 14. Both depth images matched throughout. The first observed difference was in the reflection pass.
+
+0.243 warm. Exact output on 0 of 3 returns. The largest displayed step was 14. Both depth images matched throughout. The first observed difference was in the reflection pass.
+
+0.244 cold. Exact output on 0 of 3 returns. The largest displayed step was 1. Both depth images matched throughout. The first observed difference was in the reflection pass.
+
+0.244 warm. Exact output on 0 of 3 returns. The largest displayed step was 3. Both depth images matched throughout. The first observed difference was in the reflection pass.
+The 0.243 diagnostic reproduced the same 14-level output peak in all six starts. The largest displayed change was at pixel (797, 634) from the top left. Both depth copies matched exactly. In a separate 0.243 run, six successive still redraws matched until the original view was shown. The first change already appeared when switching back at 7 s, before the time jump. A second run repeated this ordering. The change does not require motion to occur. The first measurable variation in the reflection colour is smaller than the subsequent scene variation. The water filter targets amplification at a silhouette. These observations do not establish a driver cause or eliminate all first-frame differences. The warm depth probe draws 40 frames before reading back, while the separate exact image check captures each warm-up frame.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 6.7 | 8 / 3793 | high 3793 | 23,887,788 |
+| 40 | 6.7 | 0 / 4078 | high 4078 | 23,887,788 |
+| 60 | 6.8 | 0 / 3929 | high 3929 | 23,887,788 |
+| 80 | 6.8 | 0 / 3918 | high 3918 | 23,887,788 |
+| 100 | 6.7 | 0 / 3935 | high 3935 | 23,887,788 |
+| 120 | 6.8 | 0 / 3877 | high 3877 | 23,887,788 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `channelReturn` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check244 8424743d0ff6 0.244.0 6.5 channelReturn`.
+
+![Depth support for channel reflections at 6.5 s, 0.243.0 left and 0.244.0 right](preview/mir-244.png)
 
 </details>

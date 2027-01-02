@@ -606,6 +606,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Stepped terraces and stone quay caps.** Feed quayAccess into quaySteps. Attach two instanced batches under portWork so each bank culls separately. Keep the existing inclined slabs and test the approach at both the curb and the doorway. [See 0.243.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v243).
 
+**Depth support for channel reflections.** Enable channelReturn on the coastal water pass with a depth texture and SSR. Keep its depth and base colour at the same dimensions. Run verify-water-return.cjs on an extracted gallery and again with --warmup. Never perform the readbacks in the live rendering loop. [See 0.244.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v244).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

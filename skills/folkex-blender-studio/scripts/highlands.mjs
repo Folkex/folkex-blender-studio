@@ -749,17 +749,51 @@ export function winterRange(T,center,heightAt,seed=342){
     rime.setXYZ(i,pigment,pigment*1.07,pigment*1.17);
   }
   drift.computeVertexNormals();drift.computeBoundingSphere();
+  // Redistribute snow in the lee of the rock. Lower in world Y only,
+  // retaining the packed horizontal footprint against the track.
+  const bankSnow=drift.clone(),frost=bankSnow.attributes.position,ice=bankSnow.attributes.color;
+  for(let i=0;i<frost.count;i++){
+    const x=frost.getX(i),y=frost.getY(i),z=frost.getZ(i);
+    const load=f(2.25*x-.47*z,z*1.53+.3);
+    const lee=Math.max(0,Math.min(1,.65+.73*x-.21*z));
+    const snow=Math.max(0,Math.min(1,(y+.56*load+.31*lee-.41)*2.47));
+    frost.setY(i,y-.09*(1-lee)+snow*(.19*lee-.046)+.04*(load-.5));
+    const value=.041+.062*load+snow*(.63+.19*load);
+    ice.setXYZ(i,value*.96,value*1.015,value*1.11);
+  }
+  bankSnow.computeVertexNormals();bankSnow.computeBoundingSphere();
+  const buried=packed.slice();
+  for(let i=0;i<banks.count;i++){
+    const j=16*i,z=buried[j+14];
+    buried[j+13]-=(.11+.24*f(z*.21,13))*Math.hypot(buried[j+4],buried[j+5],buried[j+6]);
+  }
+  for(const fold of folds){
+    const g=fold.scoured.clone(),v=g.attributes.position,col=g.attributes.color;
+    for(let j=0;j<v.count;j++){
+      const x=v.getX(j),y=v.getY(j),d=-v.getZ(j);
+      const gain=Math.min(1,Math.max(0,(y-29)/70));
+      const lee=f((x-.64*d)/37,d/64);
+      const rib=Math.abs(Math.sin(.09*d+.061*x+.43*lee));
+      v.setY(j,y+gain*(11*lee-15*rib**4));
+      for(let k=0;k<3;k++){
+        const id=j*3+k;
+        col.array[id]*=1-gain*(.25*lee+.17*rib);
+      }
+    }
+    g.computeVertexNormals();g.computeBoundingSphere();
+    fold.windward=g;
+  }
   const second=rearRange(T,center,"snow");root.add(second.root);
-  return {root,stone,update(active,local=false,erosion=false,overlap=false,scour=false){
+  return {root,stone,update(active,local=false,erosion=false,overlap=false,scour=false,burial=false){
     second.root.visible=!!overlap;
-    for(const f of folds)f.face.geometry=overlap&&erosion?(scour?f.scoured:f.shaped):erosion?f.etched:f.original;
-    const choice=active?(local?(scour?drift:split):cap):g;
+    for(const f of folds)f.face.geometry=overlap&&erosion?(scour?(burial?f.windward:f.scoured):f.shaped):erosion?f.etched:f.original;
+    const choice=active?(local?(scour?(burial?bankSnow:drift):split):cap):g;
     if(choice!==banks.geometry){
-      banks.instanceMatrix.array.set(choice===split||choice===drift?packed:oldMatrices);banks.instanceMatrix.needsUpdate=true;
+      banks.instanceMatrix.array.set(choice===bankSnow?buried:choice===split||choice===drift?packed:oldMatrices);banks.instanceMatrix.needsUpdate=true;
     }
     if(choice!==banks.geometry){banks.geometry=choice;banks.boundingSphere=null}
   },dispose(){
-    root.removeFromParent();for(const f of folds){f.original.dispose();f.etched.dispose();f.shaped.dispose();f.scoured.dispose()}second.dispose();drift.dispose();
+    root.removeFromParent();for(const f of folds){f.original.dispose();f.etched.dispose();f.shaped.dispose();f.scoured.dispose();f.windward.dispose()}second.dispose();bankSnow.dispose();drift.dispose();
     g.dispose();cap.dispose();split.dispose();banks.dispose();stone.dispose();cliff.dispose();
   }};
 }
@@ -1684,12 +1718,16 @@ export function snowCut(T,centre,heightAt,stone,trunks=[]){
   root.castShadow=root.receiveShadow=true;root.visible=false;root.frustumCulled=false;
   root.name="Exposed winter cut";
   let last=-1;
-  return {root,slots,update(d,on){
+  return {root,slots,update(d,on,burial=false){
     root.visible=!!on;
-    const bin=Math.floor(d/16);
-    if(!on||last===bin)return;
-    last=bin;let i=0;
-    for(const a of slots)if(a.s>bin*16-31&&a.s<bin*16+229)root.setMatrixAt(i++,a.m);
+    const bin=Math.floor(d/16),key=bin*2+Number(burial);
+    if(!on||last===key)return;
+    last=key;let i=0;
+    for(const a of slots)if(a.s>bin*16-31&&a.s<bin*16+229){
+      root.setMatrixAt(i,a.m);
+      if(burial)root.instanceMatrix.array[16*i+13]-=(.12+.24*noise(a.s*.18,7))*a.m.elements[5];
+      i++;
+    }
     root.count=i;root.instanceMatrix.needsUpdate=true;
   },dispose(){root.removeFromParent();g.dispose();root.dispose()}};
 }

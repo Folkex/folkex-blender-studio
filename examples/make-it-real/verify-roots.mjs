@@ -96,6 +96,19 @@ for(const {m} of cut.slots){
 bed.geometry.setDrawRange(0,Infinity);
 console.log({blocks:cut.slots.length,shallowest,clearance,closest});
 assert.ok(shallowest>0&&clearance>=5.93&&closest>0);
+for(const d of [30,200,420,600]){
+  cut.update(d,true,false);
+  const first=cut.root.instanceMatrix.array.slice(0,16*cut.root.count);
+  cut.update(d,true,true);
+  assert.equal(16*cut.root.count,first.length);
+  for(let j=0;j<first.length;j++){
+    const b=cut.root.instanceMatrix.array[j];
+    if(j%16===13)assert.ok(b<first[j]);
+    else assert.equal(b,first[j]);
+  }
+  cut.update(d,true,false);
+  assert.deepEqual(first,cut.root.instanceMatrix.array.slice(0,first.length));
+}
 
 // Test both meshes on the actual winter bank, including the buried
 // first and last rows at a break. Each section spans one longitudinal metre.

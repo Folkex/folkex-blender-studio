@@ -215,6 +215,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.235.0](#v235) | Sheltered groves and open drainage channels | [Still](preview/mir-235.png) · [Movie](video/mir-235.mp4?raw=1) | 13.4 → 13.3 |
 | [0.236.0](#v236) | Sheltered autumn crowns at the inlet | [Still](preview/mir-236.png) · [Movie](video/mir-236.mp4?raw=1) | 10.0 → 13.2 |
 | [0.237.0](#v237) | Daylight through the winter firs | [Still](preview/mir-237.png) · [Movie](video/mir-237.mp4?raw=1) | 6.9 → 10.0 |
+| [0.238.0](#v238) | Wind-blown snow around buried stones | [Still](preview/mir-238.png) · [Movie](video/mir-238.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -12585,5 +12586,88 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `needleFans` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check237 a8aceb445623 0.237.0 5 needleFans`.
 
 ![Daylight through the winter firs at 5 s, 0.236.0 left and 0.237.0 right](preview/mir-237.png)
+
+</details>
+
+<a id="v238"></a>
+
+## 0.238.0 · Wind-blown snow around buried stones
+
+[![Original and fully enhanced rally](preview/mir-238-before-after.png)](video/mir-238-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-238-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-238.mp4?raw=1)** · 0.237.0 → 0.238.0 · Still at 12.8 s.
+
+Partially buried the winter rocks according to their local height. One side catches soft snow and the exposed facet loses its rigid cap. The same wind breaks up the high white range. Follow the near rock edges at 8.1 s and 12 s. Look past the left trees at 12.8 s for the revised mountain outline and compare with the neutral views.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.237.0 | 3.4 | 6.7 | 0 / 4953 | 2,318,082 | 253 | 38.4% |
+| 0.238.0 | 3.3 | 6.7 | 0 / 5263 | 2,318,082 | 253 | 32.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 12.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.237.0 | 1 | 3.3 | 6.7 | 0 / 5419 | 33.6% |
+| 0.237.0 | 2 | 3.4 | 6.7 | 0 / 4953 | 38.4% |
+| 0.237.0 | 3 | 3.4 | 6.7 | 4 / 4900 | 37.0% |
+| 0.238.0 | 1 | 3.3 | 6.7 | 0 / 5179 | 37.0% |
+| 0.238.0 | 2 | 3.3 | 6.7 | 0 / 5263 | 32.0% |
+| 0.238.0 | 3 | 3.4 | 6.7 | 0 / 4814 | 37.7% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.6 ms (1123 frames) · Medium 6.8 ms (830 frames) · High 10.0 ms (793 frames) · Ultra 10.0 ms (699 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.8 ms with 0 late intervals in 4583. Tier counts {'high': 4583}.
+
+[8.1 s](preview/mir-238-at-8.1.png) · [10.4 s](preview/mir-238-at-10.4.png) · [12 s](preview/mir-238-at-12.png) · [16.7 s](preview/mir-238-at-16.7.png) · [clay 8.1 s before](preview/mir-238-clay-8.1-0.png) · [clay 8.1 s after](preview/mir-238-clay-8.1-1.png) · [clay 12 s before](preview/mir-238-clay-12-0.png) · [clay 12 s after](preview/mir-238-clay-12-1.png) · [clay 12.8 s before](preview/mir-238-clay-12.8-0.png) · [clay 12.8 s after](preview/mir-238-clay-12.8-1.png) · [outline 8.1 s before](preview/mir-238-outline-8.1-0.png) · [outline 8.1 s after](preview/mir-238-outline-8.1-1.png) · [outline 12 s before](preview/mir-238-outline-12-0.png) · [outline 12 s after](preview/mir-238-outline-12-1.png) · [outline 12.8 s before](preview/mir-238-outline-12.8-0.png) · [outline 12.8 s after](preview/mir-238-outline-12.8-1.png)
+
+At 12.8 s, 21,571 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+At four points along the road the winter test checks each visible matrix for a lower anchor, a fixed horizontal footprint and exact recovery. The collision surface is unchanged.
+
+Rally cold repeat in a fresh browser returned exactly. Rally held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 13 registered owners. Counts do not measure total GPU memory.
+
+After preset and layer cycling, cold return: 13 s changed 1 channels, peak 1, first byte 2143736, PNG equality false. warm return matched exactly. Across 8 layer probes, the largest return differences were 6 input colour channels (peak 0.000976562) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 0 and for a restored switch was 1.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10.1, frostShelves 10.1, reflection 10, shadows 10, spray 10, blur 10, floeRelief 13.3, all 10.1. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.238 on this route · [High pair](preview/mir-238-from-230.png) · [20-second replay](video/mir-238-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 6.7, 6.7, 9.9, 10.0, 10.0, 10.0 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 33.2 ms, p95 33.5 ms over 616 intervals. Hardware measurements include system load.
+
+At 12.8 s inspect the line of stones just behind the nearest right wedge. The separate frostShelves ledges retain their existing profile. At this pose both High frames used 253 calls and 2,318,082 triangles.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 8 / 3494 | high 3494 | 2,006,528 |
+| 40 | 9.8 | 1 / 4028 | high 4028 | 2,006,528 |
+| 60 | 6.8 | 1 / 4457 | high 4457 | 2,006,528 |
+| 80 | 6.7 | 0 / 4678 | high 4678 | 2,006,528 |
+| 100 | 6.8 | 1 / 4062 | high 4062 | 2,006,528 |
+| 120 | 10.0 | 2 / 4042 | high 4042 | 2,006,528 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `buriedStone` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check238 fcf43adf7978 0.238.0 12.8 buriedStone`.
+
+![Wind-blown snow around buried stones at 12.8 s, 0.237.0 left and 0.238.0 right](preview/mir-238.png)
 
 </details>

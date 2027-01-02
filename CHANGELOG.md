@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.238.0 · Wind-blown snow around buried stones · 2 January 2027
+
+- Partially buried the winter rocks according to their local height. One side catches soft snow and the exposed facet loses its rigid cap. The same wind breaks up the high white range.
+- [Matched image, film and timings](docs/interactive.md#v238).
+
 ## 0.237.0 · Daylight through the winter firs · 1 January 2027
 
 - Divided broad branch fans into three tufts with uneven droop and open gaps. The near tree and its shadow share the same geometry without increasing the number of triangles.

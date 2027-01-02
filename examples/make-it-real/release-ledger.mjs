@@ -24305,5 +24305,155 @@ export const releases=[
         "frames": 821
       }
     ]
+  },
+  {
+    "id": "238",
+    "topic": "Ice Run",
+    "name": "Wind-blown snow around buried stones",
+    "demo": "rally",
+    "time": 12.8,
+    "release": "0.238.0",
+    "before": "0.237.0",
+    "after": "0.238.0",
+    "note": "Partially buried the winter rocks according to their local height. One side catches soft snow and the exposed facet loses its rigid cap. The same wind breaks up the high white range.",
+    "tip": "Follow the near rock edges at 8.1 s and 12 s. Look past the left trees at 12.8 s for the revised mountain outline and compare with the neutral views.",
+    "base": "fcf43adf7978",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4953
+      },
+      {
+        "medianMs": 3.3,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 5263
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5419,
+          "systemBusy": 33.6
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4953,
+          "systemBusy": 38.4
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 4,
+          "frames": 4900,
+          "systemBusy": 37
+        }
+      ],
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5179,
+          "systemBusy": 37
+        },
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5263,
+          "systemBusy": 32
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4814,
+          "systemBusy": 37.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 253,
+        "triangles": 2318082,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 253,
+        "triangles": 2318082,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 4583
+      },
+      "intervals": 4583,
+      "median": 3.4,
+      "p95": 6.8,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.6,
+        "frames": 1123
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.8,
+        "frames": 830
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 793
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 699
+      }
+    ]
   }
 ];

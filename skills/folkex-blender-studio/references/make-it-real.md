@@ -594,6 +594,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Daylight through the winter firs.** Enable needleFans with the forked, feathered winter branch option. Use the final openings argument on nursery.update for the near representations. Keep the original stem and reuse the same mesh in the colour and depth passes. [See 0.237.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v237).
 
+**Wind-blown snow around buried stones.** Pass buriedStone through winterRange and snowCut. Lower the instance in world height and preserve its horizontal support and projected road clearance. Bake the soft cap in object space and share the packed positions with the shadow pass. [See 0.238.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v238).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

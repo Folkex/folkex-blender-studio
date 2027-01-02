@@ -24755,5 +24755,155 @@ export const releases=[
         "frames": 395
       }
     ]
+  },
+  {
+    "id": "241",
+    "topic": "Port flight",
+    "name": "Rounded office wings and split towers",
+    "demo": "coast",
+    "time": 3.9,
+    "release": "0.241.0",
+    "before": "0.240.0",
+    "after": "0.241.0",
+    "note": "Rounded office wings share the channel with narrow paired towers, stepped mechanical cores and long warehouse skylights. The three navigation landmarks and street-level plinths hold their original positions.",
+    "tip": "Compare silhouettes approaching the first bridge at 2.55 s and passing the cluster at 3.9 and 5.8 s. Look back down the canal from the marina view at 9.1 s.",
+    "base": "1389fb05d4c9",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 1,
+        "frames": 4186
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.8,
+        "overBudget": 0,
+        "frames": 4010
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4224,
+          "systemBusy": 42
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4487,
+          "systemBusy": 25.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 1,
+          "frames": 4186,
+          "systemBusy": 31
+        }
+      ],
+      [
+        {
+          "medianMs": 6.6,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 3725,
+          "systemBusy": 44.3
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4010,
+          "systemBusy": 35.5
+        },
+        {
+          "medianMs": 6.6,
+          "p95Ms": 10,
+          "overBudget": 1,
+          "frames": 3414,
+          "systemBusy": 44.7
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 335,
+        "triangles": 1437615,
+        "estimatedImmutable2DMiB": 40.68
+      },
+      {
+        "draws": 337,
+        "triangles": 1469895,
+        "estimatedImmutable2DMiB": 40.73
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 4178
+      },
+      "intervals": 4178,
+      "median": 3.4,
+      "p95": 6.7,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1134
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 974
+      },
+      {
+        "level": "high",
+        "p95Ms": 10,
+        "frames": 615
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 10,
+        "frames": 686
+      }
+    ]
   }
 ];

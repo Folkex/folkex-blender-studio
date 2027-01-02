@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.241.0 · Rounded office wings and split towers · 2 January 2027
+
+- Rounded office wings share the channel with narrow paired towers, stepped mechanical cores and long warehouse skylights. The three navigation landmarks and street-level plinths hold their original positions.
+- [Matched image, film and timings](docs/interactive.md#v241).
+
 ## 0.240.0 · Wet bumper streaks and heat-stained jet panels · 2 January 2027
 
 - Wheel pickup breaks the slush into dry islands and wet drainage streaks. On the aircraft a filtered heat pattern surrounds the exhaust and the exposed panel edges reflect the sky.

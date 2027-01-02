@@ -272,6 +272,37 @@ export function skyline(lot,regional=false){
     const use=districtUse(lot),side=Math.sign(x),code=(row+3*block+(x>0?1:4))%5;
     // The ground frontage remains in register with the door and kerb plan.
     sections.splice(1);
+    if(lot.blockShape&&lot.districtCuts){
+      const sign=code%2?1:-1;
+      if(use==="tower"){
+        const top=103+code*14+row*10;
+        if((row+block)%2===0){
+          place("round",base,top,w*.76,l*.77,.068*w*side);
+          place("round",top,top+4.6,w*.57,l*.6,.068*w*side);
+          place("round",top+4.6,top+9,w*.27,l*.28,.068*w*side);
+        }else{
+          place("box",base,top,w*.37,l*.71,.228*w*side,.118*l*sign);
+          place("box",base,top*.73,w*.389,l*.52,-.161*w*side,-.16*l*sign);
+          place("box",top,top+6.8,w*.21,l*.61,.239*w*side,.115*l*sign);
+        }
+      }else if(use==="warehouse"){
+        const top=base+7.4+code*1.41+row*.67;
+        place("box",base,top,w*.94,l*.93);
+        for(const k of [-1,1])place("box",top,top+1.6+(k+1)*.51,w*.16,l*.78,k*w*.26);
+      }else if(use==="court"){
+        const top=base+12+row*4+code*4.3;
+        const outer=code===1||code===4;
+        place(outer?"round":"box",base,top,.49*w,.76*l,side*w*.232,sign*.08*l);
+        place("box",base,base+.46*(top-base),.45*w,.32*l,-.241*side*w,-.315*sign*l);
+        if(!outer)place("box",top,top+2.2,.31*w,.42*l,side*w*.267,sign*.13*l);
+      }else{
+        const top=base+5.8+1.73*row+code;
+        place("box",base,top,.38*w,.92*l,.286*side*w);
+        place(code%2?"round":"box",base,base+.74*(top-base),.53*w,.38*l,-.19*side*w,-.26*sign*l);
+        if(code!==3)place("box",base,base+.55*(top-base),.38*w,.25*l,-.12*side*w,.317*sign*l);
+      }
+      return {form,sections,landmark};
+    }
     if(lot.blockShape){
       // Keep the surveyed plinth. Above it, each wing bears on the plinth
       // or on the long span below. Open courts look towards the water.
@@ -1073,6 +1104,8 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     const map=new T.DataTexture(bankProfile(parcels,blocks,half,"districts",depth,roof).pixels,width,depth*2);
     map.needsUpdate=true;return map;
   };
+  const mixedLots=newBlocks.map(lot=>({...lot,districtCuts:true}));
+  const mixedMaps=[false,true].flatMap(roof=>[2,5].map(depth=>crestProfile(depth,mixedLots,roof)));
   const streetMaps=[false,true].flatMap(roof=>[2,5].map(depth=>crestProfile(depth,newBlocks,roof)));
   const crownMap=crestProfile(5),crownQuay=crestProfile(2);
   const districtMap=districts?new T.DataTexture(bankProfile(lots,blocks,half,"districts",5).pixels,width,10):null;
@@ -1459,9 +1492,9 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
   batch(root,base,0x9b9b9d);const roof=batch(buildings,trim,0xb2bdca);
   const forms=new T.Group(),panes=[];buildings.add(forms);
   const originalLots=lots;
-  if(districts)for(const key of [false,true,"signature","beacon","plots","yards","blocks","courts","districts","shaped"]){
-    const regional=key==="shaped"?"districts":key;
-    const lots=key==="shaped"?newBlocks:originalLots;
+  if(districts)for(const key of [false,true,"signature","beacon","plots","yards","blocks","courts","districts","shaped","mixed"]){
+    const regional=key==="shaped"||key==="mixed"?"districts":key;
+    const lots=key==="mixed"?mixedLots:key==="shaped"?newBlocks:originalLots;
     const edition=new T.Group(),relief=new T.Group(),streetDetail=[],roofs=[],tiles=[];
     const roofRuns=[];
     forms.add(edition);edition.add(relief);
@@ -1756,8 +1789,9 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     deepBays.value=!!(modules.value&&e.depthBays&&e.reveals);
     const varied=!!(districts&&e.quarters&&e.shapes);
     occupied.value=!!(varied&&e.interiors&&e.rooms&&e.glints);
-    const editionKey=varied&&e.districtForm?(e.beacon?(e.parcels?(e.yards?(e.skyBlocks?(e.courtyards?(e.districtRise?(e.blockShape?"shaped":"districts"):"courts"):"blocks"):"yards"):"plots"):"beacon"):"signature"):varied;
-    activeProfile.value=editionKey==="shaped"?streetMaps[(e.portCrests?2:0)+(occupied.value?1:0)]:
+    const editionKey=varied&&e.districtForm?(e.beacon?(e.parcels?(e.yards?(e.skyBlocks?(e.courtyards?(e.districtRise?(e.blockShape?(e.districtCuts?"mixed":"shaped"):"districts"):"courts"):"blocks"):"yards"):"plots"):"beacon"):"signature"):varied;
+    activeProfile.value=editionKey==="mixed"?mixedMaps[(e.portCrests?2:0)+(occupied.value?1:0)]:
+      editionKey==="shaped"?streetMaps[(e.portCrests?2:0)+(occupied.value?1:0)]:
       editionKey==="districts"?(e.portCrests?(occupied.value?crownMap:crownQuay):(occupied.value?districtMap:districtQuay)):editionKey==="courts"?(occupied.value?courtMap:courtQuay):editionKey==="blocks"?(occupied.value?blockMap:blockQuay):editionKey==="yards"?(occupied.value?yardMap:yardQuay):editionKey==="plots"?(occupied.value?plotMap:plotQuay):
       editionKey==="beacon"?(occupied.value?beaconMap:quayMap):
       editionKey==="signature"?(occupied.value?harbourMap:frontageMap):
@@ -1784,7 +1818,7 @@ export function harbour(T,{seed=73,half=54,blocks=18,districts=false}={}){
     rooms.value=!!e.rooms&&districts;
     forms.visible=districts&&!!e.shapes;mass.visible=roof.visible=!forms.visible;
     buildings.visible=!!e.city;roads.visible=!!e.roads;bridges.visible=!!e.bridges;lit.value=!!e.windows;facade.value=!!e.life;
-  },dispose(){for(const map of streetMaps)map?.dispose();treeAtlas.value.dispose();crownMap?.dispose();crownQuay?.dispose();districtMap?.dispose();districtQuay?.dispose();courtMap?.dispose();courtQuay?.dispose();blockMap?.dispose();blockQuay?.dispose();yardMap?.dispose();yardQuay?.dispose();plotMap?.dispose();plotQuay?.dispose();beaconMap.dispose();quayMap.dispose();frontageMap.dispose();harbourMap.dispose();fullCity.dispose();revised.dispose();atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.customDepthMaterial?.dispose();o.geometry?.dispose();o.material?.dispose()})}};
+  },dispose(){for(const map of [...streetMaps,...mixedMaps])map?.dispose();treeAtlas.value.dispose();crownMap?.dispose();crownQuay?.dispose();districtMap?.dispose();districtQuay?.dispose();courtMap?.dispose();courtQuay?.dispose();blockMap?.dispose();blockQuay?.dispose();yardMap?.dispose();yardQuay?.dispose();plotMap?.dispose();plotQuay?.dispose();beaconMap.dispose();quayMap.dispose();frontageMap.dispose();harbourMap.dispose();fullCity.dispose();revised.dispose();atlas.dispose();profile.dispose();root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.customDepthMaterial?.dispose();o.geometry?.dispose();o.material?.dispose()})}};
 }
 
 // Ray march the visible bank against its own opaque depth. Off-screen rays see sky.

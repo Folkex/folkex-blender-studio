@@ -600,6 +600,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Wet bumper streaks and heat-stained jet panels.** Use localWear on the patina update after runoff and fitted panels. Keep wheel deposits in vehicle coordinates and filter the band width against the projected footprint. Leave lights and glass in their own materials. [See 0.240.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v240).
 
+**Rounded office wings and split towers.** Use districtCuts on blockShape lots. Generate visible masses, roof details, bank reflections and sun occluders from the same lot set. Retain the address and base rectangle when changing a tower section. [See 0.241.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v241).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

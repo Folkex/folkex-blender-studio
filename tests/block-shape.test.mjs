@@ -52,3 +52,25 @@ test("the approach to each occupied door remains open",async()=>{
     }
   }
 });
+
+test("district profiles share foundations, setbacks and both reflection depths",()=>{
+  const old=districtPlan(73,54,18).lots.map(l=>({...l,blockShape:true}));
+  const next=old.map(l=>({...l,districtCuts:true}));
+  let fixed=0,round=0;
+  for(const [i,l] of next.entries()){
+    const a=skyline(old[i],"districts"),b=skyline(l,"districts");
+    if(a.landmark){assert.deepEqual(a,b);fixed++;continue}
+    const p=b.sections[0];assert.deepEqual(p,a.sections[0]);
+    for(const k of b.sections.slice(1)){
+      if(k.shape==="round")round++;
+      assert.ok(Math.abs(k.x-p.x)+k.w/2<=p.w/2+.0001);
+      assert.ok(Math.abs(k.z-p.z)+k.l/2<=p.l/2+.0001);
+      assert.ok(k.h>0&&k.l>0&&k.w>0);
+    }
+  }
+  assert.equal(fixed,3);assert.ok(round>0);
+  for(const depth of [2,5])for(const roofs of [true,false]){
+    const map=a=>bankProfile(a,18,54,"districts",depth,roofs).pixels;
+    assert.notDeepEqual(map(old),map(next));
+  }
+});

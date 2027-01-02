@@ -618,7 +618,7 @@ async function run(){
       }
       check();
     }
-    if(["buriedStone","rearSaddle","splitCrown","blockShape","snowCatchment","spurLedges","bendWall","portCrests","faultFaces","rearRange","fallAprons","spurReturn","districtRise","drainage","plateScars","splitSpur","blockBreak","alpineFlow","courtyards","joinFin","skyBlocks","yards","surgePools","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
+    if(["districtCuts","buriedStone","rearSaddle","splitCrown","blockShape","snowCatchment","spurLedges","bendWall","portCrests","faultFaces","rearRange","fallAprons","spurReturn","districtRise","drainage","plateScars","splitSpur","blockBreak","alpineFlow","courtyards","joinFin","skyBlocks","yards","surgePools","seaSteps","riverScarps","bankJoints","bankForms","cleavage","parcels","ribs","beacon","inletShape","faults","crests","benches","quarters","profile","districtForm","localStone"].includes(effect)){
       const targets=["surgePools","seaSteps","inletShape","localStone"].includes(effect)?(scene==="coast"?[.6,1.5]:[5,8.1]):scene==="chase"?[.4,4.9,6,16.7]:[2.55,6.5,9.1];
       if(effect==="faultFaces")targets.push(...(scene==="chase"?[7.35,7.7,14.25]:[.6,.86]));
       if(effect==="buriedStone")targets.splice(0,targets.length,8.1,12,12.8);
@@ -632,6 +632,7 @@ async function run(){
       if(effect==="bendWall")targets.splice(0,targets.length,7.95,8.4,9.1,9.8);
       if(effect==="fallAprons")targets.push(7.95,9.8,14.25);
       if(effect==="spurLedges"||effect==="spurReturn"||effect==="joinFin"||effect==="splitSpur")targets.push(7.35,7.7,7.95,12);
+      if(effect==="districtCuts")targets.splice(0,targets.length,2.55,3.9,5.8,9.1);
       if(effect==="blockShape")targets.splice(0,targets.length,3.9,5.8,9.1,11.5);
       if(effect==="portCrests")targets.push(3.9,5.8);
       if(effect==="districtRise")targets.push(5.8);

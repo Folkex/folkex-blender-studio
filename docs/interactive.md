@@ -217,6 +217,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.237.0](#v237) | Daylight through the winter firs | [Still](preview/mir-237.png) · [Movie](video/mir-237.mp4?raw=1) | 6.9 → 10.0 |
 | [0.238.0](#v238) | Wind-blown snow around buried stones | [Still](preview/mir-238.png) · [Movie](video/mir-238.mp4?raw=1) | 6.7 → 6.7 |
 | [0.239.0](#v239) | Short glints between compacted tire tracks | [Still](preview/mir-239.png) · [Movie](video/mir-239.mp4?raw=1) | 13.3 → 10.0 |
+| [0.240.0](#v240) | Wet bumper streaks and heat-stained jet panels | [Still](preview/mir-240.png) · [Movie](video/mir-240.mp4?raw=1) | 13.2 → 6.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -12760,5 +12761,94 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `icePores` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check239 51571355fb70 0.239.0 10.4 icePores`.
 
 ![Short glints between compacted tire tracks at 10.4 s, 0.238.0 left and 0.239.0 right](preview/mir-239.png)
+
+</details>
+
+<a id="v240"></a>
+
+## 0.240.0 · Wet bumper streaks and heat-stained jet panels
+
+[![Original and fully enhanced rally](preview/mir-240-before-after.png)](video/mir-240-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-240-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[rally · 20 s comparison video](video/mir-240.mp4?raw=1)** · 0.239.0 → 0.240.0 · Still at 11.24 s.
+
+Wheel pickup breaks the slush into dry islands and wet drainage streaks. On the aircraft a filtered heat pattern surrounds the exhaust and the exposed panel edges reflect the sky. Compare the lower bumper and wheels at 10.4 and 11.24 s. On the aircraft, check the edge glints at 7.95 s in the valley and 5.8 s over the channel.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.239.0 | 6.7 | 13.2 | 23 / 2672 | 3,163,030 | 321 | 82.2% |
+| 0.240.0 | 3.4 | 6.7 | 1 / 4495 | 3,163,030 | 321 | 47.0% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 11.24 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 18.2 → 18.2 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.239.0 | 1 | 3.3 | 6.7 | 0 / 5374 | 33.1% |
+| 0.239.0 | 2 | 6.7 | 13.2 | 23 / 2672 | 82.2% |
+| 0.239.0 | 3 | 9.9 | 13.4 | 36 / 2192 | 93.1% |
+| 0.240.0 | 1 | 3.3 | 6.7 | 0 / 5468 | 30.5% |
+| 0.240.0 | 2 | 3.4 | 6.7 | 1 / 4495 | 47.0% |
+| 0.240.0 | 3 | 9.9 | 16.4 | 67 / 2095 | 95.5% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 10.1 ms (604 frames) · Medium 13.3 ms (497 frames) · High 16.7 ms (400 frames) · Ultra 16.7 ms (395 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 14.3 ms with 81 late intervals in 2074. Tier counts {'high': 2074}.
+
+[8.1 s](preview/mir-240-at-8.1.png) · [10.4 s](preview/mir-240-at-10.4.png) · [12 s](preview/mir-240-at-12.png) · [16.7 s](preview/mir-240-at-16.7.png) · [Chase at 7.95 s](preview/mir-240-chase-7.95.png) · [Chase at 9.8 s](preview/mir-240-chase-9.8.png) · [Coast at 5.8 s](preview/mir-240-coast-5.8.png) · [Coast at 6.5 s](preview/mir-240-coast-6.5.png)
+
+At 11.24 s, 2,899 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Rally held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 13 registered owners. Counts do not measure total GPU memory.
+
+After preset and layer cycling, cold return matched exactly. warm return matched exactly. Across 8 layer probes, the largest return differences were 1 input colour channels (peak 0.000244141) and 0 final channels (peak 0). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+Winter repetition at 10.4 s, 12 samples per condition. Maximum channel count for a steady redraw was 0 and for a restored switch was 0.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 279.9, frostShelves 9.8, reflection 6.7, shadows 10.1, spray 10, blur 10.1, floeRelief 10, all 10. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.240 on this route · [High pair](preview/mir-240-from-230.png) · [20-second replay](video/mir-240-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 13.2, 13.4, 13.4, 19.9, 12.8, 23.3 ms. Machine load can differ between passes.
+
+Across both Auto passes 9 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 33.2 ms, p95 36.7 ms over 603 intervals. Hardware measurements include system load.
+
+The Ice Run poster uses 11.2333 s, the closest 30 fps frame to the 11.24 s inspection marker. Both aircraft also replayed the full 1,200 input steps against the offline 0.230 build. The following measurements repeat High for 20 s at each setting in the same build. The two aircraft clips use their own original and Ultra views.
+
+Chase · [Before and after](preview/mir-240-chase-before-after.png) · [8 s](video/mir-240-chase-before-after.mp4?raw=1) · High p95 with finishWear off, on, on, off in ms — 10.1, 10.2, 13.4, 10.1.
+
+Coast · [Before and after](preview/mir-240-coast-before-after.png) · [8 s](video/mir-240-coast-before-after.mp4?raw=1) · High p95 with finishWear off, on, on, off in ms — 10, 13.3, 13.3, 116.7.
+
+The last coastal sample with wear off reached 116.7 ms p95. A separate Chrome run repeated all four settings in the same order. The p95 values were 13.4, 16.6, 13.4, 13.4 ms and total system CPU activity was 69.6, 81.8, 73.3, 70 percent. The first series remains visible above. There is no isolated cause for its outlier.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 16.7 | 82 / 1614 | medium 1612, low 2 | 2,006,528 |
+| 40 | 10.1 | 11 / 781 | low 718, medium 63 | 2,006,528 |
+| 60 | 13.4 | 80 / 2253 | medium 1533, low 720 | 2,006,528 |
+| 80 | 16.6 | 95 / 2054 | medium 1404, low 650 | 2,006,528 |
+| 100 | 13.4 | 70 / 2445 | low 1665, medium 780 | 2,006,528 |
+| 120 | 16.6 | 98 / 1996 | low 1525, medium 471 | 2,006,528 |
+
+At least one Auto window exceeded 16.67 ms. Sustained 60 Hz remains unconfirmed on this system.
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `finishWear` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `rally build/check240 0b373998a919 0.240.0 11.24 finishWear`.
+
+![Wet bumper streaks and heat-stained jet panels at 11.24 s, 0.239.0 left and 0.240.0 right](preview/mir-240.png)
 
 </details>

@@ -24605,5 +24605,155 @@ export const releases=[
         "frames": 536
       }
     ]
+  },
+  {
+    "id": "240",
+    "topic": "Ice Run",
+    "name": "Wet bumper streaks and heat-stained jet panels",
+    "demo": "rally",
+    "time": 11.24,
+    "release": "0.240.0",
+    "before": "0.239.0",
+    "after": "0.240.0",
+    "note": "Wheel pickup breaks the slush into dry islands and wet drainage streaks. On the aircraft a filtered heat pattern surrounds the exhaust and the exposed panel edges reflect the sky.",
+    "tip": "Compare the lower bumper and wheels at 10.4 and 11.24 s. On the aircraft, check the edge glints at 7.95 s in the valley and 5.8 s over the channel.",
+    "base": "0b373998a919",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 6.7,
+        "p95Ms": 13.2,
+        "overBudget": 23,
+        "frames": 2672
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 1,
+        "frames": 4495
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5374,
+          "systemBusy": 33.1
+        },
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.2,
+          "overBudget": 23,
+          "frames": 2672,
+          "systemBusy": 82.2
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 13.4,
+          "overBudget": 36,
+          "frames": 2192,
+          "systemBusy": 93.1
+        }
+      ],
+      [
+        {
+          "medianMs": 3.3,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 5468,
+          "systemBusy": 30.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 1,
+          "frames": 4495,
+          "systemBusy": 47
+        },
+        {
+          "medianMs": 9.9,
+          "p95Ms": 16.4,
+          "overBudget": 67,
+          "frames": 2095,
+          "systemBusy": 95.5
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 321,
+        "triangles": 3163030,
+        "estimatedImmutable2DMiB": 18.2
+      },
+      {
+        "draws": 321,
+        "triangles": 3163030,
+        "estimatedImmutable2DMiB": 18.2
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2074
+      },
+      "intervals": 2074,
+      "median": 9.9,
+      "p95": 14.3,
+      "missed": 81
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 10.1,
+        "frames": 604
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.3,
+        "frames": 497
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 400
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 395
+      }
+    ]
   }
 ];

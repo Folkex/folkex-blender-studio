@@ -1,36 +1,36 @@
 {
-  "version": "0.239.0",
+  "version": "0.240.0",
   "source": "current build",
   "records": [
     {
       "scene": "chase",
-      "start": 8,
-      "still": 12,
+      "start": 3.95,
+      "still": 7.95,
       "fps": 30,
       "frames": 240,
-      "png": "46070c6c32e4e7258986b25399cfb0c8eddb206cc468ad67fe2baafea53ba290",
-      "mp4": "a4e6cb54fded94d01a8d8c5f8010b8e6e5d381672f64ec0ddf8f8ab95e444fa2",
-      "demo": "dd551c12d32e5813e50a991762f6187eb12f5240ec3238512556026e588a36a5"
+      "png": "717497c95b492b598ce43d68b8411cbc604403d6f722bf8251ff5ca5ed98617d",
+      "mp4": "81aa37cb1950172346a60464fb63d909490ed7f680c4356630b2599e1469466f",
+      "demo": "8ab1713f6420b8ae7c132a4ccdfb5b9edfb4846526547118acaee686d2458c67"
     },
     {
       "scene": "coast",
-      "start": 0,
-      "still": 1.5,
+      "start": 1.7999999999999998,
+      "still": 5.8,
       "fps": 30,
       "frames": 240,
-      "png": "7953638278983f96e906f8baba12d0fcaebce963ff6cec358eb0f8073573865e",
-      "mp4": "0583571698fef0e4444b7a20aac02c2adfd64907ea8b696eb63784252a1be09d",
-      "demo": "a037bb6f45c66f516a1303c49c55506d61c071416be893d2fa34d4039eadfcc2"
+      "png": "046af648f962eb5771c78d466792ab603e9b050ddf66c2c96b0b04cebac9d3a3",
+      "mp4": "3d9725fa02cb758339997c40e41a3a3d7f894853d2dc8798a1b0a075a8846232",
+      "demo": "911f6c8d623473432cd9f756140994a5e667b8365b339ebe4300c6fffa1d61b7"
     },
     {
       "scene": "rally",
-      "start": 6.4,
-      "still": 10.4,
+      "start": 7.2333333333333325,
+      "still": 11.233333333333333,
       "fps": 30,
       "frames": 240,
-      "png": "8b76e5d7eb0333991dc830a59ff884588e37d54bd4c5f9b1f430dc6e1581ab33",
-      "mp4": "ee9609392aa56da8d0910bd51000c23a1fde75c8806ef0e41dd1fff32ee652b7",
-      "demo": "008a6112385269d3ddf3db6dcfd3951c6cc493d30d26ce187c4388b5d5226e7e"
+      "png": "763b7551a1057b548e0bb1324b63a976e0345ce640201ca59b971f25ae04ea57",
+      "mp4": "df7b2861db1cd2bda4c262378ee00aa67b3cd6c56df902322a8bff0b9d49b1b4",
+      "demo": "8b3ed719c0371a402f67089301ee09480dea4a682dde8d2168f0878f72f08433"
     }
   ]
 }

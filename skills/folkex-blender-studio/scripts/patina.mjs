@@ -62,7 +62,7 @@ export function patina(T,root,names){
   tile.wrapS=tile.wrapT=T.RepeatWrapping;tile.generateMipmaps=true;
   tile.anisotropy=4;tile.needsUpdate=true;
   const pickup={value:[-1,-1]};
-  const changes=new Map(),runoffWear={value:false},weathered={value:false},lowSalt={value:false},tempered={value:false},optics={value:false},finish={value:false},amount={value:0},salt={value:0};
+  const changes=new Map(),finishWear={value:false},runoffWear={value:false},weathered={value:false},lowSalt={value:false},tempered={value:false},optics={value:false},finish={value:false},amount={value:0},salt={value:0};
   // Material programs may retain their first uniform bindings when a
   // finish is restored. Keep both values and texture alive for this body.
   let closed=false;
@@ -81,7 +81,7 @@ export function patina(T,root,names){
     m.customProgramCacheKey=()=>cache+"|weathered-plate-v1";
     m.onBeforeCompile=function(s,r){
       hook.call(this,s,r);
-      Object.assign(s.uniforms,{carShell:{value:m.name.startsWith("Rally")||m.name==="Trim steel"&&names.includes("Rally enamel")},runoffWear,weathered,lowSalt,tempered:tempered,flightSkin:optics,fitted:panels,wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,wheelPickup:pickup,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
+      Object.assign(s.uniforms,{carShell:{value:m.name.startsWith("Rally")||m.name==="Trim steel"&&names.includes("Rally enamel")},finishWear,runoffWear,weathered,lowSalt,tempered:tempered,flightSkin:optics,fitted:panels,wearTile:{value:tile},wearAmount:layer===3?{value:0}:amount,wheelPickup:pickup,roadSalt:salt,outerSkin:finish,coatFamily:{value:layer}});
       s.vertexShader="attribute vec3 bodyLocal; uniform bool fitted; varying vec3 surfaceP;\n"+s.vertexShader.replace("#include <begin_vertex>",`
         #include <begin_vertex>
         surfaceP=fitted?bodyLocal:position;
@@ -89,7 +89,7 @@ export function patina(T,root,names){
       s.fragmentShader=`varying vec3 surfaceP;
         uniform sampler2D wearTile;
         uniform float wearAmount,roadSalt,coatFamily;
-        uniform vec2 wheelPickup;uniform bool outerSkin,fitted,flightSkin,carShell,tempered,lowSalt,weathered,runoffWear;
+        uniform vec2 wheelPickup;uniform bool outerSkin,fitted,flightSkin,carShell,tempered,lowSalt,weathered,runoffWear,finishWear;
       `+s.fragmentShader.replace("#include <color_fragment>",`
         #include <color_fragment>
         vec2 surfaceUV=vec2(surfaceP.x+surfaceP.y*.41,surfaceP.z+surfaceP.y*.8);
@@ -277,6 +277,16 @@ export function patina(T,root,names){
                   diffuseColor.rgb*=mix(vec3(.92,.98,1.04),vec3(.64,.62,.59),soot*flow)*(1.-.3*scuff);
                   metalnessFactor=mix(metalnessFactor,.87,scuff);
                   roughnessFactor=mix(roughnessFactor,.24+.41*flow,clamp(scuff+.77*soot,0.,1.));
+                  if(finishWear){
+                    float ribs=sin(31.*surfaceP.z+.52*grit);
+                    float ring=.5+.5*ribs*(1.-smoothstep(.35,2.5,fwidth(surfaceP.z)*31.));
+                    float heated=soot*smoothstep(2.13,3.85,surfaceP.z);
+                    vec3 oxide=mix(vec3(.18,.23,.31),vec3(.36,.23,.11),ring);
+                    diffuseColor.rgb=mix(diffuseColor.rgb,oxide,.81*heated);
+                    float edgeWear=clamp(scuff*(.51+grit)+.8*heated,0.,1.);
+                    roughnessFactor=mix(roughnessFactor,.22+.34*grit,edgeWear);
+                    metalnessFactor=mix(metalnessFactor,.91,edgeWear);
+                  }
                 }
                 diffuseColor.rgb*=.94+.08*wash;
                 polish*=.46;
@@ -309,6 +319,16 @@ export function patina(T,root,names){
               float slush=clamp((.23+pickup*1.05)*pack*splash,0.,.96);
               float mud=1.-smoothstep(.23,.48,surfaceP.y+.14*grit);
               crust=max(crust*(.49+.48*grit),slush);
+              if(finishWear){
+                float trail=sin(38.*surfaceP.x+2.8*wash+2.*surfaceP.y);
+                float drops=smoothstep(.12,.86,grit+.24*trail+.21*wash);
+                float fling=(.37+.63*pickup)*splash*(1.-smoothstep(.26,.76,surfaceP.y));
+                float film=fling*smoothstep(.17,.74,drops+.36*drift);
+                crust=clamp(crust*(.46+.54*drops)+.86*film,0.,1.);
+                mud=clamp(mud*.88+fling*(1.-drops)*.81,0.,1.);
+                diffuseColor.rgb*=1.-.33*fling*(1.-film);
+                roughnessFactor=mix(roughnessFactor,.24,fling*(1.-film));
+              }
               saltTint=mix(vec3(.78,.85,.93)*(.78+.31*wash),vec3(.16,.14,.12),mud*.83);
               metalnessFactor*=1.-crust;
             }
@@ -343,9 +363,10 @@ export function patina(T,root,names){
     changes.clear();restore?.();restore=null;
   }
   bind();
-  return {bind,unbind,update(enabled,residue=0,lacquer=false,fit=false,flight=false,sides=null,heatFinish=false,dirtySnow=false,age=false,runoff=false){
+  return {bind,unbind,update(enabled,residue=0,lacquer=false,fit=false,flight=false,sides=null,heatFinish=false,dirtySnow=false,age=false,runoff=false,localWear=false){
       weathered.value=!!(enabled&&age);
       runoffWear.value=!!(enabled&&fit&&runoff);
+      finishWear.value=!!(localWear&&runoffWear.value);
       lowSalt.value=!!dirtySnow;tempered.value=!!(flight&&fit&&heatFinish);
       pickup.value[0]=sides?sides[0]:-1;pickup.value[1]=sides?sides[1]:-1;
       optics.value=!!(flight&&fit);panels.value=!!fit;finish.value=!!lacquer;amount.value=enabled?1:0;salt.value=Math.min(1,Math.max(0,residue))},

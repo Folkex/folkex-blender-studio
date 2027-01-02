@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.240.0 · Wet bumper streaks and heat-stained jet panels · 2 January 2027
+
+- Wheel pickup breaks the slush into dry islands and wet drainage streaks. On the aircraft a filtered heat pattern surrounds the exhaust and the exposed panel edges reflect the sky.
+- [Matched image, film and timings](docs/interactive.md#v240).
+
 ## 0.239.0 · Short glints between compacted tire tracks · 2 January 2027
 
 - Separated the polished patches from the dry centre of the tread and softened the white raised rims. The reflected bumper breaks up as the wheels leave the ice.

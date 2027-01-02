@@ -598,6 +598,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Short glints between compacted tire tracks.** Share icePores and bareIce between the road surface and the planar reflector. Use the existing pressure, raised rim and polish channels in road space. Keep the reflector gated by the host ice stretch and preserve the underlying tire grip. [See 0.239.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v239).
 
+**Wet bumper streaks and heat-stained jet panels.** Use localWear on the patina update after runoff and fitted panels. Keep wheel deposits in vehicle coordinates and filter the band width against the projected footprint. Leave lights and glass in their own materials. [See 0.240.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v240).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

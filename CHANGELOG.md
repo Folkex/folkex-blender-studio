@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.243.0 · Stepped terraces and stone quay caps · 2 January 2027
+
+- Lateral steps, narrow runoff channels and planting beds separate the service side of the podiums from the long banks. Inset skirts support segmented coping stones at the water.
+- [Matched image, film and timings](docs/interactive.md#v243).
+
 ## 0.242.0 · Occupied floors and dark service belts · 2 January 2027
 
 - Grouped warm residential rooms and brighter offices around a fixed floor key. Recessed service strips absorb sky light and the near frames stay rougher than glass. The filter fades the pattern at distance.

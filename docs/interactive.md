@@ -220,6 +220,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.240.0](#v240) | Wet bumper streaks and heat-stained jet panels | [Still](preview/mir-240.png) · [Movie](video/mir-240.mp4?raw=1) | 13.2 → 6.7 |
 | [0.241.0](#v241) | Rounded office wings and split towers | [Still](preview/mir-241.png) · [Movie](video/mir-241.mp4?raw=1) | 6.8 → 6.8 |
 | [0.242.0](#v242) | Occupied floors and dark service belts | [Still](preview/mir-242.png) · [Movie](video/mir-242.mp4?raw=1) | 16.6 → 13.3 |
+| [0.243.0](#v243) | Stepped terraces and stone quay caps | [Still](preview/mir-243.png) · [Movie](video/mir-243.mp4?raw=1) | 6.7 → 6.7 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -13020,5 +13021,90 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `floorLife` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check242 2aadcec00cb5 0.242.0 5.8 floorLife`.
 
 ![Occupied floors and dark service belts at 5.8 s, 0.241.0 left and 0.242.0 right](preview/mir-242.png)
+
+</details>
+
+<a id="v243"></a>
+
+## 0.243.0 · Stepped terraces and stone quay caps
+
+[![Original and fully enhanced coast](preview/mir-243-before-after.png)](video/mir-243-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-243-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-243.mp4?raw=1)** · 0.242.0 → 0.243.0 · Still at 9.1 s.
+
+Lateral steps, narrow runoff channels and planting beds separate the service side of the podiums from the long banks. Inset skirts support segmented coping stones at the water. Track the water edge through 5.8, 7.7 and 9.1 s. Follow one crossing from the cap to the entrance and check the narrow breaks in the parapet at 11.5 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.242.0 | 3.4 | 6.7 | 0 / 4373 | 1,410,290 | 328 | 28.4% |
+| 0.243.0 | 3.4 | 6.7 | 0 / 4156 | 1,437,938 | 334 | 28.2% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 9.1 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 40.7 → 40.7 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 19 changed channels (peak 1), 22 changed channels (peak 1). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.242.0 | 1 | 3.4 | 6.7 | 0 / 4672 | 32.5% |
+| 0.242.0 | 2 | 3.4 | 6.7 | 0 / 4373 | 28.4% |
+| 0.242.0 | 3 | 3.4 | 6.8 | 4 / 4125 | 31.1% |
+| 0.243.0 | 1 | 3.4 | 6.7 | 0 / 4509 | 32.4% |
+| 0.243.0 | 2 | 3.4 | 6.8 | 0 / 4343 | 33.2% |
+| 0.243.0 | 3 | 3.4 | 6.7 | 0 / 4156 | 28.2% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 3.4 ms (1134 frames) · Medium 6.7 ms (960 frames) · High 6.9 ms (749 frames) · Ultra 6.8 ms (764 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 6.8 ms with 0 late intervals in 4080. Tier counts {'high': 4080}.
+
+[2.55 s](preview/mir-243-at-2.55.png) · [5.8 s](preview/mir-243-at-5.8.png) · [7.7 s](preview/mir-243-at-7.7.png) · [11.5 s](preview/mir-243-at-11.5.png) · [paving 2.55 s before](preview/mir-243-paving-2.55-0.png) · [paving 2.55 s after](preview/mir-243-paving-2.55-1.png) · [paving 7.7 s before](preview/mir-243-paving-7.7-0.png) · [paving 7.7 s after](preview/mir-243-paving-7.7-1.png) · [paving 9.1 s before](preview/mir-243-paving-9.1-0.png) · [paving 9.1 s after](preview/mir-243-paving-9.1-1.png) · [paving 11.5 s before](preview/mir-243-paving-11.5-0.png) · [paving 11.5 s after](preview/mir-243-paving-11.5-1.png)
+
+At 9.1 s, 1,741 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+All 29 approach routes are checked at the curb, crossing and doorway. The new pieces leave 4.8 m clear across the crossing and central ramp.
+
+Coast cold repeat in a fresh browser recorded 13 s changed 82 channels, peak 14, first byte 13792, PNG equality false. Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 31 registered owners. Counts do not measure total GPU memory.
+
+Checked 14 frontage transitions across 7 distinct 12 m boundaries in both directions. The largest difference was 4 pixels over one RGB level and the largest channel change was 79.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 122 channels, peak 14, first byte 13792, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 255 input colour channels (peak 0.00195312) and 10 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10, skyBlocks 6.7, reflections 6.7, portLight 6.7, screenTrees 6.8, gableYards 6.7, streetLinks 6.7, baySections 6.7, all 6.7. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.243 on this route · [High pair](preview/mir-243-from-230.png) · [20-second replay](video/mir-243-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 6.8, 6.7, 6.7, 6.8, 6.8, 6.8 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 60.0 ms, p95 123.1 ms over 331 intervals. Hardware measurements include system load.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 6.8 | 1 / 3824 | high 3824 | 23,887,788 |
+| 40 | 6.7 | 0 / 4036 | high 4036 | 23,887,788 |
+| 60 | 9.9 | 0 / 3683 | high 3683 | 23,887,788 |
+| 80 | 6.8 | 0 / 3783 | high 3783 | 23,887,788 |
+| 100 | 6.7 | 0 / 3945 | high 3945 | 23,887,788 |
+| 120 | 6.8 | 0 / 3914 | high 3914 | 23,887,788 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `quaySteps` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check243 d16be39b9eff 0.243.0 9.1 quaySteps`.
+
+![Stepped terraces and stone quay caps at 9.1 s, 0.242.0 left and 0.243.0 right](preview/mir-243.png)
 
 </details>

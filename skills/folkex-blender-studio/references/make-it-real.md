@@ -604,6 +604,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Occupied floors and dark service belts.** Enable floorLife on top of roomGroups, cornerBays and bayDepth. Key each floor from the lot and row. Keep the sky on the view vector. Reuse the existing window mesh and room shader without spawning light objects. [See 0.242.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v242).
 
+**Stepped terraces and stone quay caps.** Feed quayAccess into quaySteps. Attach two instanced batches under portWork so each bank culls separately. Keep the existing inclined slabs and test the approach at both the curb and the doorway. [See 0.243.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v243).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

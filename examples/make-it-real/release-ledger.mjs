@@ -25055,5 +25055,155 @@ export const releases=[
         "frames": 359
       }
     ]
+  },
+  {
+    "id": "243",
+    "topic": "Port flight",
+    "name": "Stepped terraces and stone quay caps",
+    "demo": "coast",
+    "time": 9.1,
+    "release": "0.243.0",
+    "before": "0.242.0",
+    "after": "0.243.0",
+    "note": "Lateral steps, narrow runoff channels and planting beds separate the service side of the podiums from the long banks. Inset skirts support segmented coping stones at the water.",
+    "tip": "Track the water edge through 5.8, 7.7 and 9.1 s. Follow one crossing from the cap to the entrance and check the narrow breaks in the parapet at 11.5 s.",
+    "base": "d16be39b9eff",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4373
+      },
+      {
+        "medianMs": 3.4,
+        "p95Ms": 6.7,
+        "overBudget": 0,
+        "frames": 4156
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4672,
+          "systemBusy": 32.5
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4373,
+          "systemBusy": 28.4
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 4,
+          "frames": 4125,
+          "systemBusy": 31.1
+        }
+      ],
+      [
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4509,
+          "systemBusy": 32.4
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.8,
+          "overBudget": 0,
+          "frames": 4343,
+          "systemBusy": 33.2
+        },
+        {
+          "medianMs": 3.4,
+          "p95Ms": 6.7,
+          "overBudget": 0,
+          "frames": 4156,
+          "systemBusy": 28.2
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 328,
+        "triangles": 1410290,
+        "estimatedImmutable2DMiB": 40.69
+      },
+      {
+        "draws": 334,
+        "triangles": 1437938,
+        "estimatedImmutable2DMiB": 40.69
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 4080
+      },
+      "intervals": 4080,
+      "median": 3.4,
+      "p95": 6.8,
+      "missed": 0
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 19,
+        "peak": 1
+      },
+      {
+        "count": 22,
+        "peak": 1
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 3.4,
+        "frames": 1134
+      },
+      {
+        "level": "medium",
+        "p95Ms": 6.7,
+        "frames": 960
+      },
+      {
+        "level": "high",
+        "p95Ms": 6.9,
+        "frames": 749
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 6.8,
+        "frames": 764
+      }
+    ]
   }
 ];

@@ -512,11 +512,55 @@ export function entranceWalk({routes}){
   }
   return {parts,foliage};
 }
+// Build one bank of coping stones at a time and leave all three legs
+// of each accessible crossing clear. The platform is above the public walk.
+export function quaySteps({routes}){
+  const banks=[[],[]];
+  for(const {side,z,along,edge,zone} of routes){
+    const rows=banks[side>0?1:0];
+    const hotel=zone==="marina",dock=zone==="old port";
+    const stone=dock?0xa27c62:hotel?0xe3cba2:0xaab2b1;
+    const clear=(x,p,w,l)=>routes.every(r=>r.side!==side||
+      (Math.abs(r.along-p)>l*.5+2.4&&(x+w*.5<68.8||Math.abs(r.z-p)>l*.5+2.4)));
+    function slab(x,y,p,w,h,l,tint){
+      if(clear(x,p,w,l))rows.push([side*x,y,p,w,h,l,0,tint]);
+    }
+    for(const dir of [-1,1]){
+      const at=along+dir*5.47;
+      // Slightly recessed skirts and cap joints keep the quay edge legible from the air.
+      slab(54.58,2.86,at,.74,.26,5.49,0x64605a);
+      for(let j=0;j<4;j++){
+        const p=at+(j-1.5)*1.37;
+        slab(54.56,3.04,p,.79,.155,1.34,j===2?0x9e9886:stone);
+        if(j===1)slab(54.99,2.779,p,.13,.048,.92,0x494641);
+      }
+      // Low beds in the lee of the curb. Keep the pedestrian lane on their inland side.
+      if(!dock){
+        slab(55.65,2.985,at,1.18,.4,3.38,stone);
+        slab(55.65,3.202,at,.99,.078,3.12,0x544838);
+        for(let i=-1;i<=1;i++)slab(55.65,3.36,at+i,.87,hotel?.50:.34,.95,i?0x475d38:0x6a763e);
+      }
+      const depth=Math.min(edge-70.32,dock?2.32:1.67);
+      const p=z+dir*5.24;
+      if(depth<1.08)continue;
+      // Connect the two entrances to their lateral terraces, leaving the centre ramp.
+      const step=dock?.144:.074;
+      const start=edge-depth;
+      for(let j=0;j<3;j++){
+        const s=depth*(1.-j*.23);
+        slab(edge-s/2,2.746+step*(j+.5),p,s,step,3.71,stone);
+      }
+      slab(start-.135,2.755,p,.225,.012,3.71,0x49423c);
+      slab(start-.259,2.754,p,.02,.012,3.71,0x88877d);
+    }
+  }
+  return banks;
+}
 export function waterfront(T,lots){
   const root=new T.Group(),shore=new T.Group(),roads=new T.Group(),boats=new T.Group();
   root.add(shore,roads,boats);
   let quayTrees,autumnTrees,bedTrees;
-  const entries=new T.Group();
+  const entries=new T.Group(),stairs=new T.Group();
   const obj=new T.Object3D(),actors=[];
   function batch(parent,list,color,glow=false,geo=new T.BoxGeometry()){
     const surface=glow?new T.MeshBasicMaterial({color}):new T.MeshStandardMaterial({color,roughness:.38,metalness:.24});
@@ -553,7 +597,12 @@ export function waterfront(T,lots){
     shore.add(detailBand,service);
     const parts=serviceApron(plan);
     const frontage=entranceWalk(plan);
-    service.add(entries);
+    service.add(entries,stairs);
+    for(const rows of quaySteps(plan)){
+      const m=batch(stairs,rows,0xffffff);
+      m.userData.crossing=true;m.material.roughness=.88;m.material.metalness=.01;
+      m.castShadow=true;m.receiveShadow=true;
+    }
     for(const mesh of [batch(entries,frontage.parts,0xffffff),
       batch(entries,frontage.foliage,0xffffff,false,new T.IcosahedronGeometry(1,1))]){
       mesh.userData.crossing=true;mesh.material.roughness=.83;
@@ -801,7 +850,7 @@ export function waterfront(T,lots){
     fronts.visible=!!(streetSurface.visible&&e.streetLinks);
     access.visible=!!(fronts.visible&&e.quayDoors);
     service.visible=access.visible&&!!e.portWork;
-    entries.visible=!!e.entranceWalk;
+    entries.visible=!!e.entranceWalk;stairs.visible=!!e.quaySteps;
     detailBand.visible=access.visible&&!!e.quayFinish;
     if(access.visible!==lowered){
       lowered=access.visible;

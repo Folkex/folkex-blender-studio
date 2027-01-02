@@ -74,3 +74,23 @@ test("district profiles share foundations, setbacks and both reflection depths",
     assert.notDeepEqual(map(old),map(next));
   }
 });
+
+test("stepped terraces and coping protect crossings on both banks",async()=>{
+  const {quayAccess,quaySteps}=await import("../skills/folkex-blender-studio/scripts/waterfront.mjs");
+  const {lots}=districtPlan(73,54,18);
+  for(const [parcels,count] of [[lots,28],[lots.map(plotProfile),29]]){
+    const plan=quayAccess(parcels),banks=quaySteps(plan);
+    assert.equal(plan.routes.length,count);
+    for(const bank of banks){
+      assert.ok(bank.some(p=>Math.abs(p[0])<55)&&bank.some(p=>Math.abs(p[0])>70));
+      for(const [x,y,z,w,h,l] of bank){
+        const from=Math.abs(x)-w/2,to=Math.abs(x)+w/2;
+        assert.ok(from>=54&&(to<59||from>70)&&y-h/2>2.6&&Math.min(w,h,l)>0);
+        for(const r of plan.routes)if(r.side*x>0){
+          assert.ok(Math.abs(r.along-z)-l/2>2.4);
+          if(from>70)assert.ok(Math.abs(r.z-z)-l/2>2.4);
+        }
+      }
+    }
+  }
+});

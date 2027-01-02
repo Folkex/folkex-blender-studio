@@ -219,6 +219,7 @@ The separate capture pass uses two live WebGL scenes at 24 fps, explicitly seeki
 | [0.239.0](#v239) | Short glints between compacted tire tracks | [Still](preview/mir-239.png) · [Movie](video/mir-239.mp4?raw=1) | 13.3 → 10.0 |
 | [0.240.0](#v240) | Wet bumper streaks and heat-stained jet panels | [Still](preview/mir-240.png) · [Movie](video/mir-240.mp4?raw=1) | 13.2 → 6.7 |
 | [0.241.0](#v241) | Rounded office wings and split towers | [Still](preview/mir-241.png) · [Movie](video/mir-241.mp4?raw=1) | 6.8 → 6.8 |
+| [0.242.0](#v242) | Occupied floors and dark service belts | [Still](preview/mir-242.png) · [Movie](video/mir-242.mp4?raw=1) | 16.6 → 13.3 |
 <!-- ledger -->
 
 ## From 0.110 to 0.125
@@ -12934,5 +12935,90 @@ Two-minute Auto playback in a separate browser returned to the original pose. Ea
 Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `districtCuts` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check241 1389fb05d4c9 0.241.0 3.9 districtCuts`.
 
 ![Rounded office wings and split towers at 3.9 s, 0.240.0 left and 0.241.0 right](preview/mir-241.png)
+
+</details>
+
+<a id="v242"></a>
+
+## 0.242.0 · Occupied floors and dark service belts
+
+[![Original and fully enhanced coast](preview/mir-242-before-after.png)](video/mir-242-before-after.mp4?raw=1)
+
+[Watch the full upgrade](video/mir-242-before-after.mp4?raw=1)
+
+<details>
+<summary>Release comparison and measurements</summary>
+
+**[coast · 20 s comparison video](video/mir-242.mp4?raw=1)** · 0.241.0 → 0.242.0 · Still at 5.8 s.
+
+Grouped warm residential rooms and brighter offices around a fixed floor key. Recessed service strips absorb sky light and the near frames stay rougher than glass. The filter fades the pattern at distance. Watch the tower on the right at 3.9, 5.8 and 6.5 s. Check the room-only and sky-only views as the reflection turns. Follow the distant floor bands through 7.7 s.
+
+| Version | Median ms | p95 ms | Over budget / intervals | Triangles | Draws | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.241.0 | 10.0 | 16.6 | 85 / 2055 | 1,478,878 | 339 | 83.2% |
+| 0.242.0 | 6.8 | 13.3 | 12 / 2315 | 1,478,878 | 339 | 75.1% |
+
+The new run met the 16.67 ms p95 target on this desktop. Chrome 159.0.8154.113, RTX 2080 Super, fixed High at 1280 × 720. Browser intervals cover 20 s per version after 2 s warm-up. Geometry includes all passes at 5.8 s. CPU measures the whole system. The summary selects the run with the middle p95 for each version. Estimated live immutable 2D texture storage after the checks was 40.7 → 40.7 MiB. This excludes other GPU resources and includes any targets retained after toggling. Return to 7 s preserved state from 4.9, 13 and 16.7 s. All three pixel comparisons matched. Stationary RGBA before and after 40 redraws at the still pose, old and new respectively. 0 changed channels (peak 0), 0 changed channels (peak 0). Control recovery was tested after those draws.
+
+<details>
+<summary>All six High runs in three pairs, AB then BA then AB</summary>
+
+| Version | Pair | Median ms | p95 ms | Over budget / intervals | System CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.241.0 | 1 | 6.7 | 13.3 | 3 / 2820 | 68.5% |
+| 0.241.0 | 2 | 10.0 | 16.6 | 85 / 2055 | 83.2% |
+| 0.241.0 | 3 | 10.0 | 16.6 | 93 / 2102 | 82.2% |
+| 0.242.0 | 1 | 6.7 | 13.3 | 4 / 2587 | 72.0% |
+| 0.242.0 | 2 | 6.8 | 13.3 | 12 / 2315 | 75.1% |
+| 0.242.0 | 3 | 6.8 | 13.4 | 29 / 2366 | 71.1% |
+
+</details>
+
+Additional preset checks on the new version, p95 intervals after 1 s warm-up, each sampling the full route in 4 s at accelerated playback. Low 6.7 ms (842 frames) · Medium 13.4 ms (453 frames) · High 16.7 ms (352 frames) · Ultra 16.7 ms (359 frames). The normal-speed High runs are above. Normal-speed Auto p95 was 16.6 ms with 68 late intervals in 2136. Tier counts {'high': 2136}.
+
+[3.9 s](preview/mir-242-at-3.9.png) · [6.5 s](preview/mir-242-at-6.5.png) · [7.7 s](preview/mir-242-at-7.7.png) · [9.1 s](preview/mir-242-at-9.1.png) · [albedo 3.9 s](preview/mir-242-albedo-3.9.png) · [albedo 5.8 s](preview/mir-242-albedo-5.8.png) · [albedo 6.5 s](preview/mir-242-albedo-6.5.png) · [rooms 3.9 s](preview/mir-242-rooms-3.9.png) · [rooms 5.8 s](preview/mir-242-rooms-5.8.png) · [rooms 6.5 s](preview/mir-242-rooms-6.5.png) · [glints 3.9 s](preview/mir-242-glints-3.9.png) · [glints 5.8 s](preview/mir-242-glints-5.8.png) · [glints 6.5 s](preview/mir-242-glints-6.5.png) · [roughness 3.9 s](preview/mir-242-roughness-3.9.png) · [roughness 5.8 s](preview/mir-242-roughness-5.8.png) · [roughness 6.5 s](preview/mir-242-roughness-6.5.png)
+
+At 5.8 s, 29,994 of 518,400 image pixels changed by at least five levels in one RGB channel in the lossless pair. This includes indirect changes from lighting and motion.
+
+Coast cold repeat in a fresh browser recorded 13 s changed 11 channels, peak 1, first byte 1195870, PNG equality false. Coast held stable renderer counts from the second through the 36th original and enhanced round trip. Shutdown called all 31 registered owners. Counts do not measure total GPU memory.
+
+Checked 348 frontage transitions across 167 distinct 12 m boundaries in both directions. The largest difference was 118 pixels over one RGB level and the largest channel change was 115.
+
+Rotating the reflected direction alone at 6.5 s left the isolated room image identical and changed the reflected sky. During the moving pass 34 of 34 samples changed with local reflections.
+
+Verified 29 clear approaches on the two banks with curbs lowered at the access points. The 11 open squares remain free.
+
+Compared the bank profile with 976 individual mass centres on 169 occupied plots.
+
+After preset and layer cycling, cold return: 13 s changed 31 channels, peak 1, first byte 1195870, PNG equality false. warm return matched exactly. Across 7 layer probes, the largest return differences were 4 input colour channels (peak 0.000488281) and 1 final channels (peak 1). The probe reads colour and leaves depth unmeasured. Input state equality is checked separately.
+
+A separate 96-frame replay measured the cost of individual groups. High p95 in milliseconds was all 10, skyBlocks 6.8, reflections 6.7, portLight 6.8, screenTrees 6.7, gableYards 6.7, streetLinks 6.7, baySections 10, all 6.7. This shorter sequence covers a selected stretch. Physical phones and a production game were not measured.
+
+The public film uses the original switch and all Ultra layers in the same build. The engineering pair below compares consecutive builds in High. The [offline review download](../downloads/make-it-real-gallery.zip?raw=1) is versioned separately.
+
+Compared the live input replay with the 0.230 offline game. All 1,200 steps, 40 camera samples, 77 contacts and the reset matched.
+
+From 0.230 to 0.242 on this route · [High pair](preview/mir-242-from-230.png) · [20-second replay](video/mir-242-from-230.mp4?raw=1)
+
+A second sustained pass in a fresh browser recorded p95 values of 6.8, 6.8, 6.8, 6.8, 6.8, 9.9 ms. Machine load can differ between passes.
+
+Across both Auto passes 12 of 12 windows met the 60 Hz p95 target before rounding.
+
+Intel UHD Graphics at 1280 × 720, fixed Low, 20 s after warm-up. Median 60.0 ms, p95 126.5 ms over 326 intervals. Hardware measurements include system load.
+
+Two-minute Auto playback in a separate browser returned to the original pose. Each row covers one 20 s interval. The memory column counts instance buffers only.
+
+| End (s) | p95 (ms) | Late / frames | Active tiers | Instance bytes |
+| ---: | ---: | ---: | --- | ---: |
+| 20 | 10.0 | 9 / 3440 | high 3440 | 23,771,584 |
+| 40 | 10.0 | 0 / 3625 | high 3625 | 23,771,584 |
+| 60 | 6.8 | 0 / 3917 | high 3917 | 23,771,584 |
+| 80 | 6.7 | 1 / 3996 | high 3996 | 23,771,584 |
+| 100 | 6.8 | 0 / 3847 | high 3847 | 23,771,584 |
+| 120 | 6.8 | 0 / 3833 | high 3833 | 23,771,584 |
+
+Matched 480 states, cameras and HUD readings. Verified steering, original recovery and the `floorLife` control. [Reproduce](../examples/make-it-real/README.md#release-comparisons) with `coast build/check242 2aadcec00cb5 0.242.0 5.8 floorLife`.
+
+![Occupied floors and dark service belts at 5.8 s, 0.241.0 left and 0.242.0 right](preview/mir-242.png)
 
 </details>

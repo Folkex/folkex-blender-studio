@@ -24905,5 +24905,155 @@ export const releases=[
         "frames": 686
       }
     ]
+  },
+  {
+    "id": "242",
+    "topic": "Port flight",
+    "name": "Occupied floors and dark service belts",
+    "demo": "coast",
+    "time": 5.8,
+    "release": "0.242.0",
+    "before": "0.241.0",
+    "after": "0.242.0",
+    "note": "Grouped warm residential rooms and brighter offices around a fixed floor key. Recessed service strips absorb sky light and the near frames stay rougher than glass. The filter fades the pattern at distance.",
+    "tip": "Watch the tower on the right at 3.9, 5.8 and 6.5 s. Check the room-only and sky-only views as the reflection turns. Follow the distant floor bands through 7.7 s.",
+    "base": "2aadcec00cb5",
+    "browser": "159.0.8154.113",
+    "runs": [
+      {
+        "medianMs": 10,
+        "p95Ms": 16.6,
+        "overBudget": 85,
+        "frames": 2055
+      },
+      {
+        "medianMs": 6.8,
+        "p95Ms": 13.3,
+        "overBudget": 12,
+        "frames": 2315
+      }
+    ],
+    "highPairs": [
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 3,
+          "frames": 2820,
+          "systemBusy": 68.5
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 85,
+          "frames": 2055,
+          "systemBusy": 83.2
+        },
+        {
+          "medianMs": 10,
+          "p95Ms": 16.6,
+          "overBudget": 93,
+          "frames": 2102,
+          "systemBusy": 82.2
+        }
+      ],
+      [
+        {
+          "medianMs": 6.7,
+          "p95Ms": 13.3,
+          "overBudget": 4,
+          "frames": 2587,
+          "systemBusy": 72
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.3,
+          "overBudget": 12,
+          "frames": 2315,
+          "systemBusy": 75.1
+        },
+        {
+          "medianMs": 6.8,
+          "p95Ms": 13.4,
+          "overBudget": 29,
+          "frames": 2366,
+          "systemBusy": 71.1
+        }
+      ]
+    ],
+    "render": [
+      {
+        "draws": 339,
+        "triangles": 1478878,
+        "estimatedImmutable2DMiB": 40.69
+      },
+      {
+        "draws": 339,
+        "triangles": 1478878,
+        "estimatedImmutable2DMiB": 40.69
+      }
+    ],
+    "automatic": {
+      "level": "auto",
+      "levels": {
+        "high": 2136
+      },
+      "intervals": 2136,
+      "median": 9.9,
+      "p95": 16.6,
+      "missed": 68
+    },
+    "returnChecks": [
+      {
+        "from": 4.9,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 13,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "from": 16.7,
+        "exact": true,
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "stationaryChecks": [
+      {
+        "count": 0,
+        "peak": 0
+      },
+      {
+        "count": 0,
+        "peak": 0
+      }
+    ],
+    "acceleratedTiers": [
+      {
+        "level": "low",
+        "p95Ms": 6.7,
+        "frames": 842
+      },
+      {
+        "level": "medium",
+        "p95Ms": 13.4,
+        "frames": 453
+      },
+      {
+        "level": "high",
+        "p95Ms": 16.7,
+        "frames": 352
+      },
+      {
+        "level": "ultra",
+        "p95Ms": 16.7,
+        "frames": 359
+      }
+    ]
   }
 ];

@@ -602,6 +602,8 @@ Compare locked High on one route with capture off. Log a first reference and a s
 
 **Rounded office wings and split towers.** Use districtCuts on blockShape lots. Generate visible masses, roof details, bank reflections and sun occluders from the same lot set. Retain the address and base rectangle when changing a tower section. [See 0.241.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v241).
 
+**Occupied floors and dark service belts.** Enable floorLife on top of roomGroups, cornerBays and bayDepth. Key each floor from the lot and row. Keep the sky on the view vector. Reuse the existing window mesh and room shader without spawning light objects. [See 0.242.0](https://github.com/Folkex/folkex-blender-studio/blob/main/docs/interactive.md#v242).
+
 <!-- environment-layers -->
 
 ### Adaptive scene controls

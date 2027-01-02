@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.242.0 · Occupied floors and dark service belts · 2 January 2027
+
+- Grouped warm residential rooms and brighter offices around a fixed floor key. Recessed service strips absorb sky light and the near frames stay rougher than glass. The filter fades the pattern at distance.
+- [Matched image, film and timings](docs/interactive.md#v242).
+
 ## 0.241.0 · Rounded office wings and split towers · 2 January 2027
 
 - Rounded office wings share the channel with narrow paired towers, stepped mechanical cores and long warehouse skylights. The three navigation landmarks and street-level plinths hold their original positions.
